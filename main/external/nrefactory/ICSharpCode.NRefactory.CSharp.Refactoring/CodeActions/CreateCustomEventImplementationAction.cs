@@ -26,41 +26,41 @@
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Create custom event implementation", Description = "Create custom event implementation.")]
-	public class CreateCustomEventImplementationAction : SpecializedCodeAction<VariableInitializer>
-	{
-		protected override CodeAction GetAction (RefactoringContext context, VariableInitializer node)
-		{
-			var eventDecl = node.Parent as EventDeclaration;
-			if (eventDecl == null)
-				return null;
-			return new CodeAction (context.TranslateString ("Create custom event implementation"),
-				script =>
-				{
-					var accessor = new Accessor
-					{
-						Body = new BlockStatement
-						{
-							new ThrowStatement(
-								new ObjectCreateExpression(context.CreateShortType("System", "NotImplementedException")))	
-						}
-					};
-					var e = new CustomEventDeclaration
-					{
-						Name = node.Name,
-						Modifiers = eventDecl.Modifiers,
-						ReturnType = eventDecl.ReturnType.Clone (),
-						AddAccessor = accessor,
-						RemoveAccessor = (Accessor)accessor.Clone(),
-					};
-					if (eventDecl.Variables.Count > 1) {
-						var newEventDecl = (EventDeclaration)eventDecl.Clone ();
-						newEventDecl.Variables.Remove (
-							newEventDecl.Variables.FirstOrNullObject (v => v.Name == node.Name));
-						script.InsertBefore (eventDecl, newEventDecl);
-					}
-					script.Replace (eventDecl, e);
-				}, node.NameToken);
-		}
-	}
+  [ContextAction ("Create custom event implementation", Description = "Create custom event implementation.")]
+  public class CreateCustomEventImplementationAction : SpecializedCodeAction<VariableInitializer>
+  {
+    protected override CodeAction GetAction (RefactoringContext context, VariableInitializer node)
+    {
+      var eventDecl = node.Parent as EventDeclaration;
+      if (eventDecl == null)
+        return null;
+      return new CodeAction (context.TranslateString ("Create custom event implementation"),
+        script =>
+        {
+          var accessor = new Accessor
+          {
+            Body = new BlockStatement
+            {
+              new ThrowStatement(
+                new ObjectCreateExpression(context.CreateShortType("System", "NotImplementedException")))  
+            }
+          };
+          var e = new CustomEventDeclaration
+          {
+            Name = node.Name,
+            Modifiers = eventDecl.Modifiers,
+            ReturnType = eventDecl.ReturnType.Clone (),
+            AddAccessor = accessor,
+            RemoveAccessor = (Accessor)accessor.Clone(),
+          };
+          if (eventDecl.Variables.Count > 1) {
+            var newEventDecl = (EventDeclaration)eventDecl.Clone ();
+            newEventDecl.Variables.Remove (
+              newEventDecl.Variables.FirstOrNullObject (v => v.Name == node.Name));
+            script.InsertBefore (eventDecl, newEventDecl);
+          }
+          script.Replace (eventDecl, e);
+        }, node.NameToken);
+    }
+  }
 }

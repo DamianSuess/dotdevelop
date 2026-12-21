@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class ComboBoxEntryTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ComboBoxEntry ();
-		}
-	}
+  public class ComboBoxEntryTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ComboBoxEntry ();
+    }
+  }
 }
 

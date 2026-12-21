@@ -2,7 +2,7 @@
 // RazorFreeState.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,86 +30,86 @@ using MonoDevelop.AspNet.Html.Parser;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public class RazorRootState : XmlRootState
-	{
-		protected const int TRANSITION = MAXCONST + 1;
+  public class RazorRootState : XmlRootState
+  {
+    protected const int TRANSITION = MAXCONST + 1;
 
-		public RazorCodeBlockState CodeBlockState { get; private set; }
-		public RazorExpressionState ExpressionState { get; private set; }
-		public RazorCommentState ServerCommentState { get; private set; }
-		public RazorSpeculativeState SpeculativeState { get; private set; }
+    public RazorCodeBlockState CodeBlockState { get; private set; }
+    public RazorExpressionState ExpressionState { get; private set; }
+    public RazorCommentState ServerCommentState { get; private set; }
+    public RazorSpeculativeState SpeculativeState { get; private set; }
 
-		public bool UseSimplifiedBracketTracker { get; set; }
-		char previousChar;
+    public bool UseSimplifiedBracketTracker { get; set; }
+    char previousChar;
 
-		public RazorRootState ()
-			: this (
-				new HtmlTagState (),
-				new HtmlClosingTagState (true),
-				new XmlCommentState (),
-				new XmlCDataState (),
-				new XmlDocTypeState (),
-				new XmlProcessingInstructionState (),
-				new RazorCodeBlockState (),
-				new RazorExpressionState (),
-				new RazorCommentState (),
-				new RazorSpeculativeState ()
-				) { }
+    public RazorRootState ()
+      : this (
+        new HtmlTagState (),
+        new HtmlClosingTagState (true),
+        new XmlCommentState (),
+        new XmlCDataState (),
+        new XmlDocTypeState (),
+        new XmlProcessingInstructionState (),
+        new RazorCodeBlockState (),
+        new RazorExpressionState (),
+        new RazorCommentState (),
+        new RazorSpeculativeState ()
+        ) { }
 
-		public RazorRootState (
-			HtmlTagState tagState,
-			HtmlClosingTagState closingTagState,
-			XmlCommentState commentState,
-			XmlCDataState cDataState,
-			XmlDocTypeState docTypeState,
-			XmlProcessingInstructionState processingInstructionState,
-			RazorCodeBlockState codeBlockState,
-			RazorExpressionState expressionState,
-			RazorCommentState razorCommentState,
-			RazorSpeculativeState speculativeState
-			)
-			: base (tagState, closingTagState, commentState, cDataState, docTypeState, processingInstructionState)
-		{
-			CodeBlockState = codeBlockState;
-			ExpressionState = expressionState;
-			ServerCommentState = razorCommentState;
-			SpeculativeState = speculativeState;
+    public RazorRootState (
+      HtmlTagState tagState,
+      HtmlClosingTagState closingTagState,
+      XmlCommentState commentState,
+      XmlCDataState cDataState,
+      XmlDocTypeState docTypeState,
+      XmlProcessingInstructionState processingInstructionState,
+      RazorCodeBlockState codeBlockState,
+      RazorExpressionState expressionState,
+      RazorCommentState razorCommentState,
+      RazorSpeculativeState speculativeState
+      )
+      : base (tagState, closingTagState, commentState, cDataState, docTypeState, processingInstructionState)
+    {
+      CodeBlockState = codeBlockState;
+      ExpressionState = expressionState;
+      ServerCommentState = razorCommentState;
+      SpeculativeState = speculativeState;
 
-			Adopt (CodeBlockState);
-			Adopt (ExpressionState);
-			Adopt (ServerCommentState);
-			Adopt (SpeculativeState);
+      Adopt (CodeBlockState);
+      Adopt (ExpressionState);
+      Adopt (ServerCommentState);
+      Adopt (SpeculativeState);
 
-			UseSimplifiedBracketTracker = false;
-		}
+      UseSimplifiedBracketTracker = false;
+    }
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (c == '@' && context.StateTag == FREE) {
-				context.StateTag = TRANSITION;
-				return null;
-			} else if (context.StateTag == TRANSITION) {
-				rollback = String.Empty;
-				switch (c) {
-				case '{': // Code block @{
-					return CodeBlockState;
-				case '*': // Comment @*
-					return ServerCommentState;
-				case '(': // Explicit expression @(
-					return ExpressionState;
-				default:
-					// If char preceding @ was a letter or a digit, don't switch to expression, e.g. foo@bar.com
-					if (context.CurrentStateLength <= 2 || (!Char.IsLetterOrDigit (previousChar)
-							&& (Char.IsLetter (c) || c == '_'))) // Statement, directive or implicit expression
-						return SpeculativeState;
-					else
-						context.StateTag = FREE;
-					break;
-				}
-			}
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (c == '@' && context.StateTag == FREE) {
+        context.StateTag = TRANSITION;
+        return null;
+      } else if (context.StateTag == TRANSITION) {
+        rollback = String.Empty;
+        switch (c) {
+        case '{': // Code block @{
+          return CodeBlockState;
+        case '*': // Comment @*
+          return ServerCommentState;
+        case '(': // Explicit expression @(
+          return ExpressionState;
+        default:
+          // If char preceding @ was a letter or a digit, don't switch to expression, e.g. foo@bar.com
+          if (context.CurrentStateLength <= 2 || (!Char.IsLetterOrDigit (previousChar)
+              && (Char.IsLetter (c) || c == '_'))) // Statement, directive or implicit expression
+            return SpeculativeState;
+          else
+            context.StateTag = FREE;
+          break;
+        }
+      }
 
-			previousChar = c;
-			return base.PushChar (c, context, ref rollback);
-		}
-	}
+      previousChar = c;
+      return base.PushChar (c, context, ref rollback);
+    }
+  }
 }

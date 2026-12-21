@@ -9,23 +9,23 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Internal
 {
-	[TestFixture]
-	public class NUnitAsyncTestMethodTests
-	{
-		private NUnitTestCaseBuilder _builder;
+  [TestFixture]
+  public class NUnitAsyncTestMethodTests
+  {
+    private NUnitTestCaseBuilder _builder;
         private object _testObject;
 
-		[SetUp]
-		public void Setup()
-		{
-			_builder = new NUnitTestCaseBuilder();
+    [SetUp]
+    public void Setup()
+    {
+      _builder = new NUnitTestCaseBuilder();
             _testObject = new AsyncRealFixture();
-		}
+    }
 
-		public IEnumerable TestCases
-		{
-			get
-			{
+    public IEnumerable TestCases
+    {
+      get
+      {
                 yield return new object[] { Method("AsyncVoidSuccess"), ResultState.Success, 1 };
                 yield return new object[] { Method("AsyncVoidFailure"), ResultState.Failure, 1 };
                 yield return new object[] { Method("AsyncVoidError"), ResultState.Error, 0 };
@@ -72,18 +72,18 @@ namespace NUnit.Framework.Internal
                 yield return new object[] { Method("VoidAsyncVoidChildCompletingEarlierThanTest"), ResultState.Success, 0 };
                 yield return new object[] { Method("VoidAsyncVoidChildThrowingImmediately"), ResultState.Success, 0 };
             }
-		}
+    }
 
-		[Test]
-		[TestCaseSource("TestCases")]
-		public void RunTests(MethodInfo method, ResultState resultState, int assertionCount)
-		{
-			var test = _builder.BuildFrom(method);
-			var result = TestBuilder.RunTest(test, _testObject);
+    [Test]
+    [TestCaseSource("TestCases")]
+    public void RunTests(MethodInfo method, ResultState resultState, int assertionCount)
+    {
+      var test = _builder.BuildFrom(method);
+      var result = TestBuilder.RunTest(test, _testObject);
 
-			Assert.That(result.ResultState, Is.EqualTo(resultState), "Wrong result state");
+      Assert.That(result.ResultState, Is.EqualTo(resultState), "Wrong result state");
             Assert.That(result.AssertCount, Is.EqualTo(assertionCount), "Wrong assertion count");
-		}
+    }
 
         [Test]
         public void SynchronizationContextSwitching()
@@ -100,14 +100,14 @@ namespace NUnit.Framework.Internal
             Assert.That(result.AssertCount, Is.EqualTo(0), "Wrong assertion count");
         }
 
-		private static MethodInfo Method(string name)
-		{
-			return typeof (AsyncRealFixture).GetMethod(name);
-		}
+    private static MethodInfo Method(string name)
+    {
+      return typeof (AsyncRealFixture).GetMethod(name);
+    }
 
-		public class CustomSynchronizationContext : SynchronizationContext
-		{
-		}
-	}
+    public class CustomSynchronizationContext : SynchronizationContext
+    {
+    }
+  }
 }
 #endif

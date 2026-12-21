@@ -28,30 +28,30 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class ApiControllerEntityFrameworkScaffolder : ControllerScaffolder
-	{
-		public ApiControllerEntityFrameworkScaffolder (ScaffolderArgs args) : base (args)
-		{
-			this.args = args;
-		}
+  class ApiControllerEntityFrameworkScaffolder : ControllerScaffolder
+  {
+    public ApiControllerEntityFrameworkScaffolder (ScaffolderArgs args) : base (args)
+    {
+      this.args = args;
+    }
 
-		public override string Name => GettextCatalog.GetString("API Controller with actions using Entity Framework");
-		public override string CommandLineName => "controller";
+    public override string Name => GettextCatalog.GetString("API Controller with actions using Entity Framework");
+    public override string CommandLineName => "controller";
 
-		public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields ();
-		protected IEnumerable<ScaffolderField> fields;
-		readonly ScaffolderArgs args;
+    public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields ();
+    protected IEnumerable<ScaffolderField> fields;
+    readonly ScaffolderArgs args;
 
-		IEnumerable<ScaffolderField> GetFields ()
-		{
-			fields = new ScaffolderField [] {
-				GetModelField(args),
-				GetDbContextField(args),
+    IEnumerable<ScaffolderField> GetFields ()
+    {
+      fields = new ScaffolderField [] {
+        GetModelField(args),
+        GetDbContextField(args),
 new StringField ("-name", GettextCatalog.GetString("Controller name:")),
 
-			};
+      };
 
-			return fields;
-		}
-	}
+      return fields;
+    }
+  }
 }

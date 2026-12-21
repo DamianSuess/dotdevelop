@@ -23,15 +23,15 @@ using Microsoft.VisualStudio.Text;
 
 namespace MonoDevelop.TextEditor
 {
-	public static class TextViewExtensions
-	{
-		public static string GetFilePathOrNull (this ITextBuffer textBuffer)
-		{
-			if (textBuffer.Properties.TryGetProperty (typeof (Microsoft.VisualStudio.Text.ITextDocument), out Microsoft.VisualStudio.Text.ITextDocument textDocument)) {
-				return textDocument.FilePath;
-			}
+  public static class TextViewExtensions
+  {
+    public static string GetFilePathOrNull (this ITextBuffer textBuffer)
+    {
+      if (textBuffer.Properties.TryGetProperty (typeof (Microsoft.VisualStudio.Text.ITextDocument), out Microsoft.VisualStudio.Text.ITextDocument textDocument)) {
+        return textDocument.FilePath;
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

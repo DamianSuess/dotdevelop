@@ -32,77 +32,77 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Comparison of boolean with 'true' or 'false'",
-					   Description = "Comparison of a boolean value with 'true' or 'false' constant.",
-					   Category = IssueCategories.RedundanciesInCode,
-					   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "RedundantBoolCompare")]
-	public class RedundantBoolCompareIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Comparison of boolean with 'true' or 'false'",
+             Description = "Comparison of a boolean value with 'true' or 'false' constant.",
+             Category = IssueCategories.RedundanciesInCode,
+             Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "RedundantBoolCompare")]
+  public class RedundantBoolCompareIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantBoolCompareIssue>
-		{
-			// note:this action should only check <bool> == true or <bool> != null - it needs excectly 
-			//      mimic the RedundantBoolCompare behavior otherwise it's no 1:1 mapping
-			static readonly Pattern pattern = new Choice {
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(
-					new NamedNode ("const", new Choice { new PrimitiveExpression(true), new PrimitiveExpression(false) }),
-					BinaryOperatorType.Equality, new AnyNode("expr")),
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(
-					new NamedNode ("const", new Choice { new PrimitiveExpression(true), new PrimitiveExpression(false) }),
-					BinaryOperatorType.InEquality, new AnyNode("expr")),
-			};
+    class GatherVisitor : GatherVisitorBase<RedundantBoolCompareIssue>
+    {
+      // note:this action should only check <bool> == true or <bool> != null - it needs excectly 
+      //      mimic the RedundantBoolCompare behavior otherwise it's no 1:1 mapping
+      static readonly Pattern pattern = new Choice {
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(
+          new NamedNode ("const", new Choice { new PrimitiveExpression(true), new PrimitiveExpression(false) }),
+          BinaryOperatorType.Equality, new AnyNode("expr")),
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(
+          new NamedNode ("const", new Choice { new PrimitiveExpression(true), new PrimitiveExpression(false) }),
+          BinaryOperatorType.InEquality, new AnyNode("expr")),
+      };
 
-			static readonly InsertParenthesesVisitor insertParenthesesVisitor = new InsertParenthesesVisitor ();
+      static readonly InsertParenthesesVisitor insertParenthesesVisitor = new InsertParenthesesVisitor ();
 
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitBinaryOperatorExpression (BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression (binaryOperatorExpression);
+      public override void VisitBinaryOperatorExpression (BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression (binaryOperatorExpression);
 
-				var match = pattern.Match (binaryOperatorExpression);
-				if (!match.Success)
-					return;
-				var expr = match.Get<Expression> ("expr").First ();
-				// check if expr is of boolean type
-				var exprType = ctx.Resolve (expr).Type.GetDefinition ();
-				if (exprType == null || exprType.KnownTypeCode != KnownTypeCode.Boolean)
-					return;
+        var match = pattern.Match (binaryOperatorExpression);
+        if (!match.Success)
+          return;
+        var expr = match.Get<Expression> ("expr").First ();
+        // check if expr is of boolean type
+        var exprType = ctx.Resolve (expr).Type.GetDefinition ();
+        if (exprType == null || exprType.KnownTypeCode != KnownTypeCode.Boolean)
+          return;
 
-				var boolExpr = match.Get<PrimitiveExpression>("const").First();
-				var boolConstant = (bool)boolExpr.Value;
+        var boolExpr = match.Get<PrimitiveExpression>("const").First();
+        var boolConstant = (bool)boolExpr.Value;
 
-				TextLocation start, end;
-				if (boolExpr == binaryOperatorExpression.Left) {
-					start = binaryOperatorExpression.StartLocation;
-					end = binaryOperatorExpression.OperatorToken.EndLocation;
-				} else {
-					start = binaryOperatorExpression.OperatorToken.StartLocation;
-					end = binaryOperatorExpression.EndLocation;
-				}
+        TextLocation start, end;
+        if (boolExpr == binaryOperatorExpression.Left) {
+          start = binaryOperatorExpression.StartLocation;
+          end = binaryOperatorExpression.OperatorToken.EndLocation;
+        } else {
+          start = binaryOperatorExpression.OperatorToken.StartLocation;
+          end = binaryOperatorExpression.EndLocation;
+        }
 
-				AddIssue (new CodeIssue(
-					start, end, 
-					boolConstant ? ctx.TranslateString ("Comparison with 'true' is redundant") : ctx.TranslateString ("Comparison with 'false' is redundant"),
-					ctx.TranslateString ("Remove redundant comparison"), 
-					script => {
-						if ((binaryOperatorExpression.Operator == BinaryOperatorType.InEquality && boolConstant) ||
-							(binaryOperatorExpression.Operator == BinaryOperatorType.Equality && !boolConstant)) {
-							expr = new UnaryOperatorExpression (UnaryOperatorType.Not, expr.Clone());
-							expr.AcceptVisitor (insertParenthesesVisitor);
-						}
-						script.Replace (binaryOperatorExpression, expr);
-					}
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        AddIssue (new CodeIssue(
+          start, end, 
+          boolConstant ? ctx.TranslateString ("Comparison with 'true' is redundant") : ctx.TranslateString ("Comparison with 'false' is redundant"),
+          ctx.TranslateString ("Remove redundant comparison"), 
+          script => {
+            if ((binaryOperatorExpression.Operator == BinaryOperatorType.InEquality && boolConstant) ||
+              (binaryOperatorExpression.Operator == BinaryOperatorType.Equality && !boolConstant)) {
+              expr = new UnaryOperatorExpression (UnaryOperatorType.Not, expr.Clone());
+              expr.AcceptVisitor (insertParenthesesVisitor);
+            }
+            script.Replace (binaryOperatorExpression, expr);
+          }
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

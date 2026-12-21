@@ -1,7 +1,7 @@
 ﻿namespace Xamarin.PropertyEditing
 {
-	public interface IEventInfo
-	{
-		string Name { get; }
-	}
+  public interface IEventInfo
+  {
+    string Name { get; }
+  }
 }

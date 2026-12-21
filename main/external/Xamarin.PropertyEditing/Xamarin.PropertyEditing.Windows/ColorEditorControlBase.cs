@@ -4,46 +4,46 @@ using Xamarin.PropertyEditing.Drawing;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	internal abstract class CurrentColorCommitterControlBase : Control
-	{
-		public static readonly RoutedEvent CommitCurrentColorEvent =
-			EventManager.RegisterRoutedEvent (
-				nameof(CommitCurrentColor), RoutingStrategy.Bubble, typeof (RoutedEventHandler), typeof (CurrentColorCommitterControlBase));
+  internal abstract class CurrentColorCommitterControlBase : Control
+  {
+    public static readonly RoutedEvent CommitCurrentColorEvent =
+      EventManager.RegisterRoutedEvent (
+        nameof(CommitCurrentColor), RoutingStrategy.Bubble, typeof (RoutedEventHandler), typeof (CurrentColorCommitterControlBase));
 
-		public event RoutedEventHandler CommitCurrentColor {
-			add { AddHandler (CommitCurrentColorEvent, value); }
-			remove { RemoveHandler (CommitCurrentColorEvent, value); }
-		}
+    public event RoutedEventHandler CommitCurrentColor {
+      add { AddHandler (CommitCurrentColorEvent, value); }
+      remove { RemoveHandler (CommitCurrentColorEvent, value); }
+    }
 
-		public static readonly RoutedEvent CommitHueEvent =
-			EventManager.RegisterRoutedEvent (
-				nameof (CommitHueColor), RoutingStrategy.Bubble, typeof (RoutedEventHandler), typeof (CurrentColorCommitterControlBase));
+    public static readonly RoutedEvent CommitHueEvent =
+      EventManager.RegisterRoutedEvent (
+        nameof (CommitHueColor), RoutingStrategy.Bubble, typeof (RoutedEventHandler), typeof (CurrentColorCommitterControlBase));
 
-		public event RoutedEventHandler CommitHueColor
-		{
-			add { AddHandler (CommitHueEvent, value); }
-			remove { RemoveHandler (CommitHueEvent, value); }
-		}
-	}
+    public event RoutedEventHandler CommitHueColor
+    {
+      add { AddHandler (CommitHueEvent, value); }
+      remove { RemoveHandler (CommitHueEvent, value); }
+    }
+  }
 
-	internal abstract class ColorEditorControlBase : CurrentColorCommitterControlBase
-	{
-		public static readonly DependencyProperty ColorProperty =
-			DependencyProperty.Register (
-				"Color", typeof (CommonColor), typeof (ColorEditorControlBase),
-				new PropertyMetadata (new CommonColor (0, 0, 0), OnColorChanged));
+  internal abstract class ColorEditorControlBase : CurrentColorCommitterControlBase
+  {
+    public static readonly DependencyProperty ColorProperty =
+      DependencyProperty.Register (
+        "Color", typeof (CommonColor), typeof (ColorEditorControlBase),
+        new PropertyMetadata (new CommonColor (0, 0, 0), OnColorChanged));
 
-		public CommonColor Color {
-			get => (CommonColor)GetValue (ColorProperty);
-			set => SetValue (ColorProperty, value);
-		}
+    public CommonColor Color {
+      get => (CommonColor)GetValue (ColorProperty);
+      set => SetValue (ColorProperty, value);
+    }
 
-		static void OnColorChanged (DependencyObject source, DependencyPropertyChangedEventArgs e)
-		{
-			var control = (ColorEditorControlBase)source;
-			control.OnColorChanged ((CommonColor)e.OldValue, (CommonColor)e.NewValue);
-		}
+    static void OnColorChanged (DependencyObject source, DependencyPropertyChangedEventArgs e)
+    {
+      var control = (ColorEditorControlBase)source;
+      control.OnColorChanged ((CommonColor)e.OldValue, (CommonColor)e.NewValue);
+    }
 
-		protected virtual void OnColorChanged (CommonColor oldColor, CommonColor newColor) { }
-	}
+    protected virtual void OnColorChanged (CommonColor oldColor, CommonColor newColor) { }
+  }
 }

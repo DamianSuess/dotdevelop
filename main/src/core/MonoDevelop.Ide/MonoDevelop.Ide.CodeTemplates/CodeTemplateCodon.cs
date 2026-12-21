@@ -31,36 +31,36 @@ using System.IO;
 
 namespace MonoDevelop.Ide.CodeTemplates
 {
-	[ExtensionNode (Description="A template for color and syntax shemes.")]
-	class CodeTemplateCodon : ExtensionNode
-	{
-		[NodeAttribute("resource", "Name of the resource where the template is stored.")]
-		string resource;
-		
-		[NodeAttribute("file", "Name of the file where the template is stored.")]
-		string file;
-		
-		public CodeTemplateCodon ()
-		{
-			resource = file = null;
-		}
-		
-		public XmlReader Open ()
-		{
-			Stream stream;
-			if (!string.IsNullOrEmpty (file)) {
-				stream = File.OpenRead (Addin.GetFilePath (file));
-			} else if (!string.IsNullOrEmpty (resource)) {
-				stream = Addin.GetResource (resource);
-				if (stream == null)
-					throw new ApplicationException ("Template " + resource + " not found");
-			} else {
-				throw new InvalidOperationException ("Template file or resource not provided");
-			}
-			
-			XmlReaderSettings settings = new XmlReaderSettings ();
-			settings.CloseInput = true;
-			return XmlTextReader.Create (stream, settings);
-		}
-	}
+  [ExtensionNode (Description="A template for color and syntax shemes.")]
+  class CodeTemplateCodon : ExtensionNode
+  {
+    [NodeAttribute("resource", "Name of the resource where the template is stored.")]
+    string resource;
+    
+    [NodeAttribute("file", "Name of the file where the template is stored.")]
+    string file;
+    
+    public CodeTemplateCodon ()
+    {
+      resource = file = null;
+    }
+    
+    public XmlReader Open ()
+    {
+      Stream stream;
+      if (!string.IsNullOrEmpty (file)) {
+        stream = File.OpenRead (Addin.GetFilePath (file));
+      } else if (!string.IsNullOrEmpty (resource)) {
+        stream = Addin.GetResource (resource);
+        if (stream == null)
+          throw new ApplicationException ("Template " + resource + " not found");
+      } else {
+        throw new InvalidOperationException ("Template file or resource not provided");
+      }
+      
+      XmlReaderSettings settings = new XmlReaderSettings ();
+      settings.CloseInput = true;
+      return XmlTextReader.Create (stream, settings);
+    }
+  }
 }

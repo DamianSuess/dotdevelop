@@ -28,20 +28,20 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public class ProgressEvent
-	{
-	}
+  public class ProgressEvent
+  {
+  }
 
-	public class BuildSessionStartedEvent : ProgressEvent
-	{
-		public int SessionId { get; set; }
-		public string LogFile { get; set; }
-		public DateTime TimeStamp { get; set; }
-	}
+  public class BuildSessionStartedEvent : ProgressEvent
+  {
+    public int SessionId { get; set; }
+    public string LogFile { get; set; }
+    public DateTime TimeStamp { get; set; }
+  }
 
-	public class BuildSessionFinishedEvent : ProgressEvent
-	{
-		public int SessionId { get; set; }
-		public DateTime TimeStamp { get; set; }
-	}
+  public class BuildSessionFinishedEvent : ProgressEvent
+  {
+    public int SessionId { get; set; }
+    public DateTime TimeStamp { get; set; }
+  }
 }

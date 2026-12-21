@@ -1,5 +1,5 @@
-// Title:	Makefile.cs
-// Author: 	Scott Ellington <scott.ellington@gmail.com>
+// Title:  Makefile.cs
+// Author:   Scott Ellington <scott.ellington@gmail.com>
 //
 // Copyright (C) 2006 Scott Ellington and authors
 //
@@ -29,41 +29,41 @@ using System.Collections;
 
 namespace MonoDevelop.Autotools
 {
-	public class Makefile
-	{
-		string content;
-		
-		Hashtable vars = new Hashtable ();
-		
-		public string GetVariable (string key)
-		{
-			if ( vars.ContainsKey (key) ) return vars [key] as string;
-			return String.Empty;
-		}
-			
-		public void SetVariable (string key, string val)
-		{
-			vars [key] = val;
-		}
+  public class Makefile
+  {
+    string content;
+    
+    Hashtable vars = new Hashtable ();
+    
+    public string GetVariable (string key)
+    {
+      if ( vars.ContainsKey (key) ) return vars [key] as string;
+      return String.Empty;
+    }
+      
+    public void SetVariable (string key, string val)
+    {
+      vars [key] = val;
+    }
 
-		public void AppendToVariable ( string key, string val )
-		{
-			vars [key] += " " + val;
-		}
-		
-		public void Append (string txt)
-		{
-			content += "\n" + txt;
-		}
-		
-		public void Write (TextWriter tw)
-		{
-			StringBuilder sb = new StringBuilder ();
-			sb.Append ( "\n" );
-			foreach( DictionaryEntry de in vars )
-				sb.AppendFormat("{0} = {1}\n", de.Key, de.Value);
+    public void AppendToVariable ( string key, string val )
+    {
+      vars [key] += " " + val;
+    }
+    
+    public void Append (string txt)
+    {
+      content += "\n" + txt;
+    }
+    
+    public void Write (TextWriter tw)
+    {
+      StringBuilder sb = new StringBuilder ();
+      sb.Append ( "\n" );
+      foreach( DictionaryEntry de in vars )
+        sb.AppendFormat("{0} = {1}\n", de.Key, de.Value);
 
-			tw.Write ( sb.ToString() + content);
-		}
-	}
+      tw.Write ( sb.ToString() + content);
+    }
+  }
 }

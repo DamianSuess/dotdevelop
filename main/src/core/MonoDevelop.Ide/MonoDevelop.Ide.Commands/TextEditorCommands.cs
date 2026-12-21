@@ -31,96 +31,96 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Commands
 {
-	public enum TextEditorCommands
-	{
-		ShowCompletionWindow,
-		ShowCodeTemplateWindow,
-		ShowCodeSurroundingsWindow,
-		LineEnd,
-		LineStart,
-		DeleteLeftChar,
-		DeleteRightChar,
-		CharLeft,
-		CharRight,
-		LineUp,
-		LineDown,
-		DocumentStart,
-		DocumentEnd,
-		PageUp,
-		PageDown,
-		ScrollLineUp,
-		ScrollLineDown,
-		ScrollPageUp,
-		ScrollPageDown,
-		ScrollTop,
-		ScrollBottom,
-		DeleteLine,
-		DeleteToLineStart,
-		DeleteToLineEnd,
-		MoveBlockUp,
-		MoveBlockDown,
-		ShowParameterCompletionWindow,
-		GotoMatchingBrace,
-		SelectionMoveLeft,
-		SelectionMoveRight,
-		MovePrevWord,
-		MoveNextWord,
-		SelectionMovePrevWord,
-		SelectionMoveNextWord,
-		SelectionMoveUp,
-		SelectionMoveDown,
-		SelectionMoveHome,
-		SelectionMoveEnd,
-		SelectionMoveToDocumentStart,
-		SelectionMoveToDocumentEnd,
-		ExpandSelectionToLine,
-		ExpandSelection,
-		ShrinkSelection,
-		SwitchCaretMode,
-		InsertTab,
-		RemoveTab,
-		InsertNewLine,
-		InsertNewLinePreserveCaretPosition,
-		InsertNewLineAtEnd,
-		CompleteStatement,
-		DeletePrevWord,
-		DeleteNextWord,
-		SelectionPageDownAction,
-		SelectionPageUpAction,
-		MovePrevSubword,
-		MoveNextSubword,
-		SelectionMovePrevSubword,
-		SelectionMoveNextSubword,
-		DeletePrevSubword,
-		DeleteNextSubword,
-		TransposeCharacters,
-		RecenterEditor,
-		DuplicateLine,
-		
-		ToggleCompletionSuggestionMode,
-		ToggleBlockSelectionMode,
+  public enum TextEditorCommands
+  {
+    ShowCompletionWindow,
+    ShowCodeTemplateWindow,
+    ShowCodeSurroundingsWindow,
+    LineEnd,
+    LineStart,
+    DeleteLeftChar,
+    DeleteRightChar,
+    CharLeft,
+    CharRight,
+    LineUp,
+    LineDown,
+    DocumentStart,
+    DocumentEnd,
+    PageUp,
+    PageDown,
+    ScrollLineUp,
+    ScrollLineDown,
+    ScrollPageUp,
+    ScrollPageDown,
+    ScrollTop,
+    ScrollBottom,
+    DeleteLine,
+    DeleteToLineStart,
+    DeleteToLineEnd,
+    MoveBlockUp,
+    MoveBlockDown,
+    ShowParameterCompletionWindow,
+    GotoMatchingBrace,
+    SelectionMoveLeft,
+    SelectionMoveRight,
+    MovePrevWord,
+    MoveNextWord,
+    SelectionMovePrevWord,
+    SelectionMoveNextWord,
+    SelectionMoveUp,
+    SelectionMoveDown,
+    SelectionMoveHome,
+    SelectionMoveEnd,
+    SelectionMoveToDocumentStart,
+    SelectionMoveToDocumentEnd,
+    ExpandSelectionToLine,
+    ExpandSelection,
+    ShrinkSelection,
+    SwitchCaretMode,
+    InsertTab,
+    RemoveTab,
+    InsertNewLine,
+    InsertNewLinePreserveCaretPosition,
+    InsertNewLineAtEnd,
+    CompleteStatement,
+    DeletePrevWord,
+    DeleteNextWord,
+    SelectionPageDownAction,
+    SelectionPageUpAction,
+    MovePrevSubword,
+    MoveNextSubword,
+    SelectionMovePrevSubword,
+    SelectionMoveNextSubword,
+    DeletePrevSubword,
+    DeleteNextSubword,
+    TransposeCharacters,
+    RecenterEditor,
+    DuplicateLine,
+    
+    ToggleCompletionSuggestionMode,
+    ToggleBlockSelectionMode,
 
-		DynamicAbbrev,
+    DynamicAbbrev,
 
-		PulseCaret,
+    PulseCaret,
 
-		ShowQuickInfo
-	}
-	
-	public class ToggleCompletionSuggestionModeHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeApp.Preferences.ForceSuggestionMode.Value = !IdeApp.Preferences.ForceSuggestionMode;
-		}
+    ShowQuickInfo
+  }
+  
+  public class ToggleCompletionSuggestionModeHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeApp.Preferences.ForceSuggestionMode.Value = !IdeApp.Preferences.ForceSuggestionMode;
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = IdeApp.Workbench.ActiveDocument?.Editor != null;
-			if (IdeApp.Preferences.ForceSuggestionMode)
-				info.Text = GettextCatalog.GetString ("Switch to Completion Mode");
-			else
-				info.Text = GettextCatalog.GetString ("Switch to Suggestion Mode");
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = IdeApp.Workbench.ActiveDocument?.Editor != null;
+      if (IdeApp.Preferences.ForceSuggestionMode)
+        info.Text = GettextCatalog.GetString ("Switch to Completion Mode");
+      else
+        info.Text = GettextCatalog.GetString ("Switch to Suggestion Mode");
+    }
+  }
 }

@@ -30,25 +30,25 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CSharp.Project
 {
-	class CSharpLanguageVersionHelper
-	{
-		public static IEnumerable<(string localized, LanguageVersion version)> GetKnownLanguageVersions ()
-		{
-			yield return (GettextCatalog.GetString ("Default"), LanguageVersion.Default);
-			yield return ("ISO-1", LanguageVersion.CSharp1);
-			yield return ("ISO-2", LanguageVersion.CSharp2);
-			yield return (GettextCatalog.GetString ("Version 3"), LanguageVersion.CSharp3);
-			yield return (GettextCatalog.GetString ("Version 4"), LanguageVersion.CSharp4);
-			yield return (GettextCatalog.GetString ("Version 5"), LanguageVersion.CSharp5);
-			yield return (GettextCatalog.GetString ("Version 6"), LanguageVersion.CSharp6);
-			yield return (GettextCatalog.GetString ("Version 7"), LanguageVersion.CSharp7);
-			yield return (GettextCatalog.GetString ("Version 7.1"), LanguageVersion.CSharp7_1);
-			yield return (GettextCatalog.GetString ("Version 7.2"), LanguageVersion.CSharp7_2);
-			yield return (GettextCatalog.GetString ("Version 7.3"), LanguageVersion.CSharp7_3);
-			yield return (GettextCatalog.GetString ("Version 8"), LanguageVersion.CSharp8);
-			yield return (GettextCatalog.GetString ("Latest Major"), LanguageVersion.LatestMajor);
-			yield return (GettextCatalog.GetString ("Preview"), LanguageVersion.Preview);
-			yield return (GettextCatalog.GetString ("Latest"), LanguageVersion.Latest);
-		}
-	}
+  class CSharpLanguageVersionHelper
+  {
+    public static IEnumerable<(string localized, LanguageVersion version)> GetKnownLanguageVersions ()
+    {
+      yield return (GettextCatalog.GetString ("Default"), LanguageVersion.Default);
+      yield return ("ISO-1", LanguageVersion.CSharp1);
+      yield return ("ISO-2", LanguageVersion.CSharp2);
+      yield return (GettextCatalog.GetString ("Version 3"), LanguageVersion.CSharp3);
+      yield return (GettextCatalog.GetString ("Version 4"), LanguageVersion.CSharp4);
+      yield return (GettextCatalog.GetString ("Version 5"), LanguageVersion.CSharp5);
+      yield return (GettextCatalog.GetString ("Version 6"), LanguageVersion.CSharp6);
+      yield return (GettextCatalog.GetString ("Version 7"), LanguageVersion.CSharp7);
+      yield return (GettextCatalog.GetString ("Version 7.1"), LanguageVersion.CSharp7_1);
+      yield return (GettextCatalog.GetString ("Version 7.2"), LanguageVersion.CSharp7_2);
+      yield return (GettextCatalog.GetString ("Version 7.3"), LanguageVersion.CSharp7_3);
+      yield return (GettextCatalog.GetString ("Version 8"), LanguageVersion.CSharp8);
+      yield return (GettextCatalog.GetString ("Latest Major"), LanguageVersion.LatestMajor);
+      yield return (GettextCatalog.GetString ("Preview"), LanguageVersion.Preview);
+      yield return (GettextCatalog.GetString ("Latest"), LanguageVersion.Latest);
+    }
+  }
 }

@@ -29,23 +29,23 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public class XDocument : XContainer
-	{
-		public XElement RootElement { get; private set; }
+  public class XDocument : XContainer
+  {
+    public XElement RootElement { get; private set; }
 
-		public XDocument () : base (new DocumentLocation (1, 1)) {}
-		protected override XObject NewInstance () { return new XDocument (); }
+    public XDocument () : base (new DocumentLocation (1, 1)) {}
+    protected override XObject NewInstance () { return new XDocument (); }
 
-		public override string FriendlyPathRepresentation {
-			get { throw new InvalidOperationException ("Should not display document in path bar."); }
-		}
+    public override string FriendlyPathRepresentation {
+      get { throw new InvalidOperationException ("Should not display document in path bar."); }
+    }
 
-		public override void AddChildNode (XNode newChild)
-		{
-			if (RootElement == null && newChild is XElement)
-				RootElement = (XElement) newChild;
-			base.AddChildNode (newChild);
-		}
+    public override void AddChildNode (XNode newChild)
+    {
+      if (RootElement == null && newChild is XElement)
+        RootElement = (XElement) newChild;
+      base.AddChildNode (newChild);
+    }
 
-	}
+  }
 }

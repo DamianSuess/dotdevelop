@@ -34,37 +34,37 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide
 {
-	public class EditReferencesEventArgs : EventArgs
-	{
-		public List<ProjectReference> ReferencesToAdd {
-			get; private set;
-		}
+  public class EditReferencesEventArgs : EventArgs
+  {
+    public List<ProjectReference> ReferencesToAdd {
+      get; private set;
+    }
 
-		public List<ProjectReference> ReferencesToRemove {
-			get; private set;
-		}
+    public List<ProjectReference> ReferencesToRemove {
+      get; private set;
+    }
 
-		public DotNetProject Project {
-			get; private set;
-		}
+    public DotNetProject Project {
+      get; private set;
+    }
 
-		public EditReferencesEventArgs (DotNetProject project)
-			: this (project, null, null)
-		{
+    public EditReferencesEventArgs (DotNetProject project)
+      : this (project, null, null)
+    {
 
-		}
+    }
 
-		public EditReferencesEventArgs (DotNetProject project, IEnumerable<ProjectReference> referencesToAdd, IEnumerable<ProjectReference> referencesToRemove)
-		{
-			Project = project;
+    public EditReferencesEventArgs (DotNetProject project, IEnumerable<ProjectReference> referencesToAdd, IEnumerable<ProjectReference> referencesToRemove)
+    {
+      Project = project;
 
-			ReferencesToAdd = new List<ProjectReference>();
-			if (referencesToAdd != null)
-				ReferencesToAdd.AddRange (referencesToAdd);
+      ReferencesToAdd = new List<ProjectReference>();
+      if (referencesToAdd != null)
+        ReferencesToAdd.AddRange (referencesToAdd);
 
-			ReferencesToRemove = new List<ProjectReference>();
-			if (referencesToRemove != null)
-				ReferencesToRemove.AddRange (referencesToRemove);
-		}
-	}
+      ReferencesToRemove = new List<ProjectReference>();
+      if (referencesToRemove != null)
+        ReferencesToRemove.AddRange (referencesToRemove);
+    }
+  }
 }

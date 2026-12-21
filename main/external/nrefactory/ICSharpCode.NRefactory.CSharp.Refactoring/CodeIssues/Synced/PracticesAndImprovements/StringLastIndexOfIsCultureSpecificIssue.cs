@@ -27,17 +27,17 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'string.LastIndexOf' is culture-aware",
-	                  Description = "Warns when a culture-aware 'LastIndexOf' call is used by default.",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Warning,
-	                  IsEnabledByDefault = false,
-	                  AnalysisDisableKeyword = "StringLastIndexOfIsCultureSpecific")]
-	public class StringLastIndexOfIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new StringIndexOfIsCultureSpecificIssue.GatherVisitor<StringLastIndexOfIsCultureSpecificIssue>(context, "LastIndexOf");
-		}
-	}
+  [IssueDescription("'string.LastIndexOf' is culture-aware",
+                    Description = "Warns when a culture-aware 'LastIndexOf' call is used by default.",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Warning,
+                    IsEnabledByDefault = false,
+                    AnalysisDisableKeyword = "StringLastIndexOfIsCultureSpecific")]
+  public class StringLastIndexOfIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new StringIndexOfIsCultureSpecificIssue.GatherVisitor<StringLastIndexOfIsCultureSpecificIssue>(context, "LastIndexOf");
+    }
+  }
 }

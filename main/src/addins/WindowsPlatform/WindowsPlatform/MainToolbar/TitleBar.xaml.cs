@@ -20,11 +20,11 @@ namespace WindowsPlatform.MainToolbar
     /// <summary>
     /// Interaction logic for TitleBar.xaml
     /// </summary>
-	public partial class TitleBar : UserControl
+  public partial class TitleBar : UserControl
     {
         public TitleBar()
         {
             InitializeComponent();
         }
-	}
+  }
 }

@@ -29,22 +29,22 @@ using System;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// Summary description for TestResultTests.
-	/// </summary>
-	[TestFixture]
-	public abstract class TestResultTests
-	{
-		protected TestResult testResult;
+  /// <summary>
+  /// Summary description for TestResultTests.
+  /// </summary>
+  [TestFixture]
+  public abstract class TestResultTests
+  {
+    protected TestResult testResult;
         protected TestResult suiteResult;
         protected TestMethod test;
 
         protected string ignoredChildMessage = "One or more child tests were ignored";
         protected string failingChildMessage = "One or more child tests had errors";
 
-		[SetUp]
-		public void SetUp()
-		{
+    [SetUp]
+    public void SetUp()
+    {
             TestSuite suite = new TestSuite(typeof(DummySuite));
             suite.Properties.Set(PropertyNames.Description, "Suite description");
             suite.Properties.Add(PropertyNames.Category, "Fast");
@@ -55,7 +55,7 @@ namespace NUnit.Framework.Internal
             test.Properties.Set(PropertyNames.Description, "Test description");
             test.Properties.Add(PropertyNames.Category, "Dubious");
             test.Properties.Set("Priority", "low");
-			testResult = test.MakeTestResult();
+      testResult = test.MakeTestResult();
 
             SimulateTestRun();
         }

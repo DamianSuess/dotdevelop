@@ -33,51 +33,51 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Convert do...while to while. For instance, { do x++; while (Foo(x)); } becomes { while(Foo(x)) x++; }.
-	/// Note that this action will often change the semantics of the code.
-	/// </summary>
-	[ContextAction("Convert 'Equals' to '=='", Description = "Converts 'Equals' call to '=='")]
-	public class ConvertEqualsToEqualityOperatorAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var node = context.GetNode<InvocationExpression>();
-			if (node == null)
-				yield break;
-			if ((node.Target is IdentifierExpression) && !node.Target.IsInside(context.Location))
-				yield break;
-			var memberRefExpr = node.Target as MemberReferenceExpression;
-			if ((memberRefExpr != null) && !memberRefExpr.MemberNameToken.IsInside(context.Location))
-				yield break;
-			var rr = context.Resolve(node) as CSharpInvocationResolveResult;
-			if (rr == null || rr.IsError || rr.Member.Name != "Equals" || !rr.Member.DeclaringType.IsKnownType(KnownTypeCode.Object))
-				yield break;
-			Expression expr = node;
-			bool useEquality = true;
-			var uOp = node.Parent as UnaryOperatorExpression;
-			if (uOp != null && uOp.Operator == UnaryOperatorType.Not) {
-				expr = uOp;
-				useEquality = false;
-			}
-			if (node.Arguments.Count != 2 && (memberRefExpr == null || node.Arguments.Count != 1))
-				yield break;
-			yield return new CodeAction(
-				useEquality ? context.TranslateString("Use '=='") : context.TranslateString("Use '!='"),
-				script => {
-					script.Replace(
-						expr,
-						new BinaryOperatorExpression(
-							node.Arguments.Count == 1 ? memberRefExpr.Target.Clone() : node.Arguments.First().Clone(),
-							useEquality ? BinaryOperatorType.Equality :  BinaryOperatorType.InEquality,
-							node.Arguments.Last().Clone()
-						)
-					);
-				}, 
-				node.Target
-			);
+  /// <summary>
+  /// Convert do...while to while. For instance, { do x++; while (Foo(x)); } becomes { while(Foo(x)) x++; }.
+  /// Note that this action will often change the semantics of the code.
+  /// </summary>
+  [ContextAction("Convert 'Equals' to '=='", Description = "Converts 'Equals' call to '=='")]
+  public class ConvertEqualsToEqualityOperatorAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var node = context.GetNode<InvocationExpression>();
+      if (node == null)
+        yield break;
+      if ((node.Target is IdentifierExpression) && !node.Target.IsInside(context.Location))
+        yield break;
+      var memberRefExpr = node.Target as MemberReferenceExpression;
+      if ((memberRefExpr != null) && !memberRefExpr.MemberNameToken.IsInside(context.Location))
+        yield break;
+      var rr = context.Resolve(node) as CSharpInvocationResolveResult;
+      if (rr == null || rr.IsError || rr.Member.Name != "Equals" || !rr.Member.DeclaringType.IsKnownType(KnownTypeCode.Object))
+        yield break;
+      Expression expr = node;
+      bool useEquality = true;
+      var uOp = node.Parent as UnaryOperatorExpression;
+      if (uOp != null && uOp.Operator == UnaryOperatorType.Not) {
+        expr = uOp;
+        useEquality = false;
+      }
+      if (node.Arguments.Count != 2 && (memberRefExpr == null || node.Arguments.Count != 1))
+        yield break;
+      yield return new CodeAction(
+        useEquality ? context.TranslateString("Use '=='") : context.TranslateString("Use '!='"),
+        script => {
+          script.Replace(
+            expr,
+            new BinaryOperatorExpression(
+              node.Arguments.Count == 1 ? memberRefExpr.Target.Clone() : node.Arguments.First().Clone(),
+              useEquality ? BinaryOperatorType.Equality :  BinaryOperatorType.InEquality,
+              node.Arguments.Last().Clone()
+            )
+          );
+        }, 
+        node.Target
+      );
 
-		}
-	}
+    }
+  }
 }
 

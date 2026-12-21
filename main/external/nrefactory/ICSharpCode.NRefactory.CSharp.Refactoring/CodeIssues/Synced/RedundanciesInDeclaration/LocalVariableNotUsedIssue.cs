@@ -31,81 +31,81 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Unused local variable",
-		Description = "Local variable is never used.",
-		Category = IssueCategories.RedundanciesInDeclarations,
-		Severity = Severity.Warning,
-		PragmaWarning = 163,
-		AnalysisDisableKeyword = "UnusedVariable.Compiler")]
-	public class LocalVariableNotUsedIssue : GatherVisitorCodeIssueProvider
-	{
+  [IssueDescription("Unused local variable",
+    Description = "Local variable is never used.",
+    Category = IssueCategories.RedundanciesInDeclarations,
+    Severity = Severity.Warning,
+    PragmaWarning = 163,
+    AnalysisDisableKeyword = "UnusedVariable.Compiler")]
+  public class LocalVariableNotUsedIssue : GatherVisitorCodeIssueProvider
+  {
 
-		#region ICodeIssueProvider implementation
+    #region ICodeIssueProvider implementation
 
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		#endregion
+    #endregion
 
-		class GatherVisitor : GatherVisitorBase<LocalVariableNotUsedIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<LocalVariableNotUsedIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitVariableInitializer(VariableInitializer variableInitializer)
-			{
-				base.VisitVariableInitializer(variableInitializer);
+      public override void VisitVariableInitializer(VariableInitializer variableInitializer)
+      {
+        base.VisitVariableInitializer(variableInitializer);
 
-				// check if variable is assigned
-				if (!variableInitializer.Initializer.IsNull)
-					return;
-				var decl = variableInitializer.Parent as VariableDeclarationStatement;
-				if (decl == null)
-					return;
+        // check if variable is assigned
+        if (!variableInitializer.Initializer.IsNull)
+          return;
+        var decl = variableInitializer.Parent as VariableDeclarationStatement;
+        if (decl == null)
+          return;
 
-				var resolveResult = ctx.Resolve(variableInitializer) as LocalResolveResult;
-				if (resolveResult == null)
-					return;
+        var resolveResult = ctx.Resolve(variableInitializer) as LocalResolveResult;
+        if (resolveResult == null)
+          return;
 
-				if (IsUsed(decl.Parent, resolveResult.Variable, variableInitializer))
-					return;
+        if (IsUsed(decl.Parent, resolveResult.Variable, variableInitializer))
+          return;
 
-				AddIssue(new CodeIssue(variableInitializer.NameToken, 
-					string.Format(ctx.TranslateString("Local variable '{0}' is never used"), resolveResult.Variable.Name), ctx.TranslateString("Remove unused local variable"),
-					script => {
-						if (decl.Variables.Count == 1) {
-							script.Remove(decl);
-						} else {
-							var newDeclaration = (VariableDeclarationStatement)decl.Clone();
-							newDeclaration.Variables.Remove(
-								newDeclaration.Variables.FirstOrNullObject(v => v.Name == variableInitializer.Name));
-							script.Replace(decl, newDeclaration);
-						}
-					}) { IssueMarker = IssueMarker.GrayOut });
-			}
+        AddIssue(new CodeIssue(variableInitializer.NameToken, 
+          string.Format(ctx.TranslateString("Local variable '{0}' is never used"), resolveResult.Variable.Name), ctx.TranslateString("Remove unused local variable"),
+          script => {
+            if (decl.Variables.Count == 1) {
+              script.Remove(decl);
+            } else {
+              var newDeclaration = (VariableDeclarationStatement)decl.Clone();
+              newDeclaration.Variables.Remove(
+                newDeclaration.Variables.FirstOrNullObject(v => v.Name == variableInitializer.Name));
+              script.Replace(decl, newDeclaration);
+            }
+          }) { IssueMarker = IssueMarker.GrayOut });
+      }
 
-			public override void VisitForeachStatement(ForeachStatement foreachStatement)
-			{
-				base.VisitForeachStatement(foreachStatement);
+      public override void VisitForeachStatement(ForeachStatement foreachStatement)
+      {
+        base.VisitForeachStatement(foreachStatement);
 
-				var resolveResult = ctx.Resolve(foreachStatement.VariableNameToken) as LocalResolveResult;
-				if (resolveResult == null)
-					return;
+        var resolveResult = ctx.Resolve(foreachStatement.VariableNameToken) as LocalResolveResult;
+        if (resolveResult == null)
+          return;
 
-				if (IsUsed(foreachStatement, resolveResult.Variable, foreachStatement.VariableNameToken))
-					return;
+        if (IsUsed(foreachStatement, resolveResult.Variable, foreachStatement.VariableNameToken))
+          return;
 
-				AddIssue(new CodeIssue(foreachStatement.VariableNameToken, ctx.TranslateString("Local variable is never used")));
-			}
+        AddIssue(new CodeIssue(foreachStatement.VariableNameToken, ctx.TranslateString("Local variable is never used")));
+      }
 
-			bool IsUsed(AstNode rootNode, IVariable variable, AstNode variableNode)
-			{
-				return ctx.FindReferences(rootNode, variable).Any(result => result.Node != variableNode);
-			}
-		}
-	}
+      bool IsUsed(AstNode rootNode, IVariable variable, AstNode variableNode)
+      {
+        return ctx.FindReferences(rootNode, variable).Any(result => result.Node != variableNode);
+      }
+    }
+  }
 }

@@ -31,63 +31,63 @@ using Microsoft.Win32;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// Enumeration identifying a common language
-	/// runtime implementation.
-	/// </summary>
-	public enum RuntimeType
-	{
+  /// <summary>
+  /// Enumeration identifying a common language
+  /// runtime implementation.
+  /// </summary>
+  public enum RuntimeType
+  {
         /// <summary>Any supported runtime framework</summary>
         Any,
-		/// <summary>Microsoft .NET Framework</summary>
-		Net,
-		/// <summary>Microsoft .NET Compact Framework</summary>
-		NetCF,
-		/// <summary>Microsoft Shared Source CLI</summary>
-		SSCLI,
-		/// <summary>Mono</summary>
-		Mono,
+    /// <summary>Microsoft .NET Framework</summary>
+    Net,
+    /// <summary>Microsoft .NET Compact Framework</summary>
+    NetCF,
+    /// <summary>Microsoft Shared Source CLI</summary>
+    SSCLI,
+    /// <summary>Mono</summary>
+    Mono,
         /// <summary>Silverlight</summary>
         Silverlight,
         /// <summary>MonoTouch</summary>
         MonoTouch
-	}
+  }
 
-	/// <summary>
-	/// RuntimeFramework represents a particular version
-	/// of a common language runtime implementation.
-	/// </summary>
+  /// <summary>
+  /// RuntimeFramework represents a particular version
+  /// of a common language runtime implementation.
+  /// </summary>
     [Serializable]
-	public sealed class RuntimeFramework
+  public sealed class RuntimeFramework
     {
         #region Static and Instance Fields
-		
+    
         /// <summary>
         /// DefaultVersion is an empty Version, used to indicate that
         /// NUnit should select the CLR version to use for the test.
         /// </summary>
         public static readonly Version DefaultVersion = new Version(0,0);
 
-		private static RuntimeFramework currentFramework;
+    private static RuntimeFramework currentFramework;
 
         private RuntimeType runtime;
-		private Version frameworkVersion;
-		private Version clrVersion;
-		private string displayName;
+    private Version frameworkVersion;
+    private Version clrVersion;
+    private string displayName;
         #endregion
-		
-		#region Constructor
-		
+    
+    #region Constructor
+    
         /// <summary>
-		/// Construct from a runtime type and version. If the version has
+    /// Construct from a runtime type and version. If the version has
         /// two parts, it is taken as a framework version. If it has three
         /// or more, it is taken as a CLR version. In either case, the other
         /// version is deduced based on the runtime type and provided version.
-		/// </summary>
-		/// <param name="runtime">The runtime type of the framework</param>
-		/// <param name="version">The version of the framework</param>
-		public RuntimeFramework( RuntimeType runtime, Version version)
-		{
+    /// </summary>
+    /// <param name="runtime">The runtime type of the framework</param>
+    /// <param name="version">The version of the framework</param>
+    public RuntimeFramework( RuntimeType runtime, Version version)
+    {
             this.runtime = runtime;
 
             this.frameworkVersion = runtime == RuntimeType.Mono && version.Major == 1
@@ -131,7 +131,7 @@ namespace NUnit.Framework.Internal
             }
         }
 
-		#endregion
+    #endregion
 
         #region Properties
         /// <summary>
@@ -152,8 +152,8 @@ namespace NUnit.Framework.Internal
                     Type monoRuntimeType = Type.GetType("Mono.Runtime", false);
                     Type monoTouchType = Type.GetType("MonoTouch.UIKit.UIApplicationDelegate, monotouch");
                     bool isMonoTouch = monoTouchType != null;
-					bool isMono = monoRuntimeType != null;
-					
+          bool isMono = monoRuntimeType != null;
+          
                     RuntimeType runtime = isMonoTouch
                         ? RuntimeType.MonoTouch
                         : isMono
@@ -166,20 +166,20 @@ namespace NUnit.Framework.Internal
                     int minor = Environment.Version.Minor;
 
                     if (isMono)
-					{
-						switch (major)
-						{
-						case 1:
-                        	minor = 0;
-							break;
-						case 2:
-							major = 3;
-							minor = 5;
-							break;
-						}
-					}
-					else /* It's windows */
-					if (major == 2)
+          {
+            switch (major)
+            {
+            case 1:
+                          minor = 0;
+              break;
+            case 2:
+              major = 3;
+              minor = 5;
+              break;
+            }
+          }
+          else /* It's windows */
+          if (major == 2)
                     {
 #if !XAMMAC
                         RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\.NETFramework");
@@ -262,7 +262,7 @@ namespace NUnit.Framework.Internal
         }
 
 #if !NUNITLITE
-		private static RuntimeFramework[] availableFrameworks;
+    private static RuntimeFramework[] availableFrameworks;
 
         /// <summary>
         /// Gets an array of all available frameworks
@@ -380,8 +380,8 @@ namespace NUnit.Framework.Internal
         /// Overridden to return the short name of the framework
         /// </summary>
         /// <returns></returns>
-		public override string ToString()
-		{
+    public override string ToString()
+    {
             if (this.AllowAnyVersion)
             {
                 return runtime.ToString().ToLower();
@@ -394,7 +394,7 @@ namespace NUnit.Framework.Internal
                 else
                     return runtime.ToString().ToLower() + "-" + vstring;
             }
-		}
+    }
 
         /// <summary>
         /// Returns true if the current framework matches the
@@ -425,8 +425,8 @@ namespace NUnit.Framework.Internal
         }
 
         #endregion
-		
-		#region Helper Methods
+    
+    #region Helper Methods
 
         private static bool IsRuntimeTypeName(string name)
         {
@@ -579,6 +579,6 @@ namespace NUnit.Framework.Internal
         }
 #endif
 
-		#endregion
+    #endregion
     }
 }

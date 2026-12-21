@@ -26,43 +26,43 @@
 using System;
 namespace MonoDevelop.Components
 {
-	public class XwtControl: AbstractXwtControl
-	{
-		readonly Xwt.Widget widget;
+  public class XwtControl: AbstractXwtControl
+  {
+    readonly Xwt.Widget widget;
 
-		public override Xwt.Widget Widget {
-			get { return widget; }
-		}
+    public override Xwt.Widget Widget {
+      get { return widget; }
+    }
 
-		public XwtControl (Xwt.Widget widget)
-		{
-			this.widget = widget;
-		}
+    public XwtControl (Xwt.Widget widget)
+    {
+      this.widget = widget;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      base.Dispose (disposing);
+    }
+  }
 
-	public abstract class AbstractXwtControl : Control
-	{
-		protected override object CreateNativeWidget<T> ()
-		{
-			// Use the widgets toolkit to get the native widget prepared for embedding.
-			// Using Widget.Surface.NativeWidget directly may cause sizing issues when embedded
-			// into a different toolkit.
-			return Widget.Surface.ToolkitEngine.GetNativeWidget (Widget);
-		}
+  public abstract class AbstractXwtControl : Control
+  {
+    protected override object CreateNativeWidget<T> ()
+    {
+      // Use the widgets toolkit to get the native widget prepared for embedding.
+      // Using Widget.Surface.NativeWidget directly may cause sizing issues when embedded
+      // into a different toolkit.
+      return Widget.Surface.ToolkitEngine.GetNativeWidget (Widget);
+    }
 
-		public abstract Xwt.Widget Widget {
-			get;
-		}
+    public abstract Xwt.Widget Widget {
+      get;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      base.Dispose (disposing);
+    }
+  }
 }
 

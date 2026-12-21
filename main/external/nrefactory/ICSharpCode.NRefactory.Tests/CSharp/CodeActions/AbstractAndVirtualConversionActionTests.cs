@@ -29,14 +29,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class AbstractAndVirtualConversionActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void VirtualToNonVirtualTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"class Test
+  [TestFixture]
+  public class AbstractAndVirtualConversionActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void VirtualToNonVirtualTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"class Test
 {
 	public $virtual void Foo ()
 	{
@@ -47,13 +47,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void VirtualToAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class Test
+    [Test]
+    public void VirtualToAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class Test
 {
 	public $virtual void Foo ()
 	{
@@ -62,14 +62,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
 	public abstract void Foo ();
 }");
-		}
+    }
 
 
-		[Test]
-		public void VirtualIndexerToAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class MainClass
+    [Test]
+    public void VirtualIndexerToAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class MainClass
 {
 	public virtual int $this [int i] {
 		get {
@@ -82,14 +82,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		get;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void NonVirtualStaticToVirtualTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"class Test
+    [Test]
+    public void NonVirtualStaticToVirtualTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"class Test
 {
 	public static void $Foo ()
 	{
@@ -100,14 +100,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	{
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void NonVirtualToVirtualTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"class Test
+    [Test]
+    public void NonVirtualToVirtualTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"class Test
 {
 	public void $Foo ()
 	{
@@ -118,26 +118,26 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void InvalidPrivateImplementationTypeTest()
-		{
-			TestWrongContext<AbstractAndVirtualConversionAction>(
-				@"using System;
+    [Test]
+    public void InvalidPrivateImplementationTypeTest()
+    {
+      TestWrongContext<AbstractAndVirtualConversionAction>(
+        @"using System;
 class Test : IDisposable
 {
 	void IDisposable.$Dispose ()
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AbstractToNonAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class Test
+    [Test]
+    public void AbstractToNonAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class Test
 {
 	public $abstract void Foo ();
 }", @"abstract class Test
@@ -147,13 +147,13 @@ class Test : IDisposable
 		throw new System.NotImplementedException ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AbstractToVirtualTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class Test
+    [Test]
+    public void AbstractToVirtualTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class Test
 {
 	public $abstract void Foo ();
 }", @"abstract class Test
@@ -163,13 +163,13 @@ class Test : IDisposable
 		throw new System.NotImplementedException ();
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void AbstractPropertyToNonAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class Test
+    [Test]
+    public void AbstractPropertyToNonAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class Test
 {
 	public abstract int $Foo {
 		get;
@@ -186,13 +186,13 @@ class Test : IDisposable
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AbstractEventToNonAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"using System;
+    [Test]
+    public void AbstractEventToNonAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"using System;
 abstract class Test
 {
 	public abstract event EventHandler $Foo;
@@ -201,13 +201,13 @@ abstract class Test
 {
 	public event EventHandler Foo;
 }");
-		}
+    }
 
-		[Test]
-		public void NonAbstractToAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class Test
+    [Test]
+    public void NonAbstractToAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class Test
 {
 	public void $Foo ()
 	{
@@ -217,13 +217,13 @@ abstract class Test
 {
 	public abstract void Foo ();
 }");
-		}
+    }
 
-		[Test]
-		public void NonAbstractEventToAbstractTest()
-		{
-			Test<AbstractAndVirtualConversionAction>(
-				@"abstract class Test
+    [Test]
+    public void NonAbstractEventToAbstractTest()
+    {
+      Test<AbstractAndVirtualConversionAction>(
+        @"abstract class Test
 {
 	public event EventHandler $Foo  {
 		add {
@@ -237,14 +237,14 @@ abstract class Test
 {
 	public abstract event EventHandler Foo;
 }");
-		}
+    }
 
 
-		[Test]
-		public void InvalidLocalContext()
-		{
-			TestWrongContext<AbstractAndVirtualConversionAction>(
-				@"using System;
+    [Test]
+    public void InvalidLocalContext()
+    {
+      TestWrongContext<AbstractAndVirtualConversionAction>(
+        @"using System;
 class Test
 {
 	public static void Main (string[] args)
@@ -252,27 +252,27 @@ class Test
 		int $fooBar = 1;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void InvalidOverrideTest()
-		{
-			TestWrongContext<AbstractAndVirtualConversionAction>(
-				@"using System;
+    [Test]
+    public void InvalidOverrideTest()
+    {
+      TestWrongContext<AbstractAndVirtualConversionAction>(
+        @"using System;
 class Test
 {
 	public override string $ToString()
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void InvalidMethodTest()
-		{
-			var actions = GetActions<AbstractAndVirtualConversionAction>(
-				@"using System;
+    [Test]
+    public void InvalidMethodTest()
+    {
+      var actions = GetActions<AbstractAndVirtualConversionAction>(
+        @"using System;
 abstract class Test
 {
 	public virtual string $ToString()
@@ -280,10 +280,10 @@ abstract class Test
 		Console.WriteLine (""Hello World"");
 	}
 }");
-			// only virtual -> non virtual should be provided - no abstract conversion
-			Assert.AreEqual(1, actions.Count); 
-		}
+      // only virtual -> non virtual should be provided - no abstract conversion
+      Assert.AreEqual(1, actions.Count); 
+    }
 
-	}
+  }
 }
 

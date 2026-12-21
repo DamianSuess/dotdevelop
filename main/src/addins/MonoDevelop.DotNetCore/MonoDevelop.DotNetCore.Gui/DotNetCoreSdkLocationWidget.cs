@@ -34,136 +34,136 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.DotNetCore.Gui
 {
-	partial class DotNetCoreSdkLocationWidget
-	{
-		DotNetCoreSdkLocationPanel panel;
+  partial class DotNetCoreSdkLocationWidget
+  {
+    DotNetCoreSdkLocationPanel panel;
 
-		public DotNetCoreSdkLocationWidget (DotNetCoreSdkLocationPanel panel)
-		{
-			this.panel = panel;
+    public DotNetCoreSdkLocationWidget (DotNetCoreSdkLocationPanel panel)
+    {
+      this.panel = panel;
 
-			Build ();
+      Build ();
 
-			string location = panel.LoadSdkLocationSetting ();
-			locationFileSelector.FileName = location ?? string.Empty;
+      string location = panel.LoadSdkLocationSetting ();
+      locationFileSelector.FileName = location ?? string.Empty;
 
-			locationFileSelector.FileChanged += LocationChanged;
+      locationFileSelector.FileChanged += LocationChanged;
 
-			LocationChanged (null, null);
-		}
+      LocationChanged (null, null);
+    }
 
-		void LocationChanged (object sender, EventArgs e)
-		{
-			Validate ();
-			UpdateFileSelectorDirectory ();
-		}
+    void LocationChanged (object sender, EventArgs e)
+    {
+      Validate ();
+      UpdateFileSelectorDirectory ();
+    }
 
-		void Validate ()
-		{
-			FilePath location = CleanPath (locationFileSelector.FileName);
-			panel.ValidateSdkLocation (location);
+    void Validate ()
+    {
+      FilePath location = CleanPath (locationFileSelector.FileName);
+      panel.ValidateSdkLocation (location);
 
-			ShowDotNetCoreInformation ();
-		}
+      ShowDotNetCoreInformation ();
+    }
 
-		void UpdateFileSelectorDirectory ()
-		{
-			FilePath location = CleanPath (locationFileSelector.FileName);
-			if (location.IsNull) {
-				locationFileSelector.CurrentFolder = null;
-			} else {
-				locationFileSelector.CurrentFolder = location.ParentDirectory;
-			}
-		}
+    void UpdateFileSelectorDirectory ()
+    {
+      FilePath location = CleanPath (locationFileSelector.FileName);
+      if (location.IsNull) {
+        locationFileSelector.CurrentFolder = null;
+      } else {
+        locationFileSelector.CurrentFolder = location.ParentDirectory;
+      }
+    }
 
-		FilePath CleanPath (FilePath path)
-		{
-			if (path.IsNullOrEmpty) {
-				return null;
-			}
+    FilePath CleanPath (FilePath path)
+    {
+      if (path.IsNullOrEmpty) {
+        return null;
+      }
 
-			try {
-				return path.FullPath;
-			} catch {
-				return null;
-			}
-		}
+      try {
+        return path.FullPath;
+      } catch {
+        return null;
+      }
+    }
 
-		public void ApplyChanges ()
-		{
-			panel.SaveSdkLocationSetting (CleanPath (locationFileSelector.FileName));
-		}
+    public void ApplyChanges ()
+    {
+      panel.SaveSdkLocationSetting (CleanPath (locationFileSelector.FileName));
+    }
 
-		void ShowDotNetCoreInformation ()
-		{
-			if (panel.DotNetCorePath?.Exists == true && panel.RuntimeVersions.Any ()) {
-				commandLineFoundLabel.Text = GettextCatalog.GetString ("Found");
-				commandLineFoundIcon.Image = GetIcon (Gtk.Stock.Apply);
-				UpdateCommandLineIconAccessibility (true);
-			} else {
-				commandLineFoundLabel.Text = GettextCatalog.GetString ("Not found");
-				commandLineFoundIcon.Image = GetIcon (Gtk.Stock.Cancel);
-				UpdateCommandLineIconAccessibility (false);
-			}
+    void ShowDotNetCoreInformation ()
+    {
+      if (panel.DotNetCorePath?.Exists == true && panel.RuntimeVersions.Any ()) {
+        commandLineFoundLabel.Text = GettextCatalog.GetString ("Found");
+        commandLineFoundIcon.Image = GetIcon (Gtk.Stock.Apply);
+        UpdateCommandLineIconAccessibility (true);
+      } else {
+        commandLineFoundLabel.Text = GettextCatalog.GetString ("Not found");
+        commandLineFoundIcon.Image = GetIcon (Gtk.Stock.Cancel);
+        UpdateCommandLineIconAccessibility (false);
+      }
 
-			if (panel.SdkPaths.Exist) {
-				ShowSdkInformation (panel.SdkPaths.SdkVersions);
-			} else {
-				ShowNoSdkFound ();
-			}
+      if (panel.SdkPaths.Exist) {
+        ShowSdkInformation (panel.SdkPaths.SdkVersions);
+      } else {
+        ShowNoSdkFound ();
+      }
 
-			if (panel.RuntimeVersions.Any ()) {
-				ShowRuntimes (panel.RuntimeVersions);
-			} else {
-				ShowNoRuntimesFound ();
-			}
-		}
+      if (panel.RuntimeVersions.Any ()) {
+        ShowRuntimes (panel.RuntimeVersions);
+      } else {
+        ShowNoRuntimesFound ();
+      }
+    }
 
-		void ShowSdkInformation (DotNetCoreVersion[] versions)
-		{
-			sdkFoundLabel.Text = GettextCatalog.GetPluralString ("SDK found", "SDKs found", versions.Length);
-			sdkFoundIcon.Image = GetIcon (Gtk.Stock.Apply);
-			UpdateSdkIconAccessibility (true);
+    void ShowSdkInformation (DotNetCoreVersion[] versions)
+    {
+      sdkFoundLabel.Text = GettextCatalog.GetPluralString ("SDK found", "SDKs found", versions.Length);
+      sdkFoundIcon.Image = GetIcon (Gtk.Stock.Apply);
+      UpdateSdkIconAccessibility (true);
 
-			sdkVersionsListBox.Items.Clear ();
+      sdkVersionsListBox.Items.Clear ();
 
-			foreach (var version in versions) {
-				sdkVersionsListBox.Items.Add (version.OriginalString);
-			}
-		}
+      foreach (var version in versions) {
+        sdkVersionsListBox.Items.Add (version.OriginalString);
+      }
+    }
 
-		static Image GetIcon (string name)
-		{
-			return ImageService.GetIcon (name, Gtk.IconSize.Menu);
-		}
+    static Image GetIcon (string name)
+    {
+      return ImageService.GetIcon (name, Gtk.IconSize.Menu);
+    }
 
-		void ShowNoSdkFound ()
-		{
-			sdkFoundLabel.Text = GettextCatalog.GetString ("Not found");
-			sdkFoundIcon.Image = GetIcon (Gtk.Stock.Cancel);
-			sdkVersionsListBox.Items.Clear ();
-			UpdateSdkIconAccessibility (false);
-		}
+    void ShowNoSdkFound ()
+    {
+      sdkFoundLabel.Text = GettextCatalog.GetString ("Not found");
+      sdkFoundIcon.Image = GetIcon (Gtk.Stock.Cancel);
+      sdkVersionsListBox.Items.Clear ();
+      UpdateSdkIconAccessibility (false);
+    }
 
-		void ShowRuntimes (DotNetCoreVersion[] versions)
-		{
-			runtimeFoundLabel.Text = GettextCatalog.GetPluralString ("Runtime found", "Runtimes found", versions.Length);
-			runtimeFoundIcon.Image = GetIcon (Gtk.Stock.Apply);
-			UpdateRuntimeIconAccessibility (true);
+    void ShowRuntimes (DotNetCoreVersion[] versions)
+    {
+      runtimeFoundLabel.Text = GettextCatalog.GetPluralString ("Runtime found", "Runtimes found", versions.Length);
+      runtimeFoundIcon.Image = GetIcon (Gtk.Stock.Apply);
+      UpdateRuntimeIconAccessibility (true);
 
-			runtimeVersionsListBox.Items.Clear ();
+      runtimeVersionsListBox.Items.Clear ();
 
-			foreach (var version in versions) {
-				runtimeVersionsListBox.Items.Add (version.OriginalString);
-			}
-		}
+      foreach (var version in versions) {
+        runtimeVersionsListBox.Items.Add (version.OriginalString);
+      }
+    }
 
-		void ShowNoRuntimesFound ()
-		{
-			runtimeFoundLabel.Text = GettextCatalog.GetString ("Not found");
-			runtimeFoundIcon.Image = GetIcon (Gtk.Stock.Cancel);
-			runtimeVersionsListBox.Items.Clear ();
-			UpdateRuntimeIconAccessibility (false);
-		}
-	}
+    void ShowNoRuntimesFound ()
+    {
+      runtimeFoundLabel.Text = GettextCatalog.GetString ("Not found");
+      runtimeFoundIcon.Image = GetIcon (Gtk.Stock.Cancel);
+      runtimeVersionsListBox.Items.Clear ();
+      UpdateRuntimeIconAccessibility (false);
+    }
+  }
 }

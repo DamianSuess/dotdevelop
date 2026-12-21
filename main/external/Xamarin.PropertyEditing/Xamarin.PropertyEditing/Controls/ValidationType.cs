@@ -2,9 +2,9 @@
 
 namespace Xamarin.PropertyEditing
 {
-	public enum ValidationType
-	{
-		Decimal,
-		Int,
-	}
+  public enum ValidationType
+  {
+    Decimal,
+    Int,
+  }
 }

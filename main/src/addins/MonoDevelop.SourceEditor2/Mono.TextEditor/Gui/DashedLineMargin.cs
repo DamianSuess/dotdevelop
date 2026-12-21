@@ -30,33 +30,33 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	class DashedLineMargin : Margin
-	{
-		MonoTextEditor editor;
-		Cairo.Color color;
-		
-		public override double Width {
-			get {
-				return System.Math.Min (1.0, editor.Options.Zoom);
-			}
-		}
-		
-		public DashedLineMargin (MonoTextEditor editor)
-		{
-			this.editor = editor;
-		}
-		
-		internal protected override void OptionsChanged ()
-		{
-			color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.CollapsedText);
-		}
-		
-		internal protected override void Draw (Cairo.Context cr, Cairo.Rectangle area, DocumentLine lineSegment, int line, double x, double y, double lineHeight)
-		{
-			cr.MoveTo (x + 0.5, y);
-			cr.LineTo (x + 0.5, y + lineHeight);
-			cr.SetSourceColor (color);
-			cr.Stroke ();
-		}
-	}
+  class DashedLineMargin : Margin
+  {
+    MonoTextEditor editor;
+    Cairo.Color color;
+    
+    public override double Width {
+      get {
+        return System.Math.Min (1.0, editor.Options.Zoom);
+      }
+    }
+    
+    public DashedLineMargin (MonoTextEditor editor)
+    {
+      this.editor = editor;
+    }
+    
+    internal protected override void OptionsChanged ()
+    {
+      color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.CollapsedText);
+    }
+    
+    internal protected override void Draw (Cairo.Context cr, Cairo.Rectangle area, DocumentLine lineSegment, int line, double x, double y, double lineHeight)
+    {
+      cr.MoveTo (x + 0.5, y);
+      cr.LineTo (x + 0.5, y + lineHeight);
+      cr.SetSourceColor (color);
+      cr.Stroke ();
+    }
+  }
 }

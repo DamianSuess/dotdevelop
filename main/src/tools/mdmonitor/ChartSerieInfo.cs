@@ -33,97 +33,97 @@ using MonoDevelop.Components;
 
 namespace Mono.Instrumentation.Monitor
 {
-	class ChartSerieInfo
-	{
-		Serie serie;
-		Counter counter;
-		
-		[ItemProperty]
-		public string Name;
-		
-//		[ItemProperty]
-//		public string Color;
-		
-		[ItemProperty (DefaultValue=true)]
-		public bool Visible = true;
-		
-		DateTime lastUpdateTime = DateTime.MinValue;
-		
-		public void Init (Counter counter)
-		{
-			this.counter = counter;
-			Name = counter.Name;
-		}
-		
-		public void CopyFrom (ChartSerieInfo other)
-		{
-			Name = other.Name;
-			Visible = other.Visible;
-			serie = other.serie;
-			counter = other.counter;
-		}
-		
-		public Counter Counter {
-			get {
-				if (counter == null && Name != null)
-					counter = App.Service.GetCounter (Name);
-				return counter;
-			}
-		}
-		
-		public Serie Serie {
-			get {
-				if (serie == null) {
-					serie = new Serie (Name);
-					if (Counter == null)
-						return serie;
-					if (Counter.DisplayMode == CounterDisplayMode.Block) {
-						serie.ExtendBoundingValues = true;
-						serie.InitialValue = 0;
-						serie.DisplayMode = DisplayMode.BlockLine;
-					} else
-						serie.DisplayMode = DisplayMode.Line;
-					serie.Color = GdkColor.ToCairoColor ();
-					foreach (CounterValue val in Counter.GetValues ()) {
-						serie.AddData (val.TimeStamp.Ticks, val.Value);
-						lastUpdateTime = val.TimeStamp;
-					}
-					serie.Visible = Visible;
-				}
-				return serie;
-			}
-		}
-		
-		public bool UpdateCounter ()
-		{
-			if (!Counter.Disposed)
-				return false;
-			serie = null;
-			counter = null;
-			lastUpdateTime = DateTime.MinValue;
-			return true;
-		}
-		
-		public void UpdateSerie ()
-		{
-			if (serie == null || Counter == null)
-				return;
-			foreach (CounterValue val in Counter.GetValuesAfter (lastUpdateTime)) {
-				serie.AddData (val.TimeStamp.Ticks, val.Value);
-				lastUpdateTime = val.TimeStamp;
-			}
-		}
-		
-		public Gdk.Color GdkColor {
-			get {
-				return Counter.GetColor ();
-			}
-		}
-		
-		public Gdk.Pixbuf ColorIcon {
-			get {
-				return Counter.GetIcon ();
-			}
-		}
-	}
+  class ChartSerieInfo
+  {
+    Serie serie;
+    Counter counter;
+    
+    [ItemProperty]
+    public string Name;
+    
+//    [ItemProperty]
+//    public string Color;
+    
+    [ItemProperty (DefaultValue=true)]
+    public bool Visible = true;
+    
+    DateTime lastUpdateTime = DateTime.MinValue;
+    
+    public void Init (Counter counter)
+    {
+      this.counter = counter;
+      Name = counter.Name;
+    }
+    
+    public void CopyFrom (ChartSerieInfo other)
+    {
+      Name = other.Name;
+      Visible = other.Visible;
+      serie = other.serie;
+      counter = other.counter;
+    }
+    
+    public Counter Counter {
+      get {
+        if (counter == null && Name != null)
+          counter = App.Service.GetCounter (Name);
+        return counter;
+      }
+    }
+    
+    public Serie Serie {
+      get {
+        if (serie == null) {
+          serie = new Serie (Name);
+          if (Counter == null)
+            return serie;
+          if (Counter.DisplayMode == CounterDisplayMode.Block) {
+            serie.ExtendBoundingValues = true;
+            serie.InitialValue = 0;
+            serie.DisplayMode = DisplayMode.BlockLine;
+          } else
+            serie.DisplayMode = DisplayMode.Line;
+          serie.Color = GdkColor.ToCairoColor ();
+          foreach (CounterValue val in Counter.GetValues ()) {
+            serie.AddData (val.TimeStamp.Ticks, val.Value);
+            lastUpdateTime = val.TimeStamp;
+          }
+          serie.Visible = Visible;
+        }
+        return serie;
+      }
+    }
+    
+    public bool UpdateCounter ()
+    {
+      if (!Counter.Disposed)
+        return false;
+      serie = null;
+      counter = null;
+      lastUpdateTime = DateTime.MinValue;
+      return true;
+    }
+    
+    public void UpdateSerie ()
+    {
+      if (serie == null || Counter == null)
+        return;
+      foreach (CounterValue val in Counter.GetValuesAfter (lastUpdateTime)) {
+        serie.AddData (val.TimeStamp.Ticks, val.Value);
+        lastUpdateTime = val.TimeStamp;
+      }
+    }
+    
+    public Gdk.Color GdkColor {
+      get {
+        return Counter.GetColor ();
+      }
+    }
+    
+    public Gdk.Pixbuf ColorIcon {
+      get {
+        return Counter.GetIcon ();
+      }
+    }
+  }
 }

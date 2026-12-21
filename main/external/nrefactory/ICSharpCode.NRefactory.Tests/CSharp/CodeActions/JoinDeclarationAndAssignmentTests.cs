@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class JoinDeclarationAndAssignmentTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<JoinDeclarationAndAssignmentAction> (@"
+  [TestFixture]
+  public class JoinDeclarationAndAssignmentTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<JoinDeclarationAndAssignmentAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -51,12 +51,12 @@ class TestClass
 		int a = 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDeclarationList ()
-		{
-			Test<JoinDeclarationAndAssignmentAction> (@"
+    [Test]
+    public void TestDeclarationList ()
+    {
+      Test<JoinDeclarationAndAssignmentAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -73,6 +73,6 @@ class TestClass
 		int b = 1;
 	}
 }");
-		}
-	}
+    }
+  }
 }

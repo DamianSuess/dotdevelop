@@ -30,12 +30,12 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public class SimpleReadonlyDocument_Tests : ReadonlyTextDocumentTestBase
-	{
-		protected override IReadonlyTextDocument CreateReadonlyTextDocument (string text, System.Text.Encoding enc)
-		{
-			return SimpleReadonlyDocument.CreateReadonlyDocumentAsync (new StringTextSource (text, enc)).Result; 
-		}
-	}
+  public class SimpleReadonlyDocument_Tests : ReadonlyTextDocumentTestBase
+  {
+    protected override IReadonlyTextDocument CreateReadonlyTextDocument (string text, System.Text.Encoding enc)
+    {
+      return SimpleReadonlyDocument.CreateReadonlyDocumentAsync (new StringTextSource (text, enc)).Result; 
+    }
+  }
 }
 

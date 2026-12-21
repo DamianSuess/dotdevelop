@@ -27,22 +27,22 @@ using Xwt;
 
 namespace Samples
 {
-	public class Spinners : VBox
-	{
-		public Spinners ()
-		{
-			var button = new Spinner ();
-			button.Animate = true;
+  public class Spinners : VBox
+  {
+    public Spinners ()
+    {
+      var button = new Spinner ();
+      button.Animate = true;
 
-			PackStart (button);
-			PackStart (new Spinner ());
+      PackStart (button);
+      PackStart (new Spinner ());
 
-			PackStart (new Spinner () { MinHeight = 50 });
+      PackStart (new Spinner () { MinHeight = 50 });
 
-			PackStart (new Label ("Click to toggle animation:")); 
-			var clickable = new Spinner () { MinHeight = 30, Animate = true };
-			clickable.ButtonPressed += (sender, e) => clickable.Animate = !clickable.Animate;
-			PackStart (clickable);
-		}
-	}
+      PackStart (new Label ("Click to toggle animation:")); 
+      var clickable = new Spinner () { MinHeight = 30, Animate = true };
+      clickable.ButtonPressed += (sender, e) => clickable.Animate = !clickable.Animate;
+      PackStart (clickable);
+    }
+  }
 }

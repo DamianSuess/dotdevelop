@@ -31,22 +31,22 @@ using MonoDevelop.Ide.Tasks;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description = "Registers a task list view to be shown in the task list pad.")]
-	internal class TaskListViewCodon : ExtensionNode
-	{
-		[NodeAttribute ("_label", "Display name of the view.", Localizable = true)]
-		public string Label { get; private set; }
+  [ExtensionNode (Description = "Registers a task list view to be shown in the task list pad.")]
+  internal class TaskListViewCodon : ExtensionNode
+  {
+    [NodeAttribute ("_label", "Display name of the view.", Localizable = true)]
+    public string Label { get; private set; }
 
-		[NodeAttribute ("class", "Class of the view.")]
-		public string Class { get; private set; }
+    [NodeAttribute ("class", "Class of the view.")]
+    public string Class { get; private set; }
 
-		ITaskListView view;
+    ITaskListView view;
 
-		public ITaskListView View => view ?? (view = CreateView ());
+    public ITaskListView View => view ?? (view = CreateView ());
 
-		protected virtual ITaskListView CreateView ()
-		{
-			return (ITaskListView)Addin.CreateInstance (Class, true);
-		}
-	}
+    protected virtual ITaskListView CreateView ()
+    {
+      return (ITaskListView)Addin.CreateInstance (Class, true);
+    }
+  }
 }

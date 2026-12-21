@@ -29,32 +29,32 @@ using System.Threading;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakeProgressMonitorFactory : IPackageManagementProgressMonitorFactory
-	{
-		public FakeProgressMonitor ProgressMonitor = new FakeProgressMonitor ();
-		public string StatusText;
-		public bool ClearConsole;
+  public class FakeProgressMonitorFactory : IPackageManagementProgressMonitorFactory
+  {
+    public FakeProgressMonitor ProgressMonitor = new FakeProgressMonitor ();
+    public string StatusText;
+    public bool ClearConsole;
 
-		public ProgressMonitor CreateProgressMonitor (string statusText)
-		{
-			return CreateProgressMonitor (statusText, true);
-		}
+    public ProgressMonitor CreateProgressMonitor (string statusText)
+    {
+      return CreateProgressMonitor (statusText, true);
+    }
 
-		public ProgressMonitor CreateProgressMonitor (string statusText, bool clearConsole)
-		{
-			return CreateProgressMonitor (statusText, clearConsole, null);
-		}
+    public ProgressMonitor CreateProgressMonitor (string statusText, bool clearConsole)
+    {
+      return CreateProgressMonitor (statusText, clearConsole, null);
+    }
 
-		public ProgressMonitor CreateProgressMonitor (
-			string statusText,
-			bool clearConsole,
-			CancellationTokenSource cancellationTokenSource)
-		{
-			StatusText = statusText;
-			ClearConsole = clearConsole;
-			ProgressMonitor.SetCancellationTokenSource (cancellationTokenSource);
-			return ProgressMonitor;
-		}
-	}
+    public ProgressMonitor CreateProgressMonitor (
+      string statusText,
+      bool clearConsole,
+      CancellationTokenSource cancellationTokenSource)
+    {
+      StatusText = statusText;
+      ClearConsole = clearConsole;
+      ProgressMonitor.SetCancellationTokenSource (cancellationTokenSource);
+      return ProgressMonitor;
+    }
+  }
 }
 

@@ -29,16 +29,16 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide
 {
-	public class ProjectCreatedEventArgs : EventArgs
-	{
-		public Project Project {
-			get; private set;
-		}
-		
-		public ProjectCreatedEventArgs (Project project)
-		{
-			this.Project = project;
-		}
-	}
+  public class ProjectCreatedEventArgs : EventArgs
+  {
+    public Project Project {
+      get; private set;
+    }
+    
+    public ProjectCreatedEventArgs (Project project)
+    {
+      this.Project = project;
+    }
+  }
 }
 

@@ -32,102 +32,102 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.SourceEditor
 {
-	class LinkMarker : UnderlineTextSegmentMarker, ILinkTextMarker, IActionTextLineMarker
-	{
-		static readonly Gdk.Cursor textLinkCursor = new Gdk.Cursor (Gdk.CursorType.Hand1);
+  class LinkMarker : UnderlineTextSegmentMarker, ILinkTextMarker, IActionTextLineMarker
+  {
+    static readonly Gdk.Cursor textLinkCursor = new Gdk.Cursor (Gdk.CursorType.Hand1);
 
-		Action<LinkRequest> activateLink;
+    Action<LinkRequest> activateLink;
 
-		public bool OnlyShowLinkOnHover {
-			get;
-			set;
-		}
-
-
-		public LinkMarker (int offset, int length, Action<LinkRequest> activateLink) : base (null, new TextSegment (offset, length), TextSegmentMarkerEffect.Underline)
-		{
-			this.Color = SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Link);
-			this.activateLink = activateLink;
-		}
-
-		public event EventHandler<TextMarkerMouseEventArgs> MousePressed;
-		public event EventHandler<TextMarkerMouseEventArgs> MouseHover;
-
-		object ITextSegmentMarker.Tag {
-			get;
-			set;
-		}
-
-		bool IActionTextLineMarker.MousePressed (MonoTextEditor editor, MarginMouseEventArgs args)
-		{
-			MousePressed?.Invoke (this, new TextEventArgsWrapper (args));
-			return false;
-		}
-
-		bool IActionTextLineMarker.MouseReleased (MonoTextEditor editor, MarginMouseEventArgs args)
-		{
-			if ((Platform.IsMac && (args.ModifierState & Gdk.ModifierType.Mod2Mask) == Gdk.ModifierType.Mod2Mask) ||
-			    (!Platform.IsMac && (args.ModifierState & Gdk.ModifierType.ControlMask) == Gdk.ModifierType.ControlMask))
-				activateLink?.Invoke (LinkRequest.RequestNewView);
-			else
-				activateLink?.Invoke (LinkRequest.SameView);
-			
-			return false;
-		}
+    public bool OnlyShowLinkOnHover {
+      get;
+      set;
+    }
 
 
-		void IActionTextLineMarker.MouseHover (MonoTextEditor editor, MarginMouseEventArgs args, TextLineMarkerHoverResult result)
-		{
-			MouseHover?.Invoke (this, new TextEventArgsWrapper (args));
-			result.Cursor = textLinkCursor;
-			if (OnlyShowLinkOnHover && args.LineSegment != null) {
-				editor.GetTextEditorData ().Document.CommitLineUpdate (args.LineSegment);
-				editor.TextViewMargin.HoveredLineChanged += new UpdateOldLine (editor, args.LineSegment).TextViewMargin_HoveredLineChanged;
-			}
-		}
+    public LinkMarker (int offset, int length, Action<LinkRequest> activateLink) : base (null, new TextSegment (offset, length), TextSegmentMarkerEffect.Underline)
+    {
+      this.Color = SyntaxHighlightingService.GetColor (DefaultSourceEditorOptions.Instance.GetEditorTheme (), EditorThemeColors.Link);
+      this.activateLink = activateLink;
+    }
 
-		class UpdateOldLine
-		{
-			MonoTextEditor editor;
-			DocumentLine lineSegment;
+    public event EventHandler<TextMarkerMouseEventArgs> MousePressed;
+    public event EventHandler<TextMarkerMouseEventArgs> MouseHover;
 
-			public UpdateOldLine (MonoTextEditor editor, DocumentLine lineSegment)
-			{
-				this.editor = editor;
-				this.lineSegment = lineSegment;
-			}
+    object ITextSegmentMarker.Tag {
+      get;
+      set;
+    }
 
-			public void TextViewMargin_HoveredLineChanged (object sender, Mono.TextEditor.LineEventArgs e)
-			{
-				editor.GetTextEditorData ().Document.CommitLineUpdate (lineSegment);
-				editor.TextViewMargin.HoveredLineChanged -= TextViewMargin_HoveredLineChanged;
-			}
-		}
+    bool IActionTextLineMarker.MousePressed (MonoTextEditor editor, MarginMouseEventArgs args)
+    {
+      MousePressed?.Invoke (this, new TextEventArgsWrapper (args));
+      return false;
+    }
 
-		public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
-		{
-			if (OnlyShowLinkOnHover) {
-					if (editor.TextViewMargin.MarginCursor != textLinkCursor)
-					return;
-				if (editor.TextViewMargin.HoveredLine == null)
-					return;
-				var hoverOffset = editor.LocationToOffset (editor.TextViewMargin.HoveredLocation);
-				if (!Segment.Contains (hoverOffset)) 
-					return; 
-			}
+    bool IActionTextLineMarker.MouseReleased (MonoTextEditor editor, MarginMouseEventArgs args)
+    {
+      if ((Platform.IsMac && (args.ModifierState & Gdk.ModifierType.Mod2Mask) == Gdk.ModifierType.Mod2Mask) ||
+          (!Platform.IsMac && (args.ModifierState & Gdk.ModifierType.ControlMask) == Gdk.ModifierType.ControlMask))
+        activateLink?.Invoke (LinkRequest.RequestNewView);
+      else
+        activateLink?.Invoke (LinkRequest.SameView);
+      
+      return false;
+    }
 
-			this.Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Link);
 
-			if (!OnlyShowLinkOnHover) {
-				if (editor.TextViewMargin.MarginCursor == textLinkCursor && editor.TextViewMargin.HoveredLine != null) {
-					var hoverOffset = editor.LocationToOffset (editor.TextViewMargin.HoveredLocation);
-					// if (Segment.Contains (hoverOffset))
-					//	this.Color = editorEditorThemle.ActiveLinkColor.Color;
-				}
-			}
+    void IActionTextLineMarker.MouseHover (MonoTextEditor editor, MarginMouseEventArgs args, TextLineMarkerHoverResult result)
+    {
+      MouseHover?.Invoke (this, new TextEventArgsWrapper (args));
+      result.Cursor = textLinkCursor;
+      if (OnlyShowLinkOnHover && args.LineSegment != null) {
+        editor.GetTextEditorData ().Document.CommitLineUpdate (args.LineSegment);
+        editor.TextViewMargin.HoveredLineChanged += new UpdateOldLine (editor, args.LineSegment).TextViewMargin_HoveredLineChanged;
+      }
+    }
 
-			base.Draw (editor, cr, metrics, startOffset, endOffset);
-		}
-	}
+    class UpdateOldLine
+    {
+      MonoTextEditor editor;
+      DocumentLine lineSegment;
+
+      public UpdateOldLine (MonoTextEditor editor, DocumentLine lineSegment)
+      {
+        this.editor = editor;
+        this.lineSegment = lineSegment;
+      }
+
+      public void TextViewMargin_HoveredLineChanged (object sender, Mono.TextEditor.LineEventArgs e)
+      {
+        editor.GetTextEditorData ().Document.CommitLineUpdate (lineSegment);
+        editor.TextViewMargin.HoveredLineChanged -= TextViewMargin_HoveredLineChanged;
+      }
+    }
+
+    public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
+    {
+      if (OnlyShowLinkOnHover) {
+          if (editor.TextViewMargin.MarginCursor != textLinkCursor)
+          return;
+        if (editor.TextViewMargin.HoveredLine == null)
+          return;
+        var hoverOffset = editor.LocationToOffset (editor.TextViewMargin.HoveredLocation);
+        if (!Segment.Contains (hoverOffset)) 
+          return; 
+      }
+
+      this.Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, EditorThemeColors.Link);
+
+      if (!OnlyShowLinkOnHover) {
+        if (editor.TextViewMargin.MarginCursor == textLinkCursor && editor.TextViewMargin.HoveredLine != null) {
+          var hoverOffset = editor.LocationToOffset (editor.TextViewMargin.HoveredLocation);
+          // if (Segment.Contains (hoverOffset))
+          //  this.Color = editorEditorThemle.ActiveLinkColor.Color;
+        }
+      }
+
+      base.Draw (editor, cr, metrics, startOffset, endOffset);
+    }
+  }
 }
 

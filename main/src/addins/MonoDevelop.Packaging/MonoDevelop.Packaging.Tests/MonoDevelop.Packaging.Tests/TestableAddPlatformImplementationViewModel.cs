@@ -27,15 +27,15 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging.Tests
 {
-	class TestableAddPlatformImplementationViewModel : AddPlatformImplementationViewModel
-	{
-		public TestableAddPlatformImplementationViewModel (DotNetProject project)
-			: base (project)
-		{
-		}
+  class TestableAddPlatformImplementationViewModel : AddPlatformImplementationViewModel
+  {
+    public TestableAddPlatformImplementationViewModel (DotNetProject project)
+      : base (project)
+    {
+    }
 
-		protected override void AddNuGetPackages ()
-		{
-		}
-	}
+    protected override void AddNuGetPackages ()
+    {
+    }
+  }
 }

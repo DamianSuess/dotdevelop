@@ -28,12 +28,12 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.VersionControl
 {
-	public class VersionControlInitializer : CommandHandler
-	{
-		protected override void Run ()
-		{
-			VersionControlService.Initialize ();
-		}
-	}
+  public class VersionControlInitializer : CommandHandler
+  {
+    protected override void Run ()
+    {
+      VersionControlService.Initialize ();
+    }
+  }
 }
 

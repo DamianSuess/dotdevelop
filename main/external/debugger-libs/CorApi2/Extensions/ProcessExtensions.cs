@@ -32,83 +32,83 @@ using Microsoft.Win32.SafeHandles;
 
 namespace Microsoft.Samples.Debugging.Extensions
 {
-	// [Xamarin] Output redirection.
-	public class CorTargetOutputEventArgs: EventArgs
-	{
-		public CorTargetOutputEventArgs (string text, bool isStdError)
-		{
-			Text = text;
-			IsStdError = isStdError;
-		}
+  // [Xamarin] Output redirection.
+  public class CorTargetOutputEventArgs: EventArgs
+  {
+    public CorTargetOutputEventArgs (string text, bool isStdError)
+    {
+      Text = text;
+      IsStdError = isStdError;
+    }
 
-		public string Text { get; set; }
+    public string Text { get; set; }
 
-		public bool IsStdError { get; set; }
-	}
+    public bool IsStdError { get; set; }
+  }
 
-	public delegate void CorTargetOutputEventHandler (Object sender, CorTargetOutputEventArgs e);
+  public delegate void CorTargetOutputEventHandler (Object sender, CorTargetOutputEventArgs e);
 
-	public static class CorProcessExtensions
-	{
-		internal static void TrackStdOutput (this CorProcess proc, SafeFileHandle outputPipe, SafeFileHandle errorPipe)
-		{
-			var outputReader = new Thread (delegate () {
-				proc.ReadOutput (outputPipe, false);
-			});
-			outputReader.Name = "Debugger output reader";
-			outputReader.IsBackground = true;
-			outputReader.Start ();
+  public static class CorProcessExtensions
+  {
+    internal static void TrackStdOutput (this CorProcess proc, SafeFileHandle outputPipe, SafeFileHandle errorPipe)
+    {
+      var outputReader = new Thread (delegate () {
+        proc.ReadOutput (outputPipe, false);
+      });
+      outputReader.Name = "Debugger output reader";
+      outputReader.IsBackground = true;
+      outputReader.Start ();
 
-			var errorReader = new Thread (delegate () {
-				proc.ReadOutput (errorPipe, true);
-			});
-			errorReader.Name = "Debugger error reader";
-			errorReader.IsBackground = true;
-			errorReader.Start ();
-		}
+      var errorReader = new Thread (delegate () {
+        proc.ReadOutput (errorPipe, true);
+      });
+      errorReader.Name = "Debugger error reader";
+      errorReader.IsBackground = true;
+      errorReader.Start ();
+    }
 
-		// [Xamarin] Output redirection.
-		static void ReadOutput (this CorProcess proc, SafeFileHandle pipe, bool isStdError)
-		{
-			var buffer = new byte[256];
-			int nBytesRead;
+    // [Xamarin] Output redirection.
+    static void ReadOutput (this CorProcess proc, SafeFileHandle pipe, bool isStdError)
+    {
+      var buffer = new byte[256];
+      int nBytesRead;
 
-			try {
-				while (true) {
-					if (!DebuggerExtensions.ReadFile (pipe, buffer, buffer.Length, out nBytesRead, IntPtr.Zero) || nBytesRead == 0)
-						break; // pipe done - normal exit path.
+      try {
+        while (true) {
+          if (!DebuggerExtensions.ReadFile (pipe, buffer, buffer.Length, out nBytesRead, IntPtr.Zero) || nBytesRead == 0)
+            break; // pipe done - normal exit path.
 
-					string s = System.Text.Encoding.Default.GetString (buffer, 0, nBytesRead);
+          string s = System.Text.Encoding.Default.GetString (buffer, 0, nBytesRead);
                     List<CorTargetOutputEventHandler> list;
                     if (events.TryGetValue(proc, out list))
                         foreach (var del in list)
                             del(proc, new CorTargetOutputEventArgs(s, isStdError));
                 }
-			} catch {
-			}
-		}
+      } catch {
+      }
+    }
 
-		public static void RegisterStdOutput (this CorProcess proc, CorTargetOutputEventHandler handler)
-		{
-			proc.OnProcessExit += delegate {
-				RemoveEventsFor (proc);
-			};
+    public static void RegisterStdOutput (this CorProcess proc, CorTargetOutputEventHandler handler)
+    {
+      proc.OnProcessExit += delegate {
+        RemoveEventsFor (proc);
+      };
 
-			List<CorTargetOutputEventHandler> list;
-			if (!events.TryGetValue (proc, out list))
-				list = new List<CorTargetOutputEventHandler> ();
-			list.Add (handler);
+      List<CorTargetOutputEventHandler> list;
+      if (!events.TryGetValue (proc, out list))
+        list = new List<CorTargetOutputEventHandler> ();
+      list.Add (handler);
 
-			events [proc] = list;
-		}
+      events [proc] = list;
+    }
 
-		static void RemoveEventsFor (CorProcess proc)
-		{
-			events.Remove (proc);
-		}
+    static void RemoveEventsFor (CorProcess proc)
+    {
+      events.Remove (proc);
+    }
 
-		// [Xamarin] Output redirection.
-		static readonly Dictionary<CorProcess, List<CorTargetOutputEventHandler>> events = new Dictionary<CorProcess, List<CorTargetOutputEventHandler>> ();
-	}
+    // [Xamarin] Output redirection.
+    static readonly Dictionary<CorProcess, List<CorTargetOutputEventHandler>> events = new Dictionary<CorProcess, List<CorTargetOutputEventHandler>> ();
+  }
 }
 

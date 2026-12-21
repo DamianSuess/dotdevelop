@@ -29,62 +29,62 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestablePackageCompatibilityRunner : PackageCompatibilityRunner
-	{
-		Action backgroundDispatcher;
+  class TestablePackageCompatibilityRunner : PackageCompatibilityRunner
+  {
+    Action backgroundDispatcher;
 
-		public TestablePackageCompatibilityRunner (
-			IDotNetProject project,
-			IPackageManagementProgressMonitorFactory progressMonitorFactory,
-			IPackageManagementEvents packageManagementEvents)
-			: base (
-				project,
-				progressMonitorFactory,
-				packageManagementEvents)
-		{
-		}
+    public TestablePackageCompatibilityRunner (
+      IDotNetProject project,
+      IPackageManagementProgressMonitorFactory progressMonitorFactory,
+      IPackageManagementEvents packageManagementEvents)
+      : base (
+        project,
+        progressMonitorFactory,
+        packageManagementEvents)
+    {
+    }
 
-		public void ExecuteBackgroundDispatch ()
-		{
-			backgroundDispatcher.Invoke ();
-		}
+    public void ExecuteBackgroundDispatch ()
+    {
+      backgroundDispatcher.Invoke ();
+    }
 
-		protected override void BackgroundDispatch (Action action)
-		{
-			backgroundDispatcher = action;
-		}
+    protected override void BackgroundDispatch (Action action)
+    {
+      backgroundDispatcher = action;
+    }
 
-		protected override PackageManagementEventsMonitor CreateEventMonitor (
-			ProgressMonitor monitor,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			EventsMonitor = new TestablePackageManagementEventsMonitor (monitor, packageManagementEvents, null);
-			return EventsMonitor;
-		}
+    protected override PackageManagementEventsMonitor CreateEventMonitor (
+      ProgressMonitor monitor,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      EventsMonitor = new TestablePackageManagementEventsMonitor (monitor, packageManagementEvents, null);
+      return EventsMonitor;
+    }
 
-		public TestablePackageManagementEventsMonitor EventsMonitor;
+    public TestablePackageManagementEventsMonitor EventsMonitor;
 
-		protected override ProgressMonitorStatusMessage CreateCheckingPackageCompatibilityMessage ()
-		{
-			ProgressStatusMessage = new ProgressMonitorStatusMessage ("Status", "Success", "Error", "Warning");
-			return ProgressStatusMessage;
-		}
+    protected override ProgressMonitorStatusMessage CreateCheckingPackageCompatibilityMessage ()
+    {
+      ProgressStatusMessage = new ProgressMonitorStatusMessage ("Status", "Success", "Error", "Warning");
+      return ProgressStatusMessage;
+    }
 
-		public ProgressMonitorStatusMessage ProgressStatusMessage;
+    public ProgressMonitorStatusMessage ProgressStatusMessage;
 
-		public TestablePackageCompatibilityChecker PackageCompatibilityChecker = new TestablePackageCompatibilityChecker ();
+    public TestablePackageCompatibilityChecker PackageCompatibilityChecker = new TestablePackageCompatibilityChecker ();
 
-		protected override PackageCompatibilityChecker CreatePackageCompatibilityChecker ()
-		{
-			return PackageCompatibilityChecker;
-		}
+    protected override PackageCompatibilityChecker CreatePackageCompatibilityChecker ()
+    {
+      return PackageCompatibilityChecker;
+    }
 
-		public bool PackageConsoleIsShown;
+    public bool PackageConsoleIsShown;
 
-		protected override void ShowPackageConsole (ProgressMonitor progressMonitor)
-		{
-			PackageConsoleIsShown = true;
-		}
-	}
+    protected override void ShowPackageConsole (ProgressMonitor progressMonitor)
+    {
+      PackageConsoleIsShown = true;
+    }
+  }
 }
 

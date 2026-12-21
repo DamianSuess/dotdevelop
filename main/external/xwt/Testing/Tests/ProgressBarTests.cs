@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class ProgressBarTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ProgressBar ();
-		}
-	}
+  public class ProgressBarTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ProgressBar ();
+    }
+  }
 }
 

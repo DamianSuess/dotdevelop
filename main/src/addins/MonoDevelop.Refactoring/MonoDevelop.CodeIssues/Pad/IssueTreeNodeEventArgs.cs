@@ -27,17 +27,17 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class IssueTreeNodeEventArgs: EventArgs
-	{
-		public IssueTreeNodeEventArgs (IIssueTreeNode parent, IIssueTreeNode child)
-		{
-			Parent = parent;
-			Child = child;
-		}
-		
-		public IIssueTreeNode Parent { get; private set; }
-		
-		public IIssueTreeNode Child { get; private set; }
-	}
+  public class IssueTreeNodeEventArgs: EventArgs
+  {
+    public IssueTreeNodeEventArgs (IIssueTreeNode parent, IIssueTreeNode child)
+    {
+      Parent = parent;
+      Child = child;
+    }
+    
+    public IIssueTreeNode Parent { get; private set; }
+    
+    public IIssueTreeNode Child { get; private set; }
+  }
 }
 

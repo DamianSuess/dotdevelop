@@ -30,20 +30,20 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public interface ICollectionHandler
-	{
-		Type GetItemType ();
-		
-		bool CanCreateInstance { get; }
-		object CreateCollection (out object position, int size);
-		void ResetCollection (object collection, out object position, int size);
-		void AddItem (ref object collection, ref object position, object item);
-		void SetItem (object collection, object position, object item);
-		void FinishCreation (ref object collection, object position);
-		
-		bool IsEmpty (object collection);
-		object GetInitialPosition (object collection);
-		bool MoveNextItem (object collection, ref object position);
-		object GetCurrentItem (object collection, object position);
-	}
+  public interface ICollectionHandler
+  {
+    Type GetItemType ();
+    
+    bool CanCreateInstance { get; }
+    object CreateCollection (out object position, int size);
+    void ResetCollection (object collection, out object position, int size);
+    void AddItem (ref object collection, ref object position, object item);
+    void SetItem (object collection, object position, object item);
+    void FinishCreation (ref object collection, object position);
+    
+    bool IsEmpty (object collection);
+    object GetInitialPosition (object collection);
+    bool MoveNextItem (object collection, ref object position);
+    object GetCurrentItem (object collection, object position);
+  }
 }

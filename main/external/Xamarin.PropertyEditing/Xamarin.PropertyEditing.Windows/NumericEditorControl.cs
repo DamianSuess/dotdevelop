@@ -1,7 +1,7 @@
 ﻿namespace Xamarin.PropertyEditing.Windows
 {
-	public class NumericEditorControl
-		: PropertyEditorControl
-	{
-	}
+  public class NumericEditorControl
+    : PropertyEditorControl
+  {
+  }
 }

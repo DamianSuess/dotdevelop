@@ -8,18 +8,18 @@
              mc:Ignorable="d"
              Background="Transparent" BorderBrush="Transparent">
     <Button Click="OnClick" FocusVisualStyle="{x:Null}" UseLayoutRounding="True" Focusable="{Binding Focusable}"
-			Background="{Binding Background}" BorderBrush="{Binding BorderBrush}" Width="24" Height="24">
+      Background="{Binding Background}" BorderBrush="{Binding BorderBrush}" Width="24" Height="24">
         <Button.Template>
             <ControlTemplate TargetType="Button">
                 <Border UseLayoutRounding="True"
-		            BorderThickness="{TemplateBinding BorderThickness}"
-		            Background="{TemplateBinding Background}"
-		            BorderBrush="{TemplateBinding BorderBrush}">
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}">
                     <ContentPresenter />
                 </Border>
             </ControlTemplate>
         </Button.Template>
         <platform:ImageBox x:Name="RunIcon" UseLayoutRounding="True"
-    		MouseLeftButtonDown="OnMouseLeftButtonDown" Width="24" Height="24" Margin="-1" />
+        MouseLeftButtonDown="OnMouseLeftButtonDown" Width="24" Height="24" Margin="-1" />
     </Button>
 </UserControl>

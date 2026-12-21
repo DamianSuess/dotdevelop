@@ -5,10 +5,10 @@ using Xamarin.PropertyEditing.Tests.MockPropertyInfo;
 
 namespace Xamarin.PropertyEditing.Windows.Standalone
 {
-	public class MockedSampleControlButton : MockedControlButton<MockSampleControl>
-	{
-		public MockedSampleControlButton () : base (new MockSampleControl ())
-		{
-		}
-	}
+  public class MockedSampleControlButton : MockedControlButton<MockSampleControl>
+  {
+    public MockedSampleControlButton () : base (new MockSampleControl ())
+    {
+    }
+  }
 }

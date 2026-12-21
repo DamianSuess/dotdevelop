@@ -31,13 +31,13 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging.Tests
 {
-	class TestableCrossPlatformLibraryTemplateWizard : CrossPlatformLibraryTemplateWizard
-	{
-		protected override void SaveAsync (IEnumerable<SolutionItem> projects)
-		{
-			foreach (var project in projects) {
-				project.SaveAsync (new ProgressMonitor ());
-			}
-		}
-	}
+  class TestableCrossPlatformLibraryTemplateWizard : CrossPlatformLibraryTemplateWizard
+  {
+    protected override void SaveAsync (IEnumerable<SolutionItem> projects)
+    {
+      foreach (var project in projects) {
+        project.SaveAsync (new ProgressMonitor ());
+      }
+    }
+  }
 }

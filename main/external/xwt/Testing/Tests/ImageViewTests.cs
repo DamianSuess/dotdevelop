@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class ImageViewTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ImageView (StockIcons.Warning.WithSize (IconSize.Small));
-		}
-	}
+  public class ImageViewTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ImageView (StockIcons.Warning.WithSize (IconSize.Small));
+    }
+  }
 }
 

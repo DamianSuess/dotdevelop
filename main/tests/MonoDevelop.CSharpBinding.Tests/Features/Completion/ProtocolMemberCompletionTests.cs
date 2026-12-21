@@ -34,10 +34,10 @@ using System.Linq;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class ProtocolMemberCompletionTests : AbstractCSharpCompletionProviderTests
-	{
-		static readonly string Header = @"
+  [TestFixture]
+  class ProtocolMemberCompletionTests : AbstractCSharpCompletionProviderTests
+  {
+    static readonly string Header = @"
 using System;
 using Foundation;
 
@@ -55,16 +55,16 @@ public class ProtocolAttribute : Attribute
 }
 }";
 
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new ProtocolMemberCompletionProvider ();
-		}
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new ProtocolMemberCompletionProvider ();
+    }
 
 
-		[Test]
-		public void TestSimple ()
-		{
-			VerifyItemsExist (Header + @"
+    [Test]
+    public void TestSimple ()
+    {
+      VerifyItemsExist (Header + @"
 
 class MyProtocol
 {
@@ -89,15 +89,15 @@ class FooBar : ProtocolClass
 }
 
 ", "FooBar");
-		}
+    }
 
-		/// <summary>
-		/// Bug 39428 - [iOS] Override of protocol method shows 2 completions
-		/// </summary>
-		[Test]
-		public async Task TestBug39428 ()
-		{
-			await TestCompletion (Header + @"
+    /// <summary>
+    /// Bug 39428 - [iOS] Override of protocol method shows 2 completions
+    /// </summary>
+    [Test]
+    public async Task TestBug39428 ()
+    {
+      await TestCompletion (Header + @"
 
 class MyProtocol
 {
@@ -123,7 +123,7 @@ override $$
 }
 
 ", (doc, list) => Assert.AreEqual (1, list.Where (d => d.CompletionText == "FooBar").Count ()));
-		}
+    }
 
-	}
+  }
 }

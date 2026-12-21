@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class InvertConditionalOperatorActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestCase1()
-		{
-			Test<InvertConditionalOperatorAction>(@"
+  [TestFixture]
+  public class InvertConditionalOperatorActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestCase1()
+    {
+      Test<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -52,12 +52,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestConditionStart()
-		{
-			Test<InvertConditionalOperatorAction>(@"
+    [Test]
+    public void TestConditionStart()
+    {
+      Test<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -74,12 +74,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestTrueStart()
-		{
-			Test<InvertConditionalOperatorAction>(@"
+    [Test]
+    public void TestTrueStart()
+    {
+      Test<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -96,12 +96,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestFalseStart()
-		{
-			Test<InvertConditionalOperatorAction>(@"
+    [Test]
+    public void TestFalseStart()
+    {
+      Test<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -118,12 +118,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPopupLocations()
-		{
-			TestWrongContext<InvertConditionalOperatorAction>(@"
+    [Test]
+    public void TestPopupLocations()
+    {
+      TestWrongContext<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -132,7 +132,7 @@ class Foo
 	}
 }
 ");
-			TestWrongContext<InvertConditionalOperatorAction>(@"
+      TestWrongContext<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -142,7 +142,7 @@ class Foo
 }
 ");
 
-			TestWrongContext<InvertConditionalOperatorAction>(@"
+      TestWrongContext<InvertConditionalOperatorAction>(@"
 class Foo
 {
 	void Bar (int i, int j)
@@ -151,7 +151,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

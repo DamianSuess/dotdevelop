@@ -30,26 +30,26 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.TextEditor.Wpf
 {
-	[Export (typeof (IViewElementFactory))]
-	[Name ("MonoDevelop ImageElement to UIElement")]
-	[TypeConversion (from: typeof (ImageElement), to: typeof (UIElement))]
-	[Order(Before = "default ImageElement to UIElement")]
-	sealed class WpfImageElementViewElementFactory : IViewElementFactory
-	{
-		public TView CreateViewElement<TView> (ITextView textView, object model) where TView : class
-		{
-			// Should never happen if the service's code is correct, but it's good to be paranoid.
-			if (typeof (TView) != typeof (UIElement) || !(model is ImageElement element)) {
-				throw new ArgumentException ($"Invalid type conversion. Unsupported {nameof (model)} or {nameof (TView)} type");
-			}
+  [Export (typeof (IViewElementFactory))]
+  [Name ("MonoDevelop ImageElement to UIElement")]
+  [TypeConversion (from: typeof (ImageElement), to: typeof (UIElement))]
+  [Order(Before = "default ImageElement to UIElement")]
+  sealed class WpfImageElementViewElementFactory : IViewElementFactory
+  {
+    public TView CreateViewElement<TView> (ITextView textView, object model) where TView : class
+    {
+      // Should never happen if the service's code is correct, but it's good to be paranoid.
+      if (typeof (TView) != typeof (UIElement) || !(model is ImageElement element)) {
+        throw new ArgumentException ($"Invalid type conversion. Unsupported {nameof (model)} or {nameof (TView)} type");
+      }
 
-			var image = new Image ();
-			if (MonoDevelop.Ide.ImageService.TryGetImage (element.ImageId, out var xwtImage)) {
-				var nativeImage = Xwt.Toolkit.NativeEngine.GetNativeImage (xwtImage);
-				image.Source = nativeImage as BitmapSource;
-			}
+      var image = new Image ();
+      if (MonoDevelop.Ide.ImageService.TryGetImage (element.ImageId, out var xwtImage)) {
+        var nativeImage = Xwt.Toolkit.NativeEngine.GetNativeImage (xwtImage);
+        image.Source = nativeImage as BitmapSource;
+      }
 
-			return image as TView;
-		}
-	}
+      return image as TView;
+    }
+  }
 }

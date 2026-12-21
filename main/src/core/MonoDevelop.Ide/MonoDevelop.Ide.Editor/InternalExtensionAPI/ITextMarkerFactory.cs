@@ -31,32 +31,32 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public enum LinkRequest
-	{
-		SameView,
-		RequestNewView
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public enum LinkRequest
+  {
+    SameView,
+    RequestNewView
+  }
 
-	[Obsolete]
-	interface ITextMarkerFactory
-	{
-		#region Line marker
-		IUrlTextLineMarker CreateUrlTextMarker (TextEditor editor, string value, UrlType url, string syntax, int startCol, int endCol);
-		ICurrentDebugLineTextMarker CreateCurrentDebugLineTextMarker (TextEditor editor, int offset, int length);
-		ITextLineMarker CreateAsmLineMarker (TextEditor editor);
-		IUnitTestMarker CreateUnitTestMarker (TextEditor editor, UnitTestMarkerHost host, UnitTestLocation unitTestLocation);
-		IMessageBubbleLineMarker CreateMessageBubbleLineMarker (TextEditor editor);
-		ITextLineMarker CreateLineSeparatorMarker (TextEditor editor);
-		#endregion
+  [Obsolete]
+  interface ITextMarkerFactory
+  {
+    #region Line marker
+    IUrlTextLineMarker CreateUrlTextMarker (TextEditor editor, string value, UrlType url, string syntax, int startCol, int endCol);
+    ICurrentDebugLineTextMarker CreateCurrentDebugLineTextMarker (TextEditor editor, int offset, int length);
+    ITextLineMarker CreateAsmLineMarker (TextEditor editor);
+    IUnitTestMarker CreateUnitTestMarker (TextEditor editor, UnitTestMarkerHost host, UnitTestLocation unitTestLocation);
+    IMessageBubbleLineMarker CreateMessageBubbleLineMarker (TextEditor editor);
+    ITextLineMarker CreateLineSeparatorMarker (TextEditor editor);
+    #endregion
 
-		#region Segment marker
-		ITextSegmentMarker CreateUsageMarker (TextEditor editor, Usage usage);
-		ILinkTextMarker CreateLinkMarker (TextEditor editor, int offset, int length, Action<LinkRequest> activateLink);
+    #region Segment marker
+    ITextSegmentMarker CreateUsageMarker (TextEditor editor, Usage usage);
+    ILinkTextMarker CreateLinkMarker (TextEditor editor, int offset, int length, Action<LinkRequest> activateLink);
 
-		IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor? color, int offset, int length);
-		ISmartTagMarker CreateSmartTagMarker (TextEditor editor, int offset, DocumentLocation realLocation);
-		IErrorMarker CreateErrorMarker (TextEditor editor, Error info, int offset, int length);
-		#endregion
-	}
+    IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor? color, int offset, int length);
+    ISmartTagMarker CreateSmartTagMarker (TextEditor editor, int offset, DocumentLocation realLocation);
+    IErrorMarker CreateErrorMarker (TextEditor editor, Error info, int offset, int length);
+    #endregion
+  }
 }

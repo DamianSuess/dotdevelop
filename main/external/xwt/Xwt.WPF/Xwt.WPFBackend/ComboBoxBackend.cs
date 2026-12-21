@@ -37,123 +37,123 @@ using WindowsComboBoxItem = System.Windows.Controls.ComboBoxItem;
 
 namespace Xwt.WPFBackend
 {
-	public class ComboBoxBackend
-		: WidgetBackend, IComboBoxBackend
-	{
-		private static readonly Style ContainerStyle;
-		//private static readonly DataTemplate DefaultTemplate;
+  public class ComboBoxBackend
+    : WidgetBackend, IComboBoxBackend
+  {
+    private static readonly Style ContainerStyle;
+    //private static readonly DataTemplate DefaultTemplate;
 
-		static ComboBoxBackend()
-		{
-			var factory = new FrameworkElementFactory (typeof (WindowsSeparator));
-			factory.SetValue (FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch);
-			
-			var sepTemplate = new ControlTemplate (typeof (ComboBoxItem));
-			sepTemplate.VisualTree = factory;
+    static ComboBoxBackend()
+    {
+      var factory = new FrameworkElementFactory (typeof (WindowsSeparator));
+      factory.SetValue (FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Stretch);
+      
+      var sepTemplate = new ControlTemplate (typeof (ComboBoxItem));
+      sepTemplate.VisualTree = factory;
 
-			DataTrigger trigger = new DataTrigger();
-			trigger.Binding = new Binding (".[1]") { Converter = new TypeToStringConverter() };
-			trigger.Value = typeof(ItemSeparator).Name;
-			trigger.Setters.Add (new Setter (Control.TemplateProperty, sepTemplate));
-			trigger.Setters.Add (new Setter (UIElement.IsEnabledProperty, false));
+      DataTrigger trigger = new DataTrigger();
+      trigger.Binding = new Binding (".[1]") { Converter = new TypeToStringConverter() };
+      trigger.Value = typeof(ItemSeparator).Name;
+      trigger.Setters.Add (new Setter (Control.TemplateProperty, sepTemplate));
+      trigger.Setters.Add (new Setter (UIElement.IsEnabledProperty, false));
 
-			ContainerStyle = new Style (typeof (ComboBoxItem));
-			ContainerStyle.Triggers.Add (trigger);
-		}
+      ContainerStyle = new Style (typeof (ComboBoxItem));
+      ContainerStyle.Triggers.Add (trigger);
+    }
 
-		public ComboBoxBackend()
-		{
-			ComboBox = new ExComboBox();
-			ComboBox.DisplayMemberPath = ".[0]";
-			//ComboBox.ItemTemplate = DefaultTemplate;
-			ComboBox.ItemContainerStyle = ContainerStyle;
-		}
+    public ComboBoxBackend()
+    {
+      ComboBox = new ExComboBox();
+      ComboBox.DisplayMemberPath = ".[0]";
+      //ComboBox.ItemTemplate = DefaultTemplate;
+      ComboBox.ItemContainerStyle = ContainerStyle;
+    }
 
-		public void SetViews (CellViewCollection views)
-		{
-			ComboBox.DisplayMemberPath = null;
-			ComboBox.ItemTemplate = GetDataTemplate (views);
-		}
+    public void SetViews (CellViewCollection views)
+    {
+      ComboBox.DisplayMemberPath = null;
+      ComboBox.ItemTemplate = GetDataTemplate (views);
+    }
 
-		public void SetSource (IListDataSource source, IBackend sourceBackend)
-		{
-			var dataSource = sourceBackend as ListDataSource;
-			if (dataSource != null)
-				ComboBox.ItemsSource = dataSource;
-			else
-				ComboBox.ItemsSource = new ListSourceNotifyWrapper (source);
-		}
+    public void SetSource (IListDataSource source, IBackend sourceBackend)
+    {
+      var dataSource = sourceBackend as ListDataSource;
+      if (dataSource != null)
+        ComboBox.ItemsSource = dataSource;
+      else
+        ComboBox.ItemsSource = new ListSourceNotifyWrapper (source);
+    }
 
-		public int SelectedRow
-		{
-			get { return ComboBox.SelectedIndex; }
-			set { ComboBox.SelectedIndex = value; }
-		}
+    public int SelectedRow
+    {
+      get { return ComboBox.SelectedIndex; }
+      set { ComboBox.SelectedIndex = value; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			
-			if (eventId is ComboBoxEvent) {
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      
+      if (eventId is ComboBoxEvent) {
 
-				switch ((ComboBoxEvent)eventId) {
-					case ComboBoxEvent.SelectionChanged:
-						ComboBox.SelectionChanged += OnSelectionChanged;
-					break;
-				}
-			}
-		}
+        switch ((ComboBoxEvent)eventId) {
+          case ComboBoxEvent.SelectionChanged:
+            ComboBox.SelectionChanged += OnSelectionChanged;
+          break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			
-			if (eventId is ComboBoxEvent) {
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      
+      if (eventId is ComboBoxEvent) {
 
-				switch ((ComboBoxEvent)eventId) {
-					case ComboBoxEvent.SelectionChanged:
-						ComboBox.SelectionChanged -= OnSelectionChanged;
-					break;
-				}
-			}
-		}
+        switch ((ComboBoxEvent)eventId) {
+          case ComboBoxEvent.SelectionChanged:
+            ComboBox.SelectionChanged -= OnSelectionChanged;
+          break;
+        }
+      }
+    }
 
-		protected ExComboBox ComboBox
-		{
-			get { return (ExComboBox) Widget; }
-			set { Widget = value; }
-		}
+    protected ExComboBox ComboBox
+    {
+      get { return (ExComboBox) Widget; }
+      set { Widget = value; }
+    }
 
-		protected IComboBoxEventSink ComboBoxEventSink
-		{
-			get { return (IComboBoxEventSink) EventSink; }
-		}
+    protected IComboBoxEventSink ComboBoxEventSink
+    {
+      get { return (IComboBoxEventSink) EventSink; }
+    }
 
-		private void OnSelectionChanged (object sender, SelectionChangedEventArgs e)
-		{
-			Context.InvokeUserCode (ComboBoxEventSink.OnSelectionChanged);
-		}
+    private void OnSelectionChanged (object sender, SelectionChangedEventArgs e)
+    {
+      Context.InvokeUserCode (ComboBoxEventSink.OnSelectionChanged);
+    }
 
-		private DataTemplate GetDataTemplate (IList<CellView> views)
-		{
-			var template = new DataTemplate (typeof (object[]));
+    private DataTemplate GetDataTemplate (IList<CellView> views)
+    {
+      var template = new DataTemplate (typeof (object[]));
 
-			FrameworkElementFactory root;
-			if (views.Count > 1) {
-				FrameworkElementFactory spFactory = new FrameworkElementFactory (typeof (StackPanel));
-				spFactory.SetValue (StackPanel.OrientationProperty, WindowsOrientation.Horizontal);
+      FrameworkElementFactory root;
+      if (views.Count > 1) {
+        FrameworkElementFactory spFactory = new FrameworkElementFactory (typeof (StackPanel));
+        spFactory.SetValue (StackPanel.OrientationProperty, WindowsOrientation.Horizontal);
 
-				foreach (var view in views) {
+        foreach (var view in views) {
                     spFactory.AppendChild(CellUtil.CreateBoundCellRenderer(Context, this, view));
-				}
+        }
 
-				root = spFactory;
-			} else {
+        root = spFactory;
+      } else {
                 root = CellUtil.CreateBoundCellRenderer(Context, this, views[0]);
-			}
+      }
 
-			template.VisualTree = root;
-			return template;
-		}
-	}
+      template.VisualTree = root;
+      return template;
+    }
+  }
 }

@@ -33,43 +33,43 @@ using MonoDevelop.Projects.SharedAssetsProjects;
 
 namespace MonoDevelop.PackageManagement
 {
-	/// <summary>
-	/// Allows a file template to be enabled if a project has a particular assembly reference
-	/// or has a NuGet package reference. Using a NuGet package id is required for projects
-	/// that do not use a packages.config file, but instead use a project.json file or
-	/// PackageReference MSBuild items, since these projects do not have explicit references
-	/// to assemblies in the NuGet packages being used.
-	/// </summary>
-	class HasNuGetPackageOrReferenceFileTemplateCondition : HasReferenceFileTemplateCondition
-	{
-		string packageId;
+  /// <summary>
+  /// Allows a file template to be enabled if a project has a particular assembly reference
+  /// or has a NuGet package reference. Using a NuGet package id is required for projects
+  /// that do not use a packages.config file, but instead use a project.json file or
+  /// PackageReference MSBuild items, since these projects do not have explicit references
+  /// to assemblies in the NuGet packages being used.
+  /// </summary>
+  class HasNuGetPackageOrReferenceFileTemplateCondition : HasReferenceFileTemplateCondition
+  {
+    string packageId;
 
-		public override void Load (XmlElement element)
-		{
-			base.Load (element);
+    public override void Load (XmlElement element)
+    {
+      base.Load (element);
 
-			packageId = element.GetAttribute ("PackageId");
-			if (string.IsNullOrWhiteSpace (packageId))
-				throw new InvalidOperationException ("Invalid value for PackageId condition in template.");
-		}
+      packageId = element.GetAttribute ("PackageId");
+      if (string.IsNullOrWhiteSpace (packageId))
+        throw new InvalidOperationException ("Invalid value for PackageId condition in template.");
+    }
 
-		public override bool ShouldEnableFor (Project proj, string projectPath)
-		{
-			if (base.ShouldEnableFor (proj, projectPath))
-				return true;
+    public override bool ShouldEnableFor (Project proj, string projectPath)
+    {
+      if (base.ShouldEnableFor (proj, projectPath))
+        return true;
 
-			// No need to explicitly check a shared project since base.ShouldEnableFor will call
-			// this method again for each project reference.
-			if (proj is DotNetProject dotNetProject) {
-				return HasPackageInstalled (dotNetProject);
-			}
-			return false;
-		}
+      // No need to explicitly check a shared project since base.ShouldEnableFor will call
+      // this method again for each project reference.
+      if (proj is DotNetProject dotNetProject) {
+        return HasPackageInstalled (dotNetProject);
+      }
+      return false;
+    }
 
-		bool HasPackageInstalled (DotNetProject project)
-		{
-			return PackageManagementServices.ProjectOperations.GetInstalledPackages (project)
-				.Any (packageReference => StringComparer.OrdinalIgnoreCase.Equals (packageId, packageReference.Id));
-		}
-	}
+    bool HasPackageInstalled (DotNetProject project)
+    {
+      return PackageManagementServices.ProjectOperations.GetInstalledPackages (project)
+        .Any (packageReference => StringComparer.OrdinalIgnoreCase.Equals (packageId, packageReference.Id));
+    }
+  }
 }

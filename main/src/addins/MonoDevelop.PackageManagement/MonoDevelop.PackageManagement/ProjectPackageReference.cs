@@ -37,127 +37,127 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	[ExportProjectItemType ("PackageReference")]
-	class ProjectPackageReference : ProjectItem
-	{
-		public PackageReference CreatePackageReference ()
-		{
-			var version = GetVersion ();
-			var identity = GetPackageIdentity (version);
-			var framework = GetFramework ();
-			return CreatePackageReference (identity, version, framework);
-		}
+  [ExportProjectItemType ("PackageReference")]
+  class ProjectPackageReference : ProjectItem
+  {
+    public PackageReference CreatePackageReference ()
+    {
+      var version = GetVersion ();
+      var identity = GetPackageIdentity (version);
+      var framework = GetFramework ();
+      return CreatePackageReference (identity, version, framework);
+    }
 
-		PackageReference CreatePackageReference (
-			PackageIdentity identity,
-			VersionRange version,
-			NuGetFramework framework)
-		{
-			if (version != null && !version.IsFloating)
-				version = null;
+    PackageReference CreatePackageReference (
+      PackageIdentity identity,
+      VersionRange version,
+      NuGetFramework framework)
+    {
+      if (version != null && !version.IsFloating)
+        version = null;
 
-			return new PackageReference (
-				identity, framework,
-				userInstalled: true,
-				developmentDependency: false,
-				requireReinstallation: false,
-				allowedVersions: version);
-		}
+      return new PackageReference (
+        identity, framework,
+        userInstalled: true,
+        developmentDependency: false,
+        requireReinstallation: false,
+        allowedVersions: version);
+    }
 
-		PackageIdentity GetPackageIdentity (VersionRange version)
-		{
-			return new PackageIdentity (Include, version?.MinVersion);
-		}
+    PackageIdentity GetPackageIdentity (VersionRange version)
+    {
+      return new PackageIdentity (Include, version?.MinVersion);
+    }
 
-		VersionRange GetVersion ()
-		{
-			string version = Metadata.GetValue ("Version");
-			if (string.IsNullOrEmpty (version))
-				return null;
+    VersionRange GetVersion ()
+    {
+      string version = Metadata.GetValue ("Version");
+      if (string.IsNullOrEmpty (version))
+        return null;
 
-			return VersionRange.Parse (version);
-		}
+      return VersionRange.Parse (version);
+    }
 
-		NuGetFramework GetFramework ()
-		{
-			if (Project == null)
-				return NuGetFramework.AnyFramework;
-			string framework = Project.GetDotNetCoreTargetFrameworks ().FirstOrDefault ();
-			if (framework != null)
-				return NuGetFramework.Parse (framework);
+    NuGetFramework GetFramework ()
+    {
+      if (Project == null)
+        return NuGetFramework.AnyFramework;
+      string framework = Project.GetDotNetCoreTargetFrameworks ().FirstOrDefault ();
+      if (framework != null)
+        return NuGetFramework.Parse (framework);
 
-			return NuGetFramework.UnsupportedFramework;
-		}
+      return NuGetFramework.UnsupportedFramework;
+    }
 
-		public bool IsAtLeastVersion (Version version)
-		{
-			var packageReference = CreatePackageReference ();
-			var requestedVersion = new NuGetVersion (version);
-			return packageReference.IsAtLeastVersion (requestedVersion);
-		}
+    public bool IsAtLeastVersion (Version version)
+    {
+      var packageReference = CreatePackageReference ();
+      var requestedVersion = new NuGetVersion (version);
+      return packageReference.IsAtLeastVersion (requestedVersion);
+    }
 
-		public bool Equals (PackageIdentity packageIdentity, bool matchVersion = true)
-		{
-			var packageReference = CreatePackageReference ();
-			var currentPackageIdentity = packageReference.PackageIdentity;
-			if (matchVersion)
-				return packageIdentity.Equals (currentPackageIdentity);
+    public bool Equals (PackageIdentity packageIdentity, bool matchVersion = true)
+    {
+      var packageReference = CreatePackageReference ();
+      var currentPackageIdentity = packageReference.PackageIdentity;
+      if (matchVersion)
+        return packageIdentity.Equals (currentPackageIdentity);
 
-			return StringComparer.OrdinalIgnoreCase.Equals (packageIdentity.Id, currentPackageIdentity.Id);
-		}
+      return StringComparer.OrdinalIgnoreCase.Equals (packageIdentity.Id, currentPackageIdentity.Id);
+    }
 
-		public static ProjectPackageReference Create (PackageIdentity packageIdentity)
-		{
-			return Create (packageIdentity.Id, packageIdentity.Version.ToNormalizedString ());
-		}
+    public static ProjectPackageReference Create (PackageIdentity packageIdentity)
+    {
+      return Create (packageIdentity.Id, packageIdentity.Version.ToNormalizedString ());
+    }
 
-		internal static ProjectPackageReference Create (string packageId, string version)
-		{
-			var packageReference = new ProjectPackageReference {
-				Include = packageId
-			};
+    internal static ProjectPackageReference Create (string packageId, string version)
+    {
+      var packageReference = new ProjectPackageReference {
+        Include = packageId
+      };
 
-			packageReference.Metadata.SetValue ("Version", version);
+      packageReference.Metadata.SetValue ("Version", version);
 
-			return packageReference;
-		}
+      return packageReference;
+    }
 
-		public static ProjectPackageReference Create (IMSBuildItemEvaluated evaluatedItem)
-		{
-			var packageReference = Create (
-				evaluatedItem.Include,
-				evaluatedItem.Metadata.GetValue ("Version")
-			);
+    public static ProjectPackageReference Create (IMSBuildItemEvaluated evaluatedItem)
+    {
+      var packageReference = Create (
+        evaluatedItem.Include,
+        evaluatedItem.Metadata.GetValue ("Version")
+      );
 
-			foreach (IMSBuildPropertyEvaluated property in evaluatedItem.Metadata.GetProperties ()) {
-				packageReference.Metadata.SetValue (property.Name, property.Value);
-			}
+      foreach (IMSBuildPropertyEvaluated property in evaluatedItem.Metadata.GetProperties ()) {
+        packageReference.Metadata.SetValue (property.Name, property.Value);
+      }
 
-			packageReference.IsImplicit = evaluatedItem.Metadata.GetValue<bool> ("IsImplicitlyDefined");
+      packageReference.IsImplicit = evaluatedItem.Metadata.GetValue<bool> ("IsImplicitlyDefined");
 
-			return packageReference;
-		}
+      return packageReference;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[PackageReference: {0} {1}]", Include, Metadata.GetValue ("Version"));
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[PackageReference: {0} {1}]", Include, Metadata.GetValue ("Version"));
+    }
 
-		public static void AddKnownItemAttributes (MSBuildProject project)
-		{
-			project.AddKnownItemAttribute ("PackageReference", "Version");
-		}
+    public static void AddKnownItemAttributes (MSBuildProject project)
+    {
+      project.AddKnownItemAttribute ("PackageReference", "Version");
+    }
 
-		public bool IsImplicit { get; internal set; }
+    public bool IsImplicit { get; internal set; }
 
-		public string Version {
-			get { return Metadata.GetValue ("Version"); }
-			set { Metadata.SetValue ("Version", value); }
-		}
+    public string Version {
+      get { return Metadata.GetValue ("Version"); }
+      set { Metadata.SetValue ("Version", value); }
+    }
 
-		internal void SetMetadataValue (string name, LibraryIncludeFlags flags)
-		{
-			Metadata.SetMetadataValue (name, flags);
-		}
-	}
+    internal void SetMetadataValue (string name, LibraryIncludeFlags flags)
+    {
+      Metadata.SetMetadataValue (name, flags);
+    }
+  }
 }

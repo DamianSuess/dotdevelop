@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ExtractWhileConditionToInternalIfStatementActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestBasicCase()
-		{
-			Test<ExtractWhileConditionToInternalIfStatementAction>(@"
+  [TestFixture]
+  public class ExtractWhileConditionToInternalIfStatementActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestBasicCase()
+    {
+      Test<ExtractWhileConditionToInternalIfStatementAction>(@"
 public class Main 
 {
 	public int Foo (int i)
@@ -62,12 +62,12 @@ public class Main
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAddBlock()
-		{
-			Test<ExtractWhileConditionToInternalIfStatementAction>(@"
+    [Test]
+    public void TestAddBlock()
+    {
+      Test<ExtractWhileConditionToInternalIfStatementAction>(@"
 public class Main 
 {
 	public int Foo (int i)
@@ -91,12 +91,12 @@ public class Main
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestRemoveEmptyStatement()
-		{
-			Test<ExtractWhileConditionToInternalIfStatementAction>(@"
+    }
+  
+    [Test]
+    public void TestRemoveEmptyStatement()
+    {
+      Test<ExtractWhileConditionToInternalIfStatementAction>(@"
 public class Main 
 {
 	public int Foo (int i)
@@ -119,7 +119,7 @@ public class Main
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

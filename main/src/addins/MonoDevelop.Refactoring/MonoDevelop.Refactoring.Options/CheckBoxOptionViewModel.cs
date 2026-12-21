@@ -27,28 +27,28 @@ using Microsoft.CodeAnalysis.Options;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	internal class CheckBoxOptionViewModel : AbstractCheckBoxViewModel
-	{
-		public CheckBoxOptionViewModel (IOption option, string description, string preview, AbstractOptionPreviewViewModel info, OptionSet options)
-			: this (option, description, preview, preview, info, options)
-		{
-		}
+  internal class CheckBoxOptionViewModel : AbstractCheckBoxViewModel
+  {
+    public CheckBoxOptionViewModel (IOption option, string description, string preview, AbstractOptionPreviewViewModel info, OptionSet options)
+      : this (option, description, preview, preview, info, options)
+    {
+    }
 
-		public CheckBoxOptionViewModel (IOption option, string description, string truePreview, string falsePreview, AbstractOptionPreviewViewModel info, OptionSet options)
-			: base (option, description, truePreview, falsePreview, info)
-		{
-			SetProperty (ref _isChecked, (bool)BooleanCodeStyleOptionViewModel.GetOptionOrDefault (options, option, info.Language));
-		}
+    public CheckBoxOptionViewModel (IOption option, string description, string truePreview, string falsePreview, AbstractOptionPreviewViewModel info, OptionSet options)
+      : base (option, description, truePreview, falsePreview, info)
+    {
+      SetProperty (ref _isChecked, (bool)BooleanCodeStyleOptionViewModel.GetOptionOrDefault (options, option, info.Language));
+    }
 
-		public override bool IsChecked {
-			get {
-				return _isChecked;
-			}
+    public override bool IsChecked {
+      get {
+        return _isChecked;
+      }
 
-			set {
-				SetProperty (ref _isChecked, value);
-				Info.SetOptionAndUpdatePreview (_isChecked, Option, GetPreview ());
-			}
-		}
-	}
+      set {
+        SetProperty (ref _isChecked, value);
+        Info.SetOptionAndUpdatePreview (_isChecked, Option, GetPreview ());
+      }
+    }
+  }
 }

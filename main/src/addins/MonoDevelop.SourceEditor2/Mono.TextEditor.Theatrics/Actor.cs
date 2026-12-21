@@ -44,7 +44,7 @@ namespace Mono.TextEditor.Theatrics
         {
             this.target = target;
             this.duration = duration;
-			this.percent = percent;
+      this.percent = percent;
             Reset ();
         }
 

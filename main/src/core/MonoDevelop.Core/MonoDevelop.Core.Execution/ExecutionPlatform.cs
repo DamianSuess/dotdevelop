@@ -29,9 +29,9 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	public static class ExecutionPlatform
-	{
-		public const string Mono = "Mono";
-		public const string Native = "Native";
-	}
+  public static class ExecutionPlatform
+  {
+    public const string Mono = "Mono";
+    public const string Native = "Native";
+  }
 }

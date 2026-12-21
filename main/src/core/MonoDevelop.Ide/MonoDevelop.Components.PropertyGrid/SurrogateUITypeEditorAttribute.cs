@@ -1,6 +1,6 @@
 /* 
  * SurrogateUITypeEditorAttribute.cs - Marks a GTK# Visual Editor as a substitute
- *	for a particular System.Drawing.Design.UITypeEditor-derived SWF editor. 
+ *  for a particular System.Drawing.Design.UITypeEditor-derived SWF editor. 
  * 
  * Part of PropertyGrid - A Gtk# widget that displays and allows 
  * editing of all of an object's public properties 
@@ -37,25 +37,25 @@ using System;
 namespace MonoDevelop.Components.PropertyGrid
 {
 
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
-	public class SurrogateUITypeEditorAttribute : Attribute
-	{
-		public Type Type;
-		public SurrogateUITypeEditorAttribute (Type myType)
-		{
-			this.Type = myType; 
-		}
-	}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = true)]
+  public class SurrogateUITypeEditorAttribute : Attribute
+  {
+    public Type Type;
+    public SurrogateUITypeEditorAttribute (Type myType)
+    {
+      this.Type = myType; 
+    }
+  }
 
-	/* TODO: Surrogates for...
-	 * 
-	 * System.Drawing.Design.FontEditor
-	 * System.Drawing.Design.ImageEditor
-	 * System.Web.UI.Design.DataBindingCollectionEditor
-	 * System.Web.UI.Design.UrlEditor
-	 * System.Web.UI.Design.WebControls.DataGridColumnCollectionEditor
-	 * System.Web.UI.Design.WebControls.RegexTypeEditor
-	 * System.Web.UI.Design.XmlFileEditor
-	 * System.Web.UI.Design.TreeNodeCollectionEditor *STUPID: isn't based on CollectionEditor*
-	 */
+  /* TODO: Surrogates for...
+   * 
+   * System.Drawing.Design.FontEditor
+   * System.Drawing.Design.ImageEditor
+   * System.Web.UI.Design.DataBindingCollectionEditor
+   * System.Web.UI.Design.UrlEditor
+   * System.Web.UI.Design.WebControls.DataGridColumnCollectionEditor
+   * System.Web.UI.Design.WebControls.RegexTypeEditor
+   * System.Web.UI.Design.XmlFileEditor
+   * System.Web.UI.Design.TreeNodeCollectionEditor *STUPID: isn't based on CollectionEditor*
+   */
 }

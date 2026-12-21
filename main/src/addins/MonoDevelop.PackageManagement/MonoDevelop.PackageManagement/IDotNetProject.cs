@@ -31,27 +31,27 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IDotNetProject : IProject
-	{
-		event EventHandler<ProjectModifiedEventArgs> Modified;
-		event EventHandler Saved;
+  internal interface IDotNetProject : IProject
+  {
+    event EventHandler<ProjectModifiedEventArgs> Modified;
+    event EventHandler Saved;
 
-		DotNetProject DotNetProject { get; }
-		TargetFrameworkMoniker TargetFrameworkMoniker { get; }
-		string DefaultNamespace { get; }
-		ProjectReferenceCollection References { get; }
-		ProjectFileCollection Files { get; }
+    DotNetProject DotNetProject { get; }
+    TargetFrameworkMoniker TargetFrameworkMoniker { get; }
+    string DefaultNamespace { get; }
+    ProjectReferenceCollection References { get; }
+    ProjectFileCollection Files { get; }
 
-		void AddFile (ProjectFile projectFile);
-		string GetDefaultBuildAction (string fileName);
-		bool IsFileInProject (string fileName);
-		void AddImportIfMissing (string name, string condition);
-		void RemoveImport (string name);
-		bool Equals (IDotNetProject project);
-		void RefreshProjectBuilder ();
-		void DisposeProjectBuilder ();
-		void RefreshReferenceStatus ();
-		IEnumerable<ProjectPackageReference> GetPackageReferences ();
-	}
+    void AddFile (ProjectFile projectFile);
+    string GetDefaultBuildAction (string fileName);
+    bool IsFileInProject (string fileName);
+    void AddImportIfMissing (string name, string condition);
+    void RemoveImport (string name);
+    bool Equals (IDotNetProject project);
+    void RefreshProjectBuilder ();
+    void DisposeProjectBuilder ();
+    void RefreshReferenceStatus ();
+    IEnumerable<ProjectPackageReference> GetPackageReferences ();
+  }
 }
 

@@ -2,8 +2,8 @@
 // Unit tests for UseManagedAlternativesToPInvokeRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Daniel Abramov <ex@vingrad.ru>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Daniel Abramov
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -41,71 +41,71 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Interoperability {
 
-	[TestFixture]
-	public class UseManagedAlternativesToPInvokeTest {
+  [TestFixture]
+  public class UseManagedAlternativesToPInvokeTest {
 
-		private UseManagedAlternativesToPInvokeRule rule;
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
-		private TestRunner runner;
+    private UseManagedAlternativesToPInvokeRule rule;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
+    private TestRunner runner;
 
-		[DllImport ("kernel32")]
-		static extern void Sleep (uint time); // bad because we have Thread.Sleep ()
+    [DllImport ("kernel32")]
+    static extern void Sleep (uint time); // bad because we have Thread.Sleep ()
 
-		[DllImport ("user32.dll")]
-		static extern Boolean MessageBeep (UInt32 beepType); // ok
+    [DllImport ("user32.dll")]
+    static extern Boolean MessageBeep (UInt32 beepType); // ok
 
-		[DllImport ("kernel32.dll")]
-		static extern Boolean FindFirstFile (); // wrong definition, but this occurs frequently in real life :|
+    [DllImport ("kernel32.dll")]
+    static extern Boolean FindFirstFile (); // wrong definition, but this occurs frequently in real life :|
 
-		public void EmptyMethod () { } // FIXME: replace with PerfectMethods.EmptyMethod when porting to new tests model
+    public void EmptyMethod () { } // FIXME: replace with PerfectMethods.EmptyMethod when porting to new tests model
 
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			type = assembly.MainModule.GetType ("Test.Rules.Interoperability.UseManagedAlternativesToPInvokeTest");
-			rule = new UseManagedAlternativesToPInvokeRule ();
-			runner = new TestRunner (rule);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      type = assembly.MainModule.GetType ("Test.Rules.Interoperability.UseManagedAlternativesToPInvokeTest");
+      rule = new UseManagedAlternativesToPInvokeRule ();
+      runner = new TestRunner (rule);
+    }
 
-		private MethodDefinition GetTest (string name)
-		{
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.Name == name)
-					return method;
-			}
-			return null;
-		}
+    private MethodDefinition GetTest (string name)
+    {
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.Name == name)
+          return method;
+      }
+      return null;
+    }
 
-		[Test]
-		public void TestEmptyMethod ()
-		{
-			MethodDefinition method = GetTest ("EmptyMethod");
-			Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckMethod (method));
-		}
+    [Test]
+    public void TestEmptyMethod ()
+    {
+      MethodDefinition method = GetTest ("EmptyMethod");
+      Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckMethod (method));
+    }
 
-		[Test]
-		public void TestBadMethod ()
-		{
-			MethodDefinition method = GetTest ("Sleep");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckMethod (method));
-		}
+    [Test]
+    public void TestBadMethod ()
+    {
+      MethodDefinition method = GetTest ("Sleep");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckMethod (method));
+    }
 
-		[Test]
-		public void TestBadMethodMultipleSolutions ()
-		{
-			MethodDefinition method = GetTest ("FindFirstFile");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckMethod (method));
-		}
+    [Test]
+    public void TestBadMethodMultipleSolutions ()
+    {
+      MethodDefinition method = GetTest ("FindFirstFile");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckMethod (method));
+    }
 
-		[Test]
-		public void TestOkMethod ()
-		{
-			MethodDefinition method = GetTest ("MessageBeep");
-			Assert.AreEqual (RuleResult.Success, runner.CheckMethod (method));
-		}
-	}
+    [Test]
+    public void TestOkMethod ()
+    {
+      MethodDefinition method = GetTest ("MessageBeep");
+      Assert.AreEqual (RuleResult.Success, runner.CheckMethod (method));
+    }
+  }
 }

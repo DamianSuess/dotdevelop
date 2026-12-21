@@ -29,37 +29,37 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Convert implict to explicit implementation",
-					Description = " Convert implict implementation of an interface method to explicit implementation")]
-	public class ConvertImplicitToExplicitImplementationAction : SpecializedCodeAction<MethodDeclaration>
-	{
-		protected override CodeAction GetAction (RefactoringContext context, MethodDeclaration node)
-		{
-			if (!node.PrivateImplementationType.IsNull)
-				return null;
+  [ContextAction ("Convert implict to explicit implementation",
+          Description = " Convert implict implementation of an interface method to explicit implementation")]
+  public class ConvertImplicitToExplicitImplementationAction : SpecializedCodeAction<MethodDeclaration>
+  {
+    protected override CodeAction GetAction (RefactoringContext context, MethodDeclaration node)
+    {
+      if (!node.PrivateImplementationType.IsNull)
+        return null;
 
-			if (!node.NameToken.Contains (context.Location))
-				return null;
+      if (!node.NameToken.Contains (context.Location))
+        return null;
 
-			var memberResolveResult = context.Resolve(node) as MemberResolveResult;
-			if (memberResolveResult == null)
-				return null;
-			var method = memberResolveResult.Member as IMethod;
-			if (method == null || method.ImplementedInterfaceMembers.Count != 1 || method.DeclaringType.Kind == TypeKind.Interface)
-				return null;
+      var memberResolveResult = context.Resolve(node) as MemberResolveResult;
+      if (memberResolveResult == null)
+        return null;
+      var method = memberResolveResult.Member as IMethod;
+      if (method == null || method.ImplementedInterfaceMembers.Count != 1 || method.DeclaringType.Kind == TypeKind.Interface)
+        return null;
 
-			return new CodeAction (context.TranslateString ("Convert implict to explicit implementation"),
-				script =>
-				{
-					var explicitImpl = (MethodDeclaration)node.Clone ();
-					// remove visibility modifier
-					explicitImpl.Modifiers &= ~Modifiers.VisibilityMask;
-					var implementedInterface = method.ImplementedInterfaceMembers [0].DeclaringType;
-					explicitImpl.PrivateImplementationType = context.CreateShortType (implementedInterface);
-					script.Replace (node, explicitImpl);
-				},
-				node.NameToken
-			);
-		}
-	}
+      return new CodeAction (context.TranslateString ("Convert implict to explicit implementation"),
+        script =>
+        {
+          var explicitImpl = (MethodDeclaration)node.Clone ();
+          // remove visibility modifier
+          explicitImpl.Modifiers &= ~Modifiers.VisibilityMask;
+          var implementedInterface = method.ImplementedInterfaceMembers [0].DeclaringType;
+          explicitImpl.PrivateImplementationType = context.CreateShortType (implementedInterface);
+          script.Replace (node, explicitImpl);
+        },
+        node.NameToken
+      );
+    }
+  }
 }

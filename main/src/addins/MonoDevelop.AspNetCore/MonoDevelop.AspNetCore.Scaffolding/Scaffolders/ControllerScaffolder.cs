@@ -26,25 +26,25 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	abstract class ControllerScaffolder : ScaffolderBase
-	{
-		protected StringField [] nameField = new [] { new StringField ("-name", "Controller name:") };
+  abstract class ControllerScaffolder : ScaffolderBase
+  {
+    protected StringField [] nameField = new [] { new StringField ("-name", "Controller name:") };
 
-		public override string CommandLineName => "controller";
+    public override string CommandLineName => "controller";
 
-		public ControllerScaffolder (ScaffolderArgs args) : this (args, null)
-		{
-		}
+    public ControllerScaffolder (ScaffolderArgs args) : this (args, null)
+    {
+    }
 
-		public ControllerScaffolder (ScaffolderArgs args, string controllerTypeArgument)
-		{
-			var defaultNamespace = args.ParentFolder.Combine ("file.cs");
-			DefaultArgs.Add (
-				new CommandLineArg ("--controllerNamespace", args.Project.GetDefaultNamespace (defaultNamespace))
-			);
+    public ControllerScaffolder (ScaffolderArgs args, string controllerTypeArgument)
+    {
+      var defaultNamespace = args.ParentFolder.Combine ("file.cs");
+      DefaultArgs.Add (
+        new CommandLineArg ("--controllerNamespace", args.Project.GetDefaultNamespace (defaultNamespace))
+      );
 
-			if (controllerTypeArgument != null)
-				DefaultArgs.Add (new CommandLineArg (controllerTypeArgument));
-		}
-	}
+      if (controllerTypeArgument != null)
+        DefaultArgs.Add (new CommandLineArg (controllerTypeArgument));
+    }
+  }
 }

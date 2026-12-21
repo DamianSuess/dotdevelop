@@ -32,24 +32,24 @@ using NuGet.PackageManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class MonoDevelopCommonOperations : ICommonOperations
-	{
-		public Task CollapseAllNodes (ISolutionManager solutionManager)
-		{
-			return Task.CompletedTask;
-		}
+  internal class MonoDevelopCommonOperations : ICommonOperations
+  {
+    public Task CollapseAllNodes (ISolutionManager solutionManager)
+    {
+      return Task.CompletedTask;
+    }
 
-		public Task OpenFile (string fullPath)
-		{
-			return Runtime.RunInMainThread (async () => {
-				await IdeApp.Workbench.OpenDocument (new FilePath (fullPath), null, true);
-			});
-		}
+    public Task OpenFile (string fullPath)
+    {
+      return Runtime.RunInMainThread (async () => {
+        await IdeApp.Workbench.OpenDocument (new FilePath (fullPath), null, true);
+      });
+    }
 
-		public Task SaveSolutionExplorerNodeStates (ISolutionManager solutionManager)
-		{
-			return Task.CompletedTask;
-		}
-	}
+    public Task SaveSolutionExplorerNodeStates (ISolutionManager solutionManager)
+    {
+      return Task.CompletedTask;
+    }
+  }
 }
 

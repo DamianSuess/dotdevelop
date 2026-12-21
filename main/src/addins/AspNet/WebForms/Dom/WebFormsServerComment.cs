@@ -30,32 +30,32 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	public class WebFormsServerComment : XNode
-	{
-		public WebFormsServerComment (DocumentRegion region) : base (region)
-		{
-		}
+  public class WebFormsServerComment : XNode
+  {
+    public WebFormsServerComment (DocumentRegion region) : base (region)
+    {
+    }
 
-		public WebFormsServerComment (DocumentLocation start) : base (start)
-		{
-		}
+    public WebFormsServerComment (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected WebFormsServerComment ()
-		{
-		}
-		
-		protected override XObject NewInstance ()
-		{
-			return new WebFormsServerComment ();
-		}
-		
-		public override string ToString ()
-		{
-			return string.Format ("[WebFormsServerComment Location='{0}'", Region);
-		}
-		
-		public override string FriendlyPathRepresentation {
-			get { return "<%-- --%>"; }
-		}
-	}
+    protected WebFormsServerComment ()
+    {
+    }
+    
+    protected override XObject NewInstance ()
+    {
+      return new WebFormsServerComment ();
+    }
+    
+    public override string ToString ()
+    {
+      return string.Format ("[WebFormsServerComment Location='{0}'", Region);
+    }
+    
+    public override string FriendlyPathRepresentation {
+      get { return "<%-- --%>"; }
+    }
+  }
 }

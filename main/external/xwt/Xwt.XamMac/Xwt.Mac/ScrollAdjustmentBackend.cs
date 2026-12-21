@@ -29,104 +29,104 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	class ScrollAdjustmentBackend: IScrollAdjustmentBackend, IScrollControlBackend
-	{
-		bool vertical;
-		NSScrollView scrollView;
-		IScrollAdjustmentEventSink eventSink;
-		IScrollControlEventSink controlEventSink;
-		ApplicationContext context;
+  class ScrollAdjustmentBackend: IScrollAdjustmentBackend, IScrollControlBackend
+  {
+    bool vertical;
+    NSScrollView scrollView;
+    IScrollAdjustmentEventSink eventSink;
+    IScrollControlEventSink controlEventSink;
+    ApplicationContext context;
 
-		public ScrollAdjustmentBackend (NSScrollView scrollView, bool vertical)
-		{
-			this.vertical = vertical;
-			this.scrollView = scrollView;
-		}
+    public ScrollAdjustmentBackend (NSScrollView scrollView, bool vertical)
+    {
+      this.vertical = vertical;
+      this.scrollView = scrollView;
+    }
 
-		#region IBackend implementation
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.context = context;
-		}
+    #region IBackend implementation
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.context = context;
+    }
 
-		public void EnableEvent (object eventId)
-		{
-		}
+    public void EnableEvent (object eventId)
+    {
+    }
 
-		public void DisableEvent (object eventId)
-		{
-		}
-		#endregion
-		
-		public void NotifyValueChanged ()
-		{
-			context.InvokeUserCode (delegate {
-				if (eventSink != null)
-					eventSink.OnValueChanged ();
-				if (controlEventSink != null)
-					controlEventSink.OnValueChanged ();
-			});
-		}
+    public void DisableEvent (object eventId)
+    {
+    }
+    #endregion
+    
+    public void NotifyValueChanged ()
+    {
+      context.InvokeUserCode (delegate {
+        if (eventSink != null)
+          eventSink.OnValueChanged ();
+        if (controlEventSink != null)
+          controlEventSink.OnValueChanged ();
+      });
+    }
 
-		#region IScrollAdjustmentBackend implementation
-		public void Initialize (IScrollAdjustmentEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-		}
+    #region IScrollAdjustmentBackend implementation
+    public void Initialize (IScrollAdjustmentEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+    }
 
-		public void Initialize (IScrollControlEventSink eventSink)
-		{
-			this.controlEventSink = eventSink;
-		}
+    public void Initialize (IScrollControlEventSink eventSink)
+    {
+      this.controlEventSink = eventSink;
+    }
 
-		CustomClipView ClipView {
-			get { return ((CustomClipView)scrollView.ContentView); }
-		}
+    CustomClipView ClipView {
+      get { return ((CustomClipView)scrollView.ContentView); }
+    }
 
-		public double Value {
-			get {
-				if (vertical)
-					return ClipView.CurrentY;
-				else
-					return ClipView.CurrentX;
-			}
-			set {
-				if (vertical)
-					ClipView.CurrentY = value;
-				else
-					ClipView.CurrentX = value;
-			}
-		}
+    public double Value {
+      get {
+        if (vertical)
+          return ClipView.CurrentY;
+        else
+          return ClipView.CurrentX;
+      }
+      set {
+        if (vertical)
+          ClipView.CurrentY = value;
+        else
+          ClipView.CurrentX = value;
+      }
+    }
 
-		public void SetRange (double lowerValue, double upperValue, double pageSize, double pageIncrement, double stepIncrement, double value)
-		{
-			LowerValue = lowerValue;
-			UpperValue = upperValue;
-			PageSize = pageSize;
-			PageIncrement = pageIncrement;
-			StepIncrement = stepIncrement;
+    public void SetRange (double lowerValue, double upperValue, double pageSize, double pageIncrement, double stepIncrement, double value)
+    {
+      LowerValue = lowerValue;
+      UpperValue = upperValue;
+      PageSize = pageSize;
+      PageIncrement = pageIncrement;
+      StepIncrement = stepIncrement;
 
-			if (vertical)
-				scrollView.VerticalLineScroll = (float)stepIncrement;
-			else
-				scrollView.HorizontalLineScroll = (float)stepIncrement;
+      if (vertical)
+        scrollView.VerticalLineScroll = (float)stepIncrement;
+      else
+        scrollView.HorizontalLineScroll = (float)stepIncrement;
 
-			ClipView.UpdateDocumentSize ();
-			if (Value != value)
-				Value = value;
-		}
+      ClipView.UpdateDocumentSize ();
+      if (Value != value)
+        Value = value;
+    }
 
-		public double LowerValue { get; private set; }
+    public double LowerValue { get; private set; }
 
-		public double UpperValue { get; private set; }
+    public double UpperValue { get; private set; }
 
-		public double PageIncrement { get; private set; }
+    public double PageIncrement { get; private set; }
 
-		public double PageSize { get; private set; }
+    public double PageSize { get; private set; }
 
-		public double StepIncrement { get; private set; }
+    public double StepIncrement { get; private set; }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

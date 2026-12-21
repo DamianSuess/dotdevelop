@@ -31,89 +31,89 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakePackageSourceProvider : IPackageSourceProvider
-	{
-		public List<PackageSource> PackageSources = new List<PackageSource> ();
-		public List<PackageSource> SavedPackageSources;
-		public PackageSource ActivePackageSource;
+  class FakePackageSourceProvider : IPackageSourceProvider
+  {
+    public List<PackageSource> PackageSources = new List<PackageSource> ();
+    public List<PackageSource> SavedPackageSources;
+    public PackageSource ActivePackageSource;
 
-		public string ActivePackageSourceName { get; set; }
+    public string ActivePackageSourceName { get; set; }
 
-		public event EventHandler PackageSourcesChanged;
+    public event EventHandler PackageSourcesChanged;
 
-		public void FirePackageSourcesChanged ()
-		{
-			PackageSourcesChanged?.Invoke (this, new EventArgs ());
-		}
+    public void FirePackageSourcesChanged ()
+    {
+      PackageSourcesChanged?.Invoke (this, new EventArgs ());
+    }
 
-		public void DisablePackageSource (PackageSource source)
-		{
-		}
+    public void DisablePackageSource (PackageSource source)
+    {
+    }
 
-		public bool IsPackageSourceEnabled (PackageSource source)
-		{
-			return PackageSources.Any (packageSource => (packageSource == source) && packageSource.IsEnabled);
-		}
+    public bool IsPackageSourceEnabled (PackageSource source)
+    {
+      return PackageSources.Any (packageSource => (packageSource == source) && packageSource.IsEnabled);
+    }
 
-		public IEnumerable<PackageSource> LoadPackageSources ()
-		{
-			return PackageSources;
-		}
+    public IEnumerable<PackageSource> LoadPackageSources ()
+    {
+      return PackageSources;
+    }
 
-		public void SaveActivePackageSource (PackageSource source)
-		{
-			ActivePackageSource = source;
-			ActivePackageSourceName = source?.Name;
-		}
+    public void SaveActivePackageSource (PackageSource source)
+    {
+      ActivePackageSource = source;
+      ActivePackageSourceName = source?.Name;
+    }
 
-		public void SavePackageSources (IEnumerable<PackageSource> sources)
-		{
-			SavedPackageSources = sources.ToList ();
-			PackageSources.Clear ();
-			PackageSources.AddRange (sources);
-		}
+    public void SavePackageSources (IEnumerable<PackageSource> sources)
+    {
+      SavedPackageSources = sources.ToList ();
+      PackageSources.Clear ();
+      PackageSources.AddRange (sources);
+    }
 
-		public PackageSource GetPackageSourceByName (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public PackageSource GetPackageSourceByName (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public PackageSource GetPackageSourceBySource (string source)
-		{
-			throw new NotImplementedException ();
-		}
+    public PackageSource GetPackageSourceBySource (string source)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void RemovePackageSource (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public void RemovePackageSource (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void EnablePackageSource (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public void EnablePackageSource (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void DisablePackageSource (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public void DisablePackageSource (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void UpdatePackageSource (PackageSource source, bool updateCredentials, bool updateEnabled)
-		{
-			throw new NotImplementedException ();
-		}
+    public void UpdatePackageSource (PackageSource source, bool updateCredentials, bool updateEnabled)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void AddPackageSource (PackageSource source)
-		{
-			throw new NotImplementedException ();
-		}
+    public void AddPackageSource (PackageSource source)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool IsPackageSourceEnabled (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public bool IsPackageSourceEnabled (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public string DefaultPushSource { get; set; }
-	}
+    public string DefaultPushSource { get; set; }
+  }
 }
 

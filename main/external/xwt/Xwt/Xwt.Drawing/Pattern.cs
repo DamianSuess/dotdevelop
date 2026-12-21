@@ -29,41 +29,41 @@ using Xwt.Backends;
 
 namespace Xwt.Drawing
 {
-	public abstract class Pattern: XwtObject, IDisposable
-	{
-		DisposableResourceBackendHandler handler;
+  public abstract class Pattern: XwtObject, IDisposable
+  {
+    DisposableResourceBackendHandler handler;
 
-		internal Pattern ()
-		{
-		}
+    internal Pattern ()
+    {
+    }
 
-		internal void SetBackend (DisposableResourceBackendHandler handler, object backend)
-		{
-			if (this.handler != null) {
-				Dispose ();
-				GC.ReRegisterForFinalize (this);
-			}
-			Backend = backend;
-			this.handler = handler;
-			if (handler.DisposeHandleOnUiThread)
-				ResourceManager.RegisterResource (backend, handler.Dispose);
-			else
-				GC.SuppressFinalize (this);
-		}
+    internal void SetBackend (DisposableResourceBackendHandler handler, object backend)
+    {
+      if (this.handler != null) {
+        Dispose ();
+        GC.ReRegisterForFinalize (this);
+      }
+      Backend = backend;
+      this.handler = handler;
+      if (handler.DisposeHandleOnUiThread)
+        ResourceManager.RegisterResource (backend, handler.Dispose);
+      else
+        GC.SuppressFinalize (this);
+    }
 
-		~Pattern ()
-		{
-			ResourceManager.FreeResource (Backend);
-		}
+    ~Pattern ()
+    {
+      ResourceManager.FreeResource (Backend);
+    }
 
-		public void Dispose ()
-		{
-			if (handler.DisposeHandleOnUiThread) {
-				GC.SuppressFinalize (this);
-				ResourceManager.FreeResource (Backend);
-			} else
-				handler.Dispose (Backend);
-		}
-	}
+    public void Dispose ()
+    {
+      if (handler.DisposeHandleOnUiThread) {
+        GC.SuppressFinalize (this);
+        ResourceManager.FreeResource (Backend);
+      } else
+        handler.Dispose (Backend);
+    }
+  }
 }
 

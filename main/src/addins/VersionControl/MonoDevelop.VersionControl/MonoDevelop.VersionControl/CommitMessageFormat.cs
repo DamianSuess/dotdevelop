@@ -28,25 +28,25 @@
 
 namespace MonoDevelop.VersionControl
 {
-	public class CommitMessageFormat
-	{
-		public CommitMessageFormat ()
-		{
-			MaxColumns = 70;
-			TabWidth = 8;
-			ShowFilesForSingleComment = true;
-		}
-		
-		public CommitMessageStyle Style { get; set; }
-		
-		public int MaxColumns { get; set; }
-		
-		public int TabWidth { get; set; }
-		
-		public bool TabsAsSpaces { get; set; }
-		
-		public int AppendNewlines { get; set; }
-		
-		public bool ShowFilesForSingleComment { get; set; }
-	}
+  public class CommitMessageFormat
+  {
+    public CommitMessageFormat ()
+    {
+      MaxColumns = 70;
+      TabWidth = 8;
+      ShowFilesForSingleComment = true;
+    }
+    
+    public CommitMessageStyle Style { get; set; }
+    
+    public int MaxColumns { get; set; }
+    
+    public int TabWidth { get; set; }
+    
+    public bool TabsAsSpaces { get; set; }
+    
+    public int AppendNewlines { get; set; }
+    
+    public bool ShowFilesForSingleComment { get; set; }
+  }
 }

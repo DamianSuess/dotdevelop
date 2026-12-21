@@ -34,69 +34,69 @@ using MonoDevelop.PackageManagement.NodeBuilders;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal class ProjectPackagesFolderNodeCommandHandler : NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			var runner = new ManagePackagesDialogRunner ();
-			runner.Run (IdeApp.ProjectOperations.CurrentSelectedProject);
-		}
+  internal class ProjectPackagesFolderNodeCommandHandler : NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      var runner = new ManagePackagesDialogRunner ();
+      runner.Run (IdeApp.ProjectOperations.CurrentSelectedProject);
+    }
 
-		[CommandUpdateHandler (PackagesFolderNodeCommands.ReinstallAllPackagesInProject)]
-		void UpdateReinstallPackages (CommandInfo info)
-		{
-			var packagesFolderNode = (ProjectPackagesFolderNode)CurrentNode.DataItem;
-			info.Visible = packagesFolderNode.AnyPackageReferencesRequiringReinstallation ();
-		}
+    [CommandUpdateHandler (PackagesFolderNodeCommands.ReinstallAllPackagesInProject)]
+    void UpdateReinstallPackages (CommandInfo info)
+    {
+      var packagesFolderNode = (ProjectPackagesFolderNode)CurrentNode.DataItem;
+      info.Visible = packagesFolderNode.AnyPackageReferencesRequiringReinstallation ();
+    }
 
-		[CommandHandler (PackagesFolderNodeCommands.ReinstallAllPackagesInProject)]
-		public void ReinstallPackages ()
-		{
-			try {
-				var packagesFolderNode = (ProjectPackagesFolderNode)CurrentNode.DataItem;
-				List<ReinstallNuGetPackageAction> reinstallActions = CreateReinstallActions (packagesFolderNode).ToList ();
-				ProgressMonitorStatusMessage progressMessage = CreateProgressMessage (reinstallActions);
-				PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, reinstallActions);
-			} catch (Exception ex) {
-				ShowStatusBarError (ex);
-			}
-		}
+    [CommandHandler (PackagesFolderNodeCommands.ReinstallAllPackagesInProject)]
+    public void ReinstallPackages ()
+    {
+      try {
+        var packagesFolderNode = (ProjectPackagesFolderNode)CurrentNode.DataItem;
+        List<ReinstallNuGetPackageAction> reinstallActions = CreateReinstallActions (packagesFolderNode).ToList ();
+        ProgressMonitorStatusMessage progressMessage = CreateProgressMessage (reinstallActions);
+        PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, reinstallActions);
+      } catch (Exception ex) {
+        ShowStatusBarError (ex);
+      }
+    }
 
-		IEnumerable<ReinstallNuGetPackageAction> CreateReinstallActions (ProjectPackagesFolderNode packagesFolderNode)
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (packagesFolderNode.Project.ParentSolution);
+    IEnumerable<ReinstallNuGetPackageAction> CreateReinstallActions (ProjectPackagesFolderNode packagesFolderNode)
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (packagesFolderNode.Project.ParentSolution);
 
-			return packagesFolderNode.GetPackageReferencesNodes ()
-				.Select (packageReferenceNode => CreateReinstallPackageAction (packageReferenceNode, solutionManager));
-		}
+      return packagesFolderNode.GetPackageReferencesNodes ()
+        .Select (packageReferenceNode => CreateReinstallPackageAction (packageReferenceNode, solutionManager));
+    }
 
-		ReinstallNuGetPackageAction CreateReinstallPackageAction (
-			PackageReferenceNode packageReference,
-			IMonoDevelopSolutionManager solutionManager)
-		{
-			var action = new ReinstallNuGetPackageAction (
-				packageReference.Project,
-				solutionManager);
+    ReinstallNuGetPackageAction CreateReinstallPackageAction (
+      PackageReferenceNode packageReference,
+      IMonoDevelopSolutionManager solutionManager)
+    {
+      var action = new ReinstallNuGetPackageAction (
+        packageReference.Project,
+        solutionManager);
 
-			action.PackageId = packageReference.Id;
-			action.Version = packageReference.Version;
+      action.PackageId = packageReference.Id;
+      action.Version = packageReference.Version;
 
-			return action;
-		}
+      return action;
+    }
 
-		ProgressMonitorStatusMessage CreateProgressMessage (IEnumerable<ReinstallNuGetPackageAction> actions)
-		{
-			if (actions.Count () == 1) {
-				return ProgressMonitorStatusMessageFactory.CreateRetargetingSinglePackageMessage (actions.First ().PackageId);
-			}
-			return ProgressMonitorStatusMessageFactory.CreateRetargetingPackagesInProjectMessage (actions.Count ());
-		}
+    ProgressMonitorStatusMessage CreateProgressMessage (IEnumerable<ReinstallNuGetPackageAction> actions)
+    {
+      if (actions.Count () == 1) {
+        return ProgressMonitorStatusMessageFactory.CreateRetargetingSinglePackageMessage (actions.First ().PackageId);
+      }
+      return ProgressMonitorStatusMessageFactory.CreateRetargetingPackagesInProjectMessage (actions.Count ());
+    }
 
-		void ShowStatusBarError (Exception ex)
-		{
-			ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateRetargetingPackagesInProjectMessage ();
-			PackageManagementServices.BackgroundPackageActionRunner.ShowError (message, ex);
-		}
-	}
+    void ShowStatusBarError (Exception ex)
+    {
+      ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateRetargetingPackagesInProjectMessage ();
+      PackageManagementServices.BackgroundPackageActionRunner.ShowError (message, ex);
+    }
+  }
 }
 

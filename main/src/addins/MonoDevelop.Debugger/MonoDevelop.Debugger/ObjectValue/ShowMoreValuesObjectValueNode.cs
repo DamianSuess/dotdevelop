@@ -26,19 +26,19 @@
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// Special node used to indicate that more values are available. 
-	/// </summary>
-	sealed class ShowMoreValuesObjectValueNode : ObjectValueNode
-	{
-		public ShowMoreValuesObjectValueNode (ObjectValueNode enumerableNode) : base (string.Empty)
-		{
-			EnumerableNode = enumerableNode;
-			Parent = enumerableNode;
-		}
+  /// <summary>
+  /// Special node used to indicate that more values are available. 
+  /// </summary>
+  sealed class ShowMoreValuesObjectValueNode : ObjectValueNode
+  {
+    public ShowMoreValuesObjectValueNode (ObjectValueNode enumerableNode) : base (string.Empty)
+    {
+      EnumerableNode = enumerableNode;
+      Parent = enumerableNode;
+    }
 
-		public override bool IsEnumerable => true;
+    public override bool IsEnumerable => true;
 
-		public ObjectValueNode EnumerableNode { get; }
-	}
+    public ObjectValueNode EnumerableNode { get; }
+  }
 }

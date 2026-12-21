@@ -34,42 +34,42 @@ using System.Threading;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class ProcessAsyncOperation: AsyncOperation
-	{
-		protected ProcessAsyncOperation ()
-		{
-		}
+  public class ProcessAsyncOperation: AsyncOperation
+  {
+    protected ProcessAsyncOperation ()
+    {
+    }
 
-		public ProcessAsyncOperation (Task task, CancellationTokenSource cancellationTokenSource): base (task, cancellationTokenSource)
-		{
-		}
+    public ProcessAsyncOperation (Task task, CancellationTokenSource cancellationTokenSource): base (task, cancellationTokenSource)
+    {
+    }
 
-		public int ExitCode { get; set; }
+    public int ExitCode { get; set; }
 
-		int processId;
-		public int ProcessId {
-			get {
-				return processId;
-			}
-			set {
-				if (processId != value) {
-					processId = value;
-					ProcessIdSet?.Invoke (this);
-				}
-			}
-		}
+    int processId;
+    public int ProcessId {
+      get {
+        return processId;
+      }
+      set {
+        if (processId != value) {
+          processId = value;
+          ProcessIdSet?.Invoke (this);
+        }
+      }
+    }
 
-		public event Action<ProcessAsyncOperation> ProcessIdSet;
-	}
+    public event Action<ProcessAsyncOperation> ProcessIdSet;
+  }
 
-	public class NullProcessAsyncOperation : ProcessAsyncOperation
-	{
-		public NullProcessAsyncOperation (int exitCode)
-		{
-			ExitCode = exitCode;
-		}
+  public class NullProcessAsyncOperation : ProcessAsyncOperation
+  {
+    public NullProcessAsyncOperation (int exitCode)
+    {
+      ExitCode = exitCode;
+    }
 
-		public static NullProcessAsyncOperation Success = new NullProcessAsyncOperation (0);
-		public static NullProcessAsyncOperation Failure = new NullProcessAsyncOperation (1);
-	}
+    public static NullProcessAsyncOperation Success = new NullProcessAsyncOperation (0);
+    public static NullProcessAsyncOperation Failure = new NullProcessAsyncOperation (1);
+  }
 }

@@ -31,87 +31,87 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Commands
 {
-	class CommandToggleToolButton: Gtk.ToggleToolButton, ICommandUserItem
-	{
-		CommandManager commandManager;
-		object commandId;
-		bool updating;
-		object initialTarget;
-		string lastDesc;
-		CommandInfo lastCmdInfo;
-		
-		public CommandToggleToolButton (object commandId, CommandManager commandManager): base ("")
-		{
-			this.commandId = commandId;
-			this.commandManager = commandManager;
-		}
-		
-		protected override void OnParentSet (Gtk.Widget parent)
-		{
-			base.OnParentSet (parent);
-			if (Parent == null) return;
+  class CommandToggleToolButton: Gtk.ToggleToolButton, ICommandUserItem
+  {
+    CommandManager commandManager;
+    object commandId;
+    bool updating;
+    object initialTarget;
+    string lastDesc;
+    CommandInfo lastCmdInfo;
+    
+    public CommandToggleToolButton (object commandId, CommandManager commandManager): base ("")
+    {
+      this.commandId = commandId;
+      this.commandManager = commandManager;
+    }
+    
+    protected override void OnParentSet (Gtk.Widget parent)
+    {
+      base.OnParentSet (parent);
+      if (Parent == null) return;
 
-			((ICommandUserItem)this).Update (new CommandTargetRoute ());
-		}
-		
-		void ICommandUserItem.Update (CommandTargetRoute targetRoute)
-		{
-			if (commandManager != null) {
-				CommandInfo cinfo = commandManager.GetCommandInfo (commandId, targetRoute);
-				this.initialTarget = targetRoute.InitialTarget;
-				Update (cinfo);
-			}
-		}
-		
-		protected override void OnClicked ()
-		{
-			base.OnClicked ();
-			if (updating) return;
+      ((ICommandUserItem)this).Update (new CommandTargetRoute ());
+    }
+    
+    void ICommandUserItem.Update (CommandTargetRoute targetRoute)
+    {
+      if (commandManager != null) {
+        CommandInfo cinfo = commandManager.GetCommandInfo (commandId, targetRoute);
+        this.initialTarget = targetRoute.InitialTarget;
+        Update (cinfo);
+      }
+    }
+    
+    protected override void OnClicked ()
+    {
+      base.OnClicked ();
+      if (updating) return;
 
-			if (commandManager == null)
-				throw new InvalidOperationException ();
-				
-			commandManager.DispatchCommand (commandId, null, initialTarget, CommandSource.MainToolbar, lastCmdInfo);
-		}
-		
-		IconId stockId = null;
-		ImageView iconWidget;
-		
-		void Update (CommandInfo cmdInfo)
-		{
-			lastCmdInfo = cmdInfo;
-			updating = true;
-			if (Active != cmdInfo.Checked)
-				Active = cmdInfo.Checked;
-			updating = false;
-			
-			//same as CommandToolButton
-			//only update each if changed, else we grab focus from tooltips during the command scane
-			if (lastDesc != cmdInfo.Description) {
-				string toolTip;
-				if (string.IsNullOrEmpty (cmdInfo.AccelKey)) {
-					toolTip = cmdInfo.Description;
-				} else {
-					toolTip = cmdInfo.Description + " (" + KeyBindingManager.BindingToDisplayLabel (cmdInfo.AccelKey, false) + ")";
-				}
-				TooltipText = toolTip;
-				lastDesc = cmdInfo.Description;
-			}
-			
-			if (Label != cmdInfo.Text)
-				Label = cmdInfo.Text;
-			if (cmdInfo.Icon != stockId) {
-				stockId = cmdInfo.Icon;
-				this.IconWidget = iconWidget = new ImageView (cmdInfo.Icon, Gtk.IconSize.Menu);
-			}
-			if (IconWidget != null && cmdInfo.Enabled != Sensitive)
-				iconWidget.Image = iconWidget.Image.WithStyles (cmdInfo.Enabled ? "" : "disabled").WithAlpha (cmdInfo.Enabled ? 1.0 : 0.4);
-			if (cmdInfo.Enabled != Sensitive)
-				Sensitive = cmdInfo.Enabled;
-			if (cmdInfo.Visible != Visible)
-				Visible = cmdInfo.Visible;
-			if (cmdInfo.Icon.IsNull)
-				IsImportant = true;
-		}
-	}
+      if (commandManager == null)
+        throw new InvalidOperationException ();
+        
+      commandManager.DispatchCommand (commandId, null, initialTarget, CommandSource.MainToolbar, lastCmdInfo);
+    }
+    
+    IconId stockId = null;
+    ImageView iconWidget;
+    
+    void Update (CommandInfo cmdInfo)
+    {
+      lastCmdInfo = cmdInfo;
+      updating = true;
+      if (Active != cmdInfo.Checked)
+        Active = cmdInfo.Checked;
+      updating = false;
+      
+      //same as CommandToolButton
+      //only update each if changed, else we grab focus from tooltips during the command scane
+      if (lastDesc != cmdInfo.Description) {
+        string toolTip;
+        if (string.IsNullOrEmpty (cmdInfo.AccelKey)) {
+          toolTip = cmdInfo.Description;
+        } else {
+          toolTip = cmdInfo.Description + " (" + KeyBindingManager.BindingToDisplayLabel (cmdInfo.AccelKey, false) + ")";
+        }
+        TooltipText = toolTip;
+        lastDesc = cmdInfo.Description;
+      }
+      
+      if (Label != cmdInfo.Text)
+        Label = cmdInfo.Text;
+      if (cmdInfo.Icon != stockId) {
+        stockId = cmdInfo.Icon;
+        this.IconWidget = iconWidget = new ImageView (cmdInfo.Icon, Gtk.IconSize.Menu);
+      }
+      if (IconWidget != null && cmdInfo.Enabled != Sensitive)
+        iconWidget.Image = iconWidget.Image.WithStyles (cmdInfo.Enabled ? "" : "disabled").WithAlpha (cmdInfo.Enabled ? 1.0 : 0.4);
+      if (cmdInfo.Enabled != Sensitive)
+        Sensitive = cmdInfo.Enabled;
+      if (cmdInfo.Visible != Visible)
+        Visible = cmdInfo.Visible;
+      if (cmdInfo.Icon.IsNull)
+        IsImportant = true;
+    }
+  }
 }

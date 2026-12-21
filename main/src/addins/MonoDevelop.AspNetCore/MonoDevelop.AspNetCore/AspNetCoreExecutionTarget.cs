@@ -30,18 +30,18 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.AspNetCore
 {
-	public class AspNetCoreExecutionTarget : ExecutionTarget
-	{
-		internal AspNetCoreExecutionTarget (DesktopApplication desktopApplication)
-		{
-			DesktopApplication = desktopApplication;
-			Image = Stock.Browser;
-		}
+  public class AspNetCoreExecutionTarget : ExecutionTarget
+  {
+    internal AspNetCoreExecutionTarget (DesktopApplication desktopApplication)
+    {
+      DesktopApplication = desktopApplication;
+      Image = Stock.Browser;
+    }
 
-		public override string Name => DesktopApplication.DisplayName;
+    public override string Name => DesktopApplication.DisplayName;
 
-		public override string Id => DesktopApplication.Id;
+    public override string Id => DesktopApplication.Id;
 
-		public DesktopApplication DesktopApplication { get; }
-	}
+    public DesktopApplication DesktopApplication { get; }
+  }
 }

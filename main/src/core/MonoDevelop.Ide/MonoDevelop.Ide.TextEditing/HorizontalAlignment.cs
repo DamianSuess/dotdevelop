@@ -33,17 +33,17 @@ using MonoDevelop.Projects.Text;
 namespace MonoDevelop.Ide.TextEditing
 {
 
-	public enum HorizontalAlignment
-	{
-		Left,
-		Right,
-		Center,
-		LineLeft,
-		LineRight,
-		LineCenter,
-		ViewLeft,
-		ViewRight,
-		ViewCenter
-	}
-	
-	}
+  public enum HorizontalAlignment
+  {
+    Left,
+    Right,
+    Center,
+    LineLeft,
+    LineRight,
+    LineCenter,
+    ViewLeft,
+    ViewRight,
+    ViewCenter
+  }
+  
+  }

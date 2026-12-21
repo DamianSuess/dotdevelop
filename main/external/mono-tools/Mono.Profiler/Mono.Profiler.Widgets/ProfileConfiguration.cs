@@ -25,84 +25,84 @@ using System.Text;
 using System.Xml.Serialization;
 
 namespace Mono.Profiler.Widgets {
-	
-	[Flags]
-	public enum ProfileMode {
-		None = 0,
-		Allocations = 1 << 0,
-		Instrumented = 1 << 1,
-		Statistical = 1 << 2,
-		HeapSummary = 1 << 3,
-		HeapSnaphot = 1 << 4,
-	}
+  
+  [Flags]
+  public enum ProfileMode {
+    None = 0,
+    Allocations = 1 << 0,
+    Instrumented = 1 << 1,
+    Statistical = 1 << 2,
+    HeapSummary = 1 << 3,
+    HeapSnaphot = 1 << 4,
+  }
 
-	public class ProfileConfiguration {
+  public class ProfileConfiguration {
 
-		public ProfileConfiguration () {}
+    public ProfileConfiguration () {}
 
-		string assembly_path;
-		[XmlAttribute]
-		public string AssemblyPath {
-			get { return assembly_path; }
-			set { assembly_path = value; }
-		}
+    string assembly_path;
+    [XmlAttribute]
+    public string AssemblyPath {
+      get { return assembly_path; }
+      set { assembly_path = value; }
+    }
 
-		ProfileMode mode = ProfileMode.Statistical;
-		[XmlAttribute]
-		public ProfileMode Mode {
-			get { return mode; }
-			set { mode = value; }
-		}
+    ProfileMode mode = ProfileMode.Statistical;
+    [XmlAttribute]
+    public ProfileMode Mode {
+      get { return mode; }
+      set { mode = value; }
+    }
 
-		bool start_enabled = true;
-		[XmlAttribute]
-		public bool StartEnabled {
-			get { return start_enabled; }
-			set { start_enabled = value; }
-		}
+    bool start_enabled = true;
+    [XmlAttribute]
+    public bool StartEnabled {
+      get { return start_enabled; }
+      set { start_enabled = value; }
+    }
 
-		public string ToArgs ()
-		{
-			StringBuilder sb = new StringBuilder ();
-			if ((Mode & ProfileMode.Allocations) != 0)
-				sb.Append ("alloc");
+    public string ToArgs ()
+    {
+      StringBuilder sb = new StringBuilder ();
+      if ((Mode & ProfileMode.Allocations) != 0)
+        sb.Append ("alloc");
 
-			if ((Mode & ProfileMode.Instrumented) != 0) {
-				if (sb.Length > 0)
-					sb.Append (",");
-				sb.Append ("calls");
-			}
+      if ((Mode & ProfileMode.Instrumented) != 0) {
+        if (sb.Length > 0)
+          sb.Append (",");
+        sb.Append ("calls");
+      }
 
-			if ((Mode & ProfileMode.Statistical) != 0) {
-				if (sb.Length > 0)
-					sb.Append (",");
-				sb.Append ("s=128");
-			}
+      if ((Mode & ProfileMode.Statistical) != 0) {
+        if (sb.Length > 0)
+          sb.Append (",");
+        sb.Append ("s=128");
+      }
 
-			if (!StartEnabled)
-				sb.Append (",sd");
+      if (!StartEnabled)
+        sb.Append (",sd");
 
-			return sb.ToString ();
-		}
+      return sb.ToString ();
+    }
 
-		public override string ToString ()
-		{
-			return System.IO.Path.GetFileName (AssemblyPath) + ":" + Mode + ", StartEnabled=" + StartEnabled;
-		}
+    public override string ToString ()
+    {
+      return System.IO.Path.GetFileName (AssemblyPath) + ":" + Mode + ", StartEnabled=" + StartEnabled;
+    }
 
-		public override bool Equals (object o)
-		{
-			if (o is ProfileConfiguration) {
-				ProfileConfiguration c = o as ProfileConfiguration;
-				return AssemblyPath == c.AssemblyPath && Mode == c.Mode && StartEnabled == c.StartEnabled;
-			} else
-				return false;
-		}
+    public override bool Equals (object o)
+    {
+      if (o is ProfileConfiguration) {
+        ProfileConfiguration c = o as ProfileConfiguration;
+        return AssemblyPath == c.AssemblyPath && Mode == c.Mode && StartEnabled == c.StartEnabled;
+      } else
+        return false;
+    }
 
-		public override int GetHashCode ()
-		{
-			return AssemblyPath.GetHashCode () ^ Mode.GetHashCode () ^ StartEnabled.GetHashCode ();
-		}
-	}
+    public override int GetHashCode ()
+    {
+      return AssemblyPath.GetHashCode () ^ Mode.GetHashCode () ^ StartEnabled.GetHashCode ();
+    }
+  }
 }
 

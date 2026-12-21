@@ -36,64 +36,64 @@ using MonoDevelop.Ide.Extensions;
 
 namespace MonoDevelop.Ide
 {
-	public class MonoDevelopOptions
-	{
-		MonoDevelopOptions ()
-		{
-			IpcTcp = (PlatformID.Unix != Environment.OSVersion.Platform);
-			RedirectOutput = true;
-		}
+  public class MonoDevelopOptions
+  {
+    MonoDevelopOptions ()
+    {
+      IpcTcp = (PlatformID.Unix != Environment.OSVersion.Platform);
+      RedirectOutput = true;
+    }
 
-		Mono.Options.OptionSet GetOptionSet ()
-		{
-			return new Mono.Options.OptionSet {
-				{ "no-splash", "Do not display splash screen (deprecated).", s => {} },
-				{ "no-start-window", "Do not display start window", s => NoStartWindow = true },
-				{ "ipc-tcp", "Use the Tcp channel for inter-process communication.", s => IpcTcp = true },
-				{ "new-window", "Do not open in an existing instance of " + BrandingService.ApplicationName, s => NewWindow = true },
-				{ "h|?|help", "Show help", s => ShowHelp = true },
-				{ "perf-log", "Enable performance counter logging", s => PerfLog = true },
-				{ "no-redirect", "Disable redirection of stdout/stderr to a log file", s => RedirectOutput = false },
-			};
-		}
+    Mono.Options.OptionSet GetOptionSet ()
+    {
+      return new Mono.Options.OptionSet {
+        { "no-splash", "Do not display splash screen (deprecated).", s => {} },
+        { "no-start-window", "Do not display start window", s => NoStartWindow = true },
+        { "ipc-tcp", "Use the Tcp channel for inter-process communication.", s => IpcTcp = true },
+        { "new-window", "Do not open in an existing instance of " + BrandingService.ApplicationName, s => NewWindow = true },
+        { "h|?|help", "Show help", s => ShowHelp = true },
+        { "perf-log", "Enable performance counter logging", s => PerfLog = true },
+        { "no-redirect", "Disable redirection of stdout/stderr to a log file", s => RedirectOutput = false },
+      };
+    }
 
-		public static MonoDevelopOptions Parse (string [] args)
-		{
-			var opt = new MonoDevelopOptions ();
-			var optSet = opt.GetOptionSet ();
+    public static MonoDevelopOptions Parse (string [] args)
+    {
+      var opt = new MonoDevelopOptions ();
+      var optSet = opt.GetOptionSet ();
 
-			try {
-				opt.RemainingArgs = optSet.Parse (args);
-			} catch (Mono.Options.OptionException ex) {
-				opt.Error = ex.ToString ();
-			}
+      try {
+        opt.RemainingArgs = optSet.Parse (args);
+      } catch (Mono.Options.OptionException ex) {
+        opt.Error = ex.ToString ();
+      }
 
-			if (opt.Error != null) {
-				Console.WriteLine ("ERROR: {0}", opt.Error);
-				Console.WriteLine ("Pass --help for usage information.");
-			}
+      if (opt.Error != null) {
+        Console.WriteLine ("ERROR: {0}", opt.Error);
+        Console.WriteLine ("Pass --help for usage information.");
+      }
 
-			if (opt.ShowHelp) {
-				Console.WriteLine (BrandingService.ApplicationName + " " + BuildInfo.VersionLabel);
-				Console.WriteLine ("Options:");
-				optSet.WriteOptionDescriptions (Console.Out);
-				const string openFileText = "      file.ext;line;column";
-				Console.Write (openFileText);
-				Console.Write (new string (' ', 29 - openFileText.Length));
-				Console.WriteLine ("Opens a file at specified integer line and column");
-			}
+      if (opt.ShowHelp) {
+        Console.WriteLine (BrandingService.ApplicationName + " " + BuildInfo.VersionLabel);
+        Console.WriteLine ("Options:");
+        optSet.WriteOptionDescriptions (Console.Out);
+        const string openFileText = "      file.ext;line;column";
+        Console.Write (openFileText);
+        Console.Write (new string (' ', 29 - openFileText.Length));
+        Console.WriteLine ("Opens a file at specified integer line and column");
+      }
 
-			return opt;
-		}
+      return opt;
+    }
 
-		public bool NoStartWindow { get; set; }
-		public bool IpcTcp { get; set; }
-		public bool NewWindow { get; set; }
-		public bool ShowHelp { get; set; }
-		public bool PerfLog { get; set; }
-		public bool RedirectOutput { get; set; }
-		public string Error { get; set; }
-		public IList<string> RemainingArgs { get; set; }
-		public IdeCustomizer IdeCustomizer { get; set; }
-	}
+    public bool NoStartWindow { get; set; }
+    public bool IpcTcp { get; set; }
+    public bool NewWindow { get; set; }
+    public bool ShowHelp { get; set; }
+    public bool PerfLog { get; set; }
+    public bool RedirectOutput { get; set; }
+    public string Error { get; set; }
+    public IList<string> RemainingArgs { get; set; }
+    public IdeCustomizer IdeCustomizer { get; set; }
+  }
 }

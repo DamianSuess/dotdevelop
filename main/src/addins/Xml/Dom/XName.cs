@@ -29,75 +29,75 @@ using System;
 namespace MonoDevelop.Xml.Dom
 {
 
-	public struct XName : IEquatable<XName>
-	{
-		readonly string prefix;
-		readonly string name;
+  public struct XName : IEquatable<XName>
+  {
+    readonly string prefix;
+    readonly string name;
 
-		public XName (string prefix, string name)
-		{
-			this.prefix = prefix;
-			this.name = name;
-		}
+    public XName (string prefix, string name)
+    {
+      this.prefix = prefix;
+      this.name = name;
+    }
 
-		public XName (string name)
-		{
-			prefix = null;
-			this.name = name;
-		}
+    public XName (string name)
+    {
+      prefix = null;
+      this.name = name;
+    }
 
-		public string Prefix { get { return prefix; } }
-		public string Name { get { return name; } }
-		public string FullName { get { return prefix == null? name : prefix + ':' + name; } }
+    public string Prefix { get { return prefix; } }
+    public string Name { get { return name; } }
+    public string FullName { get { return prefix == null? name : prefix + ':' + name; } }
 
-		public bool IsValid { get { return !string.IsNullOrEmpty (name); } }
-		public bool HasPrefix { get { return !string.IsNullOrEmpty (prefix); } }
+    public bool IsValid { get { return !string.IsNullOrEmpty (name); } }
+    public bool HasPrefix { get { return !string.IsNullOrEmpty (prefix); } }
 
-		#region Equality
+    #region Equality
 
-		public static bool operator == (XName x, XName y)
-		{
-			return x.Equals (y);
-		}
+    public static bool operator == (XName x, XName y)
+    {
+      return x.Equals (y);
+    }
 
-		public static bool operator != (XName x, XName y)
-		{
-			return !x.Equals (y);
-		}
+    public static bool operator != (XName x, XName y)
+    {
+      return !x.Equals (y);
+    }
 
-		public bool Equals (XName other)
-		{
-			return prefix == other.prefix && name == other.name;
-		}
+    public bool Equals (XName other)
+    {
+      return prefix == other.prefix && name == other.name;
+    }
 
-		public override bool Equals (object obj)
-		{
-			if (!(obj is XName))
-				return false;
-			return Equals ((XName) obj);
-		}
+    public override bool Equals (object obj)
+    {
+      if (!(obj is XName))
+        return false;
+      return Equals ((XName) obj);
+    }
 
-		public override int GetHashCode ()
-		{
-			int hash = 0;
-			if (prefix != null) hash += prefix.GetHashCode ();
-			if (name != null) hash += name.GetHashCode ();
-			return hash;
-		}
+    public override int GetHashCode ()
+    {
+      int hash = 0;
+      if (prefix != null) hash += prefix.GetHashCode ();
+      if (name != null) hash += name.GetHashCode ();
+      return hash;
+    }
 
-		#endregion
+    #endregion
 
-		public static bool Equals (XName a, XName b, bool ignoreCase)
-		{
-			var comp = ignoreCase? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-			return string.Equals (a.prefix, b.prefix, comp) && string.Equals (a.name, b.name, comp);
-		}
+    public static bool Equals (XName a, XName b, bool ignoreCase)
+    {
+      var comp = ignoreCase? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+      return string.Equals (a.prefix, b.prefix, comp) && string.Equals (a.name, b.name, comp);
+    }
 
-		public override string ToString ()
-		{
-			if (!HasPrefix)
-				return name;
-			return prefix + ":" + name;
-		}
-	}
+    public override string ToString ()
+    {
+      if (!HasPrefix)
+        return name;
+      return prefix + ":" + name;
+    }
+  }
 }

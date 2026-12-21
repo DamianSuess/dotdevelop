@@ -28,65 +28,65 @@ using System.Runtime.InteropServices;
 
 namespace MacPlatform
 {
-	static class Interop
-	{
-		[DllImport ("libc")]
-		extern static int sysctlbyname (string name, IntPtr oldP, ref nint oldLen, IntPtr newP, nint newlen);
+  static class Interop
+  {
+    [DllImport ("libc")]
+    extern static int sysctlbyname (string name, IntPtr oldP, ref nint oldLen, IntPtr newP, nint newlen);
 
-		internal static int SysCtl (string name, out string result)
-		{
-			nint resultLen = 128;
-			var resultHandle = Marshal.AllocHGlobal ((int)resultLen);
-			var retval = sysctlbyname (name, resultHandle, ref resultLen, IntPtr.Zero, 0);
+    internal static int SysCtl (string name, out string result)
+    {
+      nint resultLen = 128;
+      var resultHandle = Marshal.AllocHGlobal ((int)resultLen);
+      var retval = sysctlbyname (name, resultHandle, ref resultLen, IntPtr.Zero, 0);
 
-			// resultLen includes the null terminal, so we want to cut it off
-			// but if resultLen < 2 then there's no characters
-			if (retval != 0 || resultLen < 2) {
-				result = "Unknown";
-				return retval;
-			}
+      // resultLen includes the null terminal, so we want to cut it off
+      // but if resultLen < 2 then there's no characters
+      if (retval != 0 || resultLen < 2) {
+        result = "Unknown";
+        return retval;
+      }
 
-			result = Marshal.PtrToStringAuto (resultHandle, (int)resultLen - 1);
+      result = Marshal.PtrToStringAuto (resultHandle, (int)resultLen - 1);
 
-			Marshal.FreeHGlobal (resultHandle);
+      Marshal.FreeHGlobal (resultHandle);
 
-			return retval;
-		}
+      return retval;
+    }
 
-		internal static int SysCtl (string name, out int result)
-		{
-			nint resultLen = 128;
-			var resultHandle = Marshal.AllocHGlobal ((int)resultLen);
-			var retval = sysctlbyname (name, resultHandle, ref resultLen, IntPtr.Zero, 0);
+    internal static int SysCtl (string name, out int result)
+    {
+      nint resultLen = 128;
+      var resultHandle = Marshal.AllocHGlobal ((int)resultLen);
+      var retval = sysctlbyname (name, resultHandle, ref resultLen, IntPtr.Zero, 0);
 
-			if (retval != 0) {
-				result = -1;
-				return retval;
-			}
+      if (retval != 0) {
+        result = -1;
+        return retval;
+      }
 
-			result = Marshal.ReadInt32 (resultHandle);
+      result = Marshal.ReadInt32 (resultHandle);
 
-			Marshal.FreeHGlobal (resultHandle);
+      Marshal.FreeHGlobal (resultHandle);
 
-			return retval;
-		}
+      return retval;
+    }
 
-		internal static int SysCtl (string name, out long result)
-		{
-			nint resultLen = 128;
-			var resultHandle = Marshal.AllocHGlobal ((int)resultLen);
-			var retval = sysctlbyname (name, resultHandle, ref resultLen, IntPtr.Zero, 0);
+    internal static int SysCtl (string name, out long result)
+    {
+      nint resultLen = 128;
+      var resultHandle = Marshal.AllocHGlobal ((int)resultLen);
+      var retval = sysctlbyname (name, resultHandle, ref resultLen, IntPtr.Zero, 0);
 
-			if (retval != 0) {
-				result = -1;
-				return retval;
-			}
+      if (retval != 0) {
+        result = -1;
+        return retval;
+      }
 
-			result = Marshal.ReadInt64 (resultHandle);
+      result = Marshal.ReadInt64 (resultHandle);
 
-			Marshal.FreeHGlobal (resultHandle);
+      Marshal.FreeHGlobal (resultHandle);
 
-			return retval;
-		}
-	}
+      return retval;
+    }
+  }
 }

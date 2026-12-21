@@ -28,32 +28,32 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	interface IMonoDevelopEditorOperations : Microsoft.VisualStudio.Text.Operations.IEditorOperations
-	{
-		void SwitchCaretMode ();
+  interface IMonoDevelopEditorOperations : Microsoft.VisualStudio.Text.Operations.IEditorOperations
+  {
+    void SwitchCaretMode ();
 
-		void DeletePreviousSubword ();
+    void DeletePreviousSubword ();
 
-		void DeleteNextSubword ();
+    void DeleteNextSubword ();
 
-		void StartCaretPulseAnimation ();
+    void StartCaretPulseAnimation ();
 
-		void JoinLines ();
+    void JoinLines ();
 
-		void MoveToNextSubWord ();
+    void MoveToNextSubWord ();
 
-		void MoveToPrevSubWord ();
+    void MoveToPrevSubWord ();
 
-		void Undo ();
+    void Undo ();
 
-		void Redo ();
+    void Redo ();
 
-		void MoveBlockUp ();
+    void MoveBlockUp ();
 
-		void MoveBlockDown ();
+    void MoveBlockDown ();
 
-		void ToggleBlockSelectionMode ();
+    void ToggleBlockSelectionMode ();
 
-		void ShowQuickInfo ();
-	}
+    void ShowQuickInfo ();
+  }
 }

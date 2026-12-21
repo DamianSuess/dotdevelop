@@ -29,30 +29,30 @@ using Mono.MHex.Data;
 
 namespace Mono.MHex
 {
-	static class DeleteActions
-	{
-		public static void Backspace (HexEditorData data)
-		{
-			if (data.IsSomethingSelected) {
-				data.DeleteSelection ();
-				return;
-			}
-			if (data.Caret.Offset == 0)
-				return;
-			data.ByteBuffer.Remove (data.Caret.Offset - 1, 1);
-			data.Caret.Offset--;
-		}
-		
-		public static void Delete (HexEditorData data)
-		{
-			if (data.IsSomethingSelected) {
-				data.DeleteSelection ();
-				return;
-			}
-			if (data.Caret.Offset >= data.Length)
-				return;
-			data.ByteBuffer.Remove (data.Caret.Offset, 1);
-			data.UpdateLine (data.Caret.Line);
-		}
-	}
+  static class DeleteActions
+  {
+    public static void Backspace (HexEditorData data)
+    {
+      if (data.IsSomethingSelected) {
+        data.DeleteSelection ();
+        return;
+      }
+      if (data.Caret.Offset == 0)
+        return;
+      data.ByteBuffer.Remove (data.Caret.Offset - 1, 1);
+      data.Caret.Offset--;
+    }
+    
+    public static void Delete (HexEditorData data)
+    {
+      if (data.IsSomethingSelected) {
+        data.DeleteSelection ();
+        return;
+      }
+      if (data.Caret.Offset >= data.Length)
+        return;
+      data.ByteBuffer.Remove (data.Caret.Offset, 1);
+      data.UpdateLine (data.Caret.Line);
+    }
+  }
 }

@@ -28,11 +28,11 @@ using System;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-/*	public class MemberCompletionData : CompletionData
-	{
-		public object Member {
-			get;
-			set;
-		}
-	}*/
+/*  public class MemberCompletionData : CompletionData
+  {
+    public object Member {
+      get;
+      set;
+    }
+  }*/
 }

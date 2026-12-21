@@ -31,30 +31,30 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Ide.Commands
 {
-	public enum SearchCommands
-	{
-		Find,
-		FindNext,
-		FindPrevious,
-		EmacsFindNext,
-		EmacsFindPrevious,
-		Replace,
-		FindInFiles,
-		FindNextSelection,
-		FindPreviousSelection,
-		FindBox,
-		ReplaceInFiles,
-		
-		UseSelectionForFind,
-		UseSelectionForReplace,
-		
-		GotoType,
-		GotoFile,
-		GotoLineNumber,
+  public enum SearchCommands
+  {
+    Find,
+    FindNext,
+    FindPrevious,
+    EmacsFindNext,
+    EmacsFindPrevious,
+    Replace,
+    FindInFiles,
+    FindNextSelection,
+    FindPreviousSelection,
+    FindBox,
+    ReplaceInFiles,
+    
+    UseSelectionForFind,
+    UseSelectionForReplace,
+    
+    GotoType,
+    GotoFile,
+    GotoLineNumber,
 
-		ToggleBookmark,
-		PrevBookmark,
-		NextBookmark,
-		ClearBookmarks,
-	}
+    ToggleBookmark,
+    PrevBookmark,
+    NextBookmark,
+    ClearBookmarks,
+  }
 }

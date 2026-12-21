@@ -29,8 +29,8 @@ using MonoDevelop.Ide.Gui.Shell;
 
 namespace IdeUnitTests
 {
-	public class MockShellNotebook : IShellNotebook
-	{
-		public MockShellWindow ActiveWindow { get; set; }
-	}
+  public class MockShellNotebook : IShellNotebook
+  {
+    public MockShellWindow ActiveWindow { get; set; }
+  }
 }

@@ -27,23 +27,23 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IComboBoxCellViewFrontend: ICellViewFrontend
-	{
-		IDataField<string> SelectedTextField { get; }
-		IDataField<int> SelectedIndexField { get; }
-		IDataField<object> SelectedItemField { get; }
-		IDataField<bool> EditableField { get; }
-		IDataField<ItemCollection> ItemsField { get; }
-		IDataField<IListDataSource> ItemsSourceField { get; }
+  public interface IComboBoxCellViewFrontend: ICellViewFrontend
+  {
+    IDataField<string> SelectedTextField { get; }
+    IDataField<int> SelectedIndexField { get; }
+    IDataField<object> SelectedItemField { get; }
+    IDataField<bool> EditableField { get; }
+    IDataField<ItemCollection> ItemsField { get; }
+    IDataField<IListDataSource> ItemsSourceField { get; }
 
-		string SelectedText { get; }
+    string SelectedText { get; }
 
-		bool Editable { get; }
+    bool Editable { get; }
 
-		ItemCollection Items { get; }
+    ItemCollection Items { get; }
 
-		IListDataSource ItemsSource { get; }
+    IListDataSource ItemsSource { get; }
 
-		bool RaiseSelectionChanged ();
-	}
+    bool RaiseSelectionChanged ();
+  }
 }

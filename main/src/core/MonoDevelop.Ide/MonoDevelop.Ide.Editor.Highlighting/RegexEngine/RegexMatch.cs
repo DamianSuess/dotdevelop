@@ -29,26 +29,26 @@
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
-	using System.Collections;
-	using System.Collections.Generic;
-	using System.Diagnostics;
-	using System.Security.Permissions;
-	using System.Globalization;
-	using System;
-	using MonoDevelop.Core.Text;
+  using System.Collections;
+  using System.Collections.Generic;
+  using System.Diagnostics;
+  using System.Security.Permissions;
+  using System.Globalization;
+  using System;
+  using MonoDevelop.Core.Text;
 
-	/// <devdoc>
-	///    <para>
-	///       Represents 
-	///          the results from a single regular expression match.
-	///       </para>
-	///    </devdoc>
+  /// <devdoc>
+  ///    <para>
+  ///       Represents 
+  ///          the results from a single regular expression match.
+  ///       </para>
+  ///    </devdoc>
 #if !SILVERLIGHT
-	[ Serializable() ] 
+  [ Serializable() ] 
 #endif
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     class Match : Group {
-		internal static Match _empty = new Match(null, 1, "", 0, 0, 0);
+    internal static Match _empty = new Match(null, 1, "", 0, 0, 0);
         internal GroupCollection _groupcoll;
         
         // input to the match
@@ -139,7 +139,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
             if (_regex == null)
                 return this;
 
-			return _regex.Run(false, _length, _text, _textbeg, _textend - _textbeg, _textpos, Regex.InfiniteMatchTimeout);
+      return _regex.Run(false, _length, _text, _textbeg, _textend - _textbeg, _textpos, Regex.InfiniteMatchTimeout);
         }
 
 
@@ -182,7 +182,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
             int [] matches = _matches[groupnum];
 
-			return _text.Substring(matches[(c - 1) * 2], matches[(c * 2) - 1]);
+      return _text.Substring(matches[(c - 1) * 2], matches[(c * 2) - 1]);
         }
 
         /*
@@ -416,7 +416,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
      * MatchSparse is for handling the case where slots are
      * sparsely arranged (e.g., if somebody says use slot 100000)
      */
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal class MatchSparse : Match {
         // the lookup hashtable
 #if SILVERLIGHT

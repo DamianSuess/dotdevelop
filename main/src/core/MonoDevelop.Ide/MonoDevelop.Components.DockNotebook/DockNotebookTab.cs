@@ -33,292 +33,292 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Components.DockNotebook
 {
-	class DockNotebookTab: IAnimatable, IDisposable
-	{
-		public System.Action<DockNotebookTab, bool> OnChangingPinned;
-		public System.Action<DockNotebookTab, bool> OnChangedPinned;
+  class DockNotebookTab: IAnimatable, IDisposable
+  {
+    public System.Action<DockNotebookTab, bool> OnChangingPinned;
+    public System.Action<DockNotebookTab, bool> OnChangedPinned;
 
-		DockNotebook notebook;
-		readonly TabStrip strip;
+    DockNotebook notebook;
+    readonly TabStrip strip;
 
-		internal AtkCocoaHelper.AccessibilityElementProxy Accessible { get; private set; }
-		internal AtkCocoaHelper.AccessibilityElementProxy CloseButtonAccessible { get; private set; }
+    internal AtkCocoaHelper.AccessibilityElementProxy Accessible { get; private set; }
+    internal AtkCocoaHelper.AccessibilityElementProxy CloseButtonAccessible { get; private set; }
 
-		string text;
-		string markup;
-		string tooltip;
-		Xwt.Drawing.Image icon;
-		Widget content;
+    string text;
+    string markup;
+    string tooltip;
+    Xwt.Drawing.Image icon;
+    Widget content;
 
-		internal Cairo.Rectangle PinButtonActiveArea;
-		
-		Gdk.Rectangle allocation;
-		internal Gdk.Rectangle Allocation {
-			get {
-				return allocation;
-			}
-			set {
-				Gdk.Rectangle cocoaFrame;
+    internal Cairo.Rectangle PinButtonActiveArea;
+    
+    Gdk.Rectangle allocation;
+    internal Gdk.Rectangle Allocation {
+      get {
+        return allocation;
+      }
+      set {
+        Gdk.Rectangle cocoaFrame;
 
-				cocoaFrame.X = value.X;
+        cocoaFrame.X = value.X;
 
-				// This will fail if Y != 0
-				cocoaFrame.Y = value.Y;
-				cocoaFrame.Width = value.Width;
-				cocoaFrame.Height = value.Height;
+        // This will fail if Y != 0
+        cocoaFrame.Y = value.Y;
+        cocoaFrame.Width = value.Width;
+        cocoaFrame.Height = value.Height;
 
-				if (Accessible != null) {
-					Accessible.FrameInParent = cocoaFrame;
-					Accessible.FrameInGtkParent = value;
-				}
-				allocation = value;
-			}
-		}
+        if (Accessible != null) {
+          Accessible.FrameInParent = cocoaFrame;
+          Accessible.FrameInGtkParent = value;
+        }
+        allocation = value;
+      }
+    }
 
-		Cairo.Rectangle closeButtonActiveArea;
-		internal Cairo.Rectangle CloseButtonActiveArea {
-			get {
-				return closeButtonActiveArea;
-			}
-			set {
-				Gdk.Rectangle cocoaFrame;
+    Cairo.Rectangle closeButtonActiveArea;
+    internal Cairo.Rectangle CloseButtonActiveArea {
+      get {
+        return closeButtonActiveArea;
+      }
+      set {
+        Gdk.Rectangle cocoaFrame;
 
-				// value is in the TabStrip's coordinate space, whereas we need to set the button in the tab space.
-				cocoaFrame.X = (int)value.X;// - allocation.X;
-				int halfParentHeight = (int)(strip.Allocation.Height / 2);
-				double dy = value.Y - halfParentHeight;
-				cocoaFrame.Y = (int) ((halfParentHeight + dy) - ((int)value.Height / 2));
-				cocoaFrame.Width = (int) value.Width;
-				cocoaFrame.Height = (int) value.Height;
+        // value is in the TabStrip's coordinate space, whereas we need to set the button in the tab space.
+        cocoaFrame.X = (int)value.X;// - allocation.X;
+        int halfParentHeight = (int)(strip.Allocation.Height / 2);
+        double dy = value.Y - halfParentHeight;
+        cocoaFrame.Y = (int) ((halfParentHeight + dy) - ((int)value.Height / 2));
+        cocoaFrame.Width = (int) value.Width;
+        cocoaFrame.Height = (int) value.Height;
 
-				Gdk.Rectangle realFrame = new Gdk.Rectangle ((int) value.X, (int) value.Y, (int) value.Width, (int) value.Height);
+        Gdk.Rectangle realFrame = new Gdk.Rectangle ((int) value.X, (int) value.Y, (int) value.Width, (int) value.Height);
 
-				if (CloseButtonAccessible != null) {
-					CloseButtonAccessible.FrameInParent = cocoaFrame;
-					CloseButtonAccessible.FrameInGtkParent = realFrame;
-				}
+        if (CloseButtonAccessible != null) {
+          CloseButtonAccessible.FrameInParent = cocoaFrame;
+          CloseButtonAccessible.FrameInGtkParent = realFrame;
+        }
 
-				closeButtonActiveArea = value;
-			}
-		}
+        closeButtonActiveArea = value;
+      }
+    }
 
-		public DockNotebook Notebook { get { return notebook; } }
+    public DockNotebook Notebook { get { return notebook; } }
 
-		public int Index { get; internal set; }
+    public int Index { get; internal set; }
 
-		public bool Notify { get; set; }
+    public bool Notify { get; set; }
 
-		public double WidthModifier { get; set; }
+    public double WidthModifier { get; set; }
 
-		public double Opacity { get; set; }
+    public double Opacity { get; set; }
 
-		public double GlowStrength { get; set; }
+    public double GlowStrength { get; set; }
 
-		public bool Hidden { get; set; }
+    public bool Hidden { get; set; }
 
-		public double DirtyStrength { get; set; }
-		
-		bool isPinned;
-		public bool IsPinned { 
-			get { return isPinned; }
-			set {
-				if (isPinned == value)
-				   return;
-				OnChangingPinned?.Invoke (this, value);
-				isPinned = value;
-				strip.Update ();
-				OnChangedPinned?.Invoke (this, value);
-			}
-		}
+    public double DirtyStrength { get; set; }
+    
+    bool isPinned;
+    public bool IsPinned { 
+      get { return isPinned; }
+      set {
+        if (isPinned == value)
+           return;
+        OnChangingPinned?.Invoke (this, value);
+        isPinned = value;
+        strip.Update ();
+        OnChangedPinned?.Invoke (this, value);
+      }
+    }
 
-		void IAnimatable.BatchBegin () { }
-		void IAnimatable.BatchCommit () { QueueDraw (); }
+    void IAnimatable.BatchBegin () { }
+    void IAnimatable.BatchCommit () { QueueDraw (); }
 
-		bool dirty;
-		public bool Dirty {
-			get { return dirty; }
-			set { 
-				if (dirty == value)
-					return;
-				dirty = value;
-				this.Animate ("Dirty", f => DirtyStrength = f,
-				              easing: Easing.CubicInOut,
-				              start: DirtyStrength, end: value ? 1 : 0);
+    bool dirty;
+    public bool Dirty {
+      get { return dirty; }
+      set { 
+        if (dirty == value)
+          return;
+        dirty = value;
+        this.Animate ("Dirty", f => DirtyStrength = f,
+                      easing: Easing.CubicInOut,
+                      start: DirtyStrength, end: value ? 1 : 0);
 
-				string accTitle;
+        string accTitle;
 
-				if (dirty) {
-					accTitle = string.Format (Core.GettextCatalog.GetString ("{0}. (dirty)"), Text ?? Markup);
-				} else {
-					accTitle = Text ?? Markup;
-				}
+        if (dirty) {
+          accTitle = string.Format (Core.GettextCatalog.GetString ("{0}. (dirty)"), Text ?? Markup);
+        } else {
+          accTitle = Text ?? Markup;
+        }
 
-				if (Accessible != null) {
-					Accessible.Title = accTitle;
-				}
-			}
-		}
+        if (Accessible != null) {
+          Accessible.Title = accTitle;
+        }
+      }
+    }
 
-		public string Text {
-			get {
-				return text;
-			}
-			set {
-				text = value;
-				markup = null;
+    public string Text {
+      get {
+        return text;
+      }
+      set {
+        text = value;
+        markup = null;
 
-				if (Accessible != null) {
-					string accTitle;
+        if (Accessible != null) {
+          string accTitle;
 
-					if (dirty) {
-						accTitle = string.Format (Core.GettextCatalog.GetString ("{0}. (dirty)"), value);
-					} else {
-						accTitle = value;
-					}
+          if (dirty) {
+            accTitle = string.Format (Core.GettextCatalog.GetString ("{0}. (dirty)"), value);
+          } else {
+            accTitle = value;
+          }
 
-					Accessible.Title = accTitle;
-				}
+          Accessible.Title = accTitle;
+        }
 
-				if (CloseButtonAccessible != null) {
-					CloseButtonAccessible.Title = string.Format (Core.GettextCatalog.GetString ("Close {0}"), value);
-				}
+        if (CloseButtonAccessible != null) {
+          CloseButtonAccessible.Title = string.Format (Core.GettextCatalog.GetString ("Close {0}"), value);
+        }
 
-				strip.Update ();
-			}
-		}
+        strip.Update ();
+      }
+    }
 
-		public string Markup {
-			get {
-				return markup;
-			}
-			set {
-				markup = value;
-				text = null;
+    public string Markup {
+      get {
+        return markup;
+      }
+      set {
+        markup = value;
+        text = null;
 
-				if (Accessible != null) {
-					// FIXME: Strip markup
-					string accTitle;
-					if (dirty) {
-						accTitle = string.Format (Core.GettextCatalog.GetString ("{0}. (dirty)"), value);
-					} else {
-						accTitle = value;
-					}
+        if (Accessible != null) {
+          // FIXME: Strip markup
+          string accTitle;
+          if (dirty) {
+            accTitle = string.Format (Core.GettextCatalog.GetString ("{0}. (dirty)"), value);
+          } else {
+            accTitle = value;
+          }
 
-					Accessible.Title = accTitle;
-				}
+          Accessible.Title = accTitle;
+        }
 
-				if (CloseButtonAccessible != null) {
-					CloseButtonAccessible.Title = string.Format (Core.GettextCatalog.GetString ("Close {0}"), value);
-				}
+        if (CloseButtonAccessible != null) {
+          CloseButtonAccessible.Title = string.Format (Core.GettextCatalog.GetString ("Close {0}"), value);
+        }
 
-				strip.Update ();
-			}
-		}
+        strip.Update ();
+      }
+    }
 
-		public Xwt.Drawing.Image Icon {
-			get {
-				return icon;
-			}
-			set {
-				icon = value;
-				strip.Update ();
-			}
-		}
+    public Xwt.Drawing.Image Icon {
+      get {
+        return icon;
+      }
+      set {
+        icon = value;
+        strip.Update ();
+      }
+    }
 
-		public Widget Content {
-			get {
-				return content;
-			}
-			set {
-				content = value;
-				notebook.ShowContent (this);
-			}
-		}
+    public Widget Content {
+      get {
+        return content;
+      }
+      set {
+        content = value;
+        notebook.ShowContent (this);
+      }
+    }
 
-		public string Tooltip {
-			get {
-				return tooltip;
-			}
-			set {
-				tooltip = value;
-				if (Accessible != null) {
-					Accessible.Help = string.Format (Core.GettextCatalog.GetString ("Switch to {0}"), value);
-				}
-			}
-		}
+    public string Tooltip {
+      get {
+        return tooltip;
+      }
+      set {
+        tooltip = value;
+        if (Accessible != null) {
+          Accessible.Help = string.Format (Core.GettextCatalog.GetString ("Switch to {0}"), value);
+        }
+      }
+    }
 
-		internal DockNotebookTab (DockNotebook notebook, TabStrip strip)
-		{
-			if (AccessibilityElementProxy.Enabled) {
-				Accessible = AccessibilityElementProxy.ButtonElementProxy ();
-				Accessible.PerformPress += OnPressTab;
-				// FIXME Should Role descriptions be translated?
-				Accessible.SetRole (AtkCocoa.Roles.AXRadioButton, "tab");
-				Accessible.GtkParent = strip;
-				Accessible.PerformShowMenu += OnShowMenu;
-				Accessible.Identifier = "DockNotebook.Tab";
+    internal DockNotebookTab (DockNotebook notebook, TabStrip strip)
+    {
+      if (AccessibilityElementProxy.Enabled) {
+        Accessible = AccessibilityElementProxy.ButtonElementProxy ();
+        Accessible.PerformPress += OnPressTab;
+        // FIXME Should Role descriptions be translated?
+        Accessible.SetRole (AtkCocoa.Roles.AXRadioButton, "tab");
+        Accessible.GtkParent = strip;
+        Accessible.PerformShowMenu += OnShowMenu;
+        Accessible.Identifier = "DockNotebook.Tab";
 
-				CloseButtonAccessible = AccessibilityElementProxy.ButtonElementProxy ();
-				CloseButtonAccessible.PerformPress += OnPressCloseButton;
-				CloseButtonAccessible.SetRole (AtkCocoa.Roles.AXButton);
-				CloseButtonAccessible.GtkParent = strip;
-				CloseButtonAccessible.PerformShowMenu += OnCloseButtonShowMenu;
-				CloseButtonAccessible.Title = Core.GettextCatalog.GetString ("Close document");
-				CloseButtonAccessible.Identifier = "DockNotebook.Tab.CloseButton";
-			}
+        CloseButtonAccessible = AccessibilityElementProxy.ButtonElementProxy ();
+        CloseButtonAccessible.PerformPress += OnPressCloseButton;
+        CloseButtonAccessible.SetRole (AtkCocoa.Roles.AXButton);
+        CloseButtonAccessible.GtkParent = strip;
+        CloseButtonAccessible.PerformShowMenu += OnCloseButtonShowMenu;
+        CloseButtonAccessible.Title = Core.GettextCatalog.GetString ("Close document");
+        CloseButtonAccessible.Identifier = "DockNotebook.Tab.CloseButton";
+      }
 
-			this.notebook = notebook;
-			this.strip = strip;
-		}
+      this.notebook = notebook;
+      this.strip = strip;
+    }
 
-		internal Gdk.Rectangle SavedAllocation { get; private set; }
-		internal double SaveStrength { get; set; }
+    internal Gdk.Rectangle SavedAllocation { get; private set; }
+    internal double SaveStrength { get; set; }
 
-		internal void SaveAllocation ()
-		{
-			SavedAllocation = Allocation;
-		}
+    internal void SaveAllocation ()
+    {
+      SavedAllocation = Allocation;
+    }
 
-		public void QueueDraw ()
-		{
-			strip.QueueDraw ();
-		}
+    public void QueueDraw ()
+    {
+      strip.QueueDraw ();
+    }
 
-		internal event EventHandler AccessibilityPressTab;
-		internal event EventHandler AccessibilityPressCloseButton;
-		internal event EventHandler AccessibilityShowMenu;
+    internal event EventHandler AccessibilityPressTab;
+    internal event EventHandler AccessibilityPressCloseButton;
+    internal event EventHandler AccessibilityShowMenu;
 
-		void OnPressTab (object sender, EventArgs args)
-		{
-			AccessibilityPressTab?.Invoke (this, args);
-		}
+    void OnPressTab (object sender, EventArgs args)
+    {
+      AccessibilityPressTab?.Invoke (this, args);
+    }
 
-		void OnShowMenu (object sender, EventArgs args)
-		{
-			AccessibilityShowMenu?.Invoke (this, args);
-		}
+    void OnShowMenu (object sender, EventArgs args)
+    {
+      AccessibilityShowMenu?.Invoke (this, args);
+    }
 
-		void OnPressCloseButton (object sender, EventArgs args)
-		{
-			AccessibilityPressCloseButton?.Invoke (this, args);
-		}
+    void OnPressCloseButton (object sender, EventArgs args)
+    {
+      AccessibilityPressCloseButton?.Invoke (this, args);
+    }
 
-		void OnCloseButtonShowMenu (object sender, EventArgs args)
-		{
-			AccessibilityShowMenu?.Invoke (this, args);
-		}
+    void OnCloseButtonShowMenu (object sender, EventArgs args)
+    {
+      AccessibilityShowMenu?.Invoke (this, args);
+    }
 
-		public void Dispose ()
-		{
-			if (Accessible != null) {
-				Accessible.PerformPress -= OnPressTab;
-				Accessible.PerformShowMenu -= OnShowMenu;
-			}
+    public void Dispose ()
+    {
+      if (Accessible != null) {
+        Accessible.PerformPress -= OnPressTab;
+        Accessible.PerformShowMenu -= OnShowMenu;
+      }
 
-			if (CloseButtonAccessible != null) {
-				CloseButtonAccessible.PerformShowMenu -= OnCloseButtonShowMenu;
-				CloseButtonAccessible.PerformPress -= OnPressCloseButton;
-			}
-		}
-	}
+      if (CloseButtonAccessible != null) {
+        CloseButtonAccessible.PerformShowMenu -= OnCloseButtonShowMenu;
+        CloseButtonAccessible.PerformPress -= OnPressCloseButton;
+      }
+    }
+  }
 }

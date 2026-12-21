@@ -36,123 +36,123 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class XmlCodeDomReader
-	{
-		public CodeCompileUnit ReadCompileUnit (XmlElement elem)
-		{
-			return GenerateElement (elem, null) as CodeCompileUnit;
-		}
-		
-		object GenerateElement (XmlElement elem, Type requiredType)
-		{
-			Type type = GetElementType (elem.Name);
-			object ob;
-			
-			if (type == typeof(CodeTypeReference))
-				ob = new CodeTypeReference (elem.GetAttribute ("BaseType"));
-			else
-				ob = Activator.CreateInstance (type);
-			
-			foreach (XmlAttribute att in elem.Attributes) {
-				PropertyInfo prop = type.GetProperty (att.Name);
-				if (prop == null) {
-					if (att.Name.EndsWith ("Type") && type.GetProperty (att.Name.Substring (0, att.Name.Length - 4)) != null)
-						continue;
-					throw new InvalidOperationException (GettextCatalog.GetString ("Property '{0}' not found in type '{1}'.", att.Name, type));
-				}
-				
-				Type ptype = null;
-				string typeatt = elem.GetAttribute (att.Name + "Type");
-				if (typeatt != "")
-					ptype = Type.GetType (typeatt);
-				
-				if (ptype == null)
-					ptype = prop.PropertyType;
-					
-				object val = GenerateValue (att.Value, ptype);
-				prop.SetValue (ob, val, null);
-			}
-			
-			foreach (XmlNode node in elem.ChildNodes) {
-				XmlElement celem = node as XmlElement;
-				if (celem == null) continue;
-				
-				PropertyInfo prop = type.GetProperty (celem.Name);
-				if (prop == null)
-					throw new InvalidOperationException (GettextCatalog.GetString ("Property '{0}' not found in type '{1}'.", celem.Name, type));
+  public class XmlCodeDomReader
+  {
+    public CodeCompileUnit ReadCompileUnit (XmlElement elem)
+    {
+      return GenerateElement (elem, null) as CodeCompileUnit;
+    }
+    
+    object GenerateElement (XmlElement elem, Type requiredType)
+    {
+      Type type = GetElementType (elem.Name);
+      object ob;
+      
+      if (type == typeof(CodeTypeReference))
+        ob = new CodeTypeReference (elem.GetAttribute ("BaseType"));
+      else
+        ob = Activator.CreateInstance (type);
+      
+      foreach (XmlAttribute att in elem.Attributes) {
+        PropertyInfo prop = type.GetProperty (att.Name);
+        if (prop == null) {
+          if (att.Name.EndsWith ("Type") && type.GetProperty (att.Name.Substring (0, att.Name.Length - 4)) != null)
+            continue;
+          throw new InvalidOperationException (GettextCatalog.GetString ("Property '{0}' not found in type '{1}'.", att.Name, type));
+        }
+        
+        Type ptype = null;
+        string typeatt = elem.GetAttribute (att.Name + "Type");
+        if (typeatt != "")
+          ptype = Type.GetType (typeatt);
+        
+        if (ptype == null)
+          ptype = prop.PropertyType;
+          
+        object val = GenerateValue (att.Value, ptype);
+        prop.SetValue (ob, val, null);
+      }
+      
+      foreach (XmlNode node in elem.ChildNodes) {
+        XmlElement celem = node as XmlElement;
+        if (celem == null) continue;
+        
+        PropertyInfo prop = type.GetProperty (celem.Name);
+        if (prop == null)
+          throw new InvalidOperationException (GettextCatalog.GetString ("Property '{0}' not found in type '{1}'.", celem.Name, type));
 
-				if (typeof(IEnumerable).IsAssignableFrom (prop.PropertyType)) {
-					object col = prop.GetValue (ob, null);
-					object val = GenerateCollection (celem, prop.PropertyType, col);
-					if (col == null)
-						prop.SetValue (ob, val, null);
-				} else {
-					XmlElement cobElem = celem.SelectSingleNode ("*") as XmlElement;
-					if (cobElem != null) {
-						object val = GenerateElement (cobElem, prop.PropertyType);
-						prop.SetValue (ob, val, null);
-					}
-				}
-			}
+        if (typeof(IEnumerable).IsAssignableFrom (prop.PropertyType)) {
+          object col = prop.GetValue (ob, null);
+          object val = GenerateCollection (celem, prop.PropertyType, col);
+          if (col == null)
+            prop.SetValue (ob, val, null);
+        } else {
+          XmlElement cobElem = celem.SelectSingleNode ("*") as XmlElement;
+          if (cobElem != null) {
+            object val = GenerateElement (cobElem, prop.PropertyType);
+            prop.SetValue (ob, val, null);
+          }
+        }
+      }
 
-			return ob;
-		}
-		
-		object GenerateCollection (XmlElement elem, Type type, object col)
-		{
-			if (col == null)
-				col = Activator.CreateInstance (type);
-			
-			ArrayList methods = new ArrayList ();
-			ArrayList types = new ArrayList ();
-			
-			MethodInfo[] mets = type.GetMethods ();
-			foreach (MethodInfo met in mets) {
-				if (met.Name != "Add")
-					continue;
-				ParameterInfo[] pi = met.GetParameters ();
-				if (pi.Length != 1)
-					continue;
-				types.Add (pi[0].ParameterType);
-				methods.Add (met);
-			}
-			
-			if (methods.Count == 0)
-				throw new InvalidOperationException (GettextCatalog.GetString ("Add method not found in {0}", type));
-			
-			foreach (XmlNode node in elem.ChildNodes) {
-				XmlElement celem = node as XmlElement;
-				if (celem == null) continue;
-				
-				object val = GenerateElement (celem, null);
-				
-				for (int n=0; n < types.Count; n++) {
-					Type t = (Type) types [n];
-					if (t.IsAssignableFrom (val.GetType ())) {
-						MethodInfo met = (MethodInfo) methods [n];
-						met.Invoke (col, new object [] { val });
-						break;
-					}
-				}
-			}
-			return col;
-		}
-		
-		object GenerateValue (string xml, Type type)
-		{
-			if (type == typeof(CodeTypeReference))
-				return new CodeTypeReference (xml);
-			if (type.IsEnum)
-				return Enum.Parse (type, xml);
-			return Convert.ChangeType (xml, type);
-		}
-		
-		public Type GetElementType (string elemName)
-		{
-			Type type = typeof(CodeObject).Assembly.GetType ("System.CodeDom.Code" + elemName);
-			if (type == null)
-				throw new InvalidOperationException (GettextCatalog.GetString ("Type not found for element: {0}", elemName));
-			return type;
-		}
-	}
+      return ob;
+    }
+    
+    object GenerateCollection (XmlElement elem, Type type, object col)
+    {
+      if (col == null)
+        col = Activator.CreateInstance (type);
+      
+      ArrayList methods = new ArrayList ();
+      ArrayList types = new ArrayList ();
+      
+      MethodInfo[] mets = type.GetMethods ();
+      foreach (MethodInfo met in mets) {
+        if (met.Name != "Add")
+          continue;
+        ParameterInfo[] pi = met.GetParameters ();
+        if (pi.Length != 1)
+          continue;
+        types.Add (pi[0].ParameterType);
+        methods.Add (met);
+      }
+      
+      if (methods.Count == 0)
+        throw new InvalidOperationException (GettextCatalog.GetString ("Add method not found in {0}", type));
+      
+      foreach (XmlNode node in elem.ChildNodes) {
+        XmlElement celem = node as XmlElement;
+        if (celem == null) continue;
+        
+        object val = GenerateElement (celem, null);
+        
+        for (int n=0; n < types.Count; n++) {
+          Type t = (Type) types [n];
+          if (t.IsAssignableFrom (val.GetType ())) {
+            MethodInfo met = (MethodInfo) methods [n];
+            met.Invoke (col, new object [] { val });
+            break;
+          }
+        }
+      }
+      return col;
+    }
+    
+    object GenerateValue (string xml, Type type)
+    {
+      if (type == typeof(CodeTypeReference))
+        return new CodeTypeReference (xml);
+      if (type.IsEnum)
+        return Enum.Parse (type, xml);
+      return Convert.ChangeType (xml, type);
+    }
+    
+    public Type GetElementType (string elemName)
+    {
+      Type type = typeof(CodeObject).Assembly.GetType ("System.CodeDom.Code" + elemName);
+      if (type == null)
+        throw new InvalidOperationException (GettextCatalog.GetString ("Type not found for element: {0}", elemName));
+      return type;
+    }
+  }
 }

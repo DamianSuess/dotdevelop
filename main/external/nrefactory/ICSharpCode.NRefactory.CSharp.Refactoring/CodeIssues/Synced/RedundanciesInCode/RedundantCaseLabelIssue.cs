@@ -30,48 +30,48 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Redundant 'case' label",
-						Description = "'case' label is redundant.",
-						Category = IssueCategories.RedundanciesInCode,
-						Severity = Severity.Warning,
+  [IssueDescription ("Redundant 'case' label",
+            Description = "'case' label is redundant.",
+            Category = IssueCategories.RedundanciesInCode,
+            Severity = Severity.Warning,
                         AnalysisDisableKeyword = "RedundantCaseLabel")]
-	public class RedundantCaseLabelIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  public class RedundantCaseLabelIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantCaseLabelIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantCaseLabelIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitSwitchSection (SwitchSection switchSection)
-			{
-				base.VisitSwitchSection (switchSection);
+      public override void VisitSwitchSection (SwitchSection switchSection)
+      {
+        base.VisitSwitchSection (switchSection);
 
-				if (switchSection.CaseLabels.Count < 2)
-					return;
+        if (switchSection.CaseLabels.Count < 2)
+          return;
 
-				if (!switchSection.CaseLabels.Any(label => label.Expression.IsNull))
-					return;
+        if (!switchSection.CaseLabels.Any(label => label.Expression.IsNull))
+          return;
 
-				foreach (var caseLabel in switchSection.CaseLabels) {
-					if (caseLabel.Expression.IsNull)
-						continue;
-					AddIssue(new CodeIssue(
-						caseLabel,
-						ctx.TranslateString("Redundant case label"),
-						string.Format(ctx.TranslateString("Remove 'case {0}'"), caseLabel.Expression),
-						scipt => {
-							scipt.Remove(caseLabel);
-						}
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+        foreach (var caseLabel in switchSection.CaseLabels) {
+          if (caseLabel.Expression.IsNull)
+            continue;
+          AddIssue(new CodeIssue(
+            caseLabel,
+            ctx.TranslateString("Redundant case label"),
+            string.Format(ctx.TranslateString("Remove 'case {0}'"), caseLabel.Expression),
+            scipt => {
+              scipt.Remove(caseLabel);
+            }
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }

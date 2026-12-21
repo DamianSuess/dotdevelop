@@ -21,28 +21,28 @@ using ICSharpCode.NRefactory.Editor;
 
 namespace ICSharpCode.NRefactory.Xml
 {
-	sealed class XmlSegment : ISegment
-	{
-		readonly int startOffset, endOffset;
-		
-		public XmlSegment(int startOffset, int endOffset)
-		{
-			if (endOffset < startOffset)
-				throw new ArgumentOutOfRangeException();
-			this.startOffset = startOffset;
-			this.endOffset = endOffset;
-		}
-		
-		int ISegment.Offset {
-			get { return startOffset; }
-		}
-		
-		int ISegment.Length {
-			get { return endOffset - startOffset; }
-		}
-		
-		int ISegment.EndOffset {
-			get { return endOffset; }
-		}
-	}
+  sealed class XmlSegment : ISegment
+  {
+    readonly int startOffset, endOffset;
+    
+    public XmlSegment(int startOffset, int endOffset)
+    {
+      if (endOffset < startOffset)
+        throw new ArgumentOutOfRangeException();
+      this.startOffset = startOffset;
+      this.endOffset = endOffset;
+    }
+    
+    int ISegment.Offset {
+      get { return startOffset; }
+    }
+    
+    int ISegment.Length {
+      get { return endOffset - startOffset; }
+    }
+    
+    int ISegment.EndOffset {
+      get { return endOffset; }
+    }
+  }
 }

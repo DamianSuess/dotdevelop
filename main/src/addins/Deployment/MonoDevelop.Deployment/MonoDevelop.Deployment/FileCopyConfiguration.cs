@@ -35,56 +35,56 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Deployment
 {
-	
-	[DataItem (FallbackType=typeof(UnknownFileCopierConfiguration))]
-	abstract public class FileCopyConfiguration
-	{
-		FileCopyHandler handler;
-		
-		[ItemProperty ("Handler")]
-		string handlerId;
-		
-		internal void Bind (FileCopyHandler handler)
-		{
-			this.handler = handler;
-			this.handlerId = handler.Id;
-		}
-		
-		public FileCopyHandler Handler {
-			get {
-				if (handler == null) {
-					if (handlerId == null)
-						throw new InvalidOperationException ("FileCopyConfiguration not bound to a handler");
-					handler = DeployService.GetFileCopyHandler (handlerId);
-					if (handler == null)
-						throw new InvalidOperationException ("FileCopyConfiguration not found: " + handlerId);
-				}
-				return handler;
-			}
-		}
-		
-		//user-readable location string
-		//null or empty value indicates that the location is not configured 
-		public abstract string FriendlyLocation {
-			get;
-		}
-		
-		public void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, DeployFileCollection files, DeployContext context)
-		{
-			Handler.CopyFiles (monitor, replacePolicy, this, files, context);
-		}
-		
-		public virtual void CopyFrom (FileCopyConfiguration other)
-		{
-			handler = other.handler;
-			handlerId = other.handlerId;
-		}
-		
-		public FileCopyConfiguration Clone ()
-		{
-			FileCopyConfiguration c = Handler.CreateConfiguration ();
-			c.CopyFrom (this);
-			return c;
-		}
-	}
+  
+  [DataItem (FallbackType=typeof(UnknownFileCopierConfiguration))]
+  abstract public class FileCopyConfiguration
+  {
+    FileCopyHandler handler;
+    
+    [ItemProperty ("Handler")]
+    string handlerId;
+    
+    internal void Bind (FileCopyHandler handler)
+    {
+      this.handler = handler;
+      this.handlerId = handler.Id;
+    }
+    
+    public FileCopyHandler Handler {
+      get {
+        if (handler == null) {
+          if (handlerId == null)
+            throw new InvalidOperationException ("FileCopyConfiguration not bound to a handler");
+          handler = DeployService.GetFileCopyHandler (handlerId);
+          if (handler == null)
+            throw new InvalidOperationException ("FileCopyConfiguration not found: " + handlerId);
+        }
+        return handler;
+      }
+    }
+    
+    //user-readable location string
+    //null or empty value indicates that the location is not configured 
+    public abstract string FriendlyLocation {
+      get;
+    }
+    
+    public void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, DeployFileCollection files, DeployContext context)
+    {
+      Handler.CopyFiles (monitor, replacePolicy, this, files, context);
+    }
+    
+    public virtual void CopyFrom (FileCopyConfiguration other)
+    {
+      handler = other.handler;
+      handlerId = other.handlerId;
+    }
+    
+    public FileCopyConfiguration Clone ()
+    {
+      FileCopyConfiguration c = Handler.CreateConfiguration ();
+      c.CopyFrom (this);
+      return c;
+    }
+  }
 }

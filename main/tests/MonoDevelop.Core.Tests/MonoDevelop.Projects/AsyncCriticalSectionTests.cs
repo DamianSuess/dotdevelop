@@ -31,48 +31,48 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class AsyncCriticalSectionTests
-	{
-		AsyncCriticalSection referenceCacheLock;
-		ManualResetEvent unlockEvent;
-		ManualResetEvent doneEvent;
-		const int maxLoadProjectCalls = 10000;
+  [TestFixture]
+  public class AsyncCriticalSectionTests
+  {
+    AsyncCriticalSection referenceCacheLock;
+    ManualResetEvent unlockEvent;
+    ManualResetEvent doneEvent;
+    const int maxLoadProjectCalls = 10000;
 
-		[Test]
-		public void StackOverflowTest ()
-		{
-			referenceCacheLock = new AsyncCriticalSection ();
-			unlockEvent = new ManualResetEvent (false);
-			doneEvent = new ManualResetEvent (false);
+    [Test]
+    public void StackOverflowTest ()
+    {
+      referenceCacheLock = new AsyncCriticalSection ();
+      unlockEvent = new ManualResetEvent (false);
+      doneEvent = new ManualResetEvent (false);
 
-			for (int i = 0; i < maxLoadProjectCalls; ++i) {
-				Run (i);
-			}
+      for (int i = 0; i < maxLoadProjectCalls; ++i) {
+        Run (i);
+      }
 
-			Thread.Sleep (500);
+      Thread.Sleep (500);
 
-			unlockEvent.Set ();
-			bool result = doneEvent.WaitOne (5000);
-			if (!result)
-				Assert.Fail ("Done event not fired.");
-		}
+      unlockEvent.Set ();
+      bool result = doneEvent.WaitOne (5000);
+      if (!result)
+        Assert.Fail ("Done event not fired.");
+    }
 
-		void Run (int i)
-		{
-			Task.Run (async () => {
-				await LoadProject (i);
-			});
-		}
+    void Run (int i)
+    {
+      Task.Run (async () => {
+        await LoadProject (i);
+      });
+    }
 
-		async Task LoadProject (int i)
-		{
-			using (await referenceCacheLock.EnterAsync ().ConfigureAwait (false)) {
-				unlockEvent.WaitOne ();
+    async Task LoadProject (int i)
+    {
+      using (await referenceCacheLock.EnterAsync ().ConfigureAwait (false)) {
+        unlockEvent.WaitOne ();
 
-				if (i == maxLoadProjectCalls - 1)
-					doneEvent.Set ();
-			}
-		}
-	}
+        if (i == maxLoadProjectCalls - 1)
+          doneEvent.Set ();
+      }
+    }
+  }
 }

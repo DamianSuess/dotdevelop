@@ -36,39 +36,39 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide
 {
-	[RequireService (typeof (DesktopService))]
-	[RequireService (typeof (TypeSystemService))]
-	[RequireService (typeof (FontService))]
-	public class IdeTestBase: RoslynTestBase
-	{
-		protected override async Task InternalSetup(string rootDir)
-		{
-			Runtime.RegisterServiceType<IShell, MockShell> ();
-			Runtime.RegisterServiceType<ProgressMonitorManager, MockProgressMonitorManager> ();
+  [RequireService (typeof (DesktopService))]
+  [RequireService (typeof (TypeSystemService))]
+  [RequireService (typeof (FontService))]
+  public class IdeTestBase: RoslynTestBase
+  {
+    protected override async Task InternalSetup(string rootDir)
+    {
+      Runtime.RegisterServiceType<IShell, MockShell> ();
+      Runtime.RegisterServiceType<ProgressMonitorManager, MockProgressMonitorManager> ();
 
-			await base.InternalSetup(rootDir);
+      await base.InternalSetup(rootDir);
 
-			Xwt.Application.Initialize(Xwt.ToolkitType.Gtk3);
-			Gtk.Application.Init();
-		}
+      Xwt.Application.Initialize(Xwt.ToolkitType.Gtk3);
+      Gtk.Application.Init();
+    }
 
-		[TearDown]
-		public async Task CloseWorkspace ()
-		{
-			var dm = Runtime.PeekService<DocumentManager> ();
-			if (dm != null) {
-				while (dm.Documents.Count > 0)
-					await dm.Documents [0].Close (true);
-			}
-			var ws = Runtime.PeekService<RootWorkspace> ();
-			if (ws != null)
-				await ws.Close (saveWorkspacePreferencies: false, closeProjectFiles: false, force: true);
-		}
+    [TearDown]
+    public async Task CloseWorkspace ()
+    {
+      var dm = Runtime.PeekService<DocumentManager> ();
+      if (dm != null) {
+        while (dm.Documents.Count > 0)
+          await dm.Documents [0].Close (true);
+      }
+      var ws = Runtime.PeekService<RootWorkspace> ();
+      if (ws != null)
+        await ws.Close (saveWorkspacePreferencies: false, closeProjectFiles: false, force: true);
+    }
 
-		public override void TearDown ()
-		{
-			IdeApp.OnExit ();
-			base.TearDown ();
-		}
-	}
+    public override void TearDown ()
+    {
+      IdeApp.OnExit ();
+      base.TearDown ();
+    }
+  }
 }

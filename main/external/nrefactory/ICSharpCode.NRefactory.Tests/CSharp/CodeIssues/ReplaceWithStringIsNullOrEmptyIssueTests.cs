@@ -32,13 +32,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithStringIsNullOrEmptyIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCaseNS1 ()
-		{
-			var input = @"class Foo
+  [TestFixture]
+  public class ReplaceWithStringIsNullOrEmptyIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCaseNS1 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -47,10 +47,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -58,12 +58,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS2 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS2 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -72,10 +72,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -83,12 +83,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorNegatedStringEmpty ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorNegatedStringEmpty ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -97,10 +97,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -108,12 +108,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorStringEmpty ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorStringEmpty ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -122,10 +122,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -133,12 +133,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS3 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS3 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -147,10 +147,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -158,12 +158,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS4 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS4 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -172,10 +172,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -183,12 +183,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseSN1 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN1 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -197,10 +197,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -208,12 +208,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseSN2 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN2 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -222,10 +222,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -233,12 +233,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseSN3 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN3 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -247,10 +247,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -258,13 +258,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestInspectorCaseSN4 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN4 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -273,10 +273,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -284,12 +284,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS5 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS5 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -298,10 +298,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -309,12 +309,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS6 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS6 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -323,10 +323,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -334,12 +334,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS7 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS7 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -348,10 +348,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -359,12 +359,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseNS8 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseNS8 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -373,10 +373,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -384,12 +384,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseSN5 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN5 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -398,10 +398,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -409,12 +409,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseSN6 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN6 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -423,10 +423,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -434,12 +434,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCaseSN7 ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInspectorCaseSN7 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -448,10 +448,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -459,12 +459,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
-		
-		[Test]
-		public void TestInspectorCaseSN8 ()
-		{
-			var input = @"class Foo
+    }
+    
+    [Test]
+    public void TestInspectorCaseSN8 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -472,11 +472,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -484,15 +484,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
-		
-		[TestCase("str == null || str.Length == 0")]
-		[TestCase("str == null || 0 == str.Length")]
-		[TestCase("null == str || str.Length == 0")]
-		[TestCase("null == str || 0 == str.Length")]
-		public void TestInspectorCaseNL (string expression)
-		{
-			var input = @"class Foo
+    }
+    
+    [TestCase("str == null || str.Length == 0")]
+    [TestCase("str == null || 0 == str.Length")]
+    [TestCase("null == str || str.Length == 0")]
+    [TestCase("null == str || 0 == str.Length")]
+    public void TestInspectorCaseNL (string expression)
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -500,11 +500,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -512,17 +512,17 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
-	
-		[TestCase("str != null && str.Length != 0")]
-		[TestCase("str != null && 0 != str.Length")]
-		[TestCase("str != null && str.Length > 0")]
-		[TestCase("null != str && str.Length != 0")]
-		[TestCase("null != str && 0 != str.Length")]
-		[TestCase("null != str && str.Length > 0")]
-		public void TestInspectorCaseLN (string expression)
-		{
-			var input = @"class Foo
+    }
+  
+    [TestCase("str != null && str.Length != 0")]
+    [TestCase("str != null && 0 != str.Length")]
+    [TestCase("str != null && str.Length > 0")]
+    [TestCase("null != str && str.Length != 0")]
+    [TestCase("null != str && 0 != str.Length")]
+    [TestCase("null != str && str.Length > 0")]
+    public void TestInspectorCaseLN (string expression)
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -530,11 +530,11 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }";
-		
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+    
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -542,12 +542,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArrays ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestArrays ()
+    {
+      var input = @"class Foo
 {
 	void Bar ()
 	{
@@ -557,15 +557,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithStringIsNullOrEmptyIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void TestInspectorCaseNS1WithParentheses ()
-		{
-			Test<ReplaceWithStringIsNullOrEmptyIssue>(@"class Foo
+    [Test]
+    public void TestInspectorCaseNS1WithParentheses ()
+    {
+      Test<ReplaceWithStringIsNullOrEmptyIssue>(@"class Foo
 {
 	void Bar (string str)
 	{
@@ -580,7 +580,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

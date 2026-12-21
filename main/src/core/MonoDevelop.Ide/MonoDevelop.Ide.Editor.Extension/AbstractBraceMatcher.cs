@@ -33,42 +33,42 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public abstract class AbstractBraceMatcher
-	{
-		public string MimeType {
-			get;
-			internal set;
-		} 
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public abstract class AbstractBraceMatcher
+  {
+    public string MimeType {
+      get;
+      internal set;
+    } 
 
-		public virtual bool CanHandle (TextEditor editor)
-		{
-			return IdeServices.DesktopService.GetMimeTypeIsSubtype(editor.MimeType, MimeType);
-		}
+    public virtual bool CanHandle (TextEditor editor)
+    {
+      return IdeServices.DesktopService.GetMimeTypeIsSubtype(editor.MimeType, MimeType);
+    }
 
-		public abstract Task<BraceMatchingResult?> GetMatchingBracesAsync(IReadonlyTextDocument editor, DocumentContext context, int offset, CancellationToken cancellationToken = default(CancellationToken));
-	}
+    public abstract Task<BraceMatchingResult?> GetMatchingBracesAsync(IReadonlyTextDocument editor, DocumentContext context, int offset, CancellationToken cancellationToken = default(CancellationToken));
+  }
 
-	[Obsolete]
-	sealed class DefaultBraceMatcher : AbstractBraceMatcher
-	{
-		public override bool CanHandle (TextEditor editor)
-		{
-			return true;
-		}
+  [Obsolete]
+  sealed class DefaultBraceMatcher : AbstractBraceMatcher
+  {
+    public override bool CanHandle (TextEditor editor)
+    {
+      return true;
+    }
 
-		public override Task<BraceMatchingResult?> GetMatchingBracesAsync (IReadonlyTextDocument editor, DocumentContext context, int offset, CancellationToken cancellationToken)
-		{
-			BraceMatchingResult? result = null;
+    public override Task<BraceMatchingResult?> GetMatchingBracesAsync (IReadonlyTextDocument editor, DocumentContext context, int offset, CancellationToken cancellationToken)
+    {
+      BraceMatchingResult? result = null;
 
-			var matching = SimpleBracketMatcher.GetMatchingBracketOffset (editor, offset, cancellationToken);
-			if (matching >= 0) {
-				int start = Math.Min (offset, matching);
-				int end = Math.Max (offset, matching);
-				result = new BraceMatchingResult (new TextSegment (start, 1), new TextSegment (end, 1), offset == start);
-			}
+      var matching = SimpleBracketMatcher.GetMatchingBracketOffset (editor, offset, cancellationToken);
+      if (matching >= 0) {
+        int start = Math.Min (offset, matching);
+        int end = Math.Max (offset, matching);
+        result = new BraceMatchingResult (new TextSegment (start, 1), new TextSegment (end, 1), offset == start);
+      }
 
-			return Task.FromResult (result);
-		}
-	}
+      return Task.FromResult (result);
+    }
+  }
 }

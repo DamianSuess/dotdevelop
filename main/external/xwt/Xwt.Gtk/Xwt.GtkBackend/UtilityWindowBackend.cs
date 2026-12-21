@@ -28,16 +28,16 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class UtilityWindowBackend : WindowBackend, IUtilityWindowBackend
-	{
-		public override void Initialize ()
-		{
-			Window = new GtkPopoverWindow (Gtk.WindowType.Toplevel);
-			Window.TypeHint = Gdk.WindowTypeHint.Utility;
-			Window.SkipPagerHint = true;
-			Window.SkipTaskbarHint = true;
-			Window.Add (CreateMainLayout ());
-		}
-	}
-	
+  public class UtilityWindowBackend : WindowBackend, IUtilityWindowBackend
+  {
+    public override void Initialize ()
+    {
+      Window = new GtkPopoverWindow (Gtk.WindowType.Toplevel);
+      Window.TypeHint = Gdk.WindowTypeHint.Utility;
+      Window.SkipPagerHint = true;
+      Window.SkipTaskbarHint = true;
+      Window.Add (CreateMainLayout ());
+    }
+  }
+  
 }

@@ -27,9 +27,9 @@ using SimpleApp;
 
 namespace HelloWorldExtension
 {
-	[Extension ("/SimpleApp/ConditionedWriters")]
-	[GlobalInfoCondition ("foo")]
-	public class HelloWriterWithCondition : HelloWorldWriter
-	{
-	}
+  [Extension ("/SimpleApp/ConditionedWriters")]
+  [GlobalInfoCondition ("foo")]
+  public class HelloWriterWithCondition : HelloWorldWriter
+  {
+  }
 }

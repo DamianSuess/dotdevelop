@@ -218,7 +218,7 @@ namespace NUnit.Framework.Tests
             testCase = TestFinder.MustFind("MethodWithIgnoredTestCases(2)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Ignored));
  
-			testCase = TestFinder.MustFind("MethodWithIgnoredTestCases(3)", test, false);
+      testCase = TestFinder.MustFind("MethodWithIgnoredTestCases(3)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Ignored));
             Assert.That(testCase.Properties.GetSetting(PropertyNames.SkipReason, ""), Is.EqualTo("Don't Run Me!"));
         }
@@ -235,13 +235,13 @@ namespace NUnit.Framework.Tests
             testCase = TestFinder.Find("MethodWithExplicitTestCases(2)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Explicit));
  
-			testCase = TestFinder.Find("MethodWithExplicitTestCases(3)", test, false);
+      testCase = TestFinder.Find("MethodWithExplicitTestCases(3)", test, false);
             Assert.That(testCase.RunState, Is.EqualTo(RunState.Explicit));
             Assert.That(testCase.Properties.GetSetting(PropertyNames.SkipReason, ""), Is.EqualTo("Connection failing"));
-		}
+    }
 
 #if CLR_2_0 || CLR_4_0
-		[Test]
+    [Test]
         public void HandlesExceptionInTestCaseSource()
         {
             Test test = (Test)TestBuilder.MakeParameterizedMethodSuite(

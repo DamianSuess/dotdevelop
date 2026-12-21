@@ -34,9 +34,9 @@ using System.Collections.Generic;
 
 namespace Xwt.Drawing
 {
-	public interface IImageLoader
-	{
-		IEnumerable<string> GetAlternativeFiles (string fileName, string baseName, string ext);
-		Stream LoadImage (string fileName);
-	}
+  public interface IImageLoader
+  {
+    IEnumerable<string> GetAlternativeFiles (string fileName, string baseName, string ext);
+    Stream LoadImage (string fileName);
+  }
 }

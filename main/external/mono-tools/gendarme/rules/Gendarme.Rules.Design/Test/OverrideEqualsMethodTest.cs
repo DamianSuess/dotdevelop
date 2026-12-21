@@ -2,7 +2,7 @@
 // Unit tests for OverrideEqualsMethodRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -34,66 +34,66 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class OverrideEqualsMethodTest : TypeRuleTestFixture<OverrideEqualsMethodRule> {
+  [TestFixture]
+  public class OverrideEqualsMethodTest : TypeRuleTestFixture<OverrideEqualsMethodRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		class NoOperator {
-			public void DoStuff () { }
-		}
+    class NoOperator {
+      public void DoStuff () { }
+    }
 
-		[Test]
-		public void TestNoOperator ()
-		{
-			AssertRuleSuccess<NoOperator> ();
-		}
+    [Test]
+    public void TestNoOperator ()
+    {
+      AssertRuleSuccess<NoOperator> ();
+    }
 
-		class EverythingOK {
-			public static bool operator == (EverythingOK a, EverythingOK b)
-			{
-				return true;
-			}
+    class EverythingOK {
+      public static bool operator == (EverythingOK a, EverythingOK b)
+      {
+        return true;
+      }
 
-			public static bool operator != (EverythingOK a, EverythingOK b)
-			{
-				return true;
-			}
+      public static bool operator != (EverythingOK a, EverythingOK b)
+      {
+        return true;
+      }
 
-			public override bool Equals (object obj)
-			{
-				return base.Equals (obj);
-			}
-		}
+      public override bool Equals (object obj)
+      {
+        return base.Equals (obj);
+      }
+    }
 
-		[Test]
-		public void TestEverythingOK ()
-		{
-			AssertRuleSuccess<EverythingOK> ();
-		}
+    [Test]
+    public void TestEverythingOK ()
+    {
+      AssertRuleSuccess<EverythingOK> ();
+    }
 
-		class NoEquals {
-			public static bool operator == (NoEquals a, NoEquals b)
-			{
-				return true;
-			}
+    class NoEquals {
+      public static bool operator == (NoEquals a, NoEquals b)
+      {
+        return true;
+      }
 
-			public static bool operator != (NoEquals a, NoEquals b)
-			{
-				return true;
-			}
-		}
+      public static bool operator != (NoEquals a, NoEquals b)
+      {
+        return true;
+      }
+    }
 
-		[Test]
-		public void TestNoEquals ()
-		{
-			AssertRuleFailure<NoEquals> (1);
-		}
-	}
+    [Test]
+    public void TestNoEquals ()
+    {
+      AssertRuleFailure<NoEquals> (1);
+    }
+  }
 }

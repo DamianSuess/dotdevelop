@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public class FrameTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new Frame ();
-		}
-	}
+  public class FrameTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new Frame ();
+    }
+  }
 }
 

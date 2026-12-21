@@ -33,116 +33,116 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ReinstallNuGetPackageAction : IPackageAction
-	{
-		INuGetProjectContext context;
-		InstallNuGetPackageAction installAction;
-		UninstallNuGetPackageAction uninstallAction;
-		IPackageManagementEvents packageManagementEvents;
+  internal class ReinstallNuGetPackageAction : IPackageAction
+  {
+    INuGetProjectContext context;
+    InstallNuGetPackageAction installAction;
+    UninstallNuGetPackageAction uninstallAction;
+    IPackageManagementEvents packageManagementEvents;
 
-		public ReinstallNuGetPackageAction (
-			IDotNetProject project,
-			IMonoDevelopSolutionManager solutionManager)
-			: this (
-				project,
-				solutionManager,
-				new NuGetProjectContext (solutionManager.Settings),
-				PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public ReinstallNuGetPackageAction (
+      IDotNetProject project,
+      IMonoDevelopSolutionManager solutionManager)
+      : this (
+        project,
+        solutionManager,
+        new NuGetProjectContext (solutionManager.Settings),
+        PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public ReinstallNuGetPackageAction (
-			IDotNetProject project,
-			IMonoDevelopSolutionManager solutionManager,
-			INuGetProjectContext projectContext,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.context = projectContext;
-			this.packageManagementEvents = packageManagementEvents;
+    public ReinstallNuGetPackageAction (
+      IDotNetProject project,
+      IMonoDevelopSolutionManager solutionManager,
+      INuGetProjectContext projectContext,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.context = projectContext;
+      this.packageManagementEvents = packageManagementEvents;
 
-			var repositories = solutionManager.CreateSourceRepositoryProvider ().GetRepositories ();
+      var repositories = solutionManager.CreateSourceRepositoryProvider ().GetRepositories ();
 
-			installAction = CreateInstallAction (solutionManager, project, repositories);
-			uninstallAction = CreateUninstallAction (solutionManager, project);
-		}
+      installAction = CreateInstallAction (solutionManager, project, repositories);
+      uninstallAction = CreateUninstallAction (solutionManager, project);
+    }
 
-		public string PackageId { get; set; }
-		public NuGetVersion Version { get; set; }
+    public string PackageId { get; set; }
+    public NuGetVersion Version { get; set; }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Install; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Install; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			using (IDisposable referenceMaintainer = CreateLocalCopyReferenceMaintainer ()) {
-				using (IDisposable fileMonitor = CreateFileMonitor ()) {
-					uninstallAction.PackageId = PackageId;
-					uninstallAction.ForceRemove = true;
-					uninstallAction.Execute (cancellationToken);
+    public void Execute (CancellationToken cancellationToken)
+    {
+      using (IDisposable referenceMaintainer = CreateLocalCopyReferenceMaintainer ()) {
+        using (IDisposable fileMonitor = CreateFileMonitor ()) {
+          uninstallAction.PackageId = PackageId;
+          uninstallAction.ForceRemove = true;
+          uninstallAction.Execute (cancellationToken);
 
-					installAction.PackageId = PackageId;
-					installAction.Version = Version;
-					installAction.LicensesMustBeAccepted = false;
-					installAction.OpenReadmeFile = false;
+          installAction.PackageId = PackageId;
+          installAction.Version = Version;
+          installAction.LicensesMustBeAccepted = false;
+          installAction.OpenReadmeFile = false;
 
-					// Local copy references need to be preserved before the uninstall starts so
-					// we must disable this for the install action otherwise they will not be
-					// preserved.
-					installAction.PreserveLocalCopyReferences = false;
+          // Local copy references need to be preserved before the uninstall starts so
+          // we must disable this for the install action otherwise they will not be
+          // preserved.
+          installAction.PreserveLocalCopyReferences = false;
 
-					installAction.Execute (cancellationToken);
-				}
-			}
-		}
+          installAction.Execute (cancellationToken);
+        }
+      }
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		protected virtual UninstallNuGetPackageAction CreateUninstallAction (IMonoDevelopSolutionManager solutionManager, IDotNetProject project)
-		{
-			return new UninstallNuGetPackageAction (
-				solutionManager,
-				project) {
-			};
-		}
+    protected virtual UninstallNuGetPackageAction CreateUninstallAction (IMonoDevelopSolutionManager solutionManager, IDotNetProject project)
+    {
+      return new UninstallNuGetPackageAction (
+        solutionManager,
+        project) {
+      };
+    }
 
-		protected virtual InstallNuGetPackageAction CreateInstallAction (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject project,
-			IEnumerable<SourceRepository> repositories)
-		{
-			return new InstallNuGetPackageAction (
-				repositories,
-				solutionManager,
-				project,
-				context
-			);
-		}
+    protected virtual InstallNuGetPackageAction CreateInstallAction (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject project,
+      IEnumerable<SourceRepository> repositories)
+    {
+      return new InstallNuGetPackageAction (
+        repositories,
+        solutionManager,
+        project,
+        context
+      );
+    }
 
-		LocalCopyReferenceMaintainer CreateLocalCopyReferenceMaintainer ()
-		{
-			return new LocalCopyReferenceMaintainer (packageManagementEvents);
-		}
+    LocalCopyReferenceMaintainer CreateLocalCopyReferenceMaintainer ()
+    {
+      return new LocalCopyReferenceMaintainer (packageManagementEvents);
+    }
 
-		IDisposable CreateFileMonitor ()
-		{
-			return new PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
-				packageManagementEvents,
-				GetFileRemover ());
-		}
+    IDisposable CreateFileMonitor ()
+    {
+      return new PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
+        packageManagementEvents,
+        GetFileRemover ());
+    }
 
-		protected virtual IFileRemover GetFileRemover ()
-		{
-			return new FileRemover ();
-		}
-	}
+    protected virtual IFileRemover GetFileRemover ()
+    {
+      return new FileRemover ();
+    }
+  }
 }
 

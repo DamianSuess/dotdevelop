@@ -29,14 +29,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
-{	
-	[TestFixture]
-	public class DuplicateExpressionsInConditionsIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimple ()
-		{
-			var input = @"
+{  
+  [TestFixture]
+  public class DuplicateExpressionsInConditionsIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimple ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -44,7 +44,7 @@ class TestClass
 		var a = (i > 0) && (i > 0);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -52,13 +52,13 @@ class TestClass
 		var a = (i > 0);
 	}
 }";
-			Test<DuplicateExpressionsInConditionsIssue> (input, output);
-		}
-		
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+      Test<DuplicateExpressionsInConditionsIssue> (input, output);
+    }
+    
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -66,7 +66,7 @@ class TestClass
 		var a = (i > 0) && (i % 2 == 0) && (i > 0);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -74,7 +74,7 @@ class TestClass
 		var a = (i > 0) && (i % 2 == 0);
 	}
 }";
-			Test<DuplicateExpressionsInConditionsIssue> (input, output);
-		}
-	}
+      Test<DuplicateExpressionsInConditionsIssue> (input, output);
+    }
+  }
 }

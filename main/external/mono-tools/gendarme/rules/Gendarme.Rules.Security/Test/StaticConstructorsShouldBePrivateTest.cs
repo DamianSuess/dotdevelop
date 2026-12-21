@@ -2,7 +2,7 @@
 // Unit tests for StaticConstructorsShouldBePrivateRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) Daniel Abramov
 //
@@ -37,59 +37,59 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Security {
 
-	internal class NoStaticCtorDefinedClass {
-	}
+  internal class NoStaticCtorDefinedClass {
+  }
 
-	internal class PrivateStaticCtorDefinedClass {
-		static PrivateStaticCtorDefinedClass ()
-		{
-		}
-	}
+  internal class PrivateStaticCtorDefinedClass {
+    static PrivateStaticCtorDefinedClass ()
+    {
+    }
+  }
 
-	internal class NonPrivateStaticCtorDefinedClass {
-		// will be modified using Cecil
-		static NonPrivateStaticCtorDefinedClass ()
-		{
-		}
-	}
+  internal class NonPrivateStaticCtorDefinedClass {
+    // will be modified using Cecil
+    static NonPrivateStaticCtorDefinedClass ()
+    {
+    }
+  }
 
-	[TestFixture]
-	public class StaticConstructorsShouldBePrivateTest : TypeRuleTestFixture<StaticConstructorsShouldBePrivateRule> {
+  [TestFixture]
+  public class StaticConstructorsShouldBePrivateTest : TypeRuleTestFixture<StaticConstructorsShouldBePrivateRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+    }
 
-		[Test]
-		public void TestNoStaticCtorDefinedClass ()
-		{
-			AssertRuleSuccess<NoStaticCtorDefinedClass> ();
-		}
+    [Test]
+    public void TestNoStaticCtorDefinedClass ()
+    {
+      AssertRuleSuccess<NoStaticCtorDefinedClass> ();
+    }
 
-		[Test]
-		public void TestPrivateStaticCtorDefinedClass ()
-		{
-			AssertRuleSuccess<PrivateStaticCtorDefinedClass> ();
-		}
+    [Test]
+    public void TestPrivateStaticCtorDefinedClass ()
+    {
+      AssertRuleSuccess<PrivateStaticCtorDefinedClass> ();
+    }
 
-		[Test]
-		public void TestNonPrivateStaticCtorDefinedClass ()
-		{
-			TypeDefinition inspectedType = DefinitionLoader.GetTypeDefinition<NonPrivateStaticCtorDefinedClass> ();
-			MethodDefinition static_ctor = null;
-			foreach (MethodDefinition ctor in inspectedType.Methods) {
-				if (ctor.IsConstructor && ctor.IsStatic) {
-					static_ctor = ctor;
-					break;
-				}
-			}
+    [Test]
+    public void TestNonPrivateStaticCtorDefinedClass ()
+    {
+      TypeDefinition inspectedType = DefinitionLoader.GetTypeDefinition<NonPrivateStaticCtorDefinedClass> ();
+      MethodDefinition static_ctor = null;
+      foreach (MethodDefinition ctor in inspectedType.Methods) {
+        if (ctor.IsConstructor && ctor.IsStatic) {
+          static_ctor = ctor;
+          break;
+        }
+      }
 
-			static_ctor.IsPublic = true; // change it from private to public
-			AssertRuleFailure (inspectedType, 1);
-		}
-	}
+      static_ctor.IsPublic = true; // change it from private to public
+      AssertRuleFailure (inspectedType, 1);
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // Unit tests for AvoidThrowingBasicExceptionsRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) 2008 Daniel Abramov
 //
@@ -36,99 +36,99 @@ using Test.Rules.Definitions;
 using Test.Rules.Fixtures;
 
 namespace Test.Rules.Exceptions {
-	[TestFixture]
-	public class AvoidThrowingBasicExceptionsTest : MethodRuleTestFixture<AvoidThrowingBasicExceptionsRule> {
-	
-		class ExceptionThrower {
-			public void CreateException ()
-			{
-				Exception ex = new Exception ("upyachka");
-			}
-			
-			public void CreateApplicationException ()
-			{
-				ApplicationException ex = new ApplicationException ("krevedko");
-			}
-			
-			public void CreateSystemException ()
-			{
-				SystemException ex = new SystemException ("^_^");
-			}
-						
-			public void ThrowException ()
-			{
-				throw new Exception ("yarrr!");
-			}
+  [TestFixture]
+  public class AvoidThrowingBasicExceptionsTest : MethodRuleTestFixture<AvoidThrowingBasicExceptionsRule> {
+  
+    class ExceptionThrower {
+      public void CreateException ()
+      {
+        Exception ex = new Exception ("upyachka");
+      }
+      
+      public void CreateApplicationException ()
+      {
+        ApplicationException ex = new ApplicationException ("krevedko");
+      }
+      
+      public void CreateSystemException ()
+      {
+        SystemException ex = new SystemException ("^_^");
+      }
+            
+      public void ThrowException ()
+      {
+        throw new Exception ("yarrr!");
+      }
 
-			public void ThrowApplicationException ()
-			{
-				throw new ApplicationException ("s.r.u.");
-			}
+      public void ThrowApplicationException ()
+      {
+        throw new ApplicationException ("s.r.u.");
+      }
 
-			public void ThrowSystemException ()
-			{
-				throw new SystemException ("zhazha");
-			}
-			
-			public void ThrowSpecificExceptions ()
-			{
-				Random r = new Random ();
-				// to avoid compiler optimizations that remove everything after throw
-				if (r.NextDouble () > 0.5) throw new NotImplementedException ();
-				if (r.NextDouble () > 0.5) throw new OverflowException ("too much upyachka!");
-				if (r.NextDouble () > 0.5) throw new ExecutionEngineException ();
-			}
-			
-			public void ThrowTwoBasicExceptions ()
-			{
-				Random r = new Random ();
-				// to avoid compiler optimizations that remove everything after throw
-				if (r.NextDouble () > 0.5) throw new NotImplementedException ();
-				// bad #1:
-				if (r.NextDouble () > 0.5) throw new Exception ("upyachka");
-				if (r.NextDouble () > 0.5) throw new OverflowException ("YARR!!11");
-				// bad #2:
-				if (r.NextDouble () > 0.5) throw new ApplicationException ("this is parta!!11oneoneone");
-				if (r.NextDouble () > 0.5) throw new ExecutionEngineException ();
-			}
-		}
-		
-		
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no newobj (so no new *Exception possible)
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+      public void ThrowSystemException ()
+      {
+        throw new SystemException ("zhazha");
+      }
+      
+      public void ThrowSpecificExceptions ()
+      {
+        Random r = new Random ();
+        // to avoid compiler optimizations that remove everything after throw
+        if (r.NextDouble () > 0.5) throw new NotImplementedException ();
+        if (r.NextDouble () > 0.5) throw new OverflowException ("too much upyachka!");
+        if (r.NextDouble () > 0.5) throw new ExecutionEngineException ();
+      }
+      
+      public void ThrowTwoBasicExceptions ()
+      {
+        Random r = new Random ();
+        // to avoid compiler optimizations that remove everything after throw
+        if (r.NextDouble () > 0.5) throw new NotImplementedException ();
+        // bad #1:
+        if (r.NextDouble () > 0.5) throw new Exception ("upyachka");
+        if (r.NextDouble () > 0.5) throw new OverflowException ("YARR!!11");
+        // bad #2:
+        if (r.NextDouble () > 0.5) throw new ApplicationException ("this is parta!!11oneoneone");
+        if (r.NextDouble () > 0.5) throw new ExecutionEngineException ();
+      }
+    }
+    
+    
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no newobj (so no new *Exception possible)
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		[Test]
-		public void CreateBasicExceptionsFails ()
-		{
-			AssertRuleFailure<ExceptionThrower> ("CreateException");
-			AssertRuleFailure<ExceptionThrower> ("CreateApplicationException");
-			AssertRuleFailure<ExceptionThrower> ("CreateSystemException");
-		}
-		
-		[Test]
-		public void ThrowBasicExceptionsFails ()
-		{
-			AssertRuleFailure<ExceptionThrower> ("ThrowException");
-			AssertRuleFailure<ExceptionThrower> ("ThrowApplicationException");
-			AssertRuleFailure<ExceptionThrower> ("ThrowSystemException");
-		}
-		
-		[Test]
-		public void ThrowSpecificExceptionsSucceeds ()
-		{
-			AssertRuleSuccess<ExceptionThrower> ("ThrowSpecificExceptions");
-		}
-		
-		[Test]
-		public void GotCountRight ()
-		{
-			AssertRuleFailure<ExceptionThrower> ("ThrowTwoBasicExceptions", 2);
-		}
-	}
+    [Test]
+    public void CreateBasicExceptionsFails ()
+    {
+      AssertRuleFailure<ExceptionThrower> ("CreateException");
+      AssertRuleFailure<ExceptionThrower> ("CreateApplicationException");
+      AssertRuleFailure<ExceptionThrower> ("CreateSystemException");
+    }
+    
+    [Test]
+    public void ThrowBasicExceptionsFails ()
+    {
+      AssertRuleFailure<ExceptionThrower> ("ThrowException");
+      AssertRuleFailure<ExceptionThrower> ("ThrowApplicationException");
+      AssertRuleFailure<ExceptionThrower> ("ThrowSystemException");
+    }
+    
+    [Test]
+    public void ThrowSpecificExceptionsSucceeds ()
+    {
+      AssertRuleSuccess<ExceptionThrower> ("ThrowSpecificExceptions");
+    }
+    
+    [Test]
+    public void GotCountRight ()
+    {
+      AssertRuleFailure<ExceptionThrower> ("ThrowTwoBasicExceptions", 2);
+    }
+  }
 }

@@ -30,40 +30,40 @@ using System.ComponentModel;
 
 namespace Xwt.WPFBackend
 {
-	internal class TreeStoreNode
-		: ValuesContainer, TreePosition
-	{
-		public TreeStoreNode (object[] values, TreeStoreNode parent)
-			: base (values)
-		{
-			Parent = parent;
-		}
+  internal class TreeStoreNode
+    : ValuesContainer, TreePosition
+  {
+    public TreeStoreNode (object[] values, TreeStoreNode parent)
+      : base (values)
+    {
+      Parent = parent;
+    }
 
-		public TreeStoreNode Parent {
-			get;
-			private set;
-		}
+    public TreeStoreNode Parent {
+      get;
+      private set;
+    }
 
-		public ObservableCollection<TreeStoreNode> Children {
-			get { return this.children ?? (this.children = new ObservableCollection<TreeStoreNode> ()); }
-		}
+    public ObservableCollection<TreeStoreNode> Children {
+      get { return this.children ?? (this.children = new ObservableCollection<TreeStoreNode> ()); }
+    }
 
-		private bool isExpanded;
+    private bool isExpanded;
 
-		public bool IsExpanded {
-			get { return this.isExpanded; }
-			set {
-				if (Parent != null && value)
-					Parent.IsExpanded = true;
+    public bool IsExpanded {
+      get { return this.isExpanded; }
+      set {
+        if (Parent != null && value)
+          Parent.IsExpanded = true;
 
-				if (this.isExpanded == value)
-					return;
+        if (this.isExpanded == value)
+          return;
 
-				this.isExpanded = value;
-				OnPropertyChanged (new PropertyChangedEventArgs ("IsExpanded"));
-			}
-		}
+        this.isExpanded = value;
+        OnPropertyChanged (new PropertyChangedEventArgs ("IsExpanded"));
+      }
+    }
 
-		private ObservableCollection<TreeStoreNode> children;
-	}
+    private ObservableCollection<TreeStoreNode> children;
+  }
 }

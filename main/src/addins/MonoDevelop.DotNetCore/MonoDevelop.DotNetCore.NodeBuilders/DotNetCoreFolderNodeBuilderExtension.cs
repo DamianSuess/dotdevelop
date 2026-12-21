@@ -31,32 +31,32 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class DotNetCoreFolderNodeBuilderExtension : NodeBuilderExtension
-	{
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(ProjectFolder).IsAssignableFrom (dataType);
-		}
+  class DotNetCoreFolderNodeBuilderExtension : NodeBuilderExtension
+  {
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(ProjectFolder).IsAssignableFrom (dataType);
+    }
 
-		public override void GetNodeAttributes (ITreeNavigator parentNode, object dataObject, ref NodeAttributes attributes)
-		{
-			if (parentNode.Options ["ShowAllFiles"])
-				return;
+    public override void GetNodeAttributes (ITreeNavigator parentNode, object dataObject, ref NodeAttributes attributes)
+    {
+      if (parentNode.Options ["ShowAllFiles"])
+        return;
 
-			var folder = dataObject as ProjectFolder;
-			if (folder == null)
-				return;
+      var folder = dataObject as ProjectFolder;
+      if (folder == null)
+        return;
 
-			var project = folder.Project as DotNetProject;
-			if (project == null)
-				return;
+      var project = folder.Project as DotNetProject;
+      if (project == null)
+        return;
 
-			if (!project.HasFlavor<DotNetCoreProjectExtension> ())
-				return;
+      if (!project.HasFlavor<DotNetCoreProjectExtension> ())
+        return;
 
-			if (folder.Path.CanonicalPath == project.BaseIntermediateOutputPath.CanonicalPath) {
-				attributes |= NodeAttributes.Hidden;
-			}
-		}
-	}
+      if (folder.Path.CanonicalPath == project.BaseIntermediateOutputPath.CanonicalPath) {
+        attributes |= NodeAttributes.Hidden;
+      }
+    }
+  }
 }

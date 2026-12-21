@@ -29,32 +29,32 @@ using System.Linq;
 using Mono.Addins;
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Declares a document controller extension. Extensions for file controllers must provide a
-	/// file filter using the FileExtension, MimeType or FileName properties
-	/// </summary>
-	public class ExportDocumentControllerExtensionAttribute : ExportDocumentControllerBaseAttribute
-	{
-		string nodeId;
+  /// <summary>
+  /// Declares a document controller extension. Extensions for file controllers must provide a
+  /// file filter using the FileExtension, MimeType or FileName properties
+  /// </summary>
+  public class ExportDocumentControllerExtensionAttribute : ExportDocumentControllerBaseAttribute
+  {
+    string nodeId;
 
-		[NodeAttribute ("controllerType")]
-		public Type ControllerType { get; set; }
+    [NodeAttribute ("controllerType")]
+    public Type ControllerType { get; set; }
 
-		public string ControllerTypeName { get; set; }
+    public string ControllerTypeName { get; set; }
 
-		public bool CanHandle (DocumentController controller)
-		{
-			if (controller is FileDocumentController fileController) {
-				return CanHandle (fileController.FilePath, fileController.MimeType);
-			} else if (ControllerType != null) {
-				return ControllerType.IsInstanceOfType (controller);
-			}
-			return true;
-		}
+    public bool CanHandle (DocumentController controller)
+    {
+      if (controller is FileDocumentController fileController) {
+        return CanHandle (fileController.FilePath, fileController.MimeType);
+      } else if (ControllerType != null) {
+        return ControllerType.IsInstanceOfType (controller);
+      }
+      return true;
+    }
 
-		internal virtual string NodeId {
-			get => nodeId ?? ExtensionNode.Id;
-			set => nodeId = value;
-		}
-	}
+    internal virtual string NodeId {
+      get => nodeId ?? ExtensionNode.Id;
+      set => nodeId = value;
+    }
+  }
 }

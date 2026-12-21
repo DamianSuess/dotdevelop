@@ -21,15 +21,15 @@
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
     using System;
-	using System.Text;
-	using System.Collections;
+  using System.Text;
+  using System.Collections;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Globalization;
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexCode
-	{
+  {
         // the following primitive operations come directly from the parser
 
         // lef/back operands        description

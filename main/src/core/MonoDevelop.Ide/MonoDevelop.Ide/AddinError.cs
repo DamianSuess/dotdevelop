@@ -32,35 +32,35 @@ using System;
 
 namespace MonoDevelop.Ide
 {
-	public class AddinError
-	{
-		string addinFile;
-		Exception exception;
-		bool fatal;
-		string message;
+  public class AddinError
+  {
+    string addinFile;
+    Exception exception;
+    bool fatal;
+    string message;
 
-		public AddinError (string addin, string message, Exception exception, bool fatal)
-		{
-			this.addinFile = addin;
-			this.message = message;
-			this.exception = exception;
-			this.fatal = fatal;
-		}
+    public AddinError (string addin, string message, Exception exception, bool fatal)
+    {
+      this.addinFile = addin;
+      this.message = message;
+      this.exception = exception;
+      this.fatal = fatal;
+    }
 
-		public string AddinFile {
-			get { return addinFile; }
-		}
+    public string AddinFile {
+      get { return addinFile; }
+    }
 
-		public string Message {
-			get { return message; }
-		}
+    public string Message {
+      get { return message; }
+    }
 
-		public Exception Exception {
-			get { return exception; }
-		}
+    public Exception Exception {
+      get { return exception; }
+    }
 
-		public bool Fatal {
-			get { return fatal; }
-		}
-	}
+    public bool Fatal {
+      get { return fatal; }
+    }
+  }
 }

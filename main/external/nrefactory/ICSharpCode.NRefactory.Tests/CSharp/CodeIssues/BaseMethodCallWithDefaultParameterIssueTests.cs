@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class BaseMethodCallWithDefaultParameterIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			TestRefactoringContext ctx;
-			var issues = GetIssues(new BaseMethodCallWithDefaultParameterIssue(), @"
+  [TestFixture]
+  public class BaseMethodCallWithDefaultParameterIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      TestRefactoringContext ctx;
+      var issues = GetIssues(new BaseMethodCallWithDefaultParameterIssue(), @"
 public class MyBase
 {
 	public virtual void FooBar(int x = 12)
@@ -54,14 +54,14 @@ public class MyClass : MyBase
 	}
 }
 ", out ctx);
-			Assert.AreEqual(1, issues.Count);
-		}
+      Assert.AreEqual(1, issues.Count);
+    }
 
-		[Test]
-		public void TestInterfaceCase ()
-		{
-			TestRefactoringContext ctx;
-			var issues = GetIssues(new BaseMethodCallWithDefaultParameterIssue(), @"
+    [Test]
+    public void TestInterfaceCase ()
+    {
+      TestRefactoringContext ctx;
+      var issues = GetIssues(new BaseMethodCallWithDefaultParameterIssue(), @"
 public class MyBase
 {
 	public virtual int this[int x, int y = 12] {
@@ -80,14 +80,14 @@ public class MyClass : MyBase
 	}
 }
 ", out ctx);
-			Assert.AreEqual(1, issues.Count);
+      Assert.AreEqual(1, issues.Count);
 
-		}
+    }
 
-		[Test]
-		public void TestDoNotWarnCase ()
-		{
-			TestWrongContext<BaseMethodCallWithDefaultParameterIssue>(@"
+    [Test]
+    public void TestDoNotWarnCase ()
+    {
+      TestWrongContext<BaseMethodCallWithDefaultParameterIssue>(@"
 public class MyBase
 {
 	public virtual void FooBar(int x = 12)
@@ -104,12 +104,12 @@ public class MyClass : MyBase
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDoNotWarnInParamsCase ()
-		{
-			TestWrongContext<BaseMethodCallWithDefaultParameterIssue>(@"
+    [Test]
+    public void TestDoNotWarnInParamsCase ()
+    {
+      TestWrongContext<BaseMethodCallWithDefaultParameterIssue>(@"
 public class MyBase
 {
 	public virtual void FooBar(params int[] x)
@@ -126,12 +126,12 @@ public class MyClass : MyBase
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<BaseMethodCallWithDefaultParameterIssue> (@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<BaseMethodCallWithDefaultParameterIssue> (@"
 public class MyBase
 {
 	public virtual void FooBar(int x = 12)
@@ -149,7 +149,7 @@ public class MyClass : MyBase
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

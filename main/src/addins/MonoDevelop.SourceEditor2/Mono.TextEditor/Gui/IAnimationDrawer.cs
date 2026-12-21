@@ -29,12 +29,12 @@ using Gdk;
 
 namespace Mono.TextEditor
 {
-	interface IAnimationDrawer
-	{
-		Gdk.Rectangle AnimationBounds {
-			get;
-		}
-		double Percent { get; set; }
-		void Draw (Cairo.Context cr);
-	}
+  interface IAnimationDrawer
+  {
+    Gdk.Rectangle AnimationBounds {
+      get;
+    }
+    double Percent { get; set; }
+    void Draw (Cairo.Context cr);
+  }
 }

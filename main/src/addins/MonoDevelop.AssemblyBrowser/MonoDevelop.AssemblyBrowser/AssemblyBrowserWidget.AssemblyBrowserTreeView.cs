@@ -30,33 +30,33 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	partial class AssemblyBrowserWidget
-	{
-		public class AssemblyBrowserTreeView : ExtensibleTreeView
-		{
-			bool publicApiOnly = true;
+  partial class AssemblyBrowserWidget
+  {
+    public class AssemblyBrowserTreeView : ExtensibleTreeView
+    {
+      bool publicApiOnly = true;
 
-			public bool PublicApiOnly {
-				get {
-					return publicApiOnly;
-				}
-				set {
-					if (publicApiOnly == value)
-						return;
-					publicApiOnly = value;
-					var root = GetRootNode ();
-					if (root != null) {
-						do {
-							RefreshNode (root);
-						} while (root.MoveNext ());
-					}
-				}
-			}
+      public bool PublicApiOnly {
+        get {
+          return publicApiOnly;
+        }
+        set {
+          if (publicApiOnly == value)
+            return;
+          publicApiOnly = value;
+          var root = GetRootNode ();
+          if (root != null) {
+            do {
+              RefreshNode (root);
+            } while (root.MoveNext ());
+          }
+        }
+      }
 
-			public AssemblyBrowserTreeView (NodeBuilder [] builders, TreePadOption [] options) : base (builders, options)
-			{
-			}
-		}
-	}
+      public AssemblyBrowserTreeView (NodeBuilder [] builders, TreePadOption [] options) : base (builders, options)
+      {
+      }
+    }
+  }
 }
 

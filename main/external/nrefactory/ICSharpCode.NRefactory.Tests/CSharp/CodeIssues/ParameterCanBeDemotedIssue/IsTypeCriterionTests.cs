@@ -31,85 +31,85 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class IsTypeCriterionTests
-	{
-		[Test]
-		public void SameType()
-		{
-			IType type = new MockType();
-			
-			var criterion = new IsTypeCriterion(type);
-			Assert.IsTrue(criterion.SatisfiedBy(type));
-		}
+  [TestFixture]
+  public class IsTypeCriterionTests
+  {
+    [Test]
+    public void SameType()
+    {
+      IType type = new MockType();
+      
+      var criterion = new IsTypeCriterion(type);
+      Assert.IsTrue(criterion.SatisfiedBy(type));
+    }
 
-		[Test]
-		public void InheritedType()
-		{
-			IType baseType = new MockType();
-			var type = new MockType() {
-				BaseTypes = { baseType }
-			};
-			
-			var criterion = new IsTypeCriterion(baseType);
-			Assert.IsTrue(criterion.SatisfiedBy(type));
-		}
-	}
+    [Test]
+    public void InheritedType()
+    {
+      IType baseType = new MockType();
+      var type = new MockType() {
+        BaseTypes = { baseType }
+      };
+      
+      var criterion = new IsTypeCriterion(baseType);
+      Assert.IsTrue(criterion.SatisfiedBy(type));
+    }
+  }
 
-	class MockType : AbstractType
-	{
-		string name;
+  class MockType : AbstractType
+  {
+    string name;
 
-		bool? isReferenceType;
+    bool? isReferenceType;
 
-		TypeKind kind;
+    TypeKind kind;
 
-		public MockType(string name = "", bool? isReferenceType = false, TypeKind kind = TypeKind.Class)
-		{
-			this.name = name;
-			this.isReferenceType = isReferenceType;
-			this.kind = kind;
-			BaseTypes = new List<IType>();
-		}
+    public MockType(string name = "", bool? isReferenceType = false, TypeKind kind = TypeKind.Class)
+    {
+      this.name = name;
+      this.isReferenceType = isReferenceType;
+      this.kind = kind;
+      BaseTypes = new List<IType>();
+    }
 
-		#region implemented abstract members of ICSharpCode.NRefactory.TypeSystem.Implementation.AbstractType
-		public override string Name {
-			get {
-				return name;
-			}
-		}
+    #region implemented abstract members of ICSharpCode.NRefactory.TypeSystem.Implementation.AbstractType
+    public override string Name {
+      get {
+        return name;
+      }
+    }
 
-		public override bool? IsReferenceType {
-			get {
-				return isReferenceType;
-			}
-		}
+    public override bool? IsReferenceType {
+      get {
+        return isReferenceType;
+      }
+    }
 
-		public override TypeKind Kind {
-			get {
-				return kind;
-			}
-		}
+    public override TypeKind Kind {
+      get {
+        return kind;
+      }
+    }
 
-		public override ITypeReference ToTypeReference ()
-		{
-			throw new System.NotImplementedException ();
-		}
-		#endregion
+    public override ITypeReference ToTypeReference ()
+    {
+      throw new System.NotImplementedException ();
+    }
+    #endregion
 
-		#region convenience overrides
+    #region convenience overrides
 
-		public override IEnumerable<IType> DirectBaseTypes {
-			get {
-				return BaseTypes;
-			}
-		}
+    public override IEnumerable<IType> DirectBaseTypes {
+      get {
+        return BaseTypes;
+      }
+    }
 
-		public IList<IType> BaseTypes {
-			get;
-			set;
-		}
-		#endregion
-	}
+    public IList<IType> BaseTypes {
+      get;
+      set;
+    }
+    #endregion
+  }
 }
 

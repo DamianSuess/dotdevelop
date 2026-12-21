@@ -27,47 +27,47 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Create local variable", Description = "Creates a local variable for a undefined variable.")]
-	public class CreateLocalVariableAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var identifier = context.GetNode<IdentifierExpression>();
-			if (identifier == null) {
-				yield break;
-			}
-			if (CreateFieldAction.IsInvocationTarget(identifier)) {
-				yield break;
-			}
-			var statement = context.GetNode<Statement>();
-			if (statement == null) {
-				yield break;
-			}
+  [ContextAction("Create local variable", Description = "Creates a local variable for a undefined variable.")]
+  public class CreateLocalVariableAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var identifier = context.GetNode<IdentifierExpression>();
+      if (identifier == null) {
+        yield break;
+      }
+      if (CreateFieldAction.IsInvocationTarget(identifier)) {
+        yield break;
+      }
+      var statement = context.GetNode<Statement>();
+      if (statement == null) {
+        yield break;
+      }
 
-			if (!(context.Resolve(identifier).IsError)) {
-				yield break;
-			}
-			var guessedType = TypeGuessing.GuessAstType(context, identifier);
-			if (guessedType == null) {
-				yield break;
-			}
+      if (!(context.Resolve(identifier).IsError)) {
+        yield break;
+      }
+      var guessedType = TypeGuessing.GuessAstType(context, identifier);
+      if (guessedType == null) {
+        yield break;
+      }
 
-			yield return new CodeAction(context.TranslateString("Create local variable"), script => {
-				var initializer = new VariableInitializer(identifier.Identifier);
-				var decl = new VariableDeclarationStatement() {
-					Type = guessedType,
-					Variables = { initializer }
-				};
-				if (identifier.Parent is AssignmentExpression && ((AssignmentExpression)identifier.Parent).Left == identifier) {
-					initializer.Initializer = ((AssignmentExpression)identifier.Parent).Right.Clone();
-					if (!context.UseExplicitTypes)
-						decl.Type = new SimpleType("var");
-					script.Replace(statement, decl);
-				} else {
-					script.InsertBefore(statement, decl);
-				}
-			}, identifier) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
-		}
-	}
+      yield return new CodeAction(context.TranslateString("Create local variable"), script => {
+        var initializer = new VariableInitializer(identifier.Identifier);
+        var decl = new VariableDeclarationStatement() {
+          Type = guessedType,
+          Variables = { initializer }
+        };
+        if (identifier.Parent is AssignmentExpression && ((AssignmentExpression)identifier.Parent).Left == identifier) {
+          initializer.Initializer = ((AssignmentExpression)identifier.Parent).Right.Clone();
+          if (!context.UseExplicitTypes)
+            decl.Type = new SimpleType("var");
+          script.Replace(statement, decl);
+        } else {
+          script.InsertBefore(statement, decl);
+        }
+      }, identifier) { Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error };
+    }
+  }
 }
 

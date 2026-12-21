@@ -32,130 +32,130 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	class AccessPath
-	{
-		public AccessPath(IVariable target)
-		{
-			VariableRoot = target;
-			MemberPath = new List<IMember>();
-		}
+  class AccessPath
+  {
+    public AccessPath(IVariable target)
+    {
+      VariableRoot = target;
+      MemberPath = new List<IMember>();
+    }
 
-		public static AccessPath FromResolveResult(ResolveResult resolveResult)
-		{
-			var memberPath = new List<IMember>();
-			var currentResolveResult = resolveResult;
-			do {
-				if (currentResolveResult is MemberResolveResult) {
-					var memberResolveResult = (MemberResolveResult)currentResolveResult;
-					memberPath.Add(memberResolveResult.Member);
-					currentResolveResult = memberResolveResult.TargetResult;
-				} else if (currentResolveResult is LocalResolveResult) {
-					// This is the root variable
-					var localResolveResult = (LocalResolveResult)currentResolveResult;
-					memberPath.Reverse();
-					return new AccessPath(localResolveResult.Variable) {
-						MemberPath = memberPath
-					};
-				} else if (currentResolveResult is ThisResolveResult) {
-					break;
-				} else {
-					// Unsupported path
-					return null;
-				}
-			} while (currentResolveResult != null);
+    public static AccessPath FromResolveResult(ResolveResult resolveResult)
+    {
+      var memberPath = new List<IMember>();
+      var currentResolveResult = resolveResult;
+      do {
+        if (currentResolveResult is MemberResolveResult) {
+          var memberResolveResult = (MemberResolveResult)currentResolveResult;
+          memberPath.Add(memberResolveResult.Member);
+          currentResolveResult = memberResolveResult.TargetResult;
+        } else if (currentResolveResult is LocalResolveResult) {
+          // This is the root variable
+          var localResolveResult = (LocalResolveResult)currentResolveResult;
+          memberPath.Reverse();
+          return new AccessPath(localResolveResult.Variable) {
+            MemberPath = memberPath
+          };
+        } else if (currentResolveResult is ThisResolveResult) {
+          break;
+        } else {
+          // Unsupported path
+          return null;
+        }
+      } while (currentResolveResult != null);
 
-			memberPath.Reverse();
-			return new AccessPath(null) {
-				MemberPath = memberPath
-			};
-		}
+      memberPath.Reverse();
+      return new AccessPath(null) {
+        MemberPath = memberPath
+      };
+    }
 
-		public AccessPath GetParentPath()
-		{
-			if (MemberPath.Count < 1)
-				throw new InvalidOperationException("Cannot get the parent path of a path that does not contain any members.");
-			return new AccessPath(VariableRoot) {
-				MemberPath = MemberPath.Take(MemberPath.Count - 1).ToList()
-			};
-		}
+    public AccessPath GetParentPath()
+    {
+      if (MemberPath.Count < 1)
+        throw new InvalidOperationException("Cannot get the parent path of a path that does not contain any members.");
+      return new AccessPath(VariableRoot) {
+        MemberPath = MemberPath.Take(MemberPath.Count - 1).ToList()
+      };
+    }
 
-		public bool IsSubPath(AccessPath other)
-		{
-			if (!object.Equals(other.VariableRoot, VariableRoot))
-				return false;
-			if (MemberPath.Count <= other.MemberPath.Count)
-				return false;
-			for (int i = 0; i < other.MemberPath.Count; i++) {
-				if (MemberPath [i] != other.MemberPath [i])
-					return false;
-			}
-			return true;
-		}
+    public bool IsSubPath(AccessPath other)
+    {
+      if (!object.Equals(other.VariableRoot, VariableRoot))
+        return false;
+      if (MemberPath.Count <= other.MemberPath.Count)
+        return false;
+      for (int i = 0; i < other.MemberPath.Count; i++) {
+        if (MemberPath [i] != other.MemberPath [i])
+          return false;
+      }
+      return true;
+    }
 
-		public IVariable VariableRoot { get; set; }
+    public IVariable VariableRoot { get; set; }
 
-		public int PartCount {
-			get {
-				return MemberPath.Count + (VariableRoot == null ? 0 : 1);
-			}
-		}
+    public int PartCount {
+      get {
+        return MemberPath.Count + (VariableRoot == null ? 0 : 1);
+      }
+    }
 
-		public string RootName {
-			get {
-				if (VariableRoot != null)
-					return VariableRoot.Name;
-				return MemberPath.First().Name;
-			}
-		}
+    public string RootName {
+      get {
+        if (VariableRoot != null)
+          return VariableRoot.Name;
+        return MemberPath.First().Name;
+      }
+    }
 
-		public IList<IMember> MemberPath { get; private set; }
+    public IList<IMember> MemberPath { get; private set; }
 
-		public override bool Equals(object obj)
-		{
-			if (obj == null || obj.GetType() != typeof(AccessPath))
-				return false;
+    public override bool Equals(object obj)
+    {
+      if (obj == null || obj.GetType() != typeof(AccessPath))
+        return false;
 
-			var other = (AccessPath)obj;
+      var other = (AccessPath)obj;
 
-			if (!object.Equals(VariableRoot, other.VariableRoot))
-				return false;
+      if (!object.Equals(VariableRoot, other.VariableRoot))
+        return false;
 
-			if (MemberPath.Count != other.MemberPath.Count)
-				return false;
+      if (MemberPath.Count != other.MemberPath.Count)
+        return false;
 
-			for (int i = 0; i < MemberPath.Count; i++) {
-				if (!object.Equals(MemberPath [i], other.MemberPath [i]))
-					return false;
-			}
-			return true;
-		}
+      for (int i = 0; i < MemberPath.Count; i++) {
+        if (!object.Equals(MemberPath [i], other.MemberPath [i]))
+          return false;
+      }
+      return true;
+    }
 
-		public override int GetHashCode()
-		{
-			int hash = VariableRoot != null ? VariableRoot.GetHashCode() : 37;
-			foreach (var member in MemberPath)
-				hash ^= 31 * member.GetHashCode();
-			return hash;
-		}
+    public override int GetHashCode()
+    {
+      int hash = VariableRoot != null ? VariableRoot.GetHashCode() : 37;
+      foreach (var member in MemberPath)
+        hash ^= 31 * member.GetHashCode();
+      return hash;
+    }
 
-		public static bool operator==(AccessPath left, AccessPath right)
-		{
-			return object.Equals(left, right);
-		}
+    public static bool operator==(AccessPath left, AccessPath right)
+    {
+      return object.Equals(left, right);
+    }
 
-		public static bool operator!=(AccessPath left, AccessPath right)
-		{
-			return !object.Equals(left, right);
-		}
+    public static bool operator!=(AccessPath left, AccessPath right)
+    {
+      return !object.Equals(left, right);
+    }
 
-		public override string ToString()
-		{
-			string memberPathString = string.Join(".", MemberPath.Select<IMember, string>(member => member.Name));
-			if (VariableRoot == null)
-				return string.Format("[AccessPath: {0}]", memberPathString);
-			return string.Format("[AccessPath: {0}.{1}]", VariableRoot.Name, memberPathString);
-		}
-	}
+    public override string ToString()
+    {
+      string memberPathString = string.Join(".", MemberPath.Select<IMember, string>(member => member.Name));
+      if (VariableRoot == null)
+        return string.Format("[AccessPath: {0}]", memberPathString);
+      return string.Format("[AccessPath: {0}.{1}]", VariableRoot.Name, memberPathString);
+    }
+  }
 
 }
 

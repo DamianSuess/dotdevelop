@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertIfStatementToNullCoalescingExpressionIssueTests: InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			TestIssue<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
+  [TestFixture]
+  public class ConvertIfStatementToNullCoalescingExpressionIssueTests: InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      TestIssue<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
 {
 	int Bar(object o)
 	{
@@ -45,12 +45,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			ob = this;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipComplexExpression ()
-		{
-			TestWrongContext<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipComplexExpression ()
+    {
+      TestWrongContext<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
 {
 	int Bar(object o)
 	{
@@ -60,12 +60,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 12;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipComplexAssignment ()
-		{
-			TestWrongContext<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipComplexAssignment ()
+    {
+      TestWrongContext<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
 {
 	int Bar(object o)
 	{
@@ -76,12 +76,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			ob = this;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertIfStatementToNullCoalescingExpressionIssue>(@"class Foo
 {
 	int Bar(object o)
 	{
@@ -91,8 +91,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 			ob = this;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

@@ -29,13 +29,13 @@ using System;
 
 namespace Mono.Addins.Localization
 {
-	class NullLocalizer: IAddinLocalizer
-	{
-		public static AddinLocalizer Instance = new AddinLocalizer (new NullLocalizer ());
-		
-		public string GetString (string msgid)
-		{
-			return msgid;
-		}
-	}
+  class NullLocalizer: IAddinLocalizer
+  {
+    public static AddinLocalizer Instance = new AddinLocalizer (new NullLocalizer ());
+    
+    public string GetString (string msgid)
+    {
+      return msgid;
+    }
+  }
 }

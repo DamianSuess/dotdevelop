@@ -30,30 +30,30 @@ using System.Linq;
 
 namespace MonoDevelop.Core.AddIns
 {
-	class AssemblyInstalledCondition : ConditionType
-	{
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			string name = conditionNode.GetAttribute ("name");
-			var assemblies = Runtime.SystemAssemblyService.CurrentRuntime.RuntimeAssemblyContext.GetAssemblies ()
-								.Where (asm => asm.Name == name).ToList ();
-			if (assemblies.Count == 0)
-				return false;
-			string version = conditionNode.GetAttribute ("version");
-			if (!String.IsNullOrEmpty (version))
-				return assemblies.Any (asm => asm.Version == version);
-			string minVersion = conditionNode.GetAttribute ("minVersion");
-			if (!String.IsNullOrEmpty (minVersion)) {
-				if (!assemblies.Any (asm => Addin.CompareVersions (minVersion, asm.Version) >= 0))
-					return false;
-			}
-			string maxVersion = conditionNode.GetAttribute ("maxVersion");
-			if (!String.IsNullOrEmpty(maxVersion)) {
-				if (assemblies.Any (asm => Addin.CompareVersions (maxVersion, asm.Version) > 0))
-					return false;
-			}
-			return true;
-		}
-	}
+  class AssemblyInstalledCondition : ConditionType
+  {
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      string name = conditionNode.GetAttribute ("name");
+      var assemblies = Runtime.SystemAssemblyService.CurrentRuntime.RuntimeAssemblyContext.GetAssemblies ()
+                .Where (asm => asm.Name == name).ToList ();
+      if (assemblies.Count == 0)
+        return false;
+      string version = conditionNode.GetAttribute ("version");
+      if (!String.IsNullOrEmpty (version))
+        return assemblies.Any (asm => asm.Version == version);
+      string minVersion = conditionNode.GetAttribute ("minVersion");
+      if (!String.IsNullOrEmpty (minVersion)) {
+        if (!assemblies.Any (asm => Addin.CompareVersions (minVersion, asm.Version) >= 0))
+          return false;
+      }
+      string maxVersion = conditionNode.GetAttribute ("maxVersion");
+      if (!String.IsNullOrEmpty(maxVersion)) {
+        if (assemblies.Any (asm => Addin.CompareVersions (maxVersion, asm.Version) > 0))
+          return false;
+      }
+      return true;
+    }
+  }
 }
 

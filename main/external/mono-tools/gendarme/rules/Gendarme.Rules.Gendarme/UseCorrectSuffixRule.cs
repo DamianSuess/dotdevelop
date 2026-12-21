@@ -2,7 +2,7 @@
 // Gendarme.Rules.Gendarme.UseCorrectSuffixRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,49 +36,49 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Gendarme {
 
-	/// <summary>
-	/// Types implementing IRule should have the "Rule" suffix, while other types
-	/// are not allowed to have this suffix.
-	/// </summary>
-	/// <example>
-	/// Bad example (rule type does not have a suffix):
-	/// <code>
-	/// public class ReviewSomething : Rule, IMethodRule {
-	///	// rule code
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Bad example (non-rule type has a suffix):
-	/// <code>
-	/// public class SomeRule {
-	///	// class code
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class ReviewSomethingRule : Rule, IMethodRule {
-	///	// rule code
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// Types implementing IRule should have the "Rule" suffix, while other types
+  /// are not allowed to have this suffix.
+  /// </summary>
+  /// <example>
+  /// Bad example (rule type does not have a suffix):
+  /// <code>
+  /// public class ReviewSomething : Rule, IMethodRule {
+  ///  // rule code
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Bad example (non-rule type has a suffix):
+  /// <code>
+  /// public class SomeRule {
+  ///  // class code
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class ReviewSomethingRule : Rule, IMethodRule {
+  ///  // rule code
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("Types implementing IRule should have the 'Rule' suffix. Other types should not have this suffix.")]
-	[Solution ("Change type name to follow this rule.")]
-	public class UseCorrectSuffixRule : GendarmeRule, ITypeRule {
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			bool endsWithRule = type.Name.EndsWith ("Rule", StringComparison.Ordinal);
-			bool implementsIRule = type.Implements ("Gendarme.Framework", "IRule");
+  [Problem ("Types implementing IRule should have the 'Rule' suffix. Other types should not have this suffix.")]
+  [Solution ("Change type name to follow this rule.")]
+  public class UseCorrectSuffixRule : GendarmeRule, ITypeRule {
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      bool endsWithRule = type.Name.EndsWith ("Rule", StringComparison.Ordinal);
+      bool implementsIRule = type.Implements ("Gendarme.Framework", "IRule");
 
-			if (implementsIRule && !endsWithRule)
-				Runner.Report (type, Severity.Medium, Confidence.High, "Type implements IRule but does not end with the 'Rule'");
-			else if (!implementsIRule && endsWithRule)
-				Runner.Report (type, Severity.Medium, Confidence.High, "Type does not implement IRule but ends with the 'Rule'");
-			
-			return Runner.CurrentRuleResult;
-		}
-	}
+      if (implementsIRule && !endsWithRule)
+        Runner.Report (type, Severity.Medium, Confidence.High, "Type implements IRule but does not end with the 'Rule'");
+      else if (!implementsIRule && endsWithRule)
+        Runner.Report (type, Severity.Medium, Confidence.High, "Type does not implement IRule but ends with the 'Rule'");
+      
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

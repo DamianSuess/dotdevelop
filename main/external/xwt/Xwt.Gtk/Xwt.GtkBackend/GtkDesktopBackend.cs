@@ -29,66 +29,66 @@ using System.Collections.Generic;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkDesktopBackend: DesktopBackend
-	{
-		#region implemented abstract members of DesktopBackend
+  public class GtkDesktopBackend: DesktopBackend
+  {
+    #region implemented abstract members of DesktopBackend
 
-		public GtkDesktopBackend ()
-		{
+    public GtkDesktopBackend ()
+    {
 
-			Gdk.Screen.Default.SizeChanged += delegate {
-				OnScreensChanged ();
-			};
-			Gdk.Screen.Default.CompositedChanged += delegate {
-				OnScreensChanged ();
-			};
+      Gdk.Screen.Default.SizeChanged += delegate {
+        OnScreensChanged ();
+      };
+      Gdk.Screen.Default.CompositedChanged += delegate {
+        OnScreensChanged ();
+      };
 
-		}
+    }
 
-		public override Point GetMouseLocation ()
-		{
-			int x, y;
-			Gdk.Display.Default.GetPointer (out x, out y);
-			return new Point (x, y);
-		}
+    public override Point GetMouseLocation ()
+    {
+      int x, y;
+      Gdk.Display.Default.GetPointer (out x, out y);
+      return new Point (x, y);
+    }
 
-		public override IEnumerable<object> GetScreens ()
-		{
-	         for (int n=0; n<Gdk.Screen.Default.NMonitors; n++)
-				yield return n;
-		}
+    public override IEnumerable<object> GetScreens ()
+    {
+           for (int n=0; n<Gdk.Screen.Default.NMonitors; n++)
+        yield return n;
+    }
 
-		public override bool IsPrimaryScreen (object backend)
-		{
-			if (Platform.IsMac)
-				return (int)backend == 0;
-			else
-				return (int)backend == Gdk.Screen.Default.GetMonitorAtPoint (0, 0);
-		}
+    public override bool IsPrimaryScreen (object backend)
+    {
+      if (Platform.IsMac)
+        return (int)backend == 0;
+      else
+        return (int)backend == Gdk.Screen.Default.GetMonitorAtPoint (0, 0);
+    }
 
-		public override Rectangle GetScreenBounds (object backend)
-		{
-			var r = Gdk.Screen.Default.GetMonitorGeometry ((int)backend);
-			return new Rectangle (r.X, r.Y, r.Width, r.Height);
-		}
+    public override Rectangle GetScreenBounds (object backend)
+    {
+      var r = Gdk.Screen.Default.GetMonitorGeometry ((int)backend);
+      return new Rectangle (r.X, r.Y, r.Width, r.Height);
+    }
 
-		public override Rectangle GetScreenVisibleBounds (object backend)
-		{
-			var r = Gdk.Screen.Default.GetUsableMonitorGeometry ((int)backend);
-			return new Rectangle (r.X, r.Y, r.Width, r.Height);
-		}
+    public override Rectangle GetScreenVisibleBounds (object backend)
+    {
+      var r = Gdk.Screen.Default.GetUsableMonitorGeometry ((int)backend);
+      return new Rectangle (r.X, r.Y, r.Width, r.Height);
+    }
 
-		public override string GetScreenDeviceName (object backend)
-		{
-			return backend.ToString ();
-		}
+    public override string GetScreenDeviceName (object backend)
+    {
+      return backend.ToString ();
+    }
 
-		public override double GetScaleFactor (object backend)
-		{
-			return Gdk.Screen.Default.GetScaleFactor ((int)backend);
-		}
+    public override double GetScaleFactor (object backend)
+    {
+      return Gdk.Screen.Default.GetScaleFactor ((int)backend);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

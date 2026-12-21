@@ -32,64 +32,64 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	class SchemeExtensionNode: ExtensionNode, KeyBindingScheme
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  class SchemeExtensionNode: ExtensionNode, KeyBindingScheme
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_name", "Name of the key bindings scheme", Localizable = true)]
-		string name;
+    [NodeAttribute ("_name", "Name of the key bindings scheme", Localizable = true)]
+    string name;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		[NodeAttribute ("file", "Name of the key bindings file")]
-		public string File { get; private set; }
+    [NodeAttribute ("file", "Name of the key bindings file")]
+    public string File { get; private set; }
 
-		[NodeAttribute ("forMac", "Whether the keybinding file is for Macs.")]
-		public bool IsForMac { get; private set; }
+    [NodeAttribute ("forMac", "Whether the keybinding file is for Macs.")]
+    public bool IsForMac { get; private set; }
 
-		[NodeAttribute ("resource", "Name of the resource containing the key bindings file.")]
-		public string Resource { get; private set; }
+    [NodeAttribute ("resource", "Name of the resource containing the key bindings file.")]
+    public string Resource { get; private set; }
 
-		KeyBindingSet cachedSet;
-		
-		public string Name => name ?? Id;
-		
-		public Stream GetKeyBindingsSchemeStream ()
-		{
-			if (!string.IsNullOrEmpty (File))
-				return System.IO.File.OpenRead (Addin.GetFilePath (File));
-			if (!string.IsNullOrEmpty (Resource))
-				return Addin.GetResource (Resource, true);
-			throw new InvalidOperationException ("File or resource name not specified");
-		}
+    KeyBindingSet cachedSet;
+    
+    public string Name => name ?? Id;
+    
+    public Stream GetKeyBindingsSchemeStream ()
+    {
+      if (!string.IsNullOrEmpty (File))
+        return System.IO.File.OpenRead (Addin.GetFilePath (File));
+      if (!string.IsNullOrEmpty (Resource))
+        return Addin.GetResource (Resource, true);
+      throw new InvalidOperationException ("File or resource name not specified");
+    }
 
-		public KeyBindingSet GetKeyBindingSet ()
-		{
-			if (cachedSet != null)
-				return cachedSet;
-			
-			XmlTextReader reader = null;
-			Stream stream = null;
-			
-			try {
-				stream = GetKeyBindingsSchemeStream ();
-				if (stream != null) {
-					reader = new XmlTextReader (stream);
-					cachedSet = new KeyBindingSet (KeyBindingService.DefaultKeyBindingSet);
-					cachedSet.LoadScheme (reader, Id);
-					return cachedSet;
-				}
-			} catch (Exception e) {
-				LoggingService.LogError ("Error reading keybindings definition '{0}' in addin '{1}'.\n {2}",
-				                         File ?? Resource, Addin.Id,  e.ToString ());
-			} finally {
-				if (reader != null)
-					reader.Close ();
-				if (stream != null)
-					stream.Close ();
-			}
-			return null;
-		}
-	}
+    public KeyBindingSet GetKeyBindingSet ()
+    {
+      if (cachedSet != null)
+        return cachedSet;
+      
+      XmlTextReader reader = null;
+      Stream stream = null;
+      
+      try {
+        stream = GetKeyBindingsSchemeStream ();
+        if (stream != null) {
+          reader = new XmlTextReader (stream);
+          cachedSet = new KeyBindingSet (KeyBindingService.DefaultKeyBindingSet);
+          cachedSet.LoadScheme (reader, Id);
+          return cachedSet;
+        }
+      } catch (Exception e) {
+        LoggingService.LogError ("Error reading keybindings definition '{0}' in addin '{1}'.\n {2}",
+                                 File ?? Resource, Addin.Id,  e.ToString ());
+      } finally {
+        if (reader != null)
+          reader.Close ();
+        if (stream != null)
+          stream.Close ();
+      }
+      return null;
+    }
+  }
 }

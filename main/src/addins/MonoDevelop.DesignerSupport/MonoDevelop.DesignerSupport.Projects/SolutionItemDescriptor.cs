@@ -31,60 +31,60 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.DesignerSupport.Projects
 {
-	class SolutionItemDescriptor: CustomDescriptor
-	{
-		SolutionFolderItem entry;
-		
-		public SolutionItemDescriptor (SolutionFolderItem entry)
-		{
-			this.entry = entry;
-		}
-		
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Name")]
-		[LocalizedDescription ("Name of the solution item.")]
-		public string Name {
-			get { return entry.Name; }
-			set {
-				if (entry is IWorkspaceFileObject)
-					IdeApp.ProjectOperations.RenameItem ((IWorkspaceFileObject)entry, value);
-				else
-					entry.Name = value; 
-			}
-		}
-		
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("File Path")]
-		[LocalizedDescription ("File path of the solution item.")]
-		public string FilePath {
-			get {
-				if (entry is SolutionItem)
-					return ((SolutionItem) entry).FileName; 
-				else
-					return "";
-			}
-		}
-		
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Root Directory")]
-		[LocalizedDescription ("Root directory of source files and projects. File paths will be shown relative to this directory.")]
-		public string RootDirectory {
-			get {
-				return entry.BaseDirectory;
-			}
-			set {
-				if (string.IsNullOrEmpty (value) || System.IO.Directory.Exists (value))
-					entry.BaseDirectory = value;
-			}
-		}
+  class SolutionItemDescriptor: CustomDescriptor
+  {
+    SolutionFolderItem entry;
+    
+    public SolutionItemDescriptor (SolutionFolderItem entry)
+    {
+      this.entry = entry;
+    }
+    
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Name")]
+    [LocalizedDescription ("Name of the solution item.")]
+    public string Name {
+      get { return entry.Name; }
+      set {
+        if (entry is IWorkspaceFileObject)
+          IdeApp.ProjectOperations.RenameItem ((IWorkspaceFileObject)entry, value);
+        else
+          entry.Name = value; 
+      }
+    }
+    
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("File Path")]
+    [LocalizedDescription ("File path of the solution item.")]
+    public string FilePath {
+      get {
+        if (entry is SolutionItem)
+          return ((SolutionItem) entry).FileName; 
+        else
+          return "";
+      }
+    }
+    
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Root Directory")]
+    [LocalizedDescription ("Root directory of source files and projects. File paths will be shown relative to this directory.")]
+    public string RootDirectory {
+      get {
+        return entry.BaseDirectory;
+      }
+      set {
+        if (string.IsNullOrEmpty (value) || System.IO.Directory.Exists (value))
+          entry.BaseDirectory = value;
+      }
+    }
 
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("File Format")]
-		[LocalizedDescription ("File format of the project file.")]
-		public string FileFormat {
-			get {
-				return entry.ParentSolution.FileFormat.ProductDescription;
-			}
-		}
-	}
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("File Format")]
+    [LocalizedDescription ("File format of the project file.")]
+    public string FileFormat {
+      get {
+        return entry.ParentSolution.FileFormat.ProductDescription;
+      }
+    }
+  }
 }

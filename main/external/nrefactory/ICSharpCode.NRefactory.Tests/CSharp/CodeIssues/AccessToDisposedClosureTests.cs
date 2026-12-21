@@ -30,20 +30,20 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class AccessToDisposedClosureTests : InspectionActionTestBase
-	{
-		void Test (string input, int issueCount)
-		{
-			TestRefactoringContext context;
-			var issues = GetIssues (new AccessToDisposedClosureIssue (), input, out context);
-			Assert.AreEqual (issueCount, issues.Count);
-		}
+  [TestFixture]
+  public class AccessToDisposedClosureTests : InspectionActionTestBase
+  {
+    void Test (string input, int issueCount)
+    {
+      TestRefactoringContext context;
+      var issues = GetIssues (new AccessToDisposedClosureIssue (), input, out context);
+      Assert.AreEqual (issueCount, issues.Count);
+    }
 
-		[Test]
-		public void TestUsing ()
-		{
-			string input = @"
+    [Test]
+    public void TestUsing ()
+    {
+      string input = @"
 using System;
 class TestClass : IDisposable
 {
@@ -58,13 +58,13 @@ class TestClass2
 		}
 	}
 }";
-			Test (input, 1);
-		}
+      Test (input, 1);
+    }
 
-		[Test]
-		public void TestUsing2 ()
-		{
-			string input = @"
+    [Test]
+    public void TestUsing2 ()
+    {
+      string input = @"
 using System;
 class TestClass : IDisposable
 {
@@ -80,13 +80,13 @@ class TestClass2
 		}
 	}
 }";
-			Test (input, 1);
-		}
+      Test (input, 1);
+    }
 
-		[Test]
-		public void TestDispose ()
-		{
-			string input = @"
+    [Test]
+    public void TestDispose ()
+    {
+      string input = @"
 using System;
 class TestClass : IDisposable
 {
@@ -101,7 +101,7 @@ class TestClass2
 		x.Dispose();	
 	}
 }";
-			Test (input, 1);
-		}
-	}
+      Test (input, 1);
+    }
+  }
 }

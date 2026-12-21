@@ -8,7 +8,7 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Microsoft.CodeAnalysis.Editor.CSharp.KeywordHighlighting.KeywordHighlighters
 {
-	internal class CheckedStatementHighlighter : AbstractKeywordHighlighter<CheckedStatementSyntax>
+  internal class CheckedStatementHighlighter : AbstractKeywordHighlighter<CheckedStatementSyntax>
     {
         protected override IEnumerable<TextSpan> GetHighlights(
             CheckedStatementSyntax checkedStatement, CancellationToken cancellationToken)

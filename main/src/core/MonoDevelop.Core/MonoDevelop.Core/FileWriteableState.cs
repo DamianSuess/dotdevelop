@@ -26,27 +26,27 @@
 
 namespace MonoDevelop.Core
 {
-	public enum FileWriteableState {
-		Unknown,
-		/// <summary>
-		/// File can be written
-		/// </summary>
-		Writeable,
+  public enum FileWriteableState {
+    Unknown,
+    /// <summary>
+    /// File can be written
+    /// </summary>
+    Writeable,
 
-		/// <summary>
-		/// File is read only but can be made writeable
-		/// </summary>
-		ReadOnly,
+    /// <summary>
+    /// File is read only but can be made writeable
+    /// </summary>
+    ReadOnly,
 
-		/// <summary>
-		/// File is locked it can't be written to.
-		/// </summary>
-		Locked,
+    /// <summary>
+    /// File is locked it can't be written to.
+    /// </summary>
+    Locked,
 
-		/// <summary>
-		/// File wasn't found
-		/// </summary>
-		NotExistant
-	}
+    /// <summary>
+    /// File wasn't found
+    /// </summary>
+    NotExistant
+  }
 
 }

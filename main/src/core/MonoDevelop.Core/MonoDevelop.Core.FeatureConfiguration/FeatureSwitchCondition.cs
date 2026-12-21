@@ -29,20 +29,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.FeatureConfiguration
 {
-	class FeatureSwitchCondition : ConditionType
-	{
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			var featureName = conditionNode.GetAttribute ("name");
-			if (String.IsNullOrEmpty (featureName)) {
-				return true;
-			}
+  class FeatureSwitchCondition : ConditionType
+  {
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      var featureName = conditionNode.GetAttribute ("name");
+      if (String.IsNullOrEmpty (featureName)) {
+        return true;
+      }
 
-			bool enabledByDefault = true;
-			if (bool.TryParse (conditionNode.GetAttribute ("optIn"), out bool optIn))
-				enabledByDefault = !optIn;
+      bool enabledByDefault = true;
+      if (bool.TryParse (conditionNode.GetAttribute ("optIn"), out bool optIn))
+        enabledByDefault = !optIn;
 
-			return FeatureSwitchService.IsFeatureEnabled (featureName) ?? enabledByDefault;
-		}
-	}
+      return FeatureSwitchService.IsFeatureEnabled (featureName) ?? enabledByDefault;
+    }
+  }
 }

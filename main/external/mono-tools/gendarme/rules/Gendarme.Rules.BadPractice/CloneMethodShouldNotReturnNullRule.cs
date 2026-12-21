@@ -2,8 +2,8 @@
 // Gendarme.Rules.BadPractice.CloneMethodShouldNotReturnNullRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
@@ -35,71 +35,71 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.BadPractice {
 
-	/// <summary>
-	/// This rule checks for <c>Clone()</c> methods which return <c>null</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class MyClass : ICloneable {
-	///	public object Clone ()
-	///	{
-	///		MyClass myClass = new MyClass ();
-	///		// set some internals
-	///		return null;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class MyClass : ICloneable {
-	///	public object Clone ()
-	///	{
-	///		MyClass myClass = new MyClass ();
-	///		// set some internals
-	///		return myClass;
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for <c>Clone()</c> methods which return <c>null</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class MyClass : ICloneable {
+  ///  public object Clone ()
+  ///  {
+  ///    MyClass myClass = new MyClass ();
+  ///    // set some internals
+  ///    return null;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class MyClass : ICloneable {
+  ///  public object Clone ()
+  ///  {
+  ///    MyClass myClass = new MyClass ();
+  ///    // set some internals
+  ///    return myClass;
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This implementation of ICloneable.Clone() could return null in some circumstances.")]
-	[Solution ("Return an appropriate object instead of returning null.")]
-	public class CloneMethodShouldNotReturnNullRule : ReturnNullRule, IMethodRule {
+  [Problem ("This implementation of ICloneable.Clone() could return null in some circumstances.")]
+  [Solution ("Return an appropriate object instead of returning null.")]
+  public class CloneMethodShouldNotReturnNullRule : ReturnNullRule, IMethodRule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// if the module does not reference System.ICloneable then
-			// no type inside will be implementing it
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
-					e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
-						return tr.IsNamed ("System", "ICloneable");
-					}));
-			};
-		}
+      // if the module does not reference System.ICloneable then
+      // no type inside will be implementing it
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = (e.CurrentAssembly.Name.Name == "mscorlib" ||
+          e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
+            return tr.IsNamed ("System", "ICloneable");
+          }));
+      };
+    }
 
-		public override RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule applies only to Clone methods with a body (IL)
-			if (!method.HasBody || !MethodSignatures.Clone.Matches (method))
-				return RuleResult.DoesNotApply;
+    public override RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule applies only to Clone methods with a body (IL)
+      if (!method.HasBody || !MethodSignatures.Clone.Matches (method))
+        return RuleResult.DoesNotApply;
 
-			// where the type implements ICloneable
-			if (!method.DeclaringType.Implements ("System", "ICloneable"))
-				return RuleResult.DoesNotApply;
+      // where the type implements ICloneable
+      if (!method.DeclaringType.Implements ("System", "ICloneable"))
+        return RuleResult.DoesNotApply;
 
-			// call base class to detect if the method can return null
-			return base.CheckMethod (method);
-		}
+      // call base class to detect if the method can return null
+      return base.CheckMethod (method);
+    }
 
-		protected override void Report (MethodDefinition method, Instruction ins)
-		{
-			Runner.Report (method, ins, Severity.Medium, Confidence.Normal);
-		}
-	}
+    protected override void Report (MethodDefinition method, Instruction ins)
+    {
+      Runner.Report (method, ins, Severity.Medium, Confidence.Normal);
+    }
+  }
 }

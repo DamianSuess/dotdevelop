@@ -31,21 +31,21 @@ using System.Linq;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class SolutionFolderTests : TestBase
-	{
-		[Test]
-		public void CheckProjectContainsItself ()
-		{
-			var folder = new SolutionFolder ();
-			var project = Services.ProjectService.CreateProject("C#");
-			project.Name = "Test";
-			folder.AddItem (project);
+  [TestFixture]
+  public class SolutionFolderTests : TestBase
+  {
+    [Test]
+    public void CheckProjectContainsItself ()
+    {
+      var folder = new SolutionFolder ();
+      var project = Services.ProjectService.CreateProject("C#");
+      project.Name = "Test";
+      folder.AddItem (project);
 
-			Assert.IsTrue (folder.GetProjectsContainingFile (project.FileName).Any(), "#1");
+      Assert.IsTrue (folder.GetProjectsContainingFile (project.FileName).Any(), "#1");
 
-			project.Dispose ();
-		}
-	}
+      project.Dispose ();
+    }
+  }
 }
 

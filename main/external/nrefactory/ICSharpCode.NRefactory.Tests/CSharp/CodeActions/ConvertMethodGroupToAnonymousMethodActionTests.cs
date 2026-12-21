@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertMethodGroupToAnonymousMethodActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestVoidMethod ()
-		{
-			Test<ConvertMethodGroupToAnonymousMethodAction>(@"
+  [TestFixture]
+  public class ConvertMethodGroupToAnonymousMethodActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestVoidMethod ()
+    {
+      Test<ConvertMethodGroupToAnonymousMethodAction>(@"
 using System;
 public class Test
 {
@@ -55,12 +55,12 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestParameter ()
-		{
-			Test<ConvertMethodGroupToAnonymousMethodAction>(@"
+    [Test]
+    public void TestParameter ()
+    {
+      Test<ConvertMethodGroupToAnonymousMethodAction>(@"
 using System;
 public class Test
 {
@@ -81,12 +81,12 @@ public class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestFunction ()
-		{
-			Test<ConvertMethodGroupToAnonymousMethodAction>(@"
+    }
+  
+    [Test]
+    public void TestFunction ()
+    {
+      Test<ConvertMethodGroupToAnonymousMethodAction>(@"
 using System;
 public class Test
 {
@@ -107,12 +107,12 @@ public class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestOverloads ()
-		{
-			Test<ConvertMethodGroupToAnonymousMethodAction>(@"
+    }
+  
+    [Test]
+    public void TestOverloads ()
+    {
+      Test<ConvertMethodGroupToAnonymousMethodAction>(@"
 using System;
 public class Test
 {
@@ -139,9 +139,9 @@ public class Test
 		};
 	}
 }");
-		}
-	
-	
-	}
+    }
+  
+  
+  }
 }
 

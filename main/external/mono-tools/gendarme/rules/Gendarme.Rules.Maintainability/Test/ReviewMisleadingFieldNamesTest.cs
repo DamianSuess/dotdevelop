@@ -2,7 +2,7 @@
 // Unit Tests for ReviewMisleadingFieldNamesRule
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 //
 // Copyright (C) 2010 N Lum
 //
@@ -39,41 +39,41 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Maintainability {
 
-	[TestFixture]
-	public class ReviewMisleadingFieldNamesTest : TypeRuleTestFixture<ReviewMisleadingFieldNamesRule> {
+  [TestFixture]
+  public class ReviewMisleadingFieldNamesTest : TypeRuleTestFixture<ReviewMisleadingFieldNamesRule> {
 
-		private class GoodClass {
-			int m_SomeValue;
-			static int s_SomeValue;
-		}
+    private class GoodClass {
+      int m_SomeValue;
+      static int s_SomeValue;
+    }
 
-		private class Bad1 {
-			int s_SomeValue;
-			static int s_SomeOtherValue;
-		}
+    private class Bad1 {
+      int s_SomeValue;
+      static int s_SomeOtherValue;
+    }
 
-		private class Bad2 {
-			int s_SomeValue;
-			static int m_SomeValue;
-		}
+    private class Bad2 {
+      int s_SomeValue;
+      static int m_SomeValue;
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodClass> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodClass> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<Bad1> (1);
-			AssertRuleFailure<Bad2> (2);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<Bad1> (1);
+      AssertRuleFailure<Bad2> (2);
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-		}
-	}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+    }
+  }
 }

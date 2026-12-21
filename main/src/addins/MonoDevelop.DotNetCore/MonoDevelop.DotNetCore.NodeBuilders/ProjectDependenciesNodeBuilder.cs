@@ -30,39 +30,39 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class ProjectDependenciesNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(ProjectDependenciesNode); }
-		}
+  class ProjectDependenciesNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(ProjectDependenciesNode); }
+    }
 
-		public override Type CommandHandlerType {
-			get { return typeof(ProjectOrAssemblyDependenciesCommandHandler); }
-		}
+    public override Type CommandHandlerType {
+      get { return typeof(ProjectOrAssemblyDependenciesCommandHandler); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ProjectDependenciesNode.NodeName;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ProjectDependenciesNode.NodeName;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var node = (ProjectDependenciesNode)dataObject;
-			nodeInfo.Label = node.GetLabel ();
-			nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (node.Icon);
-			nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var node = (ProjectDependenciesNode)dataObject;
+      nodeInfo.Label = node.GetLabel ();
+      nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (node.Icon);
+      nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var node = (ProjectDependenciesNode)dataObject;
-			treeBuilder.AddChildren (node.GetChildNodes ());
-		}
-	}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var node = (ProjectDependenciesNode)dataObject;
+      treeBuilder.AddChildren (node.GetChildNodes ());
+    }
+  }
 }

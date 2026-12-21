@@ -29,109 +29,109 @@ using System;
 
 namespace Xwt.Backends
 {
-	/// <summary>
-	/// Base backend class for XWT-based widgets
-	/// </summary>
-	/// <remarks>
-	/// This class can be used to implement backends fully based on XWT widgets.
-	/// For example, XWT has an implementation of a color selector. If a backend
-	/// doesn't have native color selector, the XWT one will be used. 
-	/// </remarks>
-	public class XwtWidgetBackend: Widget, IWidgetBackend
-	{
-		internal protected Widget Frontend {
-			get; private set;
-		}
-		
-		protected IWidgetEventSink EventSink {
-			get; private set;
-		}
-		
-		public XwtWidgetBackend ()
-		{
-		}
+  /// <summary>
+  /// Base backend class for XWT-based widgets
+  /// </summary>
+  /// <remarks>
+  /// This class can be used to implement backends fully based on XWT widgets.
+  /// For example, XWT has an implementation of a color selector. If a backend
+  /// doesn't have native color selector, the XWT one will be used. 
+  /// </remarks>
+  public class XwtWidgetBackend: Widget, IWidgetBackend
+  {
+    internal protected Widget Frontend {
+      get; private set;
+    }
+    
+    protected IWidgetEventSink EventSink {
+      get; private set;
+    }
+    
+    public XwtWidgetBackend ()
+    {
+    }
 
-		#region IBackend implementation
-		void IBackend.InitializeBackend (object frontend, ApplicationContext toolkit)
-		{
-			Frontend = (Widget) frontend;
-		}
+    #region IBackend implementation
+    void IBackend.InitializeBackend (object frontend, ApplicationContext toolkit)
+    {
+      Frontend = (Widget) frontend;
+    }
 
-		public virtual void EnableEvent (object eventId)
-		{
-		}
+    public virtual void EnableEvent (object eventId)
+    {
+    }
 
-		public virtual void DisableEvent (object eventId)
-		{
-		}
-		#endregion
+    public virtual void DisableEvent (object eventId)
+    {
+    }
+    #endregion
 
-		#region IWidgetBackend implementation
-		public virtual void Initialize (IWidgetEventSink eventSink)
-		{
-			EventSink = eventSink;
-		}
+    #region IWidgetBackend implementation
+    public virtual void Initialize (IWidgetEventSink eventSink)
+    {
+      EventSink = eventSink;
+    }
 
-		void IWidgetBackend.SetMinSize (double width, double height)
-		{
-			MinWidth = width;
-			MinHeight = height;
-		}
+    void IWidgetBackend.SetMinSize (double width, double height)
+    {
+      MinWidth = width;
+      MinHeight = height;
+    }
 
-		void IWidgetBackend.SetSizeRequest (double width, double height)
-		{
-			WidthRequest = width;
-			HeightRequest = height;
-		}
+    void IWidgetBackend.SetSizeRequest (double width, double height)
+    {
+      WidthRequest = width;
+      HeightRequest = height;
+    }
 
-		void IWidgetBackend.UpdateLayout ()
-		{
-			Surface.Reallocate ();
-		}
+    void IWidgetBackend.UpdateLayout ()
+    {
+      Surface.Reallocate ();
+    }
 
-		Size IWidgetBackend.GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
-		{
-			return Surface.GetPreferredSize (widthConstraint, heightConstraint);
-		}
+    Size IWidgetBackend.GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
+    {
+      return Surface.GetPreferredSize (widthConstraint, heightConstraint);
+    }
 
-		void IWidgetBackend.SetDragSource (TransferDataType[] types, DragDropAction dragAction)
-		{
-			this.SetDragSource (dragAction, types);
-		}
+    void IWidgetBackend.SetDragSource (TransferDataType[] types, DragDropAction dragAction)
+    {
+      this.SetDragSource (dragAction, types);
+    }
 
-		void IWidgetBackend.SetDragTarget (TransferDataType[] types, DragDropAction dragAction)
-		{
-			this.SetDragDropTarget (dragAction, types);
-		}
+    void IWidgetBackend.SetDragTarget (TransferDataType[] types, DragDropAction dragAction)
+    {
+      this.SetDragDropTarget (dragAction, types);
+    }
 
-		void IWidgetBackend.SetCursor (CursorType cursorType)
-		{
-			Cursor = cursorType;
-		}
+    void IWidgetBackend.SetCursor (CursorType cursorType)
+    {
+      Cursor = cursorType;
+    }
 
-		object IWidgetBackend.Font {
-			get {
-				return XwtObject.GetBackend (Font);
-			}
-			set {
-				Font = new Xwt.Drawing.Font (value);
-			}
-		}
+    object IWidgetBackend.Font {
+      get {
+        return XwtObject.GetBackend (Font);
+      }
+      set {
+        Font = new Xwt.Drawing.Font (value);
+      }
+    }
 
-		public IWidgetBackend NativeBackend {
-			get { return BackendHost.Backend; }
-		}
-		
-		object IWidgetBackend.NativeWidget {
-			get { return BackendHost.Backend.NativeWidget; }
-		}
-		
-		void IWidgetBackend.DragStart (DragStartData data)
-		{
-			BackendHost.Backend.DragStart (data);
-		}
-		
-		#endregion
-	}
+    public IWidgetBackend NativeBackend {
+      get { return BackendHost.Backend; }
+    }
+    
+    object IWidgetBackend.NativeWidget {
+      get { return BackendHost.Backend.NativeWidget; }
+    }
+    
+    void IWidgetBackend.DragStart (DragStartData data)
+    {
+      BackendHost.Backend.DragStart (data);
+    }
+    
+    #endregion
+  }
 }
 

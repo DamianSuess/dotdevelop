@@ -34,33 +34,33 @@ using Microsoft.CodeAnalysis.Host;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[TestFixture]
-	public class MonoDevelopFrameworkAssemblyPathResolverFactoryTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class MonoDevelopFrameworkAssemblyPathResolverFactoryTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		[Test]
-		public async Task ServiceIsRegistered ()
-		{
-			using (var testCase = await SetupTestCase ("class MyTest {}")) {
-				var doc = testCase.Document.DocumentContext;
+    [Test]
+    public async Task ServiceIsRegistered ()
+    {
+      using (var testCase = await SetupTestCase ("class MyTest {}")) {
+        var doc = testCase.Document.DocumentContext;
 
-				var service = doc.RoslynWorkspace.Services.GetService<IFrameworkAssemblyPathResolver> ();
-				Assert.IsNotNull (service);
-			}
-		}
+        var service = doc.RoslynWorkspace.Services.GetService<IFrameworkAssemblyPathResolver> ();
+        Assert.IsNotNull (service);
+      }
+    }
 
-		[Test]
-		public async Task TestSimpleCase ()
-		{
-			using (var testCase = await SetupTestCase ("class MyTest {}")) {
-				var doc = testCase.Document.DocumentContext;
+    [Test]
+    public async Task TestSimpleCase ()
+    {
+      using (var testCase = await SetupTestCase ("class MyTest {}")) {
+        var doc = testCase.Document.DocumentContext;
 
-				var service = doc.RoslynWorkspace.Services.GetService<IFrameworkAssemblyPathResolver> ();
-				string path = service.ResolveAssemblyPath (doc.AnalysisDocument.Project.Id, "System");
-				Assert.IsNotNull (path);
-			}
-		}
+        var service = doc.RoslynWorkspace.Services.GetService<IFrameworkAssemblyPathResolver> ();
+        string path = service.ResolveAssemblyPath (doc.AnalysisDocument.Project.Id, "System");
+        Assert.IsNotNull (path);
+      }
+    }
 
-	}
+  }
 }

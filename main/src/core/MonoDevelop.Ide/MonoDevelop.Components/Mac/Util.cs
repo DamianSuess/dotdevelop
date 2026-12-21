@@ -36,101 +36,101 @@ using Xwt.Mac;
 
 namespace MonoDevelop.Components.Mac
 {
-	static class Util
-	{
-		public static NSColor ToNSColor (this Color col)
-		{
-			return NSColor.FromDeviceRgba ((float)col.Red, (float)col.Green, (float)col.Blue, (float)col.Alpha);
-		}
+  static class Util
+  {
+    public static NSColor ToNSColor (this Color col)
+    {
+      return NSColor.FromDeviceRgba ((float)col.Red, (float)col.Green, (float)col.Blue, (float)col.Alpha);
+    }
 
-		public static NSColor ToNSColor (this Cairo.Color col)
-		{
-			return NSColor.FromDeviceRgba ((float)col.R, (float)col.G, (float)col.B, (float)col.A);
-		}
+    public static NSColor ToNSColor (this Cairo.Color col)
+    {
+      return NSColor.FromDeviceRgba ((float)col.R, (float)col.G, (float)col.B, (float)col.A);
+    }
 
-		static readonly CoreGraphics.CGColorSpace DeviceRgbColorSpace = CoreGraphics.CGColorSpace.CreateDeviceRGB ();
+    static readonly CoreGraphics.CGColorSpace DeviceRgbColorSpace = CoreGraphics.CGColorSpace.CreateDeviceRGB ();
 
-		public static CoreGraphics.CGColor ToCGColor (this Cairo.Color col)
-		{
-			return new CoreGraphics.CGColor (DeviceRgbColorSpace, new nfloat[] {
-				(nfloat)col.R, (nfloat)col.G, (nfloat)col.B, (nfloat)col.A
-			});
-		}
-		
-		public static CoreGraphics.CGColor ToCGColor (this Color col)
-		{
-			return new CoreGraphics.CGColor (DeviceRgbColorSpace, new nfloat[] {
-				(nfloat)col.Red, (nfloat)col.Green, (nfloat)col.Blue, (nfloat)col.Alpha
-			});
-		}
+    public static CoreGraphics.CGColor ToCGColor (this Cairo.Color col)
+    {
+      return new CoreGraphics.CGColor (DeviceRgbColorSpace, new nfloat[] {
+        (nfloat)col.R, (nfloat)col.G, (nfloat)col.B, (nfloat)col.A
+      });
+    }
+    
+    public static CoreGraphics.CGColor ToCGColor (this Color col)
+    {
+      return new CoreGraphics.CGColor (DeviceRgbColorSpace, new nfloat[] {
+        (nfloat)col.Red, (nfloat)col.Green, (nfloat)col.Blue, (nfloat)col.Alpha
+      });
+    }
 
-		public static NSAttributedString ToAttributedString (this FormattedText ft)
-			=> ToAttributedString (ft, null);
+    public static NSAttributedString ToAttributedString (this FormattedText ft)
+      => ToAttributedString (ft, null);
 
-		public static NSAttributedString ToAttributedString (
-			this FormattedText ft,
-			Action<NSMutableAttributedString, NSRange> beforeAttribution)
-		{
-			NSMutableAttributedString ns = new NSMutableAttributedString (ft.Text);
-			ns.BeginEditing ();
-			beforeAttribution?.Invoke (ns, new NSRange (0, ns.Length));
-			foreach (var att in ft.Attributes) {
-				var r = new NSRange (att.StartIndex, att.Count);
-				if (att is BackgroundTextAttribute) {
-					var xa = (BackgroundTextAttribute)att;
-					ns.AddAttribute (NSStringAttributeKey.BackgroundColor, xa.Color.ToNSColor (), r);
-				}
-				else if (att is ColorTextAttribute) {
-					var xa = (ColorTextAttribute)att;
-					ns.AddAttribute (NSStringAttributeKey.ForegroundColor, xa.Color.ToNSColor (), r);
-				}
-				else if (att is UnderlineTextAttribute) {
-					var xa = (UnderlineTextAttribute)att;
-					int style = xa.Underline ? (int)NSUnderlineStyle.Single : 0;
-					ns.AddAttribute (NSStringAttributeKey.UnderlineStyle, (NSNumber)style, r);
-				}
-				else if (att is FontStyleTextAttribute) {
-					var xa = (FontStyleTextAttribute)att;
-					if (xa.Style == FontStyle.Italic) {
-						ns.ApplyFontTraits (NSFontTraitMask.Italic, r);
-					} else if (xa.Style == FontStyle.Oblique) {
-						ns.AddAttribute (NSStringAttributeKey.Obliqueness, (NSNumber)0.2f, r);
-					} else {
-						ns.AddAttribute (NSStringAttributeKey.Obliqueness, (NSNumber)0.0f, r);
-						ns.ApplyFontTraits (NSFontTraitMask.Unitalic, r);
-					}
-				}
-				else if (att is FontWeightTextAttribute) {
-					var xa = (FontWeightTextAttribute)att;
-					var trait = xa.Weight >= FontWeight.Bold ? NSFontTraitMask.Bold : NSFontTraitMask.Unbold;
-					ns.ApplyFontTraits (trait, r);
-				}
-				else if (att is LinkTextAttribute) {
-					var xa = (LinkTextAttribute)att;
-					ns.AddAttribute (NSStringAttributeKey.Link, new NSUrl (xa.Target.ToString ()), r);
-					ns.AddAttribute (NSStringAttributeKey.ForegroundColor, Ide.Gui.Styles.LinkForegroundColor.ToNSColor (), r);
-					ns.AddAttribute (NSStringAttributeKey.UnderlineStyle, NSNumber.FromInt32 ((int)NSUnderlineStyle.Single), r);
-				}
-				else if (att is StrikethroughTextAttribute) {
-					var xa = (StrikethroughTextAttribute)att;
-					int style = xa.Strikethrough ? (int)NSUnderlineStyle.Single : 0;
-					ns.AddAttribute (NSStringAttributeKey.StrikethroughStyle, (NSNumber)style, r);
-				}
-				else if (att is FontTextAttribute) {
-					var xa = (FontTextAttribute)att;
-					var nf = (NSFont)Toolkit.GetBackend (xa.Font);
-					ns.AddAttribute (NSStringAttributeKey.Font, nf, r);
-				}
-			}
-			ns.EndEditing ();
-			return ns;
-		}
-	}
+    public static NSAttributedString ToAttributedString (
+      this FormattedText ft,
+      Action<NSMutableAttributedString, NSRange> beforeAttribution)
+    {
+      NSMutableAttributedString ns = new NSMutableAttributedString (ft.Text);
+      ns.BeginEditing ();
+      beforeAttribution?.Invoke (ns, new NSRange (0, ns.Length));
+      foreach (var att in ft.Attributes) {
+        var r = new NSRange (att.StartIndex, att.Count);
+        if (att is BackgroundTextAttribute) {
+          var xa = (BackgroundTextAttribute)att;
+          ns.AddAttribute (NSStringAttributeKey.BackgroundColor, xa.Color.ToNSColor (), r);
+        }
+        else if (att is ColorTextAttribute) {
+          var xa = (ColorTextAttribute)att;
+          ns.AddAttribute (NSStringAttributeKey.ForegroundColor, xa.Color.ToNSColor (), r);
+        }
+        else if (att is UnderlineTextAttribute) {
+          var xa = (UnderlineTextAttribute)att;
+          int style = xa.Underline ? (int)NSUnderlineStyle.Single : 0;
+          ns.AddAttribute (NSStringAttributeKey.UnderlineStyle, (NSNumber)style, r);
+        }
+        else if (att is FontStyleTextAttribute) {
+          var xa = (FontStyleTextAttribute)att;
+          if (xa.Style == FontStyle.Italic) {
+            ns.ApplyFontTraits (NSFontTraitMask.Italic, r);
+          } else if (xa.Style == FontStyle.Oblique) {
+            ns.AddAttribute (NSStringAttributeKey.Obliqueness, (NSNumber)0.2f, r);
+          } else {
+            ns.AddAttribute (NSStringAttributeKey.Obliqueness, (NSNumber)0.0f, r);
+            ns.ApplyFontTraits (NSFontTraitMask.Unitalic, r);
+          }
+        }
+        else if (att is FontWeightTextAttribute) {
+          var xa = (FontWeightTextAttribute)att;
+          var trait = xa.Weight >= FontWeight.Bold ? NSFontTraitMask.Bold : NSFontTraitMask.Unbold;
+          ns.ApplyFontTraits (trait, r);
+        }
+        else if (att is LinkTextAttribute) {
+          var xa = (LinkTextAttribute)att;
+          ns.AddAttribute (NSStringAttributeKey.Link, new NSUrl (xa.Target.ToString ()), r);
+          ns.AddAttribute (NSStringAttributeKey.ForegroundColor, Ide.Gui.Styles.LinkForegroundColor.ToNSColor (), r);
+          ns.AddAttribute (NSStringAttributeKey.UnderlineStyle, NSNumber.FromInt32 ((int)NSUnderlineStyle.Single), r);
+        }
+        else if (att is StrikethroughTextAttribute) {
+          var xa = (StrikethroughTextAttribute)att;
+          int style = xa.Strikethrough ? (int)NSUnderlineStyle.Single : 0;
+          ns.AddAttribute (NSStringAttributeKey.StrikethroughStyle, (NSNumber)style, r);
+        }
+        else if (att is FontTextAttribute) {
+          var xa = (FontTextAttribute)att;
+          var nf = (NSFont)Toolkit.GetBackend (xa.Font);
+          ns.AddAttribute (NSStringAttributeKey.Font, nf, r);
+        }
+      }
+      ns.EndEditing ();
+      return ns;
+    }
+  }
 
-	public interface ICopiableObject
-	{
-		void CopyFrom (object other);
-	}
+  public interface ICopiableObject
+  {
+    void CopyFrom (object other);
+  }
 }
 
 #endif

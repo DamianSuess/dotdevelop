@@ -74,18 +74,18 @@ namespace MonoDevelop.Debugger.DotNetCore
 
         static string GetAddInsPath ()
         {
-	        var path = Directory.GetParent (Assembly.GetExecutingAssembly ().Location);
-	        while (path.Name!="AddIns" && path != default) {
-		        path = path.Parent;
-	        }
+          var path = Directory.GetParent (Assembly.GetExecutingAssembly ().Location);
+          while (path.Name!="AddIns" && path != default) {
+            path = path.Parent;
+          }
 
-	        return path.FullName;
+          return path.FullName;
         }
 
         static string GetDefaultPath()
         {
             return Path.Combine(
-	            GetAddInsPath (),
+              GetAddInsPath (),
                 "Samsung.Netcoredbg",
                 Platform.IsWindows ? "netcoredbg.exe" : "netcoredbg");
         }

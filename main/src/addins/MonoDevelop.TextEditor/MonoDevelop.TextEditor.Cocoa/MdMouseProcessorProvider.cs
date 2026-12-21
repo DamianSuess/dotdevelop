@@ -39,57 +39,57 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.TextEditor.Cocoa
 {
-	[Export (typeof (ICocoaMouseProcessorProvider))]
-	[Name ("VisualStudioMouseProcessor")]
-	[Order (Before = "WordSelection")]
-	[ContentType ("Text")]
-	[TextViewRole ("INTERACTIVE")]
-	sealed class MdMouseProcessorProvider : ICocoaMouseProcessorProvider
-	{
-		[Import]
-		public IEditorCommandHandlerServiceFactory CommandServiceFactory { get; private set; }
+  [Export (typeof (ICocoaMouseProcessorProvider))]
+  [Name ("VisualStudioMouseProcessor")]
+  [Order (Before = "WordSelection")]
+  [ContentType ("Text")]
+  [TextViewRole ("INTERACTIVE")]
+  sealed class MdMouseProcessorProvider : ICocoaMouseProcessorProvider
+  {
+    [Import]
+    public IEditorCommandHandlerServiceFactory CommandServiceFactory { get; private set; }
 
-		public ICocoaMouseProcessor GetAssociatedProcessor (ICocoaTextView cocoaTextView)
-			=> new MdMouseProcessor (
-				CommandServiceFactory.GetService (cocoaTextView),
-				cocoaTextView);
-	}
+    public ICocoaMouseProcessor GetAssociatedProcessor (ICocoaTextView cocoaTextView)
+      => new MdMouseProcessor (
+        CommandServiceFactory.GetService (cocoaTextView),
+        cocoaTextView);
+  }
 
-	sealed class MdMouseProcessor : CocoaMouseProcessorBase
-	{
-		const string menuPath = "/MonoDevelop/TextEditor/ContextMenu/Editor";
+  sealed class MdMouseProcessor : CocoaMouseProcessorBase
+  {
+    const string menuPath = "/MonoDevelop/TextEditor/ContextMenu/Editor";
 
-		readonly IEditorCommandHandlerService commandServiceFactory;
-		readonly ICocoaTextView textView;
+    readonly IEditorCommandHandlerService commandServiceFactory;
+    readonly ICocoaTextView textView;
 
-		public MdMouseProcessor (
-			IEditorCommandHandlerService commandServiceFactory,
-			ICocoaTextView textView)
-		{
-			this.commandServiceFactory = commandServiceFactory
-				?? throw new ArgumentNullException (nameof (commandServiceFactory));
+    public MdMouseProcessor (
+      IEditorCommandHandlerService commandServiceFactory,
+      ICocoaTextView textView)
+    {
+      this.commandServiceFactory = commandServiceFactory
+        ?? throw new ArgumentNullException (nameof (commandServiceFactory));
 
-			this.textView = textView
-				?? throw new ArgumentNullException (nameof (textView));
-		}
+      this.textView = textView
+        ?? throw new ArgumentNullException (nameof (textView));
+    }
 
-		public override void PreprocessMouseRightButtonDown (MouseEventArgs e)
-			=> textView.MoveCaretToPosition (e.Event);
+    public override void PreprocessMouseRightButtonDown (MouseEventArgs e)
+      => textView.MoveCaretToPosition (e.Event);
 
-		public override void PreprocessMouseRightButtonUp (MouseEventArgs e)
-		{
-			var controller = (DocumentController)textView.Properties [typeof (DocumentController)];
-			var extensionContext = controller.ExtensionContext;
-			var commandEntrySet = IdeApp.CommandService.CreateCommandEntrySet (extensionContext, menuPath);
+    public override void PreprocessMouseRightButtonUp (MouseEventArgs e)
+    {
+      var controller = (DocumentController)textView.Properties [typeof (DocumentController)];
+      var extensionContext = controller.ExtensionContext;
+      var commandEntrySet = IdeApp.CommandService.CreateCommandEntrySet (extensionContext, menuPath);
 
-			var menuPosition = textView.GetViewRelativeMousePosition (e.Event);
+      var menuPosition = textView.GetViewRelativeMousePosition (e.Event);
 
-			IdeApp.CommandService.ShowContextMenu (
-				textView.VisualElement,
-				(int)menuPosition.X,
-				(int)menuPosition.Y,
-				commandEntrySet,
-				controller);
-		}
-	}
+      IdeApp.CommandService.ShowContextMenu (
+        textView.VisualElement,
+        (int)menuPosition.X,
+        (int)menuPosition.Y,
+        commandEntrySet,
+        controller);
+    }
+  }
 }

@@ -29,29 +29,29 @@ using System;
 using System.Runtime.Serialization;
 
 namespace MonoDevelop.Projects.MSBuild.Conditions {
-	[Serializable]
-	internal class ExpressionEvaluationException : Exception {
+  [Serializable]
+  internal class ExpressionEvaluationException : Exception {
 
-		public ExpressionEvaluationException ()
-			: base ("Exception occurred when evaluating the expression.")
-		{
-		}
+    public ExpressionEvaluationException ()
+      : base ("Exception occurred when evaluating the expression.")
+    {
+    }
 
-		public ExpressionEvaluationException (string message)
-			: base (message)
-		{
-		}
+    public ExpressionEvaluationException (string message)
+      : base (message)
+    {
+    }
 
-		public ExpressionEvaluationException (string message,
-					Exception innerException)
-			: base (message, innerException)
-		{
-		}
+    public ExpressionEvaluationException (string message,
+          Exception innerException)
+      : base (message, innerException)
+    {
+    }
 
-		protected ExpressionEvaluationException (SerializationInfo info,
-					   StreamingContext context)
-			: base (info, context)
-		{
-		}
-	}
+    protected ExpressionEvaluationException (SerializationInfo info,
+             StreamingContext context)
+      : base (info, context)
+    {
+    }
+  }
 }

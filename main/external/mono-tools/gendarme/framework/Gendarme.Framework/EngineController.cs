@@ -2,7 +2,7 @@
 // Gendarme.Framework.EngineController
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008-2011 Novell, Inc (http://www.novell.com)
 //
@@ -35,194 +35,194 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Framework {
 
-	public class EngineController {
+  public class EngineController {
 
-		private Dictionary<string, Engine> engines;
+    private Dictionary<string, Engine> engines;
 
-		public EngineController (IRunner runner)
-		{
-			Runner = runner;
-			engines = new Dictionary<string, Engine> ();
-		}
+    public EngineController (IRunner runner)
+    {
+      Runner = runner;
+      engines = new Dictionary<string, Engine> ();
+    }
 
-		public IRunner Runner {
-			get;
-			private set;
-		}
+    public IRunner Runner {
+      get;
+      private set;
+    }
 
-		public void Subscribe (string engineName)
-		{
-			Engine engine;
-			if (!engines.TryGetValue (engineName, out engine)) {
-				Type type = Type.GetType (engineName);
-				engine = (Engine) Activator.CreateInstance (type);
-				engines.Add (type.FullName, engine);
-			}
-			engine.Initialize (this);
-		}
+    public void Subscribe (string engineName)
+    {
+      Engine engine;
+      if (!engines.TryGetValue (engineName, out engine)) {
+        Type type = Type.GetType (engineName);
+        engine = (Engine) Activator.CreateInstance (type);
+        engines.Add (type.FullName, engine);
+      }
+      engine.Initialize (this);
+    }
 
-		public void Unsubscribe (string engineName)
-		{
-			Engine engine;
-			if (engines.TryGetValue (engineName, out engine)) {
-				engine.TearDown ();
-				engines.Remove (engineName);
-			}
-		}
+    public void Unsubscribe (string engineName)
+    {
+      Engine engine;
+      if (engines.TryGetValue (engineName, out engine)) {
+        engine.TearDown ();
+        engines.Remove (engineName);
+      }
+    }
 
-		public event EventHandler<EngineEventArgs> BuildingCustomAttributes;
-		public event EventHandler<EngineEventArgs> BuildingMethodBody;
-		public event EventHandler<EngineEventArgs> BuildingType;
-		public event EventHandler<EngineEventArgs> BuildingModule;
-		public event EventHandler<EngineEventArgs> BuildingAssembly;
+    public event EventHandler<EngineEventArgs> BuildingCustomAttributes;
+    public event EventHandler<EngineEventArgs> BuildingMethodBody;
+    public event EventHandler<EngineEventArgs> BuildingType;
+    public event EventHandler<EngineEventArgs> BuildingModule;
+    public event EventHandler<EngineEventArgs> BuildingAssembly;
 
-		public void Build (IList<AssemblyDefinition> list)
-		{
-			if (list == null)
-				throw new ArgumentNullException ("list");
+    public void Build (IList<AssemblyDefinition> list)
+    {
+      if (list == null)
+        throw new ArgumentNullException ("list");
 
-			EngineEventArgs e = new EngineEventArgs (this);
+      EngineEventArgs e = new EngineEventArgs (this);
 
-			foreach (AssemblyDefinition assembly in list) {
-				Build (assembly, e);
+      foreach (AssemblyDefinition assembly in list) {
+        Build (assembly, e);
 
-				foreach (ModuleDefinition module in assembly.Modules) {
-					Build (module, e);
+        foreach (ModuleDefinition module in assembly.Modules) {
+          Build (module, e);
 
-					foreach (TypeDefinition type in module.GetAllTypes ()) {
-						Build (type, e);
+          foreach (TypeDefinition type in module.GetAllTypes ()) {
+            Build (type, e);
 
-						if (type.HasMethods) {
-							foreach (MethodDefinition method in type.Methods)
-								Build (method, e);
-						}
-					}
-				}
-			}
-		}
+            if (type.HasMethods) {
+              foreach (MethodDefinition method in type.Methods)
+                Build (method, e);
+            }
+          }
+        }
+      }
+    }
 
-		private void BuildCustomAttributes (ICustomAttributeProvider custom, EngineEventArgs e)
-		{
-			if (custom.HasCustomAttributes) {
-				EventHandler<EngineEventArgs> handler = BuildingCustomAttributes;
-				if (handler != null)
-					handler (custom, e);
-			}
-		}
+    private void BuildCustomAttributes (ICustomAttributeProvider custom, EngineEventArgs e)
+    {
+      if (custom.HasCustomAttributes) {
+        EventHandler<EngineEventArgs> handler = BuildingCustomAttributes;
+        if (handler != null)
+          handler (custom, e);
+      }
+    }
 
-		private void Build (MethodDefinition method, EngineEventArgs e)
-		{
-			e.CurrentMethod = method;
+    private void Build (MethodDefinition method, EngineEventArgs e)
+    {
+      e.CurrentMethod = method;
 
-			BuildCustomAttributes (method, e);
+      BuildCustomAttributes (method, e);
 
-			if (method.HasGenericParameters) {
-				// TODO: incomplete - only covers custom attributes
-				foreach (GenericParameter gp in method.GenericParameters)
-					BuildCustomAttributes (gp, e);
-			}
+      if (method.HasGenericParameters) {
+        // TODO: incomplete - only covers custom attributes
+        foreach (GenericParameter gp in method.GenericParameters)
+          BuildCustomAttributes (gp, e);
+      }
 
-			if (method.HasParameters) {
-				// TODO: incomplete - only covers custom attributes
-				foreach (ParameterDefinition parameter in method.Parameters)
-					BuildCustomAttributes (parameter, e);
-			}
+      if (method.HasParameters) {
+        // TODO: incomplete - only covers custom attributes
+        foreach (ParameterDefinition parameter in method.Parameters)
+          BuildCustomAttributes (parameter, e);
+      }
 
-			// TODO: incomplete - only covers custom attributes
-			BuildCustomAttributes (method.MethodReturnType, e);
+      // TODO: incomplete - only covers custom attributes
+      BuildCustomAttributes (method.MethodReturnType, e);
 
-			if (method.HasBody) {
-				EventHandler<EngineEventArgs> handler = BuildingMethodBody;
-				if (handler != null)
-					handler (method.Body, e);
-			}
-		}
+      if (method.HasBody) {
+        EventHandler<EngineEventArgs> handler = BuildingMethodBody;
+        if (handler != null)
+          handler (method.Body, e);
+      }
+    }
 
-		private void Build (TypeDefinition type, EngineEventArgs e)
-		{
-			e.CurrentType = type;
+    private void Build (TypeDefinition type, EngineEventArgs e)
+    {
+      e.CurrentType = type;
 
-			EventHandler<EngineEventArgs> handler = BuildingType;
-			if (handler != null)
-				handler (type, e);
+      EventHandler<EngineEventArgs> handler = BuildingType;
+      if (handler != null)
+        handler (type, e);
 
-			BuildCustomAttributes (type, e);
+      BuildCustomAttributes (type, e);
 
-			if (type.HasEvents) {
-				// TODO: incomplete - only covers custom attributes
-				foreach (EventDefinition evnt in type.Events)
-					BuildCustomAttributes (evnt, e);
-			}
+      if (type.HasEvents) {
+        // TODO: incomplete - only covers custom attributes
+        foreach (EventDefinition evnt in type.Events)
+          BuildCustomAttributes (evnt, e);
+      }
 
-			if (type.HasFields) {
-				// TODO: incomplete - only covers custom attributes
-				foreach (FieldDefinition field in type.Fields)
-					BuildCustomAttributes (field, e);
-			}
+      if (type.HasFields) {
+        // TODO: incomplete - only covers custom attributes
+        foreach (FieldDefinition field in type.Fields)
+          BuildCustomAttributes (field, e);
+      }
 
-			if (type.HasGenericParameters) {
-				// TODO: incomplete - only covers custom attributes
-				foreach (GenericParameter gp in type.GenericParameters)
-					BuildCustomAttributes (gp, e);
-			}
+      if (type.HasGenericParameters) {
+        // TODO: incomplete - only covers custom attributes
+        foreach (GenericParameter gp in type.GenericParameters)
+          BuildCustomAttributes (gp, e);
+      }
 
-			if (type.HasProperties) {
-				// TODO: incomplete - only covers custom attributes
-				foreach (PropertyDefinition prop in type.Properties)
-					BuildCustomAttributes (prop, e);
-			}
-		}
+      if (type.HasProperties) {
+        // TODO: incomplete - only covers custom attributes
+        foreach (PropertyDefinition prop in type.Properties)
+          BuildCustomAttributes (prop, e);
+      }
+    }
 
-		private void Build (ModuleDefinition module, EngineEventArgs e)
-		{
-			e.CurrentModule = module;
+    private void Build (ModuleDefinition module, EngineEventArgs e)
+    {
+      e.CurrentModule = module;
 
-			EventHandler<EngineEventArgs> handler = BuildingModule;
-			if (handler != null)
-				handler (module, e);
+      EventHandler<EngineEventArgs> handler = BuildingModule;
+      if (handler != null)
+        handler (module, e);
 
-			BuildCustomAttributes (module, e);
-		}
+      BuildCustomAttributes (module, e);
+    }
 
-		private void Build (AssemblyDefinition assembly, EngineEventArgs e)
-		{
-			e.CurrentAssembly = assembly;
+    private void Build (AssemblyDefinition assembly, EngineEventArgs e)
+    {
+      e.CurrentAssembly = assembly;
 
-			EventHandler<EngineEventArgs> handler = BuildingAssembly;
-			if (handler != null)
-				handler (assembly, e);
+      EventHandler<EngineEventArgs> handler = BuildingAssembly;
+      if (handler != null)
+        handler (assembly, e);
 
-			BuildCustomAttributes (assembly, e);
-		}
+      BuildCustomAttributes (assembly, e);
+    }
 
-		public void TearDown ()
-		{
-			BuildingCustomAttributes = null;
-			BuildingMethodBody = null;
-			BuildingType = null;
-			BuildingModule = null;
-			BuildingAssembly = null;
+    public void TearDown ()
+    {
+      BuildingCustomAttributes = null;
+      BuildingMethodBody = null;
+      BuildingType = null;
+      BuildingModule = null;
+      BuildingAssembly = null;
 
-			foreach (Engine engine in engines.Values) {
-				engine.TearDown ();
-			}
-		}
+      foreach (Engine engine in engines.Values) {
+        engine.TearDown ();
+      }
+    }
 
-		public Engine this [string name] {
-			get {
-				Engine engine = null;
-				engines.TryGetValue (name, out engine);
-				return engine;
-			}
-		}
+    public Engine this [string name] {
+      get {
+        Engine engine = null;
+        engines.TryGetValue (name, out engine);
+        return engine;
+      }
+    }
 
-		// shortcuts to well known engines
-		// this avoid casting inside the rules
+    // shortcuts to well known engines
+    // this avoid casting inside the rules
 
-		public OpCodeEngine OpCode {
-			get {
-				return (OpCodeEngine) this ["Gendarme.Framework.OpCodeEngine"];
-			}
-		}
-	}
+    public OpCodeEngine OpCode {
+      get {
+        return (OpCodeEngine) this ["Gendarme.Framework.OpCodeEngine"];
+      }
+    }
+  }
 }

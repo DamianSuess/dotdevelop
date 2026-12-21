@@ -29,20 +29,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects
 {
-	public class ExportProjectFlavorAttribute: ExportProjectModelExtensionAttribute
-	{
-		internal ExportProjectFlavorAttribute ()
-		{
-		}
+  public class ExportProjectFlavorAttribute: ExportProjectModelExtensionAttribute
+  {
+    internal ExportProjectFlavorAttribute ()
+    {
+    }
 
-		public ExportProjectFlavorAttribute ([NodeAttribute ("guid")] string guid)
-		{
-			Guid = guid;
-		}
+    public ExportProjectFlavorAttribute ([NodeAttribute ("guid")] string guid)
+    {
+      Guid = guid;
+    }
 
-		[NodeAttribute ("guid", Description = "GUID of the extension. The extension will be loaded if the project has this GUID in the project type GUID list. " +
-			"If not specified, the extension will be applied to all projects.")]
-		public string Guid { get; set; }
-	}
+    [NodeAttribute ("guid", Description = "GUID of the extension. The extension will be loaded if the project has this GUID in the project type GUID list. " +
+      "If not specified, the extension will be applied to all projects.")]
+    public string Guid { get; set; }
+  }
 }
 

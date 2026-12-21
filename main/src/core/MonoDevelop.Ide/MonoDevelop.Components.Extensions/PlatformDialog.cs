@@ -29,77 +29,77 @@ using Mono.Addins;
 
 namespace MonoDevelop.Components.Extensions
 {
-	/// <summary>
-	/// Base class for platform dialog data
-	/// </summary>
-	public class PlatformDialogData
-	{
-		public string Title { get; set; }
-		public Window TransientFor { get; set; }
-	}
-	
-	public interface IDialogHandler<T> where T: PlatformDialogData
-	{
-		bool Run (T data);
-	}
-	
-	/// <summary>
-	/// Base class to be used to implement platform-specific dialogs.
-	/// T is the handler type.
-	/// U is the data type where data will be hold.
-	/// </summary>
-	public abstract class PlatformDialog<T> where T: PlatformDialogData, new()
-	{
-		IDialogHandler<T> handler;
-		bool gotHandler;
-		
-		/// <summary>
-		/// Dialog data
-		/// </summary>
-		protected T data = new T ();
-		
-		protected IDialogHandler<T> Handler {
-			get {
-				if (!gotHandler) {
-					gotHandler = true;
-					foreach (object h in AddinManager.GetExtensionObjects ("/MonoDevelop/Components/DialogHandlers", true)) {
-						if (h is IDialogHandler<T>) {
-							handler = (IDialogHandler<T>) h;
-							break;
-						}
-					}
-				}
-				return handler;
-			}
-		}
-		
-		/// <summary>
-		/// Title of the dialog.
-		/// </summary>
-		public string Title {
-			get { return data.Title; }
-			set { data.Title = value; }
-		}
+  /// <summary>
+  /// Base class for platform dialog data
+  /// </summary>
+  public class PlatformDialogData
+  {
+    public string Title { get; set; }
+    public Window TransientFor { get; set; }
+  }
+  
+  public interface IDialogHandler<T> where T: PlatformDialogData
+  {
+    bool Run (T data);
+  }
+  
+  /// <summary>
+  /// Base class to be used to implement platform-specific dialogs.
+  /// T is the handler type.
+  /// U is the data type where data will be hold.
+  /// </summary>
+  public abstract class PlatformDialog<T> where T: PlatformDialogData, new()
+  {
+    IDialogHandler<T> handler;
+    bool gotHandler;
+    
+    /// <summary>
+    /// Dialog data
+    /// </summary>
+    protected T data = new T ();
+    
+    protected IDialogHandler<T> Handler {
+      get {
+        if (!gotHandler) {
+          gotHandler = true;
+          foreach (object h in AddinManager.GetExtensionObjects ("/MonoDevelop/Components/DialogHandlers", true)) {
+            if (h is IDialogHandler<T>) {
+              handler = (IDialogHandler<T>) h;
+              break;
+            }
+          }
+        }
+        return handler;
+      }
+    }
+    
+    /// <summary>
+    /// Title of the dialog.
+    /// </summary>
+    public string Title {
+      get { return data.Title; }
+      set { data.Title = value; }
+    }
 
-		/// <summary>
-		/// Parent window.
-		/// </summary>
-		public Window TransientFor {
-			get { return data.TransientFor; }
-			set { data.TransientFor = value; }
-		}
-		
-		
-		/// <summary>Shows the dialog </summary>
-		/// <returns> True if the user clicked OK or equivalent.</returns>
-		public virtual bool Run ()
-		{
-			if (Handler != null)
-				return Handler.Run (data);
-			else
-				return RunDefault ();
-		}
-		
-		protected abstract bool RunDefault ();
-	}
+    /// <summary>
+    /// Parent window.
+    /// </summary>
+    public Window TransientFor {
+      get { return data.TransientFor; }
+      set { data.TransientFor = value; }
+    }
+    
+    
+    /// <summary>Shows the dialog </summary>
+    /// <returns> True if the user clicked OK or equivalent.</returns>
+    public virtual bool Run ()
+    {
+      if (Handler != null)
+        return Handler.Run (data);
+      else
+        return RunDefault ();
+    }
+    
+    protected abstract bool RunDefault ();
+  }
 }

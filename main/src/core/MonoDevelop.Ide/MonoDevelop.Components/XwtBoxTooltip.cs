@@ -30,180 +30,180 @@ using MonoDevelop.Ide.Tasks;
 using Xwt;
 namespace MonoDevelop.Components
 {
-	public class XwtBoxTooltip : Widget
-	{
-		string tip;
-		TaskSeverity? severity;
-		TooltipPopoverWindow tooltipWindow;
-		Xwt.Popover xwtPopover;
+  public class XwtBoxTooltip : Widget
+  {
+    string tip;
+    TaskSeverity? severity;
+    TooltipPopoverWindow tooltipWindow;
+    Xwt.Popover xwtPopover;
 
-		public string ToolTip {
-			get { return tip; }
-			set {
-				tip = value;
-				if (!string.IsNullOrEmpty (tip)) {
-					if (tooltipWindow != null)
-						tooltipWindow.Markup = value;
-					if (xwtPopover != null)
-						((Label)xwtPopover.Content).Markup = value;
-				} else {
-					if (tooltipWindow != null)
-						tooltipWindow.Markup = string.Empty;
-					if (xwtPopover != null) 
-						((Label)xwtPopover.Content).Markup = string.Empty;
-					HideTooltip ();
-				}
-			}
-		}
+    public string ToolTip {
+      get { return tip; }
+      set {
+        tip = value;
+        if (!string.IsNullOrEmpty (tip)) {
+          if (tooltipWindow != null)
+            tooltipWindow.Markup = value;
+          if (xwtPopover != null)
+            ((Label)xwtPopover.Content).Markup = value;
+        } else {
+          if (tooltipWindow != null)
+            tooltipWindow.Markup = string.Empty;
+          if (xwtPopover != null) 
+            ((Label)xwtPopover.Content).Markup = string.Empty;
+          HideTooltip ();
+        }
+      }
+    }
 
-		public TaskSeverity? Severity {
-			get {
-				return severity;
-			}
-			set {
-				severity = value;
-				if (tooltipWindow != null)
-					tooltipWindow.Severity = Severity;
-				if (xwtPopover != null) {
-					((Label)xwtPopover.Content).Font = Xwt.Drawing.Font.SystemFont.WithScaledSize (Styles.FontScale11);
+    public TaskSeverity? Severity {
+      get {
+        return severity;
+      }
+      set {
+        severity = value;
+        if (tooltipWindow != null)
+          tooltipWindow.Severity = Severity;
+        if (xwtPopover != null) {
+          ((Label)xwtPopover.Content).Font = Xwt.Drawing.Font.SystemFont.WithScaledSize (Styles.FontScale11);
 
-					switch (severity.Value) {
-					case TaskSeverity.Information:
-						xwtPopover.BackgroundColor = Styles.PopoverWindow.InformationBackgroundColor;
-						break;
+          switch (severity.Value) {
+          case TaskSeverity.Information:
+            xwtPopover.BackgroundColor = Styles.PopoverWindow.InformationBackgroundColor;
+            break;
 
-					case TaskSeverity.Comment:
-						xwtPopover.BackgroundColor = Styles.PopoverWindow.InformationBackgroundColor;
-						break;
+          case TaskSeverity.Comment:
+            xwtPopover.BackgroundColor = Styles.PopoverWindow.InformationBackgroundColor;
+            break;
 
-					case TaskSeverity.Error:
-						xwtPopover.BackgroundColor = Styles.PopoverWindow.ErrorBackgroundColor;
-						return;
+          case TaskSeverity.Error:
+            xwtPopover.BackgroundColor = Styles.PopoverWindow.ErrorBackgroundColor;
+            return;
 
-					case TaskSeverity.Warning:
-						xwtPopover.BackgroundColor = Styles.PopoverWindow.WarningBackgroundColor;
-						return;
-					}
-				}
-			}
-		}
+          case TaskSeverity.Warning:
+            xwtPopover.BackgroundColor = Styles.PopoverWindow.WarningBackgroundColor;
+            return;
+          }
+        }
+      }
+    }
 
-		PopupPosition position;
+    PopupPosition position;
 
-		public PopupPosition Position {
-			get {
-				return position;
-			}
-			set {
-				if (position != value) {
-					position = value;
-					if (tooltipWindow?.Visible == true || xwtPopover != null) {
-						HideTooltip ();
-						ShowTooltip ();
-					}
-				}
-			}
-		}
+    public PopupPosition Position {
+      get {
+        return position;
+      }
+      set {
+        if (position != value) {
+          position = value;
+          if (tooltipWindow?.Visible == true || xwtPopover != null) {
+            HideTooltip ();
+            ShowTooltip ();
+          }
+        }
+      }
+    }
 
-		public XwtBoxTooltip (Widget child)
-		{
-			if (child == null)
-				throw new ArgumentNullException (nameof (child));
-			
-			Content = child;
-			// FIXME: WPF blocks the main Gtk loop and makes TooltipPopoverWindow unusable.
-			//        We use the Xwt.Popover as a workaround for now.
-			if (Surface.ToolkitEngine.Type == ToolkitType.Wpf) {
-				xwtPopover = new Popover ();
-				xwtPopover.BackgroundColor = Styles.PopoverWindow.DefaultBackgroundColor;
-				xwtPopover.Content = new Label { Wrap = WrapMode.Word };
-				xwtPopover.Padding = 3;
-			} else {
-				tooltipWindow = TooltipPopoverWindow.Create ();
-				tooltipWindow.ShowArrow = true;
-			}
-			Position = PopupPosition.Top;
-			Severity = TaskSeverity.Information;
-		}
+    public XwtBoxTooltip (Widget child)
+    {
+      if (child == null)
+        throw new ArgumentNullException (nameof (child));
+      
+      Content = child;
+      // FIXME: WPF blocks the main Gtk loop and makes TooltipPopoverWindow unusable.
+      //        We use the Xwt.Popover as a workaround for now.
+      if (Surface.ToolkitEngine.Type == ToolkitType.Wpf) {
+        xwtPopover = new Popover ();
+        xwtPopover.BackgroundColor = Styles.PopoverWindow.DefaultBackgroundColor;
+        xwtPopover.Content = new Label { Wrap = WrapMode.Word };
+        xwtPopover.Padding = 3;
+      } else {
+        tooltipWindow = TooltipPopoverWindow.Create ();
+        tooltipWindow.ShowArrow = true;
+      }
+      Position = PopupPosition.Top;
+      Severity = TaskSeverity.Information;
+    }
 
-		protected override void OnMouseEntered (EventArgs args)
-		{
-			base.OnMouseEntered (args);
-			ShowTooltip ();
-		}
+    protected override void OnMouseEntered (EventArgs args)
+    {
+      base.OnMouseEntered (args);
+      ShowTooltip ();
+    }
 
-		protected override void OnMouseExited (EventArgs args)
-		{
-			base.OnMouseExited (args);
-			HideTooltip ();
-		}
+    protected override void OnMouseExited (EventArgs args)
+    {
+      base.OnMouseExited (args);
+      HideTooltip ();
+    }
 
-		public bool ShowTooltip ()
-		{
-			if (hideTooltipTimer?.Enabled == true)
-				hideTooltipTimer.Stop ();
-			if (!string.IsNullOrEmpty (tip)) {
-				var rect = new Rectangle (0, 0, Content.Size.Width, Content.Size.Height);
-				if (tooltipWindow != null)
-					tooltipWindow.ShowPopup (Content, rect, Position);
-				if (xwtPopover != null)
-					xwtPopover.Show (GetXwtPosition(Position), Content, rect);
-			}
-			return false;
-		}
+    public bool ShowTooltip ()
+    {
+      if (hideTooltipTimer?.Enabled == true)
+        hideTooltipTimer.Stop ();
+      if (!string.IsNullOrEmpty (tip)) {
+        var rect = new Rectangle (0, 0, Content.Size.Width, Content.Size.Height);
+        if (tooltipWindow != null)
+          tooltipWindow.ShowPopup (Content, rect, Position);
+        if (xwtPopover != null)
+          xwtPopover.Show (GetXwtPosition(Position), Content, rect);
+      }
+      return false;
+    }
 
-		static Popover.Position GetXwtPosition (PopupPosition position)
-		{
-			switch (position) {
-				case PopupPosition.Bottom:
-					return Popover.Position.Bottom;
-				default: 
-					return Popover.Position.Top;
-			}
-		}
+    static Popover.Position GetXwtPosition (PopupPosition position)
+    {
+      switch (position) {
+        case PopupPosition.Bottom:
+          return Popover.Position.Bottom;
+        default: 
+          return Popover.Position.Top;
+      }
+    }
 
-		Timer hideTooltipTimer;
+    Timer hideTooltipTimer;
 
-		public void HideTooltip ()
-		{
-			// we delay hiding using a timer to avoid tooltip flickering in case of focus stealing
-			// due to weird toolkit behaviour.
-			if (hideTooltipTimer == null) {
-				hideTooltipTimer = new Timer (50) {
-					AutoReset = false,
-					SynchronizingObject = this,
-				};
-				hideTooltipTimer.Elapsed += (sender, e) => {
-					if (tooltipWindow?.Visible == true)
-						tooltipWindow.Hide ();
-				};
-			}
-			hideTooltipTimer.Start ();
-		}
+    public void HideTooltip ()
+    {
+      // we delay hiding using a timer to avoid tooltip flickering in case of focus stealing
+      // due to weird toolkit behaviour.
+      if (hideTooltipTimer == null) {
+        hideTooltipTimer = new Timer (50) {
+          AutoReset = false,
+          SynchronizingObject = this,
+        };
+        hideTooltipTimer.Elapsed += (sender, e) => {
+          if (tooltipWindow?.Visible == true)
+            tooltipWindow.Hide ();
+        };
+      }
+      hideTooltipTimer.Start ();
+    }
 
-		public new bool Visible {
-			get {
-				return base.Visible;
-			}
-			set {
-				base.Visible = value;
-				if (!value)
-					HideTooltip ();
-			}
-		}
+    public new bool Visible {
+      get {
+        return base.Visible;
+      }
+      set {
+        base.Visible = value;
+        if (!value)
+          HideTooltip ();
+      }
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing) {
-				HideTooltip ();
-				hideTooltipTimer?.Dispose ();
-				tooltipWindow?.Dispose ();
-				xwtPopover?.Dispose ();
-			}
-			hideTooltipTimer = null;
-			tooltipWindow = null;
-			xwtPopover = null;
-			base.Dispose (disposing);
-		}
-	}
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing) {
+        HideTooltip ();
+        hideTooltipTimer?.Dispose ();
+        tooltipWindow?.Dispose ();
+        xwtPopover?.Dispose ();
+      }
+      hideTooltipTimer = null;
+      tooltipWindow = null;
+      xwtPopover = null;
+      base.Dispose (disposing);
+    }
+  }
 }

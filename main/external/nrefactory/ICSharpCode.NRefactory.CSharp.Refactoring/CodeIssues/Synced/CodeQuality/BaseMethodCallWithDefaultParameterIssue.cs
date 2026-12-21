@@ -34,109 +34,109 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp
 {
-	[IssueDescription("Call to base member with implicit default parameters",
-	                  Description="Call to base member with implicit default parameters",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "BaseMethodCallWithDefaultParameter")]
-	public class BaseMethodCallWithDefaultParameterIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Call to base member with implicit default parameters",
+                    Description="Call to base member with implicit default parameters",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "BaseMethodCallWithDefaultParameter")]
+  public class BaseMethodCallWithDefaultParameterIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<BaseMethodCallWithDefaultParameterIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<BaseMethodCallWithDefaultParameterIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				// skip
-			}
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
-			{
-				// skip
-			}
+      public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-				// skip
-			}
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-				// skip
-			}
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				// skip
-			}
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        // skip
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				var mr = invocationExpression.Target as MemberReferenceExpression;
-				if (mr == null || !(mr.Target is BaseReferenceExpression))
-					return;
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        var mr = invocationExpression.Target as MemberReferenceExpression;
+        if (mr == null || !(mr.Target is BaseReferenceExpression))
+          return;
 
-				var invocationRR = ctx.Resolve(invocationExpression) as InvocationResolveResult;
-				if (invocationRR == null)
-					return;
+        var invocationRR = ctx.Resolve(invocationExpression) as InvocationResolveResult;
+        if (invocationRR == null)
+          return;
 
-				var parentEntity = invocationExpression.GetParent<EntityDeclaration>();
-				if (parentEntity == null)
-					return;
-				var rr = ctx.Resolve(parentEntity) as MemberResolveResult;
-				if (rr == null)
-					return;
+        var parentEntity = invocationExpression.GetParent<EntityDeclaration>();
+        if (parentEntity == null)
+          return;
+        var rr = ctx.Resolve(parentEntity) as MemberResolveResult;
+        if (rr == null)
+          return;
 
-				if (invocationExpression.Arguments.Count >= invocationRR.Member.Parameters.Count ||
-					invocationRR.Member.Parameters.Count == 0 || 
-				    !invocationRR.Member.Parameters.Last().IsOptional)
-					return;
+        if (invocationExpression.Arguments.Count >= invocationRR.Member.Parameters.Count ||
+          invocationRR.Member.Parameters.Count == 0 || 
+            !invocationRR.Member.Parameters.Last().IsOptional)
+          return;
 
-				if (!InheritanceHelper.GetBaseMembers(rr.Member, false).Any(m => m == invocationRR.Member))
-					return;
-				AddIssue(new CodeIssue(
-					invocationExpression.RParToken,
-					ctx.TranslateString("Call to base member with implicit default parameters")
-				));
-			}
-		
-			public override void VisitIndexerExpression(IndexerExpression indexerExpression)
-			{
-				base.VisitIndexerExpression(indexerExpression);
-				if (!(indexerExpression.Target is BaseReferenceExpression))
-					return;
-				var invocationRR = ctx.Resolve(indexerExpression) as InvocationResolveResult;
-				if (invocationRR == null)
-					return;
+        if (!InheritanceHelper.GetBaseMembers(rr.Member, false).Any(m => m == invocationRR.Member))
+          return;
+        AddIssue(new CodeIssue(
+          invocationExpression.RParToken,
+          ctx.TranslateString("Call to base member with implicit default parameters")
+        ));
+      }
+    
+      public override void VisitIndexerExpression(IndexerExpression indexerExpression)
+      {
+        base.VisitIndexerExpression(indexerExpression);
+        if (!(indexerExpression.Target is BaseReferenceExpression))
+          return;
+        var invocationRR = ctx.Resolve(indexerExpression) as InvocationResolveResult;
+        if (invocationRR == null)
+          return;
 
-				var parentEntity = indexerExpression.GetParent<IndexerDeclaration>();
-				if (parentEntity == null)
-					return;
-				var rr = ctx.Resolve(parentEntity) as MemberResolveResult;
-				if (rr == null)
-					return;
+        var parentEntity = indexerExpression.GetParent<IndexerDeclaration>();
+        if (parentEntity == null)
+          return;
+        var rr = ctx.Resolve(parentEntity) as MemberResolveResult;
+        if (rr == null)
+          return;
 
-				if (indexerExpression.Arguments.Count >= invocationRR.Member.Parameters.Count ||
-				    invocationRR.Member.Parameters.Count == 0 || 
-				    !invocationRR.Member.Parameters.Last().IsOptional)
-					return;
+        if (indexerExpression.Arguments.Count >= invocationRR.Member.Parameters.Count ||
+            invocationRR.Member.Parameters.Count == 0 || 
+            !invocationRR.Member.Parameters.Last().IsOptional)
+          return;
 
-				if (!InheritanceHelper.GetBaseMembers(rr.Member, false).Any(m => m == invocationRR.Member))
-					return;
-				AddIssue(new CodeIssue(
-					indexerExpression.RBracketToken,
-					ctx.TranslateString("Call to base member with implicit default parameters")
-				));
-			}
-		}
-	}
+        if (!InheritanceHelper.GetBaseMembers(rr.Member, false).Any(m => m == invocationRR.Member))
+          return;
+        AddIssue(new CodeIssue(
+          indexerExpression.RBracketToken,
+          ctx.TranslateString("Call to base member with implicit default parameters")
+        ));
+      }
+    }
+  }
 }
 

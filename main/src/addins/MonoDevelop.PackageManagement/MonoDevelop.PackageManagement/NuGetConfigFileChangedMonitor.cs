@@ -31,37 +31,37 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement
 {
-	class NuGetConfigFileChangedMonitor
-	{
-		public void MonitorFileChanges ()
-		{
-			FileService.FileChanged += FileChanged;
-		}
+  class NuGetConfigFileChangedMonitor
+  {
+    public void MonitorFileChanges ()
+    {
+      FileService.FileChanged += FileChanged;
+    }
 
-		void FileChanged (object sender, FileEventArgs e)
-		{
-			try {
-				if (IsNuGetConfigFileChanged (e)) {
-					Runtime.RunInMainThread (() => {
-						PackageManagementServices.Workspace.ReloadSettings ();
-					});
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("NuGetConfigFileChangedMonitor error.", ex);
-			}
-		}
+    void FileChanged (object sender, FileEventArgs e)
+    {
+      try {
+        if (IsNuGetConfigFileChanged (e)) {
+          Runtime.RunInMainThread (() => {
+            PackageManagementServices.Workspace.ReloadSettings ();
+          });
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("NuGetConfigFileChangedMonitor error.", ex);
+      }
+    }
 
-		bool IsNuGetConfigFileChanged (FileEventArgs e)
-		{
-			return e.Any (IsNuGetConfigFile);
-		}
+    bool IsNuGetConfigFileChanged (FileEventArgs e)
+    {
+      return e.Any (IsNuGetConfigFile);
+    }
 
-		bool IsNuGetConfigFile (FileEventInfo fileInfo)
-		{
-			if (fileInfo.FileName.IsNull)
-				return false;
+    bool IsNuGetConfigFile (FileEventInfo fileInfo)
+    {
+      if (fileInfo.FileName.IsNull)
+        return false;
 
-			return StringComparer.OrdinalIgnoreCase.Equals (Settings.DefaultSettingsFileName, fileInfo.FileName.FileName);
-		}
-	}
+      return StringComparer.OrdinalIgnoreCase.Equals (Settings.DefaultSettingsFileName, fileInfo.FileName.FileName);
+    }
+  }
 }

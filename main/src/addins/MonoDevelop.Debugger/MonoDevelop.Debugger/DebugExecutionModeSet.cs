@@ -31,22 +31,22 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger
 {
-	public class DebugExecutionModeSet: IExecutionModeSet
-	{
+  public class DebugExecutionModeSet: IExecutionModeSet
+  {
 
-		#region IExecutionModeSet implementation
-		public string Name {
-			get {
-				return GettextCatalog.GetString ("Debug");
-			}
-		}
-		
-		public System.Collections.Generic.IEnumerable<IExecutionMode> ExecutionModes {
-			get {
-				foreach (DebuggerEngine engine in DebuggingService.GetDebuggerEngines ())
-					yield return new ExecutionMode (engine.Name, engine.Name, new InternalDebugExecutionHandler (engine));
-			}
-		}
-		#endregion
-	}
+    #region IExecutionModeSet implementation
+    public string Name {
+      get {
+        return GettextCatalog.GetString ("Debug");
+      }
+    }
+    
+    public System.Collections.Generic.IEnumerable<IExecutionMode> ExecutionModes {
+      get {
+        foreach (DebuggerEngine engine in DebuggingService.GetDebuggerEngines ())
+          yield return new ExecutionMode (engine.Name, engine.Name, new InternalDebugExecutionHandler (engine));
+      }
+    }
+    #endregion
+  }
 }

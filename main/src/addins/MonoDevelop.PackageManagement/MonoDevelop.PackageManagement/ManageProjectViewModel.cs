@@ -29,33 +29,33 @@ using System.Linq;
 
 namespace MonoDevelop.PackageManagement
 {
-	class ManageProjectViewModel
-	{
-		public ManageProjectViewModel (ManagePackagesProjectInfo projectInfo, string packageId)
-		{
-			ProjectInfo = projectInfo;
+  class ManageProjectViewModel
+  {
+    public ManageProjectViewModel (ManagePackagesProjectInfo projectInfo, string packageId)
+    {
+      ProjectInfo = projectInfo;
 
-			var package = ProjectInfo.Packages.FirstOrDefault (package => StringComparer.OrdinalIgnoreCase.Equals (package.Id, packageId));
-			if (package != null) {
-				IsChecked = true;
-				PackageVersion = package.Version.ToString ();
-			} else {
-				PackageVersion = "–";
-			}
-		}
+      var package = ProjectInfo.Packages.FirstOrDefault (package => StringComparer.OrdinalIgnoreCase.Equals (package.Id, packageId));
+      if (package != null) {
+        IsChecked = true;
+        PackageVersion = package.Version.ToString ();
+      } else {
+        PackageVersion = "–";
+      }
+    }
 
-		public IDotNetProject Project {
-			get { return ProjectInfo.Project; }
-		}
+    public IDotNetProject Project {
+      get { return ProjectInfo.Project; }
+    }
 
-		public string ProjectName {
-			get { return Project.Name; }
-		}
+    public string ProjectName {
+      get { return Project.Name; }
+    }
 
-		public string PackageVersion { get; set; }
+    public string PackageVersion { get; set; }
 
-		public bool IsChecked { get; set; }
+    public bool IsChecked { get; set; }
 
-		internal ManagePackagesProjectInfo ProjectInfo { get; set; }
-	}
+    internal ManagePackagesProjectInfo ProjectInfo { get; set; }
+  }
 }

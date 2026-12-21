@@ -30,15 +30,15 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class AggregateSourceRepositoryViewModel : SourceRepositoryViewModel
-	{
-		public static readonly PackageSource AggregatePackageSource = 
-			new PackageSource ("(Aggregate source)", "All");
-			
-		public AggregateSourceRepositoryViewModel (IEnumerable<SourceRepository> repositories)
-			: base (repositories, AggregatePackageSource)
-		{
-		}
-	}
+  internal class AggregateSourceRepositoryViewModel : SourceRepositoryViewModel
+  {
+    public static readonly PackageSource AggregatePackageSource = 
+      new PackageSource ("(Aggregate source)", "All");
+      
+    public AggregateSourceRepositoryViewModel (IEnumerable<SourceRepository> repositories)
+      : base (repositories, AggregatePackageSource)
+    {
+    }
+  }
 }
 

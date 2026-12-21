@@ -33,115 +33,115 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.SourceEditor
 {
-	class GrayOutMarker : UnderlineTextSegmentMarker, IChunkMarker, MonoDevelop.Ide.Editor.IGenericTextSegmentMarker
-	{
-		public GrayOutMarker (ISegment segment) : base ("", segment)
-		{
-		}
+  class GrayOutMarker : UnderlineTextSegmentMarker, IChunkMarker, MonoDevelop.Ide.Editor.IGenericTextSegmentMarker
+  {
+    public GrayOutMarker (ISegment segment) : base ("", segment)
+    {
+    }
 
-		public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
-		{
-			// nothing (is drawn using chunk marker)
-		}
+    public override void Draw (MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
+    {
+      // nothing (is drawn using chunk marker)
+    }
 
-		#region IChunkMarker implementation
+    #region IChunkMarker implementation
 
-		void IChunkMarker.TransformChunks (List<MonoDevelop.Ide.Editor.Highlighting.ColoredSegment> chunks)
-		{
-			int markerStart = Segment.Offset;
-			int markerEnd = Segment.EndOffset;
-			for (int i = 0; i < chunks.Count; i++) {
-				var chunk = chunks [i];
-				if (chunk.EndOffset < markerStart || markerEnd <= chunk.Offset) 
-					continue;
-				if (chunk.Offset == markerStart && chunk.EndOffset == markerEnd)
-					return;
-				if (chunk.Contains (markerStart) && chunk.Contains (markerEnd)) {
-					var chunkBefore = new ColoredSegment (chunk.Offset, markerStart - chunk.Offset, chunk.ScopeStack);
-					var chunkAfter = new ColoredSegment (markerEnd, chunk.EndOffset - markerEnd, chunk.ScopeStack);
-					chunks [i] = new ColoredSegment (markerStart, markerEnd - markerStart, chunk.ScopeStack);
-					if (chunkAfter.Length > 0) {
-						chunks.Insert (i + 1, chunkAfter);
-					}
-					if (chunkBefore.Length > 0) {
-						chunks.Insert (i, chunkBefore);
-						i++;
-					}
-					if (chunkAfter.Length > 0)
-						i++;
-					continue;
-				}
-				if (chunk.Contains (markerStart)) {
-					var chunkBefore = new ColoredSegment (chunk.Offset, markerStart - chunk.Offset, chunk.ScopeStack);
-					chunks [i] = new ColoredSegment (markerStart, chunk.EndOffset - markerStart, chunk.ScopeStack);
-					chunks.Insert (i, chunkBefore);
-					i++;
-					continue;
-				}
-				if (chunk.Contains (markerEnd)) {
-					var chunkAfter = new ColoredSegment (markerEnd, chunk.EndOffset - markerEnd, chunk.ScopeStack);
-					chunks [i] = new ColoredSegment (chunk.Offset, markerEnd - chunk.Offset, chunk.ScopeStack);
-					chunks.Insert (i + 1, chunkAfter);
-					i++;
-					continue;
-				}
-			}
-		}
+    void IChunkMarker.TransformChunks (List<MonoDevelop.Ide.Editor.Highlighting.ColoredSegment> chunks)
+    {
+      int markerStart = Segment.Offset;
+      int markerEnd = Segment.EndOffset;
+      for (int i = 0; i < chunks.Count; i++) {
+        var chunk = chunks [i];
+        if (chunk.EndOffset < markerStart || markerEnd <= chunk.Offset) 
+          continue;
+        if (chunk.Offset == markerStart && chunk.EndOffset == markerEnd)
+          return;
+        if (chunk.Contains (markerStart) && chunk.Contains (markerEnd)) {
+          var chunkBefore = new ColoredSegment (chunk.Offset, markerStart - chunk.Offset, chunk.ScopeStack);
+          var chunkAfter = new ColoredSegment (markerEnd, chunk.EndOffset - markerEnd, chunk.ScopeStack);
+          chunks [i] = new ColoredSegment (markerStart, markerEnd - markerStart, chunk.ScopeStack);
+          if (chunkAfter.Length > 0) {
+            chunks.Insert (i + 1, chunkAfter);
+          }
+          if (chunkBefore.Length > 0) {
+            chunks.Insert (i, chunkBefore);
+            i++;
+          }
+          if (chunkAfter.Length > 0)
+            i++;
+          continue;
+        }
+        if (chunk.Contains (markerStart)) {
+          var chunkBefore = new ColoredSegment (chunk.Offset, markerStart - chunk.Offset, chunk.ScopeStack);
+          chunks [i] = new ColoredSegment (markerStart, chunk.EndOffset - markerStart, chunk.ScopeStack);
+          chunks.Insert (i, chunkBefore);
+          i++;
+          continue;
+        }
+        if (chunk.Contains (markerEnd)) {
+          var chunkAfter = new ColoredSegment (markerEnd, chunk.EndOffset - markerEnd, chunk.ScopeStack);
+          chunks [i] = new ColoredSegment (chunk.Offset, markerEnd - chunk.Offset, chunk.ScopeStack);
+          chunks.Insert (i + 1, chunkAfter);
+          i++;
+          continue;
+        }
+      }
+    }
 
-		void IChunkMarker.ChangeForeColor (MonoTextEditor editor, MonoDevelop.Ide.Editor.Highlighting.ColoredSegment chunk, ref Cairo.Color color)
-		{
-			if (Debugger.DebuggingService.IsDebugging)
-				return;
-			int markerStart = Segment.Offset;
-			int markerEnd = Segment.EndOffset;
-			if (chunk.EndOffset <= markerStart || markerEnd <= chunk.Offset) 
-				return;
-			
-			color = new Cairo.Color (
-				color.R,
-				color.G,
-				color.B,
-				0.6
-			);
-		}
-		#endregion
+    void IChunkMarker.ChangeForeColor (MonoTextEditor editor, MonoDevelop.Ide.Editor.Highlighting.ColoredSegment chunk, ref Cairo.Color color)
+    {
+      if (Debugger.DebuggingService.IsDebugging)
+        return;
+      int markerStart = Segment.Offset;
+      int markerEnd = Segment.EndOffset;
+      if (chunk.EndOffset <= markerStart || markerEnd <= chunk.Offset) 
+        return;
+      
+      color = new Cairo.Color (
+        color.R,
+        color.G,
+        color.B,
+        0.6
+      );
+    }
+    #endregion
 
-		event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MonoDevelop.Ide.Editor.ITextSegmentMarker.MousePressed {
-			add {
-				throw new NotSupportedException ();
-			}
-			remove {
-				throw new NotSupportedException ();
-			}
-		}
+    event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MonoDevelop.Ide.Editor.ITextSegmentMarker.MousePressed {
+      add {
+        throw new NotSupportedException ();
+      }
+      remove {
+        throw new NotSupportedException ();
+      }
+    }
 
-		event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MonoDevelop.Ide.Editor.ITextSegmentMarker.MouseHover {
-			add {
-				throw new NotSupportedException ();
-			}
-			remove {
-				throw new NotSupportedException ();
-			}
-		}
+    event EventHandler<MonoDevelop.Ide.Editor.TextMarkerMouseEventArgs> MonoDevelop.Ide.Editor.ITextSegmentMarker.MouseHover {
+      add {
+        throw new NotSupportedException ();
+      }
+      remove {
+        throw new NotSupportedException ();
+      }
+    }
 
-		object MonoDevelop.Ide.Editor.ITextSegmentMarker.Tag {
-			get;
-			set;
-		}
+    object MonoDevelop.Ide.Editor.ITextSegmentMarker.Tag {
+      get;
+      set;
+    }
 
-		MonoDevelop.Ide.Editor.TextSegmentMarkerEffect MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Effect {
-			get {
-				return MonoDevelop.Ide.Editor.TextSegmentMarkerEffect.GrayOut;
-			}
-		}
+    MonoDevelop.Ide.Editor.TextSegmentMarkerEffect MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Effect {
+      get {
+        return MonoDevelop.Ide.Editor.TextSegmentMarkerEffect.GrayOut;
+      }
+    }
 
-		HslColor MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Color {
-			get {
-				throw new NotSupportedException ();
-			}
-			set {
-				throw new NotSupportedException ();
-			}
-		}
-	}
+    HslColor MonoDevelop.Ide.Editor.IGenericTextSegmentMarker.Color {
+      get {
+        throw new NotSupportedException ();
+      }
+      set {
+        throw new NotSupportedException ();
+      }
+    }
+  }
 }

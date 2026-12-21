@@ -28,11 +28,11 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl
 {
-	public interface IRepositoryEditor
-	{
-		Control Widget { get; }
-		void Show ();
-		bool Validate ();
-	}
+  public interface IRepositoryEditor
+  {
+    Control Widget { get; }
+    void Show ();
+    bool Validate ();
+  }
 }
 

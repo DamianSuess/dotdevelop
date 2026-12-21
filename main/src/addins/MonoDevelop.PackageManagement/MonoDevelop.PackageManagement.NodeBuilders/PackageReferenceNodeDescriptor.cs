@@ -31,50 +31,50 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class PackageReferenceNodeDescriptor : CustomDescriptor
-	{
-		PackageReferenceNode packageReferenceNode;
+  internal class PackageReferenceNodeDescriptor : CustomDescriptor
+  {
+    PackageReferenceNode packageReferenceNode;
 
-		public PackageReferenceNodeDescriptor (PackageReferenceNode packageReferenceNode)
-		{
-			this.packageReferenceNode = packageReferenceNode;
-		}
+    public PackageReferenceNodeDescriptor (PackageReferenceNode packageReferenceNode)
+    {
+      this.packageReferenceNode = packageReferenceNode;
+    }
 
-		[LocalizedCategory ("Package")]
-		[LocalizedDisplayName ("ID")]
-		[LocalizedDescription ("Package ID.")]
-		public string Id {
-			get { return packageReferenceNode.Id; }
-		}
+    [LocalizedCategory ("Package")]
+    [LocalizedDisplayName ("ID")]
+    [LocalizedDescription ("Package ID.")]
+    public string Id {
+      get { return packageReferenceNode.Id; }
+    }
 
-		[LocalizedCategory ("Package")]
-		[LocalizedDisplayName ("Version")]
-		[LocalizedDescription ("Package version.")]
-		public string Version {
-			get { return packageReferenceNode.GetPackageDisplayVersion (); }
-		}
+    [LocalizedCategory ("Package")]
+    [LocalizedDisplayName ("Version")]
+    [LocalizedDescription ("Package version.")]
+    public string Version {
+      get { return packageReferenceNode.GetPackageDisplayVersion (); }
+    }
 
-		[LocalizedCategory ("Package")]
-		[LocalizedDisplayName ("Development Dependency")]
-		[LocalizedDescription ("Package is a development dependency.")]
-		public bool IsDevelopmentDependency {
-			get { return packageReferenceNode.IsDevelopmentDependency; }
-		}
+    [LocalizedCategory ("Package")]
+    [LocalizedDisplayName ("Development Dependency")]
+    [LocalizedDescription ("Package is a development dependency.")]
+    public bool IsDevelopmentDependency {
+      get { return packageReferenceNode.IsDevelopmentDependency; }
+    }
 
-		[LocalizedCategory ("Package")]
-		[LocalizedDisplayName ("Target Framework")]
-		[LocalizedDescription ("Target framework for the Package.")]
-		public NuGetFramework TargetFramework {
-			get { return packageReferenceNode.TargetFramework; }
-		}
+    [LocalizedCategory ("Package")]
+    [LocalizedDisplayName ("Target Framework")]
+    [LocalizedDescription ("Target framework for the Package.")]
+    public NuGetFramework TargetFramework {
+      get { return packageReferenceNode.TargetFramework; }
+    }
 
-		[LocalizedCategory ("Package")]
-		[LocalizedDisplayName ("Version Constraint")]
-		[LocalizedDescription ("Version constraint for the Package.")]
-		public VersionRange VersionConstraint {
-			get { return packageReferenceNode.VersionConstraint; }
-		}
+    [LocalizedCategory ("Package")]
+    [LocalizedDisplayName ("Version Constraint")]
+    [LocalizedDescription ("Version constraint for the Package.")]
+    public VersionRange VersionConstraint {
+      get { return packageReferenceNode.VersionConstraint; }
+    }
 
-	}
+  }
 }
 

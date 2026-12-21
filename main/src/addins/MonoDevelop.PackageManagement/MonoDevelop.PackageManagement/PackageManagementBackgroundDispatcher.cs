@@ -34,76 +34,76 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageManagementBackgroundDispatcher
-	{
-		static Queue<Action> backgroundQueue = new Queue<Action> ();
-		static ManualResetEvent backgroundThreadWait = new ManualResetEvent (false);
-		static Thread backgroundThread;
-		static Action action;
+  class PackageManagementBackgroundDispatcher
+  {
+    static Queue<Action> backgroundQueue = new Queue<Action> ();
+    static ManualResetEvent backgroundThreadWait = new ManualResetEvent (false);
+    static Thread backgroundThread;
+    static Action action;
 
-		public static void Initialize ()
-		{
-			backgroundThread = new Thread (new ThreadStart (RunDispatcher)) {
-				Name = "NuGet background dispatcher",
-				IsBackground = true,
-				Priority = ThreadPriority.Lowest,
-			};
-			backgroundThread.Start ();
-		}
+    public static void Initialize ()
+    {
+      backgroundThread = new Thread (new ThreadStart (RunDispatcher)) {
+        Name = "NuGet background dispatcher",
+        IsBackground = true,
+        Priority = ThreadPriority.Lowest,
+      };
+      backgroundThread.Start ();
+    }
 
-		static void RunDispatcher ()
-		{
-			while (true) {
-				action = null;
-				bool wait = false;
-				lock (backgroundQueue) {
-					if (backgroundQueue.Count == 0) {
-						backgroundThreadWait.Reset ();
-						wait = true;
-					} else
-						action = backgroundQueue.Dequeue ();
-				}
+    static void RunDispatcher ()
+    {
+      while (true) {
+        action = null;
+        bool wait = false;
+        lock (backgroundQueue) {
+          if (backgroundQueue.Count == 0) {
+            backgroundThreadWait.Reset ();
+            wait = true;
+          } else
+            action = backgroundQueue.Dequeue ();
+        }
 
-				if (wait) {
-					backgroundThreadWait.WaitOne ();
-					continue;
-				}
+        if (wait) {
+          backgroundThreadWait.WaitOne ();
+          continue;
+        }
 
-				if (action != null) {
-					try {
-						action ();
-					} catch (Exception ex) {
-						LoggingService.LogError ("BackgroundDispatcher error.", ex);
-					}
-				}
-			}
-		}
+        if (action != null) {
+          try {
+            action ();
+          } catch (Exception ex) {
+            LoggingService.LogError ("BackgroundDispatcher error.", ex);
+          }
+        }
+      }
+    }
 
-		public static void Dispatch (Action action)
-		{
-			QueueBackground (action);
-		}
+    public static void Dispatch (Action action)
+    {
+      QueueBackground (action);
+    }
 
-		static void QueueBackground (Action action)
-		{
-			lock (backgroundQueue) {
-				backgroundQueue.Enqueue (action);
-				if (backgroundQueue.Count == 1)
-					backgroundThreadWait.Set ();
-			}
-		}
+    static void QueueBackground (Action action)
+    {
+      lock (backgroundQueue) {
+        backgroundQueue.Enqueue (action);
+        if (backgroundQueue.Count == 1)
+          backgroundThreadWait.Set ();
+      }
+    }
 
-		public static void Clear ()
-		{
-			lock (backgroundQueue) {
-				backgroundQueue.Clear ();
-			}
-		}
+    public static void Clear ()
+    {
+      lock (backgroundQueue) {
+        backgroundQueue.Clear ();
+      }
+    }
 
-		public static bool IsDispatching ()
-		{
-			return backgroundQueue.Count > 0 || action != null;
-		}
-	}
+    public static bool IsDispatching ()
+    {
+      return backgroundQueue.Count > 0 || action != null;
+    }
+  }
 }
 

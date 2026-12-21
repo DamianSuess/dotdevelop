@@ -14,7 +14,7 @@ namespace Microsoft.VisualStudio.Text.OverviewMargin
         public static readonly Guid CatalogId = new Guid("47efec21-fd36-445d-99a4-238f66ab764c");
 
         public static object GetImage(this IImageService imageService, OverviewMarginImageId imageId, ImageTags imageTags = default)
-        	=> imageService.GetImage(new ImageDescription(new ImageId(CatalogId, (int)imageId), 16, imageTags));
+          => imageService.GetImage(new ImageDescription(new ImageId(CatalogId, (int)imageId), 16, imageTags));
     }
 
     public enum OverviewMarginImageId

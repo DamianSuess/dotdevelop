@@ -10,10 +10,10 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
 {
     using System.Diagnostics.SymbolStore;
 
-	// Only statics, does not need to be marked with the serializable attribute    
+  // Only statics, does not need to be marked with the serializable attribute    
     using System;
 
-	[Serializable(), FlagsAttribute()]
+  [Serializable(), FlagsAttribute()]
     public enum SymSearchPolicies
     {
         // query the registry for symbol search paths

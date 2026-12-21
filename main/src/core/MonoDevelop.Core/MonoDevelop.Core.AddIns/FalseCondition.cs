@@ -29,20 +29,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.AddIns
 {
-	/// <summary>
-	/// An extension point condition that always evaluates to false
-	/// </summary>
-	public class FalseCondition : ConditionType
-	{
-		public static readonly FalseCondition Instance = new FalseCondition ();
+  /// <summary>
+  /// An extension point condition that always evaluates to false
+  /// </summary>
+  public class FalseCondition : ConditionType
+  {
+    public static readonly FalseCondition Instance = new FalseCondition ();
 
-		FalseCondition ()
-		{
-		}
+    FalseCondition ()
+    {
+    }
 
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			return false;
-		}
-	}
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      return false;
+    }
+  }
 }

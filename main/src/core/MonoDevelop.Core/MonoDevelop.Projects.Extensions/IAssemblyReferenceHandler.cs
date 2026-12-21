@@ -29,13 +29,13 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	/// <summary>
-	/// This interface can be implemented by a ISolutionItemHandler class to provide
-	/// a the list of assembly references for a project. It must not include project references.
-	/// </summary>
-	public interface IAssemblyReferenceHandler
-	{
-		IEnumerable<string> GetAssemblyReferences (ConfigurationSelector configuration);
-	}
+  /// <summary>
+  /// This interface can be implemented by a ISolutionItemHandler class to provide
+  /// a the list of assembly references for a project. It must not include project references.
+  /// </summary>
+  public interface IAssemblyReferenceHandler
+  {
+    IEnumerable<string> GetAssemblyReferences (ConfigurationSelector configuration);
+  }
 }
 

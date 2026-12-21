@@ -20,9 +20,9 @@ using System.Net;
 
 namespace MonoDevelop.Core.Web
 {
-	interface ICredentialCache
-	{
-		void Add(Uri uri, ICredentials credentials);
-		ICredentials GetCredentials(Uri uri);
-	}
+  interface ICredentialCache
+  {
+    void Add(Uri uri, ICredentials credentials);
+    ICredentials GetCredentials(Uri uri);
+  }
 }

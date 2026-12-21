@@ -2,7 +2,7 @@
 // Gendarme.Rules.Gendarme.GendarmeRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -36,19 +36,19 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Gendarme {
 
-	abstract public class GendarmeRule : Rule {
+  abstract public class GendarmeRule : Rule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// If the assembly doesn't reference Gendarme.Framework then it 
-			// obviously is not a Gendarme Rules assembly
-			Runner.AnalyzeModule += (object o, RunnerEventArgs e) =>
-			{
-				Active = e.CurrentAssembly.References ("Gendarme.Framework");
+      // If the assembly doesn't reference Gendarme.Framework then it 
+      // obviously is not a Gendarme Rules assembly
+      Runner.AnalyzeModule += (object o, RunnerEventArgs e) =>
+      {
+        Active = e.CurrentAssembly.References ("Gendarme.Framework");
 
-			};
-		}
-	}
+      };
+    }
+  }
 }

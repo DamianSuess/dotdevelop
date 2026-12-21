@@ -27,46 +27,46 @@ using Mono.Addins;
 
 namespace MonoDevelop.TextEditor
 {
-	class CommandMappings
-	{
-		public static CommandMappings Instance { get; } = new CommandMappings ();
+  class CommandMappings
+  {
+    public static CommandMappings Instance { get; } = new CommandMappings ();
 
-		ImmutableDictionary<string, CommandMappingExtensionNode> mappings = ImmutableDictionary<string, CommandMappingExtensionNode>.Empty;
+    ImmutableDictionary<string, CommandMappingExtensionNode> mappings = ImmutableDictionary<string, CommandMappingExtensionNode>.Empty;
 
-		CommandMappings ()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/TextEditor/CommandMapping", ExtensionChanged);
-		}
+    CommandMappings ()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/TextEditor/CommandMapping", ExtensionChanged);
+    }
 
-		void ExtensionChanged (object sender, ExtensionNodeEventArgs args)
-		{
-			switch (args.Change) {
-			case ExtensionChange.Add:
-				mappings = mappings.SetItem (args.ExtensionNode.Id, (CommandMappingExtensionNode) args.ExtensionNode);
-				break;
-			case ExtensionChange.Remove:
-				mappings = mappings.Remove (args.ExtensionNode.Id);
-				break;
-			}
-		}
+    void ExtensionChanged (object sender, ExtensionNodeEventArgs args)
+    {
+      switch (args.Change) {
+      case ExtensionChange.Add:
+        mappings = mappings.SetItem (args.ExtensionNode.Id, (CommandMappingExtensionNode) args.ExtensionNode);
+        break;
+      case ExtensionChange.Remove:
+        mappings = mappings.Remove (args.ExtensionNode.Id);
+        break;
+      }
+    }
 
-		public MappedEditorCommand GetMapping (object commandId)
-		{
-			if (commandId is string s && mappings.TryGetValue (s, out var node)) {
-				return node.GetMappedCommand ();
-			}
-			return null;
-		}
+    public MappedEditorCommand GetMapping (object commandId)
+    {
+      if (commandId is string s && mappings.TryGetValue (s, out var node)) {
+        return node.GetMappedCommand ();
+      }
+      return null;
+    }
 
-		internal bool HasMapping (object commandId)
-		{
-			return commandId is string s && mappings.ContainsKey (s);
-		}
-	}
+    internal bool HasMapping (object commandId)
+    {
+      return commandId is string s && mappings.ContainsKey (s);
+    }
+  }
 
-	abstract class MappedEditorCommand
-	{
-		public abstract void Execute (IEditorCommandHandlerService service, Action nextCommandHandler);
-		public abstract CommandState GetCommandState (IEditorCommandHandlerService service, Func<CommandState> nextCommandHandler);
-	}
+  abstract class MappedEditorCommand
+  {
+    public abstract void Execute (IEditorCommandHandlerService service, Action nextCommandHandler);
+    public abstract CommandState GetCommandState (IEditorCommandHandlerService service, Func<CommandState> nextCommandHandler);
+  }
 }

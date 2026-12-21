@@ -31,13 +31,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.TypeSystem
 {
-	[TestFixture]
-	public class InheritanceHelperTests
-	{
-		[Test]
-		public void DynamicAndObjectShouldBeConsideredTheSameTypeWhenMatchingSignatures()
-		{
-			string program = @"using System.Collections.Generic;
+  [TestFixture]
+  public class InheritanceHelperTests
+  {
+    [Test]
+    public void DynamicAndObjectShouldBeConsideredTheSameTypeWhenMatchingSignatures()
+    {
+      string program = @"using System.Collections.Generic;
 public class Base {
   public virtual void M1(object p) {}
   public virtual void M2(List<object> p) {}
@@ -60,25 +60,25 @@ public class Derived : Base {
   public override List<object> M8() { return null; }
 }";
 
-			var unresolvedFile = new CSharpParser().Parse(program, "program.cs").ToTypeSystem();
-			var compilation = new CSharpProjectContent().AddAssemblyReferences(CecilLoaderTests.Mscorlib).AddOrUpdateFiles(unresolvedFile).CreateCompilation();
+      var unresolvedFile = new CSharpParser().Parse(program, "program.cs").ToTypeSystem();
+      var compilation = new CSharpProjectContent().AddAssemblyReferences(CecilLoaderTests.Mscorlib).AddOrUpdateFiles(unresolvedFile).CreateCompilation();
 
-			var dtype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Derived").Resolve(compilation);
-			var btype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Base").Resolve(compilation);
+      var dtype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Derived").Resolve(compilation);
+      var btype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Base").Resolve(compilation);
 
-			foreach (var name in new[] { "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8" }) {
-				Assert.That(InheritanceHelper.GetBaseMember(dtype.Methods.Single(m => m.Name == name)), Is.EqualTo(btype.Methods.Single(m => m.Name == name)), name + " does not match");
-			}
+      foreach (var name in new[] { "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8" }) {
+        Assert.That(InheritanceHelper.GetBaseMember(dtype.Methods.Single(m => m.Name == name)), Is.EqualTo(btype.Methods.Single(m => m.Name == name)), name + " does not match");
+      }
 
-			foreach (var name in new[] { "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8" }) {
-				Assert.That(InheritanceHelper.GetDerivedMember(btype.Methods.Single(m => m.Name == name), dtype), Is.EqualTo(dtype.Methods.Single(m => m.Name == name)), name + " does not match");
-			}
-		}
-		
-		[Test]
-		public void PrivateMemberDoesNotDisruptSearchForBaseMember()
-		{
-			string program = @"using System.Collections.Generic;
+      foreach (var name in new[] { "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8" }) {
+        Assert.That(InheritanceHelper.GetDerivedMember(btype.Methods.Single(m => m.Name == name), dtype), Is.EqualTo(dtype.Methods.Single(m => m.Name == name)), name + " does not match");
+      }
+    }
+    
+    [Test]
+    public void PrivateMemberDoesNotDisruptSearchForBaseMember()
+    {
+      string program = @"using System.Collections.Generic;
 public class Base {
   public virtual int M();
 }
@@ -89,14 +89,14 @@ public class Derived : Middle {
   public override void M() {}
 }";
 
-			var unresolvedFile = new CSharpParser().Parse(program, "program.cs").ToTypeSystem();
-			var compilation = new CSharpProjectContent().AddAssemblyReferences(CecilLoaderTests.Mscorlib).AddOrUpdateFiles(unresolvedFile).CreateCompilation();
+      var unresolvedFile = new CSharpParser().Parse(program, "program.cs").ToTypeSystem();
+      var compilation = new CSharpProjectContent().AddAssemblyReferences(CecilLoaderTests.Mscorlib).AddOrUpdateFiles(unresolvedFile).CreateCompilation();
 
-			var dtype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Derived").Resolve(compilation);
-			var btype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Base").Resolve(compilation);
+      var dtype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Derived").Resolve(compilation);
+      var btype = (ITypeDefinition)ReflectionHelper.ParseReflectionName("Base").Resolve(compilation);
 
-			Assert.AreEqual(btype.Methods.Single(m => m.Name == "M"),
-			                InheritanceHelper.GetBaseMember(dtype.Methods.Single(m => m.Name == "M")));
-		}
-	}
+      Assert.AreEqual(btype.Methods.Single(m => m.Name == "M"),
+                      InheritanceHelper.GetBaseMember(dtype.Methods.Single(m => m.Name == "M")));
+    }
+  }
 }

@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertIfStatementToReturnStatementActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestReturn ()
-		{
-			Test<ConvertIfStatementToReturnStatementAction> (@"
+  [TestFixture]
+  public class ConvertIfStatementToReturnStatementActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestReturn ()
+    {
+      Test<ConvertIfStatementToReturnStatementAction> (@"
 class TestClass
 {
 	int TestMethod (int i)
@@ -54,12 +54,12 @@ class TestClass
 		return i > 0 ? 1 : 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfElseWithBlocks ()
-		{
-			Test<ConvertIfStatementToReturnStatementAction>(@"class Foo
+    [Test]
+    public void TestIfElseWithBlocks ()
+    {
+      Test<ConvertIfStatementToReturnStatementAction>(@"class Foo
 {
 	bool Bar (string str)
 	{
@@ -76,13 +76,13 @@ class TestClass
 		return str.Length > 10;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestImplicitElse ()
-		{
+    [Test]
+    public void TestImplicitElse ()
+    {
 
-			Test<ConvertIfStatementToReturnStatementAction> (@"
+      Test<ConvertIfStatementToReturnStatementAction> (@"
 class TestClass
 {
 	int TestMethod (int i)
@@ -99,7 +99,7 @@ class TestClass
 		return i > 0 ? 1 : 0;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

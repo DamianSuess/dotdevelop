@@ -28,43 +28,43 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CheckNamespaceIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestWrongNamespace ()
-		{
-			TestIssue<CheckNamespaceIssue>(@"namespace Foo {}");
-		}
+  [TestFixture]
+  public class CheckNamespaceIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestWrongNamespace ()
+    {
+      TestIssue<CheckNamespaceIssue>(@"namespace Foo {}");
+    }
 
-		[Test]
-		public void TestSubstring ()
-		{
-			TestIssue<CheckNamespaceIssue>(@"namespace TestFoo {}");
-		}
-
-
-		[Test]
-		public void TestGlobalClass ()
-		{
-			TestIssue<CheckNamespaceIssue>(@"class Foo {}");
-		}
+    [Test]
+    public void TestSubstring ()
+    {
+      TestIssue<CheckNamespaceIssue>(@"namespace TestFoo {}");
+    }
 
 
-		[Test]
-		public void CheckValidNamespace ()
-		{
-			TestWrongContext<CheckNamespaceIssue>(@"namespace Test {}");
-		}
+    [Test]
+    public void TestGlobalClass ()
+    {
+      TestIssue<CheckNamespaceIssue>(@"class Foo {}");
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<CheckNamespaceIssue>(@"
+
+    [Test]
+    public void CheckValidNamespace ()
+    {
+      TestWrongContext<CheckNamespaceIssue>(@"namespace Test {}");
+    }
+
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<CheckNamespaceIssue>(@"
 // ReSharper disable once CheckNamespace
 namespace Foo {}");
-		}
+    }
 
-	}
+  }
 }
 

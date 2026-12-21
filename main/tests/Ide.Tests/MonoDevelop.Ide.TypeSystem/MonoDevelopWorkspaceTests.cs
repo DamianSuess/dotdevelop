@@ -35,62 +35,62 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[TestFixture]
-	[RequireService(typeof(RootWorkspace))]
-	public class MonoDevelopWorkspaceTests : IdeTestBase
-	{
-		[Test]
-		public async Task MetadataReferencesToFrameworkAssembliesAreProperlyFound ()
-		{
-			FilePath projFile = Util.GetSampleProject ("workspace-metadata-references", "workspace-metadata-references.sln");
+  [TestFixture]
+  [RequireService(typeof(RootWorkspace))]
+  public class MonoDevelopWorkspaceTests : IdeTestBase
+  {
+    [Test]
+    public async Task MetadataReferencesToFrameworkAssembliesAreProperlyFound ()
+    {
+      FilePath projFile = Util.GetSampleProject ("workspace-metadata-references", "workspace-metadata-references.sln");
 
-			using (var sol = (MonoDevelop.Projects.Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), projFile))
-			using (var ws = await TypeSystemServiceTestExtensions.LoadSolution (sol)) {
-				try {
-					DotNetProject mainProject = null, libraryProject = null, libraryProject461 = null;
-					foreach (var project in sol.GetAllProjects ()) {
-						if (project.Name == "workspace-metadata-references")
-							mainProject = (DotNetProject)project;
-						else if (project.Name == "library-project")
-							libraryProject = (DotNetProject)project;
-						else if (project.Name == "library-project-net461")
-							libraryProject461 = (DotNetProject)project;
-					}
+      using (var sol = (MonoDevelop.Projects.Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), projFile))
+      using (var ws = await TypeSystemServiceTestExtensions.LoadSolution (sol)) {
+        try {
+          DotNetProject mainProject = null, libraryProject = null, libraryProject461 = null;
+          foreach (var project in sol.GetAllProjects ()) {
+            if (project.Name == "workspace-metadata-references")
+              mainProject = (DotNetProject)project;
+            else if (project.Name == "library-project")
+              libraryProject = (DotNetProject)project;
+            else if (project.Name == "library-project-net461")
+              libraryProject461 = (DotNetProject)project;
+          }
 
-					Assert.IsNotNull (mainProject);
-					Assert.IsNotNull (libraryProject);
+          Assert.IsNotNull (mainProject);
+          Assert.IsNotNull (libraryProject);
 
-					// Also, add test for net461 to net47.
-					await AddAssemblyReference (ws, libraryProject, mainProject, "System.Messaging");
-					await AddAssemblyReference (ws, libraryProject461, mainProject, "System.ServiceModel");
-				} finally {
-					TypeSystemServiceTestExtensions.UnloadSolution (sol);
-				}
-			}
-		}
+          // Also, add test for net461 to net47.
+          await AddAssemblyReference (ws, libraryProject, mainProject, "System.Messaging");
+          await AddAssemblyReference (ws, libraryProject461, mainProject, "System.ServiceModel");
+        } finally {
+          TypeSystemServiceTestExtensions.UnloadSolution (sol);
+        }
+      }
+    }
 
-		static async Task AddAssemblyReference (MonoDevelopWorkspace ws, DotNetProject from, DotNetProject to, string name)
-		{
-			var manager = ws.MetadataReferenceManager;
+    static async Task AddAssemblyReference (MonoDevelopWorkspace ws, DotNetProject from, DotNetProject to, string name)
+    {
+      var manager = ws.MetadataReferenceManager;
 
-			var assemblies = await from.GetReferencedAssemblies (IdeApp.Workspace?.ActiveConfiguration ?? ConfigurationSelector.Default);
-			var messagingAsm = assemblies.Single (x => x.Metadata.GetValue<string> ("Filename") == name);
-			var metadataReference = manager.GetOrCreateMetadataReference (messagingAsm.FilePath, MetadataReferenceProperties.Assembly);
+      var assemblies = await from.GetReferencedAssemblies (IdeApp.Workspace?.ActiveConfiguration ?? ConfigurationSelector.Default);
+      var messagingAsm = assemblies.Single (x => x.Metadata.GetValue<string> ("Filename") == name);
+      var metadataReference = manager.GetOrCreateMetadataReference (messagingAsm.FilePath, MetadataReferenceProperties.Assembly);
 
-			await FileWatcherService.Update ();
+      await FileWatcherService.Update ();
 
-			var roslynProj = ws.GetProjectId (to);
+      var roslynProj = ws.GetProjectId (to);
 
-			var oldRefs = ws.CurrentSolution.GetProject (roslynProj).MetadataReferences;
-			var newRefs = oldRefs.ToImmutableArray ().Add (metadataReference.CurrentSnapshot);
-			var newSolution = ws.CurrentSolution.WithProjectMetadataReferences (roslynProj, newRefs);
+      var oldRefs = ws.CurrentSolution.GetProject (roslynProj).MetadataReferences;
+      var newRefs = oldRefs.ToImmutableArray ().Add (metadataReference.CurrentSnapshot);
+      var newSolution = ws.CurrentSolution.WithProjectMetadataReferences (roslynProj, newRefs);
 
-			Assert.IsTrue (ws.TryApplyChanges (newSolution));
-			await ws.ProjectSaveTask;
+      Assert.IsTrue (ws.TryApplyChanges (newSolution));
+      await ws.ProjectSaveTask;
 
-			var reference = to.References.Single (x => x.Include == name);
-			Assert.IsTrue (reference.HintPath.IsNull);
-			Assert.AreEqual (ReferenceType.Package, reference.ReferenceType);
-		}
-	}
+      var reference = to.References.Single (x => x.Include == name);
+      Assert.IsTrue (reference.HintPath.IsNull);
+      Assert.AreEqual (ReferenceType.Package, reference.ReferenceType);
+    }
+  }
 }

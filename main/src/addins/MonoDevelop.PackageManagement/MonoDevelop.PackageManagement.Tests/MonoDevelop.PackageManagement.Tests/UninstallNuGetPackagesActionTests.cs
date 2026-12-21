@@ -38,123 +38,123 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class UninstallNuGetPackagesActionTests
-	{
-		TestableUninstallNuGetPackagesAction action;
-		FakeSolutionManager solutionManager;
-		FakeDotNetProject project;
-		FakeNuGetProject nugetProject;
-		FakeNuGetPackageManager packageManager;
+  [TestFixture]
+  public class UninstallNuGetPackagesActionTests
+  {
+    TestableUninstallNuGetPackagesAction action;
+    FakeSolutionManager solutionManager;
+    FakeDotNetProject project;
+    FakeNuGetProject nugetProject;
+    FakeNuGetPackageManager packageManager;
 
-		void CreateAction (params string[] packageIds)
-		{
-			project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
-			project.Name = "MyProject";
-			solutionManager = new FakeSolutionManager ();
-			nugetProject = new FakeNuGetProject (project);
-			solutionManager.NuGetProjects[project] = nugetProject;
+    void CreateAction (params string[] packageIds)
+    {
+      project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
+      project.Name = "MyProject";
+      solutionManager = new FakeSolutionManager ();
+      nugetProject = new FakeNuGetProject (project);
+      solutionManager.NuGetProjects[project] = nugetProject;
 
-			action = new TestableUninstallNuGetPackagesAction (
-				solutionManager,
-				project);
+      action = new TestableUninstallNuGetPackagesAction (
+        solutionManager,
+        project);
 
-			packageManager = action.PackageManager;
+      packageManager = action.PackageManager;
 
-			action.AddPackageIds (packageIds);
-		}
+      action.AddPackageIds (packageIds);
+    }
 
-		BuildIntegratedProjectAction CreateBuildIntegratedProjectAction ()
-		{
-			var sources = new List<SourceRepository> ();
-			var actions = new List<NuGetProjectAction> ();
-			return new BuildIntegratedProjectAction (
-				nugetProject,
-				new PackageIdentity ("Test", NuGetVersion.Parse ("1.0")),
-				NuGetProjectActionType.Install,
-				new LockFile (),
-				new RestoreResultPair (null, null),
-				sources.AsReadOnly (),
-				actions.AsReadOnly (),
-				new BuildIntegratedInstallationContext (null, null, null));
-		}
+    BuildIntegratedProjectAction CreateBuildIntegratedProjectAction ()
+    {
+      var sources = new List<SourceRepository> ();
+      var actions = new List<NuGetProjectAction> ();
+      return new BuildIntegratedProjectAction (
+        nugetProject,
+        new PackageIdentity ("Test", NuGetVersion.Parse ("1.0")),
+        NuGetProjectActionType.Install,
+        new LockFile (),
+        new RestoreResultPair (null, null),
+        sources.AsReadOnly (),
+        actions.AsReadOnly (),
+        new BuildIntegratedInstallationContext (null, null, null));
+    }
 
-		[Test]
-		public void Execute_TwoPackageIds_ActionsResolvedFromNuGetPackageManager ()
-		{
-			CreateAction ("Test1", "Test2");
+    [Test]
+    public void Execute_TwoPackageIds_ActionsResolvedFromNuGetPackageManager ()
+    {
+      CreateAction ("Test1", "Test2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (nugetProject, packageManager.PreviewBuildIntegratedProject);
-			Assert.AreEqual ("Test1", packageManager.PreviewBuildIntegratedProjectActions[0].PackageIdentity.Id);
-			Assert.AreEqual ("Test2", packageManager.PreviewBuildIntegratedProjectActions[1].PackageIdentity.Id);
-			Assert.AreEqual (NuGetProjectActionType.Uninstall, packageManager.PreviewBuildIntegratedProjectActions[0].NuGetProjectActionType);
-			Assert.AreEqual (NuGetProjectActionType.Uninstall, packageManager.PreviewBuildIntegratedProjectActions[1].NuGetProjectActionType);
-			Assert.AreEqual (action.ProjectContext, packageManager.PreviewBuildIntegratedContext);
-		}
+      Assert.AreEqual (nugetProject, packageManager.PreviewBuildIntegratedProject);
+      Assert.AreEqual ("Test1", packageManager.PreviewBuildIntegratedProjectActions[0].PackageIdentity.Id);
+      Assert.AreEqual ("Test2", packageManager.PreviewBuildIntegratedProjectActions[1].PackageIdentity.Id);
+      Assert.AreEqual (NuGetProjectActionType.Uninstall, packageManager.PreviewBuildIntegratedProjectActions[0].NuGetProjectActionType);
+      Assert.AreEqual (NuGetProjectActionType.Uninstall, packageManager.PreviewBuildIntegratedProjectActions[1].NuGetProjectActionType);
+      Assert.AreEqual (action.ProjectContext, packageManager.PreviewBuildIntegratedContext);
+    }
 
-		[Test]
-		public void Execute_TwoPackageIds_ActionsAvailableForInstrumentation ()
-		{
-			CreateAction ("Test1", "Test2");
+    [Test]
+    public void Execute_TwoPackageIds_ActionsAvailableForInstrumentation ()
+    {
+      CreateAction ("Test1", "Test2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (action.GetNuGetProjectActions (), packageManager.PreviewBuildIntegratedProjectActions);
-		}
+      Assert.AreEqual (action.GetNuGetProjectActions (), packageManager.PreviewBuildIntegratedProjectActions);
+    }
 
-		[Test]
-		public void NewInstance_NotExecutedAndGetNuGetProjectActions_NullReferenceExceptionNotThrown ()
-		{
-			CreateAction ("Test1", "Test2");
+    [Test]
+    public void NewInstance_NotExecutedAndGetNuGetProjectActions_NullReferenceExceptionNotThrown ()
+    {
+      CreateAction ("Test1", "Test2");
 
-			Assert.AreEqual (0, action.GetNuGetProjectActions ().Count ());
-		}
+      Assert.AreEqual (0, action.GetNuGetProjectActions ().Count ());
+    }
 
-		[Test]
-		public void Execute_TwoPackageIds_ExecutesBuildIntegratedActionReturnedFromNuGetPackageManager ()
-		{
-			CreateAction ("Test1", "Test2");
-			var projectAction = CreateBuildIntegratedProjectAction ();
-			packageManager.BuildIntegratedProjectAction = projectAction;
+    [Test]
+    public void Execute_TwoPackageIds_ExecutesBuildIntegratedActionReturnedFromNuGetPackageManager ()
+    {
+      CreateAction ("Test1", "Test2");
+      var projectAction = CreateBuildIntegratedProjectAction ();
+      packageManager.BuildIntegratedProjectAction = projectAction;
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (projectAction, packageManager.ExecutedActions[0]);
-			Assert.AreEqual (1, packageManager.ExecutedActions.Count);
-			Assert.AreEqual (nugetProject, packageManager.ExecutedNuGetProject);
-			Assert.AreEqual (action.ProjectContext, packageManager.ExecutedProjectContext);
-		}
+      Assert.AreEqual (projectAction, packageManager.ExecutedActions[0]);
+      Assert.AreEqual (1, packageManager.ExecutedActions.Count);
+      Assert.AreEqual (nugetProject, packageManager.ExecutedNuGetProject);
+      Assert.AreEqual (action.ProjectContext, packageManager.ExecutedProjectContext);
+    }
 
-		[Test]
-		public void Execute_TwoPackageIds_OnAfterExecuteActionsIsCalled ()
-		{
-			CreateAction ("Test1", "Test2");
+    [Test]
+    public void Execute_TwoPackageIds_OnAfterExecuteActionsIsCalled ()
+    {
+      CreateAction ("Test1", "Test2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (packageManager.PreviewBuildIntegratedProjectActions, nugetProject.ActionsPassedToOnAfterExecuteActions);
-		}
+      Assert.AreEqual (packageManager.PreviewBuildIntegratedProjectActions, nugetProject.ActionsPassedToOnAfterExecuteActions);
+    }
 
-		[Test]
-		public void Execute_TwoPackageIds_PostProcessingIsRun ()
-		{
-			CreateAction ("Test1", "Test2");
+    [Test]
+    public void Execute_TwoPackageIds_PostProcessingIsRun ()
+    {
+      CreateAction ("Test1", "Test2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (action.ProjectContext, nugetProject.PostProcessProjectContext);
-		}
+      Assert.AreEqual (action.ProjectContext, nugetProject.PostProcessProjectContext);
+    }
 
-		[Test]
-		public void Execute_TwoPackageIds_OnBeforeUninstallIsCalled ()
-		{
-			CreateAction ("Test1", "Test2");
+    [Test]
+    public void Execute_TwoPackageIds_OnBeforeUninstallIsCalled ()
+    {
+      CreateAction ("Test1", "Test2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (packageManager.PreviewBuildIntegratedProjectActions, nugetProject.ActionsPassedToOnBeforeUninstall);
-		}
-	}
+      Assert.AreEqual (packageManager.PreviewBuildIntegratedProjectActions, nugetProject.ActionsPassedToOnBeforeUninstall);
+    }
+  }
 }

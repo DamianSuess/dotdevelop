@@ -28,9 +28,9 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public interface IMSBuildGlobalPropertyProvider
-	{
-		event EventHandler GlobalPropertiesChanged;
-		IDictionary<string,string> GetGlobalProperties ();
-	}
+  public interface IMSBuildGlobalPropertyProvider
+  {
+    event EventHandler GlobalPropertiesChanged;
+    IDictionary<string,string> GetGlobalProperties ();
+  }
 }

@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithOfTypeSingleOrDefaultIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCaseBasic ()
-		{
-			Test<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
+  [TestFixture]
+  public class ReplaceWithOfTypeSingleOrDefaultIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCaseBasic ()
+    {
+      Test<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -51,12 +51,12 @@ class Test
 		obj.OfType<Test> ().SingleOrDefault ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCaseBasicWithFollowUpExpresison ()
-		{
-			Test<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
+    [Test]
+    public void TestCaseBasicWithFollowUpExpresison ()
+    {
+      Test<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -71,12 +71,12 @@ class Test
 		obj.OfType<Test> ().SingleOrDefault (q => Foo (q));
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -85,12 +85,12 @@ class Test
 		obj.Select (q => q as Test).SingleOrDefault (q => q != null);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestJunk ()
-		{
-			TestWrongContext<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
+    [Test]
+    public void TestJunk ()
+    {
+      TestWrongContext<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -98,7 +98,7 @@ class Test
 		obj.Select (x => q as Test).SingleOrDefault (q => q != null);
 	}
 }");
-			TestWrongContext<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
+      TestWrongContext<ReplaceWithOfTypeSingleOrDefaultIssue>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -107,8 +107,8 @@ class Test
 	}
 }");
 
-		}
+    }
 
-	}
+  }
 }
 

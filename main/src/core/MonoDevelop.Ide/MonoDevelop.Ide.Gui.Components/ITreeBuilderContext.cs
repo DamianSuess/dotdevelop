@@ -30,17 +30,17 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public interface ITreeBuilderContext
-	{
-		ITreeBuilder GetTreeBuilder ();
-		ITreeBuilder GetTreeBuilder (object dataObject);
-		ITreeBuilder GetTreeBuilder (ITreeNavigator navigator);
-		ITreeNavigator GetTreeNavigator (object dataObject);
-		
-		Xwt.Drawing.Image GetIcon (string iconId);
-		Xwt.Drawing.Image GetComposedIcon (Xwt.Drawing.Image baseIcon, object compositionKey);
-		Xwt.Drawing.Image CacheComposedIcon (Xwt.Drawing.Image baseIcon, object compositionKey, Xwt.Drawing.Image composedIcon);
-		
-		ExtensibleTreeView Tree { get; }
-	}
+  public interface ITreeBuilderContext
+  {
+    ITreeBuilder GetTreeBuilder ();
+    ITreeBuilder GetTreeBuilder (object dataObject);
+    ITreeBuilder GetTreeBuilder (ITreeNavigator navigator);
+    ITreeNavigator GetTreeNavigator (object dataObject);
+    
+    Xwt.Drawing.Image GetIcon (string iconId);
+    Xwt.Drawing.Image GetComposedIcon (Xwt.Drawing.Image baseIcon, object compositionKey);
+    Xwt.Drawing.Image CacheComposedIcon (Xwt.Drawing.Image baseIcon, object compositionKey, Xwt.Drawing.Image composedIcon);
+    
+    ExtensibleTreeView Tree { get; }
+  }
 }

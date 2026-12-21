@@ -31,31 +31,31 @@ using System.CodeDom.Compiler;
 
 namespace MonoDevelop.TextTemplating
 {
-	public static class TextTemplatingService
-	{
-		public static void ShowTemplateHostErrors (CompilerErrorCollection errors)
-		{
-			if (errors.Count == 0)
-				return;
-			
-			IdeServices.TaskService.Errors.Clear ();
-			foreach (CompilerError err in errors) {
-					IdeServices.TaskService.Errors.Add (new TaskListEntry (err.FileName, err.ErrorText, err.Column, err.Line,
-					                                  err.IsWarning? TaskSeverity.Warning : TaskSeverity.Error));
-			}
-			IdeServices.TaskService.ShowErrors ();
-		}
-		
-		static TemplatingAppDomainRecycler recycler;
-		
-		public static TemplatingAppDomainRecycler.Handle GetTemplatingDomain ()
-		{
-			if (recycler == null) {
-				recycler = new TemplatingAppDomainRecycler ("T4Domain");
-			}
-			var handle = recycler.GetHandle ();
-			handle.AddAssembly (typeof (TextTemplatingService).Assembly);
-			return handle;
-		}
-	}
+  public static class TextTemplatingService
+  {
+    public static void ShowTemplateHostErrors (CompilerErrorCollection errors)
+    {
+      if (errors.Count == 0)
+        return;
+      
+      IdeServices.TaskService.Errors.Clear ();
+      foreach (CompilerError err in errors) {
+          IdeServices.TaskService.Errors.Add (new TaskListEntry (err.FileName, err.ErrorText, err.Column, err.Line,
+                                            err.IsWarning? TaskSeverity.Warning : TaskSeverity.Error));
+      }
+      IdeServices.TaskService.ShowErrors ();
+    }
+    
+    static TemplatingAppDomainRecycler recycler;
+    
+    public static TemplatingAppDomainRecycler.Handle GetTemplatingDomain ()
+    {
+      if (recycler == null) {
+        recycler = new TemplatingAppDomainRecycler ("T4Domain");
+      }
+      var handle = recycler.GetHandle ();
+      handle.AddAssembly (typeof (TextTemplatingService).Assembly);
+      return handle;
+    }
+  }
 }

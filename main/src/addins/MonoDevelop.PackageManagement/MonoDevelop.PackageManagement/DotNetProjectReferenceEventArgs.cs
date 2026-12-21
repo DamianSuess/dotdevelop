@@ -29,14 +29,14 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class DotNetProjectReferenceEventArgs : EventArgs
-	{
-		public DotNetProjectReferenceEventArgs (ProjectReference reference)
-		{
-			Reference = reference;
-		}
+  internal class DotNetProjectReferenceEventArgs : EventArgs
+  {
+    public DotNetProjectReferenceEventArgs (ProjectReference reference)
+    {
+      Reference = reference;
+    }
 
-		public ProjectReference Reference { get; private set; }
-	}
+    public ProjectReference Reference { get; private set; }
+  }
 }
 

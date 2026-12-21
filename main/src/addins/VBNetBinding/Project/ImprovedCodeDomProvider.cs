@@ -28,13 +28,13 @@ using System.CodeDom.Compiler;
 
 namespace MonoDevelop.VBNetBinding
 {
-	public class ImprovedCodeDomProvider : Microsoft.VisualBasic.VBCodeProvider
-	{
-		[Obsolete ("Use CodeDomProvider class")]
-		public override ICodeGenerator CreateGenerator ()
-		{
-			return new VBCodeGenerator ();
-		}
-	}
+  public class ImprovedCodeDomProvider : Microsoft.VisualBasic.VBCodeProvider
+  {
+    [Obsolete ("Use CodeDomProvider class")]
+    public override ICodeGenerator CreateGenerator ()
+    {
+      return new VBCodeGenerator ();
+    }
+  }
 }
 

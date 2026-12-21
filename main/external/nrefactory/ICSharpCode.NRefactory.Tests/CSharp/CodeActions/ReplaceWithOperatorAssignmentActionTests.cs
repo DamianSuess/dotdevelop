@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ReplaceWithOperatorAssignmentActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestAdd ()
-		{
-			Test<ReplaceWithOperatorAssignmentAction> (@"
+  [TestFixture]
+  public class ReplaceWithOperatorAssignmentActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestAdd ()
+    {
+      Test<ReplaceWithOperatorAssignmentAction> (@"
 class Test
 {
 	void Foo (int i)
@@ -50,9 +50,9 @@ class Test
 		i += 1 + 2;
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

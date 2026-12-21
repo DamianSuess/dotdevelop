@@ -33,55 +33,55 @@ using WebKit;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	partial class AppQueryRunner
-	{
+  partial class AppQueryRunner
+  {
 #if MAC
-		void ProcessWebview (AppResult parent, ref AppResult lastChild, WebView webview)
-		{
-			if (webview == null)
-				return;
+    void ProcessWebview (AppResult parent, ref AppResult lastChild, WebView webview)
+    {
+      if (webview == null)
+        return;
 
-			var frame = webview.MainFrame;
-			var document = frame.DomDocument;
+      var frame = webview.MainFrame;
+      var document = frame.DomDocument;
 
-			//// To prevent crashes later on.
-			//var defaultView = document.DefaultView;
+      //// To prevent crashes later on.
+      //var defaultView = document.DefaultView;
 
-			ProcessDomElement (parent, ref lastChild, document.DocumentElement);
-		}
+      ProcessDomElement (parent, ref lastChild, document.DocumentElement);
+    }
 
-		void ProcessDomElement (AppResult parent, ref AppResult lastChild, DomElement element)
-		{
-			AppResult node = AddDomElementResult (element);
-			if (node == null)
-				return;
+    void ProcessDomElement (AppResult parent, ref AppResult lastChild, DomElement element)
+    {
+      AppResult node = AddDomElementResult (element);
+      if (node == null)
+        return;
 
-			AddChild (parent, node, ref lastChild);
+      AddChild (parent, node, ref lastChild);
 
-			AppResult nestedChild = null;
-			DomElement currentChild = element.FirstElementChild;
+      AppResult nestedChild = null;
+      DomElement currentChild = element.FirstElementChild;
 
-			while (currentChild != null) {
-				ProcessDomElement (node, ref nestedChild, currentChild);
-				currentChild = currentChild.NextElementSibling;
-			}
-		}
+      while (currentChild != null) {
+        ProcessDomElement (node, ref nestedChild, currentChild);
+        currentChild = currentChild.NextElementSibling;
+      }
+    }
 
-		AppResult AddDomElementResult (DomElement element)
-		{
-			// If the view is hidden and we don't include hidden, don't add it.
-			if (element == null || (!includeHidden && IsHidden (element))) {
-				return null;
-			}
+    AppResult AddDomElementResult (DomElement element)
+    {
+      // If the view is hidden and we don't include hidden, don't add it.
+      if (element == null || (!includeHidden && IsHidden (element))) {
+        return null;
+      }
 
-			AppResult node = new WebViewResult (element) { SourceQuery = sourceQuery };
-			return AddToResultSet (node);
-		}
+      AppResult node = new WebViewResult (element) { SourceQuery = sourceQuery };
+      return AddToResultSet (node);
+    }
 
-		static bool IsHidden (DomElement element)
-		{
-			return element.OffsetLeft < 0;
-		}
+    static bool IsHidden (DomElement element)
+    {
+      return element.OffsetLeft < 0;
+    }
 #endif
-	}
+  }
 }

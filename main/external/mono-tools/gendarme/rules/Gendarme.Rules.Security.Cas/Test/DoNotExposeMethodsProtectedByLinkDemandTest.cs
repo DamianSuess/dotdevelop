@@ -2,7 +2,7 @@
 // Unit tests for DoNotExposeMethodsProtectedByLinkDemandRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005-2006, 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,94 +36,94 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security.Cas {
 
-	[TestFixture]
-	public class DoNotExposeMethodsProtectedByLinkDemandTest : MethodRuleTestFixture<DoNotExposeMethodsProtectedByLinkDemandRule> {
+  [TestFixture]
+  public class DoNotExposeMethodsProtectedByLinkDemandTest : MethodRuleTestFixture<DoNotExposeMethodsProtectedByLinkDemandRule> {
 
-		public class BaseClass {
+    public class BaseClass {
 
-			[SecurityPermission (SecurityAction.LinkDemand, ControlAppDomain = true)]
-			public virtual void VirtualMethod ()
-			{
-			}
+      [SecurityPermission (SecurityAction.LinkDemand, ControlAppDomain = true)]
+      public virtual void VirtualMethod ()
+      {
+      }
 
-			[SecurityPermission (SecurityAction.LinkDemand, ControlAppDomain = true)]
-			protected void ProtectedMethod ()
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, ControlAppDomain = true)]
+      protected void ProtectedMethod ()
+      {
+      }
+    }
 
-		public class SubsetInheritClass: BaseClass  {
+    public class SubsetInheritClass: BaseClass  {
 
-			[SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-			public override void VirtualMethod ()
-			{
-				base.VirtualMethod ();
-			}
+      [SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+      public override void VirtualMethod ()
+      {
+        base.VirtualMethod ();
+      }
 
-			[SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-			public void CallProtectedMethod ()
-			{
-				base.ProtectedMethod ();
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+      public void CallProtectedMethod ()
+      {
+        base.ProtectedMethod ();
+      }
+    }
 
-		[Test]
-		public void SubsetInherit ()
-		{
-			AssertRuleSuccess<SubsetInheritClass> ("VirtualMethod");
-			AssertRuleSuccess<SubsetInheritClass> ("CallProtectedMethod");
-		}
+    [Test]
+    public void SubsetInherit ()
+    {
+      AssertRuleSuccess<SubsetInheritClass> ("VirtualMethod");
+      AssertRuleSuccess<SubsetInheritClass> ("CallProtectedMethod");
+    }
 
-		public class NotASubsetInheritClass: BaseClass {
+    public class NotASubsetInheritClass: BaseClass {
 
-			[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-			public override void VirtualMethod ()
-			{
-				base.VirtualMethod ();
-			}
+      [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+      public override void VirtualMethod ()
+      {
+        base.VirtualMethod ();
+      }
 
-			[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-			public void CallProtectedMethod ()
-			{
-				base.ProtectedMethod ();
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+      public void CallProtectedMethod ()
+      {
+        base.ProtectedMethod ();
+      }
+    }
 
-		[Test]
-		public void NotASubsetInherit ()
-		{
-			AssertRuleFailure<NotASubsetInheritClass> ("VirtualMethod", 1);
-			AssertRuleFailure<NotASubsetInheritClass> ("VirtualMethod", 1);
-		}
+    [Test]
+    public void NotASubsetInherit ()
+    {
+      AssertRuleFailure<NotASubsetInheritClass> ("VirtualMethod", 1);
+      AssertRuleFailure<NotASubsetInheritClass> ("VirtualMethod", 1);
+    }
 
-		public class SubsetCallClass {
+    public class SubsetCallClass {
 
-			[SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-			public void Method ()
-			{
-				new BaseClass ().VirtualMethod ();
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+      public void Method ()
+      {
+        new BaseClass ().VirtualMethod ();
+      }
+    }
 
-		[Test]
-		public void SubsetCall ()
-		{
-			AssertRuleSuccess<SubsetCallClass> ("Method");
-		}
+    [Test]
+    public void SubsetCall ()
+    {
+      AssertRuleSuccess<SubsetCallClass> ("Method");
+    }
 
-		public class NotASubsetCallClass {
+    public class NotASubsetCallClass {
 
-			[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-			public void Method ()
-			{
-				new BaseClass ().VirtualMethod ();
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+      public void Method ()
+      {
+        new BaseClass ().VirtualMethod ();
+      }
+    }
 
-		[Test]
-		public void NotASubsetCall ()
-		{
-			AssertRuleFailure<NotASubsetCallClass> ("Method", 1);
-		}
-	}
+    [Test]
+    public void NotASubsetCall ()
+    {
+      AssertRuleFailure<NotASubsetCallClass> ("Method", 1);
+    }
+  }
 }

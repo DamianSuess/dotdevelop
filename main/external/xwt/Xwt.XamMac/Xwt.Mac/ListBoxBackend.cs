@@ -30,40 +30,40 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class ListBoxBackend: ListViewBackend, IListBoxBackend
-	{
-		readonly ListViewColumn column = new ListViewColumn { Expands = true };
-		NSTableColumn columnHandle;
+  public class ListBoxBackend: ListViewBackend, IListBoxBackend
+  {
+    readonly ListViewColumn column = new ListViewColumn { Expands = true };
+    NSTableColumn columnHandle;
 
-		public ListBoxBackend ()
-		{
-		}
+    public ListBoxBackend ()
+    {
+    }
 
-		public new bool GridLinesVisible {
-			get {
-				return (base.GridLinesVisible == Xwt.GridLines.Horizontal || base.GridLinesVisible == Xwt.GridLines.Both);
-			}
-			set {
-				base.GridLinesVisible = value ? Xwt.GridLines.Horizontal : Xwt.GridLines.None;
-			}
-		}
+    public new bool GridLinesVisible {
+      get {
+        return (base.GridLinesVisible == Xwt.GridLines.Horizontal || base.GridLinesVisible == Xwt.GridLines.Both);
+      }
+      set {
+        base.GridLinesVisible = value ? Xwt.GridLines.Horizontal : Xwt.GridLines.None;
+      }
+    }
 
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			HeadersVisible = false;
-			columnHandle = AddColumn (column);
-			VerticalScrollPolicy = ScrollPolicy.Automatic;
-			HorizontalScrollPolicy = ScrollPolicy.Automatic;
-		}
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      HeadersVisible = false;
+      columnHandle = AddColumn (column);
+      VerticalScrollPolicy = ScrollPolicy.Automatic;
+      HorizontalScrollPolicy = ScrollPolicy.Automatic;
+    }
 
-		public void SetViews (CellViewCollection views)
-		{
-			column.Views.Clear ();
-			foreach (var v in views)
-				column.Views.Add (v);
-			UpdateColumn (column, columnHandle, ListViewColumnChange.Cells);
-		}
-	}
+    public void SetViews (CellViewCollection views)
+    {
+      column.Views.Clear ();
+      foreach (var v in views)
+        column.Views.Add (v);
+      UpdateColumn (column, columnHandle, ListViewColumnChange.Cells);
+    }
+  }
 }
 

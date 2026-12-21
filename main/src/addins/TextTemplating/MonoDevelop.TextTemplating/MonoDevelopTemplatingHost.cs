@@ -31,86 +31,86 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.TextTemplating
 {
-	public class MonoDevelopTemplatingHost : TemplateGenerator, IDisposable
-	{
-		TemplatingAppDomainRecycler.Handle domainHandle;
+  public class MonoDevelopTemplatingHost : TemplateGenerator, IDisposable
+  {
+    TemplatingAppDomainRecycler.Handle domainHandle;
 
-		public MonoDevelopTemplatingHost ()
-		{
-		}
+    public MonoDevelopTemplatingHost ()
+    {
+    }
 
-		public void AddMonoDevelopHostImport ()
-		{
-			Imports.Add ("MonoDevelop.TextTemplating");
-			Refs.Add (typeof (MonoDevelopTemplatingHost).Assembly.Location);
-		}
-		
-		public override AppDomain ProvideTemplatingAppDomain (string content)
-		{
-			if (domainHandle == null) {
-				domainHandle = TextTemplatingService.GetTemplatingDomain ();
-				domainHandle.AddAssembly (GetType ().Assembly);
-			}
-			return domainHandle.Domain;
-		}
-		
-		protected override string ResolveAssemblyReference (string assemblyReference)
-		{
-			//FIXME: resolve from addins?
+    public void AddMonoDevelopHostImport ()
+    {
+      Imports.Add ("MonoDevelop.TextTemplating");
+      Refs.Add (typeof (MonoDevelopTemplatingHost).Assembly.Location);
+    }
+    
+    public override AppDomain ProvideTemplatingAppDomain (string content)
+    {
+      if (domainHandle == null) {
+        domainHandle = TextTemplatingService.GetTemplatingDomain ();
+        domainHandle.AddAssembly (GetType ().Assembly);
+      }
+      return domainHandle.Domain;
+    }
+    
+    protected override string ResolveAssemblyReference (string assemblyReference)
+    {
+      //FIXME: resolve from addins?
 
-			if (System.IO.Path.IsPathRooted (assemblyReference))
-				return assemblyReference;
+      if (System.IO.Path.IsPathRooted (assemblyReference))
+        return assemblyReference;
 
-			foreach (string referencePath in ReferencePaths) {
-				var path = System.IO.Path.Combine (referencePath, assemblyReference);
-				if (System.IO.File.Exists (path))
-					return path;
-			}
+      foreach (string referencePath in ReferencePaths) {
+        var path = System.IO.Path.Combine (referencePath, assemblyReference);
+        if (System.IO.File.Exists (path))
+          return path;
+      }
 
-			var fx = Runtime.SystemAssemblyService.GetTargetFramework (TargetFrameworkMoniker.NET_4_5);
-			var ctx = Runtime.SystemAssemblyService.CurrentRuntime.AssemblyContext;
+      var fx = Runtime.SystemAssemblyService.GetTargetFramework (TargetFrameworkMoniker.NET_4_5);
+      var ctx = Runtime.SystemAssemblyService.CurrentRuntime.AssemblyContext;
 
-			if (assemblyReference.EndsWith (".dll", StringComparison.OrdinalIgnoreCase))
-				assemblyReference = assemblyReference.Remove (assemblyReference.Length - 4);
+      if (assemblyReference.EndsWith (".dll", StringComparison.OrdinalIgnoreCase))
+        assemblyReference = assemblyReference.Remove (assemblyReference.Length - 4);
 
-			var fullname = ctx.FindInstalledAssembly (assemblyReference, null, fx);
-			if (fullname == null)
-				return null;
-			var asm = ctx.GetAssemblyFromFullName (fullname, null, fx);
-			if (asm != null)
-				return asm.Location;
+      var fullname = ctx.FindInstalledAssembly (assemblyReference, null, fx);
+      if (fullname == null)
+        return null;
+      var asm = ctx.GetAssemblyFromFullName (fullname, null, fx);
+      if (asm != null)
+        return asm.Location;
 
-			return null;
-		}
-		
-		protected override bool LoadIncludeText (string requestFileName, out string content, out string location)
-		{
-			//FIXME: allow registering include directories
-			return base.LoadIncludeText (SubstitutePlaceholders (requestFileName), out content, out location);
-		}
-		
-		protected override Type ResolveDirectiveProcessor (string processorName)
-		{
-			//FIXME: resolve from addins
-			return base.ResolveDirectiveProcessor (processorName);
-		}
-		
-		protected override string ResolvePath (string path)
-		{
-			return base.ResolvePath (SubstitutePlaceholders (path));
-		}
+      return null;
+    }
+    
+    protected override bool LoadIncludeText (string requestFileName, out string content, out string location)
+    {
+      //FIXME: allow registering include directories
+      return base.LoadIncludeText (SubstitutePlaceholders (requestFileName), out content, out location);
+    }
+    
+    protected override Type ResolveDirectiveProcessor (string processorName)
+    {
+      //FIXME: resolve from addins
+      return base.ResolveDirectiveProcessor (processorName);
+    }
+    
+    protected override string ResolvePath (string path)
+    {
+      return base.ResolvePath (SubstitutePlaceholders (path));
+    }
 
-		protected virtual string SubstitutePlaceholders (string value)
-		{
-			return StringParserService.Parse (value);
-		}
+    protected virtual string SubstitutePlaceholders (string value)
+    {
+      return StringParserService.Parse (value);
+    }
 
-		public void Dispose ()
-		{
-			if (domainHandle != null) {
-				domainHandle.Dispose ();
-				domainHandle = null;
-			}
-		}
-	}
+    public void Dispose ()
+    {
+      if (domainHandle != null) {
+        domainHandle.Dispose ();
+        domainHandle = null;
+      }
+    }
+  }
 }

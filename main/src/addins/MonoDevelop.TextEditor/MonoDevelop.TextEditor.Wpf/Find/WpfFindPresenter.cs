@@ -29,144 +29,144 @@ using Microsoft.VisualStudio.Text.Editor.Commanding.Commands;
 
 namespace MonoDevelop.TextEditor.Wpf.Find
 {
-	class WpfFindPresenter : IFindPresenter
-	{
-		readonly WpfFindPresenterFactory factory;
-		readonly ITextView textView;
-		readonly FindUI findUI;
-		readonly IEditorCommandHandlerService commandHandlerService;
-		FindController controller;
+  class WpfFindPresenter : IFindPresenter
+  {
+    readonly WpfFindPresenterFactory factory;
+    readonly ITextView textView;
+    readonly FindUI findUI;
+    readonly IEditorCommandHandlerService commandHandlerService;
+    FindController controller;
 
-		static Action Noop { get; } = () => { };
-		FindBroker Broker => factory.FindBroker;
+    static Action Noop { get; } = () => { };
+    FindBroker Broker => factory.FindBroker;
 
-		public WpfFindPresenter (WpfFindPresenterFactory factory, ITextView textView)
-		{
-			this.factory = factory;
-			this.textView = textView;
-			this.findUI = new FindUI ();
-			this.commandHandlerService = factory.EditorCommandHandlerServiceFactory.GetService (textView);
+    public WpfFindPresenter (WpfFindPresenterFactory factory, ITextView textView)
+    {
+      this.factory = factory;
+      this.textView = textView;
+      this.findUI = new FindUI ();
+      this.commandHandlerService = factory.EditorCommandHandlerServiceFactory.GetService (textView);
 
-			SubscribeToUIEvents ();
-		}
+      SubscribeToUIEvents ();
+    }
 
-		/// <summary>
-		/// Controller is lazy to avoid a MEF loop
-		/// </summary>
-		FindController Controller {
-			get {
-				if (controller == null) {
-					controller = Broker.GetFindController (textView);
-					SubscribeToControllerEvents ();
-				}
+    /// <summary>
+    /// Controller is lazy to avoid a MEF loop
+    /// </summary>
+    FindController Controller {
+      get {
+        if (controller == null) {
+          controller = Broker.GetFindController (textView);
+          SubscribeToControllerEvents ();
+        }
 
-				return controller;
-			}
-		}
+        return controller;
+      }
+    }
 
-		public bool IsVisible => findUI.IsVisible;
+    public bool IsVisible => findUI.IsVisible;
 
-		public bool IsFocused => findUI.IsKeyboardFocusWithin;
+    public bool IsFocused => findUI.IsKeyboardFocusWithin;
 
-		public void ShowFind ()
-		{
-			findUI.ShowAdornment ((IWpfTextView)textView);
-			findUI.IsInReplaceMode = false;
-			Controller.UpdateSearchTextFromCurrentWord ();
-		}
+    public void ShowFind ()
+    {
+      findUI.ShowAdornment ((IWpfTextView)textView);
+      findUI.IsInReplaceMode = false;
+      Controller.UpdateSearchTextFromCurrentWord ();
+    }
 
-		public void ShowReplace ()
-		{
-			findUI.ShowAdornment ((IWpfTextView)textView);
-			findUI.IsInReplaceMode = true;
-			Controller.UpdateSearchTextFromCurrentWord ();
-		}
+    public void ShowReplace ()
+    {
+      findUI.ShowAdornment ((IWpfTextView)textView);
+      findUI.IsInReplaceMode = true;
+      Controller.UpdateSearchTextFromCurrentWord ();
+    }
 
-		public void Hide ()
-		{
-			findUI.HideAdornment ();
-			Controller.ClearTags ();
-		}
+    public void Hide ()
+    {
+      findUI.HideAdornment ();
+      Controller.ClearTags ();
+    }
 
-		void SubscribeToUIEvents ()
-		{
-			findUI.CloseRequested += Hide;
-			findUI.SearchTextChanged += OnSearchTextChangedInUI;
-			findUI.ReplaceTextChanged += OnReplaceTextChangedInUI;
-			findUI.FindOptionsChanged += OnFindOptionsChangedInUI;
-			findUI.FindPrevious += OnFindPreviousClicked;
-			findUI.FindNext += OnFindNextClicked;
-			findUI.Replace += OnReplaceClicked;
-			findUI.ReplaceAll += OnReplaceAllClicked;
-		}
+    void SubscribeToUIEvents ()
+    {
+      findUI.CloseRequested += Hide;
+      findUI.SearchTextChanged += OnSearchTextChangedInUI;
+      findUI.ReplaceTextChanged += OnReplaceTextChangedInUI;
+      findUI.FindOptionsChanged += OnFindOptionsChangedInUI;
+      findUI.FindPrevious += OnFindPreviousClicked;
+      findUI.FindNext += OnFindNextClicked;
+      findUI.Replace += OnReplaceClicked;
+      findUI.ReplaceAll += OnReplaceAllClicked;
+    }
 
-		void SubscribeToControllerEvents ()
-		{
-			controller.ResultsAvailable += OnResultsAvailable;
-			controller.FindOptionsChanged += OnFindOptionsChanged;
-			controller.SearchTextChanged += OnSearchTextChanged;
-		}
+    void SubscribeToControllerEvents ()
+    {
+      controller.ResultsAvailable += OnResultsAvailable;
+      controller.FindOptionsChanged += OnFindOptionsChanged;
+      controller.SearchTextChanged += OnSearchTextChanged;
+    }
 
-		void OnSearchTextChanged ()
-		{
-			if (findUI.SearchControl.Text != controller.SearchText) {
-				findUI.SearchControl.Text = controller.SearchText;
-				findUI.SearchControl.SelectAll ();
-			}
-		}
+    void OnSearchTextChanged ()
+    {
+      if (findUI.SearchControl.Text != controller.SearchText) {
+        findUI.SearchControl.Text = controller.SearchText;
+        findUI.SearchControl.SelectAll ();
+      }
+    }
 
-		void OnResultsAvailable ((int index, int count) args)
-		{
-			string summaryText = null;
-			if (args.count == 0) {
-				summaryText = "No results";
-			} else {
-				summaryText = $"{args.index + 1} of {args.count}";
-			}
+    void OnResultsAvailable ((int index, int count) args)
+    {
+      string summaryText = null;
+      if (args.count == 0) {
+        summaryText = "No results";
+      } else {
+        summaryText = $"{args.index + 1} of {args.count}";
+      }
 
-			findUI.Dispatcher.InvokeAsync (() => {
-				findUI.ResultIndexAndCount.Text = summaryText;
-			});
-		}
+      findUI.Dispatcher.InvokeAsync (() => {
+        findUI.ResultIndexAndCount.Text = summaryText;
+      });
+    }
 
-		void OnFindOptionsChanged ()
-		{
-			findUI.FindOptions = Broker.FindOptions;
-		}
+    void OnFindOptionsChanged ()
+    {
+      findUI.FindOptions = Broker.FindOptions;
+    }
 
-		void OnFindPreviousClicked ()
-		{
-			commandHandlerService.Execute ((v, b) => new FindPreviousCommandArgs (v, b), Noop);
-		}
+    void OnFindPreviousClicked ()
+    {
+      commandHandlerService.Execute ((v, b) => new FindPreviousCommandArgs (v, b), Noop);
+    }
 
-		void OnFindNextClicked ()
-		{
-			commandHandlerService.Execute ((v, b) => new FindNextCommandArgs (v, b), Noop);
-		}
+    void OnFindNextClicked ()
+    {
+      commandHandlerService.Execute ((v, b) => new FindNextCommandArgs (v, b), Noop);
+    }
 
-		void OnReplaceClicked ()
-		{
-			commandHandlerService.Execute ((v, b) => new ReplaceNextCommandArgs (v, b), Noop);
-		}
+    void OnReplaceClicked ()
+    {
+      commandHandlerService.Execute ((v, b) => new ReplaceNextCommandArgs (v, b), Noop);
+    }
 
-		void OnReplaceAllClicked ()
-		{
-			commandHandlerService.Execute ((v, b) => new ReplaceAllCommandArgs (v, b), Noop);
-		}
+    void OnReplaceAllClicked ()
+    {
+      commandHandlerService.Execute ((v, b) => new ReplaceAllCommandArgs (v, b), Noop);
+    }
 
-		void OnFindOptionsChangedInUI (FindOptions findOptions)
-		{
-			Broker.FindOptions = findOptions;
-		}
+    void OnFindOptionsChangedInUI (FindOptions findOptions)
+    {
+      Broker.FindOptions = findOptions;
+    }
 
-		void OnSearchTextChangedInUI (string text)
-		{
-			Controller.SearchText = text;
-		}
+    void OnSearchTextChangedInUI (string text)
+    {
+      Controller.SearchText = text;
+    }
 
-		void OnReplaceTextChangedInUI (string text)
-		{
-			Controller.ReplaceText = text;
-		}
-	}
+    void OnReplaceTextChangedInUI (string text)
+    {
+      Controller.ReplaceText = text;
+    }
+  }
 }

@@ -21,39 +21,39 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class GotoStatementTests
-	{
-		[Test]
-		public void GotoStatementTest()
-		{
-			var gotoStmt = ParseUtilCSharp.ParseStatement<GotoStatement>("goto myLabel;");
-			Assert.AreEqual("myLabel", gotoStmt.Label);
-		}
-		
-		[Test]
-		public void GotoDefaultStatementTest()
-		{
-			ParseUtilCSharp.ParseStatement<GotoDefaultStatement>("goto default;");
-		}
-		
-		[Test]
-		public void GotoCaseStatementTest()
-		{
-			var gotoCaseStmt = ParseUtilCSharp.ParseStatement<GotoCaseStatement>("goto case 6;");
-			Assert.IsTrue(gotoCaseStmt.LabelExpression is PrimitiveExpression);
-		}
-		
-		[Test]
-		public void BreakStatementTest()
-		{
-			ParseUtilCSharp.ParseStatement<BreakStatement>("break;");
-		}
-		
-		[Test]
-		public void ContinueStatementTest()
-		{
-			ParseUtilCSharp.ParseStatement<ContinueStatement>("continue;");
-		}
-	}
+  [TestFixture]
+  public class GotoStatementTests
+  {
+    [Test]
+    public void GotoStatementTest()
+    {
+      var gotoStmt = ParseUtilCSharp.ParseStatement<GotoStatement>("goto myLabel;");
+      Assert.AreEqual("myLabel", gotoStmt.Label);
+    }
+    
+    [Test]
+    public void GotoDefaultStatementTest()
+    {
+      ParseUtilCSharp.ParseStatement<GotoDefaultStatement>("goto default;");
+    }
+    
+    [Test]
+    public void GotoCaseStatementTest()
+    {
+      var gotoCaseStmt = ParseUtilCSharp.ParseStatement<GotoCaseStatement>("goto case 6;");
+      Assert.IsTrue(gotoCaseStmt.LabelExpression is PrimitiveExpression);
+    }
+    
+    [Test]
+    public void BreakStatementTest()
+    {
+      ParseUtilCSharp.ParseStatement<BreakStatement>("break;");
+    }
+    
+    [Test]
+    public void ContinueStatementTest()
+    {
+      ParseUtilCSharp.ParseStatement<ContinueStatement>("continue;");
+    }
+  }
 }

@@ -28,21 +28,21 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.AddIns
 {
-	public class BrandingCondition: ConditionType
-	{
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			string appName = conditionNode.GetAttribute ("value");
-			bool negate = false;
-			if (appName.StartsWith ("!", StringComparison.Ordinal)) {
-				appName = appName.Substring (1);
-				negate = true;
-			}
+  public class BrandingCondition: ConditionType
+  {
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      string appName = conditionNode.GetAttribute ("value");
+      bool negate = false;
+      if (appName.StartsWith ("!", StringComparison.Ordinal)) {
+        appName = appName.Substring (1);
+        negate = true;
+      }
 
-			bool result = BrandingService.ApplicationName.StartsWith (appName, StringComparison.OrdinalIgnoreCase);
+      bool result = BrandingService.ApplicationName.StartsWith (appName, StringComparison.OrdinalIgnoreCase);
 
-			return negate ? !result : result;
-		}
-	}
+      return negate ? !result : result;
+    }
+  }
 }
 

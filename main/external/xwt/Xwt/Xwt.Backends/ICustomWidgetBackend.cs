@@ -27,9 +27,9 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICustomWidgetBackend: IWidgetBackend, IChildPlacementHandler
-	{
-		void SetContent (IWidgetBackend widget);
-	}
+  public interface ICustomWidgetBackend: IWidgetBackend, IChildPlacementHandler
+  {
+    void SetContent (IWidgetBackend widget);
+  }
 }
 

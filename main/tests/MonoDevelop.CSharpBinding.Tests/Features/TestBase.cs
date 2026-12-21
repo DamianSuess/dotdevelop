@@ -39,7 +39,7 @@ using MonoDevelop.Core.Assemblies;
 
 namespace ICSharpCode.NRefactory6
 {
-	class TestBase : IdeTestBase
-	{
-	}
+  class TestBase : IdeTestBase
+  {
+  }
 }

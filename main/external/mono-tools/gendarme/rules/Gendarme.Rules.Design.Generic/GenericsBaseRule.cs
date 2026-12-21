@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.Generic.GenericBaseRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -33,18 +33,18 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.Design.Generic {
 
-	public abstract class GenericsBaseRule : Rule {
+  public abstract class GenericsBaseRule : Rule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// we only want to run Design.Generic.* rules on assemblies that 
-			// use 2.0 or later since generics were not available before
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = (e.CurrentModule.Runtime >= TargetRuntime.Net_2_0);
-			};
-		}
-	}
+      // we only want to run Design.Generic.* rules on assemblies that 
+      // use 2.0 or later since generics were not available before
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = (e.CurrentModule.Runtime >= TargetRuntime.Net_2_0);
+      };
+    }
+  }
 }
 

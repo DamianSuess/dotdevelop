@@ -31,94 +31,94 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
-	public interface IMutableCompletionDataList : ICompletionDataList, IDisposable
-	{
-		bool IsChanging { get; }
-		event EventHandler Changing;
-		event EventHandler Changed;
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion APIs")]
+  public interface IMutableCompletionDataList : ICompletionDataList, IDisposable
+  {
+    bool IsChanging { get; }
+    event EventHandler Changing;
+    event EventHandler Changed;
+  }
 
-	[Obsolete ("This is no longer functional")]
-	public class ProjectDomCompletionDataList : CompletionDataList, IMutableCompletionDataList
-	{
-		public ProjectDomCompletionDataList ()
-		{
-		}
+  [Obsolete ("This is no longer functional")]
+  public class ProjectDomCompletionDataList : CompletionDataList, IMutableCompletionDataList
+  {
+    public ProjectDomCompletionDataList ()
+    {
+    }
 
-		void HandleParseOperationStarted (object sender, EventArgs e)
-		{
-			OnChanging ();
-		}
+    void HandleParseOperationStarted (object sender, EventArgs e)
+    {
+      OnChanging ();
+    }
 
-		void HandleParseOperationFinished (object sender, EventArgs e)
-		{
-			OnChanged ();
-		}
-		
-		#region IMutableCompletionDataList implementation 
-		
-		EventHandler changing;
-		EventHandler changed;
-		
-		public event EventHandler Changing {
-			add {
-				changing += value;
-			}
-			remove {
-				changing -= value;
-			}
-		}
-		
-		public event EventHandler Changed {
-			add {
-				changed += value;
-			}
-			remove {
-				changed -= value;
-			}
-		}
-		
-		public bool IsChanging {
-			get { return false; }
-		}
-		
-		protected virtual void OnChanging ()
-		{
-			if (changing != null)
-				Gtk.Application.Invoke (changing);
-		}
-		
-		protected virtual void OnChanged ()
-		{
-			if (changed != null)
-				Gtk.Application.Invoke (changed);
-		}
-		
-		#endregion 
-		
-		#region IDisposable implementation 
-		
-		bool disposed;
-		
-		public void Dispose ()
-		{
-			Dispose (true);
-			GC.SuppressFinalize (this);
-		}
-		
-		public virtual void Dispose (bool disposing)
-		{
-			if (!disposed) {
-				disposed = true;
-			}
-		}
-		
-		~ProjectDomCompletionDataList ()
-		{
-			Dispose (false);
-		}
-		
-		#endregion 
-	}
+    void HandleParseOperationFinished (object sender, EventArgs e)
+    {
+      OnChanged ();
+    }
+    
+    #region IMutableCompletionDataList implementation 
+    
+    EventHandler changing;
+    EventHandler changed;
+    
+    public event EventHandler Changing {
+      add {
+        changing += value;
+      }
+      remove {
+        changing -= value;
+      }
+    }
+    
+    public event EventHandler Changed {
+      add {
+        changed += value;
+      }
+      remove {
+        changed -= value;
+      }
+    }
+    
+    public bool IsChanging {
+      get { return false; }
+    }
+    
+    protected virtual void OnChanging ()
+    {
+      if (changing != null)
+        Gtk.Application.Invoke (changing);
+    }
+    
+    protected virtual void OnChanged ()
+    {
+      if (changed != null)
+        Gtk.Application.Invoke (changed);
+    }
+    
+    #endregion 
+    
+    #region IDisposable implementation 
+    
+    bool disposed;
+    
+    public void Dispose ()
+    {
+      Dispose (true);
+      GC.SuppressFinalize (this);
+    }
+    
+    public virtual void Dispose (bool disposing)
+    {
+      if (!disposed) {
+        disposed = true;
+      }
+    }
+    
+    ~ProjectDomCompletionDataList ()
+    {
+      Dispose (false);
+    }
+    
+    #endregion 
+  }
 }

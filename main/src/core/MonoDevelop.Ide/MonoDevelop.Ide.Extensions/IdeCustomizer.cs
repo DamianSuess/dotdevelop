@@ -27,50 +27,50 @@ using System;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	/// <summary>
-	/// Allows customizing the behavior of the IDE
-	/// </summary>
-	/// <remarks>
-	/// IN PROGRESS: this class will have hooks that will allow applications that
-	/// host MonoDevelop to customize the behavior of the IDE, such as hiding
-	/// menus and commands, or disabling some functionality.
-	/// </remarks>
-	public class IdeCustomizer
-	{
-		/// <summary>
-		/// Called just after the initializer is created
-		/// </summary>
-		internal protected virtual void Initialize (StartupInfo startupInfo)
-		{
-		}
+  /// <summary>
+  /// Allows customizing the behavior of the IDE
+  /// </summary>
+  /// <remarks>
+  /// IN PROGRESS: this class will have hooks that will allow applications that
+  /// host MonoDevelop to customize the behavior of the IDE, such as hiding
+  /// menus and commands, or disabling some functionality.
+  /// </remarks>
+  public class IdeCustomizer
+  {
+    /// <summary>
+    /// Called just after the initializer is created
+    /// </summary>
+    internal protected virtual void Initialize (StartupInfo startupInfo)
+    {
+    }
 
-		/// <summary>
-		/// Called when the add-in engine has been initialized
-		/// </summary>
-		internal protected virtual void OnCoreInitialized ()
-		{
-		}
+    /// <summary>
+    /// Called when the add-in engine has been initialized
+    /// </summary>
+    internal protected virtual void OnCoreInitialized ()
+    {
+    }
 
-		/// <summary>
-		/// Called when the Ide has been initialized
-		/// </summary>
-		internal protected virtual void OnIdeInitialized ()
-		{
-		}
+    /// <summary>
+    /// Called when the Ide has been initialized
+    /// </summary>
+    internal protected virtual void OnIdeInitialized ()
+    {
+    }
 
-		/// <summary>
-		/// Called after the main loop stops running
-		/// </summary>
-		internal protected virtual void OnIdeShutdown ()
-		{
-		}
+    /// <summary>
+    /// Called after the main loop stops running
+    /// </summary>
+    internal protected virtual void OnIdeShutdown ()
+    {
+    }
 
-		/// <summary>
-		/// Called after the IDE core has been shut down
-		/// </summary>
-		internal protected virtual void OnCoreShutdown ()
-		{
-		}
-	}
+    /// <summary>
+    /// Called after the IDE core has been shut down
+    /// </summary>
+    internal protected virtual void OnCoreShutdown ()
+    {
+    }
+  }
 }
 

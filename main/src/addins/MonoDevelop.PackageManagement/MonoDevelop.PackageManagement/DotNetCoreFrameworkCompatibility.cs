@@ -31,30 +31,30 @@ using NuGet.Frameworks;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class DotNetCoreFrameworkCompatibility
-	{
-		public static bool CanReferenceNetStandardProject (TargetFrameworkMoniker targetFramework, DotNetProject netStandardProject)
-		{
-			var netStandardVersion = new Version (netStandardProject.TargetFramework.Id.Version);
-			netStandardVersion = new Version (netStandardVersion.Major, netStandardVersion.Minor, 0, 0);
+  static class DotNetCoreFrameworkCompatibility
+  {
+    public static bool CanReferenceNetStandardProject (TargetFrameworkMoniker targetFramework, DotNetProject netStandardProject)
+    {
+      var netStandardVersion = new Version (netStandardProject.TargetFramework.Id.Version);
+      netStandardVersion = new Version (netStandardVersion.Major, netStandardVersion.Minor, 0, 0);
 
-			var coreAppVersion = new Version (targetFramework.Version);
-			coreAppVersion = new Version (coreAppVersion.Major, coreAppVersion.Minor, 0, 0);
+      var coreAppVersion = new Version (targetFramework.Version);
+      coreAppVersion = new Version (coreAppVersion.Major, coreAppVersion.Minor, 0, 0);
 
-			if (coreAppVersion == FrameworkConstants.CommonFrameworks.NetCoreApp10.Version)
-				return netStandardVersion < FrameworkConstants.CommonFrameworks.NetStandard17.Version;
-			else if (coreAppVersion == FrameworkConstants.CommonFrameworks.NetCoreApp11.Version)
-				return netStandardVersion <= FrameworkConstants.CommonFrameworks.NetStandard17.Version;
-			else // Assume compatible.
-				return true;
-		}
+      if (coreAppVersion == FrameworkConstants.CommonFrameworks.NetCoreApp10.Version)
+        return netStandardVersion < FrameworkConstants.CommonFrameworks.NetStandard17.Version;
+      else if (coreAppVersion == FrameworkConstants.CommonFrameworks.NetCoreApp11.Version)
+        return netStandardVersion <= FrameworkConstants.CommonFrameworks.NetStandard17.Version;
+      else // Assume compatible.
+        return true;
+    }
 
-		public static bool CanReferenceNetStandardProject (DotNetProject project, DotNetProject netStandardProject)
-		{
-			var netStandardFramework = NuGetFramework.Parse (netStandardProject.TargetFramework.Id.ToString ());
-			var projectFramework = NuGetFramework.Parse (project.TargetFramework.Id.ToString ());
+    public static bool CanReferenceNetStandardProject (DotNetProject project, DotNetProject netStandardProject)
+    {
+      var netStandardFramework = NuGetFramework.Parse (netStandardProject.TargetFramework.Id.ToString ());
+      var projectFramework = NuGetFramework.Parse (project.TargetFramework.Id.ToString ());
 
-			return DefaultCompatibilityProvider.Instance.IsCompatible (projectFramework, netStandardFramework);
-		}
-	}
+      return DefaultCompatibilityProvider.Instance.IsCompatible (projectFramework, netStandardFramework);
+    }
+  }
 }

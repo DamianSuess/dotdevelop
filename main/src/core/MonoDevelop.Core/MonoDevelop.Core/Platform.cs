@@ -32,88 +32,88 @@ using System.Text;
 
 namespace MonoDevelop.Core
 {
-	public static class Platform
-	{
-		public readonly static bool IsWindows;
-		public readonly static bool IsMac;
-		public readonly static bool IsLinux;
+  public static class Platform
+  {
+    public readonly static bool IsWindows;
+    public readonly static bool IsMac;
+    public readonly static bool IsLinux;
 
-		public static Version OSVersion { get; private set; }
+    public static Version OSVersion { get; private set; }
 
-		static Platform ()
-		{
-			IsWindows = Path.DirectorySeparatorChar == '\\';
-			IsMac = !IsWindows && IsRunningOnMac ();
-			IsLinux = !IsMac && !IsWindows;
-			OSVersion = Environment.OSVersion.Version;
+    static Platform ()
+    {
+      IsWindows = Path.DirectorySeparatorChar == '\\';
+      IsMac = !IsWindows && IsRunningOnMac ();
+      IsLinux = !IsMac && !IsWindows;
+      OSVersion = Environment.OSVersion.Version;
 
-			// needed to make sure various p/invokes work
-			if (Platform.IsWindows) {
-				InitWindowsNativeLibs ();
-			} else if (Platform.IsMac) {
-				InitMacFoundation ();
-			}
-		}
+      // needed to make sure various p/invokes work
+      if (Platform.IsWindows) {
+        InitWindowsNativeLibs ();
+      } else if (Platform.IsMac) {
+        InitMacFoundation ();
+      }
+    }
 
-		public static void Initialize ()
-		{
-			//no-op, triggers static ctor
-		}
+    public static void Initialize ()
+    {
+      //no-op, triggers static ctor
+    }
 
-		[DllImport ("libc")]
-		static extern int uname (IntPtr buf);
+    [DllImport ("libc")]
+    static extern int uname (IntPtr buf);
 
-		//From Managed.Windows.Forms/XplatUI
-		static bool IsRunningOnMac ()
-		{
-			IntPtr buf = IntPtr.Zero;
-			try {
-				buf = Marshal.AllocHGlobal (8192);
-				// This is a hacktastic way of getting sysname from uname ()
-				if (uname (buf) == 0) {
-					string os = Marshal.PtrToStringAnsi (buf);
-					if (os == "Darwin")
-						return true;
-				}
-			} catch {
-			} finally {
-				if (buf != IntPtr.Zero)
-					Marshal.FreeHGlobal (buf);
-			}
-			return false;
-		}
+    //From Managed.Windows.Forms/XplatUI
+    static bool IsRunningOnMac ()
+    {
+      IntPtr buf = IntPtr.Zero;
+      try {
+        buf = Marshal.AllocHGlobal (8192);
+        // This is a hacktastic way of getting sysname from uname ()
+        if (uname (buf) == 0) {
+          string os = Marshal.PtrToStringAnsi (buf);
+          if (os == "Darwin")
+            return true;
+        }
+      } catch {
+      } finally {
+        if (buf != IntPtr.Zero)
+          Marshal.FreeHGlobal (buf);
+      }
+      return false;
+    }
 
-		[DllImport ("libc")]
-		extern static IntPtr dlopen (string name, int mode);
+    [DllImport ("libc")]
+    extern static IntPtr dlopen (string name, int mode);
 
-		static void InitMacFoundation ()
-		{
-			dlopen ("/System/Library/Frameworks/Foundation.framework/Foundation", 0x1);
-			OSVersion = MacSystemInformation.OsVersion;
-		}
+    static void InitMacFoundation ()
+    {
+      dlopen ("/System/Library/Frameworks/Foundation.framework/Foundation", 0x1);
+      OSVersion = MacSystemInformation.OsVersion;
+    }
 
-		[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-		[return: MarshalAs(UnmanagedType.Bool)]
-		static extern bool SetDllDirectory (string lpPathName);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    static extern bool SetDllDirectory (string lpPathName);
 
-		public static bool WindowsGtkAvailable { get; private set; }
+    public static bool WindowsGtkAvailable { get; private set; }
 
-		static void InitWindowsNativeLibs ()
-		{
-			// Prefer an application-local runtime, then the one installed by GtkSharp.targets.
-			var path = Path.Combine (Path.GetDirectoryName (typeof (Platform).Assembly.Location), "gtk3");
-			if (!File.Exists (Path.Combine (path, "libgtk-3-0.dll")))
-				path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData), "Gtk", "3.24.24");
+    static void InitWindowsNativeLibs ()
+    {
+      // Prefer an application-local runtime, then the one installed by GtkSharp.targets.
+      var path = Path.Combine (Path.GetDirectoryName (typeof (Platform).Assembly.Location), "gtk3");
+      if (!File.Exists (Path.Combine (path, "libgtk-3-0.dll")))
+        path = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData), "Gtk", "3.24.24");
 
-			WindowsGtkAvailable = File.Exists (Path.Combine (path, "libgtk-3-0.dll")) && SetDllDirectory (path);
-			if (!WindowsGtkAvailable)
-				LoggingService.LogError ("Unable to initialize GTK 3 from " + path);
-		}
+      WindowsGtkAvailable = File.Exists (Path.Combine (path, "libgtk-3-0.dll")) && SetDllDirectory (path);
+      if (!WindowsGtkAvailable)
+        LoggingService.LogError ("Unable to initialize GTK 3 from " + path);
+    }
 
-		[Obsolete ("Use Runtime.LoadAssemblyFrom")]
-		public static Assembly AssemblyLoad (string asmPath)
-		{
-			return Runtime.LoadAssemblyFrom (asmPath);
-		}
-	}
+    [Obsolete ("Use Runtime.LoadAssemblyFrom")]
+    public static Assembly AssemblyLoad (string asmPath)
+    {
+      return Runtime.LoadAssemblyFrom (asmPath);
+    }
+  }
 }

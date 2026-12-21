@@ -1,12 +1,12 @@
 ﻿using System;
 namespace InvalidReferenceResolution
 {
-	public class MyClass
-	{
-		public MyClass ()
-		{
-			FooBarBaz ();
-		}
-	}
+  public class MyClass
+  {
+    public MyClass ()
+    {
+      FooBarBaz ();
+    }
+  }
 }
 

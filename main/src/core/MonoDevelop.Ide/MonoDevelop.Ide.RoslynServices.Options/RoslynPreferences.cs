@@ -41,154 +41,154 @@ using Roslyn.Utilities;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	sealed partial class RoslynPreferences
-	{
-		public bool FullSolutionAnalysisRuntimeEnabled { get; internal set; } = true;
-		public event EventHandler FullSolutionAnalysisRuntimeEnabledChanged;
+  sealed partial class RoslynPreferences
+  {
+    public bool FullSolutionAnalysisRuntimeEnabled { get; internal set; } = true;
+    public event EventHandler FullSolutionAnalysisRuntimeEnabledChanged;
 
-		internal PerLanguagePreferences CSharp { get; }
+    internal PerLanguagePreferences CSharp { get; }
 
-		public PerLanguagePreferences For (string languageName)
-		{
-			lock (languageConfigs) {
-				if (!languageConfigs.TryGetValue (languageName, out var value)) {
-					languageConfigs [languageName] = value = new PerLanguagePreferences(languageName, this);
-				}
-				return value;
-			}
-		}
+    public PerLanguagePreferences For (string languageName)
+    {
+      lock (languageConfigs) {
+        if (!languageConfigs.TryGetValue (languageName, out var value)) {
+          languageConfigs [languageName] = value = new PerLanguagePreferences(languageName, this);
+        }
+        return value;
+      }
+    }
 
-		// Preferences migrated from the IDE to roslyn keys are held here.
-		internal const string globalKey = "MonoDevelop.RoslynPreferences";
+    // Preferences migrated from the IDE to roslyn keys are held here.
+    internal const string globalKey = "MonoDevelop.RoslynPreferences";
 
-		readonly Dictionary<string, PerLanguagePreferences> languageConfigs = new Dictionary<string, PerLanguagePreferences> ();
+    readonly Dictionary<string, PerLanguagePreferences> languageConfigs = new Dictionary<string, PerLanguagePreferences> ();
 
-		internal RoslynPreferences ()
-		{
-			foreach (var language in RoslynService.AllLanguages)
-				languageConfigs.Add (language, new PerLanguagePreferences (language, this));
-			CSharp = languageConfigs [LanguageNames.CSharp];
-		}
+    internal RoslynPreferences ()
+    {
+      foreach (var language in RoslynService.AllLanguages)
+        languageConfigs.Add (language, new PerLanguagePreferences (language, this));
+      CSharp = languageConfigs [LanguageNames.CSharp];
+    }
 
-		public class PerLanguagePreferences
-		{
-			readonly string language;
-			readonly RoslynPreferences roslynPreferences;
+    public class PerLanguagePreferences
+    {
+      readonly string language;
+      readonly RoslynPreferences roslynPreferences;
 
-			public readonly ConfigurationProperty<bool> AutoFormattingOnCloseBrace;
-			public readonly ConfigurationProperty<bool> AutoFormattingOnReturn;
-			public readonly ConfigurationProperty<bool> AutoFormattingOnSemicolon;
-			public readonly ConfigurationProperty<bool> AutoFormattingOnTyping;
-			public readonly ConfigurationProperty<bool> FormatOnPaste;
-			public readonly ConfigurationProperty<bool> PlaceSystemNamespaceFirst;
-			public readonly ConfigurationProperty<bool> SeparateImportDirectiveGroups;
-			public readonly ConfigurationProperty<bool> ShowCompletionItemFilters;
-			public readonly ConfigurationProperty<bool?> ShowItemsFromUnimportedNamespaces;
-			public readonly ConfigurationProperty<bool> SuggestForTypesInNuGetPackages;
-			public readonly ConfigurationProperty<bool> SolutionCrawlerClosedFileDiagnostic;
-			public readonly ConfigurationProperty<bool?> TriggerOnDeletion;
-			readonly Lazy<ConfigurationProperty<bool>> triggerOnTypingLetters;
-			public ConfigurationProperty<bool> TriggerOnTypingLetters => triggerOnTypingLetters.Value;
+      public readonly ConfigurationProperty<bool> AutoFormattingOnCloseBrace;
+      public readonly ConfigurationProperty<bool> AutoFormattingOnReturn;
+      public readonly ConfigurationProperty<bool> AutoFormattingOnSemicolon;
+      public readonly ConfigurationProperty<bool> AutoFormattingOnTyping;
+      public readonly ConfigurationProperty<bool> FormatOnPaste;
+      public readonly ConfigurationProperty<bool> PlaceSystemNamespaceFirst;
+      public readonly ConfigurationProperty<bool> SeparateImportDirectiveGroups;
+      public readonly ConfigurationProperty<bool> ShowCompletionItemFilters;
+      public readonly ConfigurationProperty<bool?> ShowItemsFromUnimportedNamespaces;
+      public readonly ConfigurationProperty<bool> SuggestForTypesInNuGetPackages;
+      public readonly ConfigurationProperty<bool> SolutionCrawlerClosedFileDiagnostic;
+      public readonly ConfigurationProperty<bool?> TriggerOnDeletion;
+      readonly Lazy<ConfigurationProperty<bool>> triggerOnTypingLetters;
+      public ConfigurationProperty<bool> TriggerOnTypingLetters => triggerOnTypingLetters.Value;
 
-			internal PerLanguagePreferences (string language, RoslynPreferences preferences)
-			{
-				this.language = language;
-				roslynPreferences = preferences;
+      internal PerLanguagePreferences (string language, RoslynPreferences preferences)
+      {
+        this.language = language;
+        roslynPreferences = preferences;
 
-				AutoFormattingOnCloseBrace = preferences.Wrap<bool> (
-					new OptionKey (FeatureOnOffOptions.AutoFormattingOnCloseBrace, language),
-					language + ".AutoFormattingOnCloseBrace"
-				);
+        AutoFormattingOnCloseBrace = preferences.Wrap<bool> (
+          new OptionKey (FeatureOnOffOptions.AutoFormattingOnCloseBrace, language),
+          language + ".AutoFormattingOnCloseBrace"
+        );
 
-				AutoFormattingOnReturn = preferences.Wrap<bool> (
-					new OptionKey (FormattingOptions.AutoFormattingOnReturn, language),
-					language + ".AutoFormattingOnReturn"
-				);
+        AutoFormattingOnReturn = preferences.Wrap<bool> (
+          new OptionKey (FormattingOptions.AutoFormattingOnReturn, language),
+          language + ".AutoFormattingOnReturn"
+        );
 
-				AutoFormattingOnSemicolon = preferences.Wrap<bool> (
-					new OptionKey (FeatureOnOffOptions.AutoFormattingOnSemicolon, language),
-					language + ".AutoFormattingOnSemicolon"
-				);
-				AutoFormattingOnTyping = preferences.Wrap<bool> (
-					new OptionKey (FeatureOnOffOptions.AutoFormattingOnTyping, language),
-					language + ".AutoFormattingOnTyping"
-				);
+        AutoFormattingOnSemicolon = preferences.Wrap<bool> (
+          new OptionKey (FeatureOnOffOptions.AutoFormattingOnSemicolon, language),
+          language + ".AutoFormattingOnSemicolon"
+        );
+        AutoFormattingOnTyping = preferences.Wrap<bool> (
+          new OptionKey (FeatureOnOffOptions.AutoFormattingOnTyping, language),
+          language + ".AutoFormattingOnTyping"
+        );
 
-				FormatOnPaste = preferences.Wrap<bool> (
-					new OptionKey (FeatureOnOffOptions.FormatOnPaste, language),
-					language + ".FormatOnPaste"
-				);
+        FormatOnPaste = preferences.Wrap<bool> (
+          new OptionKey (FeatureOnOffOptions.FormatOnPaste, language),
+          language + ".FormatOnPaste"
+        );
 
-				PlaceSystemNamespaceFirst = preferences.Wrap<bool> (
-					new OptionKey (Microsoft.CodeAnalysis.Editing.GenerationOptions.PlaceSystemNamespaceFirst, language),
-					language + ".PlaceSystemNamespaceFirst"
-				);
+        PlaceSystemNamespaceFirst = preferences.Wrap<bool> (
+          new OptionKey (Microsoft.CodeAnalysis.Editing.GenerationOptions.PlaceSystemNamespaceFirst, language),
+          language + ".PlaceSystemNamespaceFirst"
+        );
 
-				SeparateImportDirectiveGroups = preferences.Wrap<bool> (
-					new OptionKey (Microsoft.CodeAnalysis.Editing.GenerationOptions.SeparateImportDirectiveGroups, language),
-					language + ".SeparateImportDirectiveGroups"
-				);
+        SeparateImportDirectiveGroups = preferences.Wrap<bool> (
+          new OptionKey (Microsoft.CodeAnalysis.Editing.GenerationOptions.SeparateImportDirectiveGroups, language),
+          language + ".SeparateImportDirectiveGroups"
+        );
 
-				ShowCompletionItemFilters = preferences.Wrap<bool> (
-					new OptionKey (CompletionOptions.ShowCompletionItemFilters, language),
-					language + ".ShowCompletionItemFilters"
-				);
+        ShowCompletionItemFilters = preferences.Wrap<bool> (
+          new OptionKey (CompletionOptions.ShowCompletionItemFilters, language),
+          language + ".ShowCompletionItemFilters"
+        );
 
-				ShowItemsFromUnimportedNamespaces = preferences.Wrap<bool?> (
-					new OptionKey (CompletionOptions.ShowItemsFromUnimportedNamespaces, language),
-					IdeApp.Preferences.AddImportedItemsToCompletionList.Value,
-					language + ".ShowItemsFromUnimportedNamespaces"
-				);
+        ShowItemsFromUnimportedNamespaces = preferences.Wrap<bool?> (
+          new OptionKey (CompletionOptions.ShowItemsFromUnimportedNamespaces, language),
+          IdeApp.Preferences.AddImportedItemsToCompletionList.Value,
+          language + ".ShowItemsFromUnimportedNamespaces"
+        );
 
-				SuggestForTypesInNuGetPackages = preferences.Wrap (
-					new OptionKey (Microsoft.CodeAnalysis.SymbolSearch.SymbolSearchOptions.SuggestForTypesInNuGetPackages, language),
-					true
-				);
+        SuggestForTypesInNuGetPackages = preferences.Wrap (
+          new OptionKey (Microsoft.CodeAnalysis.SymbolSearch.SymbolSearchOptions.SuggestForTypesInNuGetPackages, language),
+          true
+        );
 
-				SolutionCrawlerClosedFileDiagnostic = new ClosedFileDiagnosticProperty (preferences.Wrap<bool?> (
-					new OptionKey (ServiceFeatureOnOffOptions.ClosedFileDiagnostic, language)
-				), language, roslynPreferences);
+        SolutionCrawlerClosedFileDiagnostic = new ClosedFileDiagnosticProperty (preferences.Wrap<bool?> (
+          new OptionKey (ServiceFeatureOnOffOptions.ClosedFileDiagnostic, language)
+        ), language, roslynPreferences);
 
-				TriggerOnDeletion = preferences.Wrap<bool?> (
-					new OptionKey (CompletionOptions.TriggerOnDeletion, language),
-					language + ".TriggerOnDeletion"
-				);
+        TriggerOnDeletion = preferences.Wrap<bool?> (
+          new OptionKey (CompletionOptions.TriggerOnDeletion, language),
+          language + ".TriggerOnDeletion"
+        );
 
-				triggerOnTypingLetters = new Lazy<ConfigurationProperty<bool>> (() => preferences.Wrap<bool> (
-					new OptionKey (CompletionOptions.TriggerOnTypingLetters, language),
-					MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableAutoCodeCompletion,
-					language + ".TriggerOnTypingLetters"
-				));
-			}
+        triggerOnTypingLetters = new Lazy<ConfigurationProperty<bool>> (() => preferences.Wrap<bool> (
+          new OptionKey (CompletionOptions.TriggerOnTypingLetters, language),
+          MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableAutoCodeCompletion,
+          language + ".TriggerOnTypingLetters"
+        ));
+      }
 
-			class ClosedFileDiagnosticProperty : ConfigurationProperty<bool>
-			{
-				readonly ConfigurationProperty<bool?> underlying;
-				readonly RoslynPreferences roslynPreferences;
-				readonly string language;
+      class ClosedFileDiagnosticProperty : ConfigurationProperty<bool>
+      {
+        readonly ConfigurationProperty<bool?> underlying;
+        readonly RoslynPreferences roslynPreferences;
+        readonly string language;
 
-				public ClosedFileDiagnosticProperty (ConfigurationProperty<bool?> underlying, string language, RoslynPreferences roslynPreferences)
-				{
-					this.underlying = underlying;
-					underlying.Changed += (sender, args) => {
-						bool? newValue = underlying.Value;
-						if (newValue.HasValue)
-							OnSetValue (newValue.Value);
-					};
-					this.language = language;
-					this.roslynPreferences = roslynPreferences;
-				}
+        public ClosedFileDiagnosticProperty (ConfigurationProperty<bool?> underlying, string language, RoslynPreferences roslynPreferences)
+        {
+          this.underlying = underlying;
+          underlying.Changed += (sender, args) => {
+            bool? newValue = underlying.Value;
+            if (newValue.HasValue)
+              OnSetValue (newValue.Value);
+          };
+          this.language = language;
+          this.roslynPreferences = roslynPreferences;
+        }
 
-				protected override bool OnGetValue () => underlying.Value ?? language != LanguageNames.CSharp;
+        protected override bool OnGetValue () => underlying.Value ?? language != LanguageNames.CSharp;
 
-				protected override bool OnSetValue (bool value)
-				{
-					underlying.Value = value;
-					roslynPreferences.FullSolutionAnalysisRuntimeEnabled |= value;
-					roslynPreferences.FullSolutionAnalysisRuntimeEnabledChanged?.Invoke (this, EventArgs.Empty);
-					return true;
-				}
-			}
-		}
-	}
+        protected override bool OnSetValue (bool value)
+        {
+          underlying.Value = value;
+          roslynPreferences.FullSolutionAnalysisRuntimeEnabled |= value;
+          roslynPreferences.FullSolutionAnalysisRuntimeEnabledChanged?.Invoke (this, EventArgs.Empty);
+          return true;
+        }
+      }
+    }
+  }
 }

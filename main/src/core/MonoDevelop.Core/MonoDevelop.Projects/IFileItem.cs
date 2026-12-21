@@ -29,8 +29,8 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public interface IFileItem
-	{
-		FilePath FileName { get; }
-	}
+  public interface IFileItem
+  {
+    FilePath FileName { get; }
+  }
 }

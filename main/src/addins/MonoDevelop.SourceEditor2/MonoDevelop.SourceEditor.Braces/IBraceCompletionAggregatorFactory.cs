@@ -11,18 +11,18 @@ using System;
 using System.Collections.Generic;
 namespace MonoDevelop.SourceEditor.Braces
 {
-	internal interface IBraceCompletionAggregatorFactory
-	{
-		/// <summary>
-		/// Creates a brace completion aggregator to simplify
-		/// creating a session that best matches the buffer 
-		/// content type.
-		/// </summary>
-		IBraceCompletionAggregator CreateAggregator ();
+  internal interface IBraceCompletionAggregatorFactory
+  {
+    /// <summary>
+    /// Creates a brace completion aggregator to simplify
+    /// creating a session that best matches the buffer 
+    /// content type.
+    /// </summary>
+    IBraceCompletionAggregator CreateAggregator ();
 
-		/// <summary>
-		/// Gives an IEnumerable of all content types with providers.
-		/// </summary>
-		IEnumerable<string> ContentTypes { get; }
-	}
+    /// <summary>
+    /// Gives an IEnumerable of all content types with providers.
+    /// </summary>
+    IEnumerable<string> ContentTypes { get; }
+  }
 }

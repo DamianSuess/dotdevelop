@@ -48,24 +48,24 @@ using MonoDevelop.CSharp.Formatting;
 
 namespace MonoDevelop.CSharpBinding
 {
-	[TestFixture]
-	public class CSharpDocumentOptionsProviderTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharpWithReferences;
+  [TestFixture]
+  public class CSharpDocumentOptionsProviderTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharpWithReferences;
 
-		[Test]
-		public async Task TestIssue5925 ()
-		{
-			using (var testCase = await SetupTestCase ("", 0)) {
+    [Test]
+    public async Task TestIssue5925 ()
+    {
+      using (var testCase = await SetupTestCase ("", 0)) {
 
-				var doc = testCase.Document;
-				var policy = new CSharpFormattingPolicy ();
-				policy.SpaceAfterMethodCallName = true;
-				((Project)doc.Owner).Policies.Set (policy, "text/x-csharp");
-				var option = await doc.DocumentContext.AnalysisDocument.GetOptionsAsync ();
-				var spaceAfterMethodCall = option.GetOption (Microsoft.CodeAnalysis.CSharp.Formatting.CSharpFormattingOptions.SpaceAfterMethodCallName);
-				Assert.IsTrue (spaceAfterMethodCall);
-			}
-		}
-	}
+        var doc = testCase.Document;
+        var policy = new CSharpFormattingPolicy ();
+        policy.SpaceAfterMethodCallName = true;
+        ((Project)doc.Owner).Policies.Set (policy, "text/x-csharp");
+        var option = await doc.DocumentContext.AnalysisDocument.GetOptionsAsync ();
+        var spaceAfterMethodCall = option.GetOption (Microsoft.CodeAnalysis.CSharp.Formatting.CSharpFormattingOptions.SpaceAfterMethodCallName);
+        Assert.IsTrue (spaceAfterMethodCall);
+      }
+    }
+  }
 }

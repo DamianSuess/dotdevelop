@@ -37,53 +37,53 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public class NamespaceNodeBuilder: TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(NamespaceData); }
-		}
-		
-//		ClassInformationEventHandler changeClassInformationHandler;
-		
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/Namespace"; }
-		}
-		
-		protected override void Initialize ()
-		{
-/*			changeClassInformationHandler = (ClassInformationEventHandler) DispatchService.GuiDispatch (new ClassInformationEventHandler (OnClassInformationChanged));
-			IdeApp.Workspace.ParserDatabase.ClassInformationChanged += changeClassInformationHandler;*/
-		}
-		
-		public override void Dispose ()
-		{
-//			IdeApp.Workspace.ParserDatabase.ClassInformationChanged -= changeClassInformationHandler;
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return thisNode.Options ["NestedNamespaces"] ? ((NamespaceData)dataObject).Name : ((NamespaceData)dataObject).FullName;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			NamespaceData nsData = dataObject as NamespaceData;
-			nodeInfo.Label = treeBuilder.Options ["NestedNamespaces"] ? nsData.Name : nsData.FullName;
-			nodeInfo.Icon = Context.GetIcon (Stock.NameSpace);
-		}
+  public class NamespaceNodeBuilder: TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(NamespaceData); }
+    }
+    
+//    ClassInformationEventHandler changeClassInformationHandler;
+    
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/Namespace"; }
+    }
+    
+    protected override void Initialize ()
+    {
+/*      changeClassInformationHandler = (ClassInformationEventHandler) DispatchService.GuiDispatch (new ClassInformationEventHandler (OnClassInformationChanged));
+      IdeApp.Workspace.ParserDatabase.ClassInformationChanged += changeClassInformationHandler;*/
+    }
+    
+    public override void Dispose ()
+    {
+//      IdeApp.Workspace.ParserDatabase.ClassInformationChanged -= changeClassInformationHandler;
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return thisNode.Options ["NestedNamespaces"] ? ((NamespaceData)dataObject).Name : ((NamespaceData)dataObject).FullName;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      NamespaceData nsData = dataObject as NamespaceData;
+      nodeInfo.Label = treeBuilder.Options ["NestedNamespaces"] ? nsData.Name : nsData.FullName;
+      nodeInfo.Icon = Context.GetIcon (Stock.NameSpace);
+    }
 
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			NamespaceData nsData = dataObject as NamespaceData;
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      NamespaceData nsData = dataObject as NamespaceData;
 
-			nsData.AddProjectContent (builder);
-			
-			
-		}
+      nsData.AddProjectContent (builder);
+      
+      
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
-	}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
+  }
 }

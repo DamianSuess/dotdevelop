@@ -35,70 +35,70 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class FileViewer
-	{
-		DocumentControllerDescription binding;
-		DesktopApplication app;
-		
-		internal FileViewer (DesktopApplication app)
-		{
-			this.app = app;
-		}
-		
-		internal FileViewer (DocumentControllerDescription binding)
-		{
-			this.binding = binding;
-		}
-		
-		public string Title {
-			get { return binding != null ? binding.Name : app.DisplayName; }
-		}
-		
-		public bool IsExternal {
-			get { return binding == null; }
-		}
-		
-		public bool CanUseAsDefault {
-			get {
-				if (binding != null)
-					return binding.CanUseAsDefault;
-				else
-					return app.IsDefault;
-			}
-		}
-		
-		public override bool Equals (object ob)
-		{
-			FileViewer fv = ob as FileViewer;
-			if (fv == null)
-				return false;
-			if (binding != null)
-				return binding.Equals (fv.binding);
-			else
-				return app.Equals (fv.app);
-		}
-		
-		public override int GetHashCode ()
-		{
-			if (binding != null)
-				return binding.GetHashCode ();
-			else
-				return app.GetHashCode ();
-		}
-		
-		public Task<Document> OpenFile (string filePath)
-		{
-			return OpenFile (filePath, null);
-		}
-		
-		public Task<Document> OpenFile (string filePath, Encoding encoding)
-		{
-			if (binding != null)
-				return IdeApp.Workbench.OpenDocument (filePath, null, -1, -1, OpenDocumentOptions.Default & ~OpenDocumentOptions.TryToReuseViewer, encoding, binding);
-			else {
-				app.Launch (filePath);
-				return Task.FromResult<Document> (null);
-			}
-		}
-	}
+  public class FileViewer
+  {
+    DocumentControllerDescription binding;
+    DesktopApplication app;
+    
+    internal FileViewer (DesktopApplication app)
+    {
+      this.app = app;
+    }
+    
+    internal FileViewer (DocumentControllerDescription binding)
+    {
+      this.binding = binding;
+    }
+    
+    public string Title {
+      get { return binding != null ? binding.Name : app.DisplayName; }
+    }
+    
+    public bool IsExternal {
+      get { return binding == null; }
+    }
+    
+    public bool CanUseAsDefault {
+      get {
+        if (binding != null)
+          return binding.CanUseAsDefault;
+        else
+          return app.IsDefault;
+      }
+    }
+    
+    public override bool Equals (object ob)
+    {
+      FileViewer fv = ob as FileViewer;
+      if (fv == null)
+        return false;
+      if (binding != null)
+        return binding.Equals (fv.binding);
+      else
+        return app.Equals (fv.app);
+    }
+    
+    public override int GetHashCode ()
+    {
+      if (binding != null)
+        return binding.GetHashCode ();
+      else
+        return app.GetHashCode ();
+    }
+    
+    public Task<Document> OpenFile (string filePath)
+    {
+      return OpenFile (filePath, null);
+    }
+    
+    public Task<Document> OpenFile (string filePath, Encoding encoding)
+    {
+      if (binding != null)
+        return IdeApp.Workbench.OpenDocument (filePath, null, -1, -1, OpenDocumentOptions.Default & ~OpenDocumentOptions.TryToReuseViewer, encoding, binding);
+      else {
+        app.Launch (filePath);
+        return Task.FromResult<Document> (null);
+      }
+    }
+  }
 }

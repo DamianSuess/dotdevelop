@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class MergeNestedIfTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestOuterIf ()
-		{
-			Test<MergeNestedIfAction> (@"
+  [TestFixture]
+  public class MergeNestedIfTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestOuterIf ()
+    {
+      Test<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -54,12 +54,12 @@ class TestClass
 			return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestOuterIfWithBlock ()
-		{
-			Test<MergeNestedIfAction> (@"
+    [Test]
+    public void TestOuterIfWithBlock ()
+    {
+      Test<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -82,12 +82,12 @@ class TestClass
 			return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInnerIf ()
-		{
-			Test<MergeNestedIfAction> (@"
+    [Test]
+    public void TestInnerIf ()
+    {
+      Test<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -105,12 +105,12 @@ class TestClass
 			return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInnerIfWithBlock ()
-		{
-			Test<MergeNestedIfAction> (@"
+    [Test]
+    public void TestInnerIfWithBlock ()
+    {
+      Test<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -133,12 +133,12 @@ class TestClass
 			return 1;
 	}
 }");
-		}
-		
-		[Test]
-		public void TestOuterIfElse ()
-		{
-			TestWrongContext<MergeNestedIfAction> (@"
+    }
+    
+    [Test]
+    public void TestOuterIfElse ()
+    {
+      TestWrongContext<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -150,7 +150,7 @@ class TestClass
 			return 0;
 	}
 }");
-			TestWrongContext<MergeNestedIfAction> (@"
+      TestWrongContext<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -162,12 +162,12 @@ class TestClass
 			return 0;
 	}
 }");
-		}
-		
-		[Test]
-		public void TestInnerIfElse ()
-		{
-			TestWrongContext<MergeNestedIfAction> (@"
+    }
+    
+    [Test]
+    public void TestInnerIfElse ()
+    {
+      TestWrongContext<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -179,7 +179,7 @@ class TestClass
 				return 0;
 	}
 }");
-			TestWrongContext<MergeNestedIfAction> (@"
+      TestWrongContext<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -192,12 +192,12 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void TestMultipleTrueStatements ()
-		{
-			TestWrongContext<MergeNestedIfAction> (@"
+    }
+    
+    [Test]
+    public void TestMultipleTrueStatements ()
+    {
+      TestWrongContext<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -209,7 +209,7 @@ class TestClass
 		}
 	}
 }");
-			TestWrongContext<MergeNestedIfAction> (@"
+      TestWrongContext<MergeNestedIfAction> (@"
 class TestClass
 {
 	int TestMethod (int a)
@@ -221,6 +221,6 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

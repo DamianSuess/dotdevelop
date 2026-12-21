@@ -39,180 +39,180 @@ using Microsoft.VisualStudio.Text;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	class OpenFileProvider : FileProvider
-	{
-		readonly ITextBuffer textBuffer;
-		ITextEdit textEdit;
+  class OpenFileProvider : FileProvider
+  {
+    readonly ITextBuffer textBuffer;
+    ITextEdit textEdit;
 
-		public OpenFileProvider (ITextBuffer textBuffer, Project project, string fileName) : this(textBuffer, project, fileName, - 1, -1)
-		{
-		}
+    public OpenFileProvider (ITextBuffer textBuffer, Project project, string fileName) : this(textBuffer, project, fileName, - 1, -1)
+    {
+    }
 
-		public OpenFileProvider (ITextBuffer textBuffer, Project project, string fileName, int selectionStartPostion, int selectionEndPosition) : base (fileName, project, selectionStartPostion, selectionEndPosition)
-		{
-			this.textBuffer = textBuffer;
-		}
+    public OpenFileProvider (ITextBuffer textBuffer, Project project, string fileName, int selectionStartPostion, int selectionEndPosition) : base (fileName, project, selectionStartPostion, selectionEndPosition)
+    {
+      this.textBuffer = textBuffer;
+    }
 
-		public override TextReader ReadString (bool readBinaryFiles)
-		{
-			return new Microsoft.VisualStudio.Platform.NewTextSnapshotToTextReader (textBuffer.CurrentSnapshot);
-		}
+    public override TextReader ReadString (bool readBinaryFiles)
+    {
+      return new Microsoft.VisualStudio.Platform.NewTextSnapshotToTextReader (textBuffer.CurrentSnapshot);
+    }
 
-		public override void BeginReplace (string content, Encoding encoding)
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				textEdit = textBuffer.CreateEdit ();
-			});
-		}
+    public override void BeginReplace (string content, Encoding encoding)
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        textEdit = textBuffer.CreateEdit ();
+      });
+    }
 
-		public override void Replace (int offset, int offsetWithoutDelta, int length, string replacement)
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				textEdit.Replace (offsetWithoutDelta, length, replacement);
-			});
-		}
+    public override void Replace (int offset, int offsetWithoutDelta, int length, string replacement)
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        textEdit.Replace (offsetWithoutDelta, length, replacement);
+      });
+    }
 
-		public override void EndReplace ()
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				textEdit.Apply ();
-				textEdit = null;
-			});
-		}
-	}
+    public override void EndReplace ()
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        textEdit.Apply ();
+        textEdit = null;
+      });
+    }
+  }
 
-	public class FileProvider
-	{
-		public string FileName {
-			get;
-			set;
-		}
-		
-		public Project Project {
-			get;
-			set;
-		}
+  public class FileProvider
+  {
+    public string FileName {
+      get;
+      set;
+    }
+    
+    public Project Project {
+      get;
+      set;
+    }
 
-		public int SelectionStartPosition
-		{
-			get;
-			set;
-		}
+    public int SelectionStartPosition
+    {
+      get;
+      set;
+    }
 
-		public int SelectionEndPosition
-		{
-			get;
-			set;
-		}
+    public int SelectionEndPosition
+    {
+      get;
+      set;
+    }
 
-		public Encoding CurrentEncoding { get; private set; }
+    public Encoding CurrentEncoding { get; private set; }
 
-		public FileProvider(string fileName) : this(fileName, null)
-		{
-		}
+    public FileProvider(string fileName) : this(fileName, null)
+    {
+    }
 
-		public FileProvider(string fileName, Project project) : this(fileName, project, -1, -1)
-		{
-		}
+    public FileProvider(string fileName, Project project) : this(fileName, project, -1, -1)
+    {
+    }
 
-		public FileProvider(string fileName, Project project, int selectionStartPostion, int selectionEndPosition)
-		{
-			FileName = fileName;
-			Project = project;
-			SelectionStartPosition = selectionStartPostion;
-			SelectionEndPosition = selectionEndPosition;
-		}
-		
-		public TextReader ReadString ()
-		{
-			return ReadString (false);
-		}
+    public FileProvider(string fileName, Project project, int selectionStartPostion, int selectionEndPosition)
+    {
+      FileName = fileName;
+      Project = project;
+      SelectionStartPosition = selectionStartPostion;
+      SelectionEndPosition = selectionEndPosition;
+    }
+    
+    public TextReader ReadString ()
+    {
+      return ReadString (false);
+    }
 
-		public virtual TextReader ReadString (bool readBinaryFiles)
-		{
-			if (buffer != null) {
-				return new StringReader (buffer.ToString ());
-			} else {
-				var doc = SearchDocument ();
-				var tb = doc?.GetContent<ITextBuffer> ();
-				if (tb != null) {
-					return new Microsoft.VisualStudio.Platform.NewTextSnapshotToTextReader (tb.CurrentSnapshot);
-				} else {
-					return GetReaderForFileName (readBinaryFiles);
-				}
-			}
-		}
+    public virtual TextReader ReadString (bool readBinaryFiles)
+    {
+      if (buffer != null) {
+        return new StringReader (buffer.ToString ());
+      } else {
+        var doc = SearchDocument ();
+        var tb = doc?.GetContent<ITextBuffer> ();
+        if (tb != null) {
+          return new Microsoft.VisualStudio.Platform.NewTextSnapshotToTextReader (tb.CurrentSnapshot);
+        } else {
+          return GetReaderForFileName (readBinaryFiles);
+        }
+      }
+    }
 
-		internal TextReader GetReaderForFileName (bool readBinaryFiles = false)
-		{
-			try {
-				if (!File.Exists (FileName))
-					return null;
-				if (!readBinaryFiles && TextFileUtility.IsBinary (FileName))
-					return null;
-				var sr =  TextFileUtility.OpenStream (FileName);
-				CurrentEncoding = sr.CurrentEncoding;
-				return sr;
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while opening " + FileName, e);
-				return null;
-			}
-		}
+    internal TextReader GetReaderForFileName (bool readBinaryFiles = false)
+    {
+      try {
+        if (!File.Exists (FileName))
+          return null;
+        if (!readBinaryFiles && TextFileUtility.IsBinary (FileName))
+          return null;
+        var sr =  TextFileUtility.OpenStream (FileName);
+        CurrentEncoding = sr.CurrentEncoding;
+        return sr;
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while opening " + FileName, e);
+        return null;
+      }
+    }
 
-		Document SearchDocument ()
-		{
-			string fullPath = Path.GetFullPath (FileName);
-			return IdeServices.DocumentManager.Documents.FirstOrDefault (d => !string.IsNullOrEmpty (d.FileName) && Path.GetFullPath (d.FileName) == fullPath);
-		}
+    Document SearchDocument ()
+    {
+      string fullPath = Path.GetFullPath (FileName);
+      return IdeServices.DocumentManager.Documents.FirstOrDefault (d => !string.IsNullOrEmpty (d.FileName) && Path.GetFullPath (d.FileName) == fullPath);
+    }
 
-		ITextBuffer textBuffer;
-		StringBuilder buffer = null;
-		bool somethingReplaced;
-		ITextEdit textEdit;
-		Encoding encoding;
+    ITextBuffer textBuffer;
+    StringBuilder buffer = null;
+    bool somethingReplaced;
+    ITextEdit textEdit;
+    Encoding encoding;
 
-		public virtual void BeginReplace (string content, Encoding encoding)
-		{
-			somethingReplaced = false;
-			buffer = new StringBuilder (content);
-			textBuffer = SearchDocument ()?.GetContent<ITextBuffer> ();
-			this.encoding = encoding; 
-			if (textBuffer != null) {
-				Gtk.Application.Invoke ((o, args) => {
-					textEdit = textBuffer.CreateEdit ();
-				});
-				return;
-			}
-		}
-		
-		public virtual void Replace (int offset, int offsetWithoutDelta, int length, string replacement)
-		{
-			somethingReplaced = true;
-			buffer.Remove (offset, length);
-			buffer.Insert (offset, replacement);
-			if (textBuffer != null) {
-				Gtk.Application.Invoke ((o, args) => {
-					textEdit.Replace (offsetWithoutDelta, length, replacement);
-				});
-				return;
-			}
-		}
-		
-		public virtual void EndReplace ()
-		{
-			if (textBuffer != null) {
-				Gtk.Application.Invoke ((o, args) => {
-					textEdit.Apply ();
-					textEdit = null;
-				});
-				return;
-			}
-			if (buffer != null && somethingReplaced) {
-				object attributes = IdeServices.DesktopService.GetFileAttributes (FileName);
-				TextFileUtility.WriteText (FileName, buffer.ToString (), encoding ?? Encoding.UTF8);
-				IdeServices.DesktopService.SetFileAttributes (FileName, attributes);
-			}
-			buffer = null;
-		}
-	}
+    public virtual void BeginReplace (string content, Encoding encoding)
+    {
+      somethingReplaced = false;
+      buffer = new StringBuilder (content);
+      textBuffer = SearchDocument ()?.GetContent<ITextBuffer> ();
+      this.encoding = encoding; 
+      if (textBuffer != null) {
+        Gtk.Application.Invoke ((o, args) => {
+          textEdit = textBuffer.CreateEdit ();
+        });
+        return;
+      }
+    }
+    
+    public virtual void Replace (int offset, int offsetWithoutDelta, int length, string replacement)
+    {
+      somethingReplaced = true;
+      buffer.Remove (offset, length);
+      buffer.Insert (offset, replacement);
+      if (textBuffer != null) {
+        Gtk.Application.Invoke ((o, args) => {
+          textEdit.Replace (offsetWithoutDelta, length, replacement);
+        });
+        return;
+      }
+    }
+    
+    public virtual void EndReplace ()
+    {
+      if (textBuffer != null) {
+        Gtk.Application.Invoke ((o, args) => {
+          textEdit.Apply ();
+          textEdit = null;
+        });
+        return;
+      }
+      if (buffer != null && somethingReplaced) {
+        object attributes = IdeServices.DesktopService.GetFileAttributes (FileName);
+        TextFileUtility.WriteText (FileName, buffer.ToString (), encoding ?? Encoding.UTF8);
+        IdeServices.DesktopService.SetFileAttributes (FileName, attributes);
+      }
+      buffer = null;
+    }
+  }
 }

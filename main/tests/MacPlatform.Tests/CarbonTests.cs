@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace MacPlatform.Tests
 {
-	public class CarbonTests
-	{
-		[Test]
-		public void TestGestalt ()
-		{
-			int majorVersion = Carbon.Gestalt ("sys1");
-			Assert.AreEqual (majorVersion, 10, "Something is wrong\t");
-		}
-	}
+  public class CarbonTests
+  {
+    [Test]
+    public void TestGestalt ()
+    {
+      int majorVersion = Carbon.Gestalt ("sys1");
+      Assert.AreEqual (majorVersion, 10, "Something is wrong\t");
+    }
+  }
 }

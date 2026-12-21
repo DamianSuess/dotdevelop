@@ -34,73 +34,73 @@ using UI = Gtk.Builder.ObjectAttribute;
 
 namespace Mono.Addins.GuiGtk3
 {
-	class ErrorDialog : Dialog
-	{
-		//From UI File
-		[UI] Button okButton;
-		[UI] Expander expander;
-		[UI] Label descriptionLabel;
-		[UI] TextView detailsTextView;
+  class ErrorDialog : Dialog
+  {
+    //From UI File
+    [UI] Button okButton;
+    [UI] Expander expander;
+    [UI] Label descriptionLabel;
+    [UI] TextView detailsTextView;
 
-		TextTag tagNoWrap;
-		TextTag tagWrap;
-		
-		public ErrorDialog (Builder builder, IntPtr handle): base (handle)
-		{
-			builder.Autoconnect (this);
-			okButton.Clicked += new EventHandler (OnClose);
-			expander.Activated += new EventHandler (OnExpanded);
-			
-			tagNoWrap = new TextTag ("nowrap");
-			tagNoWrap.WrapMode = WrapMode.None;
-			detailsTextView.Buffer.TagTable.Add (tagNoWrap);
-			
-			tagWrap = new TextTag ("wrap");
-			tagWrap.WrapMode = WrapMode.Word;
-			detailsTextView.Buffer.TagTable.Add (tagWrap);
-			
-			ContentArea.ShowAll ();
-			ActionArea.ShowAll ();
-			expander.Visible = false;
-		}
-		
-		public string Message {
-			get { return descriptionLabel.Text; }
-			set {
-				string message = value;
-				while (message.EndsWith ("\r") || message.EndsWith ("\n"))
-					message = message.Substring (0, message.Length - 1);
-				if (!message.EndsWith (".")) message += ".";
-				descriptionLabel.Text = message;
-			}
-		}
-		
-		public void AddDetails (string text, bool wrapped)
-		{
-			TextIter it = detailsTextView.Buffer.EndIter;
-			if (wrapped)
-				detailsTextView.Buffer.InsertWithTags (ref it, text, tagWrap);
-			else
-				detailsTextView.Buffer.InsertWithTags (ref it, text, tagNoWrap);
-			expander.Visible = true;
-		}
-		
-		void OnClose (object sender, EventArgs args)
-		{
-			Destroy ();
-		}
-		
-		void OnExpanded (object sender, EventArgs args)
-		{
-			GLib.Timeout.Add (100, new GLib.TimeoutHandler (UpdateSize));
-		}
-		
-		bool UpdateSize ()
-		{
-			int w, h;
-			GetSize (out w, out h);
-			Resize (w, 1);
-			return false;
-		}
-	}
+    TextTag tagNoWrap;
+    TextTag tagWrap;
+    
+    public ErrorDialog (Builder builder, IntPtr handle): base (handle)
+    {
+      builder.Autoconnect (this);
+      okButton.Clicked += new EventHandler (OnClose);
+      expander.Activated += new EventHandler (OnExpanded);
+      
+      tagNoWrap = new TextTag ("nowrap");
+      tagNoWrap.WrapMode = WrapMode.None;
+      detailsTextView.Buffer.TagTable.Add (tagNoWrap);
+      
+      tagWrap = new TextTag ("wrap");
+      tagWrap.WrapMode = WrapMode.Word;
+      detailsTextView.Buffer.TagTable.Add (tagWrap);
+      
+      ContentArea.ShowAll ();
+      ActionArea.ShowAll ();
+      expander.Visible = false;
+    }
+    
+    public string Message {
+      get { return descriptionLabel.Text; }
+      set {
+        string message = value;
+        while (message.EndsWith ("\r") || message.EndsWith ("\n"))
+          message = message.Substring (0, message.Length - 1);
+        if (!message.EndsWith (".")) message += ".";
+        descriptionLabel.Text = message;
+      }
+    }
+    
+    public void AddDetails (string text, bool wrapped)
+    {
+      TextIter it = detailsTextView.Buffer.EndIter;
+      if (wrapped)
+        detailsTextView.Buffer.InsertWithTags (ref it, text, tagWrap);
+      else
+        detailsTextView.Buffer.InsertWithTags (ref it, text, tagNoWrap);
+      expander.Visible = true;
+    }
+    
+    void OnClose (object sender, EventArgs args)
+    {
+      Destroy ();
+    }
+    
+    void OnExpanded (object sender, EventArgs args)
+    {
+      GLib.Timeout.Add (100, new GLib.TimeoutHandler (UpdateSize));
+    }
+    
+    bool UpdateSize ()
+    {
+      int w, h;
+      GetSize (out w, out h);
+      Resize (w, 1);
+      return false;
+    }
+  }
 }

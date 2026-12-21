@@ -31,13 +31,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class StaticConstructorParameterIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<StaticConstructorParameterIssue>(@"
+  [TestFixture]
+  public class StaticConstructorParameterIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<StaticConstructorParameterIssue>(@"
 class Foo
 {
 	static Foo (int bar)
@@ -52,12 +52,12 @@ class Foo
 	}
 }
 ", expectErrors: true);
-		}
+    }
 
-		[Test]
-		public void TestNoIssue()
-		{
-			TestWrongContext<StaticConstructorParameterIssue>(@"
+    [Test]
+    public void TestNoIssue()
+    {
+      TestWrongContext<StaticConstructorParameterIssue>(@"
 class Foo
 {
 	static Foo ()
@@ -65,8 +65,8 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

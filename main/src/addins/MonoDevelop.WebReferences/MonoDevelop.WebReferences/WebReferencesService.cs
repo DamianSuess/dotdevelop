@@ -33,61 +33,61 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.WebReferences
 {
-	public static class WebReferencesService
-	{
-		public static WebServiceEngineWS WsEngine = new WebServiceEngineWS ();
-		public static WebServiceEngineWCF WcfEngine = new WebServiceEngineWCF ();
+  public static class WebReferencesService
+  {
+    public static WebServiceEngineWS WsEngine = new WebServiceEngineWS ();
+    public static WebServiceEngineWCF WcfEngine = new WebServiceEngineWCF ();
 
-		public static IEnumerable<WebReferenceItem> GetWebReferenceItemsWS (DotNetProject project)
-		{
-			var ext = project.GetService<WebReferencesProjectExtension> ();
-			return ext.GetWebReferenceItemsWS ();
-		}
+    public static IEnumerable<WebReferenceItem> GetWebReferenceItemsWS (DotNetProject project)
+    {
+      var ext = project.GetService<WebReferencesProjectExtension> ();
+      return ext.GetWebReferenceItemsWS ();
+    }
 
-		public static IEnumerable<WebReferenceItem> GetWebReferenceItemsWCF (DotNetProject project)
-		{
-			var ext = project.GetService<WebReferencesProjectExtension> ();
-			return ext.GetWebReferenceItemsWCF ();
-		}
+    public static IEnumerable<WebReferenceItem> GetWebReferenceItemsWCF (DotNetProject project)
+    {
+      var ext = project.GetService<WebReferencesProjectExtension> ();
+      return ext.GetWebReferenceItemsWCF ();
+    }
 
-		public static IEnumerable<WebReferenceItem> GetWebReferenceItems (DotNetProject project)
-		{
-			foreach (WebReferenceItem item in GetWebReferenceItemsWCF (project))
-				yield return item;
-			foreach (WebReferenceItem item in GetWebReferenceItemsWS (project))
-				yield return item;
-		}
-		
-		public static void NotifyWebReferencesChanged (DotNetProject project)
-		{
-			// This is called from a background thread when webreferences are being
-			// updated asynchronously, so lets keep things simple for the users of
-			// this event and just ensure we proxy it to the main thread.
-			if (Runtime.IsMainThread) {
-				if (WebReferencesChanged != null)
-					WebReferencesChanged (null, new WebReferencesChangedEventArgs (project));
-			} else {
-				Runtime.RunInMainThread (() => {
-					if (WebReferencesChanged != null)
-						WebReferencesChanged (null, new WebReferencesChangedEventArgs (project));
-				});
-			}
-		}
-		
-		public static event EventHandler<WebReferencesChangedEventArgs> WebReferencesChanged;
-	}
-	
-	public class WebReferencesChangedEventArgs: EventArgs
-	{
-		readonly DotNetProject project;
-		
-		public WebReferencesChangedEventArgs (DotNetProject project)
-		{
-			this.project = project;
-		}
-		
-		public DotNetProject Project {
-			get { return project; }
-		}
-	}
+    public static IEnumerable<WebReferenceItem> GetWebReferenceItems (DotNetProject project)
+    {
+      foreach (WebReferenceItem item in GetWebReferenceItemsWCF (project))
+        yield return item;
+      foreach (WebReferenceItem item in GetWebReferenceItemsWS (project))
+        yield return item;
+    }
+    
+    public static void NotifyWebReferencesChanged (DotNetProject project)
+    {
+      // This is called from a background thread when webreferences are being
+      // updated asynchronously, so lets keep things simple for the users of
+      // this event and just ensure we proxy it to the main thread.
+      if (Runtime.IsMainThread) {
+        if (WebReferencesChanged != null)
+          WebReferencesChanged (null, new WebReferencesChangedEventArgs (project));
+      } else {
+        Runtime.RunInMainThread (() => {
+          if (WebReferencesChanged != null)
+            WebReferencesChanged (null, new WebReferencesChangedEventArgs (project));
+        });
+      }
+    }
+    
+    public static event EventHandler<WebReferencesChangedEventArgs> WebReferencesChanged;
+  }
+  
+  public class WebReferencesChangedEventArgs: EventArgs
+  {
+    readonly DotNetProject project;
+    
+    public WebReferencesChangedEventArgs (DotNetProject project)
+    {
+      this.project = project;
+    }
+    
+    public DotNetProject Project {
+      get { return project; }
+    }
+  }
 }

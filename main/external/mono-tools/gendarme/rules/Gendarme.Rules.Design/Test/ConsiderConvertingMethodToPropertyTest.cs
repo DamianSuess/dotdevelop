@@ -2,8 +2,8 @@
 // Unit tests for ConsiderConvertingMethodToPropertyRule
 //
 // Authors:
-//	Adrian Tsai <adrian_tsai@hotmail.com>
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Adrian Tsai <adrian_tsai@hotmail.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (c) 2007 Adrian Tsai
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -35,143 +35,143 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class ConsiderConvertingMethodToPropertyTest : MethodRuleTestFixture<ConsiderConvertingMethodToPropertyRule> {
+  [TestFixture]
+  public class ConsiderConvertingMethodToPropertyTest : MethodRuleTestFixture<ConsiderConvertingMethodToPropertyRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.GeneratedCodeMethod);
-			AssertRuleDoesNotApply <IEnumerable> ("GetEnumerator");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.GeneratedCodeMethod);
+      AssertRuleDoesNotApply <IEnumerable> ("GetEnumerator");
+    }
 
-		public class ShouldBeCaught {
-			int Foo;
-			bool Bar;
+    public class ShouldBeCaught {
+      int Foo;
+      bool Bar;
 
-			int GetFoo () { return Foo; }
-			bool IsBar () { return Bar; }
+      int GetFoo () { return Foo; }
+      bool IsBar () { return Bar; }
 
-			bool HasFoo () { return (0 != Foo); }
+      bool HasFoo () { return (0 != Foo); }
 
-			// note: won't be reported since it does not return void
-			int SetFoo (int value) { return (Foo = value); }
-			void SetBar (bool value) { Bar = value; }
-		}
+      // note: won't be reported since it does not return void
+      int SetFoo (int value) { return (Foo = value); }
+      void SetBar (bool value) { Bar = value; }
+    }
 
-		[Test]
-		public void TestShouldBeCaught ()
-		{
-			AssertRuleFailure<ShouldBeCaught> ("GetFoo");
-			AssertRuleFailure<ShouldBeCaught> ("IsBar");
-			AssertRuleFailure<ShouldBeCaught> ("HasFoo");
-			AssertRuleSuccess<ShouldBeCaught> ("SetFoo");
-			AssertRuleSuccess<ShouldBeCaught> ("SetBar");
-		}
+    [Test]
+    public void TestShouldBeCaught ()
+    {
+      AssertRuleFailure<ShouldBeCaught> ("GetFoo");
+      AssertRuleFailure<ShouldBeCaught> ("IsBar");
+      AssertRuleFailure<ShouldBeCaught> ("HasFoo");
+      AssertRuleSuccess<ShouldBeCaught> ("SetFoo");
+      AssertRuleSuccess<ShouldBeCaught> ("SetBar");
+    }
 
-		public class ShouldBeIgnored {
-			int getfoo;
-			int GetFoo {
-				get { return getfoo; }
-				set { getfoo = value; }
-			}
-			bool HasFoo {
-				get { return false; }
-			}
+    public class ShouldBeIgnored {
+      int getfoo;
+      int GetFoo {
+        get { return getfoo; }
+        set { getfoo = value; }
+      }
+      bool HasFoo {
+        get { return false; }
+      }
 
-			byte [] Baz;
+      byte [] Baz;
 
-			byte [] GetBaz () { return Baz; }
+      byte [] GetBaz () { return Baz; }
 
-			byte [] HasBaz () { return null; }
-		}
+      byte [] HasBaz () { return null; }
+    }
 
-		[Test]
-		public void TestShouldBeIgnored ()
-		{
-			AssertRuleDoesNotApply<ShouldBeIgnored> ("get_GetFoo");
-			AssertRuleDoesNotApply<ShouldBeIgnored> ("GetBaz");
-			AssertRuleDoesNotApply<ShouldBeIgnored> ("get_HasFoo");
-			AssertRuleDoesNotApply<ShouldBeIgnored> ("HasBaz");
-		}
+    [Test]
+    public void TestShouldBeIgnored ()
+    {
+      AssertRuleDoesNotApply<ShouldBeIgnored> ("get_GetFoo");
+      AssertRuleDoesNotApply<ShouldBeIgnored> ("GetBaz");
+      AssertRuleDoesNotApply<ShouldBeIgnored> ("get_HasFoo");
+      AssertRuleDoesNotApply<ShouldBeIgnored> ("HasBaz");
+    }
 
-		public class ShouldBeIgnoredMultipleValuesInSet {
-			long value;
+    public class ShouldBeIgnoredMultipleValuesInSet {
+      long value;
 
-			public long GetMyValue ()
-			{
-				return value;
-			}
+      public long GetMyValue ()
+      {
+        return value;
+      }
 
-			public void SetMyValue (int value, int factor)
-			{
-				this.value = (long)(value * factor);
-			}
-		}
+      public void SetMyValue (int value, int factor)
+      {
+        this.value = (long)(value * factor);
+      }
+    }
 
-		[Test]
-		public void TestShouldBeIgnoredMultipleValuesInSet ()
-		{
-			AssertRuleFailure<ShouldBeIgnoredMultipleValuesInSet> ("GetMyValue");
-			// ignored, too many parameters to be converted into a property
-			AssertRuleSuccess<ShouldBeIgnoredMultipleValuesInSet> ("SetMyValue");
-		}
+    [Test]
+    public void TestShouldBeIgnoredMultipleValuesInSet ()
+    {
+      AssertRuleFailure<ShouldBeIgnoredMultipleValuesInSet> ("GetMyValue");
+      // ignored, too many parameters to be converted into a property
+      AssertRuleSuccess<ShouldBeIgnoredMultipleValuesInSet> ("SetMyValue");
+    }
 
-		public class GetConstructor {
-			public GetConstructor () { } // Should be ignored
-		}
+    public class GetConstructor {
+      public GetConstructor () { } // Should be ignored
+    }
 
-		[Test]
-		public void TestGetConstructor ()
-		{
-			AssertRuleDoesNotApply<ShouldBeIgnored> (".ctor");
-		}
+    [Test]
+    public void TestGetConstructor ()
+    {
+      AssertRuleDoesNotApply<ShouldBeIgnored> (".ctor");
+    }
 
-		private void GetVoid ()
-		{
-		}
+    private void GetVoid ()
+    {
+    }
 
-		private bool GetBool ()
-		{
-			return true;
-		}
+    private bool GetBool ()
+    {
+      return true;
+    }
 
-		internal class Base {
-			public virtual bool GetBool ()
-			{
-				return true;
-			}
-		}
+    internal class Base {
+      public virtual bool GetBool ()
+      {
+        return true;
+      }
+    }
 
-		internal class Inherit : Base {
-			public override bool GetBool ()
-			{
-				return false;
-			}
-		}
+    internal class Inherit : Base {
+      public override bool GetBool ()
+      {
+        return false;
+      }
+    }
 
-		[Test]
-		public void GetOnly ()
-		{
-			AssertRuleFailure<ConsiderConvertingMethodToPropertyTest> ("GetBool", 1);
-			AssertRuleFailure<Base> ("GetBool", 1);
-			// we can't blame Inherit for Base bad choice since it can be outside the
-			// developer's control to change (e.g. in another assembly)
-			AssertRuleDoesNotApply<Inherit> ("GetBool");
-			// a Get* method that return void is badly named but it's not the issue at hand
-			AssertRuleSuccess<ConsiderConvertingMethodToPropertyTest> ("GetVoid");
-		}
+    [Test]
+    public void GetOnly ()
+    {
+      AssertRuleFailure<ConsiderConvertingMethodToPropertyTest> ("GetBool", 1);
+      AssertRuleFailure<Base> ("GetBool", 1);
+      // we can't blame Inherit for Base bad choice since it can be outside the
+      // developer's control to change (e.g. in another assembly)
+      AssertRuleDoesNotApply<Inherit> ("GetBool");
+      // a Get* method that return void is badly named but it's not the issue at hand
+      AssertRuleSuccess<ConsiderConvertingMethodToPropertyTest> ("GetVoid");
+    }
 
-		private void SetObject (object value)
-		{
-			// no getter so it should be ignored
-			// otherwise by fixing this th euser would only trigger another rule
-		}
+    private void SetObject (object value)
+    {
+      // no getter so it should be ignored
+      // otherwise by fixing this th euser would only trigger another rule
+    }
 
-		[Test]
-		public void SetOnly ()
-		{
-			AssertRuleSuccess<ConsiderConvertingMethodToPropertyTest> ("SetObject");
-		}
-	}
+    [Test]
+    public void SetOnly ()
+    {
+      AssertRuleSuccess<ConsiderConvertingMethodToPropertyTest> ("SetObject");
+    }
+  }
 }

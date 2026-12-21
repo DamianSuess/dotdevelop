@@ -32,17 +32,17 @@ using static Microsoft.CodeAnalysis.RoslynAssemblyHelper;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[ExportWorkspaceService (typeof (IErrorLoggerService), ServiceLayer.Host), Export (typeof (IErrorLoggerService)), Shared]
-	class MonoDevelopErrorLoggerService : IErrorLoggerService
-	{
-		public void LogException (object source, Exception exception)
-		{
-			if (ShouldReportCrashDumps (source)) {
-				var name = source.GetType ().Name;
-				LoggingService.LogInternalError (name, exception);
-			}
-		}
+  [ExportWorkspaceService (typeof (IErrorLoggerService), ServiceLayer.Host), Export (typeof (IErrorLoggerService)), Shared]
+  class MonoDevelopErrorLoggerService : IErrorLoggerService
+  {
+    public void LogException (object source, Exception exception)
+    {
+      if (ShouldReportCrashDumps (source)) {
+        var name = source.GetType ().Name;
+        LoggingService.LogInternalError (name, exception);
+      }
+    }
 
-		 static bool ShouldReportCrashDumps (object source) => HasRoslynPublicKey (source);
-	}
+     static bool ShouldReportCrashDumps (object source) => HasRoslynPublicKey (source);
+  }
 }

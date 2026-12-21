@@ -32,21 +32,21 @@ using MonoDevelop.Core.Text;
 namespace MonoDevelop.Components.MainToolbar
 {
 
-	public interface ISearchDataSource
-	{
-		int ItemCount { get; }
+  public interface ISearchDataSource
+  {
+    int ItemCount { get; }
 
-		Xwt.Drawing.Image GetIcon (int item);
-		string GetMarkup (int item, bool isSelected);
-		string GetDescriptionMarkup (int item, bool isSelected);
-		Task<TooltipInformation> GetTooltip (CancellationToken token, int item);
-		double GetWeight (int item);
+    Xwt.Drawing.Image GetIcon (int item);
+    string GetMarkup (int item, bool isSelected);
+    string GetDescriptionMarkup (int item, bool isSelected);
+    Task<TooltipInformation> GetTooltip (CancellationToken token, int item);
+    double GetWeight (int item);
 
-		ISegment GetRegion (int item);
-		string GetFileName (int item);
+    ISegment GetRegion (int item);
+    string GetFileName (int item);
 
-		bool CanActivate (int item);
-		void Activate (int item);
-	}
-	
+    bool CanActivate (int item);
+    void Activate (int item);
+  }
+  
 }

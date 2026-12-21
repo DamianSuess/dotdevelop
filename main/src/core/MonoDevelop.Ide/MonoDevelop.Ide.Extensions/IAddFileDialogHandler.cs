@@ -30,27 +30,27 @@ using MonoDevelop.Components.Extensions;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	/// <summary>
-	/// This interface can be implemented to provide a custom implementation
-	/// for the AddFileDialog dialog (used to add files to a project)
-	/// </summary>
-	public interface IAddFileDialogHandler : IDialogHandler<AddFileDialogData>
-	{
-	}
+  /// <summary>
+  /// This interface can be implemented to provide a custom implementation
+  /// for the AddFileDialog dialog (used to add files to a project)
+  /// </summary>
+  public interface IAddFileDialogHandler : IDialogHandler<AddFileDialogData>
+  {
+  }
 
-	/// <summary>
-	/// Data for the IAddFileDialogHandler implementations
-	/// </summary>
-	public class AddFileDialogData: SelectFileDialogData
-	{
-		/// <summary>
-		/// Build actions from which the user can select the one to apply to the new file
-		/// </summary>
-		public string[] BuildActions;
-		
-		/// <summary>
-		/// Selected build action. To be set by the handler.
-		/// </summary>
-		public string OverrideAction { get; set; }
-	}
+  /// <summary>
+  /// Data for the IAddFileDialogHandler implementations
+  /// </summary>
+  public class AddFileDialogData: SelectFileDialogData
+  {
+    /// <summary>
+    /// Build actions from which the user can select the one to apply to the new file
+    /// </summary>
+    public string[] BuildActions;
+    
+    /// <summary>
+    /// Selected build action. To be set by the handler.
+    /// </summary>
+    public string OverrideAction { get; set; }
+  }
 }

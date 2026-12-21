@@ -29,14 +29,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class UseAsAndNullCheckActionTests : ContextActionTestBase
-	{
+  [TestFixture]
+  public class UseAsAndNullCheckActionTests : ContextActionTestBase
+  {
 
-		[Test]
-		public void EmptyCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void EmptyCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -58,13 +58,13 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void SimpleCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void SimpleCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -90,13 +90,13 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		
-		[Test]
-		public void NegatedCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    
+    [Test]
+    public void NegatedCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -120,13 +120,13 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void NegatedEmbeddedCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void NegatedEmbeddedCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -154,12 +154,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void ComplexCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void ComplexCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public IDisposable Baz (object foo)
@@ -191,12 +191,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void IfElseCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void IfElseCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -226,12 +226,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void NestedIf()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void NestedIf()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -261,12 +261,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNegatedCaseWithReturn()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void TestNegatedCaseWithReturn()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -290,12 +290,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNegatedCaseWithBreak()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void TestNegatedCaseWithBreak()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -323,12 +323,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCaseWithContinue()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void TestCaseWithContinue()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -362,13 +362,13 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void ConditionalCase()
-		{
-			Test<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void ConditionalCase()
+    {
+      Test<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public Bar Baz (object foo)
@@ -392,12 +392,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void InvalidCase()
-		{
-			TestWrongContext<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void InvalidCase()
+    {
+      TestWrongContext<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public int Baz (object foo)
@@ -410,12 +410,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void InvalidCase2()
-		{
-			TestWrongContext<UseAsAndNullCheckAction>(@"
+    [Test]
+    public void InvalidCase2()
+    {
+      TestWrongContext<UseAsAndNullCheckAction>(@"
 class Bar
 {
 	public int Baz (object foo)
@@ -426,8 +426,8 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

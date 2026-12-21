@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ReplaceWithSimpleAssignmentIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestOrCase ()
-		{
-			Test<ReplaceWithSimpleAssignmentIssue>(@"
+  [TestFixture]
+  public class ReplaceWithSimpleAssignmentIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestOrCase ()
+    {
+      Test<ReplaceWithSimpleAssignmentIssue>(@"
 class Test
 {
 	void Foo (bool b)
@@ -53,12 +53,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAndCase ()
-		{
-			Test<ReplaceWithSimpleAssignmentIssue >(@"
+    [Test]
+    public void TestAndCase ()
+    {
+      Test<ReplaceWithSimpleAssignmentIssue >(@"
 class Test
 {
 	void Foo (bool b)
@@ -75,12 +75,12 @@ class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ReplaceWithSimpleAssignmentIssue>(@"
+    }
+  
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ReplaceWithSimpleAssignmentIssue>(@"
 class Test
 {
 	void Foo (bool b)
@@ -90,9 +90,9 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

@@ -26,7 +26,7 @@ namespace MonoDevelop.SourceEditor
         private bool _hasAggregateFocus;
         internal IList<IMDSpaceReservationAgent> _agents = new List<IMDSpaceReservationAgent>();
 
-		public SpaceReservationManager(string name, int rank, Mono.TextEditor.MonoTextEditor view)
+    public SpaceReservationManager(string name, int rank, Mono.TextEditor.MonoTextEditor view)
         {
             this.Name = name;
             this.Rank = rank;
@@ -199,7 +199,7 @@ namespace MonoDevelop.SourceEditor
                {
                    if (_agents.Count != 0)
                    {
-					   if (_view.Visible)
+             if (_view.Visible)
                        {
                            for (int i = _agents.Count - 1; (i >= 0); --i)
                            {

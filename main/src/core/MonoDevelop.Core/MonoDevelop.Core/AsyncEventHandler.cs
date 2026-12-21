@@ -29,8 +29,8 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	public delegate Task AsyncEventHandler (object sender, EventArgs args);
+  public delegate Task AsyncEventHandler (object sender, EventArgs args);
 
-	public delegate Task AsyncEventHandler<T> (object sender, T args);
+  public delegate Task AsyncEventHandler<T> (object sender, T args);
 }
 

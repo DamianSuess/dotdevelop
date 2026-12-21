@@ -29,82 +29,82 @@ using Mono.Addins;
 
 namespace MonoDevelop.TextEditor
 {
-	class CommandMappingExtensionNode : TypeExtensionNode
-	{
-		[NodeAttribute ("argsType", Required = true, Description = "The fully qualified type of the EditorCommandArgs subclass")]
-		public string ArgsType { get; private set; }
+  class CommandMappingExtensionNode : TypeExtensionNode
+  {
+    [NodeAttribute ("argsType", Required = true, Description = "The fully qualified type of the EditorCommandArgs subclass")]
+    public string ArgsType { get; private set; }
 
-		MappedEditorCommand mappedCommand;
+    MappedEditorCommand mappedCommand;
 
-		public MappedEditorCommand GetMappedCommand ()
-		{
-			return mappedCommand ?? (mappedCommand = CreateMappedCommand ());
-		}
+    public MappedEditorCommand GetMappedCommand ()
+    {
+      return mappedCommand ?? (mappedCommand = CreateMappedCommand ());
+    }
 
-		MappedEditorCommand CreateMappedCommand ()
-		{
-			Type type;
-			Delegate factory;
+    MappedEditorCommand CreateMappedCommand ()
+    {
+      Type type;
+      Delegate factory;
 
-			// Hidden feature, if the first character of the type is @ it's really a static factory method
-			// and the actual type is determined from the method's return type.
-			// This is needed for Undo/Redo which have additional arguments in their ctors.
-			if (ArgsType[0] == '@') {
-				factory = GetDelegate (ArgsType, 1);
-				type = factory.Method.ReturnType;
-			} else {
-				type = Addin.GetType (ArgsType, true);
-				factory = CreateArgsFactory (type);
-			}
+      // Hidden feature, if the first character of the type is @ it's really a static factory method
+      // and the actual type is determined from the method's return type.
+      // This is needed for Undo/Redo which have additional arguments in their ctors.
+      if (ArgsType[0] == '@') {
+        factory = GetDelegate (ArgsType, 1);
+        type = factory.Method.ReturnType;
+      } else {
+        type = Addin.GetType (ArgsType, true);
+        factory = CreateArgsFactory (type);
+      }
 
-			var mapType = typeof (MappedEditorCommand<>).MakeGenericType (type);
-			return (MappedEditorCommand) Activator.CreateInstance (mapType, factory);
-		}
+      var mapType = typeof (MappedEditorCommand<>).MakeGenericType (type);
+      return (MappedEditorCommand) Activator.CreateInstance (mapType, factory);
+    }
 
-		Delegate GetDelegate (string fullName, int offset = 0)
-		{
-			var dotIdx = fullName.LastIndexOf ('.');
-			var factoryTypeName = fullName.Substring (offset, dotIdx - offset);
-			var factoryType = Addin.GetType (factoryTypeName, true);
-			var methodName = fullName.Substring (dotIdx + 1);
-			var methodInfo = factoryType.GetMethod (methodName);
-			return Delegate.CreateDelegate (typeof (Func<,,>).MakeGenericType (typeof (ITextView), typeof (ITextBuffer), methodInfo.ReturnType), methodInfo);
-		}
+    Delegate GetDelegate (string fullName, int offset = 0)
+    {
+      var dotIdx = fullName.LastIndexOf ('.');
+      var factoryTypeName = fullName.Substring (offset, dotIdx - offset);
+      var factoryType = Addin.GetType (factoryTypeName, true);
+      var methodName = fullName.Substring (dotIdx + 1);
+      var methodInfo = factoryType.GetMethod (methodName);
+      return Delegate.CreateDelegate (typeof (Func<,,>).MakeGenericType (typeof (ITextView), typeof (ITextBuffer), methodInfo.ReturnType), methodInfo);
+    }
 
-		class MappedEditorCommand<T> : MappedEditorCommand
-			where T : EditorCommandArgs
-		{
-			Func<ITextView, ITextBuffer, T> factory;
+    class MappedEditorCommand<T> : MappedEditorCommand
+      where T : EditorCommandArgs
+    {
+      Func<ITextView, ITextBuffer, T> factory;
 
-			public MappedEditorCommand (Func<ITextView, ITextBuffer, T> factory)
-			{
-				this.factory = factory;
-			}
+      public MappedEditorCommand (Func<ITextView, ITextBuffer, T> factory)
+      {
+        this.factory = factory;
+      }
 
-			public override void Execute (IEditorCommandHandlerService service, Action nextCommandHandler)
-			{
-				service.Execute (factory, nextCommandHandler);
-			}
+      public override void Execute (IEditorCommandHandlerService service, Action nextCommandHandler)
+      {
+        service.Execute (factory, nextCommandHandler);
+      }
 
-			public override CommandState GetCommandState (IEditorCommandHandlerService service, Func<CommandState> nextCommandHandler)
-			{
-				return service.GetCommandState (factory, nextCommandHandler);
-			}
-		}
+      public override CommandState GetCommandState (IEditorCommandHandlerService service, Func<CommandState> nextCommandHandler)
+      {
+        return service.GetCommandState (factory, nextCommandHandler);
+      }
+    }
 
-		Delegate CreateArgsFactory (Type type)
-		{
-			var constructorArgTypes = new Type[] { typeof (ITextView), typeof (ITextBuffer) };
-			var ctor = type.GetConstructor (constructorArgTypes);
+    Delegate CreateArgsFactory (Type type)
+    {
+      var constructorArgTypes = new Type[] { typeof (ITextView), typeof (ITextBuffer) };
+      var ctor = type.GetConstructor (constructorArgTypes);
 
-			var method = new DynamicMethod ($"Create{type.Name}", type, constructorArgTypes);
-			var il = method.GetILGenerator (8);
-			il.Emit (OpCodes.Ldarg_0);
-			il.Emit (OpCodes.Ldarg_1);
-			il.Emit (OpCodes.Newobj, ctor);
-			il.Emit (OpCodes.Ret);
+      var method = new DynamicMethod ($"Create{type.Name}", type, constructorArgTypes);
+      var il = method.GetILGenerator (8);
+      il.Emit (OpCodes.Ldarg_0);
+      il.Emit (OpCodes.Ldarg_1);
+      il.Emit (OpCodes.Newobj, ctor);
+      il.Emit (OpCodes.Ret);
 
-			return method.CreateDelegate (typeof (Func<,,>).MakeGenericType (typeof (ITextView), typeof (ITextBuffer), type));
-		}
-	}
+      return method.CreateDelegate (typeof (Func<,,>).MakeGenericType (typeof (ITextView), typeof (ITextBuffer), type));
+    }
+  }
 }

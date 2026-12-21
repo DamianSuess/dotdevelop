@@ -29,13 +29,13 @@ using Mono.Addins;
 
 namespace HelloWorld
 {
-	// This is an interface which can be implemented by add-ins. By applying the TypeExtensionPoint we are
-	// creating a new extension point.
-	
-	[TypeExtensionPoint]
-	public interface ICommand
-	{
-		void Run ();
-	}
+  // This is an interface which can be implemented by add-ins. By applying the TypeExtensionPoint we are
+  // creating a new extension point.
+  
+  [TypeExtensionPoint]
+  public interface ICommand
+  {
+    void Run ();
+  }
 }
 

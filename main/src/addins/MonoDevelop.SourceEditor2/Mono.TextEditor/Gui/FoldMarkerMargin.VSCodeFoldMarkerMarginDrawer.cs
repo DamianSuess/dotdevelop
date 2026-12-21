@@ -35,99 +35,99 @@ using Mono.TextEditor.Theatrics;
 
 namespace Mono.TextEditor
 {
-	partial class FoldMarkerMargin
-	{
-		sealed class VSCodeFoldMarkerMarginDrawer : LineStateFoldMarkerMarginDrawer
-		{
-			double foldSegmentSize = 8;
-			Color background, foreground, foldLine;
+  partial class FoldMarkerMargin
+  {
+    sealed class VSCodeFoldMarkerMarginDrawer : LineStateFoldMarkerMarginDrawer
+    {
+      double foldSegmentSize = 8;
+      Color background, foreground, foldLine;
 
-			List<FoldSegment> startFoldings = new List<FoldSegment> ();
+      List<FoldSegment> startFoldings = new List<FoldSegment> ();
 
-			public override bool AutoHide { get => true; }
+      public override bool AutoHide { get => true; }
 
-			internal VSCodeFoldMarkerMarginDrawer (FoldMarkerMargin margin) : base (margin)
-			{
-			}
+      internal VSCodeFoldMarkerMarginDrawer (FoldMarkerMargin margin) : base (margin)
+      {
+      }
 
-			public override void OptionsChanged ()
-			{
-				base.OptionsChanged ();
-				background = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
-				foreground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground);
-				foldLine = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine);
-			}
+      public override void OptionsChanged ()
+      {
+        base.OptionsChanged ();
+        background = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
+        foreground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground);
+        foldLine = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine);
+      }
 
-			public override void Draw (Context cr, Rectangle area, DocumentLine line, int lineNumber, double x, double y, double lineHeight)
-			{
-				base.Draw (cr, area, line, lineNumber, x, y, lineHeight);
-				if (!Editor.Options.ShowFoldMargin || lineNumber > Editor.Document.LineCount || line == null)
-					return;
+      public override void Draw (Context cr, Rectangle area, DocumentLine line, int lineNumber, double x, double y, double lineHeight)
+      {
+        base.Draw (cr, area, line, lineNumber, x, y, lineHeight);
+        if (!Editor.Options.ShowFoldMargin || lineNumber > Editor.Document.LineCount || line == null)
+          return;
 
-				foldSegmentSize = Margin.Width * 4 / 6;
-				foldSegmentSize -= (foldSegmentSize) % 2;
+        foldSegmentSize = Margin.Width * 4 / 6;
+        foldSegmentSize -= (foldSegmentSize) % 2;
 
-				startFoldings.Clear ();
+        startFoldings.Clear ();
 
-				foreach (var segment in Editor.Document.GetFoldingContaining (line)) {
-					if (segment.GetStartLine (Editor.Document)?.Offset == line.Offset)
-						startFoldings.Add (segment);
-				}
-				if (startFoldings.Count == 0)
-					return;
+        foreach (var segment in Editor.Document.GetFoldingContaining (line)) {
+          if (segment.GetStartLine (Editor.Document)?.Offset == line.Offset)
+            startFoldings.Add (segment);
+        }
+        if (startFoldings.Count == 0)
+          return;
 
-				bool isCollapsed = false;
+        bool isCollapsed = false;
 
-				foreach (var foldSegment in startFoldings) {
-					if (foldSegment.IsCollapsed) {
-						isCollapsed = true;
-						break;
-					} 
-				}
+        foreach (var foldSegment in startFoldings) {
+          if (foldSegment.IsCollapsed) {
+            isCollapsed = true;
+            break;
+          } 
+        }
 
-				if (!isCollapsed && FoldMarkerOcapitiy <= 0)
-					return;
-				DrawFoldSegment (cr, x, y, isCollapsed);
-			}
+        if (!isCollapsed && FoldMarkerOcapitiy <= 0)
+          return;
+        DrawFoldSegment (cr, x, y, isCollapsed);
+      }
 
-			void DrawFoldSegment (Cairo.Context ctx, double x, double y, bool isCollapsed)
-			{
-				var drawArea = new Cairo.Rectangle (System.Math.Floor (x + (Margin.Width - foldSegmentSize) / 2) + 0.5,
-													System.Math.Floor (y + (Editor.LineHeight - foldSegmentSize) / 2) + 0.5, foldSegmentSize, foldSegmentSize);
-				ctx.Rectangle (drawArea);
-				var useSolidColor = isCollapsed || FoldMarkerOcapitiy >= 1;
-				var drawColor = background;
-				if (!useSolidColor)
-					drawColor.A = FoldMarkerOcapitiy;
+      void DrawFoldSegment (Cairo.Context ctx, double x, double y, bool isCollapsed)
+      {
+        var drawArea = new Cairo.Rectangle (System.Math.Floor (x + (Margin.Width - foldSegmentSize) / 2) + 0.5,
+                          System.Math.Floor (y + (Editor.LineHeight - foldSegmentSize) / 2) + 0.5, foldSegmentSize, foldSegmentSize);
+        ctx.Rectangle (drawArea);
+        var useSolidColor = isCollapsed || FoldMarkerOcapitiy >= 1;
+        var drawColor = background;
+        if (!useSolidColor)
+          drawColor.A = FoldMarkerOcapitiy;
 
-				ctx.SetSourceColor (drawColor);
-				ctx.FillPreserve ();
+        ctx.SetSourceColor (drawColor);
+        ctx.FillPreserve ();
 
-				drawColor = foldLine;
-				if (!useSolidColor)
-					drawColor.A = FoldMarkerOcapitiy;
+        drawColor = foldLine;
+        if (!useSolidColor)
+          drawColor.A = FoldMarkerOcapitiy;
 
-				ctx.SetSourceColor (drawColor);
-				ctx.Stroke ();
+        ctx.SetSourceColor (drawColor);
+        ctx.Stroke ();
 
-				drawColor = foreground;
-				if (!useSolidColor)
-					drawColor.A = FoldMarkerOcapitiy;
+        drawColor = foreground;
+        if (!useSolidColor)
+          drawColor.A = FoldMarkerOcapitiy;
 
-				ctx.DrawLine (drawColor,
-							  drawArea.X + drawArea.Width * 2 / 10,
-							  drawArea.Y + drawArea.Height / 2,
-							  drawArea.X + drawArea.Width - drawArea.Width * 2 / 10,
-							  drawArea.Y + drawArea.Height / 2);
+        ctx.DrawLine (drawColor,
+                drawArea.X + drawArea.Width * 2 / 10,
+                drawArea.Y + drawArea.Height / 2,
+                drawArea.X + drawArea.Width - drawArea.Width * 2 / 10,
+                drawArea.Y + drawArea.Height / 2);
 
-				if (isCollapsed)
-					ctx.DrawLine (drawColor,
-								  drawArea.X + drawArea.Width / 2,
-								  drawArea.Y + drawArea.Height * 2 / 10,
-								  drawArea.X + drawArea.Width / 2,
-								  drawArea.Y + drawArea.Height - drawArea.Height * 2 / 10);
-			}
-		}
+        if (isCollapsed)
+          ctx.DrawLine (drawColor,
+                  drawArea.X + drawArea.Width / 2,
+                  drawArea.Y + drawArea.Height * 2 / 10,
+                  drawArea.X + drawArea.Width / 2,
+                  drawArea.Y + drawArea.Height - drawArea.Height * 2 / 10);
+      }
+    }
 
-	}
+  }
 }

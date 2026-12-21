@@ -28,43 +28,43 @@ using System;
 
 namespace MonoDevelop.Projects.Policies
 {
-	public class ScopedPolicy<T>
-	{
-		public ScopedPolicy (T policy, string scope)
-		{
-			Policy = policy;
-			Scope = scope;
-		}
-		
-		public string Scope { get; internal set; }
-		public T Policy { get; internal set; }
-		
-		internal bool SupportsDiffSerialize { get; set; }
-		
-		public virtual Type PolicyType {
-			get { return typeof(T); }
-		}
-	}
-	
-	public class ScopedPolicy: ScopedPolicy<object>
-	{
-		Type type;
-		
-		public ScopedPolicy (Type type, object ob, string scope): base (ob, scope)
-		{
-			this.type = type;
-		}
-		
-		internal ScopedPolicy (Type type, object ob, string scope, bool supportsDiffSerialize): base (ob, scope)
-		{
-			this.type = type;
-			SupportsDiffSerialize = supportsDiffSerialize;
-		}
-		
-		public override Type PolicyType {
-			get {
-				return type;
-			}
-		}
-	}
+  public class ScopedPolicy<T>
+  {
+    public ScopedPolicy (T policy, string scope)
+    {
+      Policy = policy;
+      Scope = scope;
+    }
+    
+    public string Scope { get; internal set; }
+    public T Policy { get; internal set; }
+    
+    internal bool SupportsDiffSerialize { get; set; }
+    
+    public virtual Type PolicyType {
+      get { return typeof(T); }
+    }
+  }
+  
+  public class ScopedPolicy: ScopedPolicy<object>
+  {
+    Type type;
+    
+    public ScopedPolicy (Type type, object ob, string scope): base (ob, scope)
+    {
+      this.type = type;
+    }
+    
+    internal ScopedPolicy (Type type, object ob, string scope, bool supportsDiffSerialize): base (ob, scope)
+    {
+      this.type = type;
+      SupportsDiffSerialize = supportsDiffSerialize;
+    }
+    
+    public override Type PolicyType {
+      get {
+        return type;
+      }
+    }
+  }
 }

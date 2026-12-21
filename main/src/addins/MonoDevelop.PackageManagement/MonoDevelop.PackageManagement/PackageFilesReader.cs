@@ -29,53 +29,53 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageFilesReader : IPackageFilesReader
-	{
-		PackageArchiveReader packageArchiveReader;
+  class PackageFilesReader : IPackageFilesReader
+  {
+    PackageArchiveReader packageArchiveReader;
 
-		public PackageFilesReader (string fileName)
-		{
-			packageArchiveReader = new PackageArchiveReader (fileName);
-		}
+    public PackageFilesReader (string fileName)
+    {
+      packageArchiveReader = new PackageArchiveReader (fileName);
+    }
 
-		public void Dispose ()
-		{
-			packageArchiveReader.Dispose ();
-		}
+    public void Dispose ()
+    {
+      packageArchiveReader.Dispose ();
+    }
 
-		public IEnumerable<FrameworkSpecificGroup> GetBuildItems ()
-		{
-			return packageArchiveReader.GetBuildItems ();
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetBuildItems ()
+    {
+      return packageArchiveReader.GetBuildItems ();
+    }
 
-		public IEnumerable<FrameworkSpecificGroup> GetContentItems ()
-		{
-			return packageArchiveReader.GetContentItems ();
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetContentItems ()
+    {
+      return packageArchiveReader.GetContentItems ();
+    }
 
-		public IEnumerable<FrameworkSpecificGroup> GetFrameworkItems ()
-		{
-			return packageArchiveReader.GetFrameworkItems ();
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetFrameworkItems ()
+    {
+      return packageArchiveReader.GetFrameworkItems ();
+    }
 
-		public IEnumerable<FrameworkSpecificGroup> GetLibItems ()
-		{
-			return packageArchiveReader.GetLibItems ();
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetLibItems ()
+    {
+      return packageArchiveReader.GetLibItems ();
+    }
 
-		public IEnumerable<PackageDependencyGroup> GetPackageDependencies ()
-		{
-			return packageArchiveReader.GetPackageDependencies ();
-		}
+    public IEnumerable<PackageDependencyGroup> GetPackageDependencies ()
+    {
+      return packageArchiveReader.GetPackageDependencies ();
+    }
 
-		public IEnumerable<FrameworkSpecificGroup> GetReferenceItems ()
-		{
-			return packageArchiveReader.GetReferenceItems ();
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetReferenceItems ()
+    {
+      return packageArchiveReader.GetReferenceItems ();
+    }
 
-		public IEnumerable<FrameworkSpecificGroup> GetToolItems ()
-		{
-			return packageArchiveReader.GetToolItems ();
-		}
-	}
+    public IEnumerable<FrameworkSpecificGroup> GetToolItems ()
+    {
+      return packageArchiveReader.GetToolItems ();
+    }
+  }
 }

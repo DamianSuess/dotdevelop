@@ -33,96 +33,96 @@ using System.Linq;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	static class ProjectHelper
-	{
-		public static ISolution CreateSolution ()
-		{
-			return new FakeSolution ();
-		}
+  static class ProjectHelper
+  {
+    public static ISolution CreateSolution ()
+    {
+      return new FakeSolution ();
+    }
 
-		public static FakeDotNetProject CreateTestProject ()
-		{
-			return CreateTestProject ("TestProject");
-		}
+    public static FakeDotNetProject CreateTestProject ()
+    {
+      return CreateTestProject ("TestProject");
+    }
 
-		public static FakeDotNetProject CreateTestProject (string name)
-		{
-			ISolution solution = CreateSolution ();
+    public static FakeDotNetProject CreateTestProject (string name)
+    {
+      ISolution solution = CreateSolution ();
 
-			return CreateTestProject (solution, name);
-		}
+      return CreateTestProject (solution, name);
+    }
 
-		public static FakeDotNetProject CreateTestProject (
-			ISolution parentSolution,
-			string name,
-			string fileName = null)
-		{
-			return new FakeDotNetProject {
-				ParentSolution = parentSolution,
-				FileName = new FilePath (fileName),
-				Name = name
-			};
-		}
+    public static FakeDotNetProject CreateTestProject (
+      ISolution parentSolution,
+      string name,
+      string fileName = null)
+    {
+      return new FakeDotNetProject {
+        ParentSolution = parentSolution,
+        FileName = new FilePath (fileName),
+        Name = name
+      };
+    }
 
-		public static FakeDotNetProject CreateTestWebApplicationProject ()
-		{
-			FakeDotNetProject project = CreateTestProject ();
-			AddWebApplicationProjectType (project);
-			return project;
-		}
+    public static FakeDotNetProject CreateTestWebApplicationProject ()
+    {
+      FakeDotNetProject project = CreateTestProject ();
+      AddWebApplicationProjectType (project);
+      return project;
+    }
 
-		public static FakeDotNetProject CreateTestWebSiteProject ()
-		{
-			FakeDotNetProject project = CreateTestProject ();
-			AddWebSiteProjectType (project);
-			return project;
-		}
+    public static FakeDotNetProject CreateTestWebSiteProject ()
+    {
+      FakeDotNetProject project = CreateTestProject ();
+      AddWebSiteProjectType (project);
+      return project;
+    }
 
-		public static void AddWebApplicationProjectType (FakeDotNetProject project)
-		{
-			AddProjectType (project, DotNetProjectExtensions.WebApplication);
-		}
+    public static void AddWebApplicationProjectType (FakeDotNetProject project)
+    {
+      AddProjectType (project, DotNetProjectExtensions.WebApplication);
+    }
 
-		public static void AddWebSiteProjectType (FakeDotNetProject project)
-		{
-			AddProjectType (project, DotNetProjectExtensions.WebSite);
-		}
+    public static void AddWebSiteProjectType (FakeDotNetProject project)
+    {
+      AddProjectType (project, DotNetProjectExtensions.WebSite);
+    }
 
-		public static void AddProjectType (FakeDotNetProject project, Guid guid)
-		{
-			project.AddProjectType (guid);
-		}
+    public static void AddProjectType (FakeDotNetProject project, Guid guid)
+    {
+      project.AddProjectType (guid);
+    }
 
-		public static void AddReference (FakeDotNetProject project, string referenceName, string hintPath = null)
-		{
-			var reference = ProjectReference.CreateCustomReference (ReferenceType.Assembly, referenceName, hintPath);
-			project.References.Add (reference);
-		}
+    public static void AddReference (FakeDotNetProject project, string referenceName, string hintPath = null)
+    {
+      var reference = ProjectReference.CreateCustomReference (ReferenceType.Assembly, referenceName, hintPath);
+      project.References.Add (reference);
+    }
 
-		public static void AddGacReference (FakeDotNetProject project, string referenceName)
-		{
-			var reference = ProjectReference.CreateAssemblyReference (referenceName);
-			project.References.Add (reference);
-		}
+    public static void AddGacReference (FakeDotNetProject project, string referenceName)
+    {
+      var reference = ProjectReference.CreateAssemblyReference (referenceName);
+      project.References.Add (reference);
+    }
 
-		public static void AddFile (FakeDotNetProject project, string fileName)
-		{
-			project.Files.Add (new ProjectFile (fileName.ToNativePath ()));
-		}
+    public static void AddFile (FakeDotNetProject project, string fileName)
+    {
+      project.Files.Add (new ProjectFile (fileName.ToNativePath ()));
+    }
 
-		public static ProjectReference GetReference (FakeDotNetProject project, string referenceName)
-		{
-			foreach (ProjectReference referenceProjectItem in project.References) {
-				if (referenceProjectItem.Reference == referenceName) {
-					return referenceProjectItem;
-				}
-			}
-			return null;
-		}
+    public static ProjectReference GetReference (FakeDotNetProject project, string referenceName)
+    {
+      foreach (ProjectReference referenceProjectItem in project.References) {
+        if (referenceProjectItem.Reference == referenceName) {
+          return referenceProjectItem;
+        }
+      }
+      return null;
+    }
 
-		public static ProjectFile GetFile (FakeDotNetProject project, string fileName)
-		{
-			return project.FilesAdded.FirstOrDefault (file => file.FilePath == new FilePath (fileName));
-		}
-	}
+    public static ProjectFile GetFile (FakeDotNetProject project, string fileName)
+    {
+      return project.FilesAdded.FirstOrDefault (file => file.FilePath == new FilePath (fileName));
+    }
+  }
 }

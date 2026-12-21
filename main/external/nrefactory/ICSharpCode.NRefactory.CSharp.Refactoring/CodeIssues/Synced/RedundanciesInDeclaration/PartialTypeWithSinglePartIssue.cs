@@ -34,66 +34,66 @@ using ICSharpCode.NRefactory.Semantics;
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
 
-	[IssueDescription ("Redundant 'partial' modifier in type declaration",
-	                   Description = "Class is declared partial but has only one part",
-	                   Category = IssueCategories.RedundanciesInDeclarations,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "PartialTypeWithSinglePart")]
-	public class PartialTypeWithSinglePartIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Redundant 'partial' modifier in type declaration",
+                     Description = "Class is declared partial but has only one part",
+                     Category = IssueCategories.RedundanciesInDeclarations,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "PartialTypeWithSinglePart")]
+  public class PartialTypeWithSinglePartIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<PartialTypeWithSinglePartIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<PartialTypeWithSinglePartIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				if (!typeDeclaration.HasModifier(Modifiers.Partial)) {
-					//We still need to visit the children in search of partial nested types.
-					base.VisitTypeDeclaration(typeDeclaration);
-					return;
-				}
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        if (!typeDeclaration.HasModifier(Modifiers.Partial)) {
+          //We still need to visit the children in search of partial nested types.
+          base.VisitTypeDeclaration(typeDeclaration);
+          return;
+        }
 
-				var resolveResult = ctx.Resolve(typeDeclaration) as TypeResolveResult;
-				if (resolveResult == null)
-					return;
+        var resolveResult = ctx.Resolve(typeDeclaration) as TypeResolveResult;
+        if (resolveResult == null)
+          return;
 
-				var typeDefinition = resolveResult.Type.GetDefinition();
-				if (typeDefinition == null)
-					return;
+        var typeDefinition = resolveResult.Type.GetDefinition();
+        if (typeDefinition == null)
+          return;
 
-				if (typeDefinition.Parts.Count == 1) {
-					var partialModifierToken = typeDeclaration.ModifierTokens.Single(modifier => modifier.Modifier == Modifiers.Partial);
-					// there may be a disable comment before the partial token somewhere
-					foreach (var child in typeDeclaration.Children.TakeWhile (child => child != partialModifierToken)) {
-						child.AcceptVisitor(this);
-					}
-					AddIssue(new CodeIssue(partialModifierToken,
-					         ctx.TranslateString("Partial class with single part"),
-						GetFixAction(typeDeclaration, partialModifierToken)) { IssueMarker = IssueMarker.GrayOut });
-				}
-				base.VisitTypeDeclaration(typeDeclaration);
-			}
+        if (typeDefinition.Parts.Count == 1) {
+          var partialModifierToken = typeDeclaration.ModifierTokens.Single(modifier => modifier.Modifier == Modifiers.Partial);
+          // there may be a disable comment before the partial token somewhere
+          foreach (var child in typeDeclaration.Children.TakeWhile (child => child != partialModifierToken)) {
+            child.AcceptVisitor(this);
+          }
+          AddIssue(new CodeIssue(partialModifierToken,
+                   ctx.TranslateString("Partial class with single part"),
+            GetFixAction(typeDeclaration, partialModifierToken)) { IssueMarker = IssueMarker.GrayOut });
+        }
+        base.VisitTypeDeclaration(typeDeclaration);
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				//We never need to visit the children of block statements
-			}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        //We never need to visit the children of block statements
+      }
 
-			CodeAction GetFixAction(TypeDeclaration typeDeclaration, CSharpModifierToken partialModifierToken)
-			{
-				return new CodeAction(ctx.TranslateString("Remove 'partial'"), script => {
-					script.ChangeModifier (typeDeclaration, typeDeclaration.Modifiers & ~Modifiers.Partial);
-				}, partialModifierToken);
-			}
-		}
-	}
+      CodeAction GetFixAction(TypeDeclaration typeDeclaration, CSharpModifierToken partialModifierToken)
+      {
+        return new CodeAction(ctx.TranslateString("Remove 'partial'"), script => {
+          script.ChangeModifier (typeDeclaration, typeDeclaration.Modifiers & ~Modifiers.Partial);
+        }, partialModifierToken);
+      }
+    }
+  }
 }
 

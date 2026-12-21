@@ -30,31 +30,31 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementOptions
-	{
-		const string AutomaticPackageRestoreOnOpeningSolutionPropertyName = "AutomaticPackageRestoreOnOpeningSolution";
-		const string CheckUpdatedPackagesOnOpeningSolutionPropertyName = "CheckUpdatedPackagesOnOpeningSolution";
+  internal class PackageManagementOptions
+  {
+    const string AutomaticPackageRestoreOnOpeningSolutionPropertyName = "AutomaticPackageRestoreOnOpeningSolution";
+    const string CheckUpdatedPackagesOnOpeningSolutionPropertyName = "CheckUpdatedPackagesOnOpeningSolution";
 
-		Properties properties;
+    Properties properties;
 
-		public PackageManagementOptions (Properties properties)
-		{
-			this.properties = properties;
-		}
+    public PackageManagementOptions (Properties properties)
+    {
+      this.properties = properties;
+    }
 
-		public PackageManagementOptions()
-			: this(PropertyService.Get("PackageManagementSettings", new Properties()))
-		{
-		}
+    public PackageManagementOptions()
+      : this(PropertyService.Get("PackageManagementSettings", new Properties()))
+    {
+    }
 
-		public bool IsAutomaticPackageRestoreOnOpeningSolutionEnabled {
-			get { return properties.Get(AutomaticPackageRestoreOnOpeningSolutionPropertyName, true); }
-			set { properties.Set(AutomaticPackageRestoreOnOpeningSolutionPropertyName, value); }
-		}
+    public bool IsAutomaticPackageRestoreOnOpeningSolutionEnabled {
+      get { return properties.Get(AutomaticPackageRestoreOnOpeningSolutionPropertyName, true); }
+      set { properties.Set(AutomaticPackageRestoreOnOpeningSolutionPropertyName, value); }
+    }
 
-		public bool IsCheckForPackageUpdatesOnOpeningSolutionEnabled {
-			get { return properties.Get(CheckUpdatedPackagesOnOpeningSolutionPropertyName, true); }
-			set { properties.Set(CheckUpdatedPackagesOnOpeningSolutionPropertyName, value); }
-		}
-	}
+    public bool IsCheckForPackageUpdatesOnOpeningSolutionEnabled {
+      get { return properties.Get(CheckUpdatedPackagesOnOpeningSolutionPropertyName, true); }
+      set { properties.Set(CheckUpdatedPackagesOnOpeningSolutionPropertyName, value); }
+    }
+  }
 }

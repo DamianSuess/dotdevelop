@@ -38,138 +38,138 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetPackageLicenseAuditor
-	{
-		List<SourceRepository> sources;
-		INuGetPackageManager packageManager;
-		ILicenseAcceptanceService licenseAcceptanceService;
+  internal class NuGetPackageLicenseAuditor
+  {
+    List<SourceRepository> sources;
+    INuGetPackageManager packageManager;
+    ILicenseAcceptanceService licenseAcceptanceService;
 
-		public NuGetPackageLicenseAuditor (
-			IEnumerable<SourceRepository> sources,
-			INuGetPackageManager packageManager)
-			: this (
-				sources,
-				packageManager,
-				new LicenseAcceptanceService ())
-		{
-		}
+    public NuGetPackageLicenseAuditor (
+      IEnumerable<SourceRepository> sources,
+      INuGetPackageManager packageManager)
+      : this (
+        sources,
+        packageManager,
+        new LicenseAcceptanceService ())
+    {
+    }
 
-		public NuGetPackageLicenseAuditor (
-			IEnumerable<SourceRepository> sources,
-			INuGetPackageManager packageManager,
-			ILicenseAcceptanceService licenseAcceptanceService)
-		{
-			this.sources = sources.ToList ();
-			this.packageManager = packageManager;
-			this.licenseAcceptanceService = licenseAcceptanceService;
-		}
+    public NuGetPackageLicenseAuditor (
+      IEnumerable<SourceRepository> sources,
+      INuGetPackageManager packageManager,
+      ILicenseAcceptanceService licenseAcceptanceService)
+    {
+      this.sources = sources.ToList ();
+      this.packageManager = packageManager;
+      this.licenseAcceptanceService = licenseAcceptanceService;
+    }
 
-		public static Task AcceptLicenses (
-			IEnumerable<SourceRepository> sources,
-			IEnumerable<NuGetProjectAction> actions,
-			NuGetPackageManager packageManager,
-			CancellationToken cancellationToken)
-		{
-			return AcceptLicenses (
-				sources,
-				actions,
-				new MonoDevelopNuGetPackageManager (packageManager),
-				new LicenseAcceptanceService (),
-				cancellationToken);
-		}
+    public static Task AcceptLicenses (
+      IEnumerable<SourceRepository> sources,
+      IEnumerable<NuGetProjectAction> actions,
+      NuGetPackageManager packageManager,
+      CancellationToken cancellationToken)
+    {
+      return AcceptLicenses (
+        sources,
+        actions,
+        new MonoDevelopNuGetPackageManager (packageManager),
+        new LicenseAcceptanceService (),
+        cancellationToken);
+    }
 
-		public static Task AcceptLicenses (
-			IEnumerable<SourceRepository> sources,
-			IEnumerable<NuGetProjectAction> actions,
-			INuGetPackageManager packageManager,
-			ILicenseAcceptanceService licenseAcceptanceService,
-			CancellationToken cancellationToken)
-		{
-			var auditor = new NuGetPackageLicenseAuditor (sources, packageManager, licenseAcceptanceService);
-			return auditor.AcceptLicenses (actions, cancellationToken);
-		}
+    public static Task AcceptLicenses (
+      IEnumerable<SourceRepository> sources,
+      IEnumerable<NuGetProjectAction> actions,
+      INuGetPackageManager packageManager,
+      ILicenseAcceptanceService licenseAcceptanceService,
+      CancellationToken cancellationToken)
+    {
+      var auditor = new NuGetPackageLicenseAuditor (sources, packageManager, licenseAcceptanceService);
+      return auditor.AcceptLicenses (actions, cancellationToken);
+    }
 
-		async Task AcceptLicenses (
-			IEnumerable<NuGetProjectAction> actions,
-			CancellationToken cancellationToken)
-		{
-			var licenses = await GetPackagesWithLicences (actions, cancellationToken);
-			licenses = RemovePackagesAlreadyInstalled (licenses);
-			if (licenses.Any ()) {
-				if (!await licenseAcceptanceService.AcceptLicenses (licenses)) {
-					throw new ApplicationException (GettextCatalog.GetString ("Licenses not accepted."));
-				}
-			}
-		}
+    async Task AcceptLicenses (
+      IEnumerable<NuGetProjectAction> actions,
+      CancellationToken cancellationToken)
+    {
+      var licenses = await GetPackagesWithLicences (actions, cancellationToken);
+      licenses = RemovePackagesAlreadyInstalled (licenses);
+      if (licenses.Any ()) {
+        if (!await licenseAcceptanceService.AcceptLicenses (licenses)) {
+          throw new ApplicationException (GettextCatalog.GetString ("Licenses not accepted."));
+        }
+      }
+    }
 
-		public async Task<IEnumerable<NuGetPackageLicense>> GetPackagesWithLicences (
-			IEnumerable<NuGetProjectAction> actions,
-			CancellationToken cancellationToken)
-		{
-			var licenses = new List<NuGetPackageLicense> ();
+    public async Task<IEnumerable<NuGetPackageLicense>> GetPackagesWithLicences (
+      IEnumerable<NuGetProjectAction> actions,
+      CancellationToken cancellationToken)
+    {
+      var licenses = new List<NuGetPackageLicense> ();
 
-			foreach (PackageIdentity package in GetPackages (actions)) {
-				NuGetPackageLicense license = await GetPackageLicense (package, cancellationToken);
-				if (license != null) {
-					licenses.Add (license);
-				}
-			}
+      foreach (PackageIdentity package in GetPackages (actions)) {
+        NuGetPackageLicense license = await GetPackageLicense (package, cancellationToken);
+        if (license != null) {
+          licenses.Add (license);
+        }
+      }
 
-			return licenses;
-		}
+      return licenses;
+    }
 
-		async Task<NuGetPackageLicense> GetPackageLicense (
-			PackageIdentity package,
-			CancellationToken cancellationToken)
-		{
-			using (var sourceCacheContext = new SourceCacheContext ()) {
-				foreach (SourceRepository source in sources) {
-					var metadataResource = source.GetResource<PackageMetadataResource> ();
-					if (metadataResource != null) {
-						var packagesMetadata = await metadataResource.GetMetadataAsync (
-							package.Id,
-							includePrerelease: true,
-							includeUnlisted: true,
-							sourceCacheContext: sourceCacheContext,
-							log: NullLogger.Instance,
-							token: cancellationToken);
+    async Task<NuGetPackageLicense> GetPackageLicense (
+      PackageIdentity package,
+      CancellationToken cancellationToken)
+    {
+      using (var sourceCacheContext = new SourceCacheContext ()) {
+        foreach (SourceRepository source in sources) {
+          var metadataResource = source.GetResource<PackageMetadataResource> ();
+          if (metadataResource != null) {
+            var packagesMetadata = await metadataResource.GetMetadataAsync (
+              package.Id,
+              includePrerelease: true,
+              includeUnlisted: true,
+              sourceCacheContext: sourceCacheContext,
+              log: NullLogger.Instance,
+              token: cancellationToken);
 
-						var metadata = packagesMetadata.FirstOrDefault (p => p.Identity.Version == package.Version);
-						if (metadata != null) {
-							if (metadata.RequireLicenseAcceptance) {
-								return new NuGetPackageLicense (metadata);
-							}
-							return null;
-						}
-					}
-				}
-			}
+            var metadata = packagesMetadata.FirstOrDefault (p => p.Identity.Version == package.Version);
+            if (metadata != null) {
+              if (metadata.RequireLicenseAcceptance) {
+                return new NuGetPackageLicense (metadata);
+              }
+              return null;
+            }
+          }
+        }
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		IEnumerable<PackageIdentity> GetPackages (IEnumerable<NuGetProjectAction> actions)
-		{
-			var installActions = actions
-				.Where (action => action.NuGetProjectActionType == NuGetProjectActionType.Install);
+    IEnumerable<PackageIdentity> GetPackages (IEnumerable<NuGetProjectAction> actions)
+    {
+      var installActions = actions
+        .Where (action => action.NuGetProjectActionType == NuGetProjectActionType.Install);
 
-			var packages = new HashSet<PackageIdentity> (PackageIdentity.Comparer);
-			foreach (NuGetProjectAction action in installActions) {
-				var buildIntegratedAction = action as BuildIntegratedProjectAction;
-				if (buildIntegratedAction != null) {
-					packages.AddRange (GetPackages (buildIntegratedAction.GetProjectActions ()));
-				} else {
-					packages.Add (action.PackageIdentity);
-				}
-			}
+      var packages = new HashSet<PackageIdentity> (PackageIdentity.Comparer);
+      foreach (NuGetProjectAction action in installActions) {
+        var buildIntegratedAction = action as BuildIntegratedProjectAction;
+        if (buildIntegratedAction != null) {
+          packages.AddRange (GetPackages (buildIntegratedAction.GetProjectActions ()));
+        } else {
+          packages.Add (action.PackageIdentity);
+        }
+      }
 
-			return packages;
-		}
+      return packages;
+    }
 
-		IEnumerable<NuGetPackageLicense> RemovePackagesAlreadyInstalled (IEnumerable<NuGetPackageLicense> licenses)
-		{
-			return licenses.Where (license => !packageManager.PackageExistsInPackagesFolder (license.PackageIdentity));
-		}
-	}
+    IEnumerable<NuGetPackageLicense> RemovePackagesAlreadyInstalled (IEnumerable<NuGetPackageLicense> licenses)
+    {
+      return licenses.Where (license => !packageManager.PackageExistsInPackagesFolder (license.PackageIdentity));
+    }
+  }
 }
 

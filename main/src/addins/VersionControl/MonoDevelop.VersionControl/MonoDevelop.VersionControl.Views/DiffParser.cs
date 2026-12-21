@@ -34,41 +34,41 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.VersionControl.Views
 {
-	/// <summary>
-	/// Parser for unified diffs
-	/// </summary>
-	public class DiffParser : TypeSystemParser
-	{
-		// Match the original file and time/revstamp line, capturing the filepath and the stamp
-		static Regex fileHeaderExpression = new Regex (@"^---\s+(?<filepath>[^\t]+)\t(?<stamp>.*)$", RegexOptions.Compiled);
-		
-		// Match a chunk header line
-		static Regex chunkExpression = new Regex (@"^@@\s+(?<chunk>-\d+,\d+\s+\+\d+,\d+)\s+@@", RegexOptions.Compiled);
-		
-		// Capture the file's EOL string
-		static Regex eolExpression = new Regex (@"(?<eol>\r\n|\n|\r)", RegexOptions.Compiled);
-		
-		#region AbstractParser overrides
+  /// <summary>
+  /// Parser for unified diffs
+  /// </summary>
+  public class DiffParser : TypeSystemParser
+  {
+    // Match the original file and time/revstamp line, capturing the filepath and the stamp
+    static Regex fileHeaderExpression = new Regex (@"^---\s+(?<filepath>[^\t]+)\t(?<stamp>.*)$", RegexOptions.Compiled);
+    
+    // Match a chunk header line
+    static Regex chunkExpression = new Regex (@"^@@\s+(?<chunk>-\d+,\d+\s+\+\d+,\d+)\s+@@", RegexOptions.Compiled);
+    
+    // Capture the file's EOL string
+    static Regex eolExpression = new Regex (@"(?<eol>\r\n|\n|\r)", RegexOptions.Compiled);
+    
+    #region AbstractParser overrides
 
-		public override System.Threading.Tasks.Task<ParsedDocument> Parse (ParseOptions parseOptions, System.Threading.CancellationToken cancellationToken)
-		{
-			ParsedDocument doc = new DefaultParsedDocument (parseOptions.FileName);
-			return System.Threading.Tasks.Task.FromResult (doc);
-		}
-		
-		#endregion
-		
-		// Return the last token from a filepath 
-		// (delimiter may not match Path.DirectorySeparatorChar)
-		static string lastToken (string filepath)
-		{
-			if (!string.IsNullOrEmpty (filepath)) {
-				string[] tokens = filepath.Split (new char[]{'\\','/'}, StringSplitOptions.RemoveEmptyEntries);
-				return tokens[tokens.Length-1];
-			}
-			
-			return string.Empty;
-		}
-	}
+    public override System.Threading.Tasks.Task<ParsedDocument> Parse (ParseOptions parseOptions, System.Threading.CancellationToken cancellationToken)
+    {
+      ParsedDocument doc = new DefaultParsedDocument (parseOptions.FileName);
+      return System.Threading.Tasks.Task.FromResult (doc);
+    }
+    
+    #endregion
+    
+    // Return the last token from a filepath 
+    // (delimiter may not match Path.DirectorySeparatorChar)
+    static string lastToken (string filepath)
+    {
+      if (!string.IsNullOrEmpty (filepath)) {
+        string[] tokens = filepath.Split (new char[]{'\\','/'}, StringSplitOptions.RemoveEmptyEntries);
+        return tokens[tokens.Length-1];
+      }
+      
+      return string.Empty;
+    }
+  }
 }
 

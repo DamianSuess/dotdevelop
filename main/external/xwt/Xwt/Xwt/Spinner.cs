@@ -30,29 +30,29 @@ using System.ComponentModel;
 
 namespace Xwt
 {
-	[BackendType (typeof(ISpinnerBackend))]
-	public class Spinner : Widget
-	{
-		ISpinnerBackend Backend {
-			get { return (ISpinnerBackend) BackendHost.Backend; }
-		}
+  [BackendType (typeof(ISpinnerBackend))]
+  public class Spinner : Widget
+  {
+    ISpinnerBackend Backend {
+      get { return (ISpinnerBackend) BackendHost.Backend; }
+    }
 
-		public Spinner ()
-		{
-		}
+    public Spinner ()
+    {
+    }
 
-		[DefaultValue (false)]
-		public bool Animate {
-			get {
-				return Backend.IsAnimating;
-			}
-			set {
-				if (value)
-					Backend.StartAnimation ();
-				else
-					Backend.StopAnimation ();
-			}
-		}
-	}
+    [DefaultValue (false)]
+    public bool Animate {
+      get {
+        return Backend.IsAnimating;
+      }
+      set {
+        if (value)
+          Backend.StartAnimation ();
+        else
+          Backend.StopAnimation ();
+      }
+    }
+  }
 }
 

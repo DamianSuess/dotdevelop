@@ -28,12 +28,12 @@ using System.Net;
 
 namespace MonoDevelop.Core.Web
 {
-	/// <summary>
-	/// Must be implemented by one HttpMessageHandler in order for credentials to be configured for requests.
-	/// </summary>
-	public interface IHttpCredentialsHandler
-	{
-		ICredentials Credentials { get; set; }
-		bool UseDefaultCredentials { get; set; }
-	}
+  /// <summary>
+  /// Must be implemented by one HttpMessageHandler in order for credentials to be configured for requests.
+  /// </summary>
+  public interface IHttpCredentialsHandler
+  {
+    ICredentials Credentials { get; set; }
+    bool UseDefaultCredentials { get; set; }
+  }
 }

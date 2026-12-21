@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertAssignmentToIfActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestConditionalOperator ()
-		{
-			Test<ConvertAssignmentToIfAction> (@"
+  [TestFixture]
+  public class ConvertAssignmentToIfActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestConditionalOperator ()
+    {
+      Test<ConvertAssignmentToIfAction> (@"
 class TestClass
 {
 	int TestMethod (int o, int p)
@@ -57,12 +57,12 @@ class TestClass
 		return z;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullCoalescingOperator ()
-		{
-			Test<ConvertAssignmentToIfAction> (@"
+    [Test]
+    public void TestNullCoalescingOperator ()
+    {
+      Test<ConvertAssignmentToIfAction> (@"
 class Test
 {
 	object TestMethod (object o, object p)
@@ -84,12 +84,12 @@ class Test
 		return z;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEmbeddedStatement ()
-		{
-			Test<ConvertAssignmentToIfAction> (@"
+    [Test]
+    public void TestEmbeddedStatement ()
+    {
+      Test<ConvertAssignmentToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -111,13 +111,13 @@ class TestClass
 			a = 1;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestAssignment ()
-		{
-			Test<ConvertAssignmentToIfAction> (@"
+    [Test]
+    public void TestAssignment ()
+    {
+      Test<ConvertAssignmentToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -137,7 +137,7 @@ class TestClass
 			a = 1;
 	}
 }");
-			Test<ConvertAssignmentToIfAction> (@"
+      Test<ConvertAssignmentToIfAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -157,9 +157,9 @@ class TestClass
 			a += 1;
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

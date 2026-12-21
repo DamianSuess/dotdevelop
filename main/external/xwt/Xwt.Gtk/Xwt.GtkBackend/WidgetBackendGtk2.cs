@@ -29,98 +29,98 @@ using Xwt.Drawing;
 
 namespace Xwt.GtkBackend
 {
-	public partial class WidgetBackend
-	{
-		bool gettingPreferredSize;
+  public partial class WidgetBackend
+  {
+    bool gettingPreferredSize;
 
-		protected Gtk.Editable EditableWidget 
-		{
-			get { return Widget as Gtk.Editable; }
-		}
+    protected Gtk.Editable EditableWidget 
+    {
+      get { return Widget as Gtk.Editable; }
+    }
 
-		protected virtual void OnSetBackgroundColor (Color color)
-		{
-			EventsRootWidget.SetBackgroundColor (color);
-		}
+    protected virtual void OnSetBackgroundColor (Color color)
+    {
+      EventsRootWidget.SetBackgroundColor (color);
+    }
 
-		public virtual Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
-		{
-			try {
-				SetSizeConstraints (widthConstraint, heightConstraint);
-				gettingPreferredSize = true;
-				var sr = Widget.SizeRequest ();
-				return new Size (sr.Width, sr.Height);
-			} finally {
-				gettingPreferredSize = false;
-			}
-		}
+    public virtual Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
+    {
+      try {
+        SetSizeConstraints (widthConstraint, heightConstraint);
+        gettingPreferredSize = true;
+        var sr = Widget.SizeRequest ();
+        return new Size (sr.Width, sr.Height);
+      } finally {
+        gettingPreferredSize = false;
+      }
+    }
 
-		void EnableSizeCheckEvents ()
-		{
-			if ((enabledEvents & WidgetEvent.PreferredSizeCheck) == 0 && !minSizeSet) {
-				// Enabling a size request event for the first time
-				Widget.SizeRequested += HandleWidgetSizeRequested;
-			}
-		}
+    void EnableSizeCheckEvents ()
+    {
+      if ((enabledEvents & WidgetEvent.PreferredSizeCheck) == 0 && !minSizeSet) {
+        // Enabling a size request event for the first time
+        Widget.SizeRequested += HandleWidgetSizeRequested;
+      }
+    }
 
-		void DisableSizeCheckEvents ()
-		{
-			if ((enabledEvents & WidgetEvent.PreferredSizeCheck) == 0 && !minSizeSet) {
-				// All size request events have been disabled
-				Widget.SizeRequested -= HandleWidgetSizeRequested;
-			}
-		}
+    void DisableSizeCheckEvents ()
+    {
+      if ((enabledEvents & WidgetEvent.PreferredSizeCheck) == 0 && !minSizeSet) {
+        // All size request events have been disabled
+        Widget.SizeRequested -= HandleWidgetSizeRequested;
+      }
+    }
 
-		void HandleWidgetSizeRequested (object o, Gtk.SizeRequestedArgs args)
-		{
-			var req = args.Requisition;
+    void HandleWidgetSizeRequested (object o, Gtk.SizeRequestedArgs args)
+    {
+      var req = args.Requisition;
 
-			if (!gettingPreferredSize && (enabledEvents & WidgetEvent.PreferredSizeCheck) != 0) {
-				SizeConstraint wc = SizeConstraint.Unconstrained, hc = SizeConstraint.Unconstrained;
-				var cp = Widget.Parent as IConstraintProvider;
-				if (cp != null)
-					cp.GetConstraints (Widget, out wc, out hc);
+      if (!gettingPreferredSize && (enabledEvents & WidgetEvent.PreferredSizeCheck) != 0) {
+        SizeConstraint wc = SizeConstraint.Unconstrained, hc = SizeConstraint.Unconstrained;
+        var cp = Widget.Parent as IConstraintProvider;
+        if (cp != null)
+          cp.GetConstraints (Widget, out wc, out hc);
 
-				ApplicationContext.InvokeUserCode (delegate {
-					var w = eventSink.GetPreferredSize (wc, hc);
-					req.Width = (int) w.Width;
-					req.Height = (int) w.Height;
-				});
-			}
+        ApplicationContext.InvokeUserCode (delegate {
+          var w = eventSink.GetPreferredSize (wc, hc);
+          req.Width = (int) w.Width;
+          req.Height = (int) w.Height;
+        });
+      }
 
-			if (Frontend.MinWidth != -1 && Frontend.MinWidth > req.Width)
-				req.Width = (int) Frontend.MinWidth;
-			if (Frontend.MinHeight != -1 && Frontend.MinHeight > req.Height)
-				req.Height = (int) Frontend.MinHeight;
+      if (Frontend.MinWidth != -1 && Frontend.MinWidth > req.Width)
+        req.Width = (int) Frontend.MinWidth;
+      if (Frontend.MinHeight != -1 && Frontend.MinHeight > req.Height)
+        req.Height = (int) Frontend.MinHeight;
 
-			args.Requisition = req;
-		}
+      args.Requisition = req;
+    }
 
-		public void SetMinSize (double width, double height)
-		{
-			if (width != -1 || height != -1) {
-				EnableSizeCheckEvents ();
-				minSizeSet = true;
-				Widget.QueueResize ();
-			}
-			else {
-				minSizeSet = false;
-				DisableSizeCheckEvents ();
-				Widget.QueueResize ();
-			}
-		}
+    public void SetMinSize (double width, double height)
+    {
+      if (width != -1 || height != -1) {
+        EnableSizeCheckEvents ();
+        minSizeSet = true;
+        Widget.QueueResize ();
+      }
+      else {
+        minSizeSet = false;
+        DisableSizeCheckEvents ();
+        Widget.QueueResize ();
+      }
+    }
 
-		public void SetSizeRequest (double width, double height)
-		{
-			Widget.WidthRequest = (int)width;
-			Widget.HeightRequest = (int)height;
-		}
+    public void SetSizeRequest (double width, double height)
+    {
+      Widget.WidthRequest = (int)width;
+      Widget.HeightRequest = (int)height;
+    }
 
-		double opacity = 1d;
-		public double Opacity {
-			get { return opacity; }
-			set { opacity = value; }
-		}
-	}
+    double opacity = 1d;
+    public double Opacity {
+      get { return opacity; }
+      set { opacity = value; }
+    }
+  }
 }
 

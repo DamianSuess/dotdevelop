@@ -31,16 +31,16 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture()]
-	public class TestWrapping : TestBase
-	{
-		[Test]
-		public void TestInitializerWrapAlways()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.ArrayInitializerWrapping = Wrapping.WrapAlways;
-			
-			Test(policy, @"class Test
+  [TestFixture()]
+  public class TestWrapping : TestBase
+  {
+    [Test]
+    public void TestInitializerWrapAlways()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.ArrayInitializerWrapping = Wrapping.WrapAlways;
+      
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -58,15 +58,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInitializerDoNotWrap()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.ArrayInitializerWrapping = Wrapping.DoNotWrap;
+    [Test]
+    public void TestInitializerDoNotWrap()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.ArrayInitializerWrapping = Wrapping.DoNotWrap;
 
-			Test(policy,
+      Test(policy,
 @"class Test
 {
 	void TestMe ()
@@ -84,16 +84,16 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		var foo = new [] { 1, 2, 3 };
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInitializerBraceStyle()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.ArrayInitializerWrapping = Wrapping.WrapAlways;
-			policy.ArrayInitializerBraceStyle = BraceStyle.NextLine;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestInitializerBraceStyle()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.ArrayInitializerWrapping = Wrapping.WrapAlways;
+      policy.ArrayInitializerBraceStyle = BraceStyle.NextLine;
+      
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -116,15 +116,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChainedMethodCallWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.ChainedMethodCallWrapping = Wrapping.WrapAlways;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestChainedMethodCallWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.ChainedMethodCallWrapping = Wrapping.WrapAlways;
+      
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -140,15 +140,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 			.Zoom ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChainedMethodCallDoNotWrapWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.ChainedMethodCallWrapping = Wrapping.DoNotWrap;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestChainedMethodCallDoNotWrapWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.ChainedMethodCallWrapping = Wrapping.DoNotWrap;
+      
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -164,24 +164,24 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		Foo ().Bar ().Zoom ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallArgumentWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+    [Test]
+    public void TestMethodCallArgumentWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
 		Foo (1, 2, 3);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe ()
 	{
@@ -192,18 +192,18 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallArgumentNoNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.SameLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.SameLine;
-			policy.AlignToFirstMethodCallArgument = true;
+    [Test]
+    public void TestMethodCallArgumentNoNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.SameLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.SameLine;
+      policy.AlignToFirstMethodCallArgument = true;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -219,18 +219,18 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		        3);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestMethodCallArgumentDoNotWrapWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotWrap;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+    [Test]
+    public void TestMethodCallArgumentDoNotWrapWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotWrap;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -248,18 +248,18 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		Foo (1, 2, 3);
 	}
 }");
-		}
+    }
 
-		
-		[Test]
-		public void TestIndexerCallArgumentNoNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.IndexerArgumentWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferIndexerOpenBracket = NewLinePlacement.NewLine;
-			policy.IndexerClosingBracketOnNewLine = NewLinePlacement.NewLine;
+    
+    [Test]
+    public void TestIndexerCallArgumentNoNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.IndexerArgumentWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferIndexerOpenBracket = NewLinePlacement.NewLine;
+      policy.IndexerClosingBracketOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -277,17 +277,17 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		] = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestObjectCreationArgumentNoNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+    [Test]
+    public void TestObjectCreationArgumentNoNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -305,17 +305,17 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationParameterNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+    [Test]
+    public void TestMethodDeclarationParameterNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe (int i, int j, int k)
 	{
@@ -331,15 +331,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationParameterDoNotChangeCase1()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
+    [Test]
+    public void TestMethodDeclarationParameterDoNotChangeCase1()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe (
 		int i,
@@ -359,15 +359,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationParameterDoNotChangeCase2()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
+    [Test]
+    public void TestMethodDeclarationParameterDoNotChangeCase2()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe (
 		int i,
@@ -385,15 +385,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationParameterDoNotChangeCase3()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
+    [Test]
+    public void TestMethodDeclarationParameterDoNotChangeCase3()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe (int i,
 	             int j,
@@ -409,17 +409,17 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestOperatorDeclarationParameterNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.SameLine;
+    [Test]
+    public void TestOperatorDeclarationParameterNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.SameLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	public static Test operator + (Test a, Test b)
 	{
@@ -435,17 +435,17 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		return null;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConstructorDeclarationParameterNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+    [Test]
+    public void TestConstructorDeclarationParameterNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	Test (int i, int j, int k)
 	{
@@ -461,23 +461,23 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIndexerDeclarationParameterNewLineWrapping()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.IndexerDeclarationParameterWrapping = Wrapping.WrapAlways;
-			policy.NewLineAferIndexerDeclarationOpenBracket = NewLinePlacement.NewLine;
-			policy.IndexerDeclarationClosingBracketOnNewLine = NewLinePlacement.NewLine;
-			Test(policy, @"class Test
+    [Test]
+    public void TestIndexerDeclarationParameterNewLineWrapping()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.IndexerDeclarationParameterWrapping = Wrapping.WrapAlways;
+      policy.NewLineAferIndexerDeclarationOpenBracket = NewLinePlacement.NewLine;
+      policy.IndexerDeclarationClosingBracketOnNewLine = NewLinePlacement.NewLine;
+      Test(policy, @"class Test
 {
 	int this [int i, int j, int k] {
 		get {
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	int this [
 		int i,
@@ -488,14 +488,14 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIndexerDeclarationAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignToFirstIndexerDeclarationParameter = true;
-			Test(policy, @"class Test
+    [Test]
+    public void TestIndexerDeclarationAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignToFirstIndexerDeclarationParameter = true;
+      Test(policy, @"class Test
 {
 	int this [int i,
 int j,
@@ -504,7 +504,7 @@ int j,
 		}
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	int this [int i,
 	          int j,
@@ -513,17 +513,17 @@ int j,
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallArgumentWrappingDoNotChangeCase1()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+    [Test]
+    public void TestMethodCallArgumentWrappingDoNotChangeCase1()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -545,18 +545,18 @@ int j,
 		);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallArgumentWrappingDoNotChangeCase2()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
-			policy.AlignToFirstMethodCallArgument = true;
+    [Test]
+    public void TestMethodCallArgumentWrappingDoNotChangeCase2()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+      policy.AlignToFirstMethodCallArgument = true;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -576,18 +576,18 @@ int j,
 		);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodCallArgumentWrappingDoNotChangeCase3()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
-			policy.AlignToFirstMethodCallArgument = true;
+    [Test]
+    public void TestMethodCallArgumentWrappingDoNotChangeCase3()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.NewLine;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.NewLine;
+      policy.AlignToFirstMethodCallArgument = true;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -605,36 +605,36 @@ int j,
 		     3);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDoNotTouchMethodDeclarationCase1 ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+    [Test]
+    public void TestDoNotTouchMethodDeclarationCase1 ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	int Foo (int i, double d, Action a)
 	{
 		a ();
 	}
 }",
-			                    @"class Test
+                          @"class Test
 {
 	int Foo (int i, double d, Action a)
 	{
 		a ();
 	}
 }", FormattingMode.Intrusive);
-		}
+    }
 
-		[Test]
-		public void TestNoBlankLinesBetweenEndBraceAndEndParenthesis ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.MinimumBlankLinesBetweenMembers = 1;
+    [Test]
+    public void TestNoBlankLinesBetweenEndBraceAndEndParenthesis ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.MinimumBlankLinesBetweenMembers = 1;
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	int Foo (int i, double d, Action a)
 	{
@@ -647,7 +647,7 @@ int j,
 		});
 	}
 }",
-			                    @"class Test
+                          @"class Test
 {
 	int Foo (int i, double d, Action a)
 	{
@@ -660,17 +660,17 @@ int j,
 		});
 	}
 }", FormattingMode.Intrusive);
-		}
+    }
 
-		[Test]
-		public void TestMethodCallDoNotWrapCorrectionNoAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
-			policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.DoNotCare;
-			policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.DoNotCare;
-			policy.AlignToFirstMethodCallArgument = false;
-			Test(policy, @"class Test
+    [Test]
+    public void TestMethodCallDoNotWrapCorrectionNoAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
+      policy.NewLineAferMethodCallOpenParentheses = NewLinePlacement.DoNotCare;
+      policy.MethodCallClosingParenthesesOnNewLine = NewLinePlacement.DoNotCare;
+      policy.AlignToFirstMethodCallArgument = false;
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -680,7 +680,7 @@ int j,
 				);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe ()
 	{
@@ -690,16 +690,16 @@ int j,
 		);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestMethodCallNoAlignmentHasNoEffectInNewLineCase()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
-			policy.AlignToFirstMethodCallArgument = true;
-			Test(policy, @"class Test
+    [Test]
+    public void TestMethodCallNoAlignmentHasNoEffectInNewLineCase()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
+      policy.AlignToFirstMethodCallArgument = true;
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -710,7 +710,7 @@ int j,
 				);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe ()
 	{
@@ -721,15 +721,15 @@ int j,
 		);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationNoAlignmentHasNoEffectInNewLineCase()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
-			policy.AlignToFirstMethodDeclarationParameter = true;
-			Test(policy, @"class Test
+    [Test]
+    public void TestMethodDeclarationNoAlignmentHasNoEffectInNewLineCase()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodCallArgumentWrapping = Wrapping.DoNotChange;
+      policy.AlignToFirstMethodDeclarationParameter = true;
+      Test(policy, @"class Test
 {
 	void TestMe (
 int test,
@@ -737,7 +737,7 @@ string fooo)
 	{
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe (
 		int test,
@@ -745,43 +745,43 @@ string fooo)
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignToFirstMethodDeclarationParameter = true;
-			Test(policy, @"class Test
+    [Test]
+    public void TestMethodDeclarationAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignToFirstMethodDeclarationParameter = true;
+      Test(policy, @"class Test
 {
 	void TestMe (int test,
 string fooo)
 	{
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe (int test,
 	             string fooo)
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationNoAlignmentHasNoEffectInNewLine2()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
-			policy.AlignToFirstMethodDeclarationParameter = false;
-			Test(policy, @"class Test
+    [Test]
+    public void TestMethodDeclarationNoAlignmentHasNoEffectInNewLine2()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.WrapAlways;
+      policy.AlignToFirstMethodDeclarationParameter = false;
+      Test(policy, @"class Test
 {
 	public void LongMethodCallInMultiple (
 int test,string foo,double bar)
 	{
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	public void LongMethodCallInMultiple (
 		int test,
@@ -790,17 +790,17 @@ int test,string foo,double bar)
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclarationDoNotWrapCorrectionNoAlignment()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
-			policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.DoNotCare;
-			policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.DoNotCare;
-			policy.AlignToFirstMethodDeclarationParameter = false;
-			Test(policy, @"class Test
+    [Test]
+    public void TestMethodDeclarationDoNotWrapCorrectionNoAlignment()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.MethodDeclarationParameterWrapping = Wrapping.DoNotChange;
+      policy.NewLineAferMethodDeclarationOpenParentheses = NewLinePlacement.DoNotCare;
+      policy.MethodDeclarationClosingParenthesesOnNewLine = NewLinePlacement.DoNotCare;
+      policy.AlignToFirstMethodDeclarationParameter = false;
+      Test(policy, @"class Test
 {
 	void TestMe (int bar,
 int test,
@@ -808,7 +808,7 @@ int foo)
 	{
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe (int bar,
 		int test,
@@ -816,13 +816,13 @@ int foo)
 	{
 	}
 }");
-		}
-		[Ignore("FIXME")]
-		[Test]
-		public void TestWrappingBug()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class Test
+    }
+    [Ignore("FIXME")]
+    [Test]
+    public void TestWrappingBug()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -844,7 +844,7 @@ int foo)
             	                      Rethrow: false);
 	}
 }",
-			     @"class Test
+           @"class Test
 {
 	void TestMe ()
 	{
@@ -866,21 +866,21 @@ int foo)
 		                       Rethrow: false);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestWrappingWithSpaceIndent()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignToFirstMethodCallArgument = true;
+    [Test]
+    public void TestWrappingWithSpaceIndent()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignToFirstMethodCallArgument = true;
 
-			TextEditorOptions options = new TextEditorOptions();
-			options.IndentSize = options.TabSize = 2;
-			options.TabsToSpaces = true;
-			options.EolMarker = "\n";
+      TextEditorOptions options = new TextEditorOptions();
+      options.IndentSize = options.TabSize = 2;
+      options.TabsToSpaces = true;
+      options.EolMarker = "\n";
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
   void TestMe ()
   {
@@ -889,7 +889,7 @@ int foo)
     3);
   }
 }",
-			     @"class Test
+           @"class Test
 {
   void TestMe ()
   {
@@ -898,16 +898,16 @@ int foo)
          3);
   }
 }", FormattingMode.Intrusive, options);
-		}
+    }
 
 
-		[Test]
-		public void TestIndexerCase1()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignToFirstIndexerDeclarationParameter = true;
-			policy.IndexerDeclarationParameterWrapping = Wrapping.WrapAlways;
-			Test(policy, @"class ClassDeclaration
+    [Test]
+    public void TestIndexerCase1()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignToFirstIndexerDeclarationParameter = true;
+      policy.IndexerDeclarationParameterWrapping = Wrapping.WrapAlways;
+      Test(policy, @"class ClassDeclaration
 { 
 	public int this [
 int test,
@@ -917,7 +917,7 @@ double bar]
 		get {}
 	}
 }",
-				@"class ClassDeclaration
+        @"class ClassDeclaration
 {
 	public int this [
 		int test,
@@ -926,15 +926,15 @@ double bar]
 		get { }
 	}
 }");
-		}
-			
-		[Test]
-		public void TestIndexerCase2()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.AlignToFirstIndexerDeclarationParameter = true;
-			policy.IndexerDeclarationParameterWrapping = Wrapping.WrapAlways;
-			Test(policy, @"class ClassDeclaration
+    }
+      
+    [Test]
+    public void TestIndexerCase2()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.AlignToFirstIndexerDeclarationParameter = true;
+      policy.IndexerDeclarationParameterWrapping = Wrapping.WrapAlways;
+      Test(policy, @"class ClassDeclaration
 { 
 	public int this [int test,
 string foo,
@@ -943,7 +943,7 @@ double bar]
 		get {}
 	}
 }",
-				@"class ClassDeclaration
+        @"class ClassDeclaration
 {
 	public int this [int test,
 	                 string foo,
@@ -951,13 +951,13 @@ double bar]
 		get { }
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIndexerCase3()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			Test(policy, @"class ClassDeclaration { 
+    [Test]
+    public void TestIndexerCase3()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      Test(policy, @"class ClassDeclaration { 
 	public int this [int test, string foo, double bar]
 	{
 		get {}
@@ -976,7 +976,7 @@ double bar]
 		get {}
 	}
 }",
-				@"class ClassDeclaration
+        @"class ClassDeclaration
 {
 	public int this [int test, string foo, double bar] {
 		get { }
@@ -995,6 +995,6 @@ double bar]
 		get { }
 	}
 }");
-		}
-	}
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // IExpressionEvaluator.cs
 //  
 // Author:
-//	   Carlo kok  <ck@remobjects.com>
+//     Carlo kok  <ck@remobjects.com>
 // 
 // Copyright (c) 2010 RemObjects Software
 // 
@@ -28,9 +28,9 @@ using Mono.Debugging.Evaluation;
 
 namespace Mono.Debugging.Client
 {
-	public interface IExpressionEvaluator
-	{
-		ExpressionEvaluator Evaluator { get; }
-		ObjectValue[] GetLocals (StackFrame sf);
-	}
+  public interface IExpressionEvaluator
+  {
+    ExpressionEvaluator Evaluator { get; }
+    ObjectValue[] GetLocals (StackFrame sf);
+  }
 }

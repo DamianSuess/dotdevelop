@@ -42,91 +42,91 @@ using Microsoft.CodeAnalysis.Editor.Shared.Options;
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	partial class CSharpTextPasteHandler : TextPasteHandler
-	{
-		readonly OptionSet optionSet;
-		readonly CSharpTextEditorIndentation indent;
+  partial class CSharpTextPasteHandler : TextPasteHandler
+  {
+    readonly OptionSet optionSet;
+    readonly CSharpTextEditorIndentation indent;
 
-		public CSharpTextPasteHandler (CSharpTextEditorIndentation indent, OptionSet optionSet)
-		{
-			this.indent = indent;
-			this.optionSet = optionSet;
-		}
+    public CSharpTextPasteHandler (CSharpTextEditorIndentation indent, OptionSet optionSet)
+    {
+      this.indent = indent;
+      this.optionSet = optionSet;
+    }
 
-		public bool InUnitTestMode { get; internal set; }
+    public bool InUnitTestMode { get; internal set; }
 
-		public override string FormatPlainText (int offset, string text, byte [] copyData)
-		{
-			if (indent.DocumentContext?.AnalysisDocument == null)
-				return text;
-			var sourceText = indent.Editor;
-			var syntaxRoot = indent.DocumentContext.AnalysisDocument.GetSyntaxRootAsync ().WaitAndGetResult ();
-			var token = syntaxRoot.FindTokenOnLeftOfPosition (offset);
+    public override string FormatPlainText (int offset, string text, byte [] copyData)
+    {
+      if (indent.DocumentContext?.AnalysisDocument == null)
+        return text;
+      var sourceText = indent.Editor;
+      var syntaxRoot = indent.DocumentContext.AnalysisDocument.GetSyntaxRootAsync ().WaitAndGetResult ();
+      var token = syntaxRoot.FindTokenOnLeftOfPosition (offset);
 
-			if (copyData != null && copyData.Length == 1) {
-				var strategy = TextPasteUtils.Strategies [(PasteStrategy)copyData [0]];
-				text = strategy.Decode (text);
-			}
-			if (CSharpSyntaxFactsService.Instance.IsVerbatimStringLiteral (token)) {
-				int idx = text.IndexOf ('"');
-				if (idx > 0 && !token.Text.EndsWith ("\"", System.StringComparison.Ordinal))
-					return TextPasteUtils.VerbatimStringStrategy.Encode (text.Substring (0, idx)) + text.Substring (idx);
-				return TextPasteUtils.VerbatimStringStrategy.Encode (text);
-			}
+      if (copyData != null && copyData.Length == 1) {
+        var strategy = TextPasteUtils.Strategies [(PasteStrategy)copyData [0]];
+        text = strategy.Decode (text);
+      }
+      if (CSharpSyntaxFactsService.Instance.IsVerbatimStringLiteral (token)) {
+        int idx = text.IndexOf ('"');
+        if (idx > 0 && !token.Text.EndsWith ("\"", System.StringComparison.Ordinal))
+          return TextPasteUtils.VerbatimStringStrategy.Encode (text.Substring (0, idx)) + text.Substring (idx);
+        return TextPasteUtils.VerbatimStringStrategy.Encode (text);
+      }
 
-			if (CSharpSyntaxFactsService.Instance.IsStringLiteral (token)) {
-				int idx = text.IndexOf ('"');
-				if (idx > 0 && !token.Text.EndsWith ("\"", System.StringComparison.Ordinal))
-					return TextPasteUtils.StringLiteralStrategy.Encode (text.Substring (0, idx)) + text.Substring (idx);
-				return TextPasteUtils.StringLiteralStrategy.Encode (text);
-			}
+      if (CSharpSyntaxFactsService.Instance.IsStringLiteral (token)) {
+        int idx = text.IndexOf ('"');
+        if (idx > 0 && !token.Text.EndsWith ("\"", System.StringComparison.Ordinal))
+          return TextPasteUtils.StringLiteralStrategy.Encode (text.Substring (0, idx)) + text.Substring (idx);
+        return TextPasteUtils.StringLiteralStrategy.Encode (text);
+      }
 
-			return text;
-		}
+      return text;
+    }
 
-		public override byte [] GetCopyData (int offset, int length)
-		{
-			if (indent.DocumentContext?.AnalysisDocument == null)
-				return null;
-			var syntaxRoot = indent.DocumentContext.AnalysisDocument.GetSyntaxRootAsync ().WaitAndGetResult ();
-			var token = syntaxRoot.FindToken (offset);
+    public override byte [] GetCopyData (int offset, int length)
+    {
+      if (indent.DocumentContext?.AnalysisDocument == null)
+        return null;
+      var syntaxRoot = indent.DocumentContext.AnalysisDocument.GetSyntaxRootAsync ().WaitAndGetResult ();
+      var token = syntaxRoot.FindToken (offset);
 
-			if (token.SpanStart + 1 < offset && CSharpSyntaxFactsService.Instance.IsVerbatimStringLiteral (token))
-				return new [] { (byte)PasteStrategy.VerbatimString };
+      if (token.SpanStart + 1 < offset && CSharpSyntaxFactsService.Instance.IsVerbatimStringLiteral (token))
+        return new [] { (byte)PasteStrategy.VerbatimString };
 
-			if (token.SpanStart < offset && CSharpSyntaxFactsService.Instance.IsStringLiteral (token)) 
-				return new [] { (byte)PasteStrategy.StringLiteral };
+      if (token.SpanStart < offset && CSharpSyntaxFactsService.Instance.IsStringLiteral (token)) 
+        return new [] { (byte)PasteStrategy.StringLiteral };
 
-			return null;
-		}
+      return null;
+    }
 
-		public override async Task PostFomatPastedText (int offset, int length)
-		{
-			if (indent.Editor.Options.IndentStyle == IndentStyle.None ||
-			  indent.Editor.Options.IndentStyle == IndentStyle.Auto)
-				return;
-			var doc = indent.DocumentContext.AnalysisDocument;
-			if (doc == null)
-				return;
-			var options = await doc.GetOptionsAsync ();
-			if (!options.GetOption (FeatureOnOffOptions.FormatOnPaste, doc.Project.Language))
-				return;
+    public override async Task PostFomatPastedText (int offset, int length)
+    {
+      if (indent.Editor.Options.IndentStyle == IndentStyle.None ||
+        indent.Editor.Options.IndentStyle == IndentStyle.Auto)
+        return;
+      var doc = indent.DocumentContext.AnalysisDocument;
+      if (doc == null)
+        return;
+      var options = await doc.GetOptionsAsync ();
+      if (!options.GetOption (FeatureOnOffOptions.FormatOnPaste, doc.Project.Language))
+        return;
 
-			var formattingService = doc.GetLanguageService<IEditorFormattingService> ();
-			if (formattingService == null || !formattingService.SupportsFormatOnPaste)
-				return;
-			var text = await doc.GetTextAsync ();
-			if (offset + length > text.Length) {
-				LoggingService.LogError ($"CSharpTextPasteHandler.PostFormatPastedText out of range {offset}/{length} in a document of length {text.Length} (editor length {indent.Editor.Length}).");
-				return;
-			}
-			var changes = await formattingService.GetFormattingChangesOnPasteAsync (doc, new TextSpan (offset, length), default (CancellationToken));
-			if (changes == null)
-				return;
+      var formattingService = doc.GetLanguageService<IEditorFormattingService> ();
+      if (formattingService == null || !formattingService.SupportsFormatOnPaste)
+        return;
+      var text = await doc.GetTextAsync ();
+      if (offset + length > text.Length) {
+        LoggingService.LogError ($"CSharpTextPasteHandler.PostFormatPastedText out of range {offset}/{length} in a document of length {text.Length} (editor length {indent.Editor.Length}).");
+        return;
+      }
+      var changes = await formattingService.GetFormattingChangesOnPasteAsync (doc, new TextSpan (offset, length), default (CancellationToken));
+      if (changes == null)
+        return;
 
-			indent.Editor.ApplyTextChanges (changes);
-			indent.Editor.FixVirtualIndentation ();
-		}
+      indent.Editor.ApplyTextChanges (changes);
+      indent.Editor.FixVirtualIndentation ();
+    }
 
-	}
+  }
 }

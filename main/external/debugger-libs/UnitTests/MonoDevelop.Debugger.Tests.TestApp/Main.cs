@@ -31,12 +31,12 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Debugger.Tests.TestApp
 {
-	class MainClass
-	{
-		public static void Main (string[] args)
-		{
-			var test = Activator.CreateInstance (Type.GetType ("MonoDevelop.Debugger.Tests.TestApp." + args [0]));
-			test.GetType().GetMethod ("RunTest").Invoke (null, null);
-		}
-	}
+  class MainClass
+  {
+    public static void Main (string[] args)
+    {
+      var test = Activator.CreateInstance (Type.GetType ("MonoDevelop.Debugger.Tests.TestApp." + args [0]));
+      test.GetType().GetMethod ("RunTest").Invoke (null, null);
+    }
+  }
 }

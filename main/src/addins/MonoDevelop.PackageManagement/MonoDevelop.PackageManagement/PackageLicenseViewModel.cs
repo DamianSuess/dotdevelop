@@ -30,29 +30,29 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageLicenseViewModel : ViewModelBase<PackageLicenseViewModel>
-	{
-		NuGetPackageLicense packageLicense;
-		
-		public PackageLicenseViewModel (NuGetPackageLicense packageLicense)
-		{
-			this.packageLicense = packageLicense;
-		}
-		
-		public string Id {
-			get { return packageLicense.PackageId; }
-		}
-		
-		public Uri LicenseUrl {
-			get { return packageLicense.LicenseUrl; }
-		}
+  internal class PackageLicenseViewModel : ViewModelBase<PackageLicenseViewModel>
+  {
+    NuGetPackageLicense packageLicense;
+    
+    public PackageLicenseViewModel (NuGetPackageLicense packageLicense)
+    {
+      this.packageLicense = packageLicense;
+    }
+    
+    public string Id {
+      get { return packageLicense.PackageId; }
+    }
+    
+    public Uri LicenseUrl {
+      get { return packageLicense.LicenseUrl; }
+    }
 
-		public string Author {
-			get { return packageLicense.PackageAuthor; }
-		}
+    public string Author {
+      get { return packageLicense.PackageAuthor; }
+    }
 
-		public Uri IconUrl {
-			get { return packageLicense.IconUrl; }
-		}
-	}
+    public Uri IconUrl {
+      get { return packageLicense.IconUrl; }
+    }
+  }
 }

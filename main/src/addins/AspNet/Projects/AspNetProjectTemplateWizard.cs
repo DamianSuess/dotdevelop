@@ -28,16 +28,16 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	class AspNetProjectTemplateWizard : TemplateWizard
-	{
-		public override string Id {
-			get { return "MonoDevelop.AspNet.ProjectTemplateWizard"; }
-		}
+  class AspNetProjectTemplateWizard : TemplateWizard
+  {
+    public override string Id {
+      get { return "MonoDevelop.AspNet.ProjectTemplateWizard"; }
+    }
 
-		public override WizardPage GetPage (int pageNumber)
-		{
-			return new AspNetProjectTemplateWizardPage (this);
-		}
-	}
+    public override WizardPage GetPage (int pageNumber)
+    {
+      return new AspNetProjectTemplateWizardPage (this);
+    }
+  }
 }
 

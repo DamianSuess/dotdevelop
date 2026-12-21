@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture]
-	public class TestLinq : TestBase
-	{
-		[Test]
-		public void TestBasicQuery ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+  [TestFixture]
+  public class TestLinq : TestBase
+  {
+    [Test]
+    public void TestBasicQuery ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -54,14 +54,14 @@ class Test
 		         select y;
 	}
 }");
-		}
+    }
 
-		[Ignore]
-		[Test]
-		public void TestFormatWhole ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Ignore]
+    [Test]
+    public void TestFormatWhole ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -78,13 +78,13 @@ class Test
 		        select y;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFormatParenthesized ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Test]
+    public void TestFormatParenthesized ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -101,13 +101,13 @@ class Test
 		         select y);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFormatInExpression ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Test]
+    public void TestFormatInExpression ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -124,14 +124,14 @@ class Test
 		             select y).First ();
 	}
 }");
-		}
+    }
 
-		[Ignore]
-		[Test]
-		public void TestFormatMultiple ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Ignore]
+    [Test]
+    public void TestFormatMultiple ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -152,13 +152,13 @@ class Test
 		        select y;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExpression ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Test]
+    public void TestExpression ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -177,14 +177,14 @@ class Test
 		            3;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicQueryNoLines ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.NewLineBeforeNewQueryClause = NewLinePlacement.SameLine;
-			Test (policy, @"
+    [Test]
+    public void TestBasicQueryNoLines ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.NewLineBeforeNewQueryClause = NewLinePlacement.SameLine;
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -200,14 +200,14 @@ class Test
 		var x = from y in z select y;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicQueryAlwaysChangeLines ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.NewLineBeforeNewQueryClause = NewLinePlacement.NewLine;
-			Test (policy, @"
+    [Test]
+    public void TestBasicQueryAlwaysChangeLines ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.NewLineBeforeNewQueryClause = NewLinePlacement.NewLine;
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -224,14 +224,14 @@ class Test
 		        select y;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBasicQueryAddLine ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
-			policy.NewLineBeforeNewQueryClause = NewLinePlacement.NewLine;
-			Test (policy, @"
+    [Test]
+    public void TestBasicQueryAddLine ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+      policy.NewLineBeforeNewQueryClause = NewLinePlacement.NewLine;
+      Test (policy, @"
 class Test
 {
 	public void Foo ()
@@ -247,7 +247,7 @@ class Test
 		        select y;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

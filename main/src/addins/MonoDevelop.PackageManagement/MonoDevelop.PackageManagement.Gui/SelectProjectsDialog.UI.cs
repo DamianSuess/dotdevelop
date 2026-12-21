@@ -32,86 +32,86 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement
 {
-	partial class SelectProjectsDialog : Dialog
-	{
-		Label topLabel;
-		VBox projectsListView;
-		DialogButton okButton;
-		List<CheckBox> checkBoxes = new List<CheckBox> ();
+  partial class SelectProjectsDialog : Dialog
+  {
+    Label topLabel;
+    VBox projectsListView;
+    DialogButton okButton;
+    List<CheckBox> checkBoxes = new List<CheckBox> ();
 
-		void Build ()
-		{
-			Title = GettextCatalog.GetString ("Select Projects");
-			Width = 420;
-			Height = 330;
-			Padding = 20;
+    void Build ()
+    {
+      Title = GettextCatalog.GetString ("Select Projects");
+      Width = 420;
+      Height = 330;
+      Padding = 20;
 
-			var mainVBox = new VBox ();
-			Content = mainVBox;
+      var mainVBox = new VBox ();
+      Content = mainVBox;
 
-			topLabel = new Label ();
-			topLabel.Wrap = WrapMode.Word;
-			mainVBox.PackStart (topLabel);
+      topLabel = new Label ();
+      topLabel.Wrap = WrapMode.Word;
+      mainVBox.PackStart (topLabel);
 
-			projectsListView = new VBox ();
+      projectsListView = new VBox ();
 
-			var projectsListScrollView = new ScrollView (projectsListView);
-			projectsListScrollView.HorizontalScrollPolicy = ScrollPolicy.Never;
-			projectsListScrollView.VerticalScrollPolicy = ScrollPolicy.Automatic;
-			projectsListScrollView.BorderVisible = false;
-			projectsListScrollView.BackgroundColor = Ide.Gui.Styles.BackgroundColor;
-			projectsListScrollView.Content = projectsListView;
+      var projectsListScrollView = new ScrollView (projectsListView);
+      projectsListScrollView.HorizontalScrollPolicy = ScrollPolicy.Never;
+      projectsListScrollView.VerticalScrollPolicy = ScrollPolicy.Automatic;
+      projectsListScrollView.BorderVisible = false;
+      projectsListScrollView.BackgroundColor = Ide.Gui.Styles.BackgroundColor;
+      projectsListScrollView.Content = projectsListView;
 
-			mainVBox.PackStart (projectsListScrollView, true, true);
+      mainVBox.PackStart (projectsListScrollView, true, true);
 
-			var cancelButton = new DialogButton (Command.Cancel);
-			Buttons.Add (cancelButton);
+      var cancelButton = new DialogButton (Command.Cancel);
+      Buttons.Add (cancelButton);
 
-			okButton = new DialogButton (Command.Ok);
-			okButton.Sensitive = false;
-			Buttons.Add (okButton);
-		}
+      okButton = new DialogButton (Command.Ok);
+      okButton.Sensitive = false;
+      Buttons.Add (okButton);
+    }
 
-		void AddProject (SelectedProjectViewModel project)
-		{
-			var hbox = new HBox ();
-			hbox.Tag = project;
+    void AddProject (SelectedProjectViewModel project)
+    {
+      var hbox = new HBox ();
+      hbox.Tag = project;
 
-			var checkBox = new CheckBox ();
-			checkBox.Label = project.Name;
-			checkBox.Tag = project;
-			checkBox.Active = project.IsSelected;
-			checkBox.Clicked += ProjectCheckBoxClicked;
-			hbox.PackStart (checkBox);
+      var checkBox = new CheckBox ();
+      checkBox.Label = project.Name;
+      checkBox.Tag = project;
+      checkBox.Active = project.IsSelected;
+      checkBox.Clicked += ProjectCheckBoxClicked;
+      hbox.PackStart (checkBox);
 
-			checkBoxes.Add (checkBox);
+      checkBoxes.Add (checkBox);
 
-			projectsListView.PackStart (hbox);
-		}
+      projectsListView.PackStart (hbox);
+    }
 
-		void ProjectCheckBoxClicked (object sender, EventArgs e)
-		{
-			var checkBox = (CheckBox)sender;
-			var project = (SelectedProjectViewModel)checkBox.Tag;
-			project.IsSelected = checkBox.Active;
+    void ProjectCheckBoxClicked (object sender, EventArgs e)
+    {
+      var checkBox = (CheckBox)sender;
+      var project = (SelectedProjectViewModel)checkBox.Tag;
+      project.IsSelected = checkBox.Active;
 
-			UpdateOkButtonSensitivity ();
-		}
+      UpdateOkButtonSensitivity ();
+    }
 
-		void UpdateOkButtonSensitivity ()
-		{
-			okButton.Sensitive = viewModel.GetSelectedProjects ().Any ();
-		}
+    void UpdateOkButtonSensitivity ()
+    {
+      okButton.Sensitive = viewModel.GetSelectedProjects ().Any ();
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			base.Dispose (disposing);
+    protected override void Dispose (bool disposing)
+    {
+      base.Dispose (disposing);
 
-			if (disposing) {
-				foreach (CheckBox checkBox in checkBoxes) {
-					checkBox.Clicked -= ProjectCheckBoxClicked;
-				}
-			}
-		}
-	}
+      if (disposing) {
+        foreach (CheckBox checkBox in checkBoxes) {
+          checkBox.Clicked -= ProjectCheckBoxClicked;
+        }
+      }
+    }
+  }
 }

@@ -29,23 +29,23 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	public abstract class StringTagProvider<T>: IStringTagProvider
-	{
-		IEnumerable<StringTagDescription> IStringTagProvider.GetTags (Type type)
-		{
-			if (typeof(T).IsAssignableFrom (type))
-				return GetTags ();
-			else
-				return new StringTagDescription [0];
-		}
-		
-		object IStringTagProvider.GetTagValue (object instance, string tag)
-		{
-			return GetTagValue ((T) instance, tag);
-		}
-		
-		public abstract object GetTagValue (T instance, string tag);
+  public abstract class StringTagProvider<T>: IStringTagProvider
+  {
+    IEnumerable<StringTagDescription> IStringTagProvider.GetTags (Type type)
+    {
+      if (typeof(T).IsAssignableFrom (type))
+        return GetTags ();
+      else
+        return new StringTagDescription [0];
+    }
+    
+    object IStringTagProvider.GetTagValue (object instance, string tag)
+    {
+      return GetTagValue ((T) instance, tag);
+    }
+    
+    public abstract object GetTagValue (T instance, string tag);
 
-		public abstract IEnumerable<StringTagDescription> GetTags ();
-	}
+    public abstract IEnumerable<StringTagDescription> GetTags ();
+  }
 }

@@ -35,50 +35,50 @@ using MonoDevelop.Core.LogReporting;
 
 namespace MonoDevelop.Ide
 {
-	public class LogReportingStartup : CommandHandler
-	{
-		static bool ShouldPromptToOptIn = Environment.GetEnvironmentVariable ("MONODEVELOP_TEST_CRASH_REPORTING") == "prompt";
+  public class LogReportingStartup : CommandHandler
+  {
+    static bool ShouldPromptToOptIn = Environment.GetEnvironmentVariable ("MONODEVELOP_TEST_CRASH_REPORTING") == "prompt";
 
-		protected override void Run ()
-		{
-			// Attach a handler for when exceptions need to be processed
-			LoggingService.UnhandledErrorOccurred = (enabled, ex, willShutdown) => {
-				if (Platform.IsMac)
-					return true;
+    protected override void Run ()
+    {
+      // Attach a handler for when exceptions need to be processed
+      LoggingService.UnhandledErrorOccurred = (enabled, ex, willShutdown) => {
+        if (Platform.IsMac)
+          return true;
 
-				var doNotSend = new AlertButton (GettextCatalog.GetString ("Do _Not Send"));
-				var sendOnce = new AlertButton (GettextCatalog.GetString ("_Send This Time"));
-				var alwaysSend = new AlertButton (GettextCatalog.GetString ("_Always Send"));
-				
-				string message = null;
-				string title = willShutdown
-					? GettextCatalog.GetString ("A fatal error has occurred")
-					: GettextCatalog.GetString ("An error has occurred");
+        var doNotSend = new AlertButton (GettextCatalog.GetString ("Do _Not Send"));
+        var sendOnce = new AlertButton (GettextCatalog.GetString ("_Send This Time"));
+        var alwaysSend = new AlertButton (GettextCatalog.GetString ("_Always Send"));
+        
+        string message = null;
+        string title = willShutdown
+          ? GettextCatalog.GetString ("A fatal error has occurred")
+          : GettextCatalog.GetString ("An error has occurred");
 
-				if (!ShouldPromptToOptIn && enabled.GetValueOrDefault ()) {
-					if (willShutdown) {
-						message = GettextCatalog.GetString (
-							"Details of this error have been automatically sent to Microsoft for analysis.");
-						message += GettextCatalog.GetString (" {0} will now close.", BrandingService.ApplicationName);
-						MessageService.ShowError (null, title, message, ex, false, AlertButton.Ok);
-					}
-					return enabled;
-				}
+        if (!ShouldPromptToOptIn && enabled.GetValueOrDefault ()) {
+          if (willShutdown) {
+            message = GettextCatalog.GetString (
+              "Details of this error have been automatically sent to Microsoft for analysis.");
+            message += GettextCatalog.GetString (" {0} will now close.", BrandingService.ApplicationName);
+            MessageService.ShowError (null, title, message, ex, false, AlertButton.Ok);
+          }
+          return enabled;
+        }
 
-				message = GettextCatalog.GetString (
-					"Details of errors, along with anonymous usage information, can be sent to Microsoft to " +
-					"help improve {0}. Do you wish to send this information?", BrandingService.ApplicationName);
-				var result = MessageService.ShowError (null, title, message, ex, false, doNotSend, sendOnce, alwaysSend);
+        message = GettextCatalog.GetString (
+          "Details of errors, along with anonymous usage information, can be sent to Microsoft to " +
+          "help improve {0}. Do you wish to send this information?", BrandingService.ApplicationName);
+        var result = MessageService.ShowError (null, title, message, ex, false, doNotSend, sendOnce, alwaysSend);
 
-				if (result == sendOnce) {
-					return null;
-				} else if (result == alwaysSend) {
-					return true;
-				} else {
-					return false;
-				}
-			};
-		}
-	}
+        if (result == sendOnce) {
+          return null;
+        } else if (result == alwaysSend) {
+          return true;
+        } else {
+          return false;
+        }
+      };
+    }
+  }
 }
 

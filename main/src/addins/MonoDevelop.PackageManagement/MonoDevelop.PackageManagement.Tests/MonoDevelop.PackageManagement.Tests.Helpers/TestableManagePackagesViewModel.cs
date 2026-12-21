@@ -32,93 +32,93 @@ using NuGet.PackageManagement.UI;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableManagePackagesViewModel : ManagePackagesViewModel
-	{
-		public RecentManagedNuGetPackagesRepository RecentPackagesRepository;
-		public FakeNuGetProjectContext FakeNuGetProjectContext;
+  class TestableManagePackagesViewModel : ManagePackagesViewModel
+  {
+    public RecentManagedNuGetPackagesRepository RecentPackagesRepository;
+    public FakeNuGetProjectContext FakeNuGetProjectContext;
 
-		public TestableManagePackagesViewModel (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject dotNetProject)
-			: this (
-				solutionManager,
-				dotNetProject,
-				new FakeNuGetProjectContext (),
-				new RecentManagedNuGetPackagesRepository ())
-		{
-		}
+    public TestableManagePackagesViewModel (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject dotNetProject)
+      : this (
+        solutionManager,
+        dotNetProject,
+        new FakeNuGetProjectContext (),
+        new RecentManagedNuGetPackagesRepository ())
+    {
+    }
 
-		public TestableManagePackagesViewModel (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject dotNetProject,
-			FakeNuGetProjectContext projectContext,
-			RecentManagedNuGetPackagesRepository recentPackagesRepository)
-			: base (solutionManager, dotNetProject.ParentSolution, projectContext, recentPackagesRepository, dotNetProject)
-		{
-			FakeNuGetProjectContext = projectContext;
-			RecentPackagesRepository = recentPackagesRepository;
-		}
+    public TestableManagePackagesViewModel (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject dotNetProject,
+      FakeNuGetProjectContext projectContext,
+      RecentManagedNuGetPackagesRepository recentPackagesRepository)
+      : base (solutionManager, dotNetProject.ParentSolution, projectContext, recentPackagesRepository, dotNetProject)
+    {
+      FakeNuGetProjectContext = projectContext;
+      RecentPackagesRepository = recentPackagesRepository;
+    }
 
-		public TestableManagePackagesViewModel (
-			IMonoDevelopSolutionManager solutionManager,
-			ISolution solution)
-			: this (
-				solutionManager,
-				solution,
-				new FakeNuGetProjectContext (),
-				new RecentManagedNuGetPackagesRepository ())
-		{
-		}
+    public TestableManagePackagesViewModel (
+      IMonoDevelopSolutionManager solutionManager,
+      ISolution solution)
+      : this (
+        solutionManager,
+        solution,
+        new FakeNuGetProjectContext (),
+        new RecentManagedNuGetPackagesRepository ())
+    {
+    }
 
-		public TestableManagePackagesViewModel (
-			IMonoDevelopSolutionManager solutionManager,
-			ISolution solution,
-			FakeNuGetProjectContext projectContext,
-			RecentManagedNuGetPackagesRepository recentPackagesRepository)
-			: base (solutionManager, solution, projectContext, recentPackagesRepository, null)
-		{
-			FakeNuGetProjectContext = projectContext;
-			RecentPackagesRepository = recentPackagesRepository;
-		}
+    public TestableManagePackagesViewModel (
+      IMonoDevelopSolutionManager solutionManager,
+      ISolution solution,
+      FakeNuGetProjectContext projectContext,
+      RecentManagedNuGetPackagesRepository recentPackagesRepository)
+      : base (solutionManager, solution, projectContext, recentPackagesRepository, null)
+    {
+      FakeNuGetProjectContext = projectContext;
+      RecentPackagesRepository = recentPackagesRepository;
+    }
 
-		public FakePackageFeed PackageFeed = new FakePackageFeed ();
-		public Func<PackageLoadContext, IPackageFeed> CreatePackageFeedAction = context => { return null; };
+    public FakePackageFeed PackageFeed = new FakePackageFeed ();
+    public Func<PackageLoadContext, IPackageFeed> CreatePackageFeedAction = context => { return null; };
 
-		protected override IPackageFeed CreatePackageFeed (PackageLoadContext context)
-		{
-			return CreatePackageFeedAction (context) ?? PackageFeed;
-		}
+    protected override IPackageFeed CreatePackageFeed (PackageLoadContext context)
+    {
+      return CreatePackageFeedAction (context) ?? PackageFeed;
+    }
 
-		protected override Task CreateReadPackagesTask ()
-		{
-			ReadPackagesTask = base.CreateReadPackagesTask ();
-			return ReadPackagesTask;
-		}
+    protected override Task CreateReadPackagesTask ()
+    {
+      ReadPackagesTask = base.CreateReadPackagesTask ();
+      return ReadPackagesTask;
+    }
 
-		public Task ReadPackagesTask;
+    public Task ReadPackagesTask;
 
-		protected override Task LoadPackagesAsync (PackageItemLoader loader, CancellationToken token)
-		{
-			if (LoadPackagesAsyncTask != null) {
-				return LoadPackagesAsyncTask (loader, token);
-			}
-			return base.LoadPackagesAsync (loader, token);
-		}
+    protected override Task LoadPackagesAsync (PackageItemLoader loader, CancellationToken token)
+    {
+      if (LoadPackagesAsyncTask != null) {
+        return LoadPackagesAsyncTask (loader, token);
+      }
+      return base.LoadPackagesAsync (loader, token);
+    }
 
-		public Func<PackageItemLoader, CancellationToken, Task> LoadPackagesAsyncTask;
+    public Func<PackageItemLoader, CancellationToken, Task> LoadPackagesAsyncTask;
 
-		public Task CallBaseLoadPackagesAsyncTask (PackageItemLoader loader, CancellationToken token)
-		{
-			return base.LoadPackagesAsync (loader, token);
-		}
+    public Task CallBaseLoadPackagesAsyncTask (PackageItemLoader loader, CancellationToken token)
+    {
+      return base.LoadPackagesAsync (loader, token);
+    }
 
-		public Task GetPackagesInstalledInProjectTask;
+    public Task GetPackagesInstalledInProjectTask;
 
-		protected override Task GetPackagesInstalledInProjects ()
-		{
-			GetPackagesInstalledInProjectTask = base.GetPackagesInstalledInProjects ();
-			return GetPackagesInstalledInProjectTask;
-		}
-	}
+    protected override Task GetPackagesInstalledInProjects ()
+    {
+      GetPackagesInstalledInProjectTask = base.GetPackagesInstalledInProjects ();
+      return GetPackagesInstalledInProjectTask;
+    }
+  }
 }
 

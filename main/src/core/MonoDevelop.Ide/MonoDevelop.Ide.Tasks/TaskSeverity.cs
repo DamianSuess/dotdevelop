@@ -28,12 +28,12 @@
 
 namespace MonoDevelop.Ide.Tasks
 {
-	public enum TaskSeverity
-	{
-		Error,
-		Warning,
-		Information,
-		Comment
-	}
+  public enum TaskSeverity
+  {
+    Error,
+    Warning,
+    Information,
+    Comment
+  }
 }
 

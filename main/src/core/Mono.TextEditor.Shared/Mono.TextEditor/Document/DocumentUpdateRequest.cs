@@ -27,75 +27,75 @@ using System;
 
 namespace Mono.TextEditor
 {
-	abstract class DocumentUpdateRequest
-	{
-		public abstract void Update (MonoTextEditor editor);
-	}
-	
-	class SinglePositionUpdate : DocumentUpdateRequest
-	{
-		int line, column;
-		
-		public SinglePositionUpdate (int line, int column)
-		{
-			this.line = line;
-			this.column = column;
-		}
-		
-		public override void Update (MonoTextEditor editor)
-		{
-			editor.RedrawPosition (line, column);
-		}
-	}
-	
-	class UpdateAll : DocumentUpdateRequest
-	{
-		public bool RemoveLineCache { get; set; }
+  abstract class DocumentUpdateRequest
+  {
+    public abstract void Update (MonoTextEditor editor);
+  }
+  
+  class SinglePositionUpdate : DocumentUpdateRequest
+  {
+    int line, column;
+    
+    public SinglePositionUpdate (int line, int column)
+    {
+      this.line = line;
+      this.column = column;
+    }
+    
+    public override void Update (MonoTextEditor editor)
+    {
+      editor.RedrawPosition (line, column);
+    }
+  }
+  
+  class UpdateAll : DocumentUpdateRequest
+  {
+    public bool RemoveLineCache { get; set; }
 
-		public override void Update (MonoTextEditor editor)
-		{
-			if (RemoveLineCache)
-				editor.TextViewMargin.PurgeLayoutCache ();
-			editor.QueueDraw ();
-		}
-	}
-	
-	class LineUpdate : DocumentUpdateRequest
-	{
-		int line;
+    public override void Update (MonoTextEditor editor)
+    {
+      if (RemoveLineCache)
+        editor.TextViewMargin.PurgeLayoutCache ();
+      editor.QueueDraw ();
+    }
+  }
+  
+  class LineUpdate : DocumentUpdateRequest
+  {
+    int line;
 
-		public bool RemoveLineCache { get; set; }
+    public bool RemoveLineCache { get; set; }
 
-		public LineUpdate (int line)
-		{
-			this.line = line;
-		}
-		
-		public override void Update (MonoTextEditor editor)
-		{
-			editor.RedrawLine (line, RemoveLineCache);
-		}
-	}
-	
-	class MultipleLineUpdate : DocumentUpdateRequest
-	{
-		int start, end;
+    public LineUpdate (int line)
+    {
+      this.line = line;
+    }
+    
+    public override void Update (MonoTextEditor editor)
+    {
+      editor.RedrawLine (line, RemoveLineCache);
+    }
+  }
+  
+  class MultipleLineUpdate : DocumentUpdateRequest
+  {
+    int start, end;
 
-		public bool RemoveLineCache { get; set; }
+    public bool RemoveLineCache { get; set; }
 
-		public MultipleLineUpdate (int start, int end)
-		{
-			this.start = start;
-			this.end   = end;
-		}
-		
-		public override void Update (MonoTextEditor editor)
-		{
-			if (start == end) {
-				editor.RedrawLine (start, RemoveLineCache);
-			} else {
-				editor.RedrawLines (start, end, RemoveLineCache);
-			}
-		}
-	}
+    public MultipleLineUpdate (int start, int end)
+    {
+      this.start = start;
+      this.end   = end;
+    }
+    
+    public override void Update (MonoTextEditor editor)
+    {
+      if (start == end) {
+        editor.RedrawLine (start, RemoveLineCache);
+      } else {
+        editor.RedrawLines (start, end, RemoveLineCache);
+      }
+    }
+  }
 }

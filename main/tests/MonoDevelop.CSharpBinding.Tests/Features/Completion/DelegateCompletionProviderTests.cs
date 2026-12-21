@@ -32,18 +32,18 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class DelegateCompletionProviderTests : AbstractCSharpCompletionProviderTests
-	{
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new DelegateCompletionProvider ();
-		}
+  [TestFixture]
+  class DelegateCompletionProviderTests : AbstractCSharpCompletionProviderTests
+  {
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new DelegateCompletionProvider ();
+    }
 
-		[Test]
-		public void TestNameGenerationMember ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestNameGenerationMember ()
+    {
+      VerifyItemExists (@"
 using System;
 
 public class A
@@ -60,12 +60,12 @@ public class B
 		test.FooBar += $$
 	}
 }", "Test_FooBar");
-		}
+    }
 
-		[Test]
-		public void TestNameGeneration ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestNameGeneration ()
+    {
+      VerifyItemExists (@"
 using System;
 
 public class A
@@ -77,12 +77,12 @@ public class A
 		FooBar += $$
 	}
 }", "A_FooBar");
-		}
+    }
 
-		[Test]
-		public void TestNameClash ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestNameClash ()
+    {
+      VerifyItemExists (@"
 using System;
 
 public class A
@@ -103,6 +103,6 @@ public class B
 	{
 	}
 }", "Test_FooBar1");
-		}
-	}
+    }
+  }
 }

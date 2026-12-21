@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class SpinButtonTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new SpinButton ();
-		}
-	}
+  public class SpinButtonTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new SpinButton ();
+    }
+  }
 }
 

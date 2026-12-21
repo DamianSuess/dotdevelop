@@ -2,7 +2,7 @@
 // Unit tests for DeclareEventsExplicitlyRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -36,47 +36,47 @@ using Test.Rules.Fixtures;
 
 namespace Tests.Rules.Correctness {
 
-	[TestFixture]
-	public class DeclareEventsExplicitlyTest : TypeRuleTestFixture<DeclareEventsExplicitlyRule> {
+  [TestFixture]
+  public class DeclareEventsExplicitlyTest : TypeRuleTestFixture<DeclareEventsExplicitlyRule> {
 
-		struct StructInstanceCorrect {
-			public event EventHandler<EventArgs> MyEvent;
-		}
+    struct StructInstanceCorrect {
+      public event EventHandler<EventArgs> MyEvent;
+    }
 
-		struct StructInstanceIncorrect {
-			public EventHandler<EventArgs> MyEvent;
-		}
+    struct StructInstanceIncorrect {
+      public EventHandler<EventArgs> MyEvent;
+    }
 
-		class GenericClassStaticCorrect {
-			public static event EventHandler<EventArgs> MyEvent;
-		}
+    class GenericClassStaticCorrect {
+      public static event EventHandler<EventArgs> MyEvent;
+    }
 
-		class GenericClassStaticIncorect {
-			public static EventHandler<EventArgs> MyEvent;
-			public event EventHandler<EventArgs> MyEvent2;
-		}
+    class GenericClassStaticIncorect {
+      public static EventHandler<EventArgs> MyEvent;
+      public event EventHandler<EventArgs> MyEvent2;
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			// interface cannot define fields
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      // interface cannot define fields
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<StructInstanceCorrect> ();
-			AssertRuleSuccess<GenericClassStaticCorrect> ();
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<StructInstanceCorrect> ();
+      AssertRuleSuccess<GenericClassStaticCorrect> ();
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<StructInstanceIncorrect> (1);
-			AssertRuleFailure<GenericClassStaticIncorect> (1);
-		}
-	}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<StructInstanceIncorrect> (1);
+      AssertRuleFailure<GenericClassStaticIncorect> (1);
+    }
+  }
 }

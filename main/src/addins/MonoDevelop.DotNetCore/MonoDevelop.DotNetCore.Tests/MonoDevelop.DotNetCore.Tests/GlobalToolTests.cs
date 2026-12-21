@@ -32,20 +32,20 @@ using NUnit.Framework;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	[TestFixture]
-	class GlobalToolTests : IdeTestBase
-	{
-		[Test]
-		public void DetectNonInstalledTools ()
-		{
-			Assert.False (DotNetCoreGlobalToolManager.IsInstalled ("fake-tool"));
-		}
+  [TestFixture]
+  class GlobalToolTests : IdeTestBase
+  {
+    [Test]
+    public void DetectNonInstalledTools ()
+    {
+      Assert.False (DotNetCoreGlobalToolManager.IsInstalled ("fake-tool"));
+    }
 
-		[Test, Ignore]
-		public async Task CanInstallMissingTools ()
-		{
-			Assert.True (await DotNetCoreGlobalToolManager.Install ("dotnet-aspnet-codegenerator", CancellationToken.None));
-			Assert.True (await DotNetCoreGlobalToolManager.Install ("dotnet-script", CancellationToken.None));
-		}
-	}
+    [Test, Ignore]
+    public async Task CanInstallMissingTools ()
+    {
+      Assert.True (await DotNetCoreGlobalToolManager.Install ("dotnet-aspnet-codegenerator", CancellationToken.None));
+      Assert.True (await DotNetCoreGlobalToolManager.Install ("dotnet-script", CancellationToken.None));
+    }
+  }
 }

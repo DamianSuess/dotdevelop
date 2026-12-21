@@ -27,72 +27,72 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.TextEditor
 {
-	/// <summary>
-	/// MEF extension point to provide implementations of content interfaces on the text
-	/// editor.
-	/// </summary>
-	/// <remarks>
-	/// Implementations should be exported with [Export(IEditorContentProvider)] and
-	/// should specify an <see cref="OrderAttribute"/>, at least one <see cref="ContentTypeAttribute"/>, and
-	/// optionally one or more <see cref="TextViewRoleAttribute"/>s.
-	/// </remarks>
-	public interface IEditorContentProvider
-	{
-		/// <summary>
-		/// Gets an instance of the content interface <paramref name="type"/> for the <paramref name="view"/>.
-		/// </summary>
-		object GetContent (ITextView view, Type type);
+  /// <summary>
+  /// MEF extension point to provide implementations of content interfaces on the text
+  /// editor.
+  /// </summary>
+  /// <remarks>
+  /// Implementations should be exported with [Export(IEditorContentProvider)] and
+  /// should specify an <see cref="OrderAttribute"/>, at least one <see cref="ContentTypeAttribute"/>, and
+  /// optionally one or more <see cref="TextViewRoleAttribute"/>s.
+  /// </remarks>
+  public interface IEditorContentProvider
+  {
+    /// <summary>
+    /// Gets an instance of the content interface <paramref name="type"/> for the <paramref name="view"/>.
+    /// </summary>
+    object GetContent (ITextView view, Type type);
 
-		/// <summary>
-		/// Gets multiple instance of the content interface <paramref name="type"/> for the <paramref name="view"/>.
-		/// </summary>
-		IEnumerable<object> GetContents (ITextView view, Type type);
-	}
+    /// <summary>
+    /// Gets multiple instance of the content interface <paramref name="type"/> for the <paramref name="view"/>.
+    /// </summary>
+    IEnumerable<object> GetContents (ITextView view, Type type);
+  }
 
-	/// <summary>
-	/// Metadata interface for <see cref="IEditorContentProvider" /> providers
-	/// </summary>
-	public interface IEditorContentProviderMetadata : INamedContentTypeMetadata
-	{
-		[DefaultValue (null)]
-		IEnumerable<string> TextViewRoles { get; }
-	}
+  /// <summary>
+  /// Metadata interface for <see cref="IEditorContentProvider" /> providers
+  /// </summary>
+  public interface IEditorContentProviderMetadata : INamedContentTypeMetadata
+  {
+    [DefaultValue (null)]
+    IEnumerable<string> TextViewRoles { get; }
+  }
 
-	/// <summary>
-	/// Base IEditorContentProvider implementation that lazily creates a content instance
-	/// for a <see cref="TextView"/>.
-	/// </summary>
-	/// <remarks>
-	/// If the content instance is <see cref="IDisposable"/>, it will be disposed when the view is closed.
-	/// </remarks>
-	public abstract class EditorContentInstanceProvider<T> : IEditorContentProvider
-	{
-		readonly Type extType = typeof (T);
+  /// <summary>
+  /// Base IEditorContentProvider implementation that lazily creates a content instance
+  /// for a <see cref="TextView"/>.
+  /// </summary>
+  /// <remarks>
+  /// If the content instance is <see cref="IDisposable"/>, it will be disposed when the view is closed.
+  /// </remarks>
+  public abstract class EditorContentInstanceProvider<T> : IEditorContentProvider
+  {
+    readonly Type extType = typeof (T);
 
-		public object GetContent (ITextView view, Type type)
-		{
-			if (!type.IsAssignableFrom (extType)) {
-				return null;
-			}
-			if (view.Properties.TryGetProperty<T> (extType, out var prop)) {
-				return prop;
-			}
-			prop = CreateInstance (view);
-			view.Properties.AddProperty (extType, prop);
-			if (prop is IDisposable disposable) {
-				view.Closed += (s, e) => disposable.Dispose ();
-			}
-			return prop;
-		}
+    public object GetContent (ITextView view, Type type)
+    {
+      if (!type.IsAssignableFrom (extType)) {
+        return null;
+      }
+      if (view.Properties.TryGetProperty<T> (extType, out var prop)) {
+        return prop;
+      }
+      prop = CreateInstance (view);
+      view.Properties.AddProperty (extType, prop);
+      if (prop is IDisposable disposable) {
+        view.Closed += (s, e) => disposable.Dispose ();
+      }
+      return prop;
+    }
 
-		protected abstract T CreateInstance (ITextView view);
+    protected abstract T CreateInstance (ITextView view);
 
-		public IEnumerable<object> GetContents (ITextView view, Type type)
-		{
-			var content = GetContent (view, type);
-			if (content != null) {
-				yield return content;
-			}
-		}
-	}
+    public IEnumerable<object> GetContents (ITextView view, Type type)
+    {
+      var content = GetContent (view, type);
+      if (content != null) {
+        yield return content;
+      }
+    }
+  }
 }

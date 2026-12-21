@@ -27,34 +27,34 @@ using System;
 
 namespace Xwt.Backends
 {
-	/// <summary>
-	/// ListBox backend
-	/// </summary>
-	public interface IListBoxBackend: IWidgetBackend, IScrollableWidgetBackend
-	{
-		void SetViews (CellViewCollection views);
-		void SetSource (IListDataSource source, IBackend sourceBackend);
-		void SetSelectionMode (SelectionMode mode);
-		void SelectAll ();
-		void UnselectAll ();
-		int[] SelectedRows { get; }
-		int FocusedRow { get; set; }
-		void SelectRow (int pos);
-		void UnselectRow (int pos);
-		void ScrollToRow (int row);
-		int GetRowAtPosition (Point p);
-		Rectangle GetRowBounds (int row, bool includeMargin);
-		bool GridLinesVisible { get; set; }
-	}
+  /// <summary>
+  /// ListBox backend
+  /// </summary>
+  public interface IListBoxBackend: IWidgetBackend, IScrollableWidgetBackend
+  {
+    void SetViews (CellViewCollection views);
+    void SetSource (IListDataSource source, IBackend sourceBackend);
+    void SetSelectionMode (SelectionMode mode);
+    void SelectAll ();
+    void UnselectAll ();
+    int[] SelectedRows { get; }
+    int FocusedRow { get; set; }
+    void SelectRow (int pos);
+    void UnselectRow (int pos);
+    void ScrollToRow (int row);
+    int GetRowAtPosition (Point p);
+    Rectangle GetRowBounds (int row, bool includeMargin);
+    bool GridLinesVisible { get; set; }
+  }
 
-	/// <summary>
-	/// Event sink for IListBoxBackend implementations
-	/// </summary>
-	/// <remarks>
-	/// Event IDs: ListViewEvent, TableViewEvent
-	/// </remarks>
-	public interface IListBoxEventSink: IListViewEventSink
-	{
-	}
+  /// <summary>
+  /// Event sink for IListBoxBackend implementations
+  /// </summary>
+  /// <remarks>
+  /// Event IDs: ListViewEvent, TableViewEvent
+  /// </remarks>
+  public interface IListBoxEventSink: IListViewEventSink
+  {
+  }
 }
 

@@ -27,37 +27,37 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	public class ButtonEvent : Xwt.ButtonEventArgs
-	{
-		public ButtonEvent ()
-		{
-		}
+  public class ButtonEvent : Xwt.ButtonEventArgs
+  {
+    public ButtonEvent ()
+    {
+    }
 
-		Gdk.EventButton native;
-		new bool Handled { get; set; }
+    Gdk.EventButton native;
+    new bool Handled { get; set; }
 
-		public static implicit operator ButtonEvent (Gdk.EventButton args)
-		{
-			int numPress;
-			if (args.Type == Gdk.EventType.TwoButtonPress)
-				numPress = 2;
-			else if (args.Type == Gdk.EventType.ThreeButtonPress)
-				numPress = 3;
-			else
-				numPress = 1;
-			return new ButtonEvent {
-				native = args,
-				X = args.X,
-				Y = args.Y,
-				Button = (Xwt.PointerButton)args.Button,
-				MultiplePress = numPress,
-			};
-		}
+    public static implicit operator ButtonEvent (Gdk.EventButton args)
+    {
+      int numPress;
+      if (args.Type == Gdk.EventType.TwoButtonPress)
+        numPress = 2;
+      else if (args.Type == Gdk.EventType.ThreeButtonPress)
+        numPress = 3;
+      else
+        numPress = 1;
+      return new ButtonEvent {
+        native = args,
+        X = args.X,
+        Y = args.Y,
+        Button = (Xwt.PointerButton)args.Button,
+        MultiplePress = numPress,
+      };
+    }
 
-		public static implicit operator Gdk.EventButton (ButtonEvent args)
-		{
-			return args.native;
-		}
-	}
+    public static implicit operator Gdk.EventButton (ButtonEvent args)
+    {
+      return args.native;
+    }
+  }
 }
 

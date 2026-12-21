@@ -2,7 +2,7 @@
 // Unit tests for DoNotUseReservedInEnumValueNamesRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -39,71 +39,71 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Naming {
 
-	[TestFixture]
-	public class DoNotUseReservedInEnumValueNamesTest {
+  [TestFixture]
+  public class DoNotUseReservedInEnumValueNamesTest {
 
-		private DoNotUseReservedInEnumValueNamesRule rule;
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
-		private TestRunner runner;
+    private DoNotUseReservedInEnumValueNamesRule rule;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
+    private TestRunner runner;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.DoNotUseReservedInEnumValueNamesTest");
-			rule = new DoNotUseReservedInEnumValueNamesRule ();
-			runner = new TestRunner (rule);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.DoNotUseReservedInEnumValueNamesTest");
+      rule = new DoNotUseReservedInEnumValueNamesRule ();
+      runner = new TestRunner (rule);
+    }
 
-		private TypeDefinition GetTest (string name)
-		{
-			foreach (TypeDefinition nestedType in type.NestedTypes) {
-				if (nestedType.Name == name)
-					return nestedType;
-			}
-			return null;
-		}
+    private TypeDefinition GetTest (string name)
+    {
+      foreach (TypeDefinition nestedType in type.NestedTypes) {
+        if (nestedType.Name == name)
+          return nestedType;
+      }
+      return null;
+    }
 
-		struct NonEnum {
-			int Reserved, NonEnum2;
-		}
+    struct NonEnum {
+      int Reserved, NonEnum2;
+    }
 
-		[Test]
-		public void TestNonEnum ()
-		{
-			TypeDefinition type = GetTest ("NonEnum");
-			Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
+    [Test]
+    public void TestNonEnum ()
+    {
+      TypeDefinition type = GetTest ("NonEnum");
+      Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
 
-		enum FalsePositive {
-			A,
-			B,
-			C
-		}
+    enum FalsePositive {
+      A,
+      B,
+      C
+    }
 
-		[Test]
-		public void TestFalsePositive ()
-		{
-			TypeDefinition type = GetTest ("FalsePositive");
-			Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
+    [Test]
+    public void TestFalsePositive ()
+    {
+      TypeDefinition type = GetTest ("FalsePositive");
+      Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
 
-		enum Reserved {
-			A,
-			Reserved,
-			B
-		}
+    enum Reserved {
+      A,
+      Reserved,
+      B
+    }
 
-		[Test]
-		public void TestReserved ()
-		{
-			TypeDefinition type = GetTest ("Reserved");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (1, runner.Defects.Count, "Count");
-		}
-	}
+    [Test]
+    public void TestReserved ()
+    {
+      TypeDefinition type = GetTest ("Reserved");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (1, runner.Defects.Count, "Count");
+    }
+  }
 }

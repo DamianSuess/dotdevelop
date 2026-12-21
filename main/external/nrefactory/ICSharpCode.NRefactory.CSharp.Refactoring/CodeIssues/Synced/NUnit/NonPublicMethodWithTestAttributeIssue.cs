@@ -34,51 +34,51 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("NUnit Test methods should have public visibility",
-	                  Description = "Non public methods are not found by NUnit.",
-	                  Category = IssueCategories.NUnit,
-	                  Severity = Severity.Hint,
-	                  AnalysisDisableKeyword = "NUnit.NonPublicMethodWithTestAttribute")]
-	public class NonPublicMethodWithTestAttributeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("NUnit Test methods should have public visibility",
+                    Description = "Non public methods are not found by NUnit.",
+                    Category = IssueCategories.NUnit,
+                    Severity = Severity.Hint,
+                    AnalysisDisableKeyword = "NUnit.NonPublicMethodWithTestAttribute")]
+  public class NonPublicMethodWithTestAttributeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<NonPublicMethodWithTestAttributeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<NonPublicMethodWithTestAttributeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				var result = ctx.Resolve(methodDeclaration) as MemberResolveResult; 
-				if (result == null || result.IsError)
-					return;
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        var result = ctx.Resolve(methodDeclaration) as MemberResolveResult; 
+        if (result == null || result.IsError)
+          return;
 
-				var member = result.Member;
-				if (member.IsOverride || member.IsStatic || member.IsPublic)
-					return;
+        var member = result.Member;
+        if (member.IsOverride || member.IsStatic || member.IsPublic)
+          return;
 
-				if (!member.Attributes.Any(attr => attr.AttributeType.Name == "TestAttribute" && attr.AttributeType.Namespace == "NUnit.Framework"))
-					return;
-				AddIssue(new CodeIssue(
-					methodDeclaration.NameToken,
-					ctx.TranslateString("NUnit test methods should be public"),
-					ctx.TranslateString("Make method public"),
-					script => {
-						script.ChangeModifier(methodDeclaration, Modifiers.Public);
-					}
-				));
-			}
+        if (!member.Attributes.Any(attr => attr.AttributeType.Name == "TestAttribute" && attr.AttributeType.Namespace == "NUnit.Framework"))
+          return;
+        AddIssue(new CodeIssue(
+          methodDeclaration.NameToken,
+          ctx.TranslateString("NUnit test methods should be public"),
+          ctx.TranslateString("Make method public"),
+          script => {
+            script.ChangeModifier(methodDeclaration, Modifiers.Public);
+          }
+        ));
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// Empty
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // Empty
+      }
+    }
+  }
 }
 

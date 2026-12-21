@@ -27,17 +27,17 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Replace with single call to Sum(...)",
-		Description = "Replace with single call to Sum(...)",
-		Category = IssueCategories.PracticesAndImprovements,
-		Severity = Severity.Suggestion,
-		AnalysisDisableKeyword = "ReplaceWithSingleCallToSum")]
-	public class ReplaceWithSingleCallToSumIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new ReplaceWithSingleCallToAverageIssue.GatherVisitor<ReplaceWithSingleCallToSumIssue>(context, "Sum");
-		}
-	}
+  [IssueDescription("Replace with single call to Sum(...)",
+    Description = "Replace with single call to Sum(...)",
+    Category = IssueCategories.PracticesAndImprovements,
+    Severity = Severity.Suggestion,
+    AnalysisDisableKeyword = "ReplaceWithSingleCallToSum")]
+  public class ReplaceWithSingleCallToSumIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new ReplaceWithSingleCallToAverageIssue.GatherVisitor<ReplaceWithSingleCallToSumIssue>(context, "Sum");
+    }
+  }
 }
 

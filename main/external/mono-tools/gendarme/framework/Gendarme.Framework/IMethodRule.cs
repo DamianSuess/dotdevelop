@@ -2,7 +2,7 @@
 // Gendarme.Framework.IMethodRule interface
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -30,7 +30,7 @@ using Mono.Cecil;
 
 namespace Gendarme.Framework {
 
-	public interface IMethodRule : IRule {
-		RuleResult CheckMethod (MethodDefinition method);
-	}
+  public interface IMethodRule : IRule {
+    RuleResult CheckMethod (MethodDefinition method);
+  }
 }

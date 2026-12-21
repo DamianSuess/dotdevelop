@@ -29,12 +29,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class AutoLinqSumActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleIntegerLoop() {
-			string source = @"
+  [TestFixture]
+  public class AutoLinqSumActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleIntegerLoop() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -47,7 +47,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -59,12 +59,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestMergedIntegerLoop() {
-			string source = @"
+    [Test]
+    public void TestMergedIntegerLoop() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -77,7 +77,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -88,12 +88,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestNonZeroMergedIntegerLoop() {
-			string source = @"
+    [Test]
+    public void TestNonZeroMergedIntegerLoop() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -106,7 +106,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -117,12 +117,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestMergedAssignmentIntegerLoop() {
-			string source = @"
+    [Test]
+    public void TestMergedAssignmentIntegerLoop() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -136,7 +136,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -148,12 +148,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestMergedDecimal() {
-			string source = @"
+    [Test]
+    public void TestMergedDecimal() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -166,7 +166,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -177,12 +177,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestIntegerLoopInBlock() {
-			string source = @"
+    [Test]
+    public void TestIntegerLoopInBlock() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -196,7 +196,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -208,12 +208,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestExpression() {
-			string source = @"
+    [Test]
+    public void TestExpression() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -227,7 +227,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -239,12 +239,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestDisabledForStrings() {
-			string source = @"
+    [Test]
+    public void TestDisabledForStrings() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -257,12 +257,12 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<AutoLinqSumAction>(source);
-		}
+      TestWrongContext<AutoLinqSumAction>(source);
+    }
 
-		[Test]
-		public void TestShort() {
-			string source = @"
+    [Test]
+    public void TestShort() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -275,7 +275,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -287,12 +287,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestLong() {
-			string source = @"
+    [Test]
+    public void TestLong() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -305,7 +305,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -317,12 +317,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestUnsignedLong() {
-			string source = @"
+    [Test]
+    public void TestUnsignedLong() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -335,7 +335,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -347,12 +347,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestFloat() {
-			string source = @"
+    [Test]
+    public void TestFloat() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -365,7 +365,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -377,12 +377,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestDouble() {
-			string source = @"
+    [Test]
+    public void TestDouble() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -395,7 +395,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -407,12 +407,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestDecimal() {
-			string source = @"
+    [Test]
+    public void TestDecimal() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -425,7 +425,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -437,12 +437,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestMinus() {
-			string source = @"
+    [Test]
+    public void TestMinus() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -456,7 +456,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -468,12 +468,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestCombined() {
-			string source = @"
+    [Test]
+    public void TestCombined() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -488,7 +488,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -500,12 +500,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestCombinedPrecedence() {
-			string source = @"
+    [Test]
+    public void TestCombinedPrecedence() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -520,7 +520,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -532,12 +532,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestEmptyStatements() {
-			string source = @"
+    [Test]
+    public void TestEmptyStatements() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -552,7 +552,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -564,12 +564,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestSimpleConditional() {
-			string source = @"
+    [Test]
+    public void TestSimpleConditional() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -584,7 +584,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -596,12 +596,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestInvertedConditional() {
-			string source = @"
+    [Test]
+    public void TestInvertedConditional() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -618,7 +618,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -630,12 +630,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestIncrement() {
-			string source = @"
+    [Test]
+    public void TestIncrement() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -649,7 +649,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -661,12 +661,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestCompleteConditional() {
-			string source = @"
+    [Test]
+    public void TestCompleteConditional() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -683,7 +683,7 @@ class TestClass
 	}
 }";
 
-			string result = @"
+      string result = @"
 using System.Linq;
 
 class TestClass
@@ -695,12 +695,12 @@ class TestClass
 	}
 }";
 
-			Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
-		}
+      Assert.AreEqual(result, RunContextAction(new AutoLinqSumAction(), source));
+    }
 
-		[Test]
-		public void TestDisabledForSideEffects() {
-			string source = @"
+    [Test]
+    public void TestDisabledForSideEffects() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -714,12 +714,12 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<AutoLinqSumAction>(source);
-		}
+      TestWrongContext<AutoLinqSumAction>(source);
+    }
 
-		[Test]
-		public void TestDisabledForInnerAssignments() {
-			string source = @"
+    [Test]
+    public void TestDisabledForInnerAssignments() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -733,12 +733,12 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<AutoLinqSumAction>(source);
-		}
+      TestWrongContext<AutoLinqSumAction>(source);
+    }
 
-		[Test]
-		public void TestDisabledForInnerIncrements() {
-			string source = @"
+    [Test]
+    public void TestDisabledForInnerIncrements() {
+      string source = @"
 using System.Linq;
 
 class TestClass
@@ -752,12 +752,12 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<AutoLinqSumAction>(source);
-		}
+      TestWrongContext<AutoLinqSumAction>(source);
+    }
 
-		[Test]
-		public void TestDisabledForNoLinq() {
-			string source = @"
+    [Test]
+    public void TestDisabledForNoLinq() {
+      string source = @"
 class TestClass
 {
 	void TestMethod() {
@@ -768,8 +768,8 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<AutoLinqSumAction>(source);
-		}
-	}
+      TestWrongContext<AutoLinqSumAction>(source);
+    }
+  }
 }
 

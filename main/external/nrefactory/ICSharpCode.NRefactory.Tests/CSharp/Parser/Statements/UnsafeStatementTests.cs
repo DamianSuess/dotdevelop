@@ -21,14 +21,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class UnsafeStatementTests
-	{
-		[Test]
-		public void UnsafeStatementTest()
-		{
-			UnsafeStatement unsafeStatement = ParseUtilCSharp.ParseStatement<UnsafeStatement>("unsafe { }");
-			Assert.IsFalse(unsafeStatement.Body.IsNull);
-		}
-	}
+  [TestFixture]
+  public class UnsafeStatementTests
+  {
+    [Test]
+    public void UnsafeStatementTest()
+    {
+      UnsafeStatement unsafeStatement = ParseUtilCSharp.ParseStatement<UnsafeStatement>("unsafe { }");
+      Assert.IsFalse(unsafeStatement.Body.IsNull);
+    }
+  }
 }

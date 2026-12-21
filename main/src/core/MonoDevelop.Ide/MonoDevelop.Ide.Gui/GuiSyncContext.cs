@@ -31,29 +31,29 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class GuiSyncContext: SyncContext
-	{
-		public override void Dispatch (StatefulMessageHandler cb, object ob)
-		{
-			if (Runtime.IsMainThread)
-				cb (ob);
-			else {
-				Runtime.MainSynchronizationContext.Send (state => RunCallback (state), (cb, ob));
-			}
-		}
-		
-		public override void AsyncDispatch (StatefulMessageHandler cb, object ob)
-		{
-			if (Runtime.IsMainThread)
-				cb (ob);
-			else
-				Runtime.MainSynchronizationContext.Post (state => RunCallback (state), (cb, ob));
-		}
+  public class GuiSyncContext: SyncContext
+  {
+    public override void Dispatch (StatefulMessageHandler cb, object ob)
+    {
+      if (Runtime.IsMainThread)
+        cb (ob);
+      else {
+        Runtime.MainSynchronizationContext.Send (state => RunCallback (state), (cb, ob));
+      }
+    }
+    
+    public override void AsyncDispatch (StatefulMessageHandler cb, object ob)
+    {
+      if (Runtime.IsMainThread)
+        cb (ob);
+      else
+        Runtime.MainSynchronizationContext.Post (state => RunCallback (state), (cb, ob));
+    }
 
-		static void RunCallback (object state)
-		{
-			var (cb, ob) = (ValueTuple<StatefulMessageHandler, object>)state;
-			cb (ob);
-		}
-	}
+    static void RunCallback (object state)
+    {
+      var (cb, ob) = (ValueTuple<StatefulMessageHandler, object>)state;
+      cb (ob);
+    }
+  }
 }

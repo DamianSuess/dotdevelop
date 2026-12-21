@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class LinqQueryToFluentTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleQuery()
-		{
-			string input = @"
+  [TestFixture]
+  public class LinqQueryToFluentTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -48,7 +48,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -59,13 +59,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestName()
-		{
-			string input = @"
+    [Test]
+    public void TestName()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -79,7 +79,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -94,13 +94,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestPrecedence()
-		{
-			string input = @"
+    [Test]
+    public void TestPrecedence()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -112,7 +112,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -123,13 +123,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestWhereQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestWhereQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -142,7 +142,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -153,13 +153,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestOrderByQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestOrderByQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -172,7 +172,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -183,13 +183,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestDoubleFromWithSelectQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestDoubleFromWithSelectQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -203,7 +203,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -215,13 +215,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestDoubleFromWithCastQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestDoubleFromWithCastQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -235,7 +235,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -247,13 +247,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestDoubleFromWithIntermediateQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestDoubleFromWithIntermediateQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -268,7 +268,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -283,13 +283,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestLetQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestLetQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -302,7 +302,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -316,13 +316,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestLongChainQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestLongChainQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -336,7 +336,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -353,13 +353,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestCastQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestCastQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -371,7 +371,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -382,13 +382,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestJoinQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestJoinQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -402,7 +402,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -414,13 +414,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestJoinWithIntermediateQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestJoinWithIntermediateQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -435,7 +435,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -450,13 +450,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestJoinWithIntoSelectQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestJoinWithIntoSelectQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -471,7 +471,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -483,13 +483,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestJoinWithIntoIntermediateQuery()
-		{
-			string input = @"
+    [Test]
+    public void TestJoinWithIntoIntermediateQuery()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -505,7 +505,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -520,13 +520,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestSimpleGroup()
-		{
-			string input = @"
+    [Test]
+    public void TestSimpleGroup()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -538,7 +538,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -549,13 +549,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestDifferentGroup()
-		{
-			string input = @"
+    [Test]
+    public void TestDifferentGroup()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -567,7 +567,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -578,13 +578,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestInto()
-		{
-			string input = @"
+    [Test]
+    public void TestInto()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -597,7 +597,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -608,13 +608,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestDoubleFromWithLet()
-		{
-			string input = @"
+    [Test]
+    public void TestDoubleFromWithLet()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -629,7 +629,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -647,13 +647,13 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
 
-		[Test]
-		public void TestDoubleFromWithMidLet()
-		{
-			string input = @"
+    [Test]
+    public void TestDoubleFromWithMidLet()
+    {
+      string input = @"
 using System.Linq;
 public class TestClass
 {
@@ -668,7 +668,7 @@ public class TestClass
 }
 ";
 
-			string output = @"
+      string output = @"
 using System.Linq;
 public class TestClass
 {
@@ -683,8 +683,8 @@ public class TestClass
 }
 ";
 
-			Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
-		}
-	}
+      Assert.AreEqual(output, RunContextAction(new LinqQueryToFluentAction(), input));
+    }
+  }
 }
 

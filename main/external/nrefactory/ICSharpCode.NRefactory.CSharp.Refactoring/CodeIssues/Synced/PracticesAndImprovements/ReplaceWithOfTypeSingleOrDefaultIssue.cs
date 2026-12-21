@@ -27,16 +27,16 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Replace with OfType<T>().SingleOrDefault()",
-	                  Description = "Replace with call to OfType<T>().SingleOrDefault()",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "ReplaceWithOfType.SingleOrDefault")]
-	public class ReplaceWithOfTypeSingleOrDefaultIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new ReplaceWithOfTypeAnyIssue.GatherVisitor<ReplaceWithOfTypeSingleOrDefaultIssue>(context, "SingleOrDefault");
-		}
-	}
+  [IssueDescription("Replace with OfType<T>().SingleOrDefault()",
+                    Description = "Replace with call to OfType<T>().SingleOrDefault()",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "ReplaceWithOfType.SingleOrDefault")]
+  public class ReplaceWithOfTypeSingleOrDefaultIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new ReplaceWithOfTypeAnyIssue.GatherVisitor<ReplaceWithOfTypeSingleOrDefaultIssue>(context, "SingleOrDefault");
+    }
+  }
 }

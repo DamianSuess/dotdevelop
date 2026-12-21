@@ -29,40 +29,40 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class ClientOptions
-	{
-		public ClientOptions ()
-		{
-			EnableDataBinding = true;
-			GenerateSerializableTypes = true;
-			UseSerializerForFaults = true;
-			ReferenceAllAssemblies = true;
-			Serializer = "Auto";
-			CollectionMappings = new List<CollectionMapping> ();
-			ReferencedAssemblies = new List<ReferencedAssembly> ();
-			GenerateAsynchronousMethods = true;
-			GenerateTaskBasedAsynchronousMethod = false;
-		}
-		
-		[XmlElement]
-	    public bool GenerateAsynchronousMethods { get; set; }
-		[XmlElement]
-		public bool GenerateTaskBasedAsynchronousMethod  { get; set; }
-		public bool GenerateEventBasedAsynchronousMethods { get; set; }
-		[XmlElement]
-	    public bool EnableDataBinding { get; set; }
-//	    string[] ExcludedTypes;
-	    public bool ImportXmlTypes { get; set; }
-	    public bool GenerateInternalTypes { get; set; }
-	    public bool GenerateMessageContracts { get; set; }
-//	    string[] NamespaceMappings;
-	    public List<CollectionMapping> CollectionMappings { get; set; }
-	    public bool GenerateSerializableTypes { get; set; }
-	    public string Serializer { get; set; }
-	    public bool UseSerializerForFaults { get; set; }
-	    public bool ReferenceAllAssemblies { get; set; }
-	    List<ReferencedAssembly> ReferencedAssemblies { get; set; }
-//	    string[] ReferencedDataContractTypes;
-//	    string[] ServiceContractMappings;
-	}
+  public class ClientOptions
+  {
+    public ClientOptions ()
+    {
+      EnableDataBinding = true;
+      GenerateSerializableTypes = true;
+      UseSerializerForFaults = true;
+      ReferenceAllAssemblies = true;
+      Serializer = "Auto";
+      CollectionMappings = new List<CollectionMapping> ();
+      ReferencedAssemblies = new List<ReferencedAssembly> ();
+      GenerateAsynchronousMethods = true;
+      GenerateTaskBasedAsynchronousMethod = false;
+    }
+    
+    [XmlElement]
+      public bool GenerateAsynchronousMethods { get; set; }
+    [XmlElement]
+    public bool GenerateTaskBasedAsynchronousMethod  { get; set; }
+    public bool GenerateEventBasedAsynchronousMethods { get; set; }
+    [XmlElement]
+      public bool EnableDataBinding { get; set; }
+//      string[] ExcludedTypes;
+      public bool ImportXmlTypes { get; set; }
+      public bool GenerateInternalTypes { get; set; }
+      public bool GenerateMessageContracts { get; set; }
+//      string[] NamespaceMappings;
+      public List<CollectionMapping> CollectionMappings { get; set; }
+      public bool GenerateSerializableTypes { get; set; }
+      public string Serializer { get; set; }
+      public bool UseSerializerForFaults { get; set; }
+      public bool ReferenceAllAssemblies { get; set; }
+      List<ReferencedAssembly> ReferencedAssemblies { get; set; }
+//      string[] ReferencedDataContractTypes;
+//      string[] ServiceContractMappings;
+  }
 }

@@ -32,46 +32,46 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.CustomTools
 {
-	public interface ISingleFileCustomTool
-	{
-		Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result);
-	}
-	
-	public class SingleFileCustomToolResult
-	{
-		CompilerErrorCollection errors = new CompilerErrorCollection ();
-		
-		/// <summary>
-		/// Errors and warnings from the generator.
-		/// </summary>
-		public CompilerErrorCollection Errors { get { return errors; } }
-		
-		/// <summary>
-		/// The absolute name of the generated file. Must be in same directory as source file.
-		/// </summary>
-		public FilePath GeneratedFilePath { get; set; }
+  public interface ISingleFileCustomTool
+  {
+    Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result);
+  }
+  
+  public class SingleFileCustomToolResult
+  {
+    CompilerErrorCollection errors = new CompilerErrorCollection ();
+    
+    /// <summary>
+    /// Errors and warnings from the generator.
+    /// </summary>
+    public CompilerErrorCollection Errors { get { return errors; } }
+    
+    /// <summary>
+    /// The absolute name of the generated file. Must be in same directory as source file.
+    /// </summary>
+    public FilePath GeneratedFilePath { get; set; }
 
-		/// <summary>
-		/// Overrides the default action on the generated file.
-		/// </summary>
-		public string OverrideBuildAction { get; private set; }
-		
-		/// <summary>
-		/// Any unhandled exception from the generator.
-		/// </summary>
-		public Exception UnhandledException { get; set; }
-		
-		public bool Success {
-			get {
-				return UnhandledException == null && !Errors.HasErrors && !Errors.HasWarnings;
-			}
-		}
-		
-		public bool SuccessWithWarnings {
-			get {
-				return UnhandledException == null && !Errors.HasErrors && Errors.HasWarnings;
-			}
-		}
-	}
+    /// <summary>
+    /// Overrides the default action on the generated file.
+    /// </summary>
+    public string OverrideBuildAction { get; private set; }
+    
+    /// <summary>
+    /// Any unhandled exception from the generator.
+    /// </summary>
+    public Exception UnhandledException { get; set; }
+    
+    public bool Success {
+      get {
+        return UnhandledException == null && !Errors.HasErrors && !Errors.HasWarnings;
+      }
+    }
+    
+    public bool SuccessWithWarnings {
+      get {
+        return UnhandledException == null && !Errors.HasErrors && Errors.HasWarnings;
+      }
+    }
+  }
 }
 

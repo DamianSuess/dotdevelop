@@ -31,52 +31,52 @@ using System.Collections;
 
 namespace MonoDevelop.Projects
 {
-	public class WorkspaceItemCollection: ItemCollection<WorkspaceItem>
-	{
-		Workspace parent;
-		
-		public WorkspaceItemCollection ()
-		{
-		}
+  public class WorkspaceItemCollection: ItemCollection<WorkspaceItem>
+  {
+    Workspace parent;
+    
+    public WorkspaceItemCollection ()
+    {
+    }
 
-		internal WorkspaceItemCollection (Workspace parent)
-		{
-			this.parent = parent;
-		}
+    internal WorkspaceItemCollection (Workspace parent)
+    {
+      this.parent = parent;
+    }
 
-		internal void Replace (WorkspaceItem item, WorkspaceItem newItem)
-		{
-			int i = IndexOf (item);
-			List = List.SetItem (i, newItem);
-			if (parent != null) {
-				item.ParentWorkspace = null;
-				newItem.ParentWorkspace = parent;
-			}
+    internal void Replace (WorkspaceItem item, WorkspaceItem newItem)
+    {
+      int i = IndexOf (item);
+      List = List.SetItem (i, newItem);
+      if (parent != null) {
+        item.ParentWorkspace = null;
+        newItem.ParentWorkspace = parent;
+      }
 
-			// Don't notify the parent workspace here since Replace is only
-			// used internally when reloading items
-		}
+      // Don't notify the parent workspace here since Replace is only
+      // used internally when reloading items
+    }
 
-		protected override void OnItemsRemoved (IEnumerable<WorkspaceItem> items)
-		{
-			base.OnItemsRemoved (items);
-			if (parent != null) {
-				foreach (WorkspaceItem it in items) {
-					it.ParentWorkspace = null;
-					parent.NotifyItemRemoved (new WorkspaceItemChangeEventArgs (it, false));
-				}
-			}
-		}
+    protected override void OnItemsRemoved (IEnumerable<WorkspaceItem> items)
+    {
+      base.OnItemsRemoved (items);
+      if (parent != null) {
+        foreach (WorkspaceItem it in items) {
+          it.ParentWorkspace = null;
+          parent.NotifyItemRemoved (new WorkspaceItemChangeEventArgs (it, false));
+        }
+      }
+    }
 
-		protected override void OnItemsAdded (IEnumerable<WorkspaceItem> items)
-		{
-			base.OnItemsAdded (items);
-			if (parent != null) {
-				foreach (var item in items) {
-					item.ParentWorkspace = parent;
-					parent.NotifyItemAdded (new WorkspaceItemChangeEventArgs (item, false));
-				}
-			}
-		}
-	}
+    protected override void OnItemsAdded (IEnumerable<WorkspaceItem> items)
+    {
+      base.OnItemsAdded (items);
+      if (parent != null) {
+        foreach (var item in items) {
+          item.ParentWorkspace = parent;
+          parent.NotifyItemAdded (new WorkspaceItemChangeEventArgs (item, false));
+        }
+      }
+    }
+  }
 }

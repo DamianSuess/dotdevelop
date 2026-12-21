@@ -31,38 +31,38 @@ using System.Text;
 
 namespace Xwt.GtkBackend
 {
-	public static class Platform
-	{
-		public readonly static bool IsWindows;
-		public readonly static bool IsMac;
-		
-		static Platform ()
-		{
-			IsWindows = Path.DirectorySeparatorChar == '\\';
-			IsMac = !IsWindows && IsRunningOnMac ();
-		}
-		
-		//From Managed.Windows.Forms/XplatUI
-		static bool IsRunningOnMac ()
-		{
-			IntPtr buf = IntPtr.Zero;
-			try {
-				buf = Marshal.AllocHGlobal (8192);
-				// This is a hacktastic way of getting sysname from uname ()
-				if (uname (buf) == 0) {
-					string os = System.Runtime.InteropServices.Marshal.PtrToStringAnsi (buf);
-					if (os == "Darwin")
-						return true;
-				}
-			} catch {
-			} finally {
-				if (buf != IntPtr.Zero)
-					System.Runtime.InteropServices.Marshal.FreeHGlobal (buf);
-			}
-			return false;
-		}
-		
-		[DllImport ("libc")]
-		static extern int uname (IntPtr buf);
-	}
+  public static class Platform
+  {
+    public readonly static bool IsWindows;
+    public readonly static bool IsMac;
+    
+    static Platform ()
+    {
+      IsWindows = Path.DirectorySeparatorChar == '\\';
+      IsMac = !IsWindows && IsRunningOnMac ();
+    }
+    
+    //From Managed.Windows.Forms/XplatUI
+    static bool IsRunningOnMac ()
+    {
+      IntPtr buf = IntPtr.Zero;
+      try {
+        buf = Marshal.AllocHGlobal (8192);
+        // This is a hacktastic way of getting sysname from uname ()
+        if (uname (buf) == 0) {
+          string os = System.Runtime.InteropServices.Marshal.PtrToStringAnsi (buf);
+          if (os == "Darwin")
+            return true;
+        }
+      } catch {
+      } finally {
+        if (buf != IntPtr.Zero)
+          System.Runtime.InteropServices.Marshal.FreeHGlobal (buf);
+      }
+      return false;
+    }
+    
+    [DllImport ("libc")]
+    static extern int uname (IntPtr buf);
+  }
 }

@@ -6,11 +6,11 @@ using Mono.Addins;
 
 namespace SimpleApp
 {
-	public interface IWriter
-	{
-		string Id { get; }
-		string Title { get; }
-		string Write ();
-		string Test (string test);
-	}
+  public interface IWriter
+  {
+    string Id { get; }
+    string Title { get; }
+    string Write ();
+    string Test (string test);
+  }
 }

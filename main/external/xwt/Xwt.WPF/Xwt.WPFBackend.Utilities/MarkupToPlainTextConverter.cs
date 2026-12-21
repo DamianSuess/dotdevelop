@@ -2,7 +2,7 @@
 // ImageToImageSourceConveter.cs
 //  
 // Author:
-//		 Jérémie Laval <jeremie.laval@xamarin.com>
+//     Jérémie Laval <jeremie.laval@xamarin.com>
 // 
 // Copyright (c) 2016 Microsoft, Inc.
 // 
@@ -33,16 +33,16 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend.Utilities
 {
-	class MarkupToPlainTextConverter : IValueConverter
-	{
-		public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			return Xwt.FormattedText.FromMarkup ((string)value).Text;
-		}
+  class MarkupToPlainTextConverter : IValueConverter
+  {
+    public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      return Xwt.FormattedText.FromMarkup ((string)value).Text;
+    }
 
-		public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

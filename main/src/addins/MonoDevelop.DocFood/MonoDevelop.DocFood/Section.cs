@@ -33,67 +33,67 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.DocFood
 {
-	class Section : Node
-	{
-		public string Name {
-			get;
-			set;
-		}
-		
-		public string Documentation {
-			get;
-			set;
-		}
-		
-		public bool Override {
-			get;
-			set;
-		}
-		
-		public Section (string name)
-		{
-			this.Name = name;
-		}
-		
-		public override void Run (DocGenerator generator, ISymbol member)
-		{
-			string str = StringParserService.Parse (Documentation, generator.tags).Trim ();
-			if (!char.IsUpper (str[0]))
-				str = char.ToUpper (str[0]) + str.Substring (1);
-			if (!Override) {
-				if (generator.curName != null) {
-					if (generator.sections.Where (s => s.Name == Name) .Any (s => s.Attributes.Any (attr => attr.Value == generator.curName)))
-						return;
-				} else if (generator.sections.Any (s => s.Name == Name)) {
-					return;
-				}
-			}
-			generator.Set (Name, generator.curName, str);
-		}
-		
-		public override string ToString ()
-		{
-			return string.Format ("[Section: Name={0}, Documentation={1}, Attributes={2}]", Name, Documentation, Attributes);
-		}
-		
-		public const string XmlTag = "Section";
-		public override void Write (XmlWriter writer)
-		{
-			writer.WriteStartElement (XmlTag);
-			writer.WriteAttributeString ("name", Name);
-			foreach (var pair in Attributes) {
-				writer.WriteAttributeString (pair.Key, pair.Value);
-			}
-			writer.WriteString (Documentation);
-			writer.WriteEndElement ();
-		}
-		
-		public static Section Read (XmlReader reader)
-		{
-			Section result = new Section (reader.GetAttribute ("name"));
-			result.Documentation = reader.ReadElementString ();
-			return result;
-		}
-	}
+  class Section : Node
+  {
+    public string Name {
+      get;
+      set;
+    }
+    
+    public string Documentation {
+      get;
+      set;
+    }
+    
+    public bool Override {
+      get;
+      set;
+    }
+    
+    public Section (string name)
+    {
+      this.Name = name;
+    }
+    
+    public override void Run (DocGenerator generator, ISymbol member)
+    {
+      string str = StringParserService.Parse (Documentation, generator.tags).Trim ();
+      if (!char.IsUpper (str[0]))
+        str = char.ToUpper (str[0]) + str.Substring (1);
+      if (!Override) {
+        if (generator.curName != null) {
+          if (generator.sections.Where (s => s.Name == Name) .Any (s => s.Attributes.Any (attr => attr.Value == generator.curName)))
+            return;
+        } else if (generator.sections.Any (s => s.Name == Name)) {
+          return;
+        }
+      }
+      generator.Set (Name, generator.curName, str);
+    }
+    
+    public override string ToString ()
+    {
+      return string.Format ("[Section: Name={0}, Documentation={1}, Attributes={2}]", Name, Documentation, Attributes);
+    }
+    
+    public const string XmlTag = "Section";
+    public override void Write (XmlWriter writer)
+    {
+      writer.WriteStartElement (XmlTag);
+      writer.WriteAttributeString ("name", Name);
+      foreach (var pair in Attributes) {
+        writer.WriteAttributeString (pair.Key, pair.Value);
+      }
+      writer.WriteString (Documentation);
+      writer.WriteEndElement ();
+    }
+    
+    public static Section Read (XmlReader reader)
+    {
+      Section result = new Section (reader.GetAttribute ("name"));
+      result.Documentation = reader.ReadElementString ();
+      return result;
+    }
+  }
 }
 

@@ -30,89 +30,89 @@ using System.Windows.Input;
 
 namespace MonoDevelop.Components.Windows
 {
-	public static class GtkWin32Interop
-	{
-		internal const string LIBGDK = "libgdk-3-0.dll";
-		internal const string USER32 = "user32.dll";
+  public static class GtkWin32Interop
+  {
+    internal const string LIBGDK = "libgdk-3-0.dll";
+    internal const string USER32 = "user32.dll";
 
-		public enum ExtendedWindowStyles
-		{
-			// Hides it from alt-tab.
-			WS_EX_TOOLWINDOW = 0x80,
-		}
+    public enum ExtendedWindowStyles
+    {
+      // Hides it from alt-tab.
+      WS_EX_TOOLWINDOW = 0x80,
+    }
 
-		public enum GWLParameter
-		{
-			// Sets a new extended style.
-			GWL_EXSTYLE = -20,
+    public enum GWLParameter
+    {
+      // Sets a new extended style.
+      GWL_EXSTYLE = -20,
 
-			// Sets a new application handle instance.
-			GWL_HINSTANCE = -6,
+      // Sets a new application handle instance.
+      GWL_HINSTANCE = -6,
 
-			// Sets a new window handle as the parent.
-			GWL_HWNDPARENT = -8,
+      // Sets a new window handle as the parent.
+      GWL_HWNDPARENT = -8,
 
-			// Sets a new identifier of the window.
-			GWL_ID = -12,
+      // Sets a new identifier of the window.
+      GWL_ID = -12,
 
-			// Sets a new window style.
-			GWL_STYLE = -16,
+      // Sets a new window style.
+      GWL_STYLE = -16,
 
-			// Sets a new user data associated with the window. Initially zero.
-			GWL_USERDATA = -21,
+      // Sets a new user data associated with the window. Initially zero.
+      GWL_USERDATA = -21,
 
-			// Sets a new address of the window procedure.
-			GWL_WNDPROC = -4,
-		}
+      // Sets a new address of the window procedure.
+      GWL_WNDPROC = -4,
+    }
 
-		[DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gdk_win32_window_get_handle (IntPtr window);
+    [DllImport (LIBGDK, CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr gdk_win32_window_get_handle (IntPtr window);
 
-		public static IntPtr HWndGet (Gdk.Window window)
-		{
-			return gdk_win32_window_get_handle (window.Handle);
-		}
+    public static IntPtr HWndGet (Gdk.Window window)
+    {
+      return gdk_win32_window_get_handle (window.Handle);
+    }
 
-		[DllImport (USER32, EntryPoint="SetWindowLongPtr")]
-		static extern IntPtr SetWindowLongPtr64 (IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+    [DllImport (USER32, EntryPoint="SetWindowLongPtr")]
+    static extern IntPtr SetWindowLongPtr64 (IntPtr hWnd, int nIndex, IntPtr dwNewLong);
 
-		[DllImport(USER32, EntryPoint="SetWindowLong")]
-		static extern IntPtr SetWindowLongPtr32 (IntPtr hWnd, int nIndex, IntPtr dwNewLong);
+    [DllImport(USER32, EntryPoint="SetWindowLong")]
+    static extern IntPtr SetWindowLongPtr32 (IntPtr hWnd, int nIndex, IntPtr dwNewLong);
 
-		public static IntPtr SetWindowLongPtr (IntPtr hWnd, int nIndex, IntPtr dwNewLong)
-		{
-			if (IntPtr.Size == 4)
-				return SetWindowLongPtr32 (hWnd, nIndex, dwNewLong);
-			return SetWindowLongPtr64 (hWnd, nIndex, dwNewLong);
-		}
+    public static IntPtr SetWindowLongPtr (IntPtr hWnd, int nIndex, IntPtr dwNewLong)
+    {
+      if (IntPtr.Size == 4)
+        return SetWindowLongPtr32 (hWnd, nIndex, dwNewLong);
+      return SetWindowLongPtr64 (hWnd, nIndex, dwNewLong);
+    }
 
-		[DllImport (USER32, EntryPoint="GetWindowLongPtr")]
-		static extern IntPtr GetWindowLongPtr64 (IntPtr hWnd, int nIndex);
+    [DllImport (USER32, EntryPoint="GetWindowLongPtr")]
+    static extern IntPtr GetWindowLongPtr64 (IntPtr hWnd, int nIndex);
 
-		[DllImport(USER32, EntryPoint="GetWindowLong")]
-		static extern IntPtr GetWindowLongPtr32 (IntPtr hWnd, int nIndex);
+    [DllImport(USER32, EntryPoint="GetWindowLong")]
+    static extern IntPtr GetWindowLongPtr32 (IntPtr hWnd, int nIndex);
 
-		public static IntPtr GetWindowLongPtr (IntPtr hWnd, int nIndex)
-		{
-			if (IntPtr.Size == 4)
-				return GetWindowLongPtr32 (hWnd, nIndex);
-			return GetWindowLongPtr64 (hWnd, nIndex);
-		}
+    public static IntPtr GetWindowLongPtr (IntPtr hWnd, int nIndex)
+    {
+      if (IntPtr.Size == 4)
+        return GetWindowLongPtr32 (hWnd, nIndex);
+      return GetWindowLongPtr64 (hWnd, nIndex);
+    }
 
-		internal static Gdk.EventKey ConvertKeyEvent (ModifierKeys mod, Key key)
-		{
-			var state = Gdk.ModifierType.None;
-			if ((mod & ModifierKeys.Control) != 0)
-				state |= Gdk.ModifierType.ControlMask;
-			if ((mod & ModifierKeys.Shift) != 0)
-				state |= Gdk.ModifierType.ShiftMask;
-			if ((mod & ModifierKeys.Windows) != 0)
-				state |= Gdk.ModifierType.MetaMask;
-			if ((mod & ModifierKeys.Alt) != 0)
-				state |= Gdk.ModifierType.Mod1Mask;
+    internal static Gdk.EventKey ConvertKeyEvent (ModifierKeys mod, Key key)
+    {
+      var state = Gdk.ModifierType.None;
+      if ((mod & ModifierKeys.Control) != 0)
+        state |= Gdk.ModifierType.ControlMask;
+      if ((mod & ModifierKeys.Shift) != 0)
+        state |= Gdk.ModifierType.ShiftMask;
+      if ((mod & ModifierKeys.Windows) != 0)
+        state |= Gdk.ModifierType.MetaMask;
+      if ((mod & ModifierKeys.Alt) != 0)
+        state |= Gdk.ModifierType.Mod1Mask;
 
-			return GtkUtil.CreateKeyEventFromKeyCode ((ushort)KeyInterop.VirtualKeyFromKey (key), state, Gdk.EventType.KeyPress, Ide.IdeApp.Workbench.RootWindow.GdkWindow);
-		}
-	}
+      return GtkUtil.CreateKeyEventFromKeyCode ((ushort)KeyInterop.VirtualKeyFromKey (key), state, Gdk.EventType.KeyPress, Ide.IdeApp.Workbench.RootWindow.GdkWindow);
+    }
+  }
 }
 #endif

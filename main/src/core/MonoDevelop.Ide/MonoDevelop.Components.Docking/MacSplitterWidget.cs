@@ -32,67 +32,67 @@ using MonoDevelop.Components.Mac;
 
 namespace MonoDevelop.Components.Docking
 {
-	internal class MacSplitterWidget : DragEventTrapView
-	{
-		DockGroup dockGroup;
-		int dockIndex;
+  internal class MacSplitterWidget : DragEventTrapView
+  {
+    DockGroup dockGroup;
+    int dockIndex;
 
-		int dragPos, dragSize;
+    int dragPos, dragSize;
 
-		public void Init (DockGroup grp, int index)
-		{
-			dockGroup = grp;
-			dockIndex = index;
-		}
+    public void Init (DockGroup grp, int index)
+    {
+      dockGroup = grp;
+      dockIndex = index;
+    }
 
-		protected override NSCursor GetDragCursor ()
-		{
-			if (dockGroup.Type == DockGroupType.Horizontal) {
-				return NSCursor.ResizeLeftRightCursor;
-			} else {
-				return NSCursor.ResizeUpDownCursor;
-			}
-		}
+    protected override NSCursor GetDragCursor ()
+    {
+      if (dockGroup.Type == DockGroupType.Horizontal) {
+        return NSCursor.ResizeLeftRightCursor;
+      } else {
+        return NSCursor.ResizeUpDownCursor;
+      }
+    }
 
-		public override void MouseDown (NSEvent theEvent)
-		{
-			var point = NSEvent.CurrentMouseLocation;
-			var obj = dockGroup.VisibleObjects [dockIndex];
+    public override void MouseDown (NSEvent theEvent)
+    {
+      var point = NSEvent.CurrentMouseLocation;
+      var obj = dockGroup.VisibleObjects [dockIndex];
 
-			if (dockGroup.Type == DockGroupType.Horizontal) {
-				dragPos = (int)point.X;
-				dragSize = obj.Allocation.Width;
-			} else {
-				dragPos = (int)point.Y;
-				dragSize = obj.Allocation.Height;
-			}
+      if (dockGroup.Type == DockGroupType.Horizontal) {
+        dragPos = (int)point.X;
+        dragSize = obj.Allocation.Width;
+      } else {
+        dragPos = (int)point.Y;
+        dragSize = obj.Allocation.Height;
+      }
 
-			base.MouseDown (theEvent);
-		}
+      base.MouseDown (theEvent);
+    }
 
-		public override void MouseDragged (NSEvent theEvent)
-		{
-			base.MouseDragged (theEvent);
+    public override void MouseDragged (NSEvent theEvent)
+    {
+      base.MouseDragged (theEvent);
 
-			var point = NSEvent.CurrentMouseLocation;
-			int newpos;
-			if (dockGroup.Type == DockGroupType.Horizontal) {
-				newpos = (int)point.X;
-			} else {
-				newpos = (int)point.Y;
-			}
+      var point = NSEvent.CurrentMouseLocation;
+      int newpos;
+      if (dockGroup.Type == DockGroupType.Horizontal) {
+        newpos = (int)point.X;
+      } else {
+        newpos = (int)point.Y;
+      }
 
-			if (newpos != dragPos) {
-				int nsize;
-				if (dockGroup.Type == DockGroupType.Horizontal) {
-					nsize = dragSize + (newpos - dragPos);
-				} else {
-					nsize = dragSize - (newpos - dragPos);
-				}
-				dockGroup.ResizeItem (dockIndex, nsize);
-			}
-		}
-	}
+      if (newpos != dragPos) {
+        int nsize;
+        if (dockGroup.Type == DockGroupType.Horizontal) {
+          nsize = dragSize + (newpos - dragPos);
+        } else {
+          nsize = dragSize - (newpos - dragPos);
+        }
+        dockGroup.ResizeItem (dockIndex, nsize);
+      }
+    }
+  }
 }
 
 #endif

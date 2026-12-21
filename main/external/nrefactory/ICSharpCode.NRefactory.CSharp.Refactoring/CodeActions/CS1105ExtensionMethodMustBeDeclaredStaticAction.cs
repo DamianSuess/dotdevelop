@@ -31,27 +31,27 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Extension methods must be declared static")]
-	public class CS1105ExtensionMethodMustBeDeclaredStaticAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var method = context.GetNode<MethodDeclaration>();
-			if (method == null || !method.NameToken.Contains(context.Location))
-				yield break;
+  [ContextAction("Extension methods must be declared static")]
+  public class CS1105ExtensionMethodMustBeDeclaredStaticAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var method = context.GetNode<MethodDeclaration>();
+      if (method == null || !method.NameToken.Contains(context.Location))
+        yield break;
 
-			if (method.HasModifier(Modifiers.Static))
-				yield break;
-			var param = method.Parameters.FirstOrDefault();
-			if (param == null || param.ParameterModifier != ParameterModifier.This)
-				yield break;
-			yield return new CodeAction(
-				context.TranslateString("Convert method to static"),
-				script => script.ChangeModifier(method, method.Modifiers | Modifiers.Static), 
-				method) {
-				Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error
-			};
-		}
-	}
+      if (method.HasModifier(Modifiers.Static))
+        yield break;
+      var param = method.Parameters.FirstOrDefault();
+      if (param == null || param.ParameterModifier != ParameterModifier.This)
+        yield break;
+      yield return new CodeAction(
+        context.TranslateString("Convert method to static"),
+        script => script.ChangeModifier(method, method.Modifiers | Modifiers.Static), 
+        method) {
+        Severity = ICSharpCode.NRefactory.Refactoring.Severity.Error
+      };
+    }
+  }
 }
 

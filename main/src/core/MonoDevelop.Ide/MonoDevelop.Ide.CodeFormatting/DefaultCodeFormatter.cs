@@ -36,57 +36,57 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.CodeFormatting
 {
-	[Obsolete]
-	class DefaultCodeFormatter : AbstractCodeFormatter
-	{
-		static int GetNextTabstop (int currentColumn, int tabSize)
-		{
-			int result = currentColumn - 1 + tabSize;
-			return 1 + (result / tabSize) * tabSize;
-		}
+  [Obsolete]
+  class DefaultCodeFormatter : AbstractCodeFormatter
+  {
+    static int GetNextTabstop (int currentColumn, int tabSize)
+    {
+      int result = currentColumn - 1 + tabSize;
+      return 1 + (result / tabSize) * tabSize;
+    }
 
-		public override bool SupportsPartialDocumentFormatting {
-			get {
-				return true;
-			}
-		}
+    public override bool SupportsPartialDocumentFormatting {
+      get {
+        return true;
+      }
+    }
 
-		protected override ITextSource FormatImplementation (PolicyContainer policyParent, string mimeType, ITextSource input, int startOffset, int length)
-		{
-			var currentPolicy = policyParent.Get<TextStylePolicy> (mimeType);
-			
-			int line = 0, col = 0;
-			string eolMarker = currentPolicy.GetEolMarker ();
-			var result = new StringBuilder ();
-			var endOffset = startOffset + length;
-			for (int i = startOffset; i < endOffset && i < input.Length; i++) {
-				char ch = input[i];
-				switch (ch) {
-				case '\t':
-					if (currentPolicy.TabsToSpaces) {
-						int tabWidth = GetNextTabstop (col, currentPolicy.TabWidth) - col;
-						result.Append (new string (' ', tabWidth));
-						col += tabWidth;
-					} else 
-						goto default;
-					break;
-				case '\r':
-					if (i + 1 < input.Length && input[i + 1] == '\n')
-						i++;
-					goto case '\n';
-				case '\n':
-					result.Append (eolMarker);
-					line++;
-					col = 0;
-					break;
-				default:
-					result.Append (ch);
-					col++;
-					break;
-				}
-			}
+    protected override ITextSource FormatImplementation (PolicyContainer policyParent, string mimeType, ITextSource input, int startOffset, int length)
+    {
+      var currentPolicy = policyParent.Get<TextStylePolicy> (mimeType);
+      
+      int line = 0, col = 0;
+      string eolMarker = currentPolicy.GetEolMarker ();
+      var result = new StringBuilder ();
+      var endOffset = startOffset + length;
+      for (int i = startOffset; i < endOffset && i < input.Length; i++) {
+        char ch = input[i];
+        switch (ch) {
+        case '\t':
+          if (currentPolicy.TabsToSpaces) {
+            int tabWidth = GetNextTabstop (col, currentPolicy.TabWidth) - col;
+            result.Append (new string (' ', tabWidth));
+            col += tabWidth;
+          } else 
+            goto default;
+          break;
+        case '\r':
+          if (i + 1 < input.Length && input[i + 1] == '\n')
+            i++;
+          goto case '\n';
+        case '\n':
+          result.Append (eolMarker);
+          line++;
+          col = 0;
+          break;
+        default:
+          result.Append (ch);
+          col++;
+          break;
+        }
+      }
 
-			return new StringTextSource (result.ToString (), input.Encoding);
-		}
-	}
+      return new StringTextSource (result.ToString (), input.Encoding);
+    }
+  }
 }

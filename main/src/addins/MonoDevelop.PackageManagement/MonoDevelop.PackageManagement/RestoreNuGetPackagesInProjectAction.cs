@@ -34,79 +34,79 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class RestoreNuGetPackagesInProjectAction : IPackageAction
-	{
-		IMonoDevelopSolutionManager solutionManager;
-		IPackageManagementEvents packageManagementEvents;
-		PackageRestoreManager restoreManager;
-		NuGetProject nugetProject;
-		DotNetProject project;
+  internal class RestoreNuGetPackagesInProjectAction : IPackageAction
+  {
+    IMonoDevelopSolutionManager solutionManager;
+    IPackageManagementEvents packageManagementEvents;
+    PackageRestoreManager restoreManager;
+    NuGetProject nugetProject;
+    DotNetProject project;
 
-		public RestoreNuGetPackagesInProjectAction (
-			DotNetProject project,
-			NuGetProject nugetProject,
-			IMonoDevelopSolutionManager solutionManager)
-		{
-			this.project = project;
-			this.nugetProject = nugetProject;
-			this.solutionManager = solutionManager;
+    public RestoreNuGetPackagesInProjectAction (
+      DotNetProject project,
+      NuGetProject nugetProject,
+      IMonoDevelopSolutionManager solutionManager)
+    {
+      this.project = project;
+      this.nugetProject = nugetProject;
+      this.solutionManager = solutionManager;
 
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
 
-			restoreManager = new PackageRestoreManager (
-				solutionManager.CreateSourceRepositoryProvider (),
-				solutionManager.Settings,
-				solutionManager
-			);
-		}
+      restoreManager = new PackageRestoreManager (
+        solutionManager.CreateSourceRepositoryProvider (),
+        solutionManager.Settings,
+        solutionManager
+      );
+    }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Restore; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Restore; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			Task task = ExecuteAsync (cancellationToken);
-			using (var restoreTask = new PackageRestoreTask (task)) {
-				task.Wait ();
-			}
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      Task task = ExecuteAsync (cancellationToken);
+      using (var restoreTask = new PackageRestoreTask (task)) {
+        task.Wait ();
+      }
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			using (var monitor = new PackageRestoreMonitor (restoreManager)) {
-				using (var cacheContext = new SourceCacheContext ()) {
-					var downloadContext = new PackageDownloadContext (cacheContext);
-					await restoreManager.RestoreMissingPackagesAsync (
-						solutionManager.SolutionDirectory,
-						nugetProject,
-						new NuGetProjectContext (solutionManager.Settings),
-						downloadContext,
-						cancellationToken);
-				}
-			}
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      using (var monitor = new PackageRestoreMonitor (restoreManager)) {
+        using (var cacheContext = new SourceCacheContext ()) {
+          var downloadContext = new PackageDownloadContext (cacheContext);
+          await restoreManager.RestoreMissingPackagesAsync (
+            solutionManager.SolutionDirectory,
+            nugetProject,
+            new NuGetProjectContext (solutionManager.Settings),
+            downloadContext,
+            cancellationToken);
+        }
+      }
 
-			await Runtime.RunInMainThread (() => RefreshProjectReferences ());
+      await Runtime.RunInMainThread (() => RefreshProjectReferences ());
 
-			packageManagementEvents.OnPackagesRestored ();
-		}
+      packageManagementEvents.OnPackagesRestored ();
+    }
 
-		void RefreshProjectReferences ()
-		{
-			foreach (DotNetProject dotNetProject in project.ParentSolution.GetAllDotNetProjects ()) {
-				dotNetProject.RefreshReferenceStatus ();
-			}
-		}
-	}
+    void RefreshProjectReferences ()
+    {
+      foreach (DotNetProject dotNetProject in project.ParentSolution.GetAllDotNetProjects ()) {
+        dotNetProject.RefreshReferenceStatus ();
+      }
+    }
+  }
 }
 

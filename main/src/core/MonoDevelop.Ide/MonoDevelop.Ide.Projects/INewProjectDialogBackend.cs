@@ -28,13 +28,13 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Projects
 {
-	interface INewProjectDialogBackend
-	{
-		void ShowDialog ();
-		void CloseDialog ();
-		void RegisterController (INewProjectDialogController controller);
-		bool CanMoveToNextPage { get; set; }
-		Task MoveToNextPage ();
-	}
+  interface INewProjectDialogBackend
+  {
+    void ShowDialog ();
+    void CloseDialog ();
+    void RegisterController (INewProjectDialogController controller);
+    bool CanMoveToNextPage { get; set; }
+    Task MoveToNextPage ();
+  }
 }
 

@@ -29,23 +29,23 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	class TmSnippet
-	{
-		public string Content { get; private set; }
+  class TmSnippet
+  {
+    public string Content { get; private set; }
 
-		public string Name { get; private set; }
+    public string Name { get; private set; }
 
-		public List<StackMatchExpression> Scopes { get; private set; }
+    public List<StackMatchExpression> Scopes { get; private set; }
 
-		public string TabTrigger { get; private set; }
+    public string TabTrigger { get; private set; }
 
-		public TmSnippet (string name, List<StackMatchExpression> scopes, string content, string tabTrigger)
-		{
-			this.Name = name;
-			this.Scopes = scopes;
-			this.Content = content;
-			this.TabTrigger = tabTrigger;
-		}
+    public TmSnippet (string name, List<StackMatchExpression> scopes, string content, string tabTrigger)
+    {
+      this.Name = name;
+      this.Scopes = scopes;
+      this.Content = content;
+      this.TabTrigger = tabTrigger;
+    }
 
-	}
+  }
 }

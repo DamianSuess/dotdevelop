@@ -26,11 +26,11 @@
 
 namespace MonoDevelop.PackageManagement
 {
-	enum ManagePackagesPage
-	{
-		Browse,
-		Installed,
-		Updates,
-		Consolidate
-	}
+  enum ManagePackagesPage
+  {
+    Browse,
+    Installed,
+    Updates,
+    Consolidate
+  }
 }

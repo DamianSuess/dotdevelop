@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CompareNonConstrainedGenericWithNullIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestLocal ()
-		{
-			Test<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar
+  [TestFixture]
+  public class CompareNonConstrainedGenericWithNullIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestLocal ()
+    {
+      Test<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar
 {
 	public void Foo<T> (T t)
 	{
@@ -49,12 +49,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestField ()
-		{
-			Test<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar<T>
+    [Test]
+    public void TestField ()
+    {
+      Test<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar<T>
 {
 	T t;
 	public void Foo ()
@@ -71,12 +71,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalid ()
-		{
-			TestWrongContext<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar
+    [Test]
+    public void TestInvalid ()
+    {
+      TestWrongContext<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar
 {
 	public void Foo<T> (T t) where T : class
 	{
@@ -84,12 +84,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<CompareNonConstrainedGenericWithNullIssue>(@"public class Bar
 {
 	public void Foo<T> (T t)
 	{
@@ -98,7 +98,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

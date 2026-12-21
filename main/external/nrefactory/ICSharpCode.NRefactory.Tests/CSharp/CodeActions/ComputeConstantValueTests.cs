@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ComputeConstantValueTests : ContextActionTestBase
-	{
-		[Test]
-		public void Rational1()
-		{
-			Test<ComputeConstantValueAction>(@"
+  [TestFixture]
+  public class ComputeConstantValueTests : ContextActionTestBase
+  {
+    [Test]
+    public void Rational1()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -49,11 +49,11 @@ class TestClass
 		int a = 2;
 	}
 }");
-		}
-		[Test]
-		public void Rational2()
-		{
-			Test<ComputeConstantValueAction>(@"
+    }
+    [Test]
+    public void Rational2()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -68,11 +68,11 @@ class TestClass
 		int b = 4;
 	}
 }");
-		}
-		[Test]
-		public void Rational3()
-		{
-			Test<ComputeConstantValueAction>(@"
+    }
+    [Test]
+    public void Rational3()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -87,11 +87,11 @@ class TestClass
 		double c = 0.1;
 	}
 }");
-		}
-		[Test]
-		public void Rational4()
-		{
-			Test<ComputeConstantValueAction>(@"
+    }
+    [Test]
+    public void Rational4()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -106,11 +106,11 @@ class TestClass
 		double d = -0.4;
 	}
 }");
-		}
-		[Test]
-		public void Rational5()
-		{
-			Test<ComputeConstantValueAction>(@"
+    }
+    [Test]
+    public void Rational5()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -125,11 +125,11 @@ class TestClass
 		int e = 8;
 	}
 }");
-		}
-		[Test]
-		public void Rational6()
-		{
-			Test<ComputeConstantValueAction>(@"
+    }
+    [Test]
+    public void Rational6()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -144,12 +144,12 @@ class TestClass
 		int f = -4;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void Bool1()
-		{
-			Test<ComputeConstantValueAction>(@"
+    [Test]
+    public void Bool1()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -164,12 +164,12 @@ class TestClass
 		bool a = false;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void Bool2()
-		{
-			Test<ComputeConstantValueAction>(@"
+    [Test]
+    public void Bool2()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -184,12 +184,12 @@ class TestClass
 		bool b = true;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void Bool3()
-		{
-			Test<ComputeConstantValueAction>(@"
+    [Test]
+    public void Bool3()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -204,12 +204,12 @@ class TestClass
 		bool c = true;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void String1()
-		{
-			Test<ComputeConstantValueAction>(@"
+    [Test]
+    public void String1()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -224,12 +224,12 @@ class TestClass
 		string a = ""ab"";
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void UseConstant()
-		{
-			Test<ComputeConstantValueAction>(@"
+    [Test]
+    public void UseConstant()
+    {
+      Test<ComputeConstantValueAction>(@"
 class TestClass
 {
 	const double pi = 3.141;
@@ -246,13 +246,13 @@ class TestClass
 		double pi2 = 6.282;
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void Invalid()
-		{
-			TestWrongContext<ComputeConstantValueAction>(@"
+    [Test]
+    public void Invalid()
+    {
+      TestWrongContext<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -261,13 +261,13 @@ class TestClass
 		bool b = $!!(!!!(true & a));
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestWrongHotSpot()
-		{
-			TestWrongContext<ComputeConstantValueAction>(@"
+    [Test]
+    public void TestWrongHotSpot()
+    {
+      TestWrongContext<ComputeConstantValueAction>(@"
 class TestClass
 {
 	public void F()
@@ -275,6 +275,6 @@ class TestClass
 		int a = 1 +$ 1;
 	}
 }");
-		}
-	}
+    }
+  }
 }

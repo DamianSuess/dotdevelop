@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertHasFlagsToBitwiseFlagComparisonActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleHasFlag ()
-		{
-			Test<ConvertHasFlagsToBitwiseFlagComparisonAction>(@"
+  [TestFixture]
+  public class ConvertHasFlagsToBitwiseFlagComparisonActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleHasFlag ()
+    {
+      Test<ConvertHasFlagsToBitwiseFlagComparisonAction>(@"
 [Flags]
 enum Foo
 {
@@ -63,12 +63,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNegatedSimpleHasFlag ()
-		{
-			Test<ConvertHasFlagsToBitwiseFlagComparisonAction>(@"
+    [Test]
+    public void TestNegatedSimpleHasFlag ()
+    {
+      Test<ConvertHasFlagsToBitwiseFlagComparisonAction>(@"
 [Flags]
 enum Foo
 {
@@ -97,13 +97,13 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestMultipleFlagsCase2 ()
-		{
-			Test<ConvertHasFlagsToBitwiseFlagComparisonAction>(@"
+    [Test]
+    public void TestMultipleFlagsCase2 ()
+    {
+      Test<ConvertHasFlagsToBitwiseFlagComparisonAction>(@"
 [Flags]
 enum Foo
 {
@@ -132,7 +132,7 @@ class FooBar
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

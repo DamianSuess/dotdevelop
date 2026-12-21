@@ -29,19 +29,19 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.Ide
 {
-	class TestableNewProjectDialogController : NewProjectDialogController
-	{
-		public TestableNewProjectDialogController ()
-		{
-			Backend = new DummyNewProjectDialogBackend ();
-			TemplatingService = new TemplatingService ();
-		}
+  class TestableNewProjectDialogController : NewProjectDialogController
+  {
+    public TestableNewProjectDialogController ()
+    {
+      Backend = new DummyNewProjectDialogBackend ();
+      TemplatingService = new TemplatingService ();
+    }
 
-		public DummyNewProjectDialogBackend Backend { get; private set; }
+    public DummyNewProjectDialogBackend Backend { get; private set; }
 
-		protected override INewProjectDialogBackend CreateNewProjectDialog ()
-		{
-			return Backend;
-		}
-	}
+    protected override INewProjectDialogBackend CreateNewProjectDialog ()
+    {
+      return Backend;
+    }
+  }
 }

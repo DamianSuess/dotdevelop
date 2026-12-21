@@ -29,78 +29,78 @@ using System;
 
 namespace Library2
 {
-	public class GenericWidget
-	{
-	}
+  public class GenericWidget
+  {
+  }
 
-	public class GenericWidget<T>
-	{
-	}
+  public class GenericWidget<T>
+  {
+  }
 
-	public class GenericWidget<T1,T2>
-	{
-	}
+  public class GenericWidget<T1,T2>
+  {
+  }
 
-	public class GenericBin: GenericWidget
-	{
-	}
+  public class GenericBin: GenericWidget
+  {
+  }
 
-	public class GenericBin<T>: GenericWidget<T>
-	{
-	}
+  public class GenericBin<T>: GenericWidget<T>
+  {
+  }
 
-	public class GenericBin<T1,T2>: GenericWidget<T1,T2>
-	{
-	}
+  public class GenericBin<T1,T2>: GenericWidget<T1,T2>
+  {
+  }
 
-	public class SpecialGenericBin<T>: GenericWidget<string,T>
-	{
-	}
+  public class SpecialGenericBin<T>: GenericWidget<string,T>
+  {
+  }
 
-	public class GenericBinInt: GenericWidget<int>
-	{
-	}
+  public class GenericBinInt: GenericWidget<int>
+  {
+  }
 
-	public class GenericBinString: GenericWidget<string>
-	{
-	}
+  public class GenericBinString: GenericWidget<string>
+  {
+  }
 
-	public class GenericBinInt<T>: GenericWidget<int>
-	{
-	}
+  public class GenericBinInt<T>: GenericWidget<int>
+  {
+  }
 
-	public class GenericBinStringInt: GenericWidget<string,int>
-	{
-	}
+  public class GenericBinStringInt: GenericWidget<string,int>
+  {
+  }
 
-	public class GenericBinIntString: GenericWidget<int,string>
-	{
-	}
+  public class GenericBinIntString: GenericWidget<int,string>
+  {
+  }
 
-	public class GenericBinStringInt<T>: GenericWidget<string,int>
-	{
-	}
+  public class GenericBinStringInt<T>: GenericWidget<string,int>
+  {
+  }
 
-	public class GenericBinStringIntInst: GenericBinStringInt<int>
-	{
-	}
+  public class GenericBinStringIntInst: GenericBinStringInt<int>
+  {
+  }
 
-	public class Container
-	{
-		public class InnerClass1<T>: GenericWidget<T>
-		{
-		}
+  public class Container
+  {
+    public class InnerClass1<T>: GenericWidget<T>
+    {
+    }
 
-		public class InnerClass2: GenericWidget<int>
-		{
-		}
+    public class InnerClass2: GenericWidget<int>
+    {
+    }
 
-		public class InnerClass3: InnerClass1<int>
-		{
-		}
+    public class InnerClass3: InnerClass1<int>
+    {
+    }
 
-		public class InnerClass4: InnerClass2
-		{
-		}
-	}
+    public class InnerClass4: InnerClass2
+    {
+    }
+  }
 }

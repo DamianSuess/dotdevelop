@@ -25,24 +25,24 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects
 {
-	/// <summary>
-	/// Restricts an extension to projects matching a capability expression.
-	/// </summary>
-	public class AppliesToAttribute : CustomConditionAttribute
-	{
-		/// <summary>
-		/// Initializes the attribute with a project capability expression.
-		/// </summary>
-		/// <param name="capability">Project capability expression.</param>
-		public AppliesToAttribute ([NodeAttribute("capability")] string capability)
-		{
-			this.Capability = capability;
-		}
+  /// <summary>
+  /// Restricts an extension to projects matching a capability expression.
+  /// </summary>
+  public class AppliesToAttribute : CustomConditionAttribute
+  {
+    /// <summary>
+    /// Initializes the attribute with a project capability expression.
+    /// </summary>
+    /// <param name="capability">Project capability expression.</param>
+    public AppliesToAttribute ([NodeAttribute("capability")] string capability)
+    {
+      this.Capability = capability;
+    }
 
-		/// <summary>
-		/// Project capability expression.
-		/// </summary>
-		[NodeAttribute ("capability")]
-		public string Capability { get; set; }
-	}
+    /// <summary>
+    /// Project capability expression.
+    /// </summary>
+    [NodeAttribute ("capability")]
+    public string Capability { get; set; }
+  }
 }

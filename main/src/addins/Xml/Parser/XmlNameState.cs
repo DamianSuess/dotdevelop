@@ -32,56 +32,56 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public class XmlNameState : XmlParserState
-	{
-		internal static bool IsValidNameStart (char c)
-		{
-			return char.IsLetter (c) || c == '_';
-		}
+  public class XmlNameState : XmlParserState
+  {
+    internal static bool IsValidNameStart (char c)
+    {
+      return char.IsLetter (c) || c == '_';
+    }
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			var namedObject = context.Nodes.Peek () as INamedXObject;
-			if (namedObject == null || namedObject.Name.Prefix != null)
-				throw new InvalidOperationException ("Invalid state");
-			
-			Debug.Assert (context.CurrentStateLength > 1 || IsValidNameStart (c) || XmlChar.IsWhitespace (c), 
-				"First character pushed to a XmlTagNameState must be a letter.");
-			Debug.Assert (context.CurrentStateLength > 1 || context.KeywordBuilder.Length == 0,
-				"Keyword builder must be empty when state begins.");
-			
-			if (XmlChar.IsWhitespace (c) || c == '<' || c == '>' || c == '/' || c == '=') {
-				rollback = string.Empty;
-				if (context.KeywordBuilder.Length == 0) {
-					context.LogError ("Zero-length name.");
-					namedObject.Name = new XName (c.ToString ());
-				} else {
-					string s = context.KeywordBuilder.ToString ();
-					int i = s.IndexOf (':');
-					if (i < 0) {
-						namedObject.Name = new XName (s);
-					} else {
-						namedObject.Name = new XName (s.Substring (0, i), s.Substring (i + 1));
-					}
-				}
-				
-				return Parent;
-			}
-			if (c == ':') {
-				if (context.KeywordBuilder.ToString ().IndexOf (':') > 0)
-					context.LogError ("Unexpected ':' in name.");
-				context.KeywordBuilder.Append (c);
-				return null;
-			}
-			
-			if (XmlChar.IsNameChar (c)) {
-				context.KeywordBuilder.Append (c);
-				return null;
-			}
-			
-			rollback = string.Empty;
-			context.LogError ("Unexpected character '" + c +"' in name");
-			return Parent;
-		}
-	}
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      var namedObject = context.Nodes.Peek () as INamedXObject;
+      if (namedObject == null || namedObject.Name.Prefix != null)
+        throw new InvalidOperationException ("Invalid state");
+      
+      Debug.Assert (context.CurrentStateLength > 1 || IsValidNameStart (c) || XmlChar.IsWhitespace (c), 
+        "First character pushed to a XmlTagNameState must be a letter.");
+      Debug.Assert (context.CurrentStateLength > 1 || context.KeywordBuilder.Length == 0,
+        "Keyword builder must be empty when state begins.");
+      
+      if (XmlChar.IsWhitespace (c) || c == '<' || c == '>' || c == '/' || c == '=') {
+        rollback = string.Empty;
+        if (context.KeywordBuilder.Length == 0) {
+          context.LogError ("Zero-length name.");
+          namedObject.Name = new XName (c.ToString ());
+        } else {
+          string s = context.KeywordBuilder.ToString ();
+          int i = s.IndexOf (':');
+          if (i < 0) {
+            namedObject.Name = new XName (s);
+          } else {
+            namedObject.Name = new XName (s.Substring (0, i), s.Substring (i + 1));
+          }
+        }
+        
+        return Parent;
+      }
+      if (c == ':') {
+        if (context.KeywordBuilder.ToString ().IndexOf (':') > 0)
+          context.LogError ("Unexpected ':' in name.");
+        context.KeywordBuilder.Append (c);
+        return null;
+      }
+      
+      if (XmlChar.IsNameChar (c)) {
+        context.KeywordBuilder.Append (c);
+        return null;
+      }
+      
+      rollback = string.Empty;
+      context.LogError ("Unexpected character '" + c +"' in name");
+      return Parent;
+    }
+  }
 }

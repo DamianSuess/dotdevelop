@@ -33,99 +33,99 @@ using System.Threading;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Registry that keeps track of currently active and shared document models
-	/// </summary>
-	[DefaultServiceImplementation]
-	public class DocumentModelRegistry: Service
-	{
-		SemaphoreSlim dataLock = new SemaphoreSlim (1, 1);
-		Dictionary<object, DocumentModel.DocumentModelData> dataModels = new Dictionary<object, DocumentModel.DocumentModelData> ();
+  /// <summary>
+  /// Registry that keeps track of currently active and shared document models
+  /// </summary>
+  [DefaultServiceImplementation]
+  public class DocumentModelRegistry: Service
+  {
+    SemaphoreSlim dataLock = new SemaphoreSlim (1, 1);
+    Dictionary<object, DocumentModel.DocumentModelData> dataModels = new Dictionary<object, DocumentModel.DocumentModelData> ();
 
-		public Task<T> GetSharedFileModel<T> (FilePath filePath) where T:FileModel, new()
-		{
-			return GetSharedModel<T> (filePath);
-		}
+    public Task<T> GetSharedFileModel<T> (FilePath filePath) where T:FileModel, new()
+    {
+      return GetSharedModel<T> (filePath);
+    }
 
-		public async Task<T> GetSharedModel<T> (object id) where T : DocumentModel, new()
-		{
-			return (T) await GetSharedModel (typeof (T), id);
-		}
+    public async Task<T> GetSharedModel<T> (object id) where T : DocumentModel, new()
+    {
+      return (T) await GetSharedModel (typeof (T), id);
+    }
 
-		public async Task<DocumentModel> GetSharedModel (Type type, object id)
-		{
-			var model = (DocumentModel) Activator.CreateInstance (type);
+    public async Task<DocumentModel> GetSharedModel (Type type, object id)
+    {
+      var model = (DocumentModel) Activator.CreateInstance (type);
 
-			await dataLock.WaitAsync ();
-			try {
-				if (dataModels.TryGetValue (id, out var data))
-					await data.LinkNew (model);
-				else {
-					dataModels [id] = model.Data;
-					model.Data.Id = id;
-				}
-			} finally {
-				dataLock.Release ();
-			}
-			model.Registry = this;
-			return model;
-		}
+      await dataLock.WaitAsync ();
+      try {
+        if (dataModels.TryGetValue (id, out var data))
+          await data.LinkNew (model);
+        else {
+          dataModels [id] = model.Data;
+          model.Data.Id = id;
+        }
+      } finally {
+        dataLock.Release ();
+      }
+      model.Registry = this;
+      return model;
+    }
 
-		public Task ShareModel (DocumentModel model)
-		{
-			if (model.Registry != null && model.Registry != this)
-				throw new InvalidOperationException ("Model does not belong to this registry");
+    public Task ShareModel (DocumentModel model)
+    {
+      if (model.Registry != null && model.Registry != this)
+        throw new InvalidOperationException ("Model does not belong to this registry");
 
-			if (!model.Data.IsLinked)
-				throw new InvalidOperationException ("Model is not linked to an id");
+      if (!model.Data.IsLinked)
+        throw new InvalidOperationException ("Model is not linked to an id");
 
-			model.Registry = this;
-			return RelinkModel (model, model.Id);
-		}
+      model.Registry = this;
+      return RelinkModel (model, model.Id);
+    }
 
-		internal async Task DisposeModel (DocumentModel model)
-		{
-			await dataLock.WaitAsync ();
-			try {
-				if (await model.Data.Unlink (model)) {
-					dataModels.Remove (model.Id);
-					model.Data.Id = null;
-					model.Registry = null;
-				}
-			} finally {
-				dataLock.Release ();
-			}
-		}
+    internal async Task DisposeModel (DocumentModel model)
+    {
+      await dataLock.WaitAsync ();
+      try {
+        if (await model.Data.Unlink (model)) {
+          dataModels.Remove (model.Id);
+          model.Data.Id = null;
+          model.Registry = null;
+        }
+      } finally {
+        dataLock.Release ();
+      }
+    }
 
-		internal async Task RelinkModel (DocumentModel model, object newId)
-		{
-			await dataLock.WaitAsync ();
-			try {
-				var oldData = model.Data;
-				if (newId != null) {
-					if (!dataModels.TryGetValue (newId, out var newData)) {
-						if (!oldData.IsShared) {
-							// Model not shared being assigned a new id with no models registered
-							if (model.Id != null)
-								dataModels.Remove (model.Id);
-							dataModels [newId] = oldData;
-							oldData.Id = newId;
-							return;
-						} else {
-							newData = new DocumentModel.DocumentModelData ();
-							dataModels [newId] = newData;
-							newData.Id = newId;
-						}
-					}
-					await oldData.Relink (model, newData);
-				} else {
-					var newData = new DocumentModel.DocumentModelData ();
-					await oldData.Relink (model, newData);
-					model.Registry = null;
-				}
-			} finally {
-				dataLock.Release ();
-			}
-		}
-	}
+    internal async Task RelinkModel (DocumentModel model, object newId)
+    {
+      await dataLock.WaitAsync ();
+      try {
+        var oldData = model.Data;
+        if (newId != null) {
+          if (!dataModels.TryGetValue (newId, out var newData)) {
+            if (!oldData.IsShared) {
+              // Model not shared being assigned a new id with no models registered
+              if (model.Id != null)
+                dataModels.Remove (model.Id);
+              dataModels [newId] = oldData;
+              oldData.Id = newId;
+              return;
+            } else {
+              newData = new DocumentModel.DocumentModelData ();
+              dataModels [newId] = newData;
+              newData.Id = newId;
+            }
+          }
+          await oldData.Relink (model, newData);
+        } else {
+          var newData = new DocumentModel.DocumentModelData ();
+          await oldData.Relink (model, newData);
+          model.Registry = null;
+        }
+      } finally {
+        dataLock.Release ();
+      }
+    }
+  }
 }

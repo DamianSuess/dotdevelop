@@ -33,41 +33,41 @@ using System.Threading;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class NativePlatformExecutionHandler: IExecutionHandler
-	{
-		IDictionary<string, string> defaultEnvironmentVariables;
-		
-		public NativePlatformExecutionHandler ()
-		{
-		}
-		
-		public NativePlatformExecutionHandler (IDictionary<string, string> defaultEnvironmentVariables)
-		{
-			this.defaultEnvironmentVariables = defaultEnvironmentVariables;
-		}
-		
-		public virtual ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
-		{
-			ProcessExecutionCommand cmd = (ProcessExecutionCommand) command;
-			IDictionary<string, string> vars;
-			if (defaultEnvironmentVariables != null && defaultEnvironmentVariables.Count > 0) {
-				if (cmd.EnvironmentVariables.Count == 0) {
-					vars = defaultEnvironmentVariables;
-				} else {
-					// Merge the variables.
-					vars = new Dictionary<string, string> (defaultEnvironmentVariables);
-					foreach (KeyValuePair<string,string> evar in cmd.EnvironmentVariables)
-						vars [evar.Key] = evar.Value;
-				}
-			} else
-				vars = cmd.EnvironmentVariables;
-			
-			return Runtime.ProcessService.StartConsoleProcess (cmd.Command, cmd.Arguments, cmd.WorkingDirectory, console, vars);
-		}
-	
-		public virtual bool CanExecute (ExecutionCommand command)
-		{
-			return command is NativeExecutionCommand;
-		}
-	}
+  public class NativePlatformExecutionHandler: IExecutionHandler
+  {
+    IDictionary<string, string> defaultEnvironmentVariables;
+    
+    public NativePlatformExecutionHandler ()
+    {
+    }
+    
+    public NativePlatformExecutionHandler (IDictionary<string, string> defaultEnvironmentVariables)
+    {
+      this.defaultEnvironmentVariables = defaultEnvironmentVariables;
+    }
+    
+    public virtual ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
+    {
+      ProcessExecutionCommand cmd = (ProcessExecutionCommand) command;
+      IDictionary<string, string> vars;
+      if (defaultEnvironmentVariables != null && defaultEnvironmentVariables.Count > 0) {
+        if (cmd.EnvironmentVariables.Count == 0) {
+          vars = defaultEnvironmentVariables;
+        } else {
+          // Merge the variables.
+          vars = new Dictionary<string, string> (defaultEnvironmentVariables);
+          foreach (KeyValuePair<string,string> evar in cmd.EnvironmentVariables)
+            vars [evar.Key] = evar.Value;
+        }
+      } else
+        vars = cmd.EnvironmentVariables;
+      
+      return Runtime.ProcessService.StartConsoleProcess (cmd.Command, cmd.Arguments, cmd.WorkingDirectory, console, vars);
+    }
+  
+    public virtual bool CanExecute (ExecutionCommand command)
+    {
+      return command is NativeExecutionCommand;
+    }
+  }
 }

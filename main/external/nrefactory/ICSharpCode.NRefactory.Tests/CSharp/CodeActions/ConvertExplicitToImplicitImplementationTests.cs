@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertExplicitToImplicitImplementationTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<ConvertExplicitToImplicitImplementationAction> (@"
+  [TestFixture]
+  public class ConvertExplicitToImplicitImplementationTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<ConvertExplicitToImplicitImplementationAction> (@"
 interface ITest
 {
 	void Method ();
@@ -56,12 +56,12 @@ class TestClass : ITest
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExistingMethod ()
-		{
-			TestWrongContext<ConvertExplicitToImplicitImplementationAction> (@"
+    [Test]
+    public void TestExistingMethod ()
+    {
+      TestWrongContext<ConvertExplicitToImplicitImplementationAction> (@"
 interface ITest
 {
 	void Method ();
@@ -75,18 +75,18 @@ class TestClass : ITest
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonExplitiImplementation ()
-		{
-			TestWrongContext<ConvertExplicitToImplicitImplementationAction> (@"
+    [Test]
+    public void TestNonExplitiImplementation ()
+    {
+      TestWrongContext<ConvertExplicitToImplicitImplementationAction> (@"
 class TestClass
 {
 	void $Method ()
 	{
 	}
 }");
-		}
-	}
+    }
+  }
 }

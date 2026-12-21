@@ -26,8 +26,8 @@
 
 namespace MonoDevelop.PackageManagement
 {
-	interface IHasProjectReferenceMaintainer
-	{
-		IProjectReferenceMaintainer ProjectReferenceMaintainer { get; set; }
-	}
+  interface IHasProjectReferenceMaintainer
+  {
+    IProjectReferenceMaintainer ProjectReferenceMaintainer { get; set; }
+  }
 }

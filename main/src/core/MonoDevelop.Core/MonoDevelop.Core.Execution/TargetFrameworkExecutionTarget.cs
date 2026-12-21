@@ -28,19 +28,19 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Core.Execution
 {
-	internal class TargetFrameworkExecutionTarget : ExecutionTarget
-	{
-		public TargetFrameworkExecutionTarget (TargetFrameworkMoniker framework)
-		{
-			Id = framework.ShortName;
-			Name = framework.ShortName;
-			Framework = framework;
-			Image = "md-framework-dependency";
-		}
+  internal class TargetFrameworkExecutionTarget : ExecutionTarget
+  {
+    public TargetFrameworkExecutionTarget (TargetFrameworkMoniker framework)
+    {
+      Id = framework.ShortName;
+      Name = framework.ShortName;
+      Framework = framework;
+      Image = "md-framework-dependency";
+    }
 
-		public override string Name { get; }
-		public override string Id { get; }
-		public TargetFrameworkMoniker Framework { get; }
-		public string FrameworkShortName => Framework.ShortName;
-	}
+    public override string Name { get; }
+    public override string Id { get; }
+    public TargetFrameworkMoniker Framework { get; }
+    public string FrameworkShortName => Framework.ShortName;
+  }
 }

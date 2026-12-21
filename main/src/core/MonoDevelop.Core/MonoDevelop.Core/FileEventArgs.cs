@@ -29,74 +29,74 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core
 {
-	// For backwards compat.
-	public class FileCopyEventInfo
-	{
-		public FilePath SourceFile { get; }
-		public FilePath TargetFile { get; }
-		public bool IsDirectory { get; }
+  // For backwards compat.
+  public class FileCopyEventInfo
+  {
+    public FilePath SourceFile { get; }
+    public FilePath TargetFile { get; }
+    public bool IsDirectory { get; }
 
-		protected FileCopyEventInfo (string sourceFile, string targetFile, bool isDirectory)
-		{
-			SourceFile = sourceFile;
-			TargetFile = targetFile;
-			IsDirectory = isDirectory;
-		}
-	}
+    protected FileCopyEventInfo (string sourceFile, string targetFile, bool isDirectory)
+    {
+      SourceFile = sourceFile;
+      TargetFile = targetFile;
+      IsDirectory = isDirectory;
+    }
+  }
 
-	public class FileEventInfo : FileCopyEventInfo
-	{
-		public FilePath FileName => TargetFile;
+  public class FileEventInfo : FileCopyEventInfo
+  {
+    public FilePath FileName => TargetFile;
 
-		public FileEventInfo (string fileName, bool isDirectory) : base (fileName, fileName, isDirectory)
-		{
-		}
+    public FileEventInfo (string fileName, bool isDirectory) : base (fileName, fileName, isDirectory)
+    {
+    }
 
-		public FileEventInfo (string sourceFile, string targetFile, bool isDirectory) : base (sourceFile, targetFile, isDirectory)
-		{
-		}
-	}
+    public FileEventInfo (string sourceFile, string targetFile, bool isDirectory) : base (sourceFile, targetFile, isDirectory)
+    {
+    }
+  }
 
-	public class FileEventArgs : EventArgsChain<FileEventInfo>
-	{
-		public FileEventArgs ()
-		{
-		}
+  public class FileEventArgs : EventArgsChain<FileEventInfo>
+  {
+    public FileEventArgs ()
+    {
+    }
 
-		public FileEventArgs (FilePath fileName, bool isDirectory)
-		{
-			Add (new FileEventInfo (fileName, isDirectory));
-		}
+    public FileEventArgs (FilePath fileName, bool isDirectory)
+    {
+      Add (new FileEventInfo (fileName, isDirectory));
+    }
 
-		public FileEventArgs (IEnumerable<FilePath> files, bool isDirectory)
-		{
-			foreach (var f in files)
-				Add (new FileEventInfo (f, isDirectory));
-		}
+    public FileEventArgs (IEnumerable<FilePath> files, bool isDirectory)
+    {
+      foreach (var f in files)
+        Add (new FileEventInfo (f, isDirectory));
+    }
 
-		public FileEventArgs (IEnumerable<FileEventInfo> args) : base (args)
-		{
-		}
-	}
-	
-	public class FileCopyEventArgs : FileEventArgs
-	{
-		public FileCopyEventArgs ()
-		{
-		}
+    public FileEventArgs (IEnumerable<FileEventInfo> args) : base (args)
+    {
+    }
+  }
+  
+  public class FileCopyEventArgs : FileEventArgs
+  {
+    public FileCopyEventArgs ()
+    {
+    }
 
-		public FileCopyEventArgs (IEnumerable<FileEventInfo> args): base (args)
-		{
-		}
+    public FileCopyEventArgs (IEnumerable<FileEventInfo> args): base (args)
+    {
+    }
 
-		public FileCopyEventArgs (FilePath sourceFile, FilePath targetFile, bool isDirectory)
-		{
-			Add (new FileEventInfo (sourceFile, targetFile, isDirectory));
-		}
+    public FileCopyEventArgs (FilePath sourceFile, FilePath targetFile, bool isDirectory)
+    {
+      Add (new FileEventInfo (sourceFile, targetFile, isDirectory));
+    }
 
-		/// <summary>
-		/// Indicates whether or not user made this change in the IDE as opposed to externally.
-		/// </summary>
-		public bool IsExternal { get; set; }
-	}
+    /// <summary>
+    /// Indicates whether or not user made this change in the IDE as opposed to externally.
+    /// </summary>
+    public bool IsExternal { get; set; }
+  }
 }

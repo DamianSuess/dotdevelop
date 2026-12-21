@@ -3,10 +3,10 @@ using System;
 
 namespace library2
 {
-	public class MyClass
-	{
-		public MyClass()
-		{
-		}
-	}
+  public class MyClass
+  {
+    public MyClass()
+    {
+    }
+  }
 }

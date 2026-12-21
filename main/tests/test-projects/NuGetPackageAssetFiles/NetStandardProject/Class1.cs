@@ -3,8 +3,8 @@ using NetStandardProject.Logging.LogProviders;
 
 namespace NetStandardProject
 {
-	public class Class1
-	{
-		LibLogException exception;
-	}
+  public class Class1
+  {
+    LibLogException exception;
+  }
 }

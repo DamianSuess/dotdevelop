@@ -29,13 +29,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class IterateViaForeachTests : ContextActionTestBase
-	{
-		[Test]
-		public void HandlesNonGenericCase()
-		{
-			Test<IterateViaForeachAction>(@"
+  [TestFixture]
+  public class IterateViaForeachTests : ContextActionTestBase
+  {
+    [Test]
+    public void HandlesNonGenericCase()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections;
 class TestClass
 {
@@ -54,12 +54,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesExpressionStatement()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void HandlesExpressionStatement()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -87,12 +87,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesAssignmentExpressionStatement()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void HandlesAssignmentExpressionStatement()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -123,12 +123,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesAsExpressionStatement()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void HandlesAsExpressionStatement()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -148,12 +148,12 @@ class TestClass
 		}
 	}
 }", 0, false);
-		}
+    }
 
-		[Test]
-		public void NonKnownTypeNamingTest()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void NonKnownTypeNamingTest()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -172,12 +172,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesAsExpression()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void HandlesAsExpression()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -197,12 +197,12 @@ class TestClass
 		}
 	}
 }", 0, true);
-		}
+    }
 
-		[Test]
-		public void HandlesLinqExpressionAssignment()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void HandlesLinqExpressionAssignment()
+    {
+      Test<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -237,12 +237,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresExpressionsInForeachStatement()
-		{
-			TestWrongContext<IterateViaForeachAction>(@"
+    [Test]
+    public void IgnoresExpressionsInForeachStatement()
+    {
+      TestWrongContext<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
@@ -257,12 +257,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresInitializersInForStatement()
-		{
-			TestWrongContext<IterateViaForeachAction>(@"
+    [Test]
+    public void IgnoresInitializersInForStatement()
+    {
+      TestWrongContext<IterateViaForeachAction>(@"
 class TestClass
 {
 	public void F()
@@ -271,12 +271,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AddsForToBodyOfUsingStatement()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void AddsForToBodyOfUsingStatement()
+    {
+      Test<IterateViaForeachAction>(@"
 class TestClass
 {
 	public void F()
@@ -295,12 +295,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void AddsBlockStatementToUsingStatement()
-		{
-			Test<IterateViaForeachAction>(@"
+    [Test]
+    public void AddsBlockStatementToUsingStatement()
+    {
+      Test<IterateViaForeachAction>(@"
 class TestClass
 {
 	public void F()
@@ -318,18 +318,18 @@ class TestClass
 		}
 	}
 }");
-		}
-		
-		[Test]
-		public void IgnoresFieldDeclarations()
-		{
-			TestWrongContext<IterateViaForeachAction>(@"
+    }
+    
+    [Test]
+    public void IgnoresFieldDeclarations()
+    {
+      TestWrongContext<IterateViaForeachAction>(@"
 using System.Collections.Generic;
 class TestClass
 {
 	List<int> list = $new List<int>();
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // Unit tests for AttributeArgumentsShouldHaveAccessorsRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) Daniel Abramov
 //
@@ -32,260 +32,260 @@ using NUnit.Framework;
 using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
-	internal class JustClass {
-		public JustClass (int data) { }
-	}
+  internal class JustClass {
+    public JustClass (int data) { }
+  }
 
-	internal class EmptyAttribute : Attribute {
-		public EmptyAttribute () { }
-	}
+  internal class EmptyAttribute : Attribute {
+    public EmptyAttribute () { }
+  }
 
-	internal class NearlyEmptyAttribute : Attribute {
-		public NearlyEmptyAttribute () { }
+  internal class NearlyEmptyAttribute : Attribute {
+    public NearlyEmptyAttribute () { }
 
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
 
-	internal sealed class OneAccessorMissingAttribute : Attribute {
-		private string foo;
-		private int bar;
+  internal sealed class OneAccessorMissingAttribute : Attribute {
+    private string foo;
+    private int bar;
 
-		public OneAccessorMissingAttribute (string foo, int bar)
-		{
-			this.foo = foo;
-			this.bar = bar;
-		}
+    public OneAccessorMissingAttribute (string foo, int bar)
+    {
+      this.foo = foo;
+      this.bar = bar;
+    }
 
-		public string Foo {
-			get { return foo; }
-		}
+    public string Foo {
+      get { return foo; }
+    }
 
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
 
-	internal sealed class TwoAccessorsMissingAttribute : Attribute {
-		private string foo;
-		private int bar;
+  internal sealed class TwoAccessorsMissingAttribute : Attribute {
+    private string foo;
+    private int bar;
 
-		public TwoAccessorsMissingAttribute (string foo, int bar)
-		{
-			this.foo = foo;
-			this.bar = bar;
-		}
+    public TwoAccessorsMissingAttribute (string foo, int bar)
+    {
+      this.foo = foo;
+      this.bar = bar;
+    }
 
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
-
-
-	internal sealed class NoAccessorsMissingAttribute : Attribute {
-		private string foo;
-		private int bar;
-
-		public NoAccessorsMissingAttribute (string foo, int bar)
-		{
-			this.foo = foo;
-			this.bar = bar;
-		}
-
-		public string Foo {
-			get { return foo; }
-		}
-
-		public int Bar {
-			get { return bar; }
-		}
-
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
-
-	internal sealed class MultiConstructorNoAccessorsMissingAttribute : Attribute {
-		private string foo;
-		private int bar;
-		private bool foobar;
-
-		public MultiConstructorNoAccessorsMissingAttribute (string foo, int bar)
-		{
-			this.foo = foo;
-			this.bar = bar;
-		}
-
-		public MultiConstructorNoAccessorsMissingAttribute (string foo, bool foobar)
-		{
-			this.foo = foo;
-			this.foobar = foobar;
-		}
-
-		public string Foo {
-			get { return foo; }
-		}
-
-		public int Bar {
-			get { return bar; }
-		}
-
-		public bool Foobar {
-			get { return foobar; }
-		}
-
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
-
-	internal sealed class MultiConstructorOneAccessorMissingAttribute : Attribute {
-		private string foo;
-		private int bar;
-		private bool foobar;
-
-		public MultiConstructorOneAccessorMissingAttribute (string foo, int bar)
-		{
-			this.foo = foo;
-			this.bar = bar;
-		}
-
-		public MultiConstructorOneAccessorMissingAttribute (string foo, bool foobar)
-		{
-			this.foo = foo;
-			this.foobar = foobar;
-		}
-
-		public int Bar {
-			get { return bar; }
-		}
-
-		public bool Foobar {
-			get { return foobar; }
-		}
-
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
-
-	internal sealed class MultiConstructorTwoAccessorsMissingAttribute : Attribute {
-		private string foo;
-		private int bar;
-		private bool foobar;
-
-		public MultiConstructorTwoAccessorsMissingAttribute (string foo, int bar)
-		{
-			this.foo = foo;
-			this.bar = bar;
-		}
-
-		public MultiConstructorTwoAccessorsMissingAttribute (string foo, bool foobar)
-		{
-			this.foo = foo;
-			this.foobar = foobar;
-		}
-
-		public bool Foobar {
-			get { return foobar; }
-		}
-
-		public string SomeAnotherAccessor {
-			get { return "hello, world"; }
-		}
-	}
-
-	internal abstract class FooAttribute : Attribute
-	{
-		protected FooAttribute (string foo)
-		{
-			this.Foo = foo;
-		}
-
-		public string Foo
-		{
-			get;
-			private set;
-		}
-	}
-
-	internal class FooBarAttribute : FooAttribute
-	{
-		protected FooBarAttribute (string foo, string bar) : base (foo)
-		{
-			this.Bar = bar;
-		}
-
-		public string Bar
-		{
-			get;
-			private set;
-		}
-	}
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
 
 
-	[TestFixture]
-	public class AttributeArgumentsShouldHaveAccessorsTest : TypeRuleTestFixture<AttributeArgumentsShouldHaveAccessorsRule> {
+  internal sealed class NoAccessorsMissingAttribute : Attribute {
+    private string foo;
+    private int bar;
 
-		[Test]
-		public void TestEmptyAttribute ()
-		{
-			AssertRuleSuccess<EmptyAttribute> ();
-		}
+    public NoAccessorsMissingAttribute (string foo, int bar)
+    {
+      this.foo = foo;
+      this.bar = bar;
+    }
 
-		[Test]
-		public void TestJustClass ()
-		{
-			AssertRuleDoesNotApply<JustClass> ();
-		}
+    public string Foo {
+      get { return foo; }
+    }
 
-		[Test]
-		public void TestMultiConstructorNoAccessorsMissingAttribute ()
-		{
-			AssertRuleSuccess<MultiConstructorNoAccessorsMissingAttribute> ();
-		}
+    public int Bar {
+      get { return bar; }
+    }
 
-		[Test]
-		public void TestMultiConstructorOneAccessorMissingAttribute ()
-		{
-			AssertRuleFailure<MultiConstructorOneAccessorMissingAttribute> (1);
-		}
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
 
-		[Test]
-		public void TestMultiConstructorTwoAccessorsMissingAttribute ()
-		{
-			AssertRuleFailure<MultiConstructorTwoAccessorsMissingAttribute> (2);
-		}
+  internal sealed class MultiConstructorNoAccessorsMissingAttribute : Attribute {
+    private string foo;
+    private int bar;
+    private bool foobar;
 
-		[Test]
-		public void TestNearlyEmptyttribute ()
-		{
-			AssertRuleSuccess<NearlyEmptyAttribute> ();
-		}
+    public MultiConstructorNoAccessorsMissingAttribute (string foo, int bar)
+    {
+      this.foo = foo;
+      this.bar = bar;
+    }
 
-		[Test]
-		public void TestNoAccessorsMissingAttribute ()
-		{
-			AssertRuleSuccess<NoAccessorsMissingAttribute> ();
-		}
+    public MultiConstructorNoAccessorsMissingAttribute (string foo, bool foobar)
+    {
+      this.foo = foo;
+      this.foobar = foobar;
+    }
 
-		[Test]
-		public void TestOneAccessorMissingAttribute ()
-		{
-			AssertRuleFailure<OneAccessorMissingAttribute> (1);
-		}
+    public string Foo {
+      get { return foo; }
+    }
 
-		[Test]
-		public void TestTwoAccessorsMissingAttribute ()
-		{
-			AssertRuleFailure<TwoAccessorsMissingAttribute> (2);
-		}
+    public int Bar {
+      get { return bar; }
+    }
 
-		[Test]
-		public void TestInheritedPropertiesAttribute ()
-		{
-			AssertRuleSuccess<FooBarAttribute> ();
-		}
-	}
+    public bool Foobar {
+      get { return foobar; }
+    }
+
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
+
+  internal sealed class MultiConstructorOneAccessorMissingAttribute : Attribute {
+    private string foo;
+    private int bar;
+    private bool foobar;
+
+    public MultiConstructorOneAccessorMissingAttribute (string foo, int bar)
+    {
+      this.foo = foo;
+      this.bar = bar;
+    }
+
+    public MultiConstructorOneAccessorMissingAttribute (string foo, bool foobar)
+    {
+      this.foo = foo;
+      this.foobar = foobar;
+    }
+
+    public int Bar {
+      get { return bar; }
+    }
+
+    public bool Foobar {
+      get { return foobar; }
+    }
+
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
+
+  internal sealed class MultiConstructorTwoAccessorsMissingAttribute : Attribute {
+    private string foo;
+    private int bar;
+    private bool foobar;
+
+    public MultiConstructorTwoAccessorsMissingAttribute (string foo, int bar)
+    {
+      this.foo = foo;
+      this.bar = bar;
+    }
+
+    public MultiConstructorTwoAccessorsMissingAttribute (string foo, bool foobar)
+    {
+      this.foo = foo;
+      this.foobar = foobar;
+    }
+
+    public bool Foobar {
+      get { return foobar; }
+    }
+
+    public string SomeAnotherAccessor {
+      get { return "hello, world"; }
+    }
+  }
+
+  internal abstract class FooAttribute : Attribute
+  {
+    protected FooAttribute (string foo)
+    {
+      this.Foo = foo;
+    }
+
+    public string Foo
+    {
+      get;
+      private set;
+    }
+  }
+
+  internal class FooBarAttribute : FooAttribute
+  {
+    protected FooBarAttribute (string foo, string bar) : base (foo)
+    {
+      this.Bar = bar;
+    }
+
+    public string Bar
+    {
+      get;
+      private set;
+    }
+  }
+
+
+  [TestFixture]
+  public class AttributeArgumentsShouldHaveAccessorsTest : TypeRuleTestFixture<AttributeArgumentsShouldHaveAccessorsRule> {
+
+    [Test]
+    public void TestEmptyAttribute ()
+    {
+      AssertRuleSuccess<EmptyAttribute> ();
+    }
+
+    [Test]
+    public void TestJustClass ()
+    {
+      AssertRuleDoesNotApply<JustClass> ();
+    }
+
+    [Test]
+    public void TestMultiConstructorNoAccessorsMissingAttribute ()
+    {
+      AssertRuleSuccess<MultiConstructorNoAccessorsMissingAttribute> ();
+    }
+
+    [Test]
+    public void TestMultiConstructorOneAccessorMissingAttribute ()
+    {
+      AssertRuleFailure<MultiConstructorOneAccessorMissingAttribute> (1);
+    }
+
+    [Test]
+    public void TestMultiConstructorTwoAccessorsMissingAttribute ()
+    {
+      AssertRuleFailure<MultiConstructorTwoAccessorsMissingAttribute> (2);
+    }
+
+    [Test]
+    public void TestNearlyEmptyttribute ()
+    {
+      AssertRuleSuccess<NearlyEmptyAttribute> ();
+    }
+
+    [Test]
+    public void TestNoAccessorsMissingAttribute ()
+    {
+      AssertRuleSuccess<NoAccessorsMissingAttribute> ();
+    }
+
+    [Test]
+    public void TestOneAccessorMissingAttribute ()
+    {
+      AssertRuleFailure<OneAccessorMissingAttribute> (1);
+    }
+
+    [Test]
+    public void TestTwoAccessorsMissingAttribute ()
+    {
+      AssertRuleFailure<TwoAccessorsMissingAttribute> (2);
+    }
+
+    [Test]
+    public void TestInheritedPropertiesAttribute ()
+    {
+      AssertRuleSuccess<FooBarAttribute> ();
+    }
+  }
 }

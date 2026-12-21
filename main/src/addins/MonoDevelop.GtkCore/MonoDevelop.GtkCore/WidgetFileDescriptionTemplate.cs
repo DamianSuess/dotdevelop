@@ -40,101 +40,101 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.GtkCore
 {
-	public class WidgetFileDescriptionTemplate: FileDescriptionTemplate
-	{
-		SingleFileDescriptionTemplate fileTemplate;
-		XmlElement steticTemplate;
-		
-		public override string Name {
-			get { return "Widget"; }
-		}
-		
-		public override void Load (XmlElement filenode, FilePath baseDirectory)
-		{
-			foreach (XmlNode node in filenode.ChildNodes) {
-				XmlElement elem = node as XmlElement;
-				if (elem == null) continue;
-				
-				if (elem.Name == "SteticTemplate") {
-					if (steticTemplate != null)
-						throw new InvalidOperationException ("Widget templates can't contain more than one SteticTemplate element");
-					steticTemplate = elem;
-				} else if (fileTemplate == null) {
-					fileTemplate = FileDescriptionTemplate.CreateTemplate (elem, baseDirectory) as SingleFileDescriptionTemplate;
-					if (fileTemplate == null)
-						throw new InvalidOperationException ("Widget templates can only contain single-file and stetic templates.");
-				}
-			}
-			if (fileTemplate == null)
-				throw new InvalidOperationException ("File template not found in widget template.");
-			if (steticTemplate == null)
-				throw new InvalidOperationException ("Stetic template not found in widget template.");
-		}
-		
-		public override bool SupportsProject (Project project, string projectPath)
-		{
-			return (project is DotNetProject) && GtkDesignInfo.SupportsRefactoring (project as DotNetProject);
-		}
-		
-		public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
-		{
-			if (!GtkDesignInfo.SupportsDesigner (project)) {
-				ReferenceManager mgr = new ReferenceManager (project as DotNetProject);
-				mgr.GtkPackageVersion = mgr.DefaultGtkVersion;
-				mgr.Dispose ();
-			}
+  public class WidgetFileDescriptionTemplate: FileDescriptionTemplate
+  {
+    SingleFileDescriptionTemplate fileTemplate;
+    XmlElement steticTemplate;
+    
+    public override string Name {
+      get { return "Widget"; }
+    }
+    
+    public override void Load (XmlElement filenode, FilePath baseDirectory)
+    {
+      foreach (XmlNode node in filenode.ChildNodes) {
+        XmlElement elem = node as XmlElement;
+        if (elem == null) continue;
+        
+        if (elem.Name == "SteticTemplate") {
+          if (steticTemplate != null)
+            throw new InvalidOperationException ("Widget templates can't contain more than one SteticTemplate element");
+          steticTemplate = elem;
+        } else if (fileTemplate == null) {
+          fileTemplate = FileDescriptionTemplate.CreateTemplate (elem, baseDirectory) as SingleFileDescriptionTemplate;
+          if (fileTemplate == null)
+            throw new InvalidOperationException ("Widget templates can only contain single-file and stetic templates.");
+        }
+      }
+      if (fileTemplate == null)
+        throw new InvalidOperationException ("File template not found in widget template.");
+      if (steticTemplate == null)
+        throw new InvalidOperationException ("Stetic template not found in widget template.");
+    }
+    
+    public override bool SupportsProject (Project project, string projectPath)
+    {
+      return (project is DotNetProject) && GtkDesignInfo.SupportsRefactoring (project as DotNetProject);
+    }
+    
+    public override async Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
+    {
+      if (!GtkDesignInfo.SupportsDesigner (project)) {
+        ReferenceManager mgr = new ReferenceManager (project as DotNetProject);
+        mgr.GtkPackageVersion = mgr.DefaultGtkVersion;
+        mgr.Dispose ();
+      }
 
-			GtkDesignInfo info = GtkDesignInfo.FromProject ((DotNetProject) project);
-				
-			GuiBuilderProject gproject = info.GuiBuilderProject;
-			
-			string fileName = fileTemplate.GetFileName (policyParent, project, language, directory, name);
-			await fileTemplate.AddToProjectAsync (policyParent, project, language, directory, name);
+      GtkDesignInfo info = GtkDesignInfo.FromProject ((DotNetProject) project);
+        
+      GuiBuilderProject gproject = info.GuiBuilderProject;
+      
+      string fileName = fileTemplate.GetFileName (policyParent, project, language, directory, name);
+      await fileTemplate.AddToProjectAsync (policyParent, project, language, directory, name);
 
-			DotNetProject netProject = project as DotNetProject;
-			string ns = netProject != null ? netProject.GetDefaultNamespace (fileName) : "";
-			string cname = Path.GetFileNameWithoutExtension (fileName);
-			string fullName = ns.Length > 0 ? ns + "." + cname : cname;
-			string[,] tags = { 
-				{"Name", cname},
-				{"Namespace", ns},
-				{"FullName", fullName}
-			};
+      DotNetProject netProject = project as DotNetProject;
+      string ns = netProject != null ? netProject.GetDefaultNamespace (fileName) : "";
+      string cname = Path.GetFileNameWithoutExtension (fileName);
+      string fullName = ns.Length > 0 ? ns + "." + cname : cname;
+      string[,] tags = { 
+        {"Name", cname},
+        {"Namespace", ns},
+        {"FullName", fullName}
+      };
 
-			XmlElement widgetElem = steticTemplate ["widget"];
-			if (widgetElem != null) {
-				string content = widgetElem.OuterXml;
-				content = StringParserService.Parse (content, tags);
-				
-				XmlDocument doc = new XmlDocument ();
-				doc.LoadXml (content);
-				
-				gproject.AddNewComponent (doc.DocumentElement);
-				gproject.SaveAll (false);
-				IdeApp.ProjectOperations.SaveAsync (project).Ignore ();
-				return true;
-			}
-			
-			widgetElem = steticTemplate ["action-group"];
-			if (widgetElem != null) {
-				string content = widgetElem.OuterXml;
-				content = StringParserService.Parse (content, tags);
-				
-				XmlDocument doc = new XmlDocument ();
-				doc.LoadXml (content);
-				
-				gproject.SteticProject.AddNewActionGroup (doc.DocumentElement);
-				gproject.SaveAll (false);
-				IdeApp.ProjectOperations.SaveAsync (project).Ignore ();
-				return true;
-			}
-			
-			throw new InvalidOperationException ("<widget> or <action-group> element not found in widget template.");
-		}
-		
-		public override void Show ()
-		{
-			fileTemplate.Show ();
-		}
-	}
+      XmlElement widgetElem = steticTemplate ["widget"];
+      if (widgetElem != null) {
+        string content = widgetElem.OuterXml;
+        content = StringParserService.Parse (content, tags);
+        
+        XmlDocument doc = new XmlDocument ();
+        doc.LoadXml (content);
+        
+        gproject.AddNewComponent (doc.DocumentElement);
+        gproject.SaveAll (false);
+        IdeApp.ProjectOperations.SaveAsync (project).Ignore ();
+        return true;
+      }
+      
+      widgetElem = steticTemplate ["action-group"];
+      if (widgetElem != null) {
+        string content = widgetElem.OuterXml;
+        content = StringParserService.Parse (content, tags);
+        
+        XmlDocument doc = new XmlDocument ();
+        doc.LoadXml (content);
+        
+        gproject.SteticProject.AddNewActionGroup (doc.DocumentElement);
+        gproject.SaveAll (false);
+        IdeApp.ProjectOperations.SaveAsync (project).Ignore ();
+        return true;
+      }
+      
+      throw new InvalidOperationException ("<widget> or <action-group> element not found in widget template.");
+    }
+    
+    public override void Show ()
+    {
+      fileTemplate.Show ();
+    }
+  }
 }

@@ -33,122 +33,122 @@ using System.Xml;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	class MSBuildXmlElement : MSBuildObject
-	{
-		string name;
-		string ns;
-		string prefix;
+  class MSBuildXmlElement : MSBuildObject
+  {
+    string name;
+    string ns;
+    string prefix;
 
-		static string [] knownAtts = { "xmlns" };
+    static string [] knownAtts = { "xmlns" };
 
-		public string Name {
-			get {
-				return name;
-			}
-		}
+    public string Name {
+      get {
+        return name;
+      }
+    }
 
-		internal void SetNamespace (string ns)
-		{
-			this.ns = ns;
-		}
+    internal void SetNamespace (string ns)
+    {
+      this.ns = ns;
+    }
 
-		internal override void Read (MSBuildXmlReader reader)
-		{
-			name = reader.LocalName;
-			ns = reader.NamespaceURI;
-			prefix = reader.Prefix;
-			base.Read (reader);
-		}
+    internal override void Read (MSBuildXmlReader reader)
+    {
+      name = reader.LocalName;
+      ns = reader.NamespaceURI;
+      prefix = reader.Prefix;
+      base.Read (reader);
+    }
 
-		internal override void ReadAttribute (string name, string value)
-		{
-			// Ignore xmlns
-			if (name != "xmlns")
-				base.ReadAttribute (name, value);
-		}
+    internal override void ReadAttribute (string name, string value)
+    {
+      // Ignore xmlns
+      if (name != "xmlns")
+        base.ReadAttribute (name, value);
+    }
 
-		internal override string WriteAttribute (string name)
-		{
-			// Ignore xmlns since the xml writer automatically generates it
-			if (name == "xmlns")
-				return null;
-			
-			return base.WriteAttribute (name);
-		}
+    internal override string WriteAttribute (string name)
+    {
+      // Ignore xmlns since the xml writer automatically generates it
+      if (name == "xmlns")
+        return null;
+      
+      return base.WriteAttribute (name);
+    }
 
-		internal override bool SupportsNamespacePrefixes {
-			get {
-				return true;
-			}
-		}
+    internal override bool SupportsNamespacePrefixes {
+      get {
+        return true;
+      }
+    }
 
-		internal override bool SupportsTextContent {
-			get {
-				return true;
-			}
-		}
+    internal override bool SupportsTextContent {
+      get {
+        return true;
+      }
+    }
 
-		public override string Namespace {
-			get {
-				if (ns != null)
-					return ns;
-				var parentElement = ParentNode as MSBuildXmlElement;
-				return parentElement != null ? parentElement.ns : MSBuildProject.Schema;
-			}
-		}
+    public override string Namespace {
+      get {
+        if (ns != null)
+          return ns;
+        var parentElement = ParentNode as MSBuildXmlElement;
+        return parentElement != null ? parentElement.ns : MSBuildProject.Schema;
+      }
+    }
 
-		internal override string NamespacePrefix {
-			get {
-				return prefix;
-			}
-		}
+    internal override string NamespacePrefix {
+      get {
+        return prefix;
+      }
+    }
 
-		internal override string GetElementName ()
-		{
-			return name;
-		}
+    internal override string GetElementName ()
+    {
+      return name;
+    }
 
-		internal override string [] GetKnownAttributes ()
-		{
-			return knownAtts;
-		}
+    internal override string [] GetKnownAttributes ()
+    {
+      return knownAtts;
+    }
 
-		internal string GetInnerXml ()
-		{
-			if (StartInnerWhitespace == null && EndInnerWhitespace == null && ChildNodes.Count == 0)
-				return string.Empty;
+    internal string GetInnerXml ()
+    {
+      if (StartInnerWhitespace == null && EndInnerWhitespace == null && ChildNodes.Count == 0)
+        return string.Empty;
 
-			var c = new WriteContext ();
-			StringWriter sb = new StringWriter ();
+      var c = new WriteContext ();
+      StringWriter sb = new StringWriter ();
 
-			var xw = XmlWriter.Create (sb, new XmlWriterSettings {
-				OmitXmlDeclaration = true,
-				NewLineChars = ParentProject.TextFormat.NewLine,
-				NewLineHandling = NewLineHandling.None
-			});
+      var xw = XmlWriter.Create (sb, new XmlWriterSettings {
+        OmitXmlDeclaration = true,
+        NewLineChars = ParentProject.TextFormat.NewLine,
+        NewLineHandling = NewLineHandling.None
+      });
 
-			using (xw) {
-				xw.WriteStartElement ("a");
-				WriteContent (xw, c);
-				xw.WriteEndElement ();
-			}
-			var s = sb.ToString ();
-			int si = s.IndexOf ('>') + 1;
-			int ei = s.LastIndexOf ('<');
-			if (ei < si)
-				return string.Empty;
-			return s.Substring (si, ei - si);
-		}
+      using (xw) {
+        xw.WriteStartElement ("a");
+        WriteContent (xw, c);
+        xw.WriteEndElement ();
+      }
+      var s = sb.ToString ();
+      int si = s.IndexOf ('>') + 1;
+      int ei = s.LastIndexOf ('<');
+      if (ei < si)
+        return string.Empty;
+      return s.Substring (si, ei - si);
+    }
 
-		internal string GetText ()
-		{
-			StringBuilder sb = new StringBuilder ();
-			foreach (var c in ChildNodes) {
-				if (c is MSBuildXmlTextNode || c is MSBuildXmlCDataNode)
-					sb.Append (((MSBuildXmlValueNode)c).Value);
-			}
-			return sb.ToString ();
-		}
-	}
-	
+    internal string GetText ()
+    {
+      StringBuilder sb = new StringBuilder ();
+      foreach (var c in ChildNodes) {
+        if (c is MSBuildXmlTextNode || c is MSBuildXmlCDataNode)
+          sb.Append (((MSBuildXmlValueNode)c).Value);
+      }
+      return sb.ToString ();
+    }
+  }
+  
 }

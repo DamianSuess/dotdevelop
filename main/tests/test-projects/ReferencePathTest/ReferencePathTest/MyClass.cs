@@ -4,12 +4,12 @@ using System.ComponentModel.Composition;
 
 namespace ReferencePathTest
 {
-	public class MyClass
-	{
-		CreationPolicy policy;
+  public class MyClass
+  {
+    CreationPolicy policy;
 
-		public MyClass ()
-		{
-		}
-	}
+    public MyClass ()
+    {
+    }
+  }
 }

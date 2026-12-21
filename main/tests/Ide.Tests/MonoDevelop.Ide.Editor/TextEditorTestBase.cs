@@ -31,15 +31,15 @@ using System.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public abstract class TextEditorTestBase : TextDocumentTestBase
-	{
-		protected sealed override ITextDocument CreateTextDocument (string text, Encoding enc = null)
-		{
-			return CreateTextEditor (text, enc);
-		}
+  [TestFixture]
+  public abstract class TextEditorTestBase : TextDocumentTestBase
+  {
+    protected sealed override ITextDocument CreateTextDocument (string text, Encoding enc = null)
+    {
+      return CreateTextEditor (text, enc);
+    }
 
-		protected abstract TextEditor CreateTextEditor (string text, Encoding enc = null);
-	}
+    protected abstract TextEditor CreateTextEditor (string text, Encoding enc = null);
+  }
 
 }

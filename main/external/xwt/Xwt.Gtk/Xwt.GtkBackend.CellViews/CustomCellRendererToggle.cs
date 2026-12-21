@@ -30,69 +30,69 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class CustomCellRendererToggle: CellViewBackend
-	{
-		Gtk.CellRendererToggle renderer;
+  public class CustomCellRendererToggle: CellViewBackend
+  {
+    Gtk.CellRendererToggle renderer;
 
-		public CustomCellRendererToggle ()
-		{
-			CellRenderer = renderer = new Gtk.CellRendererToggle ();
-			renderer.Toggled += HandleToggled;
-		}
+    public CustomCellRendererToggle ()
+    {
+      CellRenderer = renderer = new Gtk.CellRendererToggle ();
+      renderer.Toggled += HandleToggled;
+    }
 
-		protected override void OnLoadData ()
-		{
-			var view = (IToggleCellViewFrontend)Frontend;
-			renderer.Activatable = view.Editable;
-			renderer.Visible = view.Visible;
+    protected override void OnLoadData ()
+    {
+      var view = (IToggleCellViewFrontend)Frontend;
+      renderer.Activatable = view.Editable;
+      renderer.Visible = view.Visible;
 
-			var check = view as ICheckBoxCellViewFrontend;
-			if (check != null) {
-				renderer.Inconsistent = check.State == CheckBoxState.Mixed;
-				renderer.Active = check.State == CheckBoxState.On;
-			}
-			var radio = view as IRadioButtonCellViewFrontend;
-			if (radio != null) {
-				renderer.Radio = true;
-				renderer.Active = radio.Active;
-			}
-		}
+      var check = view as ICheckBoxCellViewFrontend;
+      if (check != null) {
+        renderer.Inconsistent = check.State == CheckBoxState.Mixed;
+        renderer.Active = check.State == CheckBoxState.On;
+      }
+      var radio = view as IRadioButtonCellViewFrontend;
+      if (radio != null) {
+        renderer.Radio = true;
+        renderer.Active = radio.Active;
+      }
+    }
 
-		void HandleToggled (object o, ToggledArgs args)
-		{
-			SetCurrentEventRow ();
+    void HandleToggled (object o, ToggledArgs args)
+    {
+      SetCurrentEventRow ();
 
-			var view = (IToggleCellViewFrontend) Frontend;
-			IDataField field = (IDataField)(view as ICheckBoxCellViewFrontend)?.StateField ?? view.ActiveField;
+      var view = (IToggleCellViewFrontend) Frontend;
+      IDataField field = (IDataField)(view as ICheckBoxCellViewFrontend)?.StateField ?? view.ActiveField;
 
-			if (!view.RaiseToggled () && (field != null)) {
-				Type type = field.FieldType;
+      if (!view.RaiseToggled () && (field != null)) {
+        Type type = field.FieldType;
 
-				Gtk.TreeIter iter;
-				if (TreeModel.GetIterFromString (out iter, args.Path)) {
-					CheckBoxState newState;
+        Gtk.TreeIter iter;
+        if (TreeModel.GetIterFromString (out iter, args.Path)) {
+          CheckBoxState newState;
 
-					if (type == typeof(CheckBoxState) && ((ICheckBoxCellViewFrontend)view).AllowMixed) {
-						if (renderer.Inconsistent)
-							newState = CheckBoxState.Off;
-						else if (renderer.Active)
-							newState = CheckBoxState.Mixed;
-						else
-							newState = CheckBoxState.On;
-					} else {
-						if (renderer.Active)
-							newState = CheckBoxState.Off;
-						else
-							newState = CheckBoxState.On;
-					}
+          if (type == typeof(CheckBoxState) && ((ICheckBoxCellViewFrontend)view).AllowMixed) {
+            if (renderer.Inconsistent)
+              newState = CheckBoxState.Off;
+            else if (renderer.Active)
+              newState = CheckBoxState.Mixed;
+            else
+              newState = CheckBoxState.On;
+          } else {
+            if (renderer.Active)
+              newState = CheckBoxState.Off;
+            else
+              newState = CheckBoxState.On;
+          }
 
-					object newValue = type == typeof(CheckBoxState) ?
-						(object) newState : (object) (newState == CheckBoxState.On);
+          object newValue = type == typeof(CheckBoxState) ?
+            (object) newState : (object) (newState == CheckBoxState.On);
 
-					CellUtil.SetModelValue (TreeModel, iter, field.Index, type, newValue);
-				}
-			}
-		}
-	}
+          CellUtil.SetModelValue (TreeModel, iter, field.Index, type, newValue);
+        }
+      }
+    }
+  }
 }
 

@@ -31,103 +31,103 @@ using System.IO;
 
 namespace MacIntegration
 {
-	public static class IgeMacMenu
-	{
-		internal const string maclib = "libigemacintegration.dylib";
+  public static class IgeMacMenu
+  {
+    internal const string maclib = "libigemacintegration.dylib";
 
-		[DllImport(maclib)]
-		static extern void ige_mac_menu_connect_window_key_handler (IntPtr window);
+    [DllImport(maclib)]
+    static extern void ige_mac_menu_connect_window_key_handler (IntPtr window);
 
-		public static void ConnectWindowKeyHandler (Gtk.Window window)
-		{
-			ige_mac_menu_connect_window_key_handler (window.Handle);
-		}
+    public static void ConnectWindowKeyHandler (Gtk.Window window)
+    {
+      ige_mac_menu_connect_window_key_handler (window.Handle);
+    }
 
-		[DllImport(maclib)]
-		static extern void ige_mac_menu_set_global_key_handler_enabled (bool enabled);
+    [DllImport(maclib)]
+    static extern void ige_mac_menu_set_global_key_handler_enabled (bool enabled);
 
-		public static bool GlobalKeyHandlerEnabled {
-			set { 
-				ige_mac_menu_set_global_key_handler_enabled (value);
-			}
-		}
+    public static bool GlobalKeyHandlerEnabled {
+      set { 
+        ige_mac_menu_set_global_key_handler_enabled (value);
+      }
+    }
 
-		[DllImport(maclib)]
-		static extern void ige_mac_menu_set_menu_bar (IntPtr menu_shell);
+    [DllImport(maclib)]
+    static extern void ige_mac_menu_set_menu_bar (IntPtr menu_shell);
 
-		public static Gtk.MenuShell MenuBar { 
-			set {
-				ige_mac_menu_set_menu_bar (value == null ? IntPtr.Zero : value.Handle);
-			}
-		}
+    public static Gtk.MenuShell MenuBar { 
+      set {
+        ige_mac_menu_set_menu_bar (value == null ? IntPtr.Zero : value.Handle);
+      }
+    }
 
-		[DllImport(maclib)]
-		static extern void ige_mac_menu_set_quit_menu_item (IntPtr quit_item);
+    [DllImport(maclib)]
+    static extern void ige_mac_menu_set_quit_menu_item (IntPtr quit_item);
 
-		public static Gtk.MenuItem QuitMenuItem { 
-			set {
-				ige_mac_menu_set_quit_menu_item (value == null ? IntPtr.Zero : value.Handle);
-			}
-		}
+    public static Gtk.MenuItem QuitMenuItem { 
+      set {
+        ige_mac_menu_set_quit_menu_item (value == null ? IntPtr.Zero : value.Handle);
+      }
+    }
 
-		[DllImport(maclib)]
-		static extern IntPtr ige_mac_menu_add_app_menu_group ();
+    [DllImport(maclib)]
+    static extern IntPtr ige_mac_menu_add_app_menu_group ();
 
-		public static IgeMacMenuGroup AddAppMenuGroup ()
-		{
-			IntPtr raw_ret = ige_mac_menu_add_app_menu_group();
-			IgeMacMenuGroup ret = raw_ret == IntPtr.Zero ? null : (IgeMacMenuGroup) GLib.Opaque.GetOpaque (raw_ret, typeof (IgeMacMenuGroup), false);
-			return ret;
-		}
-	}
+    public static IgeMacMenuGroup AddAppMenuGroup ()
+    {
+      IntPtr raw_ret = ige_mac_menu_add_app_menu_group();
+      IgeMacMenuGroup ret = raw_ret == IntPtr.Zero ? null : (IgeMacMenuGroup) GLib.Opaque.GetOpaque (raw_ret, typeof (IgeMacMenuGroup), false);
+      return ret;
+    }
+  }
 
-	public class IgeMacMenuGroup : GLib.Opaque
-	{
-		[DllImport(IgeMacMenu.maclib)]
-		static extern void ige_mac_menu_add_app_menu_item (IntPtr raw, IntPtr menu_item, IntPtr label);
+  public class IgeMacMenuGroup : GLib.Opaque
+  {
+    [DllImport(IgeMacMenu.maclib)]
+    static extern void ige_mac_menu_add_app_menu_item (IntPtr raw, IntPtr menu_item, IntPtr label);
 
-		public void AddMenuItem (Gtk.MenuItem menu_item, string label)
-		{
-			IntPtr native_label = GLib.Marshaller.StringToPtrGStrdup (label);
-			ige_mac_menu_add_app_menu_item(Handle, menu_item == null ? IntPtr.Zero : menu_item.Handle, native_label);
-			GLib.Marshaller.Free (native_label);
-		}
+    public void AddMenuItem (Gtk.MenuItem menu_item, string label)
+    {
+      IntPtr native_label = GLib.Marshaller.StringToPtrGStrdup (label);
+      ige_mac_menu_add_app_menu_item(Handle, menu_item == null ? IntPtr.Zero : menu_item.Handle, native_label);
+      GLib.Marshaller.Free (native_label);
+    }
 
-		public IgeMacMenuGroup (IntPtr raw) : base (raw) {}
-	}
-	
-	public static class PlatformDetection
-	{
-		public readonly static bool IsWindows;
-		public readonly static bool IsMac;
-	 
-		static PlatformDetection ()
-		{
-			IsWindows = Path.DirectorySeparatorChar == '\\';
-			IsMac = !IsWindows && IsRunningOnMac();
-		}
-	 
-		//From Managed.Windows.Forms/XplatUI
-		static bool IsRunningOnMac ()
-		{
-			IntPtr buf = IntPtr.Zero;
-			try {
-				buf = Marshal.AllocHGlobal (8192);
-				// This is a hacktastic way of getting sysname from uname ()
-				if (uname (buf) == 0) {
-					string os = Marshal.PtrToStringAnsi (buf);
-					if (os == "Darwin")
-						return true;
-				}
-			} catch {
-			} finally {
-				if (buf != IntPtr.Zero)
-					Marshal.FreeHGlobal (buf);
-			}
-			return false;
-		}
-	 
-		[DllImport ("libc")]
-		static extern int uname (IntPtr buf);
-	}
+    public IgeMacMenuGroup (IntPtr raw) : base (raw) {}
+  }
+  
+  public static class PlatformDetection
+  {
+    public readonly static bool IsWindows;
+    public readonly static bool IsMac;
+   
+    static PlatformDetection ()
+    {
+      IsWindows = Path.DirectorySeparatorChar == '\\';
+      IsMac = !IsWindows && IsRunningOnMac();
+    }
+   
+    //From Managed.Windows.Forms/XplatUI
+    static bool IsRunningOnMac ()
+    {
+      IntPtr buf = IntPtr.Zero;
+      try {
+        buf = Marshal.AllocHGlobal (8192);
+        // This is a hacktastic way of getting sysname from uname ()
+        if (uname (buf) == 0) {
+          string os = Marshal.PtrToStringAnsi (buf);
+          if (os == "Darwin")
+            return true;
+        }
+      } catch {
+      } finally {
+        if (buf != IntPtr.Zero)
+          Marshal.FreeHGlobal (buf);
+      }
+      return false;
+    }
+   
+    [DllImport ("libc")]
+    static extern int uname (IntPtr buf);
+  }
 }

@@ -30,38 +30,38 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Xml.Formatting
 {
-	class XmlFormattingPolicyPanel : MimeTypePolicyOptionsPanel<XmlFormattingPolicy>
-	{
-		XmlFormattingPolicyPanelWidget panel;
-		
-		public override Control CreatePanelWidget ()
-		{
-			panel = new XmlFormattingPolicyPanelWidget ();
-			return panel;
-		}
-		
-		XmlFormattingPolicy policy;
-		protected override void LoadFrom (XmlFormattingPolicy policy)
-		{
-			this.policy = policy.Clone ();
-			panel.SetFormat (this.policy);
-		}
-		
-		protected override XmlFormattingPolicy GetPolicy ()
-		{
-			panel.CommitPendingChanges ();
-			CleanScopes (policy.DefaultFormat);
-			foreach (var s in policy.Formats)
-				CleanScopes (s);
-			return policy;
-		}
-		
-		void CleanScopes (XmlFormattingSettings format)
-		{
-			for (int n=format.ScopeXPath.Count - 1; n >= 0; n--) {
-				if (format.ScopeXPath [n].Length == 0)
-					format.ScopeXPath.RemoveAt (n);
-			}
-		}
-	}
+  class XmlFormattingPolicyPanel : MimeTypePolicyOptionsPanel<XmlFormattingPolicy>
+  {
+    XmlFormattingPolicyPanelWidget panel;
+    
+    public override Control CreatePanelWidget ()
+    {
+      panel = new XmlFormattingPolicyPanelWidget ();
+      return panel;
+    }
+    
+    XmlFormattingPolicy policy;
+    protected override void LoadFrom (XmlFormattingPolicy policy)
+    {
+      this.policy = policy.Clone ();
+      panel.SetFormat (this.policy);
+    }
+    
+    protected override XmlFormattingPolicy GetPolicy ()
+    {
+      panel.CommitPendingChanges ();
+      CleanScopes (policy.DefaultFormat);
+      foreach (var s in policy.Formats)
+        CleanScopes (s);
+      return policy;
+    }
+    
+    void CleanScopes (XmlFormattingSettings format)
+    {
+      for (int n=format.ScopeXPath.Count - 1; n >= 0; n--) {
+        if (format.ScopeXPath [n].Length == 0)
+          format.ScopeXPath.RemoveAt (n);
+      }
+    }
+  }
 }

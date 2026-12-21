@@ -31,18 +31,18 @@ using System;
 
 namespace Mono.Addins.Setup
 {
-	public class RepositoryEntry
-	{
-		string url;
-		internal Repository owner;
+  public class RepositoryEntry
+  {
+    string url;
+    internal Repository owner;
 
-		public string Url {
-			get { return url; }
-			set { url = value; }
-		}
-		
-		internal Repository Repository {
-			get { return owner; }
-		}
-	}
+    public string Url {
+      get { return url; }
+      set { url = value; }
+    }
+    
+    internal Repository Repository {
+      get { return owner; }
+    }
+  }
 }

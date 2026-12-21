@@ -48,253 +48,253 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace MonoDevelop.Refactoring.Rename
 {
-	public class RenameRefactoring
-	{
-		public static async Task<bool> Rename (ISymbol symbol, string newName)
-		{
-			if (symbol == null)
-				throw new ArgumentNullException (nameof(symbol));
-			if (newName == null)
-				throw new ArgumentNullException (nameof(newName));
-			try {
-				await new RenameRefactoring ().PerformChangesAsync (symbol, new RenameProperties () { NewName = newName });
-				return true;
-			} catch (AggregateException ae) {
-				foreach (var inner in ae.Flatten ().InnerExceptions)
-					LoggingService.LogError ("Exception while rename.", inner);
-				return false;
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception while rename.", e);
-				return false;
-			}
-		}
+  public class RenameRefactoring
+  {
+    public static async Task<bool> Rename (ISymbol symbol, string newName)
+    {
+      if (symbol == null)
+        throw new ArgumentNullException (nameof(symbol));
+      if (newName == null)
+        throw new ArgumentNullException (nameof(newName));
+      try {
+        await new RenameRefactoring ().PerformChangesAsync (symbol, new RenameProperties () { NewName = newName });
+        return true;
+      } catch (AggregateException ae) {
+        foreach (var inner in ae.Flatten ().InnerExceptions)
+          LoggingService.LogError ("Exception while rename.", inner);
+        return false;
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception while rename.", e);
+        return false;
+      }
+    }
 
-		static void Rollback (Ide.Editor.TextEditor editor, List<MonoDevelop.Core.Text.TextChangeEventArgs> textChanges)
-		{
-			for (int i = textChanges.Count - 1; i >= 0; i--) {
-				for (int j = 0; j < textChanges [i].TextChanges.Count; ++j) {
-					var v = textChanges [i].TextChanges [j];
-					editor.ReplaceText (v.Offset, v.InsertionLength, v.RemovedText);
-				}
-			}
-		}
+    static void Rollback (Ide.Editor.TextEditor editor, List<MonoDevelop.Core.Text.TextChangeEventArgs> textChanges)
+    {
+      for (int i = textChanges.Count - 1; i >= 0; i--) {
+        for (int j = 0; j < textChanges [i].TextChanges.Count; ++j) {
+          var v = textChanges [i].TextChanges [j];
+          editor.ReplaceText (v.Offset, v.InsertionLength, v.RemovedText);
+        }
+      }
+    }
 
-		public async Task Rename (ISymbol symbol)
-		{
-			var ws = IdeApp.Workbench.ActiveDocument.DocumentContext.RoslynWorkspace;
-			if (!symbol.IsDefinedInSource ())
-				return;
-			foreach (var location in symbol.Locations)
-			{
-				if (location.IsInSource && ws.CurrentSolution.GetDocument (location.SourceTree) == null) {
-					LoggingService.LogError ("Error location.SourceTree document not found.");
-					MessageService.ShowError (GettextCatalog.GetString("Can't rename '{0}'. If a retry doesn't work please file a bug.", symbol.Name));
-					return;
-				}
-			}
+    public async Task Rename (ISymbol symbol)
+    {
+      var ws = IdeApp.Workbench.ActiveDocument.DocumentContext.RoslynWorkspace;
+      if (!symbol.IsDefinedInSource ())
+        return;
+      foreach (var location in symbol.Locations)
+      {
+        if (location.IsInSource && ws.CurrentSolution.GetDocument (location.SourceTree) == null) {
+          LoggingService.LogError ("Error location.SourceTree document not found.");
+          MessageService.ShowError (GettextCatalog.GetString("Can't rename '{0}'. If a retry doesn't work please file a bug.", symbol.Name));
+          return;
+        }
+      }
 
-			var currentSolution = ws.CurrentSolution;
-			var cts = new CancellationTokenSource ();
-			var newSolution = await MessageService.ExecuteTaskAndShowWaitDialog (Task.Run (() => Renamer.RenameSymbolAsync (currentSolution, symbol, "_" + symbol.Name + "_", ws.Options, cts.Token)), GettextCatalog.GetString ("Looking for all references"), cts);
-			var projectChanges = currentSolution.GetChanges (newSolution).GetProjectChanges ().ToList ();
-			var changedDocuments = new List<string> ();
-			foreach (var change in projectChanges) {
-				foreach (var changedDoc in change.GetChangedDocuments ()) {
-					changedDocuments.Add (ws.CurrentSolution.GetDocument (changedDoc).FilePath);
-				}
-			}
+      var currentSolution = ws.CurrentSolution;
+      var cts = new CancellationTokenSource ();
+      var newSolution = await MessageService.ExecuteTaskAndShowWaitDialog (Task.Run (() => Renamer.RenameSymbolAsync (currentSolution, symbol, "_" + symbol.Name + "_", ws.Options, cts.Token)), GettextCatalog.GetString ("Looking for all references"), cts);
+      var projectChanges = currentSolution.GetChanges (newSolution).GetProjectChanges ().ToList ();
+      var changedDocuments = new List<string> ();
+      foreach (var change in projectChanges) {
+        foreach (var changedDoc in change.GetChangedDocuments ()) {
+          changedDocuments.Add (ws.CurrentSolution.GetDocument (changedDoc).FilePath);
+        }
+      }
 
-			if (changedDocuments.Count > 1) {
-				using (var dlg = new RenameItemDialog (symbol, this)) {
-					dlg.ChangedDocuments = changedDocuments;
-					MessageService.ShowCustomDialog (dlg);
-				}
-				return;
-			}
+      if (changedDocuments.Count > 1) {
+        using (var dlg = new RenameItemDialog (symbol, this)) {
+          dlg.ChangedDocuments = changedDocuments;
+          MessageService.ShowCustomDialog (dlg);
+        }
+        return;
+      }
 
-			var projectChange = projectChanges [0];
-			var changes = projectChange.GetChangedDocuments ().ToList ();
-			if (changes.Count != 1 || symbol.Kind == SymbolKind.NamedType) {
-				using (var dlg = new RenameItemDialog (symbol, this))
-					MessageService.ShowCustomDialog (dlg);
-				return;
-			}
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var editor = doc.Editor;
-			var oldVersion = editor.Version;
+      var projectChange = projectChanges [0];
+      var changes = projectChange.GetChangedDocuments ().ToList ();
+      if (changes.Count != 1 || symbol.Kind == SymbolKind.NamedType) {
+        using (var dlg = new RenameItemDialog (symbol, this))
+          MessageService.ShowCustomDialog (dlg);
+        return;
+      }
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var editor = doc.Editor;
+      var oldVersion = editor.Version;
 
-			var links = await GetTextLinksAsync (doc, editor.CaretOffset, symbol);
+      var links = await GetTextLinksAsync (doc, editor.CaretOffset, symbol);
 
-			editor.StartTextLinkMode (new TextLinkModeOptions (links, (arg) => {
-				//If user cancel renaming revert changes
-				if (!arg.Success) {
-					var textChanges = editor.Version.GetChangesTo (oldVersion).ToList ();
-					for (int i = textChanges.Count - 1; i >= 0; i--) {
-						var change = textChanges [i];
-						var rollbackChanges = new List<Microsoft.CodeAnalysis.Text.TextChange> ();
-						for (int j = 0; j < change.TextChanges.Count; j++) {
-							var textChange = change.TextChanges [j];
-							rollbackChanges.Add (new Microsoft.CodeAnalysis.Text.TextChange (new TextSpan (textChange.Offset, textChange.InsertionLength), textChange.RemovedText.Text));
-						}
-						editor.ApplyTextChanges (rollbackChanges);
-					}
-				}
-			}) { TextLinkPurpose = TextLinkPurpose.Rename });
-		}
+      editor.StartTextLinkMode (new TextLinkModeOptions (links, (arg) => {
+        //If user cancel renaming revert changes
+        if (!arg.Success) {
+          var textChanges = editor.Version.GetChangesTo (oldVersion).ToList ();
+          for (int i = textChanges.Count - 1; i >= 0; i--) {
+            var change = textChanges [i];
+            var rollbackChanges = new List<Microsoft.CodeAnalysis.Text.TextChange> ();
+            for (int j = 0; j < change.TextChanges.Count; j++) {
+              var textChange = change.TextChanges [j];
+              rollbackChanges.Add (new Microsoft.CodeAnalysis.Text.TextChange (new TextSpan (textChange.Offset, textChange.InsertionLength), textChange.RemovedText.Text));
+            }
+            editor.ApplyTextChanges (rollbackChanges);
+          }
+        }
+      }) { TextLinkPurpose = TextLinkPurpose.Rename });
+    }
 
-		internal static async Task<List<TextLink>> GetTextLinksAsync (Ide.Gui.Document doc, int caretOffset, ISymbol symbol)
-		{
-			var links = new List<TextLink> ();
-			var link = new TextLink ("name");
+    internal static async Task<List<TextLink>> GetTextLinksAsync (Ide.Gui.Document doc, int caretOffset, ISymbol symbol)
+    {
+      var links = new List<TextLink> ();
+      var link = new TextLink ("name");
 
-			var documents = ImmutableHashSet.Create (doc.DocumentContext.AnalysisDocument);
+      var documents = ImmutableHashSet.Create (doc.DocumentContext.AnalysisDocument);
 
-			foreach (var loc in symbol.Locations) {
-				if (loc.IsInSource && FilePath.PathComparer.Equals (loc.SourceTree.FilePath, doc.FileName)) {
-					link.AddLink (new TextSegment (loc.SourceSpan.Start, loc.SourceSpan.Length));
-				}
-			}
+      foreach (var loc in symbol.Locations) {
+        if (loc.IsInSource && FilePath.PathComparer.Equals (loc.SourceTree.FilePath, doc.FileName)) {
+          link.AddLink (new TextSegment (loc.SourceSpan.Start, loc.SourceSpan.Length));
+        }
+      }
 
-			foreach (var mref in await SymbolFinder.FindReferencesAsync (symbol, doc.DocumentContext.AnalysisDocument.Project.Solution, documents, default (CancellationToken))) {
-				foreach (var loc in mref.Locations) {
-					var span = loc.Location.SourceSpan;
-					var segment = new TextSegment (span.Start, span.Length);
-					if (segment.Offset <= caretOffset && caretOffset <= segment.EndOffset) {
-						link.Links.Insert (0, segment);
-					} else {
-						link.AddLink (segment);
-					}
-				}
-			}
-			links.Add (link);
-			return links;
-		}
+      foreach (var mref in await SymbolFinder.FindReferencesAsync (symbol, doc.DocumentContext.AnalysisDocument.Project.Solution, documents, default (CancellationToken))) {
+        foreach (var loc in mref.Locations) {
+          var span = loc.Location.SourceSpan;
+          var segment = new TextSegment (span.Start, span.Length);
+          if (segment.Offset <= caretOffset && caretOffset <= segment.EndOffset) {
+            link.Links.Insert (0, segment);
+          } else {
+            link.AddLink (segment);
+          }
+        }
+      }
+      links.Add (link);
+      return links;
+    }
 
-		public class RenameProperties
-		{
-			public string NewName {
-				get;
-				set;
-			}
+    public class RenameProperties
+    {
+      public string NewName {
+        get;
+        set;
+      }
 
-			public bool RenameFile {
-				get;
-				set;
-			}
+      public bool RenameFile {
+        get;
+        set;
+      }
 
-			public bool IncludeOverloads {
-				get;
-				set;
-			}
-		}
+      public bool IncludeOverloads {
+        get;
+        set;
+      }
+    }
 
-		public async Task<List<Change>> PerformChangesAsync (ISymbol symbol, RenameProperties properties)
-		{
-			var ws = IdeApp.Workbench.ActiveDocument.DocumentContext.RoslynWorkspace;
-			var newSolution = await Renamer.RenameSymbolAsync (ws.CurrentSolution, symbol, properties.NewName, ws.Options);
-			var documents = new List<Microsoft.CodeAnalysis.Document> ();
-			foreach (var projectChange in newSolution.GetChanges (ws.CurrentSolution).GetProjectChanges ()) {
-				documents.AddRange (projectChange.GetChangedDocuments ().Select(d => newSolution.GetDocument (d)));
-			}
-			FilterDuplicateLinkedDocs ((MonoDevelopWorkspace)ws, newSolution, documents);
-			var changes = new List<Change> ();
-			foreach (var newDoc in documents) {
-				foreach (var textChange in await newDoc.GetTextChangesAsync (ws.CurrentSolution.GetDocument (newDoc.Id))) {
-					changes.Add (new TextReplaceChange () {
-						FileName = newDoc.FilePath,
-						Offset = textChange.Span.Start,
-						RemovedChars = textChange.Span.Length,
-						InsertedText = textChange.NewText
-					});
-				}
-			}
+    public async Task<List<Change>> PerformChangesAsync (ISymbol symbol, RenameProperties properties)
+    {
+      var ws = IdeApp.Workbench.ActiveDocument.DocumentContext.RoslynWorkspace;
+      var newSolution = await Renamer.RenameSymbolAsync (ws.CurrentSolution, symbol, properties.NewName, ws.Options);
+      var documents = new List<Microsoft.CodeAnalysis.Document> ();
+      foreach (var projectChange in newSolution.GetChanges (ws.CurrentSolution).GetProjectChanges ()) {
+        documents.AddRange (projectChange.GetChangedDocuments ().Select(d => newSolution.GetDocument (d)));
+      }
+      FilterDuplicateLinkedDocs ((MonoDevelopWorkspace)ws, newSolution, documents);
+      var changes = new List<Change> ();
+      foreach (var newDoc in documents) {
+        foreach (var textChange in await newDoc.GetTextChangesAsync (ws.CurrentSolution.GetDocument (newDoc.Id))) {
+          changes.Add (new TextReplaceChange () {
+            FileName = newDoc.FilePath,
+            Offset = textChange.Span.Start,
+            RemovedChars = textChange.Span.Length,
+            InsertedText = textChange.NewText
+          });
+        }
+      }
 
-			if (properties.RenameFile && symbol is INamedTypeSymbol) {
-				var type = (INamedTypeSymbol)symbol;
-				int currentPart = 1;
-				var alreadyRenamed = new HashSet<string> ();
-				foreach (var part in type.Locations) {
-					if (!part.IsInSource)
-						continue;
-					var fileName = part?.SourceTree?.FilePath;
-					if (fileName == null || alreadyRenamed.Contains (fileName))
-						continue;
-					alreadyRenamed.Add (fileName);
+      if (properties.RenameFile && symbol is INamedTypeSymbol) {
+        var type = (INamedTypeSymbol)symbol;
+        int currentPart = 1;
+        var alreadyRenamed = new HashSet<string> ();
+        foreach (var part in type.Locations) {
+          if (!part.IsInSource)
+            continue;
+          var fileName = part?.SourceTree?.FilePath;
+          if (fileName == null || alreadyRenamed.Contains (fileName))
+            continue;
+          alreadyRenamed.Add (fileName);
 
-					string oldFileName = System.IO.Path.GetFileNameWithoutExtension (fileName);
-					string newFileName;
-					var newName = properties.NewName;
-					if (string.IsNullOrEmpty (oldFileName) || string.IsNullOrEmpty (newName))
-						continue;
-					if (IsCompatibleForRenaming (oldFileName, newName))
-						continue;
-					int idx = oldFileName.IndexOf (type.Name, StringComparison.Ordinal);
-					if (idx >= 0) {
-						newFileName = oldFileName.Substring (0, idx) + newName + oldFileName.Substring (idx + type.Name.Length);
-					} else {
-						newFileName = currentPart != 1 ? newName + currentPart : newName;
-						currentPart++;
-					}
+          string oldFileName = System.IO.Path.GetFileNameWithoutExtension (fileName);
+          string newFileName;
+          var newName = properties.NewName;
+          if (string.IsNullOrEmpty (oldFileName) || string.IsNullOrEmpty (newName))
+            continue;
+          if (IsCompatibleForRenaming (oldFileName, newName))
+            continue;
+          int idx = oldFileName.IndexOf (type.Name, StringComparison.Ordinal);
+          if (idx >= 0) {
+            newFileName = oldFileName.Substring (0, idx) + newName + oldFileName.Substring (idx + type.Name.Length);
+          } else {
+            newFileName = currentPart != 1 ? newName + currentPart : newName;
+            currentPart++;
+          }
 
-					int t = 0;
-					while (System.IO.File.Exists (GetFullFileName (newFileName, fileName, t))) {
-						t++;
-					}
-					changes.Add (new RenameFileChange (fileName, GetFullFileName (newFileName, fileName, t)));
-				}
-			}
-			return changes;
-		}
+          int t = 0;
+          while (System.IO.File.Exists (GetFullFileName (newFileName, fileName, t))) {
+            t++;
+          }
+          changes.Add (new RenameFileChange (fileName, GetFullFileName (newFileName, fileName, t)));
+        }
+      }
+      return changes;
+    }
 
-		internal static bool IsCompatibleForRenaming (string oldName, string newName)
-		{
-			return string.Equals (oldName, newName, StringComparison.OrdinalIgnoreCase) || oldName.EndsWith ("." + newName, StringComparison.OrdinalIgnoreCase);
-		}
+    internal static bool IsCompatibleForRenaming (string oldName, string newName)
+    {
+      return string.Equals (oldName, newName, StringComparison.OrdinalIgnoreCase) || oldName.EndsWith ("." + newName, StringComparison.OrdinalIgnoreCase);
+    }
 
-		static void FilterDuplicateLinkedDocs (MonoDevelopWorkspace ws, Solution newSolution, List<Microsoft.CodeAnalysis.Document> documents)
-		{
-			foreach (var newDoc in documents) {
-				bool didRemove = false;
+    static void FilterDuplicateLinkedDocs (MonoDevelopWorkspace ws, Solution newSolution, List<Microsoft.CodeAnalysis.Document> documents)
+    {
+      foreach (var newDoc in documents) {
+        bool didRemove = false;
 
-				if (documents.Count > 1) {
-					// Filter out projections from other type systems otherwise changes would be reflected twice to the original
-					// file.
-					foreach (var projectionEntry in ws.ProjectionList) {
-						if (!projectionEntry.Projections.Any (p => p.Document.FileName.Equals (newDoc.FilePath)))
-							continue;
-						if (!documents.Any (d => d != newDoc && d.Project == newDoc.Project)) {
-							documents.Remove (newDoc);
-							didRemove = true;
-							goto skip;
-						}
-					}
-				}
-				foreach (var linkId in newDoc.GetLinkedDocumentIds ()) {
-					var link = documents.FirstOrDefault (d => d.Id == linkId);
-					if (link != null) {
-						documents.Remove (link);
-						didRemove = true;
-					}
-				}
-				skip:
-				if (didRemove) {
-					FilterDuplicateLinkedDocs (ws, newSolution, documents);
-					return;
-				}
-			}
-		}
+        if (documents.Count > 1) {
+          // Filter out projections from other type systems otherwise changes would be reflected twice to the original
+          // file.
+          foreach (var projectionEntry in ws.ProjectionList) {
+            if (!projectionEntry.Projections.Any (p => p.Document.FileName.Equals (newDoc.FilePath)))
+              continue;
+            if (!documents.Any (d => d != newDoc && d.Project == newDoc.Project)) {
+              documents.Remove (newDoc);
+              didRemove = true;
+              goto skip;
+            }
+          }
+        }
+        foreach (var linkId in newDoc.GetLinkedDocumentIds ()) {
+          var link = documents.FirstOrDefault (d => d.Id == linkId);
+          if (link != null) {
+            documents.Remove (link);
+            didRemove = true;
+          }
+        }
+        skip:
+        if (didRemove) {
+          FilterDuplicateLinkedDocs (ws, newSolution, documents);
+          return;
+        }
+      }
+    }
 
-		static string GetFullFileName (string fileName, string oldFullFileName, int tryCount)
-		{
-			var name = new StringBuilder (fileName);
-			if (tryCount > 0) {
-				name.Append ("_");
-				name.Append (tryCount.ToString ());
-			}
-			if (System.IO.Path.HasExtension (oldFullFileName))
-				name.Append (System.IO.Path.GetExtension (oldFullFileName));
+    static string GetFullFileName (string fileName, string oldFullFileName, int tryCount)
+    {
+      var name = new StringBuilder (fileName);
+      if (tryCount > 0) {
+        name.Append ("_");
+        name.Append (tryCount.ToString ());
+      }
+      if (System.IO.Path.HasExtension (oldFullFileName))
+        name.Append (System.IO.Path.GetExtension (oldFullFileName));
 
-			return System.IO.Path.Combine (System.IO.Path.GetDirectoryName (oldFullFileName), name.ToString ());
-		}
-	}
+      return System.IO.Path.Combine (System.IO.Path.GetDirectoryName (oldFullFileName), name.ToString ());
+    }
+  }
 }

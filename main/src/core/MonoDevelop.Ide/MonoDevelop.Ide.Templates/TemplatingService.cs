@@ -39,306 +39,306 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class TemplatingService
-	{
-		List<TemplateCategory> projectTemplateCategories = new List<TemplateCategory> ();
-		List<IProjectTemplatingProvider> templateProviders = new List<IProjectTemplatingProvider> ();
-		List<TemplateWizard> projectTemplateWizards = new List<TemplateWizard> ();
-		List<ImageCodon> projectTemplateImages = new List<ImageCodon> ();
+  public class TemplatingService
+  {
+    List<TemplateCategory> projectTemplateCategories = new List<TemplateCategory> ();
+    List<IProjectTemplatingProvider> templateProviders = new List<IProjectTemplatingProvider> ();
+    List<TemplateWizard> projectTemplateWizards = new List<TemplateWizard> ();
+    List<ImageCodon> projectTemplateImages = new List<ImageCodon> ();
 
-		MicrosoftTemplateEngineItemTemplatingProvider itemTemplatingProvider;
+    MicrosoftTemplateEngineItemTemplatingProvider itemTemplatingProvider;
 
-		public TemplatingService ()
-		{
-			RecentTemplates = new RecentTemplates ();
-			itemTemplatingProvider = new MicrosoftTemplateEngineItemTemplatingProvider ();
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/ProjectTemplateCategories", OnTemplateCategoriesChanged);
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/ProjectTemplatingProviders", OnTemplatingProvidersChanged);
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/ProjectTemplateWizards", OnProjectTemplateWizardsChanged);
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/TemplateImages", OnTemplateImagesChanged);
-		}
+    public TemplatingService ()
+    {
+      RecentTemplates = new RecentTemplates ();
+      itemTemplatingProvider = new MicrosoftTemplateEngineItemTemplatingProvider ();
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/ProjectTemplateCategories", OnTemplateCategoriesChanged);
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/ProjectTemplatingProviders", OnTemplatingProvidersChanged);
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/ProjectTemplateWizards", OnProjectTemplateWizardsChanged);
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/TemplateImages", OnTemplateImagesChanged);
+    }
 
-		void OnTemplateCategoriesChanged (object sender, ExtensionNodeEventArgs args)
-		{
-			var codon = (TemplateCategoryCodon)args.ExtensionNode;
-			if (args.Change == ExtensionChange.Add) {
-				projectTemplateCategories.Add (codon.ToTopLevelTemplateCategory ());
-			} else {
-				projectTemplateCategories.RemoveAll (category => category.Id == codon.Id);
-			}
-		}
+    void OnTemplateCategoriesChanged (object sender, ExtensionNodeEventArgs args)
+    {
+      var codon = (TemplateCategoryCodon)args.ExtensionNode;
+      if (args.Change == ExtensionChange.Add) {
+        projectTemplateCategories.Add (codon.ToTopLevelTemplateCategory ());
+      } else {
+        projectTemplateCategories.RemoveAll (category => category.Id == codon.Id);
+      }
+    }
 
-		void OnTemplatingProvidersChanged (object sender, ExtensionNodeEventArgs args)
-		{
-			var provider = args.ExtensionObject as IProjectTemplatingProvider;
-			if (args.Change == ExtensionChange.Add) {
-				templateProviders.Add (provider);
-			} else {
-				templateProviders.Remove (provider);
-			}
-		}
+    void OnTemplatingProvidersChanged (object sender, ExtensionNodeEventArgs args)
+    {
+      var provider = args.ExtensionObject as IProjectTemplatingProvider;
+      if (args.Change == ExtensionChange.Add) {
+        templateProviders.Add (provider);
+      } else {
+        templateProviders.Remove (provider);
+      }
+    }
 
-		void OnProjectTemplateWizardsChanged (object sender, ExtensionNodeEventArgs args)
-		{
-			var wizard = args.ExtensionObject as TemplateWizard;
-			if (args.Change == ExtensionChange.Add) {
-				projectTemplateWizards.Add (wizard);
-			} else {
-				projectTemplateWizards.Remove (wizard);
-			}
-		}
+    void OnProjectTemplateWizardsChanged (object sender, ExtensionNodeEventArgs args)
+    {
+      var wizard = args.ExtensionObject as TemplateWizard;
+      if (args.Change == ExtensionChange.Add) {
+        projectTemplateWizards.Add (wizard);
+      } else {
+        projectTemplateWizards.Remove (wizard);
+      }
+    }
 
-		void OnTemplateImagesChanged (object sender, ExtensionNodeEventArgs args)
-		{
-			var codon = args.ExtensionNode as ImageCodon;
-			if (args.Change == ExtensionChange.Add) {
-				projectTemplateImages.Add (codon);
-			} else {
-				projectTemplateImages.Remove (codon);
-			}
-		}
+    void OnTemplateImagesChanged (object sender, ExtensionNodeEventArgs args)
+    {
+      var codon = args.ExtensionNode as ImageCodon;
+      if (args.Change == ExtensionChange.Add) {
+        projectTemplateImages.Add (codon);
+      } else {
+        projectTemplateImages.Remove (codon);
+      }
+    }
 
-		public IEnumerable<TemplateCategory> GetProjectTemplateCategories ()
-		{
-			return GetProjectTemplateCategories (solutionTemplate => true);
-		}
+    public IEnumerable<TemplateCategory> GetProjectTemplateCategories ()
+    {
+      return GetProjectTemplateCategories (solutionTemplate => true);
+    }
 
-		public IEnumerable<TemplateCategory> GetProjectTemplateCategories (Predicate<SolutionTemplate> match)
-		{
-			List<Exception> errors = null;
-			var templateCategorizer = new ProjectTemplateCategorizer (projectTemplateCategories, match);
-			foreach (IProjectTemplatingProvider provider in templateProviders) {
-				try {
-					templateCategorizer.CategorizeTemplates (provider.GetTemplates ());
-				} catch (Exception ex) {
-					LoggingService.LogError ("Unable to load templates from provider: " + provider.GetType ().FullName, ex);
-					if (errors == null)
-						errors = new List<Exception> ();
-					errors.Add (ex);
-				}
-			}
+    public IEnumerable<TemplateCategory> GetProjectTemplateCategories (Predicate<SolutionTemplate> match)
+    {
+      List<Exception> errors = null;
+      var templateCategorizer = new ProjectTemplateCategorizer (projectTemplateCategories, match);
+      foreach (IProjectTemplatingProvider provider in templateProviders) {
+        try {
+          templateCategorizer.CategorizeTemplates (provider.GetTemplates ());
+        } catch (Exception ex) {
+          LoggingService.LogError ("Unable to load templates from provider: " + provider.GetType ().FullName, ex);
+          if (errors == null)
+            errors = new List<Exception> ();
+          errors.Add (ex);
+        }
+      }
 
-			if (errors != null) {
-				ShowProjectTemplateLoadError (errors);
-			}
+      if (errors != null) {
+        ShowProjectTemplateLoadError (errors);
+      }
 
-			return templateCategorizer.GetCategorizedTemplates ();
-		}
+      return templateCategorizer.GetCategorizedTemplates ();
+    }
 
-		static void ShowProjectTemplateLoadError (IEnumerable<Exception> errors)
-		{
-			var message = new StringBuilder ();
-			message.AppendLine (GettextCatalog.GetString ("Unable to load project templates."));
-			foreach (var error in errors)
-				message.AppendLine (error.Message);
+    static void ShowProjectTemplateLoadError (IEnumerable<Exception> errors)
+    {
+      var message = new StringBuilder ();
+      message.AppendLine (GettextCatalog.GetString ("Unable to load project templates."));
+      foreach (var error in errors)
+        message.AppendLine (error.Message);
 
-			MessageService.ShowError (message.ToString ());
-		}
+      MessageService.ShowError (message.ToString ());
+    }
 
-		internal static SolutionTemplate GetTemplate (IEnumerable<TemplateCategory> categories, string templateId)
-		{
-			return GetTemplate (
-				categories,
-				template => template.Id == templateId,
-				category => true,
-				category => true);
-		}
+    internal static SolutionTemplate GetTemplate (IEnumerable<TemplateCategory> categories, string templateId)
+    {
+      return GetTemplate (
+        categories,
+        template => template.Id == templateId,
+        category => true,
+        category => true);
+    }
 
-		internal static SolutionTemplate GetTemplate (
-			IEnumerable<TemplateCategory> categories,
-			Func<SolutionTemplate, bool> isTemplateMatch,
-			Func<TemplateCategory, bool> isTopLevelCategoryMatch,
-			Func<TemplateCategory, bool> isSecondLevelCategoryMatch)
-		{
-			Predicate<SolutionTemplate> predicate = (t) => isTemplateMatch (t);
-			foreach (TemplateCategory topLevelCategory in categories.Where (isTopLevelCategoryMatch)) {
-				foreach (TemplateCategory secondLevelCategory in topLevelCategory.Categories.Where (isSecondLevelCategoryMatch)) {
-					foreach (TemplateCategory thirdLevelCategory in secondLevelCategory.Categories) {
-						foreach (SolutionTemplate template in thirdLevelCategory.Templates) {
-							if (isTemplateMatch (template))
-								return template;
-							else {
-								var groupedTemplate = template.GetTemplate (predicate);
-								if (groupedTemplate != null)
-									return groupedTemplate;
-							}
-						}
-					}
-				}
-			}
-			return null;
-		}
+    internal static SolutionTemplate GetTemplate (
+      IEnumerable<TemplateCategory> categories,
+      Func<SolutionTemplate, bool> isTemplateMatch,
+      Func<TemplateCategory, bool> isTopLevelCategoryMatch,
+      Func<TemplateCategory, bool> isSecondLevelCategoryMatch)
+    {
+      Predicate<SolutionTemplate> predicate = (t) => isTemplateMatch (t);
+      foreach (TemplateCategory topLevelCategory in categories.Where (isTopLevelCategoryMatch)) {
+        foreach (TemplateCategory secondLevelCategory in topLevelCategory.Categories.Where (isSecondLevelCategoryMatch)) {
+          foreach (TemplateCategory thirdLevelCategory in secondLevelCategory.Categories) {
+            foreach (SolutionTemplate template in thirdLevelCategory.Templates) {
+              if (isTemplateMatch (template))
+                return template;
+              else {
+                var groupedTemplate = template.GetTemplate (predicate);
+                if (groupedTemplate != null)
+                  return groupedTemplate;
+              }
+            }
+          }
+        }
+      }
+      return null;
+    }
 
-		public async Task<ProcessedTemplateResult> ProcessTemplate (SolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder)
-		{
-			IProjectTemplatingProvider provider = GetTemplatingProviderForTemplate (template);
-			if (provider != null) {
-				var result = await provider.ProcessTemplate (template, config, parentFolder);
-				if (result.WorkspaceItems.Any ())
-					RecentTemplates.AddTemplate (template);
-				return result;
-			}
-			return null;
-		}
+    public async Task<ProcessedTemplateResult> ProcessTemplate (SolutionTemplate template, NewProjectConfiguration config, SolutionFolder parentFolder)
+    {
+      IProjectTemplatingProvider provider = GetTemplatingProviderForTemplate (template);
+      if (provider != null) {
+        var result = await provider.ProcessTemplate (template, config, parentFolder);
+        if (result.WorkspaceItems.Any ())
+          RecentTemplates.AddTemplate (template);
+        return result;
+      }
+      return null;
+    }
 
-		IProjectTemplatingProvider GetTemplatingProviderForTemplate (SolutionTemplate template)
-		{
-			return templateProviders.FirstOrDefault (provider => provider.CanProcessTemplate (template));
-		}
+    IProjectTemplatingProvider GetTemplatingProviderForTemplate (SolutionTemplate template)
+    {
+      return templateProviders.FirstOrDefault (provider => provider.CanProcessTemplate (template));
+    }
 
-		public TemplateWizard GetWizard (string id)
-		{
-			return projectTemplateWizards.FirstOrDefault (wizard => wizard.Id == id);
-		}
+    public TemplateWizard GetWizard (string id)
+    {
+      return projectTemplateWizards.FirstOrDefault (wizard => wizard.Id == id);
+    }
 
-		public Image LoadTemplateImage (string imageId)
-		{
-			ImageCodon imageCodon = projectTemplateImages.FirstOrDefault (codon => codon.Id == imageId);
+    public Image LoadTemplateImage (string imageId)
+    {
+      ImageCodon imageCodon = projectTemplateImages.FirstOrDefault (codon => codon.Id == imageId);
 
-			if (imageCodon != null) {
-				return imageCodon.Addin.GetImageResource (imageCodon.Resource);
-			}
-			return null;
-		}
+      if (imageCodon != null) {
+        return imageCodon.Addin.GetImageResource (imageCodon.Resource);
+      }
+      return null;
+    }
 
-		public IEnumerable<ItemTemplate> GetItemTemplates ()
-		{
-			return itemTemplatingProvider.GetTemplates ();
-		}
+    public IEnumerable<ItemTemplate> GetItemTemplates ()
+    {
+      return itemTemplatingProvider.GetTemplates ();
+    }
 
-		public SolutionTemplate GetSolutionTemplate (string templateId)
-		{
-			var categories = GetProjectTemplateCategories (template => template.Id == templateId);
-			return GetTemplate (categories, templateId);
-		}
+    public SolutionTemplate GetSolutionTemplate (string templateId)
+    {
+      var categories = GetProjectTemplateCategories (template => template.Id == templateId);
+      return GetTemplate (categories, templateId);
+    }
 
-		public IEnumerable<ItemTemplate> GetItemTemplates (Predicate<ItemTemplate> match)
-		{
-			return GetItemTemplates ().Where (template => match (template));
-		}
+    public IEnumerable<ItemTemplate> GetItemTemplates (Predicate<ItemTemplate> match)
+    {
+      return GetItemTemplates ().Where (template => match (template));
+    }
 
-		public Task ProcessTemplate (ItemTemplate template, Project project, NewItemConfiguration config)
-		{
-			return itemTemplatingProvider.ProcessTemplate (template, project, config);
-		}
+    public Task ProcessTemplate (ItemTemplate template, Project project, NewItemConfiguration config)
+    {
+      return itemTemplatingProvider.ProcessTemplate (template, project, config);
+    }
 
-		public RecentTemplates RecentTemplates { get; private set; }
-	}
+    public RecentTemplates RecentTemplates { get; private set; }
+  }
 
-	public class RecentTemplates
-	{
-		RecentFileStorage recentTemplates;
+  public class RecentTemplates
+  {
+    RecentFileStorage recentTemplates;
 
-		const string templateUriScheme = "monodevelop+template://";
-		const string templateGroup = "MonoDevelop Templates";
+    const string templateUriScheme = "monodevelop+template://";
+    const string templateGroup = "MonoDevelop Templates";
 
-		const int ItemLimit = 25;
+    const int ItemLimit = 25;
 
-		public RecentTemplates () : this (UserProfile.Current.LocalConfigDir.Combine ("RecentlyUsedTemplates.xml"))
-		{
-		}
+    public RecentTemplates () : this (UserProfile.Current.LocalConfigDir.Combine ("RecentlyUsedTemplates.xml"))
+    {
+    }
 
-		public RecentTemplates (string storageFile)
-		{
-			recentTemplates = new RecentFileStorage (storageFile);
-		}
+    public RecentTemplates (string storageFile)
+    {
+      recentTemplates = new RecentFileStorage (storageFile);
+    }
 
-		public event EventHandler Changed {
-			add { recentTemplates.RecentFilesChanged += value; }
-			remove { recentTemplates.RecentFilesChanged -= value; }
-		}
+    public event EventHandler Changed {
+      add { recentTemplates.RecentFilesChanged += value; }
+      remove { recentTemplates.RecentFilesChanged -= value; }
+    }
 
-		public IList<SolutionTemplate> GetTemplates ()
-		{
-			var categories = IdeServices.TemplatingService.GetProjectTemplateCategories ();
-			return GetTemplates (categories);
-		}
+    public IList<SolutionTemplate> GetTemplates ()
+    {
+      var categories = IdeServices.TemplatingService.GetProjectTemplateCategories ();
+      return GetTemplates (categories);
+    }
 
-		internal IList<SolutionTemplate> GetTemplates (IEnumerable<TemplateCategory> categories)
-		{
-			try {
-				var gp = recentTemplates.GetItemsInGroup (templateGroup);
-				return gp.Select (item => FromRecentItem (categories, item)).Where (t => t != null).ToList ();
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't get recent templates list.", e);
-				return new List<SolutionTemplate> ();
-			}
-		}
+    internal IList<SolutionTemplate> GetTemplates (IEnumerable<TemplateCategory> categories)
+    {
+      try {
+        var gp = recentTemplates.GetItemsInGroup (templateGroup);
+        return gp.Select (item => FromRecentItem (categories, item)).Where (t => t != null).ToList ();
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't get recent templates list.", e);
+        return new List<SolutionTemplate> ();
+      }
+    }
 
-		public void Clear ()
-		{
-			try {
-				recentTemplates.ClearGroup (templateGroup);
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't clear recent templates list.", e);
-			}
-		}
+    public void Clear ()
+    {
+      try {
+        recentTemplates.ClearGroup (templateGroup);
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't clear recent templates list.", e);
+      }
+    }
 
-		public void AddTemplate (SolutionTemplate template)
-		{
-			try {
-				if (template.HasGroupId)
-					RemoveTemplateFromSameGroup (template);
-				var recentItem = CreateRecentItem (template);
-				recentTemplates.AddWithLimit (recentItem, templateGroup, ItemLimit);
-			} catch (Exception e) {
-				LoggingService.LogError ("Failed to add item to recent templates list.", e);
-			}
-		}
+    public void AddTemplate (SolutionTemplate template)
+    {
+      try {
+        if (template.HasGroupId)
+          RemoveTemplateFromSameGroup (template);
+        var recentItem = CreateRecentItem (template);
+        recentTemplates.AddWithLimit (recentItem, templateGroup, ItemLimit);
+      } catch (Exception e) {
+        LoggingService.LogError ("Failed to add item to recent templates list.", e);
+      }
+    }
 
-		/// <summary>
-		/// Removes any recent templates from the same group if it has the same language.
-		/// Different languages for the same group can exist separately in the recent project
-		/// templates list.
-		/// </summary>
-		void RemoveTemplateFromSameGroup (SolutionTemplate template)
-		{
-			foreach (var groupTemplate in template.GetGroupedTemplates ()) {
-				if (groupTemplate.Language == template.Language) {
-					var recentItem = CreateRecentItem (groupTemplate);
-					recentTemplates.RemoveItem (recentItem);
-				}
-			}
-		}
+    /// <summary>
+    /// Removes any recent templates from the same group if it has the same language.
+    /// Different languages for the same group can exist separately in the recent project
+    /// templates list.
+    /// </summary>
+    void RemoveTemplateFromSameGroup (SolutionTemplate template)
+    {
+      foreach (var groupTemplate in template.GetGroupedTemplates ()) {
+        if (groupTemplate.Language == template.Language) {
+          var recentItem = CreateRecentItem (groupTemplate);
+          recentTemplates.RemoveItem (recentItem);
+        }
+      }
+    }
 
-		RecentItem CreateRecentItem (SolutionTemplate template)
-		{
-			var mime = "application/vnd.monodevelop.template";
-			var uri = templateUriScheme ;
-			var categoryPath = template.Category;
-			if (!string.IsNullOrEmpty (categoryPath))
-				uri += categoryPath + "/";
-			uri += template.Id;
-			return new RecentItem (uri, mime, templateGroup) { Private = template.Name };
-		}
+    RecentItem CreateRecentItem (SolutionTemplate template)
+    {
+      var mime = "application/vnd.monodevelop.template";
+      var uri = templateUriScheme ;
+      var categoryPath = template.Category;
+      if (!string.IsNullOrEmpty (categoryPath))
+        uri += categoryPath + "/";
+      uri += template.Id;
+      return new RecentItem (uri, mime, templateGroup) { Private = template.Name };
+    }
 
-		SolutionTemplate FromRecentItem (IEnumerable<TemplateCategory> categories, RecentItem item)
-		{
-			var templatePath = item.Uri.StartsWith (templateUriScheme, StringComparison.Ordinal) ? item.Uri.Substring (templateUriScheme.Length) : item.Uri;
-			var parts = templatePath.Split ('/');
-			var templateId = parts [parts.Length - 1];
-			SolutionTemplate recentTemplate = null;
+    SolutionTemplate FromRecentItem (IEnumerable<TemplateCategory> categories, RecentItem item)
+    {
+      var templatePath = item.Uri.StartsWith (templateUriScheme, StringComparison.Ordinal) ? item.Uri.Substring (templateUriScheme.Length) : item.Uri;
+      var parts = templatePath.Split ('/');
+      var templateId = parts [parts.Length - 1];
+      SolutionTemplate recentTemplate = null;
 
-			if (parts.Length > 1)
-				recentTemplate = TemplatingService.GetTemplate (
-					categories,
-					(template) => template.Id == templateId,
-					(category) => parts.Length > 1 ? category.Id == parts[0] : true,
-					(category) => parts.Length > 2 ? category.Id == parts[1] : true
-				);
+      if (parts.Length > 1)
+        recentTemplate = TemplatingService.GetTemplate (
+          categories,
+          (template) => template.Id == templateId,
+          (category) => parts.Length > 1 ? category.Id == parts[0] : true,
+          (category) => parts.Length > 2 ? category.Id == parts[1] : true
+        );
 
-			// fallback to global template lookup if no category matched
-			// in this case the category is not guaranteed if a template is listed in more than one category
-			if (recentTemplate == null)
-				recentTemplate = TemplatingService.GetTemplate (categories, templateId);
-			return recentTemplate;
-		}
+      // fallback to global template lookup if no category matched
+      // in this case the category is not guaranteed if a template is listed in more than one category
+      if (recentTemplate == null)
+        recentTemplate = TemplatingService.GetTemplate (categories, templateId);
+      return recentTemplate;
+    }
 
-		public void Dispose ()
-		{
-			recentTemplates.Dispose ();
-			recentTemplates = null;
-		}
-	}
+    public void Dispose ()
+    {
+      recentTemplates.Dispose ();
+      recentTemplates = null;
+    }
+  }
 }
 

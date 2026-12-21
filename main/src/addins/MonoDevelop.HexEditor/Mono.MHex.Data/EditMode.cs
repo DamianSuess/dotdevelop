@@ -30,26 +30,26 @@ using Xwt;
 
 namespace Mono.MHex.Data
 {
-	abstract class EditMode
-	{
-		protected HexEditor Editor {
-			get;
-			private set;
-		}
-		protected HexEditorData HexEditorData {
-			get { return Editor.HexEditorData; } 
-		}
-		
-		internal void InternalHandleKeypress (HexEditor editor, Key key, uint unicodeChar, ModifierKeys modifier)
-		{
-			this.Editor = editor; 
-			
-			HandleKeypress (key, unicodeChar, modifier);
-			
-			//make sure that nothing funny goes on when the mode should have finished
-			this.Editor = null;
-		}
+  abstract class EditMode
+  {
+    protected HexEditor Editor {
+      get;
+      private set;
+    }
+    protected HexEditorData HexEditorData {
+      get { return Editor.HexEditorData; } 
+    }
+    
+    internal void InternalHandleKeypress (HexEditor editor, Key key, uint unicodeChar, ModifierKeys modifier)
+    {
+      this.Editor = editor; 
+      
+      HandleKeypress (key, unicodeChar, modifier);
+      
+      //make sure that nothing funny goes on when the mode should have finished
+      this.Editor = null;
+    }
 
-		protected abstract void HandleKeypress (Key key, uint unicodeChar, ModifierKeys modifier);
-	}
+    protected abstract void HandleKeypress (Key key, uint unicodeChar, ModifierKeys modifier);
+  }
 }

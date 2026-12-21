@@ -2,7 +2,7 @@
 // Gendarme.Rules.Serialization.MissingSerializationConstructorRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,120 +34,120 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Serialization {
 
-	/// <summary>
-	/// This rule checks for methods which use the serialization attributes:
-	/// <c>[OnSerializing, OnDeserializing, OnSerialized, OnDeserialized]</c>. You must
-	/// ensure that these methods have the correct signature. They should be <c>private</c>, 
-	/// return <c>void</c> and have a single parameter of type <c>StreamingContext</c>. 
-	/// Failure to have the right signature can, in some circumstances, make your assembly
-	/// unusable at runtime.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [Serializable]
-	/// public class Bad {
-	/// 	[OnSerializing]
-	/// 	public bool Serializing (StreamingContext context)
-	/// 	{
-	/// 	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [Serializable]
-	/// public class BadClass {
-	/// 	[OnSerializing]
-	/// 	private void Serializing (StreamingContext context)
-	/// 	{
-	/// 	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.0</remarks>
+  /// <summary>
+  /// This rule checks for methods which use the serialization attributes:
+  /// <c>[OnSerializing, OnDeserializing, OnSerialized, OnDeserialized]</c>. You must
+  /// ensure that these methods have the correct signature. They should be <c>private</c>, 
+  /// return <c>void</c> and have a single parameter of type <c>StreamingContext</c>. 
+  /// Failure to have the right signature can, in some circumstances, make your assembly
+  /// unusable at runtime.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [Serializable]
+  /// public class Bad {
+  ///   [OnSerializing]
+  ///   public bool Serializing (StreamingContext context)
+  ///   {
+  ///   }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [Serializable]
+  /// public class BadClass {
+  ///   [OnSerializing]
+  ///   private void Serializing (StreamingContext context)
+  ///   {
+  ///   }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.0</remarks>
 
-	[Problem ("The method has the wrong signature, it should return System.Void and have a single parameter of type 'System.Runtime.Serialization.StreamingContext' and be private.")]
-	[Solution ("Fix the method signature to match the runtime requirements.")]
-	[FxCopCompatibility ("Microsoft.Usage", "CA2238:ImplementSerializationMethodsCorrectly")]
-	public class UseCorrectSignatureForSerializationMethodsRule : Rule, IMethodRule {
+  [Problem ("The method has the wrong signature, it should return System.Void and have a single parameter of type 'System.Runtime.Serialization.StreamingContext' and be private.")]
+  [Solution ("Fix the method signature to match the runtime requirements.")]
+  [FxCopCompatibility ("Microsoft.Usage", "CA2238:ImplementSerializationMethodsCorrectly")]
+  public class UseCorrectSignatureForSerializationMethodsRule : Rule, IMethodRule {
 
-		private const string NotSerializableText = "The type of this method is not marked as [Serializable].";
-		private const string WrongSignatureText = "The method has the wrong signature, it should return System.Void and have a single parameter of type 'System.Runtime.Serialization.StreamingContext' and be private.";
+    private const string NotSerializableText = "The type of this method is not marked as [Serializable].";
+    private const string WrongSignatureText = "The method has the wrong signature, it should return System.Void and have a single parameter of type 'System.Runtime.Serialization.StreamingContext' and be private.";
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				Active = 
-					// the attributes are only available since fx 2.0 so there's no point
-					// to execute it on every methods if the assembly target runtime is
-					// earlier than 2.0
-					e.CurrentModule.Runtime >= TargetRuntime.Net_2_0 && 
-		
-					// if the module does not have a reference to any of the attributes
-					// then nothing will be reported by this rule
-					(e.CurrentAssembly.Name.Name == "mscorlib" ||
-					e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
-						return IsSerializationAttribute (tr);
-					}));
-			};
-		}
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        Active = 
+          // the attributes are only available since fx 2.0 so there's no point
+          // to execute it on every methods if the assembly target runtime is
+          // earlier than 2.0
+          e.CurrentModule.Runtime >= TargetRuntime.Net_2_0 && 
+    
+          // if the module does not have a reference to any of the attributes
+          // then nothing will be reported by this rule
+          (e.CurrentAssembly.Name.Name == "mscorlib" ||
+          e.CurrentModule.AnyTypeReference ((TypeReference tr) => {
+            return IsSerializationAttribute (tr);
+          }));
+      };
+    }
 
-		static bool IsSerializationAttribute (TypeReference type)
-		{
-			if (type.Namespace != "System.Runtime.Serialization")
-				return false;
+    static bool IsSerializationAttribute (TypeReference type)
+    {
+      if (type.Namespace != "System.Runtime.Serialization")
+        return false;
 
-			switch (type.Name) {
-			case "OnSerializingAttribute":
-			case "OnSerializedAttribute":
-			case "OnDeserializingAttribute":
-			case "OnDeserializedAttribute":
-				return true;
-			default:
-				return false;
-			}
-		}
+      switch (type.Name) {
+      case "OnSerializingAttribute":
+      case "OnSerializedAttribute":
+      case "OnDeserializingAttribute":
+      case "OnDeserializedAttribute":
+        return true;
+      default:
+        return false;
+      }
+    }
 
-		static bool HasAnySerializationAttribute (ICustomAttributeProvider method)
-		{
-			if (!method.HasCustomAttributes)
-				return false;
+    static bool HasAnySerializationAttribute (ICustomAttributeProvider method)
+    {
+      if (!method.HasCustomAttributes)
+        return false;
 
-			foreach (CustomAttribute ca in method.CustomAttributes) {
-				if (IsSerializationAttribute (ca.AttributeType))
-					return true;
-			}
-			return false;
-		}
+      foreach (CustomAttribute ca in method.CustomAttributes) {
+        if (IsSerializationAttribute (ca.AttributeType))
+          return true;
+      }
+      return false;
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule does not apply to constructor or to methods without custom attributes
-			if (method.IsConstructor || !method.HasCustomAttributes)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule does not apply to constructor or to methods without custom attributes
+      if (method.IsConstructor || !method.HasCustomAttributes)
+        return RuleResult.DoesNotApply;
 
-			// marked with any of On[Des|S]erializ[ed|ing]Attribute ?
-			if (!HasAnySerializationAttribute (method))
-				return RuleResult.DoesNotApply;
+      // marked with any of On[Des|S]erializ[ed|ing]Attribute ?
+      if (!HasAnySerializationAttribute (method))
+        return RuleResult.DoesNotApply;
 
-			// rule apply!
+      // rule apply!
 
-			// if the type is not marked as [Serializable] then warn that this code is useless
-			bool serializable = (method.DeclaringType as TypeDefinition).IsSerializable;
-			if (!serializable)
-				Runner.Report (method, Severity.Critical, Confidence.Total, NotSerializableText);
+      // if the type is not marked as [Serializable] then warn that this code is useless
+      bool serializable = (method.DeclaringType as TypeDefinition).IsSerializable;
+      if (!serializable)
+        Runner.Report (method, Severity.Critical, Confidence.Total, NotSerializableText);
 
-			// check if the method signature is correct, return if it is
-			if (MethodSignatures.SerializationEventHandler.Matches (method))
-				return Runner.CurrentRuleResult;
+      // check if the method signature is correct, return if it is
+      if (MethodSignatures.SerializationEventHandler.Matches (method))
+        return Runner.CurrentRuleResult;
 
-			// but report an error if the signature isn't valid
-			Runner.Report (method, Severity.Critical, Confidence.Total, WrongSignatureText);
-			return RuleResult.Failure;
-		}
-	}
+      // but report an error if the signature isn't valid
+      Runner.Report (method, Severity.Critical, Confidence.Total, WrongSignatureText);
+      return RuleResult.Failure;
+    }
+  }
 }

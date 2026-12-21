@@ -38,32 +38,32 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Codons
 {
-	internal class ProjectActiveCondition : ConditionType
-	{
-		public ProjectActiveCondition ()
-		{
-			IdeApp.Initialized += delegate {
-				Init ();
-			};
-		}
-		
-		public void Init ()
-		{
-			IdeApp.ProjectOperations.CurrentProjectChanged += delegate {
-				NotifyChanged(); 
-			};
-		}
-		
-		public override bool Evaluate (NodeElement condition)
-		{
-			string activeproject = condition.GetAttribute ("value");
-			
-			Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
-			if (activeproject == "*") {
-				return project != null;
-			}
-			return project != null && project.GetTypeTags ().All (p => p != activeproject);
-		}
-	}
+  internal class ProjectActiveCondition : ConditionType
+  {
+    public ProjectActiveCondition ()
+    {
+      IdeApp.Initialized += delegate {
+        Init ();
+      };
+    }
+    
+    public void Init ()
+    {
+      IdeApp.ProjectOperations.CurrentProjectChanged += delegate {
+        NotifyChanged(); 
+      };
+    }
+    
+    public override bool Evaluate (NodeElement condition)
+    {
+      string activeproject = condition.GetAttribute ("value");
+      
+      Project project = IdeApp.ProjectOperations.CurrentSelectedProject;
+      if (activeproject == "*") {
+        return project != null;
+      }
+      return project != null && project.GetTypeTags ().All (p => p != activeproject);
+    }
+  }
 
 }

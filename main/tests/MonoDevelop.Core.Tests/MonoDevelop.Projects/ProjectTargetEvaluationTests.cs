@@ -32,83 +32,83 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class ProjectTargetEvaluationTests: TestBase
-	{
-		[Test]
-		public async Task EvaluateUnknownPropertyDuringBuild ()
-		{
-			string solFile = Util.GetSampleProject("console-project", "ConsoleProject.sln");
+  [TestFixture]
+  public class ProjectTargetEvaluationTests: TestBase
+  {
+    [Test]
+    public async Task EvaluateUnknownPropertyDuringBuild ()
+    {
+      string solFile = Util.GetSampleProject("console-project", "ConsoleProject.sln");
 
-			Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem(Util.GetMonitor(), solFile);
+      Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem(Util.GetMonitor(), solFile);
 
-			var project = ((Project)sol.Items[0]);
+      var project = ((Project)sol.Items[0]);
 
-			var context = new TargetEvaluationContext();
-			context.PropertiesToEvaluate.Add("TestUnknownPropertyToEvaluate");
+      var context = new TargetEvaluationContext();
+      context.PropertiesToEvaluate.Add("TestUnknownPropertyToEvaluate");
 
-			var res = await project.RunTarget(Util.GetMonitor(), "Build", project.Configurations[0].Selector, context);
-			Assert.IsNotNull(res);
-			Assert.IsNotNull(res.BuildResult);
-			Assert.AreEqual(0, res.BuildResult.ErrorCount);
-			Assert.AreEqual(0, res.BuildResult.WarningCount);
-			Assert.IsNull(res.Properties.GetValue("TestUnknownPropertyToEvaluate"));
+      var res = await project.RunTarget(Util.GetMonitor(), "Build", project.Configurations[0].Selector, context);
+      Assert.IsNotNull(res);
+      Assert.IsNotNull(res.BuildResult);
+      Assert.AreEqual(0, res.BuildResult.ErrorCount);
+      Assert.AreEqual(0, res.BuildResult.WarningCount);
+      Assert.IsNull(res.Properties.GetValue("TestUnknownPropertyToEvaluate"));
 
-			sol.Dispose();
-		}
+      sol.Dispose();
+    }
 
 
-		[Test]
-		public async Task RunTarget ()
-		{
-			string projFile = Util.GetSampleProject ("msbuild-tests", "project-with-custom-target.csproj");
-			var p = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projFile);
+    [Test]
+    public async Task RunTarget ()
+    {
+      string projFile = Util.GetSampleProject ("msbuild-tests", "project-with-custom-target.csproj");
+      var p = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projFile);
 
-			var ctx = new TargetEvaluationContext ();
-			ctx.GlobalProperties.SetValue ("TestProp", "has");
-			ctx.PropertiesToEvaluate.Add ("GenProp");
-			ctx.PropertiesToEvaluate.Add ("AssemblyName");
-			ctx.ItemsToEvaluate.Add ("GenItem");
-			var res = await p.RunTarget (Util.GetMonitor (), "Test", p.Configurations [0].Selector, ctx);
+      var ctx = new TargetEvaluationContext ();
+      ctx.GlobalProperties.SetValue ("TestProp", "has");
+      ctx.PropertiesToEvaluate.Add ("GenProp");
+      ctx.PropertiesToEvaluate.Add ("AssemblyName");
+      ctx.ItemsToEvaluate.Add ("GenItem");
+      var res = await p.RunTarget (Util.GetMonitor (), "Test", p.Configurations [0].Selector, ctx);
 
-			Assert.AreEqual (1, res.BuildResult.Errors.Count);
-			Assert.AreEqual ("Something failed: has foo bar", res.BuildResult.Errors [0].ErrorText);
+      Assert.AreEqual (1, res.BuildResult.Errors.Count);
+      Assert.AreEqual ("Something failed: has foo bar", res.BuildResult.Errors [0].ErrorText);
 
-			// Verify that properties are returned
+      // Verify that properties are returned
 
-			Assert.AreEqual ("ConsoleProject", res.Properties.GetValue ("AssemblyName"));
-			Assert.AreEqual ("foo", res.Properties.GetValue ("GenProp"));
+      Assert.AreEqual ("ConsoleProject", res.Properties.GetValue ("AssemblyName"));
+      Assert.AreEqual ("foo", res.Properties.GetValue ("GenProp"));
 
-			// Verify that items are returned
+      // Verify that items are returned
 
-			var items = res.Items.ToArray ();
-			Assert.AreEqual (1, items.Length);
-			Assert.AreEqual ("bar", items [0].Include);
-			Assert.AreEqual ("Hello", items [0].Metadata.GetValue ("MyMetadata"));
-			Assert.AreEqual ("bar", items [0].Metadata.GetValue ("Filename"));
-			Assert.AreEqual (p.ItemDirectory.Combine ("bar").ToString (), items [0].Metadata.GetValue ("FullPath"));
+      var items = res.Items.ToArray ();
+      Assert.AreEqual (1, items.Length);
+      Assert.AreEqual ("bar", items [0].Include);
+      Assert.AreEqual ("Hello", items [0].Metadata.GetValue ("MyMetadata"));
+      Assert.AreEqual ("bar", items [0].Metadata.GetValue ("Filename"));
+      Assert.AreEqual (p.ItemDirectory.Combine ("bar").ToString (), items [0].Metadata.GetValue ("FullPath"));
 
-			p.Dispose ();
-		}
+      p.Dispose ();
+    }
 
-		[Test]
-		public async Task TargetEvaluationResultTryGetPathValueForNullPropertyValue ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = (Project)sol.Items [0];
+    [Test]
+    public async Task TargetEvaluationResultTryGetPathValueForNullPropertyValue ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = (Project)sol.Items [0];
 
-			var ctx = new TargetEvaluationContext ();
-			ctx.PropertiesToEvaluate.Add ("MissingProperty");
-			var res = await p.RunTarget (Util.GetMonitor (), "Build", p.Configurations [0].Selector, ctx);
+      var ctx = new TargetEvaluationContext ();
+      ctx.PropertiesToEvaluate.Add ("MissingProperty");
+      var res = await p.RunTarget (Util.GetMonitor (), "Build", p.Configurations [0].Selector, ctx);
 
-			Assert.IsNull (res.Properties.GetValue ("MissingProperty"));
+      Assert.IsNull (res.Properties.GetValue ("MissingProperty"));
 
-			FilePath path = null;
-			bool foundProperty = res.Properties.TryGetPathValue ("MissingProperty", out path);
-			Assert.IsFalse (foundProperty);
+      FilePath path = null;
+      bool foundProperty = res.Properties.TryGetPathValue ("MissingProperty", out path);
+      Assert.IsFalse (foundProperty);
 
-			p.Dispose ();
-		}
-	}
+      p.Dispose ();
+    }
+  }
 }

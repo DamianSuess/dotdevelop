@@ -29,16 +29,16 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	public class NuGetProjectReferencePropertyProvider : IPropertyProvider
-	{
-		public object CreateProvider (object obj)
-		{
-			return new NuGetProjectReferencePropertyDescriptor ((ProjectReference)obj);
-		}
+  public class NuGetProjectReferencePropertyProvider : IPropertyProvider
+  {
+    public object CreateProvider (object obj)
+    {
+      return new NuGetProjectReferencePropertyDescriptor ((ProjectReference)obj);
+    }
 
-		public bool SupportsObject (object obj)
-		{
-			return obj is ProjectReference;
-		}
-	}
+    public bool SupportsObject (object obj)
+    {
+      return obj is ProjectReference;
+    }
+  }
 }

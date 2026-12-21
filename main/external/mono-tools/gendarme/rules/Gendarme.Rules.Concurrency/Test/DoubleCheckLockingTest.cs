@@ -2,8 +2,8 @@
 // Unit tests for DoubleCheckLockingRule
 //
 // Authors:
-//	Aaron Tomb <atomb@soe.ucsc.edu>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Aaron Tomb <atomb@soe.ucsc.edu>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005 Aaron Tomb
 // Copyright (C) 2006-2008, 2010 Novell, Inc (http://www.novell.com)
@@ -38,113 +38,113 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Concurrency {
 
-	[TestFixture]
-	public class DoubleCheckLockingTest : MethodRuleTestFixture<DoubleCheckLockingRule> {
+  [TestFixture]
+  public class DoubleCheckLockingTest : MethodRuleTestFixture<DoubleCheckLockingRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL for p/invokes
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no calls[virt]
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
-	
-		public class Singleton {
-		
-			private static volatile Singleton instance;
-			private static object syncRoot = new object ();
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL for p/invokes
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no calls[virt]
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
+  
+    public class Singleton {
+    
+      private static volatile Singleton instance;
+      private static object syncRoot = new object ();
 
-			private Singleton ()
-			{
-			}
+      private Singleton ()
+      {
+      }
 
-			public static Singleton SingleCheckBefore {
-				get {
-					if (instance == null) {
-						lock (syncRoot) {
-							instance = new Singleton ();
-						}
-					}
-					return instance;
-				}
-			}
+      public static Singleton SingleCheckBefore {
+        get {
+          if (instance == null) {
+            lock (syncRoot) {
+              instance = new Singleton ();
+            }
+          }
+          return instance;
+        }
+      }
 
-			public static Singleton MultipleChecksBefore {
-				get {
-					if (instance == null) {
-						// useless but not dangerous
-						if (instance == null) {
-							lock (syncRoot) {
-								instance = new Singleton ();
-							}
-						}
-					}
-					return instance;
-				}
-			}
+      public static Singleton MultipleChecksBefore {
+        get {
+          if (instance == null) {
+            // useless but not dangerous
+            if (instance == null) {
+              lock (syncRoot) {
+                instance = new Singleton ();
+              }
+            }
+          }
+          return instance;
+        }
+      }
 
-			public static Singleton SingleCheckAfter {
-				get {
-					lock (syncRoot) {
-						if (instance == null) {
-							instance = new Singleton ();
-						}
-					}
-					return instance;
-				}
-			}
+      public static Singleton SingleCheckAfter {
+        get {
+          lock (syncRoot) {
+            if (instance == null) {
+              instance = new Singleton ();
+            }
+          }
+          return instance;
+        }
+      }
 
-			public static Singleton MultipleChecksAfter {
-				get {
-					lock (syncRoot) {
-						if (instance == null) {
-							// useless but not dangerous
-							if (instance == null) {
-								instance = new Singleton ();
-							}
-						}
-					}
-					return instance;
-				}
-			}
+      public static Singleton MultipleChecksAfter {
+        get {
+          lock (syncRoot) {
+            if (instance == null) {
+              // useless but not dangerous
+              if (instance == null) {
+                instance = new Singleton ();
+              }
+            }
+          }
+          return instance;
+        }
+      }
 
-			public static Singleton DoubleCheck {
-				get {
-					if (instance == null) {
-						lock (syncRoot) {
-							if (instance == null) 
-								instance = new Singleton ();
-						}
-					}
-					return instance;
-				}
-			}
-		}
-	
-		[Test]
-		public void CheckBefore ()
-		{
-			AssertRuleSuccess<Singleton> ("get_SingleCheckBefore");
-			AssertRuleSuccess<Singleton> ("get_MultipleChecksBefore");
-		}
+      public static Singleton DoubleCheck {
+        get {
+          if (instance == null) {
+            lock (syncRoot) {
+              if (instance == null) 
+                instance = new Singleton ();
+            }
+          }
+          return instance;
+        }
+      }
+    }
+  
+    [Test]
+    public void CheckBefore ()
+    {
+      AssertRuleSuccess<Singleton> ("get_SingleCheckBefore");
+      AssertRuleSuccess<Singleton> ("get_MultipleChecksBefore");
+    }
 
-		[Test]
-		public void CheckAfter ()
-		{
-			AssertRuleSuccess<Singleton> ("get_SingleCheckAfter");
-			AssertRuleSuccess<Singleton> ("get_MultipleChecksAfter");
-		}
+    [Test]
+    public void CheckAfter ()
+    {
+      AssertRuleSuccess<Singleton> ("get_SingleCheckAfter");
+      AssertRuleSuccess<Singleton> ("get_MultipleChecksAfter");
+    }
 
-		[Test]
-		public void DoubleCheck ()
-		{
-			MethodDefinition md = DefinitionLoader.GetMethodDefinition<Singleton> ("get_DoubleCheck");
-			// even if the rule applies only to < 2.0 it still works (for unit testsing) until 4.0
-			if (md.DeclaringType.Module.Runtime < TargetRuntime.Net_4_0)
-				AssertRuleFailure (md);
-			else
-				Assert.Ignore ("Rule applies for < 2.0 and works only for < 4.0");
-		}
-	}
+    [Test]
+    public void DoubleCheck ()
+    {
+      MethodDefinition md = DefinitionLoader.GetMethodDefinition<Singleton> ("get_DoubleCheck");
+      // even if the rule applies only to < 2.0 it still works (for unit testsing) until 4.0
+      if (md.DeclaringType.Module.Runtime < TargetRuntime.Net_4_0)
+        AssertRuleFailure (md);
+      else
+        Assert.Ignore ("Rule applies for < 2.0 and works only for < 4.0");
+    }
+  }
 }

@@ -7,26 +7,26 @@
 //
 namespace MonoDevelop.SourceEditor.Braces
 {
-	using System.Collections.Generic;
+  using System.Collections.Generic;
 
-	/// <summary>
-	/// Metadata for IBraceCompletionSessionProvider exports
-	/// </summary>
-	public interface IBraceCompletionMetadata
-	{
-		/// <summary>
-		/// List of opening tokens.
-		/// </summary>
-		IEnumerable<char> OpeningBraces { get; }
+  /// <summary>
+  /// Metadata for IBraceCompletionSessionProvider exports
+  /// </summary>
+  public interface IBraceCompletionMetadata
+  {
+    /// <summary>
+    /// List of opening tokens.
+    /// </summary>
+    IEnumerable<char> OpeningBraces { get; }
 
-		/// <summary>
-		/// List of closing tokens.
-		/// </summary>
-		IEnumerable<char> ClosingBraces { get; }
+    /// <summary>
+    /// List of closing tokens.
+    /// </summary>
+    IEnumerable<char> ClosingBraces { get; }
 
-		/// <summary>
-		/// Supported content types.
-		/// </summary>
-		IEnumerable<string> ContentTypes { get; }
-	}
+    /// <summary>
+    /// Supported content types.
+    /// </summary>
+    IEnumerable<string> ContentTypes { get; }
+  }
 }

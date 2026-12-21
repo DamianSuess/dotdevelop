@@ -2,7 +2,7 @@
 // Test.Rules.Design.Generic.DoNotDeclareStaticMembersOnGenericTypesTest
 //
 // Authors:
-//	Nicholas Rioux
+//  Nicholas Rioux
 //
 // Copyright (C) 2010 Nicholas Rioux
 //
@@ -37,44 +37,44 @@ using Test.Rules.Definitions;
 
 
 namespace Test.Rules.Design.Generic {
-	public class GoodGenericClass<T> {
-		public T member;
-	}
+  public class GoodGenericClass<T> {
+    public T member;
+  }
 
-	public class BadGenericClass<T> {
-		public static T member;
-	}
+  public class BadGenericClass<T> {
+    public static T member;
+  }
 
-	public class BadGenericClass2<T> {
-		public static T member1;
-		public static void member2 ()
-		{
-		}
-	}
+  public class BadGenericClass2<T> {
+    public static T member1;
+    public static void member2 ()
+    {
+    }
+  }
 
-	[TestFixture]
-	public class DoNotDeclareStaticMembersOnGenericTypesTest : TypeRuleTestFixture<DoNotDeclareStaticMembersOnGenericTypesRule> {
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+  [TestFixture]
+  public class DoNotDeclareStaticMembersOnGenericTypesTest : TypeRuleTestFixture<DoNotDeclareStaticMembersOnGenericTypesRule> {
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodGenericClass<string>> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodGenericClass<string>> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadGenericClass<string>> (1);
-			AssertRuleFailure<BadGenericClass2<string>> (2);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadGenericClass<string>> (1);
+      AssertRuleFailure<BadGenericClass2<string>> (2);
+    }
+  }
 }

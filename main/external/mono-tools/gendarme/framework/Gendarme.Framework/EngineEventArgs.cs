@@ -2,7 +2,7 @@
 // Gendarme.Framework.EngineEventArgs
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -26,16 +26,16 @@
 
 namespace Gendarme.Framework {
 
-	public class EngineEventArgs : HierarchicalEventArgs {
+  public class EngineEventArgs : HierarchicalEventArgs {
 
-		public EngineEventArgs (EngineController controller)
-		{
-			Controller = controller;
-		}
+    public EngineEventArgs (EngineController controller)
+    {
+      Controller = controller;
+    }
 
-		public EngineController Controller {
-			get;
-			private set;
-		}
-	}
+    public EngineController Controller {
+      get;
+      private set;
+    }
+  }
 }

@@ -28,33 +28,33 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Converts a while loop to a do...while loop.
-	/// For instance: while (foo) {} becomes do { } while (foo);
-	/// </summary>
-	[ContextAction("Convert while loop to do...while", Description = "Convert while loop to do...while (changing semantics)")]
-	public class ConvertWhileToDoWhileLoopAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var whileLoop = context.GetNode<WhileStatement>();
-			if (whileLoop == null || !whileLoop.WhileToken.Contains(context.Location)) {
-				yield break;
-			}
+  /// <summary>
+  /// Converts a while loop to a do...while loop.
+  /// For instance: while (foo) {} becomes do { } while (foo);
+  /// </summary>
+  [ContextAction("Convert while loop to do...while", Description = "Convert while loop to do...while (changing semantics)")]
+  public class ConvertWhileToDoWhileLoopAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var whileLoop = context.GetNode<WhileStatement>();
+      if (whileLoop == null || !whileLoop.WhileToken.Contains(context.Location)) {
+        yield break;
+      }
 
-			yield return new CodeAction(context.TranslateString("Convert to do...while loop"),
-			                            script => ApplyAction(script, whileLoop),
-			                            whileLoop.WhileToken);
-		}
+      yield return new CodeAction(context.TranslateString("Convert to do...while loop"),
+                                  script => ApplyAction(script, whileLoop),
+                                  whileLoop.WhileToken);
+    }
 
-		void ApplyAction(Script script, WhileStatement statement) {
-			var doWhile = new DoWhileStatement {
-				Condition = statement.Condition.Clone(),
-				EmbeddedStatement = statement.EmbeddedStatement.Clone()
-			};
+    void ApplyAction(Script script, WhileStatement statement) {
+      var doWhile = new DoWhileStatement {
+        Condition = statement.Condition.Clone(),
+        EmbeddedStatement = statement.EmbeddedStatement.Clone()
+      };
 
-			script.Replace(statement, doWhile);
-		}
-	}
+      script.Replace(statement, doWhile);
+    }
+  }
 }
 

@@ -10,8 +10,8 @@
     <ScanExclude path="SharpSvn-DB44-20-win32.svnDll" />
   </Runtime>
 
-	<Extension path = "/MonoDevelop/VersionControl/VersionControlSystems">
-		<Class class = "SubversionAddinWindows.SvnSharpClient" />
-	</Extension>
+  <Extension path = "/MonoDevelop/VersionControl/VersionControlSystems">
+    <Class class = "SubversionAddinWindows.SvnSharpClient" />
+  </Extension>
 
 </ExtensionModel>

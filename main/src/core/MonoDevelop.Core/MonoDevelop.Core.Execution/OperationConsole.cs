@@ -32,126 +32,126 @@ using System.Threading;
 
 namespace MonoDevelop.Core.Execution
 {
-	/// <summary>
-	/// A console where an operation can use to write output or read input
-	/// </summary>
-	public abstract class OperationConsole: IDisposable
-	{
-		IDisposable cancelReg;
+  /// <summary>
+  /// A console where an operation can use to write output or read input
+  /// </summary>
+  public abstract class OperationConsole: IDisposable
+  {
+    IDisposable cancelReg;
 
-		/// <summary>
-		/// Input stream
-		/// </summary>
-		public abstract TextReader In { get; }
+    /// <summary>
+    /// Input stream
+    /// </summary>
+    public abstract TextReader In { get; }
 
-		/// <summary>
-		/// Output stream
-		/// </summary>
-		public abstract TextWriter Out { get; }
+    /// <summary>
+    /// Output stream
+    /// </summary>
+    public abstract TextWriter Out { get; }
 
-		/// <summary>
-		/// Error stream
-		/// </summary>
-		public abstract TextWriter Error { get; }
+    /// <summary>
+    /// Error stream
+    /// </summary>
+    public abstract TextWriter Error { get; }
 
-		/// <summary>
-		/// Log stream
-		/// </summary>
-		public abstract TextWriter Log { get; }
+    /// <summary>
+    /// Log stream
+    /// </summary>
+    public abstract TextWriter Log { get; }
 
-		/// <summary>
-		/// Writes debug information to the console
-		/// </summary>
-		public virtual void Debug (int level, string category, string message)
-		{
-			if (level == 0 && string.IsNullOrEmpty (category)) {
-				Log.Write (message);
-			} else {
-				Log.Write (string.Format ("[{0}:{1}] {2}", level, category, message));
-			}
-		}
+    /// <summary>
+    /// Writes debug information to the console
+    /// </summary>
+    public virtual void Debug (int level, string category, string message)
+    {
+      if (level == 0 && string.IsNullOrEmpty (category)) {
+        Log.Write (message);
+      } else {
+        Log.Write (string.Format ("[{0}:{1}] {2}", level, category, message));
+      }
+    }
 
-		/// <summary>
-		/// Gets the cancelation token to be used to cancel the operation that is using the console
-		/// </summary>
-		public CancellationToken CancellationToken {
-			get { return CancellationSource.Token; }
-		}
+    /// <summary>
+    /// Gets the cancelation token to be used to cancel the operation that is using the console
+    /// </summary>
+    public CancellationToken CancellationToken {
+      get { return CancellationSource.Token; }
+    }
 
-		protected CancellationTokenSource CancellationSource { get; set; }
+    protected CancellationTokenSource CancellationSource { get; set; }
 
-		protected OperationConsole ()
-		{
-			CancellationSource = new CancellationTokenSource ();
-		}
+    protected OperationConsole ()
+    {
+      CancellationSource = new CancellationTokenSource ();
+    }
 
-		protected OperationConsole (CancellationToken cancelToken): this ()
-		{
-			BindToCancelToken (cancelToken);
-		}
+    protected OperationConsole (CancellationToken cancelToken): this ()
+    {
+      BindToCancelToken (cancelToken);
+    }
 
-		internal protected void BindToCancelToken (CancellationToken cancelToken)
-		{
-			cancelReg = cancelToken.Register (CancellationSource.Cancel);
-		}
+    internal protected void BindToCancelToken (CancellationToken cancelToken)
+    {
+      cancelReg = cancelToken.Register (CancellationSource.Cancel);
+    }
 
-		/// <summary>
-		/// Returns a console that wraps this console, but it overrides the cancel
-		/// operation, so instead of signaling the cancel token, it executes
-		/// the provided action.
-		/// </summary>
-		public OperationConsole WithCancelCallback (Action cancelAction)
-		{
-			return new OperationConsoleWrapper (this, cancelAction);
-		}
+    /// <summary>
+    /// Returns a console that wraps this console, but it overrides the cancel
+    /// operation, so instead of signaling the cancel token, it executes
+    /// the provided action.
+    /// </summary>
+    public OperationConsole WithCancelCallback (Action cancelAction)
+    {
+      return new OperationConsoleWrapper (this, cancelAction);
+    }
 
-		public virtual void Dispose ()
-		{
-			if (cancelReg != null)
-				cancelReg.Dispose ();
-		}
-	}
+    public virtual void Dispose ()
+    {
+      if (cancelReg != null)
+        cancelReg.Dispose ();
+    }
+  }
 
-	class OperationConsoleWrapper : OperationConsole
-	{
-		OperationConsole console;
-		Action cancelAction;
+  class OperationConsoleWrapper : OperationConsole
+  {
+    OperationConsole console;
+    Action cancelAction;
 
-		public OperationConsoleWrapper (OperationConsole console, Action cancelAction)
-		{
-			this.console = console;
-			this.cancelAction = cancelAction;
-			console.CancellationToken.Register (cancelAction);
-		}
+    public OperationConsoleWrapper (OperationConsole console, Action cancelAction)
+    {
+      this.console = console;
+      this.cancelAction = cancelAction;
+      console.CancellationToken.Register (cancelAction);
+    }
 
-		public override TextWriter Error {
-			get {
-				return console.Error;
-			}
-		}
+    public override TextWriter Error {
+      get {
+        return console.Error;
+      }
+    }
 
-		public override TextReader In {
-			get {
-				return console.In;
-			}
-		}
+    public override TextReader In {
+      get {
+        return console.In;
+      }
+    }
 
-		public override TextWriter Log {
-			get {
-				return console.Log;
-			}
-		}
+    public override TextWriter Log {
+      get {
+        return console.Log;
+      }
+    }
 
-		public override TextWriter Out {
-			get {
-				return console.Out;
-			}
-		}
+    public override TextWriter Out {
+      get {
+        return console.Out;
+      }
+    }
 
-		public override void Dispose ()
-		{
-			base.Dispose ();
-			console.Dispose ();
-		}
-	}
+    public override void Dispose ()
+    {
+      base.Dispose ();
+      console.Dispose ();
+    }
+  }
 }

@@ -29,16 +29,16 @@ using NUnit.Framework;
 
 namespace MacPlatform.Tests
 {
-	public class AppleScriptTests
-	{
-		[Test]
-		public void TestAppleScript ()
-		{
-			// Include the quotes in the test string because AppleScript is a bit janky
-			string testStr = "\"hello world\"";
-			string result = AppleScript.Run ("return {0}", testStr);
-			Assert.AreEqual (result, testStr);
-		}
-	}
+  public class AppleScriptTests
+  {
+    [Test]
+    public void TestAppleScript ()
+    {
+      // Include the quotes in the test string because AppleScript is a bit janky
+      string testStr = "\"hello world\"";
+      string result = AppleScript.Run ("return {0}", testStr);
+      Assert.AreEqual (result, testStr);
+    }
+  }
 }
 

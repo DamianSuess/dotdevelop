@@ -31,40 +31,40 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("'true' is redundant as for statement condition",
-	                   Description = "true is redundant as for statement condition, thus can be safely ommited",
-	                   Category = IssueCategories.RedundanciesInCode,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "ForStatementConditionIsTrue")]
-	public class ForStatementConditionIsTrueIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<ForStatementConditionIsTrueIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+  [IssueDescription ("'true' is redundant as for statement condition",
+                     Description = "true is redundant as for statement condition, thus can be safely ommited",
+                     Category = IssueCategories.RedundanciesInCode,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "ForStatementConditionIsTrue")]
+  public class ForStatementConditionIsTrueIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<ForStatementConditionIsTrueIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			static readonly AstNode pattern =  new PrimitiveExpression(true);
-		
-			public override void VisitForStatement (ForStatement forstatement)
-			{
-				base.VisitForStatement(forstatement);
+      static readonly AstNode pattern =  new PrimitiveExpression(true);
+    
+      public override void VisitForStatement (ForStatement forstatement)
+      {
+        base.VisitForStatement(forstatement);
 
-				var m = pattern.Match(forstatement.Condition);
-				if (m.Success) {
-					AddIssue(new CodeIssue(
-						forstatement.Condition, 
-						ctx.TranslateString("'true' is redundant as for statement condition"), 
-						ctx.TranslateString("Remove 'true'"),
-						script => script.Remove(forstatement.Condition)
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+        var m = pattern.Match(forstatement.Condition);
+        if (m.Success) {
+          AddIssue(new CodeIssue(
+            forstatement.Condition, 
+            ctx.TranslateString("'true' is redundant as for statement condition"), 
+            ctx.TranslateString("Remove 'true'"),
+            script => script.Remove(forstatement.Condition)
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }

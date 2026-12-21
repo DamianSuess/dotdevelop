@@ -29,9 +29,9 @@ using System;
 
 namespace CompletionDbTest
 {
-	public class GenericRewrite<T>
-	{
-		public int aa;
-		public int bb;
-	}
+  public class GenericRewrite<T>
+  {
+    public int aa;
+    public int bb;
+  }
 }

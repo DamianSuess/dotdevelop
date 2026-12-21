@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UseIsOperatorIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestTypeOfIsAssignableFrom ()
-		{
-			Test<UseIsOperatorIssue> (@"using System;
+  [TestFixture]
+  public class UseIsOperatorIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestTypeOfIsAssignableFrom ()
+    {
+      Test<UseIsOperatorIssue> (@"using System;
 class FooBar
 {
 	void Foo()
@@ -53,12 +53,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestTypeOfIsInstanceOfType ()
-		{
-			Test<UseIsOperatorIssue> (@"using System;
+    [Test]
+    public void TestTypeOfIsInstanceOfType ()
+    {
+      Test<UseIsOperatorIssue> (@"using System;
 class FooBar
 {
 	void Foo()
@@ -77,12 +77,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<UseIsOperatorIssue> (@"using System;
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<UseIsOperatorIssue> (@"using System;
 class FooBar
 {
 	void Foo()
@@ -92,7 +92,7 @@ class FooBar
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // ComVisibleShouldInheritFromComVisibleTest.cs
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -43,53 +43,53 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Interoperability.Com {
 
-	[TestFixture]
-	public class ComVisibleShouldInheritFromComVisibleTest : TypeRuleTestFixture<ComVisibleShouldInheritFromComVisibleRule> {
+  [TestFixture]
+  public class ComVisibleShouldInheritFromComVisibleTest : TypeRuleTestFixture<ComVisibleShouldInheritFromComVisibleRule> {
 
-		[ComVisible (false)]
-		public class ComInvisibleClass {
-		}
+    [ComVisible (false)]
+    public class ComInvisibleClass {
+    }
 
-		[ComVisible (true)]
-		public class ComVisibleClass {
-		}
+    [ComVisible (true)]
+    public class ComVisibleClass {
+    }
 
-		[ComVisible (true)]
-		public class ComVisibleInheritsFromInvisibleClass : ComInvisibleClass {
-		}
+    [ComVisible (true)]
+    public class ComVisibleInheritsFromInvisibleClass : ComInvisibleClass {
+    }
 
-		[ComVisible (true)]
-		class NotReallyComVisibleInheritsFromInvisibleClass : ComInvisibleClass {
-		}
+    [ComVisible (true)]
+    class NotReallyComVisibleInheritsFromInvisibleClass : ComInvisibleClass {
+    }
 
-		[ComVisible (false)]
-		public class ComInvisibleInheritsFromVisibleClass : ComVisibleClass {
-		}
+    [ComVisible (false)]
+    public class ComInvisibleInheritsFromVisibleClass : ComVisibleClass {
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<ComVisibleClass> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<ComVisibleClass> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<ComVisibleInheritsFromInvisibleClass> ();
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<ComVisibleInheritsFromInvisibleClass> ();
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// BaseType is null
-			AssertRuleDoesNotApply<ICollection> ();
+    [Test]
+    public void DoesNotApply ()
+    {
+      // BaseType is null
+      AssertRuleDoesNotApply<ICollection> ();
 
-			// not visible / no ComVisible attributes in inheritance chain
-			AssertRuleDoesNotApply (SimpleTypes.Class);
+      // not visible / no ComVisible attributes in inheritance chain
+      AssertRuleDoesNotApply (SimpleTypes.Class);
 
-			AssertRuleDoesNotApply<ComInvisibleClass> ();
-			AssertRuleDoesNotApply<ComInvisibleInheritsFromVisibleClass> ();
-			AssertRuleDoesNotApply<NotReallyComVisibleInheritsFromInvisibleClass> ();
-		}
-	}
+      AssertRuleDoesNotApply<ComInvisibleClass> ();
+      AssertRuleDoesNotApply<ComInvisibleInheritsFromVisibleClass> ();
+      AssertRuleDoesNotApply<NotReallyComVisibleInheritsFromInvisibleClass> ();
+    }
+  }
 }

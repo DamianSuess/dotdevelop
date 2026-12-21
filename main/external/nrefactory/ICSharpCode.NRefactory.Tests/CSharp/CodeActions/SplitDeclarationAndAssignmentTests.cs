@@ -29,88 +29,88 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class SplitDeclarationAndAssignmentTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleExpression ()
-		{
-			string result = RunContextAction (
-				new SplitDeclarationAndAssignmentAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		int $myInt = 5 + 3 * (2 - 10);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		int myInt;" + Environment.NewLine +
-				"		myInt = 5 + 3 * (2 - 10);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		[Test]
-		public void TestVarType ()
-		{
-			string result = RunContextAction (
-				new SplitDeclarationAndAssignmentAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		var $aVar = this;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		TestClass aVar;" + Environment.NewLine +
-				"		aVar = this;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		[Test]
-		public void TestForStatement ()
-		{
-			string result = RunContextAction (
-				new SplitDeclarationAndAssignmentAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		for (int $i = 1; i < 10; i++) {}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		int i;" + Environment.NewLine +
-				"		for (i = 1; i < 10; i++) {" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-	
-	
-		[Test]
-		public void TestPopupAtAssign ()
-		{
-			Test<SplitDeclarationAndAssignmentAction>(@"class Test
+  [TestFixture]
+  public class SplitDeclarationAndAssignmentTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleExpression ()
+    {
+      string result = RunContextAction (
+        new SplitDeclarationAndAssignmentAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		int $myInt = 5 + 3 * (2 - 10);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		int myInt;" + Environment.NewLine +
+        "		myInt = 5 + 3 * (2 - 10);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    [Test]
+    public void TestVarType ()
+    {
+      string result = RunContextAction (
+        new SplitDeclarationAndAssignmentAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		var $aVar = this;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		TestClass aVar;" + Environment.NewLine +
+        "		aVar = this;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    [Test]
+    public void TestForStatement ()
+    {
+      string result = RunContextAction (
+        new SplitDeclarationAndAssignmentAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		for (int $i = 1; i < 10; i++) {}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		int i;" + Environment.NewLine +
+        "		for (i = 1; i < 10; i++) {" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+  
+  
+    [Test]
+    public void TestPopupAtAssign ()
+    {
+      Test<SplitDeclarationAndAssignmentAction>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -124,12 +124,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		foo = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPopupAtBeginningOfExpression ()
-		{
-			Test<SplitDeclarationAndAssignmentAction>(@"class Test
+    [Test]
+    public void TestPopupAtBeginningOfExpression ()
+    {
+      Test<SplitDeclarationAndAssignmentAction>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -143,12 +143,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		foo = 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMultipleInitializers ()
-		{
-			Test<SplitDeclarationAndAssignmentAction>(@"class Test
+    [Test]
+    public void TestMultipleInitializers ()
+    {
+      Test<SplitDeclarationAndAssignmentAction>(@"class Test
 {
 	public static void Main (string[] args)
 	{
@@ -164,31 +164,31 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine(foo);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestHideInExpression ()
-		{
-			TestWrongContext<SplitDeclarationAndAssignmentAction>(@"class Test
+    [Test]
+    public void TestHideInExpression ()
+    {
+      TestWrongContext<SplitDeclarationAndAssignmentAction>(@"class Test
 {
 	public static void Main (string[] args)
 	{
 		var foo = 5 $+ 5;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLocalConstants ()
-		{
-			TestWrongContext<SplitDeclarationAndAssignmentAction>(@"class Test
+    [Test]
+    public void TestLocalConstants ()
+    {
+      TestWrongContext<SplitDeclarationAndAssignmentAction>(@"class Test
 {
 	public static void Main (string[] args)
 	{
 		const int foo $= 5;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

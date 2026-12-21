@@ -31,13 +31,13 @@ using System;
 
 namespace Mono.Addins.Setup
 {
-	internal class ReferenceRepositoryEntry: RepositoryEntry
-	{
-		DateTime lastModified;
-		
-		public DateTime LastModified {
-			get { return lastModified; }
-			set { lastModified = value; }
-		}
-	}
+  internal class ReferenceRepositoryEntry: RepositoryEntry
+  {
+    DateTime lastModified;
+    
+    public DateTime LastModified {
+      get { return lastModified; }
+      set { lastModified = value; }
+    }
+  }
 }

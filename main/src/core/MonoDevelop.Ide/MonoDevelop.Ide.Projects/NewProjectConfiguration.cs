@@ -39,188 +39,188 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Projects
 {
-	public class NewProjectConfiguration
-	{
-		string projectName = String.Empty;
-		string errorMessage;
+  public class NewProjectConfiguration
+  {
+    string projectName = String.Empty;
+    string errorMessage;
 
-		public NewProjectConfiguration ()
-		{
-			SolutionName = String.Empty;
-			Location = String.Empty;
+    public NewProjectConfiguration ()
+    {
+      SolutionName = String.Empty;
+      Location = String.Empty;
 
-			CreateProjectDirectoryInsideSolutionDirectory = true;
+      CreateProjectDirectoryInsideSolutionDirectory = true;
 
-			CreateGitIgnoreFile = true;
-			UseGit = false;
+      CreateGitIgnoreFile = true;
+      UseGit = false;
 
-			Parameters = new ProjectCreateParameters ();
-		}
+      Parameters = new ProjectCreateParameters ();
+    }
 
-		public string ProjectName {
-			get { return projectName; }
-			set {
-				if (CreateSolution && (projectName == SolutionName)) {
-					SolutionName = value;
-				}
-				projectName = value;
-			}
-		}
+    public string ProjectName {
+      get { return projectName; }
+      set {
+        if (CreateSolution && (projectName == SolutionName)) {
+          SolutionName = value;
+        }
+        projectName = value;
+      }
+    }
 
-		public string SolutionName { get; set; }
-		public string Location { get; set; }
+    public string SolutionName { get; set; }
+    public string Location { get; set; }
 
-		public string GetValidProjectName ()
-		{
-			return GenerateValidProjectName (ProjectName);
-		}
+    public string GetValidProjectName ()
+    {
+      return GenerateValidProjectName (ProjectName);
+    }
 
-		public string GetValidSolutionName ()
-		{
-			return GenerateValidProjectName (SolutionName);
-		}
+    public string GetValidSolutionName ()
+    {
+      return GenerateValidProjectName (SolutionName);
+    }
 
-		public bool CreateProjectDirectoryInsideSolutionDirectory { get; set; }
-		public bool CreateSolution { get; set; }
-		public bool IsNewSolutionWithoutProjects { get; set; }
+    public bool CreateProjectDirectoryInsideSolutionDirectory { get; set; }
+    public bool CreateSolution { get; set; }
+    public bool IsNewSolutionWithoutProjects { get; set; }
 
-		public bool UseGit { get; set; }
-		public bool CreateGitIgnoreFile { get; set; }
+    public bool UseGit { get; set; }
+    public bool CreateGitIgnoreFile { get; set; }
 
-		public string SolutionLocation {
-			get {
-				if (CreateSeparateSolutionDirectory)
-					return Path.Combine (Location, GetValidDir (SolutionName));
-				else if (CreateSolution)
-					return Path.Combine (Location, GetValidDir (ProjectName));
-				else
-					return Location;
-			}
-		}
+    public string SolutionLocation {
+      get {
+        if (CreateSeparateSolutionDirectory)
+          return Path.Combine (Location, GetValidDir (SolutionName));
+        else if (CreateSolution)
+          return Path.Combine (Location, GetValidDir (ProjectName));
+        else
+          return Location;
+      }
+    }
 
-		public string ProjectLocation {
-			get {
-				if (IsNewSolutionWithoutProjects) {
-					return SolutionLocation;
-				}
+    public string ProjectLocation {
+      get {
+        if (IsNewSolutionWithoutProjects) {
+          return SolutionLocation;
+        }
 
-				string path = Location;
-				if (CreateSeparateSolutionDirectory)
-					path = Path.Combine (path, GetValidDir (SolutionName));
+        string path = Location;
+        if (CreateSeparateSolutionDirectory)
+          path = Path.Combine (path, GetValidDir (SolutionName));
 
-				if (CreateSeparateProjectDirectory)
-					return Path.Combine (path, GetValidDir (ProjectName));
+        if (CreateSeparateProjectDirectory)
+          return Path.Combine (path, GetValidDir (ProjectName));
 
-				return path;
-			}
-		}
+        return path;
+      }
+    }
 
-		static string GetValidDir (string name, Func<char, bool> include = null)
-		{
-			name = name.Trim ();
-			var sb = new StringBuilder ();
-			for (int n = 0; n < name.Length; n++) {
-				char c = name [n];
-				if (Array.IndexOf (FilePath.GetInvalidPathChars (), c) != -1)
-					continue;
-				if (c == Path.DirectorySeparatorChar || c == Path.AltDirectorySeparatorChar || c == Path.VolumeSeparatorChar)
-					continue;
-				if (include != null && !include (c))
-					continue;
-				sb.Append (c);
-			}
-			return sb.ToString ();
-		}
+    static string GetValidDir (string name, Func<char, bool> include = null)
+    {
+      name = name.Trim ();
+      var sb = new StringBuilder ();
+      for (int n = 0; n < name.Length; n++) {
+        char c = name [n];
+        if (Array.IndexOf (FilePath.GetInvalidPathChars (), c) != -1)
+          continue;
+        if (c == Path.DirectorySeparatorChar || c == Path.AltDirectorySeparatorChar || c == Path.VolumeSeparatorChar)
+          continue;
+        if (include != null && !include (c))
+          continue;
+        sb.Append (c);
+      }
+      return sb.ToString ();
+    }
 
-		public bool IsValid ()
-		{
-			return !HasErrors ();
-		}
+    public bool IsValid ()
+    {
+      return !HasErrors ();
+    }
 
-		bool HasErrors ()
-		{
-			errorMessage = String.Empty;
+    bool HasErrors ()
+    {
+      errorMessage = String.Empty;
 
-			string solution = SolutionName;
-			string name     = ProjectName;
+      string solution = SolutionName;
+      string name     = ProjectName;
 
-			if (!FileService.IsValidPath (Location)) {
-				errorMessage = GettextCatalog.GetString ("Illegal characters used in location.");
-				return true;
-			}
+      if (!FileService.IsValidPath (Location)) {
+        errorMessage = GettextCatalog.GetString ("Illegal characters used in location.");
+        return true;
+      }
 
-			if (CreateSolution && !IsValidSolutionName (solution)) {
-				errorMessage = GettextCatalog.GetString ("Illegal solution name.\nOnly use letters, digits, '.' or '_'.");
-				return true;
-			} else if (IsNewSolutionWithoutProjects) {
-				return false;
-			}
+      if (CreateSolution && !IsValidSolutionName (solution)) {
+        errorMessage = GettextCatalog.GetString ("Illegal solution name.\nOnly use letters, digits, '.' or '_'.");
+        return true;
+      } else if (IsNewSolutionWithoutProjects) {
+        return false;
+      }
 
-			if (!IsValidProjectName (name)) {
-				errorMessage = GettextCatalog.GetString ("Illegal project name.\nOnly use letters, digits, '.' or '_'.");
-				return true;
-			}
+      if (!IsValidProjectName (name)) {
+        errorMessage = GettextCatalog.GetString ("Illegal project name.\nOnly use letters, digits, '.' or '_'.");
+        return true;
+      }
 
-			if (!FileService.IsValidPath (ProjectLocation)) {
-				errorMessage = GettextCatalog.GetString ("Illegal characters used in project location.");
-				return true;
-			}
+      if (!FileService.IsValidPath (ProjectLocation)) {
+        errorMessage = GettextCatalog.GetString ("Illegal characters used in project location.");
+        return true;
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		internal string GetErrorMessage ()
-		{
-			if (errorMessage == null) {
-				HasErrors ();
-			}
+    internal string GetErrorMessage ()
+    {
+      if (errorMessage == null) {
+        HasErrors ();
+      }
 
-			return errorMessage;
-		}
+      return errorMessage;
+    }
 
-		public static bool IsValidProjectName (string name)
-		{
-			return IsValidSolutionName (name);
-		}
+    public static bool IsValidProjectName (string name)
+    {
+      return IsValidSolutionName (name);
+    }
 
-		public static bool IsValidSolutionName (string name)
-		{
-			return FileService.IsValidPath (name) &&
-				FileService.IsValidFileName (name) &&
-				HasValidProjectNameCharacters (name);
-		}
+    public static bool IsValidSolutionName (string name)
+    {
+      return FileService.IsValidPath (name) &&
+        FileService.IsValidFileName (name) &&
+        HasValidProjectNameCharacters (name);
+    }
 
-		static bool HasValidProjectNameCharacters (string name)
-		{
-			foreach (char c in name) {
-				if (!IsValidProjectNameCharacter (c))
-					return false;
-			}
-			return true;
-		}
+    static bool HasValidProjectNameCharacters (string name)
+    {
+      foreach (char c in name) {
+        if (!IsValidProjectNameCharacter (c))
+          return false;
+      }
+      return true;
+    }
 
-		static bool IsValidProjectNameCharacter (char c)
-		{
-			return Char.IsLetterOrDigit (c) || c == '.' || c == '_' || c == '-';
-		}
+    static bool IsValidProjectNameCharacter (char c)
+    {
+      return Char.IsLetterOrDigit (c) || c == '.' || c == '_' || c == '-';
+    }
 
-		bool CreateSeparateSolutionDirectory {
-			get {
-				return (CreateSolution && CreateProjectDirectoryInsideSolutionDirectory) ||
-					IsNewSolutionWithoutProjects;
-			}
-		}
+    bool CreateSeparateSolutionDirectory {
+      get {
+        return (CreateSolution && CreateProjectDirectoryInsideSolutionDirectory) ||
+          IsNewSolutionWithoutProjects;
+      }
+    }
 
-		bool CreateSeparateProjectDirectory {
-			get { return CreateProjectDirectoryInsideSolutionDirectory || CreateSolution; }
-		}
+    bool CreateSeparateProjectDirectory {
+      get { return CreateProjectDirectoryInsideSolutionDirectory || CreateSolution; }
+    }
 
-		public ProjectCreateParameters Parameters { get; private set; }
+    public ProjectCreateParameters Parameters { get; private set; }
 
-		public static string GenerateValidProjectName (string name)
-		{
-			return GetValidDir (name, IsValidProjectNameCharacter);
-		}
-	}
+    public static string GenerateValidProjectName (string name)
+    {
+      return GetValidDir (name, IsValidProjectNameCharacter);
+    }
+  }
 }
 

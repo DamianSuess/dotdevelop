@@ -33,25 +33,25 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Deployment
 {
-	
-	public class UnknownFileCopierConfiguration: FileCopyConfiguration, IExtendedDataItem
-	{
-		Hashtable properties;
-		
-		public UnknownFileCopierConfiguration ()
-		{
-		}
-		
-		public IDictionary ExtendedProperties {
-			get {
-				if (properties == null)
-					properties = new Hashtable ();
-				return properties;
-			}
-		}
-		
-		public override string FriendlyLocation {
-			get { return null; }
-		}
-	}
+  
+  public class UnknownFileCopierConfiguration: FileCopyConfiguration, IExtendedDataItem
+  {
+    Hashtable properties;
+    
+    public UnknownFileCopierConfiguration ()
+    {
+    }
+    
+    public IDictionary ExtendedProperties {
+      get {
+        if (properties == null)
+          properties = new Hashtable ();
+        return properties;
+      }
+    }
+    
+    public override string FriendlyLocation {
+      get { return null; }
+    }
+  }
 }

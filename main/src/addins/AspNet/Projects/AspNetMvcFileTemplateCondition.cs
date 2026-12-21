@@ -31,42 +31,42 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	class AspNetMvcFileTemplateCondition : FileTemplateCondition
-	{
-		Version minVersion;
-		bool razor;
+  class AspNetMvcFileTemplateCondition : FileTemplateCondition
+  {
+    Version minVersion;
+    bool razor;
 
-		public override void Load (XmlElement element)
-		{
-			if (element.HasAttribute ("minVersion"))
-				minVersion = Version.Parse (element.GetAttribute ("minVersion"));
+    public override void Load (XmlElement element)
+    {
+      if (element.HasAttribute ("minVersion"))
+        minVersion = Version.Parse (element.GetAttribute ("minVersion"));
 
-			if (element.HasAttribute ("razor"))
-				razor = bool.Parse (element.GetAttribute ("razor"));
-		}
+      if (element.HasAttribute ("razor"))
+        razor = bool.Parse (element.GetAttribute ("razor"));
+    }
 
-		public override bool ShouldEnableFor (Project proj, string projectPath)
-		{
-			if (proj == null)
-				return true;
+    public override bool ShouldEnableFor (Project proj, string projectPath)
+    {
+      if (proj == null)
+        return true;
 
-			var aspProj = proj.GetFlavor<AspNetAppProjectFlavor> ();
-			if (aspProj == null)
-				return false;
+      var aspProj = proj.GetFlavor<AspNetAppProjectFlavor> ();
+      if (aspProj == null)
+        return false;
 
-			var versionStr = aspProj.GetAspNetMvcVersion ();
-			if (versionStr == null)
-				return false;
+      var versionStr = aspProj.GetAspNetMvcVersion ();
+      if (versionStr == null)
+        return false;
 
-			Version version;
-			if (minVersion != null && Version.TryParse (versionStr, out version) && version < minVersion)
-				return false;
+      Version version;
+      if (minVersion != null && Version.TryParse (versionStr, out version) && version < minVersion)
+        return false;
 
-			if (razor)
-				return aspProj.SupportsRazorViewEngine;
+      if (razor)
+        return aspProj.SupportsRazorViewEngine;
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }
 

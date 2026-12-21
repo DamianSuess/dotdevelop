@@ -30,84 +30,84 @@ using UnitTests;
 
 namespace MonoDevelop.UnitTesting.Tests
 {
-	[TestFixture()]
-	public class BasicTests : TestBase
-	{
-		Solution sol;
+  [TestFixture()]
+  public class BasicTests : TestBase
+  {
+    Solution sol;
 
-		[TearDown]
-		public override void TearDown ()
-		{
-			sol?.Dispose ();
-			sol = null;
+    [TearDown]
+    public override void TearDown ()
+    {
+      sol?.Dispose ();
+      sol = null;
 
-			base.TearDown ();
-		}
+      base.TearDown ();
+    }
 
-		/// <summary>
-		/// Clear all other package sources and just use the main NuGet package source when
-		/// restoring the packages for the project temlate tests.
-		/// </summary>
-		void CreateNuGetConfigFile (FilePath directory)
-		{
-			var fileName = directory.Combine ("NuGet.Config");
+    /// <summary>
+    /// Clear all other package sources and just use the main NuGet package source when
+    /// restoring the packages for the project temlate tests.
+    /// </summary>
+    void CreateNuGetConfigFile (FilePath directory)
+    {
+      var fileName = directory.Combine ("NuGet.Config");
 
-			string xml =
-				"<configuration>\r\n" +
-				"  <packageSources>\r\n" +
-				"    <clear />\r\n" +
-				"    <add key=\"NuGet v3 Official\" value=\"https://api.nuget.org/v3/index.json\" />\r\n" +
-				"  </packageSources>\r\n" +
-				"</configuration>";
+      string xml =
+        "<configuration>\r\n" +
+        "  <packageSources>\r\n" +
+        "    <clear />\r\n" +
+        "    <add key=\"NuGet v3 Official\" value=\"https://api.nuget.org/v3/index.json\" />\r\n" +
+        "  </packageSources>\r\n" +
+        "</configuration>";
 
-			File.WriteAllText (fileName, xml);
-		}
+      File.WriteAllText (fileName, xml);
+    }
 
-		[Test()]
-		[Ignore ("Randomly failing VSTS #576673")]
-		public async Task TestsXUnitDotNetFull()
-		{
-			await CommonTestDiscovery("unit-testing-xunit-dotnetfull");
-		}
+    [Test()]
+    [Ignore ("Randomly failing VSTS #576673")]
+    public async Task TestsXUnitDotNetFull()
+    {
+      await CommonTestDiscovery("unit-testing-xunit-dotnetfull");
+    }
 
-		[Test()]
-		[Ignore ("Randomly failing VSTS #576673")]
-		public async Task TestsXUnitDotNetCore()
-		{
-			if (!DotNetCoreRuntime.IsInstalled) {
-				Assert.Ignore (".NET Core needs to be installed.");
-			}
+    [Test()]
+    [Ignore ("Randomly failing VSTS #576673")]
+    public async Task TestsXUnitDotNetCore()
+    {
+      if (!DotNetCoreRuntime.IsInstalled) {
+        Assert.Ignore (".NET Core needs to be installed.");
+      }
 
-			await CommonTestDiscovery("unit-testing-xunit-dotnetcore");
-		}
+      await CommonTestDiscovery("unit-testing-xunit-dotnetcore");
+    }
 
-		async Task CommonTestDiscovery(string projectName)
-		{
-			FilePath solFile = Util.GetSampleProject("unit-testing-addin", "unit-testing-addin.sln");
+    async Task CommonTestDiscovery(string projectName)
+    {
+      FilePath solFile = Util.GetSampleProject("unit-testing-addin", "unit-testing-addin.sln");
 
-			CreateNuGetConfigFile (solFile.ParentDirectory);
+      CreateNuGetConfigFile (solFile.ParentDirectory);
 
-			var process = Process.Start("nuget", $"restore -DisableParallelProcessing {solFile}");
-			Assert.IsTrue(process.WaitForExit(60000), "Timeout restoring nuget packages.");
-			Assert.AreEqual(0, process.ExitCode);
+      var process = Process.Start("nuget", $"restore -DisableParallelProcessing {solFile}");
+      Assert.IsTrue(process.WaitForExit(60000), "Timeout restoring nuget packages.");
+      Assert.AreEqual(0, process.ExitCode);
 
-			sol = await Services.ProjectService.ReadWorkspaceItem(Util.GetMonitor(), solFile) as Solution;
-			Assert.AreEqual(0, (await sol.Build(Util.GetMonitor(), "Debug")).ErrorCount);
-			var project1 = sol.GetAllProjects().Single(p => p.Name == projectName);
-			var rootUnitTest1 = UnitTestService.BuildTest(project1) as UnitTestGroup;
-			var token = new CancellationTokenSource(TimeSpan.FromSeconds(5)).Token;
-			rootUnitTest1.Refresh(token).Ignore();
-			var readyTaskSource = new TaskCompletionSource<bool>();
-			rootUnitTest1.TestStatusChanged += delegate
-			{
-				if (rootUnitTest1.Status == TestStatus.Ready)
-					readyTaskSource.TrySetResult(true);
-			};
-			token.Register(() => readyTaskSource.TrySetCanceled());
-			if (rootUnitTest1.Status != TestStatus.Ready)
-				await readyTaskSource.Task;
-			Assert.AreEqual(TestStatus.Ready, rootUnitTest1.Status);
-			Assert.AreEqual(2, rootUnitTest1.CountTestCases());
-		}
-	}
+      sol = await Services.ProjectService.ReadWorkspaceItem(Util.GetMonitor(), solFile) as Solution;
+      Assert.AreEqual(0, (await sol.Build(Util.GetMonitor(), "Debug")).ErrorCount);
+      var project1 = sol.GetAllProjects().Single(p => p.Name == projectName);
+      var rootUnitTest1 = UnitTestService.BuildTest(project1) as UnitTestGroup;
+      var token = new CancellationTokenSource(TimeSpan.FromSeconds(5)).Token;
+      rootUnitTest1.Refresh(token).Ignore();
+      var readyTaskSource = new TaskCompletionSource<bool>();
+      rootUnitTest1.TestStatusChanged += delegate
+      {
+        if (rootUnitTest1.Status == TestStatus.Ready)
+          readyTaskSource.TrySetResult(true);
+      };
+      token.Register(() => readyTaskSource.TrySetCanceled());
+      if (rootUnitTest1.Status != TestStatus.Ready)
+        await readyTaskSource.Task;
+      Assert.AreEqual(TestStatus.Ready, rootUnitTest1.Status);
+      Assert.AreEqual(2, rootUnitTest1.CountTestCases());
+    }
+  }
 }

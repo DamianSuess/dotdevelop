@@ -34,133 +34,133 @@ using YamlDotNet.Core.Tokens;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	class MonoDevelopRuleSetManager
-	{
-		public string GlobalRulesetFileName { get; }
-		DateTime globalRuleSetWriteTimeUtc = DateTime.MinValue;
-		RuleSet globalRuleSet;
+  class MonoDevelopRuleSetManager
+  {
+    public string GlobalRulesetFileName { get; }
+    DateTime globalRuleSetWriteTimeUtc = DateTime.MinValue;
+    RuleSet globalRuleSet;
 
-		internal MonoDevelopRuleSetManager (string globalRulesetPath = null)
-		{
-			GlobalRulesetFileName = globalRulesetPath ?? UserProfile.Current.ConfigDir.Combine ("RuleSet.global");
-			EnsureGlobalRulesetExists (overwrite: false);
-		}
+    internal MonoDevelopRuleSetManager (string globalRulesetPath = null)
+    {
+      GlobalRulesetFileName = globalRulesetPath ?? UserProfile.Current.ConfigDir.Combine ("RuleSet.global");
+      EnsureGlobalRulesetExists (overwrite: false);
+    }
 
-		static readonly Regex severityRegex = new Regex ("CodeIssues\\.System\\.String\\[\\]\\.(.*)\\.(.*)\\.severity");
-		static readonly Regex enabledRegex  = new Regex ("CodeIssues\\.System\\.String\\[\\]\\.(.*)\\.(.*)\\.enabled");
+    static readonly Regex severityRegex = new Regex ("CodeIssues\\.System\\.String\\[\\]\\.(.*)\\.(.*)\\.severity");
+    static readonly Regex enabledRegex  = new Regex ("CodeIssues\\.System\\.String\\[\\]\\.(.*)\\.(.*)\\.enabled");
 
-		void EnsureGlobalRulesetExists(bool overwrite)
-		{
-			if (!overwrite && File.Exists (GlobalRulesetFileName))
-				return;
+    void EnsureGlobalRulesetExists(bool overwrite)
+    {
+      if (!overwrite && File.Exists (GlobalRulesetFileName))
+        return;
 
-			var reportDiagnostics = new Dictionary<string, ReportDiagnostic> ();
-			foreach (var key in PropertyService.GlobalInstance.Keys) {
-				var match = severityRegex.Match (key);
-				if (match.Success) {
-					var severity = PropertyService.Get<DiagnosticSeverity> (key);
-					var id = match.Groups [2].Value;
-					if (!reportDiagnostics.ContainsKey (id))
-						reportDiagnostics [id] = ConvertDiagnostic (severity);
-					PropertyService.Set (key, null);
-				}
-				match = enabledRegex.Match (key);
-				if (match.Success) {
-					var isEnabled = PropertyService.Get<bool> (key);
-					if (!isEnabled) {
-						var id = match.Groups [2].Value;
-						reportDiagnostics [id] = ReportDiagnostic.Suppress;
-					}
-					PropertyService.Set (key, null);
-				}
-			}
+      var reportDiagnostics = new Dictionary<string, ReportDiagnostic> ();
+      foreach (var key in PropertyService.GlobalInstance.Keys) {
+        var match = severityRegex.Match (key);
+        if (match.Success) {
+          var severity = PropertyService.Get<DiagnosticSeverity> (key);
+          var id = match.Groups [2].Value;
+          if (!reportDiagnostics.ContainsKey (id))
+            reportDiagnostics [id] = ConvertDiagnostic (severity);
+          PropertyService.Set (key, null);
+        }
+        match = enabledRegex.Match (key);
+        if (match.Success) {
+          var isEnabled = PropertyService.Get<bool> (key);
+          if (!isEnabled) {
+            var id = match.Groups [2].Value;
+            reportDiagnostics [id] = ReportDiagnostic.Suppress;
+          }
+          PropertyService.Set (key, null);
+        }
+      }
 
-			WriteRulesetToFile (reportDiagnostics);
-		}
+      WriteRulesetToFile (reportDiagnostics);
+    }
 
-		void WriteRulesetToFile (Dictionary<string, ReportDiagnostic> reportDiagnostics)
-		{
-			using (var sw = new StreamWriter (GlobalRulesetFileName)) {
-				sw.WriteLine ("<RuleSet Name=\"Global Rules\" ToolsVersion=\"12.0\">");
-				sw.WriteLine ("    <Rules AnalyzerId=\"Roslyn\" RuleNamespace=\"Roslyn\">>");
-				foreach (var kv in reportDiagnostics) {
-					sw.WriteLine ("        <Rule Id=\"{0}\" Action=\"{1}\"/>", kv.Key, ConvertReportDiagnosticToAction (kv.Value));
-				}
-				sw.WriteLine ("    </Rules>");
-				sw.WriteLine ("</RuleSet>");
-			}
-		}
+    void WriteRulesetToFile (Dictionary<string, ReportDiagnostic> reportDiagnostics)
+    {
+      using (var sw = new StreamWriter (GlobalRulesetFileName)) {
+        sw.WriteLine ("<RuleSet Name=\"Global Rules\" ToolsVersion=\"12.0\">");
+        sw.WriteLine ("    <Rules AnalyzerId=\"Roslyn\" RuleNamespace=\"Roslyn\">>");
+        foreach (var kv in reportDiagnostics) {
+          sw.WriteLine ("        <Rule Id=\"{0}\" Action=\"{1}\"/>", kv.Key, ConvertReportDiagnosticToAction (kv.Value));
+        }
+        sw.WriteLine ("    </Rules>");
+        sw.WriteLine ("</RuleSet>");
+      }
+    }
 
 
-		static string ConvertReportDiagnosticToAction (ReportDiagnostic value)
-		{
-			switch (value)
-			{
-			case ReportDiagnostic.Default:
-				return "Default";
-			case ReportDiagnostic.Error:
-				return "Error";
-			case ReportDiagnostic.Warn:
-				return "Warning";
-			case ReportDiagnostic.Info:
-				return "Info";
-			case ReportDiagnostic.Hidden:
-				return "Hidden";
-			case ReportDiagnostic.Suppress:
-				return "None";
-			default:
-				throw new InvalidOperationException("This program location is thought to be unreachable.");
-			}
-		}
+    static string ConvertReportDiagnosticToAction (ReportDiagnostic value)
+    {
+      switch (value)
+      {
+      case ReportDiagnostic.Default:
+        return "Default";
+      case ReportDiagnostic.Error:
+        return "Error";
+      case ReportDiagnostic.Warn:
+        return "Warning";
+      case ReportDiagnostic.Info:
+        return "Info";
+      case ReportDiagnostic.Hidden:
+        return "Hidden";
+      case ReportDiagnostic.Suppress:
+        return "None";
+      default:
+        throw new InvalidOperationException("This program location is thought to be unreachable.");
+      }
+    }
 
-		static ReportDiagnostic ConvertDiagnostic (DiagnosticSeverity severity)
-		{
-			switch (severity) {
-			case DiagnosticSeverity.Hidden:
-				return ReportDiagnostic.Hidden;
-			case DiagnosticSeverity.Info:
-				return ReportDiagnostic.Info;
-			case DiagnosticSeverity.Warning:
-				return ReportDiagnostic.Warn;
-			case DiagnosticSeverity.Error:
-				return ReportDiagnostic.Error;
-			}
-			return ReportDiagnostic.Default;
-		}
+    static ReportDiagnostic ConvertDiagnostic (DiagnosticSeverity severity)
+    {
+      switch (severity) {
+      case DiagnosticSeverity.Hidden:
+        return ReportDiagnostic.Hidden;
+      case DiagnosticSeverity.Info:
+        return ReportDiagnostic.Info;
+      case DiagnosticSeverity.Warning:
+        return ReportDiagnostic.Warn;
+      case DiagnosticSeverity.Error:
+        return ReportDiagnostic.Error;
+      }
+      return ReportDiagnostic.Default;
+    }
 
-		public RuleSet GetGlobalRuleSet ()
-		{
-			return QueryGlobalRuleset (retryOnError: true);
+    public RuleSet GetGlobalRuleSet ()
+    {
+      return QueryGlobalRuleset (retryOnError: true);
 
-			RuleSet QueryGlobalRuleset (bool retryOnError)
-			{
-				try {
-					var fileTime = File.GetLastWriteTimeUtc (GlobalRulesetFileName);
-					if (globalRuleSet == null || fileTime != globalRuleSetWriteTimeUtc) {
-						globalRuleSetWriteTimeUtc = fileTime;
-						globalRuleSet = RuleSet.LoadEffectiveRuleSetFromFile (GlobalRulesetFileName);
-					}
-					return globalRuleSet;
-				} catch (Exception e) {
-					LoggingService.LogError ("Error while loading global rule set.", e);
-					globalRuleSetWriteTimeUtc = DateTime.MinValue;
+      RuleSet QueryGlobalRuleset (bool retryOnError)
+      {
+        try {
+          var fileTime = File.GetLastWriteTimeUtc (GlobalRulesetFileName);
+          if (globalRuleSet == null || fileTime != globalRuleSetWriteTimeUtc) {
+            globalRuleSetWriteTimeUtc = fileTime;
+            globalRuleSet = RuleSet.LoadEffectiveRuleSetFromFile (GlobalRulesetFileName);
+          }
+          return globalRuleSet;
+        } catch (Exception e) {
+          LoggingService.LogError ("Error while loading global rule set.", e);
+          globalRuleSetWriteTimeUtc = DateTime.MinValue;
 
-					// If the initial query fails
-					if (retryOnError) {
-						// rename the current ruleset to a backup on
-						if (File.Exists (GlobalRulesetFileName)) {
-							File.Copy (GlobalRulesetFileName, GlobalRulesetFileName + ".backup", true);
-						}
+          // If the initial query fails
+          if (retryOnError) {
+            // rename the current ruleset to a backup on
+            if (File.Exists (GlobalRulesetFileName)) {
+              File.Copy (GlobalRulesetFileName, GlobalRulesetFileName + ".backup", true);
+            }
 
-						// create one with the default values
-						EnsureGlobalRulesetExists (overwrite: true);
+            // create one with the default values
+            EnsureGlobalRulesetExists (overwrite: true);
 
-						// try again without retrying on error
-						return QueryGlobalRuleset (retryOnError: false);
-					}
-					return null;
-				}
-			}
-		}
-	}
+            // try again without retrying on error
+            return QueryGlobalRuleset (retryOnError: false);
+          }
+          return null;
+        }
+      }
+    }
+  }
 }

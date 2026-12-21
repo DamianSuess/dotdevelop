@@ -36,615 +36,615 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	public class SearchEntry : EventBox
-	{
-		Alignment alignment;
-		Alignment entryAlignment;
-		private HBox box;
-		private Entry entry;
-		private HoverImageButton filter_button;
-		private HoverImageButton clear_button;
-
-		private Menu menu;
-		private int active_filter_id = -1;
-
-		private uint changed_timeout_id = 0;
-
-		private string empty_message;
-		private bool ready = false;
-
-		private event EventHandler filter_changed;
-		private event EventHandler entry_changed;
-		EventHandler activated_event;
-		bool roundedShape;
-		bool hasFrame = true;
-
-		public event EventHandler Changed {
-			add { entry_changed += value; }
-			remove { entry_changed -= value; }
-		}
-
-		public event EventHandler Activated {
-			add { activated_event += value; }
-			remove { activated_event -= value; }
-		}
-
-		public event EventHandler FilterChanged {
-			add { filter_changed += value; }
-			remove { filter_changed -= value; }
-		}
-
-		bool forceFilterButtonVisible = true;
-		public bool ForceFilterButtonVisible {
-			get {
-				return forceFilterButtonVisible;
-			}
-			set {
-				forceFilterButtonVisible = value;
-				ShowHideButtons ();
-			}
-		}
-
-		public Menu Menu {
-			get {
-				if (menu != null)
-					return menu;
-				return menu = new Menu ();
-			}
-			set {
-				if (menu != null) {
-					menu.Deactivated -= OnMenuDeactivated;
-					menu.Destroy ();
-				}
-				menu = value;
-				if (value != null) {
-					menu.Deactivated += OnMenuDeactivated;
-				}
-			}
-		}
-
-		public Entry Entry {
-			get { return this.entry; }
-		}
-
-		public bool HasFrame {
-			get { return hasFrame; }
-			set { hasFrame = value; QueueDraw (); }
-		}
-
-		public bool RoundedShape {
-			get { return roundedShape; }
-			set {
-				if (!Platform.IsMac)
-					return;
-
-				roundedShape = value;
-				if (value)
-					entry.Name = "search-entry";
-				else
-					entry.Name = "";
-				ShowHideButtons ();
-				QueueDraw ();
-			}
-		}
-
-		public SearchEntry ()
-		{
-			AppPaintable = true;
-
-			BuildWidget ();
-
-			NoShowAll = true;
-			GtkWorkarounds.SetTransparentBgHint (this, true);
-
-			Accessible.SetShouldIgnore (true);
-		}
-
-		public Xwt.Drawing.Image FilterButtonPixbuf {
-			get {
-				return filter_button.Pixbuf;
-			}
-			set {
-				filter_button.Pixbuf = value;
-			}
-		}
-
-		private void BuildWidget ()
-		{
-			alignment = new Alignment (0.5f, 0.5f, 1f, 0f);
-			alignment.Accessible.SetShouldIgnore (true);
-			alignment.SetPadding (0, 0, 3, 3);
-			VisibleWindow = false;
-
-			box = new HBox ();
-			box.Accessible.SetShouldIgnore (true);
-			entry = new Gtk.Entry { HasFrame = false, WidthChars = 1 };
-			entry.StyleContext.AddClass ("md-search-input");
-			entry.UseNativeContextMenus ();
-			entry.Accessible.SetSubRole ("AXSearchField");
-			entry.Accessible.SetLabel (GettextCatalog.GetString ("Search"));
-
-			filter_button = new HoverImageButton (IconSize.Menu, "md-searchbox-search");
-			filter_button.Accessible.SetRole (AtkCocoa.Roles.AXMenuButton);
-			filter_button.Accessible.SetLabel (GettextCatalog.GetString ("Search filter menu"));
-			filter_button.Accessible.Description = GettextCatalog.GetString ("Change the search filters");
-
-			// This will be set to false if an event handler is attached to RequestMenu
-			filter_button.Accessible.SetShouldIgnore (true);
-
-			clear_button = new HoverImageButton (IconSize.Menu, "md-searchbox-clear");
-			clear_button.Accessible.SetLabel (GettextCatalog.GetString ("Clear"));
-			clear_button.Accessible.Description = GettextCatalog.GetString ("Clear the search entry");
-
-			entryAlignment = new Gtk.Alignment (0.5f, 0.5f, 1f, 1f);
-			entryAlignment.Accessible.SetShouldIgnore (true);
-			box.BorderWidth = 3;
-			entryAlignment.Add (entry);
-			box.PackStart (filter_button, false, false, 0);
-			box.PackStart (entryAlignment, true, true, 0);
-			box.PackStart (clear_button, false, false, 0);
-			alignment.Add (box);
-			Add (alignment);
-			alignment.ShowAll ();
-
-			entry.StyleSet += OnInnerEntryStyleSet;
-			entry.StateChanged += OnInnerEntryStateChanged;
-			entry.FocusInEvent += OnInnerEntryFocusEvent;
-			entry.FocusOutEvent += OnInnerEntryFocusEvent;
-			entry.Changed += OnInnerEntryChanged;
-			entry.Activated += delegate {
-				NotifyActivated ();
-			};
-
-			filter_button.CanFocus = false;
-			clear_button.CanFocus = false;
-
-			filter_button.ButtonReleaseEvent += OnButtonReleaseEvent;
-			clear_button.ButtonReleaseEvent += OnButtonReleaseEvent;
-			clear_button.Clicked += OnClearButtonClicked;
-
-			ShowHideButtons ();
-		}
-
-		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
-		{
-			if (HeightRequest != -1 && box.HeightRequest != HeightRequest)
-				box.HeightRequest = HeightRequest;
-			if (box.HeightRequest != -1 && HeightRequest == -1)
-				box.HeightRequest = -1;
-			base.OnGetPreferredHeight (out min_height, out natural_height);
-		}
-
-		Gtk.EventBox statusLabelEventBox;
-		public Gtk.EventBox AddLabelWidget (Gtk.Label label)
-		{
-			box.Remove (clear_button);
-			statusLabelEventBox = new Gtk.EventBox ();
-			statusLabelEventBox.Child = label;
-			box.PackStart (statusLabelEventBox, false, false, 0);
-			box.PackStart (clear_button, false, false, 0);
-			UpdateStyle ();
-			box.ShowAll ();
-			return statusLabelEventBox;
-		}
-
-		void NotifyActivated ()
-		{
-			if (activated_event != null)
-				activated_event (this, EventArgs.Empty);
-		}
-
-		public void PopupFilterMenu ()
-		{
-			ShowMenu (0);
-		}
-
-		void ShowMenu (uint time)
-		{
-			OnRequestMenu (EventArgs.Empty);
-			if (MenuHasChildren ()) {
-				Menu.Popup (null, null, OnPositionMenu, 0, time);
-				Menu.ShowAll ();
-			}
-		}
-
-		bool MenuHasChildren ()
-		{
-			return menu != null && Menu.Children.Length > 0;
-		}
-
-		private void ShowHideButtons ()
-		{
-			clear_button.Visible = entry.Text.Length > 0;
-			entryAlignment.RightPadding = (uint) (!clear_button.Visible && roundedShape ? 6 : 0);
-
-			filter_button.Visible = ForceFilterButtonVisible || MenuHasChildren ();
-			entryAlignment.LeftPadding = (uint) (!filter_button.Visible && roundedShape ? 6 : 0);
-		}
-
-		private void OnPositionMenu (Menu menu, out int x, out int y, out bool push_in)
-		{
-			int origin_x, origin_y, tmp;
-
-			filter_button.GdkWindow.GetOrigin (out origin_x, out tmp);
-			GdkWindow.GetOrigin (out tmp, out origin_y);
-
-			x = origin_x + filter_button.Allocation.X;
-			y = origin_y + Allocation.Y + SizeRequest ().Height;
-			push_in = true;
-		}
-
-		private void OnMenuDeactivated (object o, EventArgs args)
-		{
-			filter_button.QueueDraw ();
-		}
-
-		private bool toggling = false;
-		public bool IsCheckMenu { get; set; }
-		private void OnMenuItemToggled (object o, EventArgs args)
-		{
-			if (IsCheckMenu || toggling || !(o is FilterMenuItem)) {
-				return;
-			}
-
-			toggling = true;
-			FilterMenuItem item = (FilterMenuItem)o;
-
-			foreach (MenuItem child_item in Menu) {
-				if (!(child_item is FilterMenuItem)) {
-					continue;
-				}
-
-				FilterMenuItem filter_child = (FilterMenuItem)child_item;
-				if (filter_child != item) {
-					filter_child.Active = false;
-				}
-			}
-
-			item.Active = true;
-			ActiveFilterID = item.ID;
-			toggling = false;
-		}
-
-		private void OnInnerEntryChanged (object o, EventArgs args)
-		{
-			ShowHideButtons ();
-
-			if (changed_timeout_id > 0) {
-				GLib.Source.Remove (changed_timeout_id);
-				changed_timeout_id = 0;
-			}
-
-			if (Ready)
-				changed_timeout_id = GLib.Timeout.Add (25, OnChangedTimeout);
-		}
-
-		private bool OnChangedTimeout ()
-		{
-			changed_timeout_id = 0;
-			OnChanged ();
-			return false;
-		}
-
-		private void UpdateStyle ()
-		{
-			Gdk.Color color = entry.Style.Base (entry.State);
-			filter_button.ModifyBg (entry.State, color);
-			clear_button.ModifyBg (entry.State, color);
-			if (statusLabelEventBox != null)
-				statusLabelEventBox.ModifyBg (entry.State, color);
-
-		}
-
-		private void OnInnerEntryStyleSet (object o, StyleSetArgs args)
-		{
-			UpdateStyle ();
-		}
-
-		private void OnInnerEntryStateChanged (object o, EventArgs args)
-		{
-			UpdateStyle ();
-		}
-
-		private void OnInnerEntryFocusEvent (object o, EventArgs args)
-		{
-			QueueDraw ();
-		}
-
-		private void OnButtonReleaseEvent (object o, ButtonReleaseEventArgs args)
-		{
-			if (args.Event.Button != 1) {
-				return;
-			}
-
-			entry.HasFocus = true;
-
-			if (o == filter_button) {
-				ShowMenu (args.Event.Time);
-			}
-		}
-
-		protected virtual void OnRequestMenu (EventArgs e)
-		{
-			requestMenu?.Invoke (this, e);
-		}
-
-		event EventHandler requestMenu;
-		object requestMenuLock = new object ();
-		public event EventHandler RequestMenu {
-			add {
-				lock (requestMenuLock) {
-					requestMenu += value;
-					filter_button.Accessible.SetShouldIgnore (false);
-				}
-			}
-
-			remove {
-				lock (requestMenuLock) {
-					requestMenu -= value;
-					if (requestMenu == null) {
-						filter_button.Accessible.SetShouldIgnore (true);
-					}
-				}
-			}
-		}
-
-		public void GrabFocusEntry ()
-		{
-			this.entry.GrabFocus ();
-		}
-		private void OnClearButtonClicked (object o, EventArgs args)
-		{
-			active_filter_id = 0;
-			entry.Text = String.Empty;
-			NotifyActivated ();
-		}
-
-		protected override void OnDestroyed ()
-		{
-			if (menu != null) {
-				menu.Deactivated -= OnMenuDeactivated;
-				menu.Destroy ();
-				menu = null;
-			}
-			base.OnDestroyed ();
-		}
-
-		protected override bool OnKeyPressEvent (Gdk.EventKey evnt)
-		{
-			if (evnt.Key == Gdk.Key.Escape) {
-				active_filter_id = 0;
-				entry.Text = String.Empty;
-				NotifyActivated ();
-				return true;
-			}
-			return base.OnKeyPressEvent (evnt);
-		}
-
-		protected override bool OnDrawn (Cairo.Context context)
-		{
-			// The filter and clear buttons share the entry's frame.
-			double inset = Platform.IsWindows ? 2 : 0;
-			bool dockSearch = Platform.IsWindows && StyleContext.HasClass ("md-dock-search");
-			double verticalInset = dockSearch ? 1 : inset;
-			double top = box.Allocation.Y - Allocation.Y - box.BorderWidth + verticalInset;
-			double width = AllocatedWidth - 2 * inset;
-			double height = box.AllocatedHeight + 2 * box.BorderWidth - 2 * verticalInset;
-			context.Save ();
-			if (dockSearch)
-				context.Rectangle (inset + 0.5, top + 0.5, width - 1, height - 1);
-			else if (roundedShape)
-				RoundBorder (context, inset + 0.5, top + 0.5, width - 1, height - 1);
-			else
-				context.RoundedRectangle (inset + 0.5, top + 0.5, width - 1, height - 1, 3);
-			context.SetSourceColor (Styles.BaseBackgroundColor.ToCairoColor ());
-			context.FillPreserve ();
-			if (hasFrame) {
-				var border = entry.HasFocus ? "md_focus" : "md_search_border";
-				if (StyleContext.LookupColor (border, out var color))
-					Gdk.CairoHelper.SetSourceRgba (context, color);
-				else
-					context.SetSourceColor (Styles.FrameBoxBorderColor.ToCairoColor ());
-				context.LineWidth = 1;
-				context.Stroke ();
-			} else {
-				context.NewPath ();
-			}
-			context.Restore ();
-			return base.OnDrawn (context);
-		}
-
-		static void RoundBorder (Cairo.Context ctx, double x, double y, double w, double h)
-		{
-			double r = h / 2;
-			ctx.Arc (x + r, y + r, r, Math.PI / 2, Math.PI + Math.PI / 2);
-			ctx.LineTo (x + w - r, y);
-
-			ctx.Arc (x + w - r, y + r, r, Math.PI + Math.PI / 2, Math.PI + Math.PI + Math.PI / 2);
-
-			ctx.LineTo (x + r, y + h);
-
-			ctx.ClosePath ();
-		}
-
-		protected override void OnShown ()
-		{
-			base.OnShown ();
-			ShowHideButtons ();
-		}
-
-		protected virtual void OnChanged ()
-		{
-			if (!Ready) {
-				return;
-			}
-
-			EventHandler handler = entry_changed;
-			if (handler != null) {
-				handler (this, EventArgs.Empty);
-			}
-		}
-
-		protected virtual void OnFilterChanged ()
-		{
-			EventHandler handler = filter_changed;
-			if (handler != null) {
-				handler (this, EventArgs.Empty);
-			}
-
-			if (IsQueryAvailable) {
-				OnInnerEntryChanged (this, EventArgs.Empty);
-			}
-		}
-
-		public CheckMenuItem AddFilterOption (int id, string label)
-		{
-			if (id < 0) {
-				throw new ArgumentException ("id", "must be >= 0");
-			}
-
-			FilterMenuItem item = new FilterMenuItem (id, label);
-
-			item.Toggled += OnMenuItemToggled;
-			Menu.Append (item);
-
-			if (ActiveFilterID < 0) {
-				item.Toggle ();
-			}
-
-			filter_button.Visible = true;
-			return item;
-		}
-
-		public MenuItem AddMenuItem (string label)
-		{
-			var item = new MenuItem (label);
-			Menu.Append (item);
-			return item;
-		}
-
-		public void AddFilterSeparator ()
-		{
-			Menu.Append (new SeparatorMenuItem ());
-		}
-
-		public void RemoveFilterOption (int id)
-		{
-			FilterMenuItem item = FindFilterMenuItem (id);
-			if (item != null) {
-				Menu.Remove (item);
-			}
-		}
-
-		public void ActivateFilter (int id)
-		{
-			FilterMenuItem item = FindFilterMenuItem (id);
-			if (item != null) {
-				item.Toggle ();
-			}
-		}
-
-		private FilterMenuItem FindFilterMenuItem (int id)
-		{
-			foreach (MenuItem item in Menu) {
-				if (item is FilterMenuItem && ((FilterMenuItem)item).ID == id) {
-					return (FilterMenuItem)item;
-				}
-			}
-
-			return null;
-		}
-
-		public string GetLabelForFilterID (int id)
-		{
-			FilterMenuItem item = FindFilterMenuItem (id);
-			if (item == null) {
-				return null;
-			}
-
-			return item.Label;
-		}
-
-		public void CancelSearch ()
-		{
-			entry.Text = String.Empty;
-			ActivateFilter (0);
-		}
-
-		public int ActiveFilterID {
-			get { return active_filter_id; }
-			set {
-				if (value == active_filter_id) {
-					return;
-				}
-
-				active_filter_id = value;
-				OnFilterChanged ();
-			}
-		}
-
-		public string EmptyMessage {
-			get { return entry.Sensitive ? empty_message : String.Empty; }
-			set {
-				empty_message = value;
-				entry.PlaceholderText = value;
-			}
-		}
-
-		public string Query {
-			get { return entry.Text.Trim (); }
-			set { entry.Text = value.Trim (); }
-		}
-
-		public bool IsQueryAvailable {
-			get { return Query != null && Query != String.Empty; }
-		}
-
-		public bool Ready {
-			get { return ready; }
-			set { ready = value; }
-		}
-
-		public new bool HasFocus {
-			get { return entry.HasFocus; }
-			set { entry.HasFocus = true; }
-		}
-
-
-		public Entry InnerEntry {
-			get { return entry; }
-		}
-
-		protected override void OnStateChanged (Gtk.StateType previous_state)
-		{
-			base.OnStateChanged (previous_state);
-
-			entry.Sensitive = State != StateType.Insensitive;
-			filter_button.Sensitive = State != StateType.Insensitive;
-			clear_button.Sensitive = State != StateType.Insensitive;
-		}
-
-		private class FilterMenuItem : CheckMenuItem
-		{
-			private int id;
-			private string label;
-
-			public FilterMenuItem (int id, string label) : base(label)
-			{
-				this.id = id;
-				this.label = label;
-				DrawAsRadio = true;
-			}
-
-			public int ID {
-				get { return id; }
-			}
-
-			public string Label {
-				get { return label; }
-			}
-			/*
+  [System.ComponentModel.ToolboxItem(true)]
+  public class SearchEntry : EventBox
+  {
+    Alignment alignment;
+    Alignment entryAlignment;
+    private HBox box;
+    private Entry entry;
+    private HoverImageButton filter_button;
+    private HoverImageButton clear_button;
+
+    private Menu menu;
+    private int active_filter_id = -1;
+
+    private uint changed_timeout_id = 0;
+
+    private string empty_message;
+    private bool ready = false;
+
+    private event EventHandler filter_changed;
+    private event EventHandler entry_changed;
+    EventHandler activated_event;
+    bool roundedShape;
+    bool hasFrame = true;
+
+    public event EventHandler Changed {
+      add { entry_changed += value; }
+      remove { entry_changed -= value; }
+    }
+
+    public event EventHandler Activated {
+      add { activated_event += value; }
+      remove { activated_event -= value; }
+    }
+
+    public event EventHandler FilterChanged {
+      add { filter_changed += value; }
+      remove { filter_changed -= value; }
+    }
+
+    bool forceFilterButtonVisible = true;
+    public bool ForceFilterButtonVisible {
+      get {
+        return forceFilterButtonVisible;
+      }
+      set {
+        forceFilterButtonVisible = value;
+        ShowHideButtons ();
+      }
+    }
+
+    public Menu Menu {
+      get {
+        if (menu != null)
+          return menu;
+        return menu = new Menu ();
+      }
+      set {
+        if (menu != null) {
+          menu.Deactivated -= OnMenuDeactivated;
+          menu.Destroy ();
+        }
+        menu = value;
+        if (value != null) {
+          menu.Deactivated += OnMenuDeactivated;
+        }
+      }
+    }
+
+    public Entry Entry {
+      get { return this.entry; }
+    }
+
+    public bool HasFrame {
+      get { return hasFrame; }
+      set { hasFrame = value; QueueDraw (); }
+    }
+
+    public bool RoundedShape {
+      get { return roundedShape; }
+      set {
+        if (!Platform.IsMac)
+          return;
+
+        roundedShape = value;
+        if (value)
+          entry.Name = "search-entry";
+        else
+          entry.Name = "";
+        ShowHideButtons ();
+        QueueDraw ();
+      }
+    }
+
+    public SearchEntry ()
+    {
+      AppPaintable = true;
+
+      BuildWidget ();
+
+      NoShowAll = true;
+      GtkWorkarounds.SetTransparentBgHint (this, true);
+
+      Accessible.SetShouldIgnore (true);
+    }
+
+    public Xwt.Drawing.Image FilterButtonPixbuf {
+      get {
+        return filter_button.Pixbuf;
+      }
+      set {
+        filter_button.Pixbuf = value;
+      }
+    }
+
+    private void BuildWidget ()
+    {
+      alignment = new Alignment (0.5f, 0.5f, 1f, 0f);
+      alignment.Accessible.SetShouldIgnore (true);
+      alignment.SetPadding (0, 0, 3, 3);
+      VisibleWindow = false;
+
+      box = new HBox ();
+      box.Accessible.SetShouldIgnore (true);
+      entry = new Gtk.Entry { HasFrame = false, WidthChars = 1 };
+      entry.StyleContext.AddClass ("md-search-input");
+      entry.UseNativeContextMenus ();
+      entry.Accessible.SetSubRole ("AXSearchField");
+      entry.Accessible.SetLabel (GettextCatalog.GetString ("Search"));
+
+      filter_button = new HoverImageButton (IconSize.Menu, "md-searchbox-search");
+      filter_button.Accessible.SetRole (AtkCocoa.Roles.AXMenuButton);
+      filter_button.Accessible.SetLabel (GettextCatalog.GetString ("Search filter menu"));
+      filter_button.Accessible.Description = GettextCatalog.GetString ("Change the search filters");
+
+      // This will be set to false if an event handler is attached to RequestMenu
+      filter_button.Accessible.SetShouldIgnore (true);
+
+      clear_button = new HoverImageButton (IconSize.Menu, "md-searchbox-clear");
+      clear_button.Accessible.SetLabel (GettextCatalog.GetString ("Clear"));
+      clear_button.Accessible.Description = GettextCatalog.GetString ("Clear the search entry");
+
+      entryAlignment = new Gtk.Alignment (0.5f, 0.5f, 1f, 1f);
+      entryAlignment.Accessible.SetShouldIgnore (true);
+      box.BorderWidth = 3;
+      entryAlignment.Add (entry);
+      box.PackStart (filter_button, false, false, 0);
+      box.PackStart (entryAlignment, true, true, 0);
+      box.PackStart (clear_button, false, false, 0);
+      alignment.Add (box);
+      Add (alignment);
+      alignment.ShowAll ();
+
+      entry.StyleSet += OnInnerEntryStyleSet;
+      entry.StateChanged += OnInnerEntryStateChanged;
+      entry.FocusInEvent += OnInnerEntryFocusEvent;
+      entry.FocusOutEvent += OnInnerEntryFocusEvent;
+      entry.Changed += OnInnerEntryChanged;
+      entry.Activated += delegate {
+        NotifyActivated ();
+      };
+
+      filter_button.CanFocus = false;
+      clear_button.CanFocus = false;
+
+      filter_button.ButtonReleaseEvent += OnButtonReleaseEvent;
+      clear_button.ButtonReleaseEvent += OnButtonReleaseEvent;
+      clear_button.Clicked += OnClearButtonClicked;
+
+      ShowHideButtons ();
+    }
+
+    protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+    {
+      if (HeightRequest != -1 && box.HeightRequest != HeightRequest)
+        box.HeightRequest = HeightRequest;
+      if (box.HeightRequest != -1 && HeightRequest == -1)
+        box.HeightRequest = -1;
+      base.OnGetPreferredHeight (out min_height, out natural_height);
+    }
+
+    Gtk.EventBox statusLabelEventBox;
+    public Gtk.EventBox AddLabelWidget (Gtk.Label label)
+    {
+      box.Remove (clear_button);
+      statusLabelEventBox = new Gtk.EventBox ();
+      statusLabelEventBox.Child = label;
+      box.PackStart (statusLabelEventBox, false, false, 0);
+      box.PackStart (clear_button, false, false, 0);
+      UpdateStyle ();
+      box.ShowAll ();
+      return statusLabelEventBox;
+    }
+
+    void NotifyActivated ()
+    {
+      if (activated_event != null)
+        activated_event (this, EventArgs.Empty);
+    }
+
+    public void PopupFilterMenu ()
+    {
+      ShowMenu (0);
+    }
+
+    void ShowMenu (uint time)
+    {
+      OnRequestMenu (EventArgs.Empty);
+      if (MenuHasChildren ()) {
+        Menu.Popup (null, null, OnPositionMenu, 0, time);
+        Menu.ShowAll ();
+      }
+    }
+
+    bool MenuHasChildren ()
+    {
+      return menu != null && Menu.Children.Length > 0;
+    }
+
+    private void ShowHideButtons ()
+    {
+      clear_button.Visible = entry.Text.Length > 0;
+      entryAlignment.RightPadding = (uint) (!clear_button.Visible && roundedShape ? 6 : 0);
+
+      filter_button.Visible = ForceFilterButtonVisible || MenuHasChildren ();
+      entryAlignment.LeftPadding = (uint) (!filter_button.Visible && roundedShape ? 6 : 0);
+    }
+
+    private void OnPositionMenu (Menu menu, out int x, out int y, out bool push_in)
+    {
+      int origin_x, origin_y, tmp;
+
+      filter_button.GdkWindow.GetOrigin (out origin_x, out tmp);
+      GdkWindow.GetOrigin (out tmp, out origin_y);
+
+      x = origin_x + filter_button.Allocation.X;
+      y = origin_y + Allocation.Y + SizeRequest ().Height;
+      push_in = true;
+    }
+
+    private void OnMenuDeactivated (object o, EventArgs args)
+    {
+      filter_button.QueueDraw ();
+    }
+
+    private bool toggling = false;
+    public bool IsCheckMenu { get; set; }
+    private void OnMenuItemToggled (object o, EventArgs args)
+    {
+      if (IsCheckMenu || toggling || !(o is FilterMenuItem)) {
+        return;
+      }
+
+      toggling = true;
+      FilterMenuItem item = (FilterMenuItem)o;
+
+      foreach (MenuItem child_item in Menu) {
+        if (!(child_item is FilterMenuItem)) {
+          continue;
+        }
+
+        FilterMenuItem filter_child = (FilterMenuItem)child_item;
+        if (filter_child != item) {
+          filter_child.Active = false;
+        }
+      }
+
+      item.Active = true;
+      ActiveFilterID = item.ID;
+      toggling = false;
+    }
+
+    private void OnInnerEntryChanged (object o, EventArgs args)
+    {
+      ShowHideButtons ();
+
+      if (changed_timeout_id > 0) {
+        GLib.Source.Remove (changed_timeout_id);
+        changed_timeout_id = 0;
+      }
+
+      if (Ready)
+        changed_timeout_id = GLib.Timeout.Add (25, OnChangedTimeout);
+    }
+
+    private bool OnChangedTimeout ()
+    {
+      changed_timeout_id = 0;
+      OnChanged ();
+      return false;
+    }
+
+    private void UpdateStyle ()
+    {
+      Gdk.Color color = entry.Style.Base (entry.State);
+      filter_button.ModifyBg (entry.State, color);
+      clear_button.ModifyBg (entry.State, color);
+      if (statusLabelEventBox != null)
+        statusLabelEventBox.ModifyBg (entry.State, color);
+
+    }
+
+    private void OnInnerEntryStyleSet (object o, StyleSetArgs args)
+    {
+      UpdateStyle ();
+    }
+
+    private void OnInnerEntryStateChanged (object o, EventArgs args)
+    {
+      UpdateStyle ();
+    }
+
+    private void OnInnerEntryFocusEvent (object o, EventArgs args)
+    {
+      QueueDraw ();
+    }
+
+    private void OnButtonReleaseEvent (object o, ButtonReleaseEventArgs args)
+    {
+      if (args.Event.Button != 1) {
+        return;
+      }
+
+      entry.HasFocus = true;
+
+      if (o == filter_button) {
+        ShowMenu (args.Event.Time);
+      }
+    }
+
+    protected virtual void OnRequestMenu (EventArgs e)
+    {
+      requestMenu?.Invoke (this, e);
+    }
+
+    event EventHandler requestMenu;
+    object requestMenuLock = new object ();
+    public event EventHandler RequestMenu {
+      add {
+        lock (requestMenuLock) {
+          requestMenu += value;
+          filter_button.Accessible.SetShouldIgnore (false);
+        }
+      }
+
+      remove {
+        lock (requestMenuLock) {
+          requestMenu -= value;
+          if (requestMenu == null) {
+            filter_button.Accessible.SetShouldIgnore (true);
+          }
+        }
+      }
+    }
+
+    public void GrabFocusEntry ()
+    {
+      this.entry.GrabFocus ();
+    }
+    private void OnClearButtonClicked (object o, EventArgs args)
+    {
+      active_filter_id = 0;
+      entry.Text = String.Empty;
+      NotifyActivated ();
+    }
+
+    protected override void OnDestroyed ()
+    {
+      if (menu != null) {
+        menu.Deactivated -= OnMenuDeactivated;
+        menu.Destroy ();
+        menu = null;
+      }
+      base.OnDestroyed ();
+    }
+
+    protected override bool OnKeyPressEvent (Gdk.EventKey evnt)
+    {
+      if (evnt.Key == Gdk.Key.Escape) {
+        active_filter_id = 0;
+        entry.Text = String.Empty;
+        NotifyActivated ();
+        return true;
+      }
+      return base.OnKeyPressEvent (evnt);
+    }
+
+    protected override bool OnDrawn (Cairo.Context context)
+    {
+      // The filter and clear buttons share the entry's frame.
+      double inset = Platform.IsWindows ? 2 : 0;
+      bool dockSearch = Platform.IsWindows && StyleContext.HasClass ("md-dock-search");
+      double verticalInset = dockSearch ? 1 : inset;
+      double top = box.Allocation.Y - Allocation.Y - box.BorderWidth + verticalInset;
+      double width = AllocatedWidth - 2 * inset;
+      double height = box.AllocatedHeight + 2 * box.BorderWidth - 2 * verticalInset;
+      context.Save ();
+      if (dockSearch)
+        context.Rectangle (inset + 0.5, top + 0.5, width - 1, height - 1);
+      else if (roundedShape)
+        RoundBorder (context, inset + 0.5, top + 0.5, width - 1, height - 1);
+      else
+        context.RoundedRectangle (inset + 0.5, top + 0.5, width - 1, height - 1, 3);
+      context.SetSourceColor (Styles.BaseBackgroundColor.ToCairoColor ());
+      context.FillPreserve ();
+      if (hasFrame) {
+        var border = entry.HasFocus ? "md_focus" : "md_search_border";
+        if (StyleContext.LookupColor (border, out var color))
+          Gdk.CairoHelper.SetSourceRgba (context, color);
+        else
+          context.SetSourceColor (Styles.FrameBoxBorderColor.ToCairoColor ());
+        context.LineWidth = 1;
+        context.Stroke ();
+      } else {
+        context.NewPath ();
+      }
+      context.Restore ();
+      return base.OnDrawn (context);
+    }
+
+    static void RoundBorder (Cairo.Context ctx, double x, double y, double w, double h)
+    {
+      double r = h / 2;
+      ctx.Arc (x + r, y + r, r, Math.PI / 2, Math.PI + Math.PI / 2);
+      ctx.LineTo (x + w - r, y);
+
+      ctx.Arc (x + w - r, y + r, r, Math.PI + Math.PI / 2, Math.PI + Math.PI + Math.PI / 2);
+
+      ctx.LineTo (x + r, y + h);
+
+      ctx.ClosePath ();
+    }
+
+    protected override void OnShown ()
+    {
+      base.OnShown ();
+      ShowHideButtons ();
+    }
+
+    protected virtual void OnChanged ()
+    {
+      if (!Ready) {
+        return;
+      }
+
+      EventHandler handler = entry_changed;
+      if (handler != null) {
+        handler (this, EventArgs.Empty);
+      }
+    }
+
+    protected virtual void OnFilterChanged ()
+    {
+      EventHandler handler = filter_changed;
+      if (handler != null) {
+        handler (this, EventArgs.Empty);
+      }
+
+      if (IsQueryAvailable) {
+        OnInnerEntryChanged (this, EventArgs.Empty);
+      }
+    }
+
+    public CheckMenuItem AddFilterOption (int id, string label)
+    {
+      if (id < 0) {
+        throw new ArgumentException ("id", "must be >= 0");
+      }
+
+      FilterMenuItem item = new FilterMenuItem (id, label);
+
+      item.Toggled += OnMenuItemToggled;
+      Menu.Append (item);
+
+      if (ActiveFilterID < 0) {
+        item.Toggle ();
+      }
+
+      filter_button.Visible = true;
+      return item;
+    }
+
+    public MenuItem AddMenuItem (string label)
+    {
+      var item = new MenuItem (label);
+      Menu.Append (item);
+      return item;
+    }
+
+    public void AddFilterSeparator ()
+    {
+      Menu.Append (new SeparatorMenuItem ());
+    }
+
+    public void RemoveFilterOption (int id)
+    {
+      FilterMenuItem item = FindFilterMenuItem (id);
+      if (item != null) {
+        Menu.Remove (item);
+      }
+    }
+
+    public void ActivateFilter (int id)
+    {
+      FilterMenuItem item = FindFilterMenuItem (id);
+      if (item != null) {
+        item.Toggle ();
+      }
+    }
+
+    private FilterMenuItem FindFilterMenuItem (int id)
+    {
+      foreach (MenuItem item in Menu) {
+        if (item is FilterMenuItem && ((FilterMenuItem)item).ID == id) {
+          return (FilterMenuItem)item;
+        }
+      }
+
+      return null;
+    }
+
+    public string GetLabelForFilterID (int id)
+    {
+      FilterMenuItem item = FindFilterMenuItem (id);
+      if (item == null) {
+        return null;
+      }
+
+      return item.Label;
+    }
+
+    public void CancelSearch ()
+    {
+      entry.Text = String.Empty;
+      ActivateFilter (0);
+    }
+
+    public int ActiveFilterID {
+      get { return active_filter_id; }
+      set {
+        if (value == active_filter_id) {
+          return;
+        }
+
+        active_filter_id = value;
+        OnFilterChanged ();
+      }
+    }
+
+    public string EmptyMessage {
+      get { return entry.Sensitive ? empty_message : String.Empty; }
+      set {
+        empty_message = value;
+        entry.PlaceholderText = value;
+      }
+    }
+
+    public string Query {
+      get { return entry.Text.Trim (); }
+      set { entry.Text = value.Trim (); }
+    }
+
+    public bool IsQueryAvailable {
+      get { return Query != null && Query != String.Empty; }
+    }
+
+    public bool Ready {
+      get { return ready; }
+      set { ready = value; }
+    }
+
+    public new bool HasFocus {
+      get { return entry.HasFocus; }
+      set { entry.HasFocus = true; }
+    }
+
+
+    public Entry InnerEntry {
+      get { return entry; }
+    }
+
+    protected override void OnStateChanged (Gtk.StateType previous_state)
+    {
+      base.OnStateChanged (previous_state);
+
+      entry.Sensitive = State != StateType.Insensitive;
+      filter_button.Sensitive = State != StateType.Insensitive;
+      clear_button.Sensitive = State != StateType.Insensitive;
+    }
+
+    private class FilterMenuItem : CheckMenuItem
+    {
+      private int id;
+      private string label;
+
+      public FilterMenuItem (int id, string label) : base(label)
+      {
+        this.id = id;
+        this.label = label;
+        DrawAsRadio = true;
+      }
+
+      public int ID {
+        get { return id; }
+      }
+
+      public string Label {
+        get { return label; }
+      }
+      /*
             // FIXME: Remove when restored to CheckMenuItem
             private bool active;
             public bool Active {
@@ -652,22 +652,22 @@ namespace MonoDevelop.Components
                 set { active = value; }
             }*/
 
-			public new event EventHandler Toggled;
-			protected override void OnActivated ()
-			{
-				base.OnActivated ();
-				if (Toggled != null) {
-					Toggled (this, EventArgs.Empty);
-				}
-			}
+      public new event EventHandler Toggled;
+      protected override void OnActivated ()
+      {
+        base.OnActivated ();
+        if (Toggled != null) {
+          Toggled (this, EventArgs.Empty);
+        }
+      }
 
-		}
+    }
 
-		public void SetEntryAccessibilityAttributes (string name, string label, string help)
-		{
-			entry.SetCommonAccessibilityAttributes (name, label, help);
-		}
+    public void SetEntryAccessibilityAttributes (string name, string label, string help)
+    {
+      entry.SetCommonAccessibilityAttributes (name, label, help);
+    }
 
-		public Atk.Object EntryAccessible => entry.Accessible;
-	}
+    public Atk.Object EntryAccessible => entry.Accessible;
+  }
 }

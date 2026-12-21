@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace MacPlatform.Tests
 {
-	[TestFixture]
-	public class CredentialsProviderTests : MonoDevelop.Ide.BaseCredentialsProviderTests
-	{
-		protected override MonoDevelop.Core.IPasswordProvider GetPasswordProvider ()
-		{
-			return new MonoDevelop.MacIntegration.MacKeychainPasswordProvider ();
-		}
-	}
+  [TestFixture]
+  public class CredentialsProviderTests : MonoDevelop.Ide.BaseCredentialsProviderTests
+  {
+    protected override MonoDevelop.Core.IPasswordProvider GetPasswordProvider ()
+    {
+      return new MonoDevelop.MacIntegration.MacKeychainPasswordProvider ();
+    }
+  }
 }
 

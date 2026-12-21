@@ -7,56 +7,56 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class TextInput : VBox
-	{
-		public class TextEditor : Canvas
-		{
-			string text;
+  public class TextInput : VBox
+  {
+    public class TextEditor : Canvas
+    {
+      string text;
 
-			public TextEditor ()
-			{
-				this.TextInput += HandleTextInput;
-				this.ButtonPressed += HandleButtonPressed;
+      public TextEditor ()
+      {
+        this.TextInput += HandleTextInput;
+        this.ButtonPressed += HandleButtonPressed;
 
-				CanGetFocus = true;
-				WidthRequest = 300;
-				HeightRequest = 300;
-			}
+        CanGetFocus = true;
+        WidthRequest = 300;
+        HeightRequest = 300;
+      }
 
-			void HandleButtonPressed (object sender, ButtonEventArgs e)
-			{
-				SetFocus();
-			}
+      void HandleButtonPressed (object sender, ButtonEventArgs e)
+      {
+        SetFocus();
+      }
 
-			void HandleTextInput (object sender, TextInputEventArgs e)
-			{
-				text += e.Text;
-				e.Handled = true;
+      void HandleTextInput (object sender, TextInputEventArgs e)
+      {
+        text += e.Text;
+        e.Handled = true;
 
-				QueueDraw ();
-			}
+        QueueDraw ();
+      }
 
-			protected override void OnDraw (Context ctx, Rectangle dirtyRect)
-			{
-				base.OnDraw (ctx, dirtyRect);
+      protected override void OnDraw (Context ctx, Rectangle dirtyRect)
+      {
+        base.OnDraw (ctx, dirtyRect);
 
-				ctx.Rectangle (0, 0, Size.Width, Size.Height);
-				ctx.SetColor (Colors.LightGray);
-				ctx.Fill ();
+        ctx.Rectangle (0, 0, Size.Width, Size.Height);
+        ctx.SetColor (Colors.LightGray);
+        ctx.Fill ();
 
-				ctx.SetColor (Colors.Black);
-				using (var layout = new TextLayout (this))
-				{
-					layout.Text = text;
-					ctx.DrawTextLayout (layout, new Point (0, 20));
-				}
-			}
-		}
+        ctx.SetColor (Colors.Black);
+        using (var layout = new TextLayout (this))
+        {
+          layout.Text = text;
+          ctx.DrawTextLayout (layout, new Point (0, 20));
+        }
+      }
+    }
 
-		public TextInput ()
-		{
-			PackStart (new Label ("Click the widget below and start typing text"));
-			PackStart (new TextEditor ());
-		}
-	}
+    public TextInput ()
+    {
+      PackStart (new Label ("Click the widget below and start typing text"));
+      PackStart (new TextEditor ());
+    }
+  }
 }

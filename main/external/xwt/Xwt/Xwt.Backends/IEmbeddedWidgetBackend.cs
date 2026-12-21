@@ -27,67 +27,67 @@ using System;
 
 namespace Xwt
 {
-	/// <summary>
-	/// Specifies how a wrapped native wiget fits into the Xwt layout system.
-	/// </summary>
-	public enum NativeWidgetSizing
-	{
-		/// <summary>
-		/// The Widget reports no preferred size. A size must either be explicitly set or assigned by the parent.
-		/// </summary>
-		External,
+  /// <summary>
+  /// Specifies how a wrapped native wiget fits into the Xwt layout system.
+  /// </summary>
+  public enum NativeWidgetSizing
+  {
+    /// <summary>
+    /// The Widget reports no preferred size. A size must either be explicitly set or assigned by the parent.
+    /// </summary>
+    External,
 
-		/// <summary>
-		/// The Widget reports the preferred size determined by the default Widget backend.
-		/// </summary>
-		DefaultPreferredSize
-	}
+    /// <summary>
+    /// The Widget reports the preferred size determined by the default Widget backend.
+    /// </summary>
+    DefaultPreferredSize
+  }
 }
 
 namespace Xwt.Backends
 {
-	public interface IEmbeddedWidgetBackend: IWidgetBackend
-	{
-		void SetContent (object nativeWidget, bool reparent);
-	}
+  public interface IEmbeddedWidgetBackend: IWidgetBackend
+  {
+    void SetContent (object nativeWidget, bool reparent);
+  }
 
-	[BackendType (typeof(IEmbeddedWidgetBackend))]
-	internal class EmbeddedNativeWidget: Widget
-	{
-		bool reparent;
-		object nativeWidget;
-		Widget sourceWidget;
-		NativeWidgetSizing sizing;
+  [BackendType (typeof(IEmbeddedWidgetBackend))]
+  internal class EmbeddedNativeWidget: Widget
+  {
+    bool reparent;
+    object nativeWidget;
+    Widget sourceWidget;
+    NativeWidgetSizing sizing;
 
-		class EmbeddedNativeWidgetBackendHost: WidgetBackendHost<EmbeddedNativeWidget,IEmbeddedWidgetBackend>
-		{
-			protected override void OnBackendCreated ()
-			{
-				Backend.SetContent (Parent.nativeWidget, Parent.reparent);
-				base.OnBackendCreated ();
-			}
-		}
+    class EmbeddedNativeWidgetBackendHost: WidgetBackendHost<EmbeddedNativeWidget,IEmbeddedWidgetBackend>
+    {
+      protected override void OnBackendCreated ()
+      {
+        Backend.SetContent (Parent.nativeWidget, Parent.reparent);
+        base.OnBackendCreated ();
+      }
+    }
 
-		protected override Xwt.Backends.BackendHost CreateBackendHost ()
-		{
-			return new EmbeddedNativeWidgetBackendHost ();
-		}
+    protected override Xwt.Backends.BackendHost CreateBackendHost ()
+    {
+      return new EmbeddedNativeWidgetBackendHost ();
+    }
 
-		public void Initialize (object nativeWidget, Widget sourceWidget, NativeWidgetSizing preferredSizing, bool reparent)
-		{
-			this.nativeWidget = nativeWidget;
-			this.sourceWidget = sourceWidget;
-			this.sizing = preferredSizing;
-			this.reparent = reparent;
-		}
-		
-		protected override Size OnGetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
-		{
-			if (sourceWidget != null)
-				return sourceWidget.Surface.GetPreferredSize (widthConstraint, heightConstraint);
-			else
-				return sizing == NativeWidgetSizing.External ? Size.Zero : base.OnGetPreferredSize (widthConstraint, heightConstraint);
-		}
-	}
+    public void Initialize (object nativeWidget, Widget sourceWidget, NativeWidgetSizing preferredSizing, bool reparent)
+    {
+      this.nativeWidget = nativeWidget;
+      this.sourceWidget = sourceWidget;
+      this.sizing = preferredSizing;
+      this.reparent = reparent;
+    }
+    
+    protected override Size OnGetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
+    {
+      if (sourceWidget != null)
+        return sourceWidget.Surface.GetPreferredSize (widthConstraint, heightConstraint);
+      else
+        return sizing == NativeWidgetSizing.External ? Size.Zero : base.OnGetPreferredSize (widthConstraint, heightConstraint);
+    }
+  }
 }
 

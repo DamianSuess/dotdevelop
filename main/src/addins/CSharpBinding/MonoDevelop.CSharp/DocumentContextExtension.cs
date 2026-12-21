@@ -35,31 +35,31 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CSharp
 {
-	static class DocumentContextExtension
-	{
-		public static async Task<OptionSet> GetOptionsAsync (this DocumentContext ctx, CancellationToken cancellationToken = default (CancellationToken))
-		{
-			if (ctx == null)
-				throw new ArgumentNullException (nameof (ctx));
-			try {
-				if (ctx.AnalysisDocument != null) {
-					var result = await ctx.AnalysisDocument.GetOptionsAsync ().ConfigureAwait (false);
-					if (result != null)
-						return result;
-				}
-				var policies = ctx.Project?.Policies;
-				if (policies == null) {
-					var defaultPolicy = PolicyService.GetDefaultPolicy<CSharpFormattingPolicy> (CSharpFormatter.MimeType);
-					var defaultTextPolicy = PolicyService.GetDefaultPolicy<TextStylePolicy> (CSharpFormatter.MimeType);
-					return defaultPolicy.CreateOptions (defaultTextPolicy);
-				}
-				var policy = policies.Get<CSharpFormattingPolicy> (CSharpFormatter.MimeType);
-				var textpolicy = policies.Get<TextStylePolicy> (CSharpFormatter.MimeType);
-				return policy.CreateOptions (textpolicy);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while getting document options", e);
-				return ctx.GetOptionSet ();
-			}
-		}
-	}
+  static class DocumentContextExtension
+  {
+    public static async Task<OptionSet> GetOptionsAsync (this DocumentContext ctx, CancellationToken cancellationToken = default (CancellationToken))
+    {
+      if (ctx == null)
+        throw new ArgumentNullException (nameof (ctx));
+      try {
+        if (ctx.AnalysisDocument != null) {
+          var result = await ctx.AnalysisDocument.GetOptionsAsync ().ConfigureAwait (false);
+          if (result != null)
+            return result;
+        }
+        var policies = ctx.Project?.Policies;
+        if (policies == null) {
+          var defaultPolicy = PolicyService.GetDefaultPolicy<CSharpFormattingPolicy> (CSharpFormatter.MimeType);
+          var defaultTextPolicy = PolicyService.GetDefaultPolicy<TextStylePolicy> (CSharpFormatter.MimeType);
+          return defaultPolicy.CreateOptions (defaultTextPolicy);
+        }
+        var policy = policies.Get<CSharpFormattingPolicy> (CSharpFormatter.MimeType);
+        var textpolicy = policies.Get<TextStylePolicy> (CSharpFormatter.MimeType);
+        return policy.CreateOptions (textpolicy);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while getting document options", e);
+        return ctx.GetOptionSet ();
+      }
+    }
+  }
 }

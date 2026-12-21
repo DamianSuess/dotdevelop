@@ -30,17 +30,17 @@ using Gtk;
 
 namespace MonoDevelop.Autotools
 {
-	
-	
-	public partial class MakefileSwitchEditor : Gtk.Dialog
-	{
-		
-		public MakefileSwitchEditor (TarballDeployTarget target)
-		{
-			this.Build();
-			MakefileSwitchEditorWidget widg = new MakefileSwitchEditorWidget (target);
-			align.Add (widg);
-			widg.ShowAll ();
-		}
-	}
+  
+  
+  public partial class MakefileSwitchEditor : Gtk.Dialog
+  {
+    
+    public MakefileSwitchEditor (TarballDeployTarget target)
+    {
+      this.Build();
+      MakefileSwitchEditorWidget widg = new MakefileSwitchEditorWidget (target);
+      align.Add (widg);
+      widg.ShowAll ();
+    }
+  }
 }

@@ -30,48 +30,48 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public class XmlCommentState : XmlParserState
-	{
-		const int NOMATCH = 0;
-		const int SINGLE_DASH = 1;
-		const int DOUBLE_DASH = 2;
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				context.Nodes.Push (new XComment (context.LocationMinus ("<!--".Length + 1)));
-			}
-			
-			if (c == '-') {
-				//make sure we know when there are two '-' chars together
-				if (context.StateTag == NOMATCH)
-					context.StateTag = SINGLE_DASH;
-				else
-					context.StateTag = DOUBLE_DASH;
-				
-			} else if (context.StateTag == DOUBLE_DASH) {
-				if (c == '>') {
-					// if the '--' is followed by a '>', the state has ended
-					// so attach a node to the DOM and end the state
-					var comment = (XComment) context.Nodes.Pop ();
-					
-					if (context.BuildTree) {
-						comment.End (context.Location);
-						((XContainer) context.Nodes.Peek ()).AddChildNode (comment);
-					}
-					
-					rollback = string.Empty;
-					return Parent;
-				} else {
-					context.LogWarning ("The string '--' should not appear within comments.");
-					context.StateTag = NOMATCH;
-				}
-			} else {
-				// not any part of a '-->', so make sure matching is reset
-				context.StateTag = NOMATCH;
-			}
-			
-			return null;
-		}
-	}
+  public class XmlCommentState : XmlParserState
+  {
+    const int NOMATCH = 0;
+    const int SINGLE_DASH = 1;
+    const int DOUBLE_DASH = 2;
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        context.Nodes.Push (new XComment (context.LocationMinus ("<!--".Length + 1)));
+      }
+      
+      if (c == '-') {
+        //make sure we know when there are two '-' chars together
+        if (context.StateTag == NOMATCH)
+          context.StateTag = SINGLE_DASH;
+        else
+          context.StateTag = DOUBLE_DASH;
+        
+      } else if (context.StateTag == DOUBLE_DASH) {
+        if (c == '>') {
+          // if the '--' is followed by a '>', the state has ended
+          // so attach a node to the DOM and end the state
+          var comment = (XComment) context.Nodes.Pop ();
+          
+          if (context.BuildTree) {
+            comment.End (context.Location);
+            ((XContainer) context.Nodes.Peek ()).AddChildNode (comment);
+          }
+          
+          rollback = string.Empty;
+          return Parent;
+        } else {
+          context.LogWarning ("The string '--' should not appear within comments.");
+          context.StateTag = NOMATCH;
+        }
+      } else {
+        // not any part of a '-->', so make sure matching is reset
+        context.StateTag = NOMATCH;
+      }
+      
+      return null;
+    }
+  }
 }

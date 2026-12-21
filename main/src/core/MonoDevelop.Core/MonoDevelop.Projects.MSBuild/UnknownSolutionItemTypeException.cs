@@ -44,21 +44,21 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	
-	class UnknownSolutionItemTypeException : InvalidOperationException
-	{
-		public UnknownSolutionItemTypeException ()
-			: base ("Unknown solution item type")
-		{
-		}
-		
-		public UnknownSolutionItemTypeException (string name)
-			: base ("Unknown solution item type: " + name)
-		{
-			this.TypeName = name;
-		}
-		
-		public string TypeName { get; private set; }
-	}
-	
+  
+  class UnknownSolutionItemTypeException : InvalidOperationException
+  {
+    public UnknownSolutionItemTypeException ()
+      : base ("Unknown solution item type")
+    {
+    }
+    
+    public UnknownSolutionItemTypeException (string name)
+      : base ("Unknown solution item type: " + name)
+    {
+      this.TypeName = name;
+    }
+    
+    public string TypeName { get; private set; }
+  }
+  
 }

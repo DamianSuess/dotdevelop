@@ -27,29 +27,29 @@ using Xwt.Drawing;
 
 namespace Xwt.Backends
 {
-	public interface IFontSelectorBackend: IWidgetBackend
-	{
-		/// <summary>
-		/// Gets or sets the selected font.
-		/// </summary>
-		/// <value>The selected font.</value>
-		Font SelectedFont { get; set; }
+  public interface IFontSelectorBackend: IWidgetBackend
+  {
+    /// <summary>
+    /// Gets or sets the selected font.
+    /// </summary>
+    /// <value>The selected font.</value>
+    Font SelectedFont { get; set; }
 
-		/// <summary>
-		/// Gets or sets the text used for the font preview.
-		/// </summary>
-		/// <value>The preview text.</value>
-		string PreviewText { get; set; }
-	}
+    /// <summary>
+    /// Gets or sets the text used for the font preview.
+    /// </summary>
+    /// <value>The preview text.</value>
+    string PreviewText { get; set; }
+  }
 
-	public interface IFontSelectorEventSink: IWidgetEventSink
-	{
-		void OnFontChanged ();
-	}
+  public interface IFontSelectorEventSink: IWidgetEventSink
+  {
+    void OnFontChanged ();
+  }
 
-	public enum FontSelectorEvent
-	{
-		FontChanged
-	}
+  public enum FontSelectorEvent
+  {
+    FontChanged
+  }
 }
 

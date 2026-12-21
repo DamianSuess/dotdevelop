@@ -29,63 +29,63 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
-	partial class SolutionClosingDialog
-	{
-		const int timeout = 250; // ms
-		IDisposable timer;
+  partial class SolutionClosingDialog
+  {
+    const int timeout = 250; // ms
+    IDisposable timer;
 
-		public SolutionClosingDialog (bool installing)
-		{
-			Build (installing);
+    public SolutionClosingDialog (bool installing)
+    {
+      Build (installing);
 
-			yesButton.Clicked += StopButtonClicked;
-		}
+      yesButton.Clicked += StopButtonClicked;
+    }
 
-		public bool KeepSolutionOpen { get; private set; } = true;
+    public bool KeepSolutionOpen { get; private set; } = true;
 
-		void StopButtonClicked (object sender, EventArgs e)
-		{
-			yesButton.Sensitive = false;
+    void StopButtonClicked (object sender, EventArgs e)
+    {
+      yesButton.Sensitive = false;
 
-			CloseIfNotRunningNuGetActions ();
+      CloseIfNotRunningNuGetActions ();
 
-			PackageManagementServices.BackgroundPackageActionRunner.Cancel ();
+      PackageManagementServices.BackgroundPackageActionRunner.Cancel ();
 
-			CloseIfNotRunningNuGetActions ();
+      CloseIfNotRunningNuGetActions ();
 
-			spinner.Visible = true;
-			spinner.Animate = true;
+      spinner.Visible = true;
+      spinner.Animate = true;
 
-			timer = CreateTimer ();
-		}
+      timer = CreateTimer ();
+    }
 
-		void CloseIfNotRunningNuGetActions ()
-		{
-			if (!PackageManagementServices.BackgroundPackageActionRunner.IsRunning) {
-				KeepSolutionOpen = false;
-				Close ();
-			}
-		}
+    void CloseIfNotRunningNuGetActions ()
+    {
+      if (!PackageManagementServices.BackgroundPackageActionRunner.IsRunning) {
+        KeepSolutionOpen = false;
+        Close ();
+      }
+    }
 
-		IDisposable CreateTimer ()
-		{
-			return Application.TimeoutInvoke (timeout, CheckNuGetActionsStillRunning);
-		}
+    IDisposable CreateTimer ()
+    {
+      return Application.TimeoutInvoke (timeout, CheckNuGetActionsStillRunning);
+    }
 
-		bool CheckNuGetActionsStillRunning ()
-		{
-			CloseIfNotRunningNuGetActions ();
-			return true;
-		}
+    bool CheckNuGetActionsStillRunning ()
+    {
+      CloseIfNotRunningNuGetActions ();
+      return true;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			base.Dispose (disposing);
+    protected override void Dispose (bool disposing)
+    {
+      base.Dispose (disposing);
 
-			if (timer != null) {
-				timer.Dispose ();
-				timer = null;
-			}
-		}
-	}
+      if (timer != null) {
+        timer.Dispose ();
+        timer = null;
+      }
+    }
+  }
 }

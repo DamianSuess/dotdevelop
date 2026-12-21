@@ -30,13 +30,13 @@ using System;
 
 namespace MonoDevelop.SourceEditor
 {
-	public enum SourceEditorCommands
-	{
-		MarkerOperations,
+  public enum SourceEditorCommands
+  {
+    MarkerOperations,
 
-		NextIssue,
-		PrevIssue,
-		NextIssueError,
-		PrevIssueError
-	}
+    NextIssue,
+    PrevIssue,
+    NextIssueError,
+    PrevIssueError
+  }
 }

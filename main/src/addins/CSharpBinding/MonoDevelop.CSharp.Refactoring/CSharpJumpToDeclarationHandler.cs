@@ -31,17 +31,17 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	class CSharpJumpToDeclarationHandler : JumpToDeclarationHandler
-	{
-		public override async Task<bool> TryJumpToDeclarationAsync (string documentIdString, MonoDevelop.Projects.Project hintProject, System.Threading.CancellationToken token)
-		{
-			var lookup = await CSharpFindReferencesProvider.TryLookupSymbol (documentIdString, hintProject, token);
-			if (!lookup.Success || lookup.Symbol.Locations.First().IsInMetadata)
-				return false;
-			var symbol = (lookup.Symbol as IMethodSymbol)?.PartialImplementationPart ?? lookup.Symbol;
-			IdeApp.ProjectOperations.JumpToDeclaration (symbol, lookup.MonoDevelopProject);
-			return true;
-		}
-	}
+  class CSharpJumpToDeclarationHandler : JumpToDeclarationHandler
+  {
+    public override async Task<bool> TryJumpToDeclarationAsync (string documentIdString, MonoDevelop.Projects.Project hintProject, System.Threading.CancellationToken token)
+    {
+      var lookup = await CSharpFindReferencesProvider.TryLookupSymbol (documentIdString, hintProject, token);
+      if (!lookup.Success || lookup.Symbol.Locations.First().IsInMetadata)
+        return false;
+      var symbol = (lookup.Symbol as IMethodSymbol)?.PartialImplementationPart ?? lookup.Symbol;
+      IdeApp.ProjectOperations.JumpToDeclaration (symbol, lookup.MonoDevelopProject);
+      return true;
+    }
+  }
 }
 

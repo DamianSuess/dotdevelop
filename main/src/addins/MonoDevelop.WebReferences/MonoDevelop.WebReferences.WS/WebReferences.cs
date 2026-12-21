@@ -29,16 +29,16 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.WebReferences.WS
 {
-	[ExportProjectItemType ("WebReferences")]
-	public class WebReferences: PathBasedProjectItem
-	{
-		WebReferences ()
-		{
-		}
+  [ExportProjectItemType ("WebReferences")]
+  public class WebReferences: PathBasedProjectItem
+  {
+    WebReferences ()
+    {
+    }
 
-		public WebReferences (FilePath path)
-		{
-			Path = path;
-		}
-	}
+    public WebReferences (FilePath path)
+    {
+      Path = path;
+    }
+  }
 }

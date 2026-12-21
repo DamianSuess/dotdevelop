@@ -29,13 +29,13 @@ using MonoDevelop.Core.LogReporting;
 
 namespace UnitTests
 {
-	public class CapturingCrashReporter : CrashReporter
-	{
-		public Exception LastException { get; private set; }
+  public class CapturingCrashReporter : CrashReporter
+  {
+    public Exception LastException { get; private set; }
 
-		public override void ReportCrash (Exception ex, bool willShutDown, IEnumerable<string> tags)
-		{
-			LastException = ex;
-		}
-	}
+    public override void ReportCrash (Exception ex, bool willShutDown, IEnumerable<string> tags)
+    {
+      LastException = ex;
+    }
+  }
 }

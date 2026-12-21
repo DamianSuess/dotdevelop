@@ -30,58 +30,58 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class EmptyConstructorIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"using System;class Test {private int member; public Test(){}}";
+  [TestFixture]
+  public class EmptyConstructorIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"using System;class Test {private int member; public Test(){}}";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			CheckFix(context, issues, @"using System;class Test {private int member; }");
-		}
+      CheckFix(context, issues, @"using System;class Test {private int member; }");
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"using System;class Test {private int member;public Test(){} static Test(){}}";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			
-			CheckFix(context, issues, @"using System;class Test {private int member; static Test(){}}");
-		}
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"using System;class Test {private int member;public Test(){} static Test(){}}";
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      
+      CheckFix(context, issues, @"using System;class Test {private int member; static Test(){}}");
+    }
 
-		[Test]
-		public void TestResharperDisable()
-		{
-			var input = @"using System;
+    [Test]
+    public void TestResharperDisable()
+    {
+      var input = @"using System;
 	//Resharper disable EmptyConstructor
 class Test {
 	public Test(){
 	}
 	//Resharper restore EmptyConstructor	
 	}";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestNegateCase1()
-		{
-			var input = @"using System;class Test {public Test(){;}}";
+    [Test]
+    public void TestNegateCase1()
+    {
+      var input = @"using System;class Test {public Test(){;}}";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
         [Test]
         public void TestNegateCase2()
@@ -94,13 +94,13 @@ class Test {
         }
 
         [Test]
-		public void TestNegateCase3()
-		{
-			var input = @"using System;class Test {public Test() : base(4) {}}";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+    public void TestNegateCase3()
+    {
+      var input = @"using System;class Test {public Test() : base(4) {}}";
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new EmptyConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }

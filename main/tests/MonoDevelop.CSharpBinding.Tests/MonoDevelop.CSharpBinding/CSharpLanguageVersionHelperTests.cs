@@ -30,19 +30,19 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharp.Project
 {
-	[TestFixture]
-	public class CSharpLanguageVersionHelperTests
-	{
-		[Test]
-		public void AssertWeHaveAllLanguagesInUI ()
-		{
-			var known = CSharpLanguageVersionHelper.GetKnownLanguageVersions().ToDictionary(x => x.version, x => x.localized);
-			var roslyn = Enum.GetValues (typeof (LanguageVersion)).Cast<LanguageVersion> ().ToArray ();
+  [TestFixture]
+  public class CSharpLanguageVersionHelperTests
+  {
+    [Test]
+    public void AssertWeHaveAllLanguagesInUI ()
+    {
+      var known = CSharpLanguageVersionHelper.GetKnownLanguageVersions().ToDictionary(x => x.version, x => x.localized);
+      var roslyn = Enum.GetValues (typeof (LanguageVersion)).Cast<LanguageVersion> ().ToArray ();
 
-			var toAdd = roslyn.Where (x => !known.ContainsKey (x)).ToArray ();
+      var toAdd = roslyn.Where (x => !known.ContainsKey (x)).ToArray ();
 
-			Assert.AreEqual (0, toAdd.Length, "Roslyn added new C# language versions: '{0}', add to CSharpLanguageVersionHelper.GetKnownLanguageVersions",
-							 string.Join (", ", toAdd));
-		}
-	}
+      Assert.AreEqual (0, toAdd.Length, "Roslyn added new C# language versions: '{0}', add to CSharpLanguageVersionHelper.GetKnownLanguageVersions",
+               string.Join (", ", toAdd));
+    }
+  }
 }

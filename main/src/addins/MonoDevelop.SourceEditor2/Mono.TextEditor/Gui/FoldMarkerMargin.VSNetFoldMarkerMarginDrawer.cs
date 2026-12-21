@@ -33,143 +33,143 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace Mono.TextEditor
 {
-	partial class FoldMarkerMargin
-	{
-		sealed class VSNetFoldMarkerMarginDrawer : LineStateFoldMarkerMarginDrawer
-		{
-			double foldSegmentSize = 8;
+  partial class FoldMarkerMargin
+  {
+    sealed class VSNetFoldMarkerMarginDrawer : LineStateFoldMarkerMarginDrawer
+    {
+      double foldSegmentSize = 8;
 
-			Color foldBgGC, foldLineGC, foldLineHighlightedGC, foldLineHighlightedGCBg, foldToggleMarkerGC, foldToggleMarkerBackground;
-			List<FoldSegment> startFoldings = new List<FoldSegment> ();
-			List<FoldSegment> containingFoldings = new List<FoldSegment> ();
-			List<FoldSegment> endFoldings        = new List<FoldSegment> ();
+      Color foldBgGC, foldLineGC, foldLineHighlightedGC, foldLineHighlightedGCBg, foldToggleMarkerGC, foldToggleMarkerBackground;
+      List<FoldSegment> startFoldings = new List<FoldSegment> ();
+      List<FoldSegment> containingFoldings = new List<FoldSegment> ();
+      List<FoldSegment> endFoldings        = new List<FoldSegment> ();
 
-			public override bool AutoHide { get => false; }
+      public override bool AutoHide { get => false; }
 
-			internal VSNetFoldMarkerMarginDrawer (FoldMarkerMargin margin) : base (margin)
-			{
-			}
+      internal VSNetFoldMarkerMarginDrawer (FoldMarkerMargin margin) : base (margin)
+      {
+      }
 
-			public override void OptionsChanged ()
-			{
-				base.OptionsChanged ();
-				foldBgGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
-				foldLineGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine);
-				foldLineHighlightedGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground);
+      public override void OptionsChanged ()
+      {
+        base.OptionsChanged ();
+        foldBgGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
+        foldLineGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldLine);
+        foldLineHighlightedGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Foreground);
 
-				HslColor hslColor = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
-				double brightness = HslColor.Brightness (hslColor);
-				if (brightness < 0.5) {
-					hslColor.L = hslColor.L * 0.85 + hslColor.L * 0.25;
-				} else {
-					hslColor.L = hslColor.L * 0.9;
-				}
+        HslColor hslColor = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.Background);
+        double brightness = HslColor.Brightness (hslColor);
+        if (brightness < 0.5) {
+          hslColor.L = hslColor.L * 0.85 + hslColor.L * 0.25;
+        } else {
+          hslColor.L = hslColor.L * 0.9;
+        }
 
-				foldLineHighlightedGCBg = hslColor;
-				foldToggleMarkerGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCross);
-				foldToggleMarkerBackground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCrossBackground);
-			}
+        foldLineHighlightedGCBg = hslColor;
+        foldToggleMarkerGC = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCross);
+        foldToggleMarkerBackground = SyntaxHighlightingService.GetColor (Editor.EditorTheme, EditorThemeColors.FoldCrossBackground);
+      }
 
-			void DrawFoldSegment (Cairo.Context ctx, double x, double y, bool isOpen, bool isSelected)
-			{
-				var drawArea = new Cairo.Rectangle (System.Math.Floor (x + (Margin.Width - foldSegmentSize) / 2) + 0.5,
-													System.Math.Floor (y + (Editor.LineHeight - foldSegmentSize) / 2) + 0.5, foldSegmentSize, foldSegmentSize);
-				ctx.Rectangle (drawArea);
-				ctx.SetSourceColor (isOpen ? foldBgGC : foldToggleMarkerBackground);
-				ctx.FillPreserve ();
-				ctx.SetSourceColor (isSelected ? foldLineHighlightedGC : foldLineGC);
-				ctx.Stroke ();
+      void DrawFoldSegment (Cairo.Context ctx, double x, double y, bool isOpen, bool isSelected)
+      {
+        var drawArea = new Cairo.Rectangle (System.Math.Floor (x + (Margin.Width - foldSegmentSize) / 2) + 0.5,
+                          System.Math.Floor (y + (Editor.LineHeight - foldSegmentSize) / 2) + 0.5, foldSegmentSize, foldSegmentSize);
+        ctx.Rectangle (drawArea);
+        ctx.SetSourceColor (isOpen ? foldBgGC : foldToggleMarkerBackground);
+        ctx.FillPreserve ();
+        ctx.SetSourceColor (isSelected ? foldLineHighlightedGC : foldLineGC);
+        ctx.Stroke ();
 
-				ctx.DrawLine (isSelected ? foldLineHighlightedGC : foldToggleMarkerGC,
-							  drawArea.X + drawArea.Width * 2 / 10,
-							  drawArea.Y + drawArea.Height / 2,
-							  drawArea.X + drawArea.Width - drawArea.Width * 2 / 10,
-							  drawArea.Y + drawArea.Height / 2);
+        ctx.DrawLine (isSelected ? foldLineHighlightedGC : foldToggleMarkerGC,
+                drawArea.X + drawArea.Width * 2 / 10,
+                drawArea.Y + drawArea.Height / 2,
+                drawArea.X + drawArea.Width - drawArea.Width * 2 / 10,
+                drawArea.Y + drawArea.Height / 2);
 
-				if (!isOpen)
-					ctx.DrawLine (isSelected ? foldLineHighlightedGC : foldToggleMarkerGC,
-								  drawArea.X + drawArea.Width / 2,
-								  drawArea.Y + drawArea.Height * 2 / 10,
-								  drawArea.X + drawArea.Width / 2,
-								  drawArea.Y + drawArea.Height - drawArea.Height * 2 / 10);
-			}
+        if (!isOpen)
+          ctx.DrawLine (isSelected ? foldLineHighlightedGC : foldToggleMarkerGC,
+                  drawArea.X + drawArea.Width / 2,
+                  drawArea.Y + drawArea.Height * 2 / 10,
+                  drawArea.X + drawArea.Width / 2,
+                  drawArea.Y + drawArea.Height - drawArea.Height * 2 / 10);
+      }
 
-			public override void Draw (Context cr, Rectangle area, DocumentLine line, int lineNumber, double x, double y, double lineHeight)
-			{
-				base.Draw (cr, area, line, lineNumber, x, y, lineHeight);
-				if (!Editor.Options.ShowFoldMargin || lineNumber > Editor.Document.LineCount || line == null)
-					return;
-				foldSegmentSize = Margin.Width * 4 / 6;
-				foldSegmentSize -= (foldSegmentSize) % 2;
+      public override void Draw (Context cr, Rectangle area, DocumentLine line, int lineNumber, double x, double y, double lineHeight)
+      {
+        base.Draw (cr, area, line, lineNumber, x, y, lineHeight);
+        if (!Editor.Options.ShowFoldMargin || lineNumber > Editor.Document.LineCount || line == null)
+          return;
+        foldSegmentSize = Margin.Width * 4 / 6;
+        foldSegmentSize -= (foldSegmentSize) % 2;
 
-				Cairo.Rectangle drawArea = new Cairo.Rectangle (x, y, Margin.Width, lineHeight);
+        Cairo.Rectangle drawArea = new Cairo.Rectangle (x, y, Margin.Width, lineHeight);
 
-				bool isFoldStart = false;
-				bool isContaining = false;
-				bool isFoldEnd = false;
+        bool isFoldStart = false;
+        bool isContaining = false;
+        bool isFoldEnd = false;
 
-				bool isStartSelected = false;
-				bool isContainingSelected = false;
-				bool isEndSelected = false;
+        bool isStartSelected = false;
+        bool isContainingSelected = false;
+        bool isEndSelected = false;
 
-				startFoldings.Clear ();
-				containingFoldings.Clear ();
-				endFoldings.Clear ();
-				foreach (FoldSegment segment in Editor.Document.GetFoldingContaining (line)) {
-					if (segment.GetStartLine (Editor.Document)?.Offset == line.Offset) {
-						startFoldings.Add (segment);
-					} else if (segment.GetEndLine (Editor.Document)?.Offset == line.Offset) {
-						endFoldings.Add (segment);
-					} else {
-						containingFoldings.Add (segment);
-					}
-				}
+        startFoldings.Clear ();
+        containingFoldings.Clear ();
+        endFoldings.Clear ();
+        foreach (FoldSegment segment in Editor.Document.GetFoldingContaining (line)) {
+          if (segment.GetStartLine (Editor.Document)?.Offset == line.Offset) {
+            startFoldings.Add (segment);
+          } else if (segment.GetEndLine (Editor.Document)?.Offset == line.Offset) {
+            endFoldings.Add (segment);
+          } else {
+            containingFoldings.Add (segment);
+          }
+        }
 
-				isFoldStart = startFoldings.Count > 0;
-				isContaining = containingFoldings.Count > 0;
-				isFoldEnd = endFoldings.Count > 0;
+        isFoldStart = startFoldings.Count > 0;
+        isContaining = containingFoldings.Count > 0;
+        isFoldEnd = endFoldings.Count > 0;
 
-				isStartSelected = Margin.lineHover != null && IsMouseHover (startFoldings);
-				isContainingSelected = Margin.lineHover != null && IsMouseHover (containingFoldings);
-				isEndSelected = Margin.lineHover != null && IsMouseHover (endFoldings);
+        isStartSelected = Margin.lineHover != null && IsMouseHover (startFoldings);
+        isContainingSelected = Margin.lineHover != null && IsMouseHover (containingFoldings);
+        isEndSelected = Margin.lineHover != null && IsMouseHover (endFoldings);
 
-				double foldSegmentYPos = y + System.Math.Floor (Editor.LineHeight - foldSegmentSize) / 2;
-				double xPos = x + System.Math.Floor (Margin.Width / 2) + 0.5;
+        double foldSegmentYPos = y + System.Math.Floor (Editor.LineHeight - foldSegmentSize) / 2;
+        double xPos = x + System.Math.Floor (Margin.Width / 2) + 0.5;
 
-				if (isFoldStart) {
-					bool isVisible = true;
-					bool moreLinedOpenFold = false;
-					foreach (FoldSegment foldSegment in startFoldings) {
-						if (foldSegment.IsCollapsed) {
-							isVisible = false;
-						} else {
-							moreLinedOpenFold = foldSegment.GetEndLine (Editor.Document).Offset > foldSegment.GetStartLine (Editor.Document).Offset;
-						}
-					}
-					bool isFoldEndFromUpperFold = false;
-					foreach (FoldSegment foldSegment in endFoldings) {
-						if (foldSegment.GetEndLine (Editor.Document).Offset > foldSegment.GetStartLine (Editor.Document).Offset && !foldSegment.IsCollapsed)
-							isFoldEndFromUpperFold = true;
-					}
-					DrawFoldSegment (cr, x, y, isVisible, isStartSelected);
+        if (isFoldStart) {
+          bool isVisible = true;
+          bool moreLinedOpenFold = false;
+          foreach (FoldSegment foldSegment in startFoldings) {
+            if (foldSegment.IsCollapsed) {
+              isVisible = false;
+            } else {
+              moreLinedOpenFold = foldSegment.GetEndLine (Editor.Document).Offset > foldSegment.GetStartLine (Editor.Document).Offset;
+            }
+          }
+          bool isFoldEndFromUpperFold = false;
+          foreach (FoldSegment foldSegment in endFoldings) {
+            if (foldSegment.GetEndLine (Editor.Document).Offset > foldSegment.GetStartLine (Editor.Document).Offset && !foldSegment.IsCollapsed)
+              isFoldEndFromUpperFold = true;
+          }
+          DrawFoldSegment (cr, x, y, isVisible, isStartSelected);
 
-					if (isContaining || isFoldEndFromUpperFold)
-						cr.DrawLine (isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, drawArea.Y, xPos, foldSegmentYPos - 2);
-					if (isContaining || moreLinedOpenFold)
-						cr.DrawLine (isEndSelected || (isStartSelected && isVisible) || isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, foldSegmentYPos + foldSegmentSize + 2, xPos, drawArea.Y + drawArea.Height);
-				} else {
-					if (isFoldEnd) {
-						double yMid = System.Math.Floor (drawArea.Y + drawArea.Height / 2) + 0.5;
-						cr.DrawLine (isEndSelected ? foldLineHighlightedGC : foldLineGC, xPos, yMid, x + Margin.Width - 2, yMid);
-						cr.DrawLine (isContainingSelected || isEndSelected ? foldLineHighlightedGC : foldLineGC, xPos, drawArea.Y, xPos, yMid);
+          if (isContaining || isFoldEndFromUpperFold)
+            cr.DrawLine (isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, drawArea.Y, xPos, foldSegmentYPos - 2);
+          if (isContaining || moreLinedOpenFold)
+            cr.DrawLine (isEndSelected || (isStartSelected && isVisible) || isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, foldSegmentYPos + foldSegmentSize + 2, xPos, drawArea.Y + drawArea.Height);
+        } else {
+          if (isFoldEnd) {
+            double yMid = System.Math.Floor (drawArea.Y + drawArea.Height / 2) + 0.5;
+            cr.DrawLine (isEndSelected ? foldLineHighlightedGC : foldLineGC, xPos, yMid, x + Margin.Width - 2, yMid);
+            cr.DrawLine (isContainingSelected || isEndSelected ? foldLineHighlightedGC : foldLineGC, xPos, drawArea.Y, xPos, yMid);
 
-						if (isContaining)
-							cr.DrawLine (isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, yMid, xPos, drawArea.Y + drawArea.Height);
-					} else if (isContaining) {
-						cr.DrawLine (isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, drawArea.Y, xPos, drawArea.Y + drawArea.Height);
-					}
-				}
-			}
-		}
-	}
+            if (isContaining)
+              cr.DrawLine (isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, yMid, xPos, drawArea.Y + drawArea.Height);
+          } else if (isContaining) {
+            cr.DrawLine (isContainingSelected ? foldLineHighlightedGC : foldLineGC, xPos, drawArea.Y, xPos, drawArea.Y + drawArea.Height);
+          }
+        }
+      }
+    }
+  }
 }

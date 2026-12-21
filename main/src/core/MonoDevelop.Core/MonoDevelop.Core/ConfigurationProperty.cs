@@ -28,88 +28,88 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core
 {
-	/// <summary>
-	/// The Property wrapper wraps a global property service value as an easy to use object.
-	/// </summary>
-	public abstract class ConfigurationProperty<T>
-	{
-		public T Value {
-			get => OnGetValue ();
-			set => OnSetValue (value);
-		}
+  /// <summary>
+  /// The Property wrapper wraps a global property service value as an easy to use object.
+  /// </summary>
+  public abstract class ConfigurationProperty<T>
+  {
+    public T Value {
+      get => OnGetValue ();
+      set => OnSetValue (value);
+    }
 
-		/// <summary>
-		/// Set the property to the specified value.
-		/// </summary>
-		/// <param name='newValue'>
-		/// The new value.
-		/// </param>
-		/// <returns>
-		/// true, if the property has changed, false otherwise.
-		/// </returns>
-		public bool Set (T newValue) => OnSetValue (newValue);
+    /// <summary>
+    /// Set the property to the specified value.
+    /// </summary>
+    /// <param name='newValue'>
+    /// The new value.
+    /// </param>
+    /// <returns>
+    /// true, if the property has changed, false otherwise.
+    /// </returns>
+    public bool Set (T newValue) => OnSetValue (newValue);
 
-		public static implicit operator T (ConfigurationProperty<T> watch) => watch.Value;
+    public static implicit operator T (ConfigurationProperty<T> watch) => watch.Value;
 
-		protected abstract T OnGetValue ();
+    protected abstract T OnGetValue ();
 
-		protected abstract bool OnSetValue (T value);
+    protected abstract bool OnSetValue (T value);
 
-		protected void OnChanged () => Changed?.Invoke (this, EventArgs.Empty);
+    protected void OnChanged () => Changed?.Invoke (this, EventArgs.Empty);
 
-		public event EventHandler Changed;
-	}
+    public event EventHandler Changed;
+  }
 
-	class CoreConfigurationProperty<T> : ConfigurationProperty<T>
-	{
-		T value;
-		public string PropertyName { get; }
+  class CoreConfigurationProperty<T> : ConfigurationProperty<T>
+  {
+    T value;
+    public string PropertyName { get; }
 
-		public CoreConfigurationProperty (string name, T defaultValue, string oldName = null)
-		{
-			PropertyName = name ?? throw new ArgumentNullException (nameof(name));
+    public CoreConfigurationProperty (string name, T defaultValue, string oldName = null)
+    {
+      PropertyName = name ?? throw new ArgumentNullException (nameof(name));
 
-			// Migrate the property from oldName to name.
-			if (!string.IsNullOrEmpty (oldName) && PropertyService.HasValue (oldName)) {
-				// Migrate the old value if the new one is not set.
-				if (!PropertyService.HasValue (PropertyName)) {
-					var oldValue = PropertyService.Get<T> (oldName);
-					PropertyService.Set (PropertyName, oldValue);
-				}
-				PropertyService.Set (oldName, null);
-			}
+      // Migrate the property from oldName to name.
+      if (!string.IsNullOrEmpty (oldName) && PropertyService.HasValue (oldName)) {
+        // Migrate the old value if the new one is not set.
+        if (!PropertyService.HasValue (PropertyName)) {
+          var oldValue = PropertyService.Get<T> (oldName);
+          PropertyService.Set (PropertyName, oldValue);
+        }
+        PropertyService.Set (oldName, null);
+      }
 
-			value = PropertyService.Get (PropertyName, defaultValue);
-		}
+      value = PropertyService.Get (PropertyName, defaultValue);
+    }
 
-		protected override T OnGetValue () => value;
+    protected override T OnGetValue () => value;
 
-		protected override bool OnSetValue (T value)
-		{
-			if (EqualityComparer<T>.Default.Equals (this.value, value))
-				return false;
+    protected override bool OnSetValue (T value)
+    {
+      if (EqualityComparer<T>.Default.Equals (this.value, value))
+        return false;
 
-			this.value = value;
-			PropertyService.Set (PropertyName, value);
-			OnChanged ();
-			return true;
-		}
-	}
+      this.value = value;
+      PropertyService.Set (PropertyName, value);
+      OnChanged ();
+      return true;
+    }
+  }
 
-	class ObsoleteConfigurationProperty<T> : ConfigurationProperty<T>
-	{
-		readonly T value;
+  class ObsoleteConfigurationProperty<T> : ConfigurationProperty<T>
+  {
+    readonly T value;
 
-		public ObsoleteConfigurationProperty (T value) => this.value = value;
-		protected override T OnGetValue () => value;
-		protected override bool OnSetValue (T value) => false;
-	}
+    public ObsoleteConfigurationProperty (T value) => this.value = value;
+    protected override T OnGetValue () => value;
+    protected override bool OnSetValue (T value) => false;
+  }
 
-	public abstract class ConfigurationProperty
-	{
-		public static ConfigurationProperty<T> Create<T> (string propertyName, T defaultValue, string oldName = null)
-			=> new CoreConfigurationProperty<T> (propertyName, defaultValue, oldName);
+  public abstract class ConfigurationProperty
+  {
+    public static ConfigurationProperty<T> Create<T> (string propertyName, T defaultValue, string oldName = null)
+      => new CoreConfigurationProperty<T> (propertyName, defaultValue, oldName);
 
-		public static ConfigurationProperty<T> CreateObsolete<T> (T value) => new ObsoleteConfigurationProperty<T> (value);
-	}
+    public static ConfigurationProperty<T> CreateObsolete<T> (T value) => new ObsoleteConfigurationProperty<T> (value);
+  }
 }

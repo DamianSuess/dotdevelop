@@ -30,62 +30,62 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS1520MethodMustHaveAReturnTypeTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestMethod()
-		{
-			Test<CS1520MethodMustHaveAReturnTypeAction> (
-				@"class Foo
+  [TestFixture]
+  public class CS1520MethodMustHaveAReturnTypeTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestMethod()
+    {
+      Test<CS1520MethodMustHaveAReturnTypeAction> (
+        @"class Foo
 {
 	static $Fa (string str)
 	{
 	}
 }",
-				@"class Foo
+        @"class Foo
 {
 	static void Fa (string str)
 	{
 	}
 }", 1, true);
-		}
+    }
 
-		[Test]
-		public void TestConstructor()
-		{
-			Test<CS1520MethodMustHaveAReturnTypeAction> (
-				@"class Foo
+    [Test]
+    public void TestConstructor()
+    {
+      Test<CS1520MethodMustHaveAReturnTypeAction> (
+        @"class Foo
 {
 	static $Fa (string str)
 	{
 	}
 }",
-				@"class Foo
+        @"class Foo
 {
 	static Foo (string str)
 	{
 	}
 }", 0, true);
-		}
+    }
 
-		[Test]
-		public void TestConstructorWithBase()
-		{
-			Test<CS1520MethodMustHaveAReturnTypeAction> (
-				@"class Foo
+    [Test]
+    public void TestConstructorWithBase()
+    {
+      Test<CS1520MethodMustHaveAReturnTypeAction> (
+        @"class Foo
 {
 	static $Fa (string str) : base (str)
 	{
 	}
 }",
-				@"class Foo
+        @"class Foo
 {
 	static Foo (string str) : base (str)
 	{
 	}
 }", 0, true);
-		}
-	}
+    }
+  }
 }
 

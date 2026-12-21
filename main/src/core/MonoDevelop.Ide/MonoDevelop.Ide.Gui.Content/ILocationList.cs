@@ -29,26 +29,26 @@ using MonoDevelop.Ide.Navigation;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	/// <summary>
-	/// This interface can be implemented to provide a list of locations through which the
-	/// user can browse with F4. To set the active list, set IdeApp.Workbench.ActiveLocationList
-	/// </summary>
-	public interface ILocationList
-	{
-		/// <summary>
-		/// Return the name of items that this list enumerates. For example 'error' or 'search result'
-		/// </summary>
-		string ItemName { get; }
-		
-		/// <summary>
-		/// Returns the next location in the list. Null if there are no more locations.
-		/// </summary>
-		NavigationPoint GetNextLocation ();
-		
-		/// <summary>
-		/// Returns the previous location in the list. Null if there are no more locations.
-		/// </summary>
-		NavigationPoint GetPreviousLocation ();
-	}
+  /// <summary>
+  /// This interface can be implemented to provide a list of locations through which the
+  /// user can browse with F4. To set the active list, set IdeApp.Workbench.ActiveLocationList
+  /// </summary>
+  public interface ILocationList
+  {
+    /// <summary>
+    /// Return the name of items that this list enumerates. For example 'error' or 'search result'
+    /// </summary>
+    string ItemName { get; }
+    
+    /// <summary>
+    /// Returns the next location in the list. Null if there are no more locations.
+    /// </summary>
+    NavigationPoint GetNextLocation ();
+    
+    /// <summary>
+    /// Returns the previous location in the list. Null if there are no more locations.
+    /// </summary>
+    NavigationPoint GetPreviousLocation ();
+  }
 }
 

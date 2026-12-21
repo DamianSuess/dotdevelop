@@ -33,101 +33,101 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.UnitTesting.Commands
 {
-	public enum TestCommands
-	{
-		RunAllTests,
-		RunTest,
-		DebugTest,
-		RunTestWith,
-		ShowTestCode,
-		SelectTestInTree,
-		ShowTestDetails,
-		GoToFailure,
-		RerunTest,
-		DebugAllTests,
-	}
+  public enum TestCommands
+  {
+    RunAllTests,
+    RunTest,
+    DebugTest,
+    RunTestWith,
+    ShowTestCode,
+    SelectTestInTree,
+    ShowTestDetails,
+    GoToFailure,
+    RerunTest,
+    DebugAllTests,
+  }
 
-	public enum TestChartCommands
-	{
-		ShowResults,
-		ShowTime,
-		UseTimeScale,
-		SingleDayResult,
-		ShowSuccessfulTests,
-		ShowFailedTests,
-		ShowIgnoredTests
-	}
+  public enum TestChartCommands
+  {
+    ShowResults,
+    ShowTime,
+    UseTimeScale,
+    SingleDayResult,
+    ShowSuccessfulTests,
+    ShowFailedTests,
+    ShowIgnoredTests
+  }
 
-	public enum NUnitProjectCommands
-	{
-		AddAssembly
-	}
+  public enum NUnitProjectCommands
+  {
+    AddAssembly
+  }
 
-	public enum TextEditorCommands
-	{
-		RunTestAtCaret,
-		DebugTestAtCaret,
-		SelectTestAtCaret
-	}
+  public enum TextEditorCommands
+  {
+    RunTestAtCaret,
+    DebugTestAtCaret,
+    SelectTestAtCaret
+  }
 
-	class RunAllTestsHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
-			if (ob != null) {
-				UnitTest test = UnitTestService.FindRootTest (ob);
-				if (test != null)
-					UnitTestService.RunTest (test, null);
-			}
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
-			if (ob != null) {
-				UnitTest test = UnitTestService.FindRootTest (ob);
-				info.Enabled = (test != null);
-			} else
-				info.Enabled = false;
-		}
-	}
+  class RunAllTestsHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
+      if (ob != null) {
+        UnitTest test = UnitTestService.FindRootTest (ob);
+        if (test != null)
+          UnitTestService.RunTest (test, null);
+      }
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
+      if (ob != null) {
+        UnitTest test = UnitTestService.FindRootTest (ob);
+        info.Enabled = (test != null);
+      } else
+        info.Enabled = false;
+    }
+  }
 
-	class DebugAllTestsHandler : CommandHandler
-	{
-		protected async override void Run ()
-		{
-			SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
-			if (ob != null) {
-				var testGroup = UnitTestService.FindRootTest (ob) as UnitTestGroup;
-				var tests = testGroup.Tests;
-				if (tests == null)
-					return;
+  class DebugAllTestsHandler : CommandHandler
+  {
+    protected async override void Run ()
+    {
+      SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
+      if (ob != null) {
+        var testGroup = UnitTestService.FindRootTest (ob) as UnitTestGroup;
+        var tests = testGroup.Tests;
+        if (tests == null)
+          return;
 
-				var debugModeSet = Runtime.ProcessService.GetDebugExecutionMode ();
-				if (debugModeSet == null)
-					return;
+        var debugModeSet = Runtime.ProcessService.GetDebugExecutionMode ();
+        if (debugModeSet == null)
+          return;
 
-				foreach (UnitTest test in tests) {
-					foreach (var mode in debugModeSet.ExecutionModes) {
-						if (test.CanRun (mode.ExecutionHandler)) {
-							ExecutionContext context = new ExecutionContext (mode.ExecutionHandler, IdeApp.Workbench.ProgressMonitors.ConsoleFactory, null);
-							await UnitTestService.RunTests (new UnitTest [] { test }, context, true).Task;
-							continue;
-						}
-					}
-				}
-			}
-		}
+        foreach (UnitTest test in tests) {
+          foreach (var mode in debugModeSet.ExecutionModes) {
+            if (test.CanRun (mode.ExecutionHandler)) {
+              ExecutionContext context = new ExecutionContext (mode.ExecutionHandler, IdeApp.Workbench.ProgressMonitors.ConsoleFactory, null);
+              await UnitTestService.RunTests (new UnitTest [] { test }, context, true).Task;
+              continue;
+            }
+          }
+        }
+      }
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
-			if (ob != null) {
-				UnitTest test = UnitTestService.FindRootTest (ob);
-				info.Enabled = (test != null);
-			} else
-				info.Enabled = false;
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      SolutionFolder ob = IdeApp.ProjectOperations.CurrentSelectedSolution?.RootFolder;
+      if (ob != null) {
+        UnitTest test = UnitTestService.FindRootTest (ob);
+        info.Enabled = (test != null);
+      } else
+        info.Enabled = false;
+    }
+  }
 }

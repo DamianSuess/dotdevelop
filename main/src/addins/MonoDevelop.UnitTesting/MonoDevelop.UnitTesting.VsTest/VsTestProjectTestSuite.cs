@@ -39,172 +39,172 @@ using MonoDevelop.UnitTesting;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class VsTestProjectTestSuite : UnitTestGroup, IVsTestTestProvider, IVsTestTestRunner
-	{
-		public Project Project { get; private set; }
-		DateTime? lastBuildTime;
-		UnitTest [] oldTests;
-		Task testDiscoveryTask;
+  class VsTestProjectTestSuite : UnitTestGroup, IVsTestTestProvider, IVsTestTestRunner
+  {
+    public Project Project { get; private set; }
+    DateTime? lastBuildTime;
+    UnitTest [] oldTests;
+    Task testDiscoveryTask;
 
-		public VsTestProjectTestSuite (Project project)
-			: base (project.Name, project)
-		{
-			Project = project;
-			lastBuildTime = GetAssemblyLastWriteTime ();
+    public VsTestProjectTestSuite (Project project)
+      : base (project.Name, project)
+    {
+      Project = project;
+      lastBuildTime = GetAssemblyLastWriteTime ();
 
-			CreateResultsStore ();
+      CreateResultsStore ();
 
-			IdeApp.ProjectOperations.EndBuild += AfterBuild;
-		}
+      IdeApp.ProjectOperations.EndBuild += AfterBuild;
+    }
 
-		void CreateResultsStore ()
-		{
-			string storeId = Path.GetFileName (Project.FileName);
-			string resultsPath = UnitTestService.GetTestResultsDirectory (Project.BaseDirectory);
-			ResultsStore = new BinaryResultsStore (resultsPath, storeId);
-		}
+    void CreateResultsStore ()
+    {
+      string storeId = Path.GetFileName (Project.FileName);
+      string resultsPath = UnitTestService.GetTestResultsDirectory (Project.BaseDirectory);
+      ResultsStore = new BinaryResultsStore (resultsPath, storeId);
+    }
 
-		public override bool HasTests {
-			get { return true; }
-		}
+    public override bool HasTests {
+      get { return true; }
+    }
 
-		public bool CanRunTests (IExecutionHandler executionContext)
-		{
-			return OnCanRun (executionContext);
-		}
+    public bool CanRunTests (IExecutionHandler executionContext)
+    {
+      return OnCanRun (executionContext);
+    }
 
-		protected override bool OnCanRun (IExecutionHandler executionContext)
-		{
-			FilePath assemblyFileName = GetAssemblyFileName ();
-			if (assemblyFileName.IsNull)
-				return false;
-			if (Project is DotNetProject dnp) {
-				if (Project.HasFlavor<DotNetCoreProjectExtension> () && dnp.TargetFramework.IsNetCoreApp())
-					return executionContext.CanExecute (new DotNetCoreExecutionCommand (Path.GetDirectoryName (assemblyFileName), assemblyFileName, ""));
-				else
-					return executionContext.CanExecute (new DotNetExecutionCommand ());
-			}
-			return true;
-		}
+    protected override bool OnCanRun (IExecutionHandler executionContext)
+    {
+      FilePath assemblyFileName = GetAssemblyFileName ();
+      if (assemblyFileName.IsNull)
+        return false;
+      if (Project is DotNetProject dnp) {
+        if (Project.HasFlavor<DotNetCoreProjectExtension> () && dnp.TargetFramework.IsNetCoreApp())
+          return executionContext.CanExecute (new DotNetCoreExecutionCommand (Path.GetDirectoryName (assemblyFileName), assemblyFileName, ""));
+        else
+          return executionContext.CanExecute (new DotNetExecutionCommand ());
+      }
+      return true;
+    }
 
-		protected override async void OnCreateTests ()
-		{
-			AddOldTests ();
-			if (testDiscoveryTask == null) {
-				testDiscoveryTask = DiscoverTestsAsync ();
-			}
-			
-		}
+    protected override async void OnCreateTests ()
+    {
+      AddOldTests ();
+      if (testDiscoveryTask == null) {
+        testDiscoveryTask = DiscoverTestsAsync ();
+      }
+      
+    }
 
-		protected async Task DiscoverTestsAsync ()
-		{
-			try {
-				Status = TestStatus.Loading;
+    protected async Task DiscoverTestsAsync ()
+    {
+      try {
+        Status = TestStatus.Loading;
 
-				var discoveredTests = await VsTestDiscoveryAdapter.Instance.DiscoverTestsAsync (Project);
+        var discoveredTests = await VsTestDiscoveryAdapter.Instance.DiscoverTestsAsync (Project);
 
-				var tests = discoveredTests.BuildTestInfo (this);
+        var tests = discoveredTests.BuildTestInfo (this);
 
-				Status = TestStatus.Ready;
+        Status = TestStatus.Ready;
 
-				Tests.Clear ();
+        Tests.Clear ();
 
-				foreach (UnitTest test in tests) {
-					Tests.Add (test);
-				}
+        foreach (UnitTest test in tests) {
+          Tests.Add (test);
+        }
 
-				OnTestChanged ();
-			} catch (Exception e) {
-				LoggingService.LogError ("Failed to discover unit tests.", e);
-				Status = TestStatus.LoadError;
-			}
-		}
+        OnTestChanged ();
+      } catch (Exception e) {
+        LoggingService.LogError ("Failed to discover unit tests.", e);
+        Status = TestStatus.LoadError;
+      }
+    }
 
-		string GetAssemblyFileName ()
-		{
-			return Project.GetOutputFileName (IdeApp.Workspace.ActiveConfiguration);
-		}
+    string GetAssemblyFileName ()
+    {
+      return Project.GetOutputFileName (IdeApp.Workspace.ActiveConfiguration);
+    }
 
-		void AddOldTests ()
-		{
-			if (oldTests != null) {
-				foreach (var test in oldTests) {
-					Tests.Add (test);
-				}
-			}
-		}
+    void AddOldTests ()
+    {
+      if (oldTests != null) {
+        foreach (var test in oldTests) {
+          Tests.Add (test);
+        }
+      }
+    }
 
-		public override void Dispose ()
-		{
-			IdeApp.ProjectOperations.EndBuild -= AfterBuild;
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      IdeApp.ProjectOperations.EndBuild -= AfterBuild;
+      base.Dispose ();
+    }
 
-		void AfterBuild (object sender, BuildEventArgs args)
-		{
-			DateTime? buildTime = GetAssemblyLastWriteTime ();
-			if (RefreshRequired (buildTime)) {
-				lastBuildTime = buildTime;
-				testDiscoveryTask = null;
-				SaveOldTests ();
-				UpdateTests ();
-			}
-		}
+    void AfterBuild (object sender, BuildEventArgs args)
+    {
+      DateTime? buildTime = GetAssemblyLastWriteTime ();
+      if (RefreshRequired (buildTime)) {
+        lastBuildTime = buildTime;
+        testDiscoveryTask = null;
+        SaveOldTests ();
+        UpdateTests ();
+      }
+    }
 
-		bool RefreshRequired (DateTime? buildTime)
-		{
-			if (buildTime.HasValue) {
-				if (lastBuildTime.HasValue) {
-					return buildTime > lastBuildTime;
-				}
-				return true;
-			}
+    bool RefreshRequired (DateTime? buildTime)
+    {
+      if (buildTime.HasValue) {
+        if (lastBuildTime.HasValue) {
+          return buildTime > lastBuildTime;
+        }
+        return true;
+      }
 
-			return false;
-		}
-	
-		public async override Task Refresh (CancellationToken ct)
-		{
-			if (testDiscoveryTask == null) {
-				testDiscoveryTask = DiscoverTestsAsync ();
-			}
-			await testDiscoveryTask;
-		}
+      return false;
+    }
+  
+    public async override Task Refresh (CancellationToken ct)
+    {
+      if (testDiscoveryTask == null) {
+        testDiscoveryTask = DiscoverTestsAsync ();
+      }
+      await testDiscoveryTask;
+    }
 
-		void SaveOldTests ()
-		{
-			if (Tests.Count > 0) {
-				oldTests = new UnitTest [Tests.Count];
-				Tests.CopyTo (oldTests, 0);
-			}
-		}
+    void SaveOldTests ()
+    {
+      if (Tests.Count > 0) {
+        oldTests = new UnitTest [Tests.Count];
+        Tests.CopyTo (oldTests, 0);
+      }
+    }
 
-		DateTime? GetAssemblyLastWriteTime ()
-		{
-			string path = GetAssemblyFileName ();
-			if (File.Exists (path))
-				return File.GetLastWriteTime (path);
+    DateTime? GetAssemblyLastWriteTime ()
+    {
+      string path = GetAssemblyFileName ();
+      if (File.Exists (path))
+        return File.GetLastWriteTime (path);
 
-			return null;
-		}
+      return null;
+    }
 
-		protected override UnitTestResult OnRun (TestContext testContext)
-		{
-			return RunTest (testContext, this).Result;
-		}
+    protected override UnitTestResult OnRun (TestContext testContext)
+    {
+      return RunTest (testContext, this).Result;
+    }
 
-		public async Task<UnitTestResult> RunTest (
-			TestContext testContext,
-			IVsTestTestProvider testProvider)
-		{
-			var result = await VsTestRunAdapter.Instance.RunTests (this, testContext, testProvider);
-			Status = TestStatus.Ready;
-			return result;
-		}
+    public async Task<UnitTestResult> RunTest (
+      TestContext testContext,
+      IVsTestTestProvider testProvider)
+    {
+      var result = await VsTestRunAdapter.Instance.RunTests (this, testContext, testProvider);
+      Status = TestStatus.Ready;
+      return result;
+    }
 
-		public IEnumerable<TestCase> GetTests ()
-		{
-			return null;
-		}
-	}
+    public IEnumerable<TestCase> GetTests ()
+    {
+      return null;
+    }
+  }
 }

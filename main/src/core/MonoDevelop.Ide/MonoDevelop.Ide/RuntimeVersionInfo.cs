@@ -28,86 +28,86 @@ using System.Text.RegularExpressions;
 
 namespace MonoDevelop.Ide
 {
-	class RuntimeVersionInfo : ProductInformationProvider
-	{
-		public override string Title => "Mono Framework MDK";
+  class RuntimeVersionInfo : ProductInformationProvider
+  {
+    public override string Title => "Mono Framework MDK";
 
-		public override string Version => GetMonoVersionNumber ();
+    public override string Version => GetMonoVersionNumber ();
 
-		protected override FilePath UpdateInfoFile => MonoUpdateInfoFile;
+    protected override FilePath UpdateInfoFile => MonoUpdateInfoFile;
 
-		public override string Description {
-			get {
-				var sb = new System.Text.StringBuilder ();
-				sb.AppendLine ("Runtime:");
-				sb.Append ("\t");
-				sb.Append (GetRuntimeInfo ());
-				sb.AppendLine ();
-				if (Platform.IsMac && IsMono ()) {
-					var pkgVer = GetMonoUpdateInfo ();
-					if (!string.IsNullOrEmpty (pkgVer)) {
-						sb.Append ("\tPackage version: ");
-						sb.Append (pkgVer);
-					}
-				}
-				return sb.ToString ();
-			}
-		}
+    public override string Description {
+      get {
+        var sb = new System.Text.StringBuilder ();
+        sb.AppendLine ("Runtime:");
+        sb.Append ("\t");
+        sb.Append (GetRuntimeInfo ());
+        sb.AppendLine ();
+        if (Platform.IsMac && IsMono ()) {
+          var pkgVer = GetMonoUpdateInfo ();
+          if (!string.IsNullOrEmpty (pkgVer)) {
+            sb.Append ("\tPackage version: ");
+            sb.Append (pkgVer);
+          }
+        }
+        return sb.ToString ();
+      }
+    }
 
-		const string MonoUpdateInfoFile = "/Library/Frameworks/Mono.framework/Versions/Current/updateinfo";
-		static string GetMonoUpdateInfo ()
-		{
-			try {
-				FilePath mscorlib = typeof (object).Assembly.Location;
-				if (!System.IO.File.Exists (MonoUpdateInfoFile))
-					return null;
-				var s = System.IO.File.ReadAllText (MonoUpdateInfoFile).Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-				return s [s.Length - 1].Trim ();
-			} catch {
-			}
-			return null;
-		}
+    const string MonoUpdateInfoFile = "/Library/Frameworks/Mono.framework/Versions/Current/updateinfo";
+    static string GetMonoUpdateInfo ()
+    {
+      try {
+        FilePath mscorlib = typeof (object).Assembly.Location;
+        if (!System.IO.File.Exists (MonoUpdateInfoFile))
+          return null;
+        var s = System.IO.File.ReadAllText (MonoUpdateInfoFile).Split (new char [] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        return s [s.Length - 1].Trim ();
+      } catch {
+      }
+      return null;
+    }
 
-		static string GetMonoDisplayName ()
-		{
-			var t = Type.GetType ("Mono.Runtime");
-			if (t == null)
-				return "unknown";
-			var mi = t.GetMethod ("GetDisplayName", BindingFlags.NonPublic | BindingFlags.Static);
-			if (mi == null) {
-				LoggingService.LogError ("No Mono.Runtime.GetDisplayName method found.");
-				return "error";
-			}
-			return (string)mi.Invoke (null, null);
-		}
+    static string GetMonoDisplayName ()
+    {
+      var t = Type.GetType ("Mono.Runtime");
+      if (t == null)
+        return "unknown";
+      var mi = t.GetMethod ("GetDisplayName", BindingFlags.NonPublic | BindingFlags.Static);
+      if (mi == null) {
+        LoggingService.LogError ("No Mono.Runtime.GetDisplayName method found.");
+        return "error";
+      }
+      return (string)mi.Invoke (null, null);
+    }
 
-		static string GetMonoVersionNumber ()
-		{
-			var monoDisplayName = GetMonoDisplayName ();
-			// Convert from "5.14.0.177 (2018 - 04 / f3a2216b65a Fri Aug  3 09:28:16 EDT 2018)"
-			// to "5.4.0.177"
-			return Regex.Match (monoDisplayName, @"^[\d\.]+", RegexOptions.Compiled).Value;
-		}
+    static string GetMonoVersionNumber ()
+    {
+      var monoDisplayName = GetMonoDisplayName ();
+      // Convert from "5.14.0.177 (2018 - 04 / f3a2216b65a Fri Aug  3 09:28:16 EDT 2018)"
+      // to "5.4.0.177"
+      return Regex.Match (monoDisplayName, @"^[\d\.]+", RegexOptions.Compiled).Value;
+    }
 
-		static bool IsMono ()
-		{
-			return Type.GetType ("Mono.Runtime") != null;
-		}
+    static bool IsMono ()
+    {
+      return Type.GetType ("Mono.Runtime") != null;
+    }
 
-		public static string GetRuntimeInfo ()
-		{
-			string val;
-			if (IsMono ()) {
-				val = "Mono " + GetMonoDisplayName ();
-			} else {
-				val = "Microsoft .NET " + Environment.Version;
-			}
+    public static string GetRuntimeInfo ()
+    {
+      string val;
+      if (IsMono ()) {
+        val = "Mono " + GetMonoDisplayName ();
+      } else {
+        val = "Microsoft .NET " + Environment.Version;
+      }
 
-			if (IntPtr.Size == 8)
-				val += (" (64-bit)");
+      if (IntPtr.Size == 8)
+        val += (" (64-bit)");
 
-			return val;
-		}
-	}
+      return val;
+    }
+  }
 }
 

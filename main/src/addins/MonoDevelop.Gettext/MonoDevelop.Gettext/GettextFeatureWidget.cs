@@ -36,67 +36,67 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Gettext
 {
-	partial class GettextFeatureWidget : Gtk.Bin
-	{
-		ListStore store;
-		
-		public GettextFeatureWidget()
-		{
-			this.Build();
-			
-			store = new ListStore (typeof (string), typeof (string));
-			this.treeviewTranslations.Model = store;
-			this.treeviewTranslations.AppendColumn ("", new CellRendererText (), "text", 0);
-			this.treeviewTranslations.AppendColumn ("", new CellRendererText (), "text", 1);
-			this.treeviewTranslations.HeadersVisible = false;
-			
-			this.buttonAdd.Clicked += delegate {
-				var chooser = new MonoDevelop.Gettext.Translator.LanguageChooserDialog ();
-				try {
-					if (MessageService.RunCustomDialog (chooser) == (int)Gtk.ResponseType.Ok) {
-						string language = chooser.Language + (chooser.HasCountry ? "_" + chooser.Country : "");
-						store.AppendValues (chooser.LanguageLong, language);
-					}
-				} finally {
-					chooser.Destroy ();
-					chooser.Dispose ();
-				}
-			};
-			this.buttonRemove.Sensitive = false;
-			treeviewTranslations.Selection.Changed += delegate {
-				Gtk.TreeIter iter;
-				this.buttonRemove.Sensitive = treeviewTranslations.Selection.GetSelected (out iter);
-			};
-			this.buttonRemove.Clicked += delegate {
-				Gtk.TreeIter iter;
-				if (treeviewTranslations.Selection.GetSelected (out iter)) {
-					this.store.Remove (ref iter);
-				}
-			};
-		}
-		
-		public void ApplyFeature (SolutionFolder parentCombine, SolutionFolderItem entry)
-		{
-			TranslationProject newProject;
-			if (entry is TranslationProject)
-				newProject = (TranslationProject) entry;
-			else {
-				newProject = new TranslationProject ();
-				newProject.Name = entry.Name + "Translation";
-				string path = System.IO.Path.Combine (parentCombine.BaseDirectory, newProject.Name);
-				if (!System.IO.Directory.Exists (path))
-					System.IO.Directory.CreateDirectory (path);
-				newProject.FileName = System.IO.Path.Combine (path, newProject.Name + ".mdse");
-				parentCombine.Items.Add (newProject);
-			}
-			
-			TreeIter iter;
-			if (store.GetIterFirst (out iter)) {
-				do {
-					string code = (string)store.GetValue (iter, 1);
-					newProject.AddNewTranslation (code, new ProgressMonitor ());
-				} while (store.IterNext (ref iter));
-			}
-		}
-	}
+  partial class GettextFeatureWidget : Gtk.Bin
+  {
+    ListStore store;
+    
+    public GettextFeatureWidget()
+    {
+      this.Build();
+      
+      store = new ListStore (typeof (string), typeof (string));
+      this.treeviewTranslations.Model = store;
+      this.treeviewTranslations.AppendColumn ("", new CellRendererText (), "text", 0);
+      this.treeviewTranslations.AppendColumn ("", new CellRendererText (), "text", 1);
+      this.treeviewTranslations.HeadersVisible = false;
+      
+      this.buttonAdd.Clicked += delegate {
+        var chooser = new MonoDevelop.Gettext.Translator.LanguageChooserDialog ();
+        try {
+          if (MessageService.RunCustomDialog (chooser) == (int)Gtk.ResponseType.Ok) {
+            string language = chooser.Language + (chooser.HasCountry ? "_" + chooser.Country : "");
+            store.AppendValues (chooser.LanguageLong, language);
+          }
+        } finally {
+          chooser.Destroy ();
+          chooser.Dispose ();
+        }
+      };
+      this.buttonRemove.Sensitive = false;
+      treeviewTranslations.Selection.Changed += delegate {
+        Gtk.TreeIter iter;
+        this.buttonRemove.Sensitive = treeviewTranslations.Selection.GetSelected (out iter);
+      };
+      this.buttonRemove.Clicked += delegate {
+        Gtk.TreeIter iter;
+        if (treeviewTranslations.Selection.GetSelected (out iter)) {
+          this.store.Remove (ref iter);
+        }
+      };
+    }
+    
+    public void ApplyFeature (SolutionFolder parentCombine, SolutionFolderItem entry)
+    {
+      TranslationProject newProject;
+      if (entry is TranslationProject)
+        newProject = (TranslationProject) entry;
+      else {
+        newProject = new TranslationProject ();
+        newProject.Name = entry.Name + "Translation";
+        string path = System.IO.Path.Combine (parentCombine.BaseDirectory, newProject.Name);
+        if (!System.IO.Directory.Exists (path))
+          System.IO.Directory.CreateDirectory (path);
+        newProject.FileName = System.IO.Path.Combine (path, newProject.Name + ".mdse");
+        parentCombine.Items.Add (newProject);
+      }
+      
+      TreeIter iter;
+      if (store.GetIterFirst (out iter)) {
+        do {
+          string code = (string)store.GetValue (iter, 1);
+          newProject.AddNewTranslation (code, new ProgressMonitor ());
+        } while (store.IterNext (ref iter));
+      }
+    }
+  }
 }

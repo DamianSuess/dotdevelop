@@ -25,19 +25,19 @@ using System.Text;
 
 namespace MonoDevelop.Xml.Editor
 {
-	class EncodedStringWriter : StringWriter
-	{
-		readonly Encoding encoding;
+  class EncodedStringWriter : StringWriter
+  {
+    readonly Encoding encoding;
 
-		public EncodedStringWriter (Encoding encoding)
-		{
-			this.encoding = encoding;
-		}
+    public EncodedStringWriter (Encoding encoding)
+    {
+      this.encoding = encoding;
+    }
 
-		public override Encoding Encoding {
-			get {
-				return encoding;
-			}
-		}
-	}
+    public override Encoding Encoding {
+      get {
+        return encoding;
+      }
+    }
+  }
 }

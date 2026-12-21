@@ -2,7 +2,7 @@
 // Test.Rules.Gendarme.DoNotThrowExceptionTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -38,112 +38,112 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Gendarme {
 
-	[TestFixture]
-	public class DoNotThrowExceptionTest : MethodRuleTestFixture<DoNotThrowExceptionRule> {
+  [TestFixture]
+  public class DoNotThrowExceptionTest : MethodRuleTestFixture<DoNotThrowExceptionRule> {
 
-		public DoNotThrowExceptionTest ()
-		{
-			FireEvents = true;
-		}
+    public DoNotThrowExceptionTest ()
+    {
+      FireEvents = true;
+    }
 
-		class NotRule {
-			public void DoSomething ()
-			{
-				throw new DivideByZeroException ();
-			}
-		}
+    class NotRule {
+      public void DoSomething ()
+      {
+        throw new DivideByZeroException ();
+      }
+    }
 
-		class GoodRule1 : Rule, IMethodRule {
+    class GoodRule1 : Rule, IMethodRule {
 
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				return RuleResult.Success;
-			}
-		}
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        return RuleResult.Success;
+      }
+    }
 
-		class GoodRule2 : Rule, IMethodRule {
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				return RuleResult.Success;
-			}
+    class GoodRule2 : Rule, IMethodRule {
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        return RuleResult.Success;
+      }
 
-			private int property_value;
+      private int property_value;
 
-			[System.ComponentModel.Description ("Description")]
-			public int RuleProperty
-			{
-				get { return property_value; }
-				set
-				{
-					if (value < 0)
-						throw new ArgumentException ("Minimum value for RuleProperty is 0", "RuleProperty");
-					property_value = value;
-				}
-			}
-		}
-
-
-		class BadRule1 : Rule, IMethodRule {
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				throw new ArgumentException ("method");
-			}
-		}
+      [System.ComponentModel.Description ("Description")]
+      public int RuleProperty
+      {
+        get { return property_value; }
+        set
+        {
+          if (value < 0)
+            throw new ArgumentException ("Minimum value for RuleProperty is 0", "RuleProperty");
+          property_value = value;
+        }
+      }
+    }
 
 
-		class BadRule2 : Rule, IMethodRule {
-			public RuleResult CheckMethod (MethodDefinition method)
-			{
-				return RuleResult.Success;
-			}
-
-			private int property_value;
-
-			public int RuleProperty
-			{
-				get { return property_value; }
-				set
-				{
-					if (value < 0)
-						throw new ArgumentException ("Minimum value for RuleProperty is 0", "RuleProperty");
-					property_value = value;
-				}
-			}
-
-			[System.ComponentModel.Description ("Description")]
-			private int RulePrivateProperty
-			{
-				get { return property_value; }
-				set
-				{
-					if (value < 0)
-						throw new ArgumentException ("Minimum value for RuleProperty is 0", "RuleProperty");
-					property_value = value;
-				}
-			}
-		}
+    class BadRule1 : Rule, IMethodRule {
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        throw new ArgumentException ("method");
+      }
+    }
 
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<NotRule> ("DoSomething");
-		}
+    class BadRule2 : Rule, IMethodRule {
+      public RuleResult CheckMethod (MethodDefinition method)
+      {
+        return RuleResult.Success;
+      }
 
-		[Test]
-		public void DoesNotThrowExceptions ()
-		{
-			AssertRuleSuccess<GoodRule1> ("CheckMethod");
-			AssertRuleSuccess<GoodRule2> ("set_RuleProperty"); // such properties setters will be called in a runner
-			
-		}
+      private int property_value;
 
-		[Test]
-		public void ThrowsExceptions ()
-		{
-			AssertRuleFailure<BadRule1> ("CheckMethod", 1);
-			AssertRuleFailure<BadRule2> ("set_RuleProperty", 1);
-			AssertRuleFailure<BadRule2> ("set_RulePrivateProperty", 1);
-		}
-	}
+      public int RuleProperty
+      {
+        get { return property_value; }
+        set
+        {
+          if (value < 0)
+            throw new ArgumentException ("Minimum value for RuleProperty is 0", "RuleProperty");
+          property_value = value;
+        }
+      }
+
+      [System.ComponentModel.Description ("Description")]
+      private int RulePrivateProperty
+      {
+        get { return property_value; }
+        set
+        {
+          if (value < 0)
+            throw new ArgumentException ("Minimum value for RuleProperty is 0", "RuleProperty");
+          property_value = value;
+        }
+      }
+    }
+
+
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<NotRule> ("DoSomething");
+    }
+
+    [Test]
+    public void DoesNotThrowExceptions ()
+    {
+      AssertRuleSuccess<GoodRule1> ("CheckMethod");
+      AssertRuleSuccess<GoodRule2> ("set_RuleProperty"); // such properties setters will be called in a runner
+      
+    }
+
+    [Test]
+    public void ThrowsExceptions ()
+    {
+      AssertRuleFailure<BadRule1> ("CheckMethod", 1);
+      AssertRuleFailure<BadRule2> ("set_RuleProperty", 1);
+      AssertRuleFailure<BadRule2> ("set_RulePrivateProperty", 1);
+    }
+  }
 }

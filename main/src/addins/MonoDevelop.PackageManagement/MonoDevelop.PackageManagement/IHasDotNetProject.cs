@@ -28,9 +28,9 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.PackageManagement
 {
-	interface IHasDotNetProject
-	{
-		Task SaveProject ();
-		IDotNetProject Project { get; }
-	}
+  interface IHasDotNetProject
+  {
+    Task SaveProject ();
+    IDotNetProject Project { get; }
+  }
 }

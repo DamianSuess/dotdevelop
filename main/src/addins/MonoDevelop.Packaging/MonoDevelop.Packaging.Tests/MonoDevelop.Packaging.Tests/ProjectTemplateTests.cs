@@ -39,166 +39,166 @@ using UnitTests;
 
 namespace MonoDevelop.Packaging.Tests
 {
-	[TestFixture]
-	public class ProjectTemplateTests : IdeTestBase
-	{
-		[Test]
-		public async Task CreatePackagingProjectFromTemplate ()
-		{
-			string templateId = "MonoDevelop.Packaging.Project";
-			var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
-			var dir = Util.CreateTmpDir (template.Id);
-			var cinfo = new ProjectCreateInformation {
-				ProjectBasePath = dir,
-				ProjectName = "ProjectName",
-				SolutionName = "SolutionName",
-				SolutionPath = dir
-			};
+  [TestFixture]
+  public class ProjectTemplateTests : IdeTestBase
+  {
+    [Test]
+    public async Task CreatePackagingProjectFromTemplate ()
+    {
+      string templateId = "MonoDevelop.Packaging.Project";
+      var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
+      var dir = Util.CreateTmpDir (template.Id);
+      var cinfo = new ProjectCreateInformation {
+        ProjectBasePath = dir,
+        ProjectName = "ProjectName",
+        SolutionName = "SolutionName",
+        SolutionPath = dir
+      };
 
-			var workspaceItem = await template.CreateWorkspaceItem (cinfo);
-			string solutionFileName = Path.Combine (dir, "SolutionName.sln");
-			await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
+      var workspaceItem = await template.CreateWorkspaceItem (cinfo);
+      string solutionFileName = Path.Combine (dir, "SolutionName.sln");
+      await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
 
-			string projectFileName = Path.Combine (dir, "ProjectName.nuproj");
-			var project = await MSBuildProject.LoadAsync (projectFileName);
+      string projectFileName = Path.Combine (dir, "ProjectName.nuproj");
+      var project = await MSBuildProject.LoadAsync (projectFileName);
 
-			// First element is NuGet.Packaging.props
-			var import = project.GetAllObjects ().FirstOrDefault () as MSBuildImport;
-			Assert.AreEqual (import.Project, @"$(NuGetAuthoringPath)\NuGet.Packaging.Authoring.props");
+      // First element is NuGet.Packaging.props
+      var import = project.GetAllObjects ().FirstOrDefault () as MSBuildImport;
+      Assert.AreEqual (import.Project, @"$(NuGetAuthoringPath)\NuGet.Packaging.Authoring.props");
 
-			// NuGet.Packaging.targets exists.
-			import = project.Imports.LastOrDefault () as MSBuildImport;
-			Assert.AreEqual (import.Project, @"$(NuGetAuthoringPath)\NuGet.Packaging.Authoring.targets");
+      // NuGet.Packaging.targets exists.
+      import = project.Imports.LastOrDefault () as MSBuildImport;
+      Assert.AreEqual (import.Project, @"$(NuGetAuthoringPath)\NuGet.Packaging.Authoring.targets");
 
-			int count = project.Imports.Count ();
-			import = project.Imports.Skip (count - 2).FirstOrDefault ();
-			Assert.AreEqual (import.Project, @"$(MSBuildBinPath)\Microsoft.Common.targets");
-		}
+      int count = project.Imports.Count ();
+      import = project.Imports.Skip (count - 2).FirstOrDefault ();
+      Assert.AreEqual (import.Project, @"$(MSBuildBinPath)\Microsoft.Common.targets");
+    }
 
-		[Test]
-		public async Task BuildPackagingProjectFromTemplate ()
-		{
-			string templateId = "MonoDevelop.Packaging.Project";
-			var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
-			var dir = Util.CreateTmpDir (template.Id);
-			var cinfo = new ProjectCreateInformation {
-				ProjectBasePath = dir,
-				ProjectName = "ProjectName",
-				SolutionName = "SolutionName",
-				SolutionPath = dir
-			};
-			cinfo.Parameters["PackageAuthors"] = "authors";
-			cinfo.Parameters["PackageId"] = "ProjectName";
-			cinfo.Parameters["PackageDescription"] = "Description";
-			cinfo.Parameters["PackageVersion"] = "1.0.0";
+    [Test]
+    public async Task BuildPackagingProjectFromTemplate ()
+    {
+      string templateId = "MonoDevelop.Packaging.Project";
+      var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
+      var dir = Util.CreateTmpDir (template.Id);
+      var cinfo = new ProjectCreateInformation {
+        ProjectBasePath = dir,
+        ProjectName = "ProjectName",
+        SolutionName = "SolutionName",
+        SolutionPath = dir
+      };
+      cinfo.Parameters["PackageAuthors"] = "authors";
+      cinfo.Parameters["PackageId"] = "ProjectName";
+      cinfo.Parameters["PackageDescription"] = "Description";
+      cinfo.Parameters["PackageVersion"] = "1.0.0";
 
-			var workspaceItem = await template.CreateWorkspaceItem (cinfo);
-			string solutionFileName = Path.Combine (dir, "SolutionName.sln");
-			await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
+      var workspaceItem = await template.CreateWorkspaceItem (cinfo);
+      string solutionFileName = Path.Combine (dir, "SolutionName.sln");
+      await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
 
-			await NuGetPackageInstaller.InstallPackages ((Solution)workspaceItem, template.PackageReferencesForCreatedProjects);
+      await NuGetPackageInstaller.InstallPackages ((Solution)workspaceItem, template.PackageReferencesForCreatedProjects);
 
-			var solution = (Solution)await Ide.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      var solution = (Solution)await Ide.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
 
-			// Ensure readme.txt has metadata to include it in the NuGet package.
-			var wizard = new TestablePackagingProjectTemplateWizard ();
-			wizard.ItemsCreated (new [] { solution });
+      // Ensure readme.txt has metadata to include it in the NuGet package.
+      var wizard = new TestablePackagingProjectTemplateWizard ();
+      wizard.ItemsCreated (new [] { solution });
 
-			BuildResult cr = await solution.Build (Util.GetMonitor (), "Debug");
-			Assert.IsNotNull (cr);
-			Assert.AreEqual (0, cr.ErrorCount);
-			Assert.AreEqual (0, cr.WarningCount);
+      BuildResult cr = await solution.Build (Util.GetMonitor (), "Debug");
+      Assert.IsNotNull (cr);
+      Assert.AreEqual (0, cr.ErrorCount);
+      Assert.AreEqual (0, cr.WarningCount);
 
-			string packageFileName = Path.Combine (dir, "bin", "Debug", "ProjectName.1.0.0.nupkg");
-			bool packageCreated = File.Exists (packageFileName);
-			Assert.IsTrue (packageCreated, "NuGet package not created.");
-		}
+      string packageFileName = Path.Combine (dir, "bin", "Debug", "ProjectName.1.0.0.nupkg");
+      bool packageCreated = File.Exists (packageFileName);
+      Assert.IsTrue (packageCreated, "NuGet package not created.");
+    }
 
-		[Test]
-		public async Task CreateMultiPlatformProjectFromTemplateWithAndroidOnly ()
-		{
-			if (!Platform.IsMac)
-				Assert.Ignore ("Platform not Mac - Ignoring CreateMultiPlatformProjectFromTemplateWithAndroidOnly");
+    [Test]
+    public async Task CreateMultiPlatformProjectFromTemplateWithAndroidOnly ()
+    {
+      if (!Platform.IsMac)
+        Assert.Ignore ("Platform not Mac - Ignoring CreateMultiPlatformProjectFromTemplateWithAndroidOnly");
 
-			string templateId = "MonoDevelop.Packaging.CrossPlatformLibrary";
-			var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
-			var dir = Util.CreateTmpDir (template.Id);
-			var cinfo = new ProjectCreateInformation {
-				ProjectBasePath = dir,
-				ProjectName = "ProjectName",
-				SolutionName = "SolutionName",
-				SolutionPath = dir
-			};
-			cinfo.Parameters["CreateAndroidProject"] = bool.TrueString;
-			cinfo.Parameters["CreateSharedProject"] = bool.TrueString;
-			cinfo.Parameters["CreateNuGetProject"] = bool.TrueString;
+      string templateId = "MonoDevelop.Packaging.CrossPlatformLibrary";
+      var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
+      var dir = Util.CreateTmpDir (template.Id);
+      var cinfo = new ProjectCreateInformation {
+        ProjectBasePath = dir,
+        ProjectName = "ProjectName",
+        SolutionName = "SolutionName",
+        SolutionPath = dir
+      };
+      cinfo.Parameters["CreateAndroidProject"] = bool.TrueString;
+      cinfo.Parameters["CreateSharedProject"] = bool.TrueString;
+      cinfo.Parameters["CreateNuGetProject"] = bool.TrueString;
 
-			var workspaceItem = await template.CreateWorkspaceItem (cinfo);
-			string solutionFileName = Path.Combine (dir, "SolutionName.sln");
-			await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
+      var workspaceItem = await template.CreateWorkspaceItem (cinfo);
+      string solutionFileName = Path.Combine (dir, "SolutionName.sln");
+      await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
 
-			var solution = (Solution) await Ide.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      var solution = (Solution) await Ide.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
 
-			var project = solution.GetAllProjects ().OfType<DotNetProject> ().FirstOrDefault (p => p.FileName.FileName == "ProjectName.NuGet.nuproj");
-			Assert.IsNotNull (project);
+      var project = solution.GetAllProjects ().OfType<DotNetProject> ().FirstOrDefault (p => p.FileName.FileName == "ProjectName.NuGet.nuproj");
+      Assert.IsNotNull (project);
 
-			var androidProject = solution.GetAllProjects ().OfType<DotNetProject> ().FirstOrDefault (p => p.FileName.FileName == "ProjectName.Android.csproj");
-			Assert.IsNotNull (androidProject);
+      var androidProject = solution.GetAllProjects ().OfType<DotNetProject> ().FirstOrDefault (p => p.FileName.FileName == "ProjectName.Android.csproj");
+      Assert.IsNotNull (androidProject);
 
-			var sharedProject = solution.GetAllProjects ().OfType<SharedAssetsProject> ().FirstOrDefault (p => p.FileName.FileName == "ProjectName.Shared.shproj");
-			Assert.IsNotNull (sharedProject);
+      var sharedProject = solution.GetAllProjects ().OfType<SharedAssetsProject> ().FirstOrDefault (p => p.FileName.FileName == "ProjectName.Shared.shproj");
+      Assert.IsNotNull (sharedProject);
 
-			var projectReference = project.References.FirstOrDefault (r => r.ReferenceType == ReferenceType.Project);
-			Assert.AreEqual (androidProject, projectReference.ResolveProject (solution));
+      var projectReference = project.References.FirstOrDefault (r => r.ReferenceType == ReferenceType.Project);
+      Assert.AreEqual (androidProject, projectReference.ResolveProject (solution));
 
-			projectReference = androidProject.References.FirstOrDefault (r => r.ReferenceType == ReferenceType.Project);
-			Assert.AreEqual (sharedProject, projectReference.ResolveProject (solution));
-		}
+      projectReference = androidProject.References.FirstOrDefault (r => r.ReferenceType == ReferenceType.Project);
+      Assert.AreEqual (sharedProject, projectReference.ResolveProject (solution));
+    }
 
-		[Test]
-		[Ignore] // https://github.com/mono/monodevelop/issues/5602
-		public async Task CreateMultiPlatformProjectFromTemplateWithPCLOnly ()
-		{
-			string templateId = "MonoDevelop.Packaging.CrossPlatformLibrary";
-			var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
-			var dir = Util.CreateTmpDir (template.Id);
-			var cinfo = new ProjectCreateInformation {
-				ProjectBasePath = dir,
-				ProjectName = "ProjectName",
-				SolutionName = "SolutionName",
-				SolutionPath = dir
-			};
-			cinfo.Parameters["ProjectName"] = cinfo.ProjectName;
-			cinfo.Parameters["CreatePortableProject"] = bool.TrueString;
-			cinfo.Parameters["PackageAuthors"] = "authors";
-			cinfo.Parameters["PackageId"] = "ProjectName";
-			cinfo.Parameters["PackageDescription"] = "Description";
-			cinfo.Parameters["PackageVersion"] = "1.0.0";
+    [Test]
+    [Ignore] // https://github.com/mono/monodevelop/issues/5602
+    public async Task CreateMultiPlatformProjectFromTemplateWithPCLOnly ()
+    {
+      string templateId = "MonoDevelop.Packaging.CrossPlatformLibrary";
+      var template = ProjectTemplate.ProjectTemplates.FirstOrDefault (t => t.Id == templateId);
+      var dir = Util.CreateTmpDir (template.Id);
+      var cinfo = new ProjectCreateInformation {
+        ProjectBasePath = dir,
+        ProjectName = "ProjectName",
+        SolutionName = "SolutionName",
+        SolutionPath = dir
+      };
+      cinfo.Parameters["ProjectName"] = cinfo.ProjectName;
+      cinfo.Parameters["CreatePortableProject"] = bool.TrueString;
+      cinfo.Parameters["PackageAuthors"] = "authors";
+      cinfo.Parameters["PackageId"] = "ProjectName";
+      cinfo.Parameters["PackageDescription"] = "Description";
+      cinfo.Parameters["PackageVersion"] = "1.0.0";
 
-			var workspaceItem = await template.CreateWorkspaceItem (cinfo);
+      var workspaceItem = await template.CreateWorkspaceItem (cinfo);
 
-			var wizard = new TestableCrossPlatformLibraryTemplateWizard ();
-			wizard.Parameters = cinfo.Parameters;
-			wizard.ItemsCreated (new [] { workspaceItem });
+      var wizard = new TestableCrossPlatformLibraryTemplateWizard ();
+      wizard.Parameters = cinfo.Parameters;
+      wizard.ItemsCreated (new [] { workspaceItem });
 
-			var project = ((Solution)workspaceItem).GetAllProjects ().First ();
-			project.MSBuildProject.GetGlobalPropertyGroup ().SetValue ("PackOnBuild", "true");
-			string solutionFileName = Path.Combine (dir, "SolutionName.sln");
-			await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
+      var project = ((Solution)workspaceItem).GetAllProjects ().First ();
+      project.MSBuildProject.GetGlobalPropertyGroup ().SetValue ("PackOnBuild", "true");
+      string solutionFileName = Path.Combine (dir, "SolutionName.sln");
+      await workspaceItem.SaveAsync (solutionFileName, Util.GetMonitor ());
 
-			await NuGetPackageInstaller.InstallPackages ((Solution)workspaceItem, template.PackageReferencesForCreatedProjects);
+      await NuGetPackageInstaller.InstallPackages ((Solution)workspaceItem, template.PackageReferencesForCreatedProjects);
 
-			var solution = (Solution)await Ide.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			project = solution.GetAllProjects ().First ();
-			BuildResult cr = await solution.Build (Util.GetMonitor (), "Debug");
-			Assert.IsNotNull (cr);
-			Assert.AreEqual (0, cr.ErrorCount);
-			Assert.AreEqual (0, cr.WarningCount);
+      var solution = (Solution)await Ide.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      project = solution.GetAllProjects ().First ();
+      BuildResult cr = await solution.Build (Util.GetMonitor (), "Debug");
+      Assert.IsNotNull (cr);
+      Assert.AreEqual (0, cr.ErrorCount);
+      Assert.AreEqual (0, cr.WarningCount);
 
-			string packageFileName = Path.Combine (dir, "bin", "Debug", "ProjectName.1.0.0.nupkg");
-			bool packageCreated = File.Exists (packageFileName);
-			Assert.IsTrue (packageCreated, "NuGet package not created.");
-		}
-	}
+      string packageFileName = Path.Combine (dir, "bin", "Debug", "ProjectName.1.0.0.nupkg");
+      bool packageCreated = File.Exists (packageFileName);
+      Assert.IsTrue (packageCreated, "NuGet package not created.");
+    }
+  }
 }
 

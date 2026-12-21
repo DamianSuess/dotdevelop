@@ -2,7 +2,7 @@
 // Gendarme.Rules.BadPractice.AvoidNullCheckWithAsOperatorRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -38,104 +38,104 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.BadPractice {
 
-	/// <summary>
-	/// The rule will detect if a null check is done before using the <c>as</c> operator. 
-	/// This null check is not needed, a <c>null</c> instance will return <c>null</c>,
-	/// and the code will need to deal with <c>as</c> returning a null value anyway.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public string AsString (object obj)
-	/// {
-	///	return (o == null) ? null : o as string;
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public string AsString (object obj)
-	/// {
-	///	return (o as string);
-	/// }
-	/// </code>
-	/// </example>
-	// as suggested in https://bugzilla.novell.com/show_bug.cgi?id=651305
-	[Problem ("An unneeded null check is done before using the 'as' operator.")]
-	[Solution ("Remove the extraneous null check")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class AvoidNullCheckWithAsOperatorRule : Rule, IMethodRule {
+  /// <summary>
+  /// The rule will detect if a null check is done before using the <c>as</c> operator. 
+  /// This null check is not needed, a <c>null</c> instance will return <c>null</c>,
+  /// and the code will need to deal with <c>as</c> returning a null value anyway.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public string AsString (object obj)
+  /// {
+  ///  return (o == null) ? null : o as string;
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public string AsString (object obj)
+  /// {
+  ///  return (o as string);
+  /// }
+  /// </code>
+  /// </example>
+  // as suggested in https://bugzilla.novell.com/show_bug.cgi?id=651305
+  [Problem ("An unneeded null check is done before using the 'as' operator.")]
+  [Solution ("Remove the extraneous null check")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class AvoidNullCheckWithAsOperatorRule : Rule, IMethodRule {
 
-		OpCodeBitmask mask = new OpCodeBitmask (0x100000, 0x10000000000000, 0x0, 0x0);
+    OpCodeBitmask mask = new OpCodeBitmask (0x100000, 0x10000000000000, 0x0, 0x0);
 
-		static bool CheckFalseBranch (Instruction ins)
-		{
-			Instruction next = ins.Next;
-			if (!next.Is (ins.Previous.OpCode.Code))
-				return false;
+    static bool CheckFalseBranch (Instruction ins)
+    {
+      Instruction next = ins.Next;
+      if (!next.Is (ins.Previous.OpCode.Code))
+        return false;
 
-			if (!(ins.Operand as Instruction).Is (Code.Ldnull))
-				return false;
+      if (!(ins.Operand as Instruction).Is (Code.Ldnull))
+        return false;
 
-			return CheckIsinst (next.Next);
-		}
+      return CheckIsinst (next.Next);
+    }
 
-		static bool CheckTrueBranch (Instruction ins)
-		{
-			if (!ins.Next.Is (Code.Ldnull))
-				return false;
+    static bool CheckTrueBranch (Instruction ins)
+    {
+      if (!ins.Next.Is (Code.Ldnull))
+        return false;
 
-			Instruction br = (ins.Operand as Instruction);
-			if (ins.Previous.OpCode.Code != br.OpCode.Code)
-				return false;
+      Instruction br = (ins.Operand as Instruction);
+      if (ins.Previous.OpCode.Code != br.OpCode.Code)
+        return false;
 
-			return CheckIsinst (br.Next);
-		}
+      return CheckIsinst (br.Next);
+    }
 
-		static bool CheckIsinst (Instruction ins)
-		{
-			if (!ins.Is (Code.Isinst))
-				return false;
-			return (ins.Next.OpCode.FlowControl != FlowControl.Cond_Branch);
-		}
+    static bool CheckIsinst (Instruction ins)
+    {
+      if (!ins.Is (Code.Isinst))
+        return false;
+      return (ins.Next.OpCode.FlowControl != FlowControl.Cond_Branch);
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule only applies to methods with IL...
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule only applies to methods with IL...
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// and when the IL contains both a isinst and ldnull
-			if (!mask.IsSubsetOf (OpCodeEngine.GetBitmask (method)))
-				return RuleResult.DoesNotApply;
+      // and when the IL contains both a isinst and ldnull
+      if (!mask.IsSubsetOf (OpCodeEngine.GetBitmask (method)))
+        return RuleResult.DoesNotApply;
 
-			foreach (Instruction ins in method.Body.Instructions) {
-				bool detected = false;
-				switch (ins.OpCode.Code) {
-				case Code.Brfalse_S:
-				case Code.Brfalse:
-					detected = CheckFalseBranch (ins);
-					break;
-				case Code.Brtrue_S:
-				case Code.Brtrue:
-					detected = CheckTrueBranch (ins);
-					break;
-				}
-				if (detected)
-					Runner.Report (method, ins, Severity.Medium, Confidence.Normal);
-			}
+      foreach (Instruction ins in method.Body.Instructions) {
+        bool detected = false;
+        switch (ins.OpCode.Code) {
+        case Code.Brfalse_S:
+        case Code.Brfalse:
+          detected = CheckFalseBranch (ins);
+          break;
+        case Code.Brtrue_S:
+        case Code.Brtrue:
+          detected = CheckTrueBranch (ins);
+          break;
+        }
+        if (detected)
+          Runner.Report (method, ins, Severity.Medium, Confidence.Normal);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
+      return Runner.CurrentRuleResult;
+    }
 #if false
-		public void Bitmask ()
-		{
-			OpCodeBitmask mask = new OpCodeBitmask ();
-			mask.Set (Code.Isinst);
-			mask.Set (Code.Ldnull);
-			Console.WriteLine (mask);
-		}
+    public void Bitmask ()
+    {
+      OpCodeBitmask mask = new OpCodeBitmask ();
+      mask.Set (Code.Isinst);
+      mask.Set (Code.Ldnull);
+      Console.WriteLine (mask);
+    }
 #endif
-	}
+  }
 }

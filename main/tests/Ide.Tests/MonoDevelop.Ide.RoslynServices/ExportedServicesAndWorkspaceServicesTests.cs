@@ -34,33 +34,33 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	[TestFixture]
-	public class ExportedServicesAndWorkspaceServicesTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class ExportedServicesAndWorkspaceServicesTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		[Test]
-		public async Task ServiceIsRegistered ()
-		{
-			// Initialize MEF
-			var manager = await Runtime.GetService<CompositionManager> ();
-			manager.AssertExportsContains<IOptionPersister, MonoDevelopGlobalOptionPersister> ();
-		}
+    [Test]
+    public async Task ServiceIsRegistered ()
+    {
+      // Initialize MEF
+      var manager = await Runtime.GetService<CompositionManager> ();
+      manager.AssertExportsContains<IOptionPersister, MonoDevelopGlobalOptionPersister> ();
+    }
 
-		[Test]
-		public async Task WorkspaceServiceIsRegistered ()
-		{
-			using (var testCase = await SetupTestCase ("class MyClass {}")) {
-				var doc = testCase.Document;
+    [Test]
+    public async Task WorkspaceServiceIsRegistered ()
+    {
+      using (var testCase = await SetupTestCase ("class MyClass {}")) {
+        var doc = testCase.Document;
 
-				AssertWorkspaceService<INotificationService, MonoDevelopNotificationServiceFactory.MonoDevelopNotificationService> ();
+        AssertWorkspaceService<INotificationService, MonoDevelopNotificationServiceFactory.MonoDevelopNotificationService> ();
 
-				void AssertWorkspaceService<TExport, TActual> () where TExport : IWorkspaceService
-				{
-					var actual = doc.DocumentContext.RoslynWorkspace.Services.GetService<TExport> ();
-					Assert.That (actual, Is.TypeOf<TActual> ());
-				}
-			}
-		}
-	}
+        void AssertWorkspaceService<TExport, TActual> () where TExport : IWorkspaceService
+        {
+          var actual = doc.DocumentContext.RoslynWorkspace.Services.GetService<TExport> ();
+          Assert.That (actual, Is.TypeOf<TActual> ());
+        }
+      }
+    }
+  }
 }

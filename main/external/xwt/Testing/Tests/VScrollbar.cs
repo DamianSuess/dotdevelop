@@ -27,11 +27,11 @@ using System;
 
 namespace GtkTestRunner
 {
-	public class VScrollbar
-	{
-		public VScrollbar ()
-		{
-		}
-	}
+  public class VScrollbar
+  {
+    public VScrollbar ()
+    {
+    }
+  }
 }
 

@@ -33,98 +33,98 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Equal expression comparison",
-	                  Description="Comparing equal expression for equality is usually useless",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "EqualExpressionComparison")]
-	public class EqualExpressionComparisonIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<EqualExpressionComparisonIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+  [IssueDescription("Equal expression comparison",
+                    Description="Comparing equal expression for equality is usually useless",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "EqualExpressionComparison")]
+  public class EqualExpressionComparisonIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<EqualExpressionComparisonIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			void AddIssue(AstNode nodeToReplace, AstNode highlightNode, bool replaceWithTrue)
-			{
-				AddIssue(new CodeIssue(
-					highlightNode, 
-					ctx.TranslateString("Equal expression comparison"), 
-					replaceWithTrue ? ctx.TranslateString("Replace with 'true'") : ctx.TranslateString("Replace with 'false'"), 
-					script =>  {
-						script.Replace(nodeToReplace, new PrimitiveExpression(replaceWithTrue));
-					}
-				));
-			}
+      void AddIssue(AstNode nodeToReplace, AstNode highlightNode, bool replaceWithTrue)
+      {
+        AddIssue(new CodeIssue(
+          highlightNode, 
+          ctx.TranslateString("Equal expression comparison"), 
+          replaceWithTrue ? ctx.TranslateString("Replace with 'true'") : ctx.TranslateString("Replace with 'false'"), 
+          script =>  {
+            script.Replace(nodeToReplace, new PrimitiveExpression(replaceWithTrue));
+          }
+        ));
+      }
 
 
-			readonly BinaryOperatorExpression pattern = 
-				new BinaryOperatorExpression(
-					PatternHelper.OptionalParentheses(new AnyNode("expression")), 
-					BinaryOperatorType.Any, 
-					PatternHelper.OptionalParentheses(new Backreference("expression"))
-				);
+      readonly BinaryOperatorExpression pattern = 
+        new BinaryOperatorExpression(
+          PatternHelper.OptionalParentheses(new AnyNode("expression")), 
+          BinaryOperatorType.Any, 
+          PatternHelper.OptionalParentheses(new Backreference("expression"))
+        );
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
 
-				if (binaryOperatorExpression.Operator != BinaryOperatorType.Equality &&
-				    binaryOperatorExpression.Operator != BinaryOperatorType.InEquality &&
-				    binaryOperatorExpression.Operator != BinaryOperatorType.GreaterThan &&
-				    binaryOperatorExpression.Operator != BinaryOperatorType.GreaterThanOrEqual &&
-				    binaryOperatorExpression.Operator != BinaryOperatorType.LessThan &&
-				    binaryOperatorExpression.Operator != BinaryOperatorType.LessThanOrEqual) {
-					return;
-				}
+        if (binaryOperatorExpression.Operator != BinaryOperatorType.Equality &&
+            binaryOperatorExpression.Operator != BinaryOperatorType.InEquality &&
+            binaryOperatorExpression.Operator != BinaryOperatorType.GreaterThan &&
+            binaryOperatorExpression.Operator != BinaryOperatorType.GreaterThanOrEqual &&
+            binaryOperatorExpression.Operator != BinaryOperatorType.LessThan &&
+            binaryOperatorExpression.Operator != BinaryOperatorType.LessThanOrEqual) {
+          return;
+        }
 
-				var match = pattern.Match(binaryOperatorExpression);
-				if (match.Success) {
-					AddIssue(binaryOperatorExpression, binaryOperatorExpression.OperatorToken, binaryOperatorExpression.Operator == BinaryOperatorType.Equality);
-					return;
-				}
-			}
+        var match = pattern.Match(binaryOperatorExpression);
+        if (match.Success) {
+          AddIssue(binaryOperatorExpression, binaryOperatorExpression.OperatorToken, binaryOperatorExpression.Operator == BinaryOperatorType.Equality);
+          return;
+        }
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				var rr = ctx.Resolve(invocationExpression) as InvocationResolveResult;
-				if (rr == null || rr.Member.Name != "Equals" || !rr.Member.ReturnType.IsKnownType(KnownTypeCode.Boolean))
-					return;
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        var rr = ctx.Resolve(invocationExpression) as InvocationResolveResult;
+        if (rr == null || rr.Member.Name != "Equals" || !rr.Member.ReturnType.IsKnownType(KnownTypeCode.Boolean))
+          return;
 
-				if (rr.Member.IsStatic) {
-					if (rr.Member.Parameters.Count != 2)
-						return;
-					if (CSharpUtil.AreConditionsEqual(invocationExpression.Arguments.FirstOrDefault(), invocationExpression.Arguments.Last())) {
-						if ((invocationExpression.Parent is UnaryOperatorExpression) && ((UnaryOperatorExpression)invocationExpression.Parent).Operator == UnaryOperatorType.Not) {
-							AddIssue(invocationExpression.Parent, invocationExpression.Parent, false);
-						} else {
-							AddIssue(invocationExpression, invocationExpression, true);
-						}
-					}
-				} else {
-					if (rr.Member.Parameters.Count != 1)
-						return;
-					var target = invocationExpression.Target as MemberReferenceExpression;
-					if (target == null)
-						return;
-					if (CSharpUtil.AreConditionsEqual(invocationExpression.Arguments.FirstOrDefault(), target.Target)) {
-						if ((invocationExpression.Parent is UnaryOperatorExpression) && ((UnaryOperatorExpression)invocationExpression.Parent).Operator == UnaryOperatorType.Not) {
-							AddIssue(invocationExpression.Parent, invocationExpression.Parent, false);
-						} else {
-							AddIssue(invocationExpression, invocationExpression, true);
-						}
-					}
-				}
+        if (rr.Member.IsStatic) {
+          if (rr.Member.Parameters.Count != 2)
+            return;
+          if (CSharpUtil.AreConditionsEqual(invocationExpression.Arguments.FirstOrDefault(), invocationExpression.Arguments.Last())) {
+            if ((invocationExpression.Parent is UnaryOperatorExpression) && ((UnaryOperatorExpression)invocationExpression.Parent).Operator == UnaryOperatorType.Not) {
+              AddIssue(invocationExpression.Parent, invocationExpression.Parent, false);
+            } else {
+              AddIssue(invocationExpression, invocationExpression, true);
+            }
+          }
+        } else {
+          if (rr.Member.Parameters.Count != 1)
+            return;
+          var target = invocationExpression.Target as MemberReferenceExpression;
+          if (target == null)
+            return;
+          if (CSharpUtil.AreConditionsEqual(invocationExpression.Arguments.FirstOrDefault(), target.Target)) {
+            if ((invocationExpression.Parent is UnaryOperatorExpression) && ((UnaryOperatorExpression)invocationExpression.Parent).Operator == UnaryOperatorType.Not) {
+              AddIssue(invocationExpression.Parent, invocationExpression.Parent, false);
+            } else {
+              AddIssue(invocationExpression, invocationExpression, true);
+            }
+          }
+        }
 
-			}
-		}
-	}
+      }
+    }
+  }
 }
 

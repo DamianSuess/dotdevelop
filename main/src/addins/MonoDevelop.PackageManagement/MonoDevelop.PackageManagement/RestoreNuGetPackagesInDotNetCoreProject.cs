@@ -32,53 +32,53 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	class RestoreNuGetPackagesInDotNetCoreProject : IPackageAction
-	{
-		IPackageManagementEvents packageManagementEvents;
-		MonoDevelopBuildIntegratedRestorer packageRestorer;
-		BuildIntegratedNuGetProject nugetProject;
-		DotNetProject project;
+  class RestoreNuGetPackagesInDotNetCoreProject : IPackageAction
+  {
+    IPackageManagementEvents packageManagementEvents;
+    MonoDevelopBuildIntegratedRestorer packageRestorer;
+    BuildIntegratedNuGetProject nugetProject;
+    DotNetProject project;
 
-		public RestoreNuGetPackagesInDotNetCoreProject (DotNetProject project)
-		{
-			this.project = project;
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+    public RestoreNuGetPackagesInDotNetCoreProject (DotNetProject project)
+    {
+      this.project = project;
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
 
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
-			nugetProject = solutionManager.GetNuGetProject (new DotNetProjectProxy (project)) as BuildIntegratedNuGetProject;
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+      nugetProject = solutionManager.GetNuGetProject (new DotNetProjectProxy (project)) as BuildIntegratedNuGetProject;
 
-			packageRestorer = new MonoDevelopBuildIntegratedRestorer (solutionManager);
-		}
+      packageRestorer = new MonoDevelopBuildIntegratedRestorer (solutionManager);
+    }
 
-		public bool ReloadProject { get; set; }
+    public bool ReloadProject { get; set; }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Restore; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Restore; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			Task task = ExecuteAsync (cancellationToken);
-			using (var restoreTask = new PackageRestoreTask (task)) {
-				task.Wait ();
-			}
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      Task task = ExecuteAsync (cancellationToken);
+      using (var restoreTask = new PackageRestoreTask (task)) {
+        task.Wait ();
+      }
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			await packageRestorer.RestorePackages (nugetProject, cancellationToken);
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      await packageRestorer.RestorePackages (nugetProject, cancellationToken);
 
-			packageManagementEvents.OnPackagesRestored ();
-		}
-	}
+      packageManagementEvents.OnPackagesRestored ();
+    }
+  }
 }

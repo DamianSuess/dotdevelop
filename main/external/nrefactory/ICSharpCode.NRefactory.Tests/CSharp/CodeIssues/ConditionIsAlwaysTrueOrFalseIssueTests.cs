@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConditionIsAlwaysTrueOrFalseIssueTests: InspectionActionTestBase
-	{
-		[Test]
-		public void TestComparsionWithNull ()
-		{
-			Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
+  [TestFixture]
+  public class ConditionIsAlwaysTrueOrFalseIssueTests: InspectionActionTestBase
+  {
+    [Test]
+    public void TestComparsionWithNull ()
+    {
+      Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
 class Test
 {
 	void Foo(int i)
@@ -56,13 +56,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestComparsionWithNullCase2 ()
-		{
-			Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void TestComparsionWithNullCase2 ()
+    {
+      Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
 enum Bar { A, B }
 class Test
 {
@@ -83,13 +83,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestComparison ()
-		{
-			Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void TestComparison ()
+    {
+      Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
 class Test
 {
 	void Foo(int i)
@@ -108,12 +108,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestUnary ()
-		{
-			Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void TestUnary ()
+    {
+      Test<ConditionIsAlwaysTrueOrFalseIssue>(@"
 class Test
 {
 	void Foo(int i)
@@ -132,13 +132,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
 class Test
 {
 	void Foo(int i)
@@ -149,13 +149,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void CompareWithNullable ()
-		{
-			TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void CompareWithNullable ()
+    {
+      TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
 class Bar
 {
 	public void Test(int? a)
@@ -166,12 +166,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void UserDefinedOperatorsNoReferences()
-		{
-			TestIssue<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void UserDefinedOperatorsNoReferences()
+    {
+      TestIssue<ConditionIsAlwaysTrueOrFalseIssue>(@"
 struct Foo 
 {
 	public static bool operator ==(Foo value, Foo o)
@@ -195,12 +195,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void UserDefinedOperators()
-		{
-			TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    [Test]
+    public void UserDefinedOperators()
+    {
+      TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
 struct Foo 
 {
 	public static bool operator ==(Foo value, object o)
@@ -224,16 +224,16 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 15099 - Wrong always true context
-		/// </summary>
-		[Test]
-		public void TestBug15099()
-		{
-			TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
+    /// <summary>
+    /// Bug 15099 - Wrong always true context
+    /// </summary>
+    [Test]
+    public void TestBug15099()
+    {
+      TestWrongContext<ConditionIsAlwaysTrueOrFalseIssue>(@"
 struct Foo 
 {
 	string name;
@@ -267,10 +267,10 @@ class Bar
 		System.Console.WriteLine (foo == null);
 	}
 }");
-		}
+    }
 
 
 
-	}
+  }
 }
 

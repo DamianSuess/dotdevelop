@@ -29,86 +29,86 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	public class ButtonBarGroup
-	{
-		// The title of the button group. Used for accessibility
-		public string Title { get; private set; }
+  public class ButtonBarGroup
+  {
+    // The title of the button group. Used for accessibility
+    public string Title { get; private set; }
 
-		// The buttons in this group
-		public List<IButtonBarButton> Buttons { get; }
+    // The buttons in this group
+    public List<IButtonBarButton> Buttons { get; }
 
-		public ButtonBarGroup (string title)
-		{
-			Title = title;
-			Buttons = new List<IButtonBarButton> ();
-		}
-	}
+    public ButtonBarGroup (string title)
+    {
+      Title = title;
+      Buttons = new List<IButtonBarButton> ();
+    }
+  }
 
-	public interface IButtonBarButton
-	{
-		/// <summary>
-		/// Gets the icon that should be used for the button.
-		/// </summary>
-		/// <value>The icon id.</value>
-		IconId Image { get; }
+  public interface IButtonBarButton
+  {
+    /// <summary>
+    /// Gets the icon that should be used for the button.
+    /// </summary>
+    /// <value>The icon id.</value>
+    IconId Image { get; }
 
-		/// <summary>
-		/// Gets whether the button should be enabled.
-		/// </summary>
-		/// <value><c>true</c> if enabled; otherwise, <c>false</c>.</value>
-		bool Enabled { get; }
+    /// <summary>
+    /// Gets whether the button should be enabled.
+    /// </summary>
+    /// <value><c>true</c> if enabled; otherwise, <c>false</c>.</value>
+    bool Enabled { get; }
 
-		/// <summary>
-		/// Gets whether the button should be visible.
-		/// </summary>
-		/// <value><c>true</c> if visible; otherwise, <c>false</c>.</value>
-		bool Visible { get; }
+    /// <summary>
+    /// Gets whether the button should be visible.
+    /// </summary>
+    /// <value><c>true</c> if visible; otherwise, <c>false</c>.</value>
+    bool Visible { get; }
 
-		/// <summary>
-		/// Gets whether the button is a separator.
-		/// </summary>
-		/// <value><c>true</c> if this instance is separator; otherwise, <c>false</c>.</value>
-		bool IsSeparator { get; }
+    /// <summary>
+    /// Gets whether the button is a separator.
+    /// </summary>
+    /// <value><c>true</c> if this instance is separator; otherwise, <c>false</c>.</value>
+    bool IsSeparator { get; }
 
-		/// <summary>
-		/// Gets the button tooltip.
-		/// </summary>
-		/// <value>The tooltip.</value>
-		string Tooltip { get; }
+    /// <summary>
+    /// Gets the button tooltip.
+    /// </summary>
+    /// <value>The tooltip.</value>
+    string Tooltip { get; }
 
-		/// <summary>
-		/// Gets the button title
-		/// </summary>
-		/// <value>The title.</value>
-		string Title { get; }
+    /// <summary>
+    /// Gets the button title
+    /// </summary>
+    /// <value>The title.</value>
+    string Title { get; }
 
-		/// <summary>
-		/// Use this when the button is clicked.
-		/// </summary>
-		void NotifyPushed ();
+    /// <summary>
+    /// Use this when the button is clicked.
+    /// </summary>
+    void NotifyPushed ();
 
-		/// <summary>
-		/// Occurs when Enabled is changed.
-		/// </summary>
-		event EventHandler EnabledChanged;
+    /// <summary>
+    /// Occurs when Enabled is changed.
+    /// </summary>
+    event EventHandler EnabledChanged;
 
-		/// <summary>
-		/// Occurs when the image is changed.
-		/// </summary>
-		event EventHandler ImageChanged;
+    /// <summary>
+    /// Occurs when the image is changed.
+    /// </summary>
+    event EventHandler ImageChanged;
 
-		/// <summary>
-		/// Occurs when Visible is changed.
-		/// </summary>
-		event EventHandler VisibleChanged;
+    /// <summary>
+    /// Occurs when Visible is changed.
+    /// </summary>
+    event EventHandler VisibleChanged;
 
-		/// <summary>
-		/// Occurs when the tooltip changed.
-		/// </summary>
-		event EventHandler TooltipChanged;
+    /// <summary>
+    /// Occurs when the tooltip changed.
+    /// </summary>
+    event EventHandler TooltipChanged;
 
-		/// Occurs when the title is changed
-		event EventHandler TitleChanged;
-	}
+    /// Occurs when the title is changed
+    event EventHandler TitleChanged;
+  }
 }
 

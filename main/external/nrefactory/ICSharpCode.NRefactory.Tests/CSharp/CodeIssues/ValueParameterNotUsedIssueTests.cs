@@ -32,8 +32,8 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
  
-	public class ValueParameterNotUsedIssueTests : InspectionActionTestBase
-	{
+  public class ValueParameterNotUsedIssueTests : InspectionActionTestBase
+  {
        
         [Test]
         public void TestPropertySetter()
@@ -81,10 +81,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
             TestWrongContext<ValueParameterNotUsedIssue>(input);
         }
 
-		[Test]
-		public void TestMatchingIndexerSetter()
-		{
-			var input = @"class A
+    [Test]
+    public void TestMatchingIndexerSetter()
+    {
+      var input = @"class A
 {
 	A this[int index]
 	{
@@ -92,15 +92,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
 
-		[Test]
-		public void TestMatchingEventAdder()
-		{
-			var input = @"class A	
+    [Test]
+    public void TestMatchingEventAdder()
+    {
+      var input = @"class A	
 {
 	delegate void TestEventHandler ();
 	TestEventHandler eventTested;
@@ -113,15 +113,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
 
-		[Test]
-		public void TestNonMatchingIndexerSetter()
-		{
-			var input = @"class A
+    [Test]
+    public void TestNonMatchingIndexerSetter()
+    {
+      var input = @"class A
 {
 	A this[int index]
 	{
@@ -130,51 +130,51 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresAutoSetter()
-		{
-			var input = @"class A
+    [Test]
+    public void IgnoresAutoSetter()
+    {
+      var input = @"class A
 {
 	string  Property { set; }
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoreReadOnlyProperty()
-		{
-			var input = @"class A
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoreReadOnlyProperty()
+    {
+      var input = @"class A
 {
 	string  Property { get; }
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void DoesNotCrashOnNullIndexerAccessorBody()
-		{
-			var input = @"abstract class A
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void DoesNotCrashOnNullIndexerAccessorBody()
+    {
+      var input = @"abstract class A
 {
 	public abstract string this[int i] { get; set; }
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void DoesNotWarnOnExceptionThrowingAccessor()
-		{
-			var input = @"abstract class A
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void DoesNotWarnOnExceptionThrowingAccessor()
+    {
+      var input = @"abstract class A
 {
 	public string Property
 	{
@@ -183,10 +183,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
         [Test]
         public void DoesNotWarnOnEmptyCustomEvent()
@@ -223,6 +223,6 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
             var issues = GetIssues(new ValueParameterNotUsedIssue(), input, out context);
             Assert.AreEqual(0, issues.Count);
         }
-	}
+  }
 }
 

@@ -28,35 +28,35 @@ using Xwt.Backends;
 
 namespace Xwt.Drawing
 {
-	public class DrawingImage: Image
-	{
-		public DrawingImage ()
-		{
-			Backend = Toolkit.CurrentEngine.ImageBackendHandler.CreateCustomDrawn (Draw);
-			Init ();
-			NativeRef.SetCustomDrawSource (Draw);
-		}
+  public class DrawingImage: Image
+  {
+    public DrawingImage ()
+    {
+      Backend = Toolkit.CurrentEngine.ImageBackendHandler.CreateCustomDrawn (Draw);
+      Init ();
+      NativeRef.SetCustomDrawSource (Draw);
+    }
 
-		void Draw (object ctx, Rectangle bounds, ImageDescription idesc, Toolkit toolkit)
-		{
-			var c = new Context (ctx, toolkit);
-			c.Reset (null);
-			c.Save ();
-			if (idesc.Styles != StyleSet.Empty)
-				c.SetStyles (idesc.Styles);
-			c.GlobalAlpha = idesc.Alpha;
-			OnDraw (c, bounds);
-			c.Restore ();
-		}
+    void Draw (object ctx, Rectangle bounds, ImageDescription idesc, Toolkit toolkit)
+    {
+      var c = new Context (ctx, toolkit);
+      c.Reset (null);
+      c.Save ();
+      if (idesc.Styles != StyleSet.Empty)
+        c.SetStyles (idesc.Styles);
+      c.GlobalAlpha = idesc.Alpha;
+      OnDraw (c, bounds);
+      c.Restore ();
+    }
 
-		protected virtual void OnDraw (Context ctx, Rectangle bounds)
-		{
-		}
+    protected virtual void OnDraw (Context ctx, Rectangle bounds)
+    {
+    }
 
-		protected override Size GetDefaultSize ()
-		{
-			return Size.Zero;
-		}
-	}
+    protected override Size GetDefaultSize ()
+    {
+      return Size.Zero;
+    }
+  }
 }
 

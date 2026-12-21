@@ -30,64 +30,64 @@ using System.Linq;
 
 namespace MonoDevelop.DesignerSupport
 {
-	[TestFixture]
-	public class ProjectFileDescriptorTests : IdeTestBase
-	{
-		[Test]
-		public void GeneratorStandardValues ()
-		{
-			using var project = new FileContainerProject ();
-			project.Files.Add (new ProjectFile ("bar.cs") { Generator = "MyCustomTool" });
-			project.Files.Add (new ProjectFile ("baz.resx") { Generator = "ResXFileCodeGenerator" });
+  [TestFixture]
+  public class ProjectFileDescriptorTests : IdeTestBase
+  {
+    [Test]
+    public void GeneratorStandardValues ()
+    {
+      using var project = new FileContainerProject ();
+      project.Files.Add (new ProjectFile ("bar.cs") { Generator = "MyCustomTool" });
+      project.Files.Add (new ProjectFile ("baz.resx") { Generator = "ResXFileCodeGenerator" });
 
-			var file = new ProjectFile ("foo.tt");
-			project.Files.Add (file);
+      var file = new ProjectFile ("foo.tt");
+      project.Files.Add (file);
 
-			using var desc = new ProjectFileDescriptor (file);
-			var props = desc.GetProperties ();
+      using var desc = new ProjectFileDescriptor (file);
+      var props = desc.GetProperties ();
 
-			var genProp = props.Find ("Generator", false);
-			Assert.NotNull (genProp);
+      var genProp = props.Find ("Generator", false);
+      Assert.NotNull (genProp);
 
-			Assert.True (genProp.Converter.GetStandardValuesSupported ());
+      Assert.True (genProp.Converter.GetStandardValuesSupported ());
 
-			var ctx = new SimpleTypeDescriptorContext (null, desc);
-			var standardVals = genProp.Converter.GetStandardValues (ctx);
-			Assert.NotNull (standardVals);
+      var ctx = new SimpleTypeDescriptorContext (null, desc);
+      var standardVals = genProp.Converter.GetStandardValues (ctx);
+      Assert.NotNull (standardVals);
 
-			var standardStrings = standardVals.OfType<string> ().ToList ();
-			Assert.AreEqual (standardVals.Count, standardStrings.Count);
+      var standardStrings = standardVals.OfType<string> ().ToList ();
+      Assert.AreEqual (standardVals.Count, standardStrings.Count);
 
-			// resx generator is filtered to resx files so it shouldn't be here
-			// even though another file in the project uses it
-			Assert.False (standardStrings.Contains ("ResXFileCodeGenerator"));
+      // resx generator is filtered to resx files so it shouldn't be here
+      // even though another file in the project uses it
+      Assert.False (standardStrings.Contains ("ResXFileCodeGenerator"));
 
-			// t4 generator is registered for tt files so it should be here
-			// even though it's not used on any other file in the project yet
-			Assert.True (standardStrings.Contains ("TextTemplatingFileGenerator"));
+      // t4 generator is registered for tt files so it should be here
+      // even though it's not used on any other file in the project yet
+      Assert.True (standardStrings.Contains ("TextTemplatingFileGenerator"));
 
-			// make sure other generators seen in the project are here
-			Assert.True (standardStrings.Contains ("MyCustomTool"));
-		}
-	}
+      // make sure other generators seen in the project are here
+      Assert.True (standardStrings.Contains ("MyCustomTool"));
+    }
+  }
 
-	class FileContainerProject : Project
-	{
-		public FileContainerProject ()
-		{
-			Initialize (this);
-		}
-	}
+  class FileContainerProject : Project
+  {
+    public FileContainerProject ()
+    {
+      Initialize (this);
+    }
+  }
 
-	class SimpleTypeDescriptorContext : ITypeDescriptorContext
-	{
-		public SimpleTypeDescriptorContext (PropertyDescriptor descriptor, object instance)
-		{
-			PropertyDescriptor = descriptor;
-			Instance = instance;
-		}
+  class SimpleTypeDescriptorContext : ITypeDescriptorContext
+  {
+    public SimpleTypeDescriptorContext (PropertyDescriptor descriptor, object instance)
+    {
+      PropertyDescriptor = descriptor;
+      Instance = instance;
+    }
 
-		public IContainer Container => throw new NotImplementedException ();
+    public IContainer Container => throw new NotImplementedException ();
 
         public object Instance { get; }
 
@@ -95,8 +95,8 @@ namespace MonoDevelop.DesignerSupport
 
         public object GetService (Type serviceType) => new NotImplementedException ();
 
-		public void OnComponentChanged () => throw new NotImplementedException ();
+    public void OnComponentChanged () => throw new NotImplementedException ();
 
-		public bool OnComponentChanging () => throw new NotImplementedException ();
-	}
+    public bool OnComponentChanging () => throw new NotImplementedException ();
+  }
 }

@@ -30,13 +30,13 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	
-	
-	public class BaseLogger
-	{
-		
-		public BaseLogger()
-		{
-		}
-	}
+  
+  
+  public class BaseLogger
+  {
+    
+    public BaseLogger()
+    {
+    }
+  }
 }

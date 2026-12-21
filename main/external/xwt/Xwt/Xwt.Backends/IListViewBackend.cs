@@ -28,34 +28,34 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IListViewBackend: ITableViewBackend
-	{
-		void SetSource (IListDataSource source, IBackend sourceBackend);
-		int[] SelectedRows { get; }
-		int FocusedRow { get; set; }
-		void SelectRow (int pos);
-		void UnselectRow (int pos);
-		void ScrollToRow (int row);
-		void StartEditingCell (int row, CellView cell);
+  public interface IListViewBackend: ITableViewBackend
+  {
+    void SetSource (IListDataSource source, IBackend sourceBackend);
+    int[] SelectedRows { get; }
+    int FocusedRow { get; set; }
+    void SelectRow (int pos);
+    void UnselectRow (int pos);
+    void ScrollToRow (int row);
+    void StartEditingCell (int row, CellView cell);
 
-		bool BorderVisible { get; set; }
-		GridLines GridLinesVisible { get; set; }
-		bool HeadersVisible { get; set; }
+    bool BorderVisible { get; set; }
+    GridLines GridLinesVisible { get; set; }
+    bool HeadersVisible { get; set; }
 
-		int GetRowAtPosition (Point p);
-		Rectangle GetCellBounds (int row, CellView cell, bool includeMargin);
-		Rectangle GetRowBounds (int row, bool includeMargin);
-		int CurrentEventRow { get; }
-	}
-	
-	public enum ListViewEvent
-	{
-		RowActivated
-	}
+    int GetRowAtPosition (Point p);
+    Rectangle GetCellBounds (int row, CellView cell, bool includeMargin);
+    Rectangle GetRowBounds (int row, bool includeMargin);
+    int CurrentEventRow { get; }
+  }
+  
+  public enum ListViewEvent
+  {
+    RowActivated
+  }
 
-	public interface IListViewEventSink: ITableViewEventSink
-	{
-		void OnRowActivated (int rowIndex);
-	}
+  public interface IListViewEventSink: ITableViewEventSink
+  {
+    void OnRowActivated (int rowIndex);
+  }
 }
 

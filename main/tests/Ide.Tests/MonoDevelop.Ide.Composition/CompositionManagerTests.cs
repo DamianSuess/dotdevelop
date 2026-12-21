@@ -32,34 +32,34 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Composition
 {
-	[TestFixture]
-	public class CompositionManagerTests : IdeTestBase
-	{
-		[Test]
-		public async Task ValidateRuntimeCompositionIsValid ()
-		{
-			var mefAssemblies = CompositionManager.ReadAssembliesFromAddins ();
-			var caching = new CompositionManager.Caching (mefAssemblies, new ThrowingHandler (), file => {
-				var tmpDir = Path.Combine (Util.TmpDir, "mef", nameof(ValidateRuntimeCompositionIsValid));
-				if (Directory.Exists (tmpDir)) {
-					Directory.Delete (tmpDir, true);
-				}
-				Directory.CreateDirectory (tmpDir);
-				return Path.Combine (tmpDir, file);
-			});
+  [TestFixture]
+  public class CompositionManagerTests : IdeTestBase
+  {
+    [Test]
+    public async Task ValidateRuntimeCompositionIsValid ()
+    {
+      var mefAssemblies = CompositionManager.ReadAssembliesFromAddins ();
+      var caching = new CompositionManager.Caching (mefAssemblies, new ThrowingHandler (), file => {
+        var tmpDir = Path.Combine (Util.TmpDir, "mef", nameof(ValidateRuntimeCompositionIsValid));
+        if (Directory.Exists (tmpDir)) {
+          Directory.Delete (tmpDir, true);
+        }
+        Directory.CreateDirectory (tmpDir);
+        return Path.Combine (tmpDir, file);
+      });
 
-			var (composition, catalog) = await CompositionManager.CreateRuntimeCompositionFromDiscovery (caching);
-			var cacheManager = new CachedComposition ();
+      var (composition, catalog) = await CompositionManager.CreateRuntimeCompositionFromDiscovery (caching);
+      var cacheManager = new CachedComposition ();
 
-			await caching.Write (composition, catalog, cacheManager);
-		}
+      await caching.Write (composition, catalog, cacheManager);
+    }
 
-		sealed class ThrowingHandler : CompositionManager.RuntimeCompositionExceptionHandler
-		{
-			public override void HandleException (string message, Exception e)
-			{
-				throw e;
-			}
-		}
-	}
+    sealed class ThrowingHandler : CompositionManager.RuntimeCompositionExceptionHandler
+    {
+      public override void HandleException (string message, Exception e)
+      {
+        throw e;
+      }
+    }
+  }
 }

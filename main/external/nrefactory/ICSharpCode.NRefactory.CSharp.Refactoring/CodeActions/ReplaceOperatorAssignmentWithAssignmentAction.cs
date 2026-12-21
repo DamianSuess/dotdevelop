@@ -31,57 +31,57 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Replace operator assignment with assignment", Description = "Replace operator assignment with assignment")]
-	public class ReplaceOperatorAssignmentWithAssignmentAction : SpecializedCodeAction<AssignmentExpression>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, AssignmentExpression node)
-		{
-			if (!node.OperatorToken.Contains(context.Location))
-				return null;
-			var op = GetAssignmentOperator(node.Operator);
-			if (op == BinaryOperatorType.Any)
-				return null;
+  [ContextAction("Replace operator assignment with assignment", Description = "Replace operator assignment with assignment")]
+  public class ReplaceOperatorAssignmentWithAssignmentAction : SpecializedCodeAction<AssignmentExpression>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, AssignmentExpression node)
+    {
+      if (!node.OperatorToken.Contains(context.Location))
+        return null;
+      var op = GetAssignmentOperator(node.Operator);
+      if (op == BinaryOperatorType.Any)
+        return null;
 
-			return new CodeAction(
-				context.TranslateString("Replace with '='"),
-				s => s.Replace(
-					node,
-					new AssignmentExpression(
-						node.Left.Clone(), 
-						new BinaryOperatorExpression(node.Left.Clone(), op, node.Right.Clone())
-					)
-				),
-				node.OperatorToken
-			);
-		}
+      return new CodeAction(
+        context.TranslateString("Replace with '='"),
+        s => s.Replace(
+          node,
+          new AssignmentExpression(
+            node.Left.Clone(), 
+            new BinaryOperatorExpression(node.Left.Clone(), op, node.Right.Clone())
+          )
+        ),
+        node.OperatorToken
+      );
+    }
 
-		static BinaryOperatorType GetAssignmentOperator(AssignmentOperatorType op)
-		{
-			switch (op) {
-				case AssignmentOperatorType.BitwiseAnd:
-					return BinaryOperatorType.BitwiseAnd;
-				case AssignmentOperatorType.BitwiseOr:
-					return BinaryOperatorType.BitwiseOr;
-				case AssignmentOperatorType.ExclusiveOr:
-					return BinaryOperatorType.ExclusiveOr;
-				case AssignmentOperatorType.Add:
-					return BinaryOperatorType.Add;
-				case AssignmentOperatorType.Subtract:
-					return BinaryOperatorType.Subtract;
-				case AssignmentOperatorType.Multiply:
-					return BinaryOperatorType.Multiply;
-				case AssignmentOperatorType.Divide:
-					return BinaryOperatorType.Divide;
-				case AssignmentOperatorType.Modulus:
-					return BinaryOperatorType.Modulus;
-				case AssignmentOperatorType.ShiftLeft:
-					return BinaryOperatorType.ShiftLeft;
-				case AssignmentOperatorType.ShiftRight:
-					return BinaryOperatorType.ShiftRight;
-				default:
-					return BinaryOperatorType.Any;
-			}
-		}
-	}
+    static BinaryOperatorType GetAssignmentOperator(AssignmentOperatorType op)
+    {
+      switch (op) {
+        case AssignmentOperatorType.BitwiseAnd:
+          return BinaryOperatorType.BitwiseAnd;
+        case AssignmentOperatorType.BitwiseOr:
+          return BinaryOperatorType.BitwiseOr;
+        case AssignmentOperatorType.ExclusiveOr:
+          return BinaryOperatorType.ExclusiveOr;
+        case AssignmentOperatorType.Add:
+          return BinaryOperatorType.Add;
+        case AssignmentOperatorType.Subtract:
+          return BinaryOperatorType.Subtract;
+        case AssignmentOperatorType.Multiply:
+          return BinaryOperatorType.Multiply;
+        case AssignmentOperatorType.Divide:
+          return BinaryOperatorType.Divide;
+        case AssignmentOperatorType.Modulus:
+          return BinaryOperatorType.Modulus;
+        case AssignmentOperatorType.ShiftLeft:
+          return BinaryOperatorType.ShiftLeft;
+        case AssignmentOperatorType.ShiftRight:
+          return BinaryOperatorType.ShiftRight;
+        default:
+          return BinaryOperatorType.Any;
+      }
+    }
+  }
 }
 

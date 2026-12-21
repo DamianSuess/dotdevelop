@@ -32,13 +32,13 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.VersionControl
 {
-	public class DefaultMergeViewHandler : IVersionControlViewHandler
-	{
-		public bool CanHandle (VersionControlItem item, DocumentController controller) => DefaultBlameViewHandler.DefaultVCSViewCanHandle (item, controller);
+  public class DefaultMergeViewHandler : IVersionControlViewHandler
+  {
+    public bool CanHandle (VersionControlItem item, DocumentController controller) => DefaultBlameViewHandler.DefaultVCSViewCanHandle (item, controller);
 
-		public DocumentController CreateView (VersionControlDocumentInfo info)
-		{
-			return new MergeView (info);
-		}
-	}
+    public DocumentController CreateView (VersionControlDocumentInfo info)
+    {
+      return new MergeView (info);
+    }
+  }
 }

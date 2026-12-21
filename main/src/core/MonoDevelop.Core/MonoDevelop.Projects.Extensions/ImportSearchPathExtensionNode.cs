@@ -28,33 +28,33 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	class ImportSearchPathExtensionNode: ExtensionNode
-	{
-		[NodeAttribute ("path")]
-		string addinPath;
+  class ImportSearchPathExtensionNode: ExtensionNode
+  {
+    [NodeAttribute ("path")]
+    string addinPath;
 
-		[NodeAttribute ("property")]
-		public string Property { get; set; }
+    [NodeAttribute ("property")]
+    public string Property { get; set; }
 
-		string msbuildProperty;
-		internal string MSBuildProperty {
-			get {
-				if (msbuildProperty == null)
-					msbuildProperty = "$(" + Property + ")";
-				return msbuildProperty;
-			}
-		}
+    string msbuildProperty;
+    internal string MSBuildProperty {
+      get {
+        if (msbuildProperty == null)
+          msbuildProperty = "$(" + Property + ")";
+        return msbuildProperty;
+      }
+    }
 
-		string path;
+    string path;
 
-		public new string Path {
-			get {
-				return addinPath != null ? Addin.GetFilePath (addinPath) : path; 
-			}
-			set {
-				path = value;
-				addinPath = null; 
-			}
-		}
-	}
+    public new string Path {
+      get {
+        return addinPath != null ? Addin.GetFilePath (addinPath) : path; 
+      }
+      set {
+        path = value;
+        addinPath = null; 
+      }
+    }
+  }
 }

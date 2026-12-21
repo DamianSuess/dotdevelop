@@ -31,18 +31,18 @@ using AppKit;
 
 namespace MonoDevelop.Components.Mac
 {
-	public class NSLabel : NSTextField
-	{
-		public NSLabel ()
-		{
-			Editable = false;
-			Bordered = false;
-			Bezeled = false;
-			DrawsBackground = false;
-			Selectable = false;
-			TranslatesAutoresizingMaskIntoConstraints = false;
-		}
-	}
+  public class NSLabel : NSTextField
+  {
+    public NSLabel ()
+    {
+      Editable = false;
+      Bordered = false;
+      Bezeled = false;
+      DrawsBackground = false;
+      Selectable = false;
+      TranslatesAutoresizingMaskIntoConstraints = false;
+    }
+  }
 }
 
 #endif

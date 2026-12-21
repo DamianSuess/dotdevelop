@@ -30,24 +30,24 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.DotNetCore
 {
-	/// <summary>
-	/// Used to hide the MSBuild option for .NET Core projects since these
-	/// projects always use MSBuild.
-	/// </summary>
-	class DummyMSBuildOptionsPanel : ItemOptionsPanel
-	{
-		public override void ApplyChanges ()
-		{
-		}
+  /// <summary>
+  /// Used to hide the MSBuild option for .NET Core projects since these
+  /// projects always use MSBuild.
+  /// </summary>
+  class DummyMSBuildOptionsPanel : ItemOptionsPanel
+  {
+    public override void ApplyChanges ()
+    {
+    }
 
-		public override Control CreatePanelWidget ()
-		{
-			return new VBox ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return new VBox ();
+    }
 
-		public override bool IsVisible ()
-		{
-			return false;
-		}
-	}
+    public override bool IsVisible ()
+    {
+      return false;
+    }
+  }
 }

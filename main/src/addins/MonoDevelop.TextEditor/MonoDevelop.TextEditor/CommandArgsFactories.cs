@@ -25,9 +25,9 @@ using Microsoft.VisualStudio.Text.Editor.Commanding.Commands;
 
 namespace MonoDevelop.TextEditor
 {
-	static class CommandArgsFactories
-	{
-		public static RedoCommandArgs CreateRedoCommandArgs (ITextView v, ITextBuffer b) => new RedoCommandArgs (v, b);
-		public static UndoCommandArgs CreateUndoCommandArgs (ITextView v, ITextBuffer b) => new UndoCommandArgs (v, b);
-	}
+  static class CommandArgsFactories
+  {
+    public static RedoCommandArgs CreateRedoCommandArgs (ITextView v, ITextBuffer b) => new RedoCommandArgs (v, b);
+    public static UndoCommandArgs CreateUndoCommandArgs (ITextView v, ITextBuffer b) => new UndoCommandArgs (v, b);
+  }
 }

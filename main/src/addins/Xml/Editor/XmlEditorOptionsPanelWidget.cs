@@ -32,43 +32,43 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Xml.Editor
 {
-	class XmlEditorOptionsPanelWidget : VBox
-	{
-		readonly CheckButton autoCompleteElementsCheck, autoAddPunctuationCheck, showSchemaAnnotationCheck;
+  class XmlEditorOptionsPanelWidget : VBox
+  {
+    readonly CheckButton autoCompleteElementsCheck, autoAddPunctuationCheck, showSchemaAnnotationCheck;
 
-		public XmlEditorOptionsPanelWidget ()
-		{
-			Spacing = 6;
+    public XmlEditorOptionsPanelWidget ()
+    {
+      Spacing = 6;
 
-			autoCompleteElementsCheck = new CheckButton (GettextCatalog.GetString ("Automatically insert closing tags"));
-			autoCompleteElementsCheck.SetCommonAccessibilityAttributes ("XmlOptionsPanel.autoComplete", "",
-			                                                            GettextCatalog.GetString ("Check to enable automatic close tag insertion"));
-			autoAddPunctuationCheck = new CheckButton (GettextCatalog.GetString ("Automatically insert punctuation (=\"\", />, etc.)"));
-			autoAddPunctuationCheck.SetCommonAccessibilityAttributes ("XmlOptionsPanel.autoAdd", "",
-			                                                          GettextCatalog.GetString ("Check to enable automatic punctuation insertion"));
-			showSchemaAnnotationCheck = new CheckButton (GettextCatalog.GetString ("Show schema annotation"));
+      autoCompleteElementsCheck = new CheckButton (GettextCatalog.GetString ("Automatically insert closing tags"));
+      autoCompleteElementsCheck.SetCommonAccessibilityAttributes ("XmlOptionsPanel.autoComplete", "",
+                                                                  GettextCatalog.GetString ("Check to enable automatic close tag insertion"));
+      autoAddPunctuationCheck = new CheckButton (GettextCatalog.GetString ("Automatically insert punctuation (=\"\", />, etc.)"));
+      autoAddPunctuationCheck.SetCommonAccessibilityAttributes ("XmlOptionsPanel.autoAdd", "",
+                                                                GettextCatalog.GetString ("Check to enable automatic punctuation insertion"));
+      showSchemaAnnotationCheck = new CheckButton (GettextCatalog.GetString ("Show schema annotation"));
 
-			PackStart (autoCompleteElementsCheck, false, false, 0);
-			PackStart (autoAddPunctuationCheck, false, false, 0);
+      PackStart (autoCompleteElementsCheck, false, false, 0);
+      PackStart (autoAddPunctuationCheck, false, false, 0);
 
-			//PackStart (showSchemaAnnotationCheck, false, false, 0);
+      //PackStart (showSchemaAnnotationCheck, false, false, 0);
 
-			ShowAll ();
-		}
-		
-		public bool AutoCompleteElements {
-			get { return autoCompleteElementsCheck.Active; }
-			set { autoCompleteElementsCheck.Active = value; }
-		}
-		
-		public bool ShowSchemaAnnotation {
-			get { return showSchemaAnnotationCheck.Active; }
-			set { showSchemaAnnotationCheck.Active = value; }
-		}
-		
-		public bool AutoInsertFragments {
-			get { return autoAddPunctuationCheck.Active; }
-			set { autoAddPunctuationCheck.Active = value; }
-		}
-	}
+      ShowAll ();
+    }
+    
+    public bool AutoCompleteElements {
+      get { return autoCompleteElementsCheck.Active; }
+      set { autoCompleteElementsCheck.Active = value; }
+    }
+    
+    public bool ShowSchemaAnnotation {
+      get { return showSchemaAnnotationCheck.Active; }
+      set { showSchemaAnnotationCheck.Active = value; }
+    }
+    
+    public bool AutoInsertFragments {
+      get { return autoAddPunctuationCheck.Active; }
+      set { autoAddPunctuationCheck.Active = value; }
+    }
+  }
 }

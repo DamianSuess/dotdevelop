@@ -39,104 +39,104 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete]
-	class BlockStructureFoldingTextEditorExtension : TextEditorExtension
-	{
-		CancellationTokenSource src = new CancellationTokenSource ();
-		bool isDisposed;
+  [Obsolete]
+  class BlockStructureFoldingTextEditorExtension : TextEditorExtension
+  {
+    CancellationTokenSource src = new CancellationTokenSource ();
+    bool isDisposed;
 
-		protected override void Initialize ()
-		{
-			DocumentContext.DocumentParsed += DocumentContext_DocumentParsed;
-		}
+    protected override void Initialize ()
+    {
+      DocumentContext.DocumentParsed += DocumentContext_DocumentParsed;
+    }
 
-		public override void Dispose ()
-		{
-			if (isDisposed)
-				return;
-			isDisposed = true;
-			CancelDocumentParsedUpdate ();
-			DocumentContext.DocumentParsed -= DocumentContext_DocumentParsed;
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      if (isDisposed)
+        return;
+      isDisposed = true;
+      CancelDocumentParsedUpdate ();
+      DocumentContext.DocumentParsed -= DocumentContext_DocumentParsed;
+      base.Dispose ();
+    }
 
-		void CancelDocumentParsedUpdate ()
-		{
-			src.Cancel ();
-			src = new CancellationTokenSource ();
-		}
+    void CancelDocumentParsedUpdate ()
+    {
+      src.Cancel ();
+      src = new CancellationTokenSource ();
+    }
 
-		void DocumentContext_DocumentParsed (object sender, EventArgs e)
-		{
-			CancelDocumentParsedUpdate ();
-			var analysisDocument = DocumentContext.AnalysisDocument;
-			var editor = Editor;
-			if (analysisDocument == null || !editor.Options.ShowFoldMargin)
-				return;
+    void DocumentContext_DocumentParsed (object sender, EventArgs e)
+    {
+      CancelDocumentParsedUpdate ();
+      var analysisDocument = DocumentContext.AnalysisDocument;
+      var editor = Editor;
+      if (analysisDocument == null || !editor.Options.ShowFoldMargin)
+        return;
 
-			var outliningService = BlockStructureService.GetService (analysisDocument);
-			if (outliningService == null)
-				return;
+      var outliningService = BlockStructureService.GetService (analysisDocument);
+      if (outliningService == null)
+        return;
 
-			var snapshot = editor.CreateDocumentSnapshot ();
-			var caretLocation = editor.CaretOffset;
-			var token = src.Token;
+      var snapshot = editor.CreateDocumentSnapshot ();
+      var caretLocation = editor.CaretOffset;
+      var token = src.Token;
 
-			Task.Run (async () => {
-				var blockStructure = await outliningService.GetBlockStructureAsync (analysisDocument, token).ConfigureAwait (false);
-				return UpdateFoldings (snapshot, blockStructure.Spans, caretLocation, (start, length) => editor.CreateFoldSegment (start, length), token);
-			}).ContinueWith (t => {
-				if (!token.IsCancellationRequested)
-					editor.SetFoldings (t.Result);
-			}, Runtime.MainTaskScheduler);
-		}
+      Task.Run (async () => {
+        var blockStructure = await outliningService.GetBlockStructureAsync (analysisDocument, token).ConfigureAwait (false);
+        return UpdateFoldings (snapshot, blockStructure.Spans, caretLocation, (start, length) => editor.CreateFoldSegment (start, length), token);
+      }).ContinueWith (t => {
+        if (!token.IsCancellationRequested)
+          editor.SetFoldings (t.Result);
+      }, Runtime.MainTaskScheduler);
+    }
 
-		static List<IFoldSegment> UpdateFoldings (IReadonlyTextDocument document, ImmutableArray<BlockSpan> spans, int caretOffset, Func<int, int, IFoldSegment> createFoldSegment, CancellationToken token = default (CancellationToken))
-		{
-			var foldSegments = new List<IFoldSegment> (spans.Length);
-			try {
-				foreach (var blockSpan in spans) {
-					if (token.IsCancellationRequested)
-						return foldSegments;
-					if (!blockSpan.IsCollapsible || IsSingleLine (document, blockSpan))
-						continue;
-					var type = FoldingType.Unknown;
-					switch (blockSpan.Type) {
-					case BlockTypes.Member:
-						type = FoldingType.TypeMember;
-						break;
-					case BlockTypes.Type:
-						type = FoldingType.TypeDefinition;
-						break;
-					case BlockTypes.Comment:
-						type = FoldingType.Comment;
-						break;
-					default:
-						type = FoldingType.Unknown;
-						break;
-					}
-					var start = blockSpan.TextSpan.Start;
-					var end = blockSpan.TextSpan.End;
-					var marker = createFoldSegment (start, end - start);
-					if (marker == null)
-						continue;
-					foldSegments.Add (marker);
-					marker.CollapsedText = blockSpan.BannerText;
-					marker.FoldingType = type;
-					if (blockSpan.TextSpan.Contains (caretOffset))
-						marker.IsCollapsed = false;
-				}
-			} catch (OperationCanceledException) {
-			} catch (Exception ex) {
-				LoggingService.LogError ("Unhandled exception in ParseInformationUpdaterWorkerThread", ex);
-			}
-			return foldSegments;
-		}
+    static List<IFoldSegment> UpdateFoldings (IReadonlyTextDocument document, ImmutableArray<BlockSpan> spans, int caretOffset, Func<int, int, IFoldSegment> createFoldSegment, CancellationToken token = default (CancellationToken))
+    {
+      var foldSegments = new List<IFoldSegment> (spans.Length);
+      try {
+        foreach (var blockSpan in spans) {
+          if (token.IsCancellationRequested)
+            return foldSegments;
+          if (!blockSpan.IsCollapsible || IsSingleLine (document, blockSpan))
+            continue;
+          var type = FoldingType.Unknown;
+          switch (blockSpan.Type) {
+          case BlockTypes.Member:
+            type = FoldingType.TypeMember;
+            break;
+          case BlockTypes.Type:
+            type = FoldingType.TypeDefinition;
+            break;
+          case BlockTypes.Comment:
+            type = FoldingType.Comment;
+            break;
+          default:
+            type = FoldingType.Unknown;
+            break;
+          }
+          var start = blockSpan.TextSpan.Start;
+          var end = blockSpan.TextSpan.End;
+          var marker = createFoldSegment (start, end - start);
+          if (marker == null)
+            continue;
+          foldSegments.Add (marker);
+          marker.CollapsedText = blockSpan.BannerText;
+          marker.FoldingType = type;
+          if (blockSpan.TextSpan.Contains (caretOffset))
+            marker.IsCollapsed = false;
+        }
+      } catch (OperationCanceledException) {
+      } catch (Exception ex) {
+        LoggingService.LogError ("Unhandled exception in ParseInformationUpdaterWorkerThread", ex);
+      }
+      return foldSegments;
+    }
 
-		static bool IsSingleLine (IReadonlyTextDocument editor, BlockSpan blockSpan)
-		{
-			var startLine = editor.GetLineByOffset (blockSpan.TextSpan.Start);
-			return blockSpan.TextSpan.End <= startLine.EndOffsetIncludingDelimiter;
-		} 
-	}
+    static bool IsSingleLine (IReadonlyTextDocument editor, BlockSpan blockSpan)
+    {
+      var startLine = editor.GetLineByOffset (blockSpan.TextSpan.Start);
+      return blockSpan.TextSpan.End <= startLine.EndOffsetIncludingDelimiter;
+    } 
+  }
 }

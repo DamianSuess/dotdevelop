@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class NotResolvedInTextIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBadExamples()
-		{
-			TestIssue<NotResolvedInTextIssue>(@"
+  [TestFixture]
+  public class NotResolvedInTextIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBadExamples()
+    {
+      TestIssue<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -48,12 +48,12 @@ class A
 		throw new DuplicateWaitObjectException (""The parameter 'blah' can not be null"", ""blah"");
 	}
 }", 4);
-		}
+    }
 
-		[Test]
-		public void TestArgumentNullExceptionSwap()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentNullExceptionSwap()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -70,12 +70,12 @@ class A
 		throw new ArgumentNullException (""foo"", ""bar"");
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestArgumentExceptionSwap()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentExceptionSwap()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -92,12 +92,12 @@ class A
 		throw new ArgumentException (""bar"", ""foo"");
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestArgumentOutOfRangeExceptionSwap()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentOutOfRangeExceptionSwap()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -114,12 +114,12 @@ class A
 		throw new ArgumentOutOfRangeException (""foo"", ""bar"");
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestArgumentOutOfRangeExceptionSwapCase2()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentOutOfRangeExceptionSwapCase2()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -136,12 +136,12 @@ class A
 		throw new ArgumentOutOfRangeException (""foo"", 3, ""bar"");
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestDuplicateWaitObjectExceptionSwap()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestDuplicateWaitObjectExceptionSwap()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -158,13 +158,13 @@ class A
 		throw new DuplicateWaitObjectException (""foo"", ""bar"");
 	}
 }", 0);
-		}
+    }
 
 
-		[Test]
-		public void TestInvalidArgumentException()
-		{
-			TestWrongContext<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestInvalidArgumentException()
+    {
+      TestWrongContext<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -174,12 +174,12 @@ class A
 			throw new ArgumentException (""bar"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArgumentExceptionGuessing()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentExceptionGuessing()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -198,12 +198,12 @@ class A
 			throw new ArgumentException (""bar"", ""foo"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArgumentExceptionGuessingCase2()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentExceptionGuessingCase2()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -222,12 +222,12 @@ class A
 			throw new ArgumentException (""bar"", ""foo"", new Exception ());
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArgumentNullGuessing()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentNullGuessing()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -246,12 +246,12 @@ class A
 			throw new ArgumentNullException (""foo"");
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestArgumentNullGuessingResolve2()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentNullGuessingResolve2()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -270,12 +270,12 @@ class A
 			throw new ArgumentNullException (""foo"", ""bar"");
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void TestArgumentNullGuessingCase2()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentNullGuessingCase2()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -294,12 +294,12 @@ class A
 			throw new ArgumentNullException (""foo"", ""test"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArgumentOutOfRangeExceptionGuessing()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentOutOfRangeExceptionGuessing()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -318,12 +318,12 @@ class A
 			throw new ArgumentOutOfRangeException (""foo"", ""foobar"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestArgumentOutOfRangeExceptionGuessingCase2()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestArgumentOutOfRangeExceptionGuessingCase2()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -342,12 +342,12 @@ class A
 			throw new ArgumentOutOfRangeException (""foo"", null, ""bar"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConstructorValidCase()
-		{
-			TestWrongContext<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestConstructorValidCase()
+    {
+      TestWrongContext<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -359,15 +359,15 @@ class A
 			throw new ArgumentNullException(""context"");
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15039 - source analysis can't resolve 'value' in property setter 
-		/// </summary>
-		[Test]
-		public void TestBug15039()
-		{
-			TestWrongContext<NotResolvedInTextIssue>(@"
+    /// <summary>
+    /// Bug 15039 - source analysis can't resolve 'value' in property setter 
+    /// </summary>
+    [Test]
+    public void TestBug15039()
+    {
+      TestWrongContext<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -379,12 +379,12 @@ class A
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValue()
-		{
-			Test<NotResolvedInTextIssue>(@"
+    [Test]
+    public void TestValue()
+    {
+      Test<NotResolvedInTextIssue>(@"
 using System;
 class A
 {
@@ -407,6 +407,6 @@ class A
 		}
 	}
 }", 0);
-		}
-	}
+    }
+  }
 }

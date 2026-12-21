@@ -30,78 +30,78 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger
 {
-	public abstract class DebuggerEngineBackend
-	{
-		public abstract bool CanDebugCommand (ExecutionCommand cmd);
+  public abstract class DebuggerEngineBackend
+  {
+    public abstract bool CanDebugCommand (ExecutionCommand cmd);
 
-		/// <summary>
-		/// Determines whether this instance is default debugger for the provided command
-		/// </summary>
-		/// <remarks>The default implementation returns false.</remarks>
-		public virtual bool IsDefaultDebugger (ExecutionCommand cmd)
-		{
-			return false;
-		}
+    /// <summary>
+    /// Determines whether this instance is default debugger for the provided command
+    /// </summary>
+    /// <remarks>The default implementation returns false.</remarks>
+    public virtual bool IsDefaultDebugger (ExecutionCommand cmd)
+    {
+      return false;
+    }
 
-		public abstract DebuggerStartInfo CreateDebuggerStartInfo (ExecutionCommand cmd);
+    public abstract DebuggerStartInfo CreateDebuggerStartInfo (ExecutionCommand cmd);
 
-		public virtual ProcessInfo[] GetAttachableProcesses ()
-		{
-			return new ProcessInfo[0];
-		}
+    public virtual ProcessInfo[] GetAttachableProcesses ()
+    {
+      return new ProcessInfo[0];
+    }
 
-		/// <summary>
-		/// <see cref="GetProcessAttacher"/> has two advantages over <see cref="GetAttachableProcesses"/>:
-		/// 1) it gives debugger engine ability to update processes list as soon as it discovers new processes via <see cref="ProcessAttacher.AttachableProcessesChanged"/>
-		/// 2) it gives debugger engine lifetime information via <see cref="ProcessAttacher.Dispose"/>, so debugger engine can clean resources used to look for processes e.g. loop thread, sockets...
-		/// </summary>
-		/// <remarks>
-		/// If this method returns valid <see cref="ProcessAttacher"/>, <see cref="GetAttachableProcesses"/> won't be called. 
-		/// </remarks>
-		/// <returns>The process attacher.</returns>
-		public virtual ProcessAttacher GetProcessAttacher ()
-		{
-			return null;
-		}
+    /// <summary>
+    /// <see cref="GetProcessAttacher"/> has two advantages over <see cref="GetAttachableProcesses"/>:
+    /// 1) it gives debugger engine ability to update processes list as soon as it discovers new processes via <see cref="ProcessAttacher.AttachableProcessesChanged"/>
+    /// 2) it gives debugger engine lifetime information via <see cref="ProcessAttacher.Dispose"/>, so debugger engine can clean resources used to look for processes e.g. loop thread, sockets...
+    /// </summary>
+    /// <remarks>
+    /// If this method returns valid <see cref="ProcessAttacher"/>, <see cref="GetAttachableProcesses"/> won't be called. 
+    /// </remarks>
+    /// <returns>The process attacher.</returns>
+    public virtual ProcessAttacher GetProcessAttacher ()
+    {
+      return null;
+    }
 
-		public abstract DebuggerSession CreateSession ();
-	}
+    public abstract DebuggerSession CreateSession ();
+  }
 
-	#pragma warning disable 618
-	class LegacyDebuggerEngineBackend: DebuggerEngineBackend
-	{
-		IDebuggerEngine engine;
+  #pragma warning disable 618
+  class LegacyDebuggerEngineBackend: DebuggerEngineBackend
+  {
+    IDebuggerEngine engine;
 
-		public LegacyDebuggerEngineBackend (IDebuggerEngine engine)
-		{
-			this.engine = engine;
-		}
+    public LegacyDebuggerEngineBackend (IDebuggerEngine engine)
+    {
+      this.engine = engine;
+    }
 
-		public override bool CanDebugCommand (ExecutionCommand cmd)
-		{
-			return engine.CanDebugCommand (cmd);
-		}
+    public override bool CanDebugCommand (ExecutionCommand cmd)
+    {
+      return engine.CanDebugCommand (cmd);
+    }
 
-		public override bool IsDefaultDebugger (ExecutionCommand cmd)
-		{
-			return false;
-		}
+    public override bool IsDefaultDebugger (ExecutionCommand cmd)
+    {
+      return false;
+    }
 
-		public override DebuggerStartInfo CreateDebuggerStartInfo (ExecutionCommand cmd)
-		{
-			return engine.CreateDebuggerStartInfo (cmd);
-		}
+    public override DebuggerStartInfo CreateDebuggerStartInfo (ExecutionCommand cmd)
+    {
+      return engine.CreateDebuggerStartInfo (cmd);
+    }
 
-		public override ProcessInfo[] GetAttachableProcesses ()
-		{
-			return engine.GetAttachableProcesses ();
-		}
+    public override ProcessInfo[] GetAttachableProcesses ()
+    {
+      return engine.GetAttachableProcesses ();
+    }
 
-		public override DebuggerSession CreateSession ()
-		{
-			return engine.CreateSession ();
-		}
-	}
-	#pragma warning restore 618
+    public override DebuggerSession CreateSession ()
+    {
+      return engine.CreateSession ();
+    }
+  }
+  #pragma warning restore 618
 }
 

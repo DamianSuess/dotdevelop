@@ -28,100 +28,100 @@ using System.Xml;
 
 namespace MonoDevelop.Ide.Templates
 {
-	[TestFixture]
-	public class FileTemplateTests
-	{
-		const string NonEmptyCategoryMessage = @"The ""Categories"" dictionary shouldn't include any category that doesn't match a project type defined in the ""ProjectType"" list.";
+  [TestFixture]
+  public class FileTemplateTests
+  {
+    const string NonEmptyCategoryMessage = @"The ""Categories"" dictionary shouldn't include any category that doesn't match a project type defined in the ""ProjectType"" list.";
 
-		FileTemplate fileTemplate;
+    FileTemplate fileTemplate;
 
-		[SetUp]
-		public void Init ()
-		{
-			fileTemplate = null;
-		}
+    [SetUp]
+    public void Init ()
+    {
+      fileTemplate = null;
+    }
 
-		public void InitializeTest (string template)
-		{
-			var document = new XmlDocument ();
-			document.LoadXml (template);
-			fileTemplate = FileTemplate.LoadFileTemplate (null, document);
-		}
+    public void InitializeTest (string template)
+    {
+      var document = new XmlDocument ();
+      document.LoadXml (template);
+      fileTemplate = FileTemplate.LoadFileTemplate (null, document);
+    }
 
-		[Test]
-		public void LoadFileTemplate_Simple ()
-		{
-			InitializeTest (FileTemplateSnippets.Template_Simple);
+    [Test]
+    public void LoadFileTemplate_Simple ()
+    {
+      InitializeTest (FileTemplateSnippets.Template_Simple);
 
-			// TemplateConfiguration
-			Assert.AreEqual ("TemplateName", fileTemplate.Name);
-			Assert.AreEqual ("iOS", fileTemplate.Categories [FileTemplate.DefaultCategoryKey]);
-			Assert.AreEqual ("C#", fileTemplate.LanguageName);
-			Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
-			Assert.AreEqual ("Description", fileTemplate.Description);
-		}
+      // TemplateConfiguration
+      Assert.AreEqual ("TemplateName", fileTemplate.Name);
+      Assert.AreEqual ("iOS", fileTemplate.Categories [FileTemplate.DefaultCategoryKey]);
+      Assert.AreEqual ("C#", fileTemplate.LanguageName);
+      Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
+      Assert.AreEqual ("Description", fileTemplate.Description);
+    }
 
-		[Test]
-		public void LoadFileTemplate_MultiProjectType ()
-		{
-			InitializeTest (FileTemplateSnippets.Template_Multi_Project_Type);
+    [Test]
+    public void LoadFileTemplate_MultiProjectType ()
+    {
+      InitializeTest (FileTemplateSnippets.Template_Multi_Project_Type);
 
-			// TemplateConfiguration
-			Assert.AreEqual ("TemplateName", fileTemplate.Name);
-			Assert.AreEqual ("iOS", fileTemplate.Categories [FileTemplate.DefaultCategoryKey]);
-			Assert.AreEqual ("C#", fileTemplate.LanguageName);
-			Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
-			Assert.AreEqual ("WatchOS", fileTemplate.ProjectTypes [1]);
-			Assert.AreEqual ("TVOS", fileTemplate.ProjectTypes [2]);
-			Assert.AreEqual ("Description", fileTemplate.Description);
-		}
+      // TemplateConfiguration
+      Assert.AreEqual ("TemplateName", fileTemplate.Name);
+      Assert.AreEqual ("iOS", fileTemplate.Categories [FileTemplate.DefaultCategoryKey]);
+      Assert.AreEqual ("C#", fileTemplate.LanguageName);
+      Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
+      Assert.AreEqual ("WatchOS", fileTemplate.ProjectTypes [1]);
+      Assert.AreEqual ("TVOS", fileTemplate.ProjectTypes [2]);
+      Assert.AreEqual ("Description", fileTemplate.Description);
+    }
 
-		[Test]
-		public void LoadFileTemplate_MultiCategories_OneMatch ()
-		{
-			InitializeTest (FileTemplateSnippets.Template_Multi_Categories_One_Match);
+    [Test]
+    public void LoadFileTemplate_MultiCategories_OneMatch ()
+    {
+      InitializeTest (FileTemplateSnippets.Template_Multi_Categories_One_Match);
 
-			Assert.AreEqual ("watchOS", fileTemplate.Categories ["WatchOS"]);
-			Assert.IsFalse (fileTemplate.Categories.ContainsKey ("XamarinIOS"), NonEmptyCategoryMessage);
-			Assert.IsFalse (fileTemplate.Categories.ContainsKey ("TVOS"), NonEmptyCategoryMessage);
-			Assert.AreEqual ("WatchOS", fileTemplate.ProjectTypes [0]);
-		}
+      Assert.AreEqual ("watchOS", fileTemplate.Categories ["WatchOS"]);
+      Assert.IsFalse (fileTemplate.Categories.ContainsKey ("XamarinIOS"), NonEmptyCategoryMessage);
+      Assert.IsFalse (fileTemplate.Categories.ContainsKey ("TVOS"), NonEmptyCategoryMessage);
+      Assert.AreEqual ("WatchOS", fileTemplate.ProjectTypes [0]);
+    }
 
-		[Test]
-		public void LoadFileTemplate_MultiCategories_FullMatch ()
-		{
-			InitializeTest (FileTemplateSnippets.Template_Multi_Categories_Full_Match);
+    [Test]
+    public void LoadFileTemplate_MultiCategories_FullMatch ()
+    {
+      InitializeTest (FileTemplateSnippets.Template_Multi_Categories_Full_Match);
 
-			Assert.AreEqual ("iOS", fileTemplate.Categories ["XamarinIOS"]);
-			Assert.AreEqual ("watchOS", fileTemplate.Categories ["WatchOS"]);
-			Assert.AreEqual ("tvOS", fileTemplate.Categories ["TVOS"]);
-			Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
-			Assert.AreEqual ("WatchOS", fileTemplate.ProjectTypes [1]);
-			Assert.AreEqual ("TVOS", fileTemplate.ProjectTypes [2]);
-		}
+      Assert.AreEqual ("iOS", fileTemplate.Categories ["XamarinIOS"]);
+      Assert.AreEqual ("watchOS", fileTemplate.Categories ["WatchOS"]);
+      Assert.AreEqual ("tvOS", fileTemplate.Categories ["TVOS"]);
+      Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
+      Assert.AreEqual ("WatchOS", fileTemplate.ProjectTypes [1]);
+      Assert.AreEqual ("TVOS", fileTemplate.ProjectTypes [2]);
+    }
 
-		[Test]
-		public void LoadFileTemplate_MultiCategories_DefaultFirst ()
-		{
-			LoadFileTemplate_MultiCategories_DefaultFirst_Core (FileTemplateSnippets.Template_Multi_Categories_Default_First);
-		}
+    [Test]
+    public void LoadFileTemplate_MultiCategories_DefaultFirst ()
+    {
+      LoadFileTemplate_MultiCategories_DefaultFirst_Core (FileTemplateSnippets.Template_Multi_Categories_Default_First);
+    }
 
-		[Test]
-		public void LoadFileTemplate_MultiCategories_DefaultFirst2 ()
-		{
-			LoadFileTemplate_MultiCategories_DefaultFirst_Core (FileTemplateSnippets.Template_Multi_Categories_Default_First_2);
-		}
+    [Test]
+    public void LoadFileTemplate_MultiCategories_DefaultFirst2 ()
+    {
+      LoadFileTemplate_MultiCategories_DefaultFirst_Core (FileTemplateSnippets.Template_Multi_Categories_Default_First_2);
+    }
 
-		public void LoadFileTemplate_MultiCategories_DefaultFirst_Core (string template)
-		{
-			InitializeTest (template);
+    public void LoadFileTemplate_MultiCategories_DefaultFirst_Core (string template)
+    {
+      InitializeTest (template);
 
-			Assert.AreEqual ("iOS", fileTemplate.Categories [FileTemplate.DefaultCategoryKey]);
-			Assert.IsFalse (fileTemplate.Categories.ContainsKey ("XamarinIOS"), NonEmptyCategoryMessage);
-			Assert.IsFalse (fileTemplate.Categories.ContainsKey ("WatchOS"), NonEmptyCategoryMessage);
-			Assert.IsFalse (fileTemplate.Categories.ContainsKey ("TVOS"), NonEmptyCategoryMessage);
-			Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
-		}
-	}
+      Assert.AreEqual ("iOS", fileTemplate.Categories [FileTemplate.DefaultCategoryKey]);
+      Assert.IsFalse (fileTemplate.Categories.ContainsKey ("XamarinIOS"), NonEmptyCategoryMessage);
+      Assert.IsFalse (fileTemplate.Categories.ContainsKey ("WatchOS"), NonEmptyCategoryMessage);
+      Assert.IsFalse (fileTemplate.Categories.ContainsKey ("TVOS"), NonEmptyCategoryMessage);
+      Assert.AreEqual ("XamarinIOS", fileTemplate.ProjectTypes [0]);
+    }
+  }
 }
 

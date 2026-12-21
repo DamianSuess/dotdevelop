@@ -31,69 +31,69 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Collections
 {
-	public class Set<T>: ICollection<T>
-	{
-		Dictionary<T,Set<T>> dict = new Dictionary<T,Set<T>> ();
+  public class Set<T>: ICollection<T>
+  {
+    Dictionary<T,Set<T>> dict = new Dictionary<T,Set<T>> ();
 
-		public Dictionary<T, Set<T>>.KeyCollection.Enumerator GetEnumerator ()
-		{
-			return dict.Keys.GetEnumerator ();
-		}
+    public Dictionary<T, Set<T>>.KeyCollection.Enumerator GetEnumerator ()
+    {
+      return dict.Keys.GetEnumerator ();
+    }
 
-		IEnumerator IEnumerable.GetEnumerator ()
-		{
-			return ((IEnumerable)dict.Keys).GetEnumerator ();
-		}
+    IEnumerator IEnumerable.GetEnumerator ()
+    {
+      return ((IEnumerable)dict.Keys).GetEnumerator ();
+    }
 
-		IEnumerator<T> IEnumerable<T>.GetEnumerator ()
-		{
-			return dict.Keys.GetEnumerator ();
-		}
+    IEnumerator<T> IEnumerable<T>.GetEnumerator ()
+    {
+      return dict.Keys.GetEnumerator ();
+    }
 
-		public bool Add (T item)
-		{
-			if (!dict.ContainsKey (item)) {
-				dict [item] = this;
-				return true;
-			} else
-				return false;
-		}
+    public bool Add (T item)
+    {
+      if (!dict.ContainsKey (item)) {
+        dict [item] = this;
+        return true;
+      } else
+        return false;
+    }
 
-		void ICollection<T>.Add (T item)
-		{
-			Add (item);
-		}
-		
-		public void Clear ()
-		{
-			dict.Clear ();
-		}
-		
-		public bool Contains (T item)
-		{
-			return dict.ContainsKey (item);
-		}
-		
-		public void CopyTo (T[] array, int arrayIndex)
-		{
-			dict.Keys.CopyTo (array, arrayIndex);
-		}
-		
-		public bool Remove (T item)
-		{
-			return dict.Remove (item);
-		}
+    void ICollection<T>.Add (T item)
+    {
+      Add (item);
+    }
+    
+    public void Clear ()
+    {
+      dict.Clear ();
+    }
+    
+    public bool Contains (T item)
+    {
+      return dict.ContainsKey (item);
+    }
+    
+    public void CopyTo (T[] array, int arrayIndex)
+    {
+      dict.Keys.CopyTo (array, arrayIndex);
+    }
+    
+    public bool Remove (T item)
+    {
+      return dict.Remove (item);
+    }
 
-		public int Count {
-			get {
-				return dict.Count;
-			}
-		}
-		
-		public bool IsReadOnly {
-			get {
-				return false;
-			}
-		}
-	}
+    public int Count {
+      get {
+        return dict.Count;
+      }
+    }
+    
+    public bool IsReadOnly {
+      get {
+        return false;
+      }
+    }
+  }
 }

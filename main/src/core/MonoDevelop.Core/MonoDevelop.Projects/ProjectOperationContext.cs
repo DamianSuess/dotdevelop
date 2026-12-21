@@ -28,28 +28,28 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public class ProjectOperationContext: OperationContext
-	{
-		public ProjectOperationContext ()
-		{
-			GlobalProperties = new ProjectItemMetadata ();
-		}
+  public class ProjectOperationContext: OperationContext
+  {
+    public ProjectOperationContext ()
+    {
+      GlobalProperties = new ProjectItemMetadata ();
+    }
 
-		public ProjectOperationContext (OperationContext other): this ()
-		{
-			if (other != null)
-				CopyFrom (other);
-		}
+    public ProjectOperationContext (OperationContext other): this ()
+    {
+      if (other != null)
+        CopyFrom (other);
+    }
 
-		public IPropertySet GlobalProperties { get; private set; }
+    public IPropertySet GlobalProperties { get; private set; }
 
-		public override void CopyFrom (OperationContext other)
-		{
-			base.CopyFrom (other);
-			var o = other as ProjectOperationContext;
-			if (o != null)
-				GlobalProperties = new ProjectItemMetadata ((ProjectItemMetadata) o.GlobalProperties);
-		}
-	}
+    public override void CopyFrom (OperationContext other)
+    {
+      base.CopyFrom (other);
+      var o = other as ProjectOperationContext;
+      if (o != null)
+        GlobalProperties = new ProjectItemMetadata ((ProjectItemMetadata) o.GlobalProperties);
+    }
+  }
 }
 

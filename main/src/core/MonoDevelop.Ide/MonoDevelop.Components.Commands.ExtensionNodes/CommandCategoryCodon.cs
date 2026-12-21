@@ -32,10 +32,10 @@ using Mono.Addins;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	[ExtensionNode (Description="A command category")]
-	internal class CommandCategoryCodon : ExtensionNode
-	{
-		[NodeAttribute ("_name", true, "Name", Localizable=true)]
-		public string Name { get; private set; }
-	}
+  [ExtensionNode (Description="A command category")]
+  internal class CommandCategoryCodon : ExtensionNode
+  {
+    [NodeAttribute ("_name", true, "Name", Localizable=true)]
+    public string Name { get; private set; }
+  }
 }

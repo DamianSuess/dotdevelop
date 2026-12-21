@@ -31,19 +31,19 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Instrumentation
 {
-	[Serializable]
-	public class CounterCategory
-	{
-		readonly List<Counter> counters = new List<Counter> ();
-		
-		internal CounterCategory (string name)
-		{
-			Name = name;
-		}
+  [Serializable]
+  public class CounterCategory
+  {
+    readonly List<Counter> counters = new List<Counter> ();
+    
+    internal CounterCategory (string name)
+    {
+      Name = name;
+    }
 
-		internal void AddCounter (Counter c) => counters.Add (c);
+    internal void AddCounter (Counter c) => counters.Add (c);
 
-		public string Name { get; }
-		public IEnumerable<Counter> Counters => counters;
-	}
+    public string Name { get; }
+    public IEnumerable<Counter> Counters => counters;
+  }
 }

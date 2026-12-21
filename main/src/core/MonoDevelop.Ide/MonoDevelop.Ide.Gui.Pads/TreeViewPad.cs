@@ -35,86 +35,86 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads
 {
-	/// <summary>
-	/// This class implements a project browser.
-	/// </summary>
-	public class TreeViewPad : PadContent, IMementoCapable, ICommandDelegatorRouter
-	{
-		internal Action Initializer;
-		
-		protected ExtensibleTreeView treeView = new ExtensibleTreeView ();
-		
-		public ExtensibleTreeView TreeView {
-			get {
-				return treeView;
-			}
-		}
-		
-		public override Control Control {
-			get {
-				return treeView;
-			}
-		}
-		
-		public TreeViewPad ()
-		{
-			treeView.Tree.CursorChanged += new EventHandler (OnSelectionChanged);
-			treeView.Tree.EnableAutoTooltips ();
-		}
-		
-		protected override void Initialize (IPadWindow container)
-		{
-			base.Initialize (container);
-			TreeView.Id = Id;
-			if (Initializer != null)
-				Initializer ();
-		}
+  /// <summary>
+  /// This class implements a project browser.
+  /// </summary>
+  public class TreeViewPad : PadContent, IMementoCapable, ICommandDelegatorRouter
+  {
+    internal Action Initializer;
+    
+    protected ExtensibleTreeView treeView = new ExtensibleTreeView ();
+    
+    public ExtensibleTreeView TreeView {
+      get {
+        return treeView;
+      }
+    }
+    
+    public override Control Control {
+      get {
+        return treeView;
+      }
+    }
+    
+    public TreeViewPad ()
+    {
+      treeView.Tree.CursorChanged += new EventHandler (OnSelectionChanged);
+      treeView.Tree.EnableAutoTooltips ();
+    }
+    
+    protected override void Initialize (IPadWindow container)
+    {
+      base.Initialize (container);
+      TreeView.Id = Id;
+      if (Initializer != null)
+        Initializer ();
+    }
 
-		
-		protected virtual void OnSelectionChanged (object sender, EventArgs args)
-		{
-			// nothing
-		}
-		
-		public TreeViewPad (NodeBuilder[] builders, TreePadOption[] options)
-		{
-			Initialize (builders, options);
-		}
-		
-		public void Initialize (NodeBuilder[] builders, TreePadOption[] options)
-		{
-			Initialize (builders, options, null);
-		}
-		
-		public virtual void Initialize (NodeBuilder[] builders, TreePadOption[] options, string contextMenuPath)
-		{
-			treeView.Initialize (builders, options, contextMenuPath);
-		}
-		
-		#region ICommandDelegatorRouter
-		object ICommandDelegatorRouter.GetNextCommandTarget ()
-		{
-			return treeView.GetNextCommandTarget ();
-		}
-		
-		object ICommandDelegatorRouter.GetDelegatedCommandTarget ()
-		{
-			return treeView.GetDelegatedCommandTarget ();
-		}
-		#endregion
-		
-		#region IMementoCapable
-		
-		public ICustomXmlSerializer Memento {
-			get {
-				return treeView.SaveTreeState ();
-			}
-			set {
-				treeView.RestoreTreeState ((NodeState)value);
-			}
-		}
-		#endregion
-	}
-	
-	public delegate void TreeNodeCallback (ITreeNavigator nav);
+    
+    protected virtual void OnSelectionChanged (object sender, EventArgs args)
+    {
+      // nothing
+    }
+    
+    public TreeViewPad (NodeBuilder[] builders, TreePadOption[] options)
+    {
+      Initialize (builders, options);
+    }
+    
+    public void Initialize (NodeBuilder[] builders, TreePadOption[] options)
+    {
+      Initialize (builders, options, null);
+    }
+    
+    public virtual void Initialize (NodeBuilder[] builders, TreePadOption[] options, string contextMenuPath)
+    {
+      treeView.Initialize (builders, options, contextMenuPath);
+    }
+    
+    #region ICommandDelegatorRouter
+    object ICommandDelegatorRouter.GetNextCommandTarget ()
+    {
+      return treeView.GetNextCommandTarget ();
+    }
+    
+    object ICommandDelegatorRouter.GetDelegatedCommandTarget ()
+    {
+      return treeView.GetDelegatedCommandTarget ();
+    }
+    #endregion
+    
+    #region IMementoCapable
+    
+    public ICustomXmlSerializer Memento {
+      get {
+        return treeView.SaveTreeState ();
+      }
+      set {
+        treeView.RestoreTreeState ((NodeState)value);
+      }
+    }
+    #endregion
+  }
+  
+  public delegate void TreeNodeCallback (ITreeNavigator nav);
 }

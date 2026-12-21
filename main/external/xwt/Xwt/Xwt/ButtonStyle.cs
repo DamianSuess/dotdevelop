@@ -27,19 +27,19 @@ using System;
 
 namespace Xwt
 {
-	public enum ButtonStyle
-	{
-		Normal,
-		Flat,
-		Borderless
-	}
-	
-	public enum ButtonType
-	{
-		Normal,
-		DropDown,
-		Disclosure,
-		Help
-	}
+  public enum ButtonStyle
+  {
+    Normal,
+    Flat,
+    Borderless
+  }
+  
+  public enum ButtonType
+  {
+    Normal,
+    DropDown,
+    Disclosure,
+    Help
+  }
 }
 

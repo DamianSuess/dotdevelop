@@ -34,57 +34,57 @@ using MonoDevelop.AspNet.WebForms.Dom;
 
 namespace MonoDevelop.AspNet.WebForms.Parser
 {
-	public class WebFormsServerCommentState : XmlCommentState
-	{
-		
-		const int NOMATCH = 0;
-		const int SINGLE_DASH = 1;
-		const int DOUBLE_DASH = 2;
-		const int PERCENT = 3;
-		
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (context.CurrentStateLength == 1) {
-				context.Nodes.Push (new WebFormsServerComment (context.LocationMinus (context.CurrentStateLength + "<%--".Length)));
-			}
-			
-			switch (context.StateTag) {
-			case NOMATCH:
-				if (c == '-')
-					context.StateTag = SINGLE_DASH;
-				break;
-				
-			case SINGLE_DASH:
-				if (c == '-')
-					context.StateTag = DOUBLE_DASH;
-				else
-					context.StateTag = NOMATCH;
-				break;
-				
-			case DOUBLE_DASH:
-				if (c == '%')
-					context.StateTag = PERCENT;
-				else
-					context.StateTag = NOMATCH;
-				break;
-				
-			case PERCENT:
-				if (c == '>') {
-					var comment = (WebFormsServerComment) context.Nodes.Pop ();
-					comment.End (context.Location);
-					if (context.BuildTree) {
-						XObject ob = context.Nodes.Peek ();
-						if (ob is XContainer) {
-							((XContainer)ob).AddChildNode (comment);
-						}
-					 	//FIXME: add to other kinds of node, e.g. if used within a tag
-					}
-					return Parent;
-				}
-				break;
-			}
-			
-			return null;
-		}
-	}
+  public class WebFormsServerCommentState : XmlCommentState
+  {
+    
+    const int NOMATCH = 0;
+    const int SINGLE_DASH = 1;
+    const int DOUBLE_DASH = 2;
+    const int PERCENT = 3;
+    
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (context.CurrentStateLength == 1) {
+        context.Nodes.Push (new WebFormsServerComment (context.LocationMinus (context.CurrentStateLength + "<%--".Length)));
+      }
+      
+      switch (context.StateTag) {
+      case NOMATCH:
+        if (c == '-')
+          context.StateTag = SINGLE_DASH;
+        break;
+        
+      case SINGLE_DASH:
+        if (c == '-')
+          context.StateTag = DOUBLE_DASH;
+        else
+          context.StateTag = NOMATCH;
+        break;
+        
+      case DOUBLE_DASH:
+        if (c == '%')
+          context.StateTag = PERCENT;
+        else
+          context.StateTag = NOMATCH;
+        break;
+        
+      case PERCENT:
+        if (c == '>') {
+          var comment = (WebFormsServerComment) context.Nodes.Pop ();
+          comment.End (context.Location);
+          if (context.BuildTree) {
+            XObject ob = context.Nodes.Peek ();
+            if (ob is XContainer) {
+              ((XContainer)ob).AddChildNode (comment);
+            }
+             //FIXME: add to other kinds of node, e.g. if used within a tag
+          }
+          return Parent;
+        }
+        break;
+      }
+      
+      return null;
+    }
+  }
 }

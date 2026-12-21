@@ -10,8 +10,8 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
 {
     using System.Diagnostics.SymbolStore;
 
-	using System.Runtime.InteropServices;
-	using System;
+  using System.Runtime.InteropServices;
+  using System;
 
     // This interface isn't directly returned or used by any of the classes,
     // but the implementation of the ISymbolMethod also implements ISymEncMethod

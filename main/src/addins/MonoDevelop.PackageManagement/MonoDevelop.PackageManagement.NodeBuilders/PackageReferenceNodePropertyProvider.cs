@@ -29,17 +29,17 @@ using MonoDevelop.DesignerSupport;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class PackageReferenceNodePropertyProvider : IPropertyProvider
-	{
-		public bool SupportsObject (object obj)
-		{
-			return obj is PackageReferenceNode;
-		}
+  internal class PackageReferenceNodePropertyProvider : IPropertyProvider
+  {
+    public bool SupportsObject (object obj)
+    {
+      return obj is PackageReferenceNode;
+    }
 
-		public object CreateProvider (object obj)
-		{
-			return new PackageReferenceNodeDescriptor ((PackageReferenceNode)obj);
-		}
-	}
+    public object CreateProvider (object obj)
+    {
+      return new PackageReferenceNodeDescriptor ((PackageReferenceNode)obj);
+    }
+  }
 }
 

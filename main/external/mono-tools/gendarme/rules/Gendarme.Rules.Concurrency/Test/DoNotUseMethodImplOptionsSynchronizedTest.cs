@@ -2,7 +2,7 @@
 // Unit tests for DoNotUseMethodImplOptionsSynchronizedRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008, 2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,40 +38,40 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Concurrency {
 
-	[TestFixture]
-	public class DoNotUseMethodImplOptionsSynchronizedTest : MethodRuleTestFixture<DoNotUseMethodImplOptionsSynchronizedRule> {
+  [TestFixture]
+  public class DoNotUseMethodImplOptionsSynchronizedTest : MethodRuleTestFixture<DoNotUseMethodImplOptionsSynchronizedRule> {
 
-		[MethodImpl (MethodImplOptions.Synchronized)]
-		public void Synchronized ()
-		{
-		}
+    [MethodImpl (MethodImplOptions.Synchronized)]
+    public void Synchronized ()
+    {
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<DoNotUseMethodImplOptionsSynchronizedTest> ("Synchronized");
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<DoNotUseMethodImplOptionsSynchronizedTest> ("Synchronized");
+    }
 
-		[MethodImpl (MethodImplOptions.InternalCall)]
-		public extern void NotSynchronized ();
+    [MethodImpl (MethodImplOptions.InternalCall)]
+    public extern void NotSynchronized ();
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<DoNotUseMethodImplOptionsSynchronizedTest> ("NotSynchronized");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<DoNotUseMethodImplOptionsSynchronizedTest> ("NotSynchronized");
+    }
 
-		public event EventHandler<EventArgs> CompilerGeneratedSynchronized;
+    public event EventHandler<EventArgs> CompilerGeneratedSynchronized;
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			MethodDefinition md = DefinitionLoader.GetMethodDefinition<DoNotUseMethodImplOptionsSynchronizedTest> ("add_CompilerGeneratedSynchronized");
-			if (!md.IsSynchronized)
-				Assert.Ignore ("newer versions of CSC (e.g. 10.0) does not set the Synchronized");
+    [Test]
+    public void DoesNotApply ()
+    {
+      MethodDefinition md = DefinitionLoader.GetMethodDefinition<DoNotUseMethodImplOptionsSynchronizedTest> ("add_CompilerGeneratedSynchronized");
+      if (!md.IsSynchronized)
+        Assert.Ignore ("newer versions of CSC (e.g. 10.0) does not set the Synchronized");
 
-			AssertRuleDoesNotApply (md);
-			AssertRuleDoesNotApply<DoNotUseMethodImplOptionsSynchronizedTest> ("remove_CompilerGeneratedSynchronized");
-		}
-	}
+      AssertRuleDoesNotApply (md);
+      AssertRuleDoesNotApply<DoNotUseMethodImplOptionsSynchronizedTest> ("remove_CompilerGeneratedSynchronized");
+    }
+  }
 }

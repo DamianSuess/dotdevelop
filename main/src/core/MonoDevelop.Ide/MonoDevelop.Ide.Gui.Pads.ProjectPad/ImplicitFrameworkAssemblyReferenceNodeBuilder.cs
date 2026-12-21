@@ -31,50 +31,50 @@ using Gdk;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	public class ImplicitFrameworkAssemblyReference
-	{
-		public SystemAssembly Assembly { get; private set; }
+  public class ImplicitFrameworkAssemblyReference
+  {
+    public SystemAssembly Assembly { get; private set; }
 
-		public ImplicitFrameworkAssemblyReference (SystemAssembly assembly)
-		{
-			this.Assembly = assembly;
-		}
-	}
+    public ImplicitFrameworkAssemblyReference (SystemAssembly assembly)
+    {
+      this.Assembly = assembly;
+    }
+  }
 
-	class ImplicitFrameworkAssemblyReferenceNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get {
-				return typeof(ImplicitFrameworkAssemblyReference);
-			}
-		}
+  class ImplicitFrameworkAssemblyReferenceNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get {
+        return typeof(ImplicitFrameworkAssemblyReference);
+      }
+    }
 
-		public override Type CommandHandlerType {
-			get {
-				return typeof(ImplicitFrameworkAssemblyReferenceNodeCommandHandler);
-			}
-		}
+    public override Type CommandHandlerType {
+      get {
+        return typeof(ImplicitFrameworkAssemblyReferenceNodeCommandHandler);
+      }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var aref = (ImplicitFrameworkAssemblyReference) dataObject;
-			return aref.Assembly.Name;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var aref = (ImplicitFrameworkAssemblyReference) dataObject;
+      return aref.Assembly.Name;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo node)
-		{
-			var aref = (ImplicitFrameworkAssemblyReference) dataObject;
-			node.Icon = Context.GetIcon ("md-reference-package");
-			node.Label = aref.Assembly.Name;
-		}
-	}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo node)
+    {
+      var aref = (ImplicitFrameworkAssemblyReference) dataObject;
+      node.Icon = Context.GetIcon ("md-reference-package");
+      node.Label = aref.Assembly.Name;
+    }
+  }
 
-	class ImplicitFrameworkAssemblyReferenceNodeCommandHandler: NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			var aref = (ImplicitFrameworkAssemblyReference) CurrentNode.DataItem;
-			IdeApp.Workbench.OpenDocument (aref.Assembly.Location, project: null);
-		}
-	}
+  class ImplicitFrameworkAssemblyReferenceNodeCommandHandler: NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      var aref = (ImplicitFrameworkAssemblyReference) CurrentNode.DataItem;
+      IdeApp.Workbench.OpenDocument (aref.Assembly.Location, project: null);
+    }
+  }
 }

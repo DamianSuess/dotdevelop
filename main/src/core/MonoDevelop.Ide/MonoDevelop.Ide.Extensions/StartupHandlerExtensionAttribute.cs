@@ -28,11 +28,11 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	public class StartupHandlerExtensionAttribute: CustomExtensionAttribute
-	{
-		public StartupHandlerExtensionAttribute ()
-		{
-		}
-	}
+  public class StartupHandlerExtensionAttribute: CustomExtensionAttribute
+  {
+    public StartupHandlerExtensionAttribute ()
+    {
+    }
+  }
 }
 

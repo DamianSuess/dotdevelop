@@ -39,345 +39,345 @@ using Microsoft.VisualStudio.Text.Editor;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	public abstract class Scope
-	{
-		[Obsolete ("Unused - will be removed")]
-		public bool IncludeBinaryFiles {
-			get;
-			set;
-		}
+  public abstract class Scope
+  {
+    [Obsolete ("Unused - will be removed")]
+    public bool IncludeBinaryFiles {
+      get;
+      set;
+    }
 
-		public virtual PathMode PathMode {
-			get {
-				var workspace = IdeApp.Workspace;
-				var solutions = workspace != null ? workspace.GetAllSolutions () : null;
+    public virtual PathMode PathMode {
+      get {
+        var workspace = IdeApp.Workspace;
+        var solutions = workspace != null ? workspace.GetAllSolutions () : null;
 
-				if (solutions != null && solutions.Count () == 1)
-					return PathMode.Relative;
+        if (solutions != null && solutions.Count () == 1)
+          return PathMode.Relative;
 
-				return PathMode.Absolute;
-			}
-		}
+        return PathMode.Absolute;
+      }
+    }
 
-		public abstract int GetTotalWork (FilterOptions filterOptions);
-		public abstract IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions);
-		public abstract string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern);
-	}
+    public abstract int GetTotalWork (FilterOptions filterOptions);
+    public abstract IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions);
+    public abstract string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern);
+  }
 
-	public class DocumentScope : Scope
-	{
-		public override PathMode PathMode {
-			get { return PathMode.Hidden; }
-		}
+  public class DocumentScope : Scope
+  {
+    public override PathMode PathMode {
+      get { return PathMode.Hidden; }
+    }
 
-		public override int GetTotalWork (FilterOptions filterOptions)
-		{
-			return 1;
-		}
+    public override int GetTotalWork (FilterOptions filterOptions)
+    {
+      return 1;
+    }
 
-		public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
-		{
-			monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in '{0}'", IdeApp.Workbench.ActiveDocument.FileName));
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var textBuffer = doc.GetContent<ITextBuffer> ();
-			if (textBuffer != null)
-				yield return new OpenFileProvider (textBuffer, doc.Owner as Project, doc.FileName);
-		}
+    public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
+    {
+      monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in '{0}'", IdeApp.Workbench.ActiveDocument.FileName));
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var textBuffer = doc.GetContent<ITextBuffer> ();
+      if (textBuffer != null)
+        yield return new OpenFileProvider (textBuffer, doc.Owner as Project, doc.FileName);
+    }
 
-		public override string GetDescription(FilterOptions filterOptions, string pattern, string replacePattern)
-		{
-			if (replacePattern == null)
-				return GettextCatalog.GetString("Looking for '{0}' in current document", pattern);
-			return GettextCatalog.GetString("Replacing '{0}' in current document", pattern);
-		}
+    public override string GetDescription(FilterOptions filterOptions, string pattern, string replacePattern)
+    {
+      if (replacePattern == null)
+        return GettextCatalog.GetString("Looking for '{0}' in current document", pattern);
+      return GettextCatalog.GetString("Replacing '{0}' in current document", pattern);
+    }
 
-	}
+  }
 
-	public class SelectionScope : Scope
-	{
-		public override PathMode PathMode {
-			get { return PathMode.Hidden; }
-		}
+  public class SelectionScope : Scope
+  {
+    public override PathMode PathMode {
+      get { return PathMode.Hidden; }
+    }
 
-		public override int GetTotalWork (FilterOptions filterOptions)
-		{
-			return 1;
-		}
+    public override int GetTotalWork (FilterOptions filterOptions)
+    {
+      return 1;
+    }
 
-		public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var textView = doc.GetContent<ITextView> (true);
-			if (textView != null) {
-				var selection = textView.Selection.SelectedSpans.FirstOrDefault ();
-				yield return new OpenFileProvider (textView.TextBuffer, doc.Owner as Project, doc.FileName, selection.Start, selection.End);
-			}
-		}
+    public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var textView = doc.GetContent<ITextView> (true);
+      if (textView != null) {
+        var selection = textView.Selection.SelectedSpans.FirstOrDefault ();
+        yield return new OpenFileProvider (textView.TextBuffer, doc.Owner as Project, doc.FileName, selection.Start, selection.End);
+      }
+    }
 
-		public override string GetDescription(FilterOptions filterOptions, string pattern, string replacePattern)
-		{
-			if (replacePattern == null)
-				return GettextCatalog.GetString("Looking for '{0}' in current selection", pattern);
-			return GettextCatalog.GetString("Replacing '{0}' in current selection", pattern);
-		}
+    public override string GetDescription(FilterOptions filterOptions, string pattern, string replacePattern)
+    {
+      if (replacePattern == null)
+        return GettextCatalog.GetString("Looking for '{0}' in current selection", pattern);
+      return GettextCatalog.GetString("Replacing '{0}' in current selection", pattern);
+    }
 
-	}
+  }
 
-	public class WholeSolutionScope : Scope
-	{
-		public override int GetTotalWork (FilterOptions filterOptions)
-		{
-			int result = 0;
-			if (IdeApp.Workspace.IsOpen) 
-				result = IdeApp.Workspace.GetAllProjects ().Sum (p => p.Files.Count);
-			return result;
-		}
+  public class WholeSolutionScope : Scope
+  {
+    public override int GetTotalWork (FilterOptions filterOptions)
+    {
+      int result = 0;
+      if (IdeApp.Workspace.IsOpen) 
+        result = IdeApp.Workspace.GetAllProjects ().Sum (p => p.Files.Count);
+      return result;
+    }
 
-		public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
-		{
-			if (!IdeApp.Workspace.IsOpen) {
-				return null;
-			}
+    public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
+    {
+      if (!IdeApp.Workspace.IsOpen) {
+        return null;
+      }
 
-			var alreadyVisited = new HashSet<string> ();
-			var results = new List<FileProvider> ();
+      var alreadyVisited = new HashSet<string> ();
+      var results = new List<FileProvider> ();
 
-			var options = new ParallelOptions ();
-			options.MaxDegreeOfParallelism = 4;
+      var options = new ParallelOptions ();
+      options.MaxDegreeOfParallelism = 4;
 
-			Parallel.ForEach (IdeApp.Workspace.GetAllSolutionItems ().OfType<SolutionFolder> (),
-							  options,
-							  () => new List<FileProvider> (),
-							  (folder, loop, providers) => {
-								  foreach (var file in folder.Files.Where (f => filterOptions.NameMatches (f.FileName) && File.Exists (f.FullPath))) {
-									  if (!IdeServices.DesktopService.GetFileIsText (file.FullPath))
-										  continue;
-									  lock (alreadyVisited) {
-										  if (alreadyVisited.Contains (file.FullPath))
-											  continue;
-										  alreadyVisited.Add (file.FullPath);
-									  }
-									  providers.Add (new FileProvider (file.FullPath));
-								  }
-								  return providers;
-							  },
-							  (providers) => {
-								  lock (results) {
-									  results.AddRange (providers);
-								  }
-							  });
+      Parallel.ForEach (IdeApp.Workspace.GetAllSolutionItems ().OfType<SolutionFolder> (),
+                options,
+                () => new List<FileProvider> (),
+                (folder, loop, providers) => {
+                  foreach (var file in folder.Files.Where (f => filterOptions.NameMatches (f.FileName) && File.Exists (f.FullPath))) {
+                    if (!IdeServices.DesktopService.GetFileIsText (file.FullPath))
+                      continue;
+                    lock (alreadyVisited) {
+                      if (alreadyVisited.Contains (file.FullPath))
+                        continue;
+                      alreadyVisited.Add (file.FullPath);
+                    }
+                    providers.Add (new FileProvider (file.FullPath));
+                  }
+                  return providers;
+                },
+                (providers) => {
+                  lock (results) {
+                    results.AddRange (providers);
+                  }
+                });
 
-			Parallel.ForEach (IdeApp.Workspace.GetAllProjects (),
-							  options,
-							  () => new List<FileProvider> (),
-							  (project, loop, providers) => {
-								  var conf = project.DefaultConfiguration?.Selector;
+      Parallel.ForEach (IdeApp.Workspace.GetAllProjects (),
+                options,
+                () => new List<FileProvider> (),
+                (project, loop, providers) => {
+                  var conf = project.DefaultConfiguration?.Selector;
 
-								  foreach (ProjectFile file in project.GetSourceFilesAsync (conf).Result) {
-									  if ((file.Flags & ProjectItemFlags.Hidden) == ProjectItemFlags.Hidden)
-										  continue;
-									  if (!filterOptions.IncludeCodeBehind && file.Subtype == Subtype.Designer)
-										  continue;
-									  if (!filterOptions.NameMatches (file.Name))
-										  continue;
-									  if (!IdeServices.DesktopService.GetFileIsText (file.FilePath))
-										  continue;
+                  foreach (ProjectFile file in project.GetSourceFilesAsync (conf).Result) {
+                    if ((file.Flags & ProjectItemFlags.Hidden) == ProjectItemFlags.Hidden)
+                      continue;
+                    if (!filterOptions.IncludeCodeBehind && file.Subtype == Subtype.Designer)
+                      continue;
+                    if (!filterOptions.NameMatches (file.Name))
+                      continue;
+                    if (!IdeServices.DesktopService.GetFileIsText (file.FilePath))
+                      continue;
 
-									  lock (alreadyVisited) {
-										  if (alreadyVisited.Contains (file.FilePath.FullPath))
-											  continue;
-										  alreadyVisited.Add (file.FilePath.FullPath);
-									  }
+                    lock (alreadyVisited) {
+                      if (alreadyVisited.Contains (file.FilePath.FullPath))
+                        continue;
+                      alreadyVisited.Add (file.FilePath.FullPath);
+                    }
 
-									  providers.Add (new FileProvider (file.Name, project));
-								  }
-								  return providers;
-							  },
-							  (providers) => {
-								  lock (results) {
-									  results.AddRange (providers);
-								  }
-							  });
+                    providers.Add (new FileProvider (file.Name, project));
+                  }
+                  return providers;
+                },
+                (providers) => {
+                  lock (results) {
+                    results.AddRange (providers);
+                  }
+                });
 
-			return results;
-		}
+      return results;
+    }
 
-		public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
-		{
-			if (replacePattern == null)
-				return GettextCatalog.GetString ("Looking for '{0}' in all projects", pattern);
-			return GettextCatalog.GetString ("Replacing '{0}' in all projects", pattern);
-		}
-	}
+    public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
+    {
+      if (replacePattern == null)
+        return GettextCatalog.GetString ("Looking for '{0}' in all projects", pattern);
+      return GettextCatalog.GetString ("Replacing '{0}' in all projects", pattern);
+    }
+  }
 
-	public class WholeProjectScope : Scope
-	{
-		readonly Project project;
+  public class WholeProjectScope : Scope
+  {
+    readonly Project project;
 
-		public override int GetTotalWork (FilterOptions filterOptions)
-		{
-			return project.Files.Count;
-		}
+    public override int GetTotalWork (FilterOptions filterOptions)
+    {
+      return project.Files.Count;
+    }
 
-		public WholeProjectScope (Project project)
-		{
-			if (project == null)
-				throw new ArgumentNullException ("project");
+    public WholeProjectScope (Project project)
+    {
+      if (project == null)
+        throw new ArgumentNullException ("project");
 
-			this.project = project;
-		}
+      this.project = project;
+    }
 
-		public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
-		{
-			if (IdeApp.Workspace.IsOpen) {
-				monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in project '{0}'", project.Name));
-				var alreadyVisited = new HashSet<string> ();
-				var conf = project.DefaultConfiguration?.Selector;
-				foreach (ProjectFile file in project.GetSourceFilesAsync (conf).Result) {
-					if ((file.Flags & ProjectItemFlags.Hidden) == ProjectItemFlags.Hidden)
-						continue;
-					if (!filterOptions.IncludeCodeBehind && file.Subtype == Subtype.Designer)
-						continue;
-					if (!filterOptions.NameMatches (file.Name))
-						continue;
-					if (!IdeServices.DesktopService.GetFileIsText (file.Name))
-						continue;
-					if (alreadyVisited.Contains (file.FilePath.FullPath))
-						continue;
-					alreadyVisited.Add (file.FilePath.FullPath);
-					yield return new FileProvider (file.Name, project);
-				}
-			}
-		}
+    public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
+    {
+      if (IdeApp.Workspace.IsOpen) {
+        monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in project '{0}'", project.Name));
+        var alreadyVisited = new HashSet<string> ();
+        var conf = project.DefaultConfiguration?.Selector;
+        foreach (ProjectFile file in project.GetSourceFilesAsync (conf).Result) {
+          if ((file.Flags & ProjectItemFlags.Hidden) == ProjectItemFlags.Hidden)
+            continue;
+          if (!filterOptions.IncludeCodeBehind && file.Subtype == Subtype.Designer)
+            continue;
+          if (!filterOptions.NameMatches (file.Name))
+            continue;
+          if (!IdeServices.DesktopService.GetFileIsText (file.Name))
+            continue;
+          if (alreadyVisited.Contains (file.FilePath.FullPath))
+            continue;
+          alreadyVisited.Add (file.FilePath.FullPath);
+          yield return new FileProvider (file.Name, project);
+        }
+      }
+    }
 
-		public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
-		{
-			if (replacePattern == null)
-				return GettextCatalog.GetString ("Looking for '{0}' in project '{1}'", pattern, project.Name);
-			return GettextCatalog.GetString ("Replacing '{0}' in project '{1}'", pattern, project.Name);
-		}
-	}
-
-
-	public class AllOpenFilesScope : Scope
-	{
-		public override int GetTotalWork (FilterOptions filterOptions)
-		{
-			return IdeApp.Workbench.Documents.Count;
-		}
-
-		public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
-		{
-			foreach (Document document in IdeApp.Workbench.Documents) {
-				monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in '{0}'", document.FileName));
-				if (!filterOptions.NameMatches (document.FileName))
-					continue;
-				var textBuffer = document.GetContent<ITextBuffer> ();
-				if (textBuffer != null) {
-					yield return new OpenFileProvider (textBuffer, document.Owner as Project, document.FileName);
-				} else {
-					if (!document.IsFile)
-						continue;
-					yield return new FileProvider (document.FileName, document.Owner as Project);
-				}
-			}
-		}
-
-		public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
-		{
-			if (replacePattern == null)
-				return GettextCatalog.GetString ("Looking for '{0}' in all open documents", pattern);
-			return GettextCatalog.GetString ("Replacing '{0}' in all open documents", pattern);
-		}
-	}
+    public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
+    {
+      if (replacePattern == null)
+        return GettextCatalog.GetString ("Looking for '{0}' in project '{1}'", pattern, project.Name);
+      return GettextCatalog.GetString ("Replacing '{0}' in project '{1}'", pattern, project.Name);
+    }
+  }
 
 
-	public class DirectoryScope : Scope
-	{
-		readonly string path;
-		readonly bool recurse;
+  public class AllOpenFilesScope : Scope
+  {
+    public override int GetTotalWork (FilterOptions filterOptions)
+    {
+      return IdeApp.Workbench.Documents.Count;
+    }
 
-		public override PathMode PathMode {
-			get { return PathMode.Absolute; }
-		}
+    public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
+    {
+      foreach (Document document in IdeApp.Workbench.Documents) {
+        monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in '{0}'", document.FileName));
+        if (!filterOptions.NameMatches (document.FileName))
+          continue;
+        var textBuffer = document.GetContent<ITextBuffer> ();
+        if (textBuffer != null) {
+          yield return new OpenFileProvider (textBuffer, document.Owner as Project, document.FileName);
+        } else {
+          if (!document.IsFile)
+            continue;
+          yield return new FileProvider (document.FileName, document.Owner as Project);
+        }
+      }
+    }
 
-		[Obsolete ("Unused - will be removed")]
-		public bool IncludeHiddenFiles {
-			get;
-			set;
-		}
+    public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
+    {
+      if (replacePattern == null)
+        return GettextCatalog.GetString ("Looking for '{0}' in all open documents", pattern);
+      return GettextCatalog.GetString ("Replacing '{0}' in all open documents", pattern);
+    }
+  }
 
-		FileProvider[] fileNames;
-		public override int GetTotalWork (FilterOptions filterOptions)
-		{
-			fileNames = GetFileNames (filterOptions).Select (file => new FileProvider (file)).ToArray ();
-			return fileNames.Length;
-		}
 
-		public DirectoryScope (string path, bool recurse)
-		{
-			this.path = path;
-			this.recurse = recurse;
-		}
+  public class DirectoryScope : Scope
+  {
+    readonly string path;
+    readonly bool recurse;
 
-		IEnumerable<string> GetFileNames (FilterOptions filterOptions)
-		{
-			var directoryStack = new Stack<string> ();
-			directoryStack.Push (path);
+    public override PathMode PathMode {
+      get { return PathMode.Absolute; }
+    }
 
-			while (directoryStack.Count > 0) {
-				var curPath = directoryStack.Pop ();
+    [Obsolete ("Unused - will be removed")]
+    public bool IncludeHiddenFiles {
+      get;
+      set;
+    }
 
-				try {
-					var readPermission = new FileIOPermission(FileIOPermissionAccess.Read, curPath);
-					readPermission.Demand ();
-				} catch (Exception e) {
-					LoggingService.LogError ("Can't access path " + curPath, e);
-					yield break;
-				}
+    FileProvider[] fileNames;
+    public override int GetTotalWork (FilterOptions filterOptions)
+    {
+      fileNames = GetFileNames (filterOptions).Select (file => new FileProvider (file)).ToArray ();
+      return fileNames.Length;
+    }
 
-				foreach (string fileName in Directory.EnumerateFiles (curPath, "*")) {
-					if (Platform.IsWindows) {
-						var attr = File.GetAttributes (fileName);
-						if (attr.HasFlag (FileAttributes.Hidden))
-							continue;
-					}
-					if (Path.GetFileName (fileName).StartsWith (".", StringComparison.Ordinal))
-						continue;
-					if (!filterOptions.NameMatches (fileName))
-						continue;
-					if (!IdeServices.DesktopService.GetFileIsText (fileName))
-						continue;
-					yield return fileName;
-				}
+    public DirectoryScope (string path, bool recurse)
+    {
+      this.path = path;
+      this.recurse = recurse;
+    }
 
-				if (recurse) {
-					foreach (string directoryName in Directory.EnumerateDirectories (curPath)) {
-						if (Platform.IsWindows) {
-							var attr = File.GetAttributes (directoryName);
-							if (attr.HasFlag (FileAttributes.Hidden))
-								continue;
-						}
-						if (Path.GetFileName (directoryName).StartsWith (".", StringComparison.Ordinal))
-							continue;
-						directoryStack.Push (directoryName);
-					}
-				}
+    IEnumerable<string> GetFileNames (FilterOptions filterOptions)
+    {
+      var directoryStack = new Stack<string> ();
+      directoryStack.Push (path);
 
-			}
-		}
+      while (directoryStack.Count > 0) {
+        var curPath = directoryStack.Pop ();
 
-		public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
-		{
-			monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in '{0}'", path));
-			return fileNames;
-		}
+        try {
+          var readPermission = new FileIOPermission(FileIOPermissionAccess.Read, curPath);
+          readPermission.Demand ();
+        } catch (Exception e) {
+          LoggingService.LogError ("Can't access path " + curPath, e);
+          yield break;
+        }
 
-		public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
-		{
-			if (replacePattern == null)
-				return GettextCatalog.GetString ("Looking for '{0}' in directory '{1}'", pattern, path);
-			return GettextCatalog.GetString ("Replacing '{0}' in directory '{1}'", pattern, path);
-		}
-	}
+        foreach (string fileName in Directory.EnumerateFiles (curPath, "*")) {
+          if (Platform.IsWindows) {
+            var attr = File.GetAttributes (fileName);
+            if (attr.HasFlag (FileAttributes.Hidden))
+              continue;
+          }
+          if (Path.GetFileName (fileName).StartsWith (".", StringComparison.Ordinal))
+            continue;
+          if (!filterOptions.NameMatches (fileName))
+            continue;
+          if (!IdeServices.DesktopService.GetFileIsText (fileName))
+            continue;
+          yield return fileName;
+        }
+
+        if (recurse) {
+          foreach (string directoryName in Directory.EnumerateDirectories (curPath)) {
+            if (Platform.IsWindows) {
+              var attr = File.GetAttributes (directoryName);
+              if (attr.HasFlag (FileAttributes.Hidden))
+                continue;
+            }
+            if (Path.GetFileName (directoryName).StartsWith (".", StringComparison.Ordinal))
+              continue;
+            directoryStack.Push (directoryName);
+          }
+        }
+
+      }
+    }
+
+    public override IEnumerable<FileProvider> GetFiles (ProgressMonitor monitor, FilterOptions filterOptions)
+    {
+      monitor.Log.WriteLine (GettextCatalog.GetString ("Looking in '{0}'", path));
+      return fileNames;
+    }
+
+    public override string GetDescription (FilterOptions filterOptions, string pattern, string replacePattern)
+    {
+      if (replacePattern == null)
+        return GettextCatalog.GetString ("Looking for '{0}' in directory '{1}'", pattern, path);
+      return GettextCatalog.GetString ("Replacing '{0}' in directory '{1}'", pattern, path);
+    }
+  }
 }

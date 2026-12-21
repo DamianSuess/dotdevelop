@@ -30,49 +30,49 @@ using MonoDevelop.TextTemplating;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	public class MvcTextTemplateHost : MonoDevelopTemplatingHost
-	{
-		public MvcTextTemplateHost ()
-		{
-			AddMonoDevelopHostImport ();
-			Imports.Add (typeof (MvcTextTemplateHost).Namespace);
-			Refs.Add (typeof (MvcTextTemplateHost).Assembly.Location);
-		}
-		
-		public string ItemName { get; set; }
-		public string NameSpace { get; set; }
-		
-		#region Controller
-		
-		public string ExtraActionMethods { get; set; }
-		public bool ControllerRootName { get; set; }
-		
-		#endregion
-		
-		#region View
-		
-		public bool IsViewUserControl { get; set; }
-		
-		public bool IsViewContentPage { get; set; }
-		
-		public bool IsViewPage { get; set; } 
-		
-		public string MasterPage { get; set; }
-		
-		public string ContentPlaceholder { get; set; }
-		
-		public List<string> ContentPlaceHolders  { get; set; }
-		
-		public string LanguageExtension { get; set; }
-		
-		public string ViewDataTypeString { get; set; }
+  public class MvcTextTemplateHost : MonoDevelopTemplatingHost
+  {
+    public MvcTextTemplateHost ()
+    {
+      AddMonoDevelopHostImport ();
+      Imports.Add (typeof (MvcTextTemplateHost).Namespace);
+      Refs.Add (typeof (MvcTextTemplateHost).Assembly.Location);
+    }
+    
+    public string ItemName { get; set; }
+    public string NameSpace { get; set; }
+    
+    #region Controller
+    
+    public string ExtraActionMethods { get; set; }
+    public bool ControllerRootName { get; set; }
+    
+    #endregion
+    
+    #region View
+    
+    public bool IsViewUserControl { get; set; }
+    
+    public bool IsViewContentPage { get; set; }
+    
+    public bool IsViewPage { get; set; } 
+    
+    public string MasterPage { get; set; }
+    
+    public string ContentPlaceholder { get; set; }
+    
+    public List<string> ContentPlaceHolders  { get; set; }
+    
+    public string LanguageExtension { get; set; }
+    
+    public string ViewDataTypeString { get; set; }
 
-		public string ViewDataTypeGenericString {
-			get	{ return String.IsNullOrEmpty (ViewDataTypeString) ? "" : "<" + ViewDataTypeString + ">"; }
-		}
-		
-		public Type ViewDataType { get; set; }
-		
-		#endregion
-	}
+    public string ViewDataTypeGenericString {
+      get  { return String.IsNullOrEmpty (ViewDataTypeString) ? "" : "<" + ViewDataTypeString + ">"; }
+    }
+    
+    public Type ViewDataType { get; set; }
+    
+    #endregion
+  }
 }

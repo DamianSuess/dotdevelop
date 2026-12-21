@@ -28,74 +28,74 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdatePackagesProgressMonitorStatusMessage : ProgressMonitorStatusMessage
-	{
-		UpdatedPackagesMonitor monitor;
-		string packagesUpToDateMessage;
-		string packagesUpToDateWarningMessage;
+  internal class UpdatePackagesProgressMonitorStatusMessage : ProgressMonitorStatusMessage
+  {
+    UpdatedPackagesMonitor monitor;
+    string packagesUpToDateMessage;
+    string packagesUpToDateWarningMessage;
 
-		public UpdatePackagesProgressMonitorStatusMessage (
-			IDotNetProject project,
-			string packagesUpToDateMessage,
-			string packagesUpToDateWarningMessage,
-			ProgressMonitorStatusMessage message)
-			: this (
-				new IDotNetProject [] { project },
-				packagesUpToDateMessage,
-				packagesUpToDateWarningMessage,
-				message)
-		{
-		}
+    public UpdatePackagesProgressMonitorStatusMessage (
+      IDotNetProject project,
+      string packagesUpToDateMessage,
+      string packagesUpToDateWarningMessage,
+      ProgressMonitorStatusMessage message)
+      : this (
+        new IDotNetProject [] { project },
+        packagesUpToDateMessage,
+        packagesUpToDateWarningMessage,
+        message)
+    {
+    }
 
-		public UpdatePackagesProgressMonitorStatusMessage (
-			IEnumerable<IDotNetProject> projects,
-			string packagesUpToDateMessage,
-			string packagesUpToDateWarningMessage,
-			ProgressMonitorStatusMessage message)
-			: base (message.Status, message.Success, message.Error, message.Warning)
-		{
-			this.packagesUpToDateMessage = packagesUpToDateMessage;
-			this.packagesUpToDateWarningMessage = packagesUpToDateWarningMessage;
-			monitor = new UpdatedPackagesMonitor (projects);
-		}
+    public UpdatePackagesProgressMonitorStatusMessage (
+      IEnumerable<IDotNetProject> projects,
+      string packagesUpToDateMessage,
+      string packagesUpToDateWarningMessage,
+      ProgressMonitorStatusMessage message)
+      : base (message.Status, message.Success, message.Error, message.Warning)
+    {
+      this.packagesUpToDateMessage = packagesUpToDateMessage;
+      this.packagesUpToDateWarningMessage = packagesUpToDateWarningMessage;
+      monitor = new UpdatedPackagesMonitor (projects);
+    }
 
-		protected override string GetSuccessMessage ()
-		{
-			Dispose ();
+    protected override string GetSuccessMessage ()
+    {
+      Dispose ();
 
-			if (AnyPackagesUpdated ()) {
-				return base.GetSuccessMessage ();
-			}
+      if (AnyPackagesUpdated ()) {
+        return base.GetSuccessMessage ();
+      }
 
-			return packagesUpToDateMessage;
-		}
+      return packagesUpToDateMessage;
+    }
 
-		protected override string GetErrorMessage ()
-		{
-			Dispose ();
-			return base.GetErrorMessage ();
-		}
+    protected override string GetErrorMessage ()
+    {
+      Dispose ();
+      return base.GetErrorMessage ();
+    }
 
-		protected override string GetWarningMessage ()
-		{
-			Dispose ();
+    protected override string GetWarningMessage ()
+    {
+      Dispose ();
 
-			if (AnyPackagesUpdated ()) {
-				return base.GetWarningMessage ();
-			}
+      if (AnyPackagesUpdated ()) {
+        return base.GetWarningMessage ();
+      }
 
-			return packagesUpToDateWarningMessage;
-		}
+      return packagesUpToDateWarningMessage;
+    }
 
-		bool AnyPackagesUpdated ()
-		{
-			return monitor.AnyPackagesUpdated ();
-		}
+    bool AnyPackagesUpdated ()
+    {
+      return monitor.AnyPackagesUpdated ();
+    }
 
-		void Dispose ()
-		{
-			monitor.Dispose ();
-		}
-	}
+    void Dispose ()
+    {
+      monitor.Dispose ();
+    }
+  }
 }
 

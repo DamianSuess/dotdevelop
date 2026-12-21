@@ -88,5 +88,5 @@ namespace NUnit.Framework.Attributes
             Assert.That(attr.TypeArgs, Is.EqualTo(typeArgs));
         }
 #endif
-	}
+  }
 }

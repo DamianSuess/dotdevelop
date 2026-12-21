@@ -35,45 +35,45 @@ using UnitTests;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public class RazorDocumentTrackerTests : TestBase
-	{
-		Func<ITextDocument> originalGetActiveDocument;
-		TextEditor editor;
+  [TestFixture]
+  public class RazorDocumentTrackerTests : TestBase
+  {
+    Func<ITextDocument> originalGetActiveDocument;
+    TextEditor editor;
 
-		[SetUp]
-		public void SetUp ()
-		{
-			originalGetActiveDocument = RazorWorkbenchService.GetActiveDocument;
-			editor = TextEditorFactory.CreateNewEditor ();
-			editor.MimeType = "text/x-cshtml";
-			RazorWorkbenchService.GetActiveDocument = () => {
-				return editor;
-			};
-		}
+    [SetUp]
+    public void SetUp ()
+    {
+      originalGetActiveDocument = RazorWorkbenchService.GetActiveDocument;
+      editor = TextEditorFactory.CreateNewEditor ();
+      editor.MimeType = "text/x-cshtml";
+      RazorWorkbenchService.GetActiveDocument = () => {
+        return editor;
+      };
+    }
 
-		[TearDown]
-		public override void TearDown ()
-		{
-			RazorWorkbenchService.GetActiveDocument = originalGetActiveDocument;
-			base.TearDown ();
-		}
+    [TearDown]
+    public override void TearDown ()
+    {
+      RazorWorkbenchService.GetActiveDocument = originalGetActiveDocument;
+      base.TearDown ();
+    }
 
-		[Test]
-		public void StateShouldBeRazorRootStateAfterCodeBlock ()
-		{
-			editor.Text = 
+    [Test]
+    public void StateShouldBeRazorRootStateAfterCodeBlock ()
+    {
+      editor.Text = 
 @"@{
 }
 
 ";
-			var parser = new XmlParser (new RazorRootState (), false);
-			var tracker = new DocumentStateTracker<XmlParser> (parser, editor);
-			editor.CaretLine = 3;
-			tracker.UpdateEngine ();
+      var parser = new XmlParser (new RazorRootState (), false);
+      var tracker = new DocumentStateTracker<XmlParser> (parser, editor);
+      editor.CaretLine = 3;
+      tracker.UpdateEngine ();
 
-			Assert.IsInstanceOf<RazorRootState> (tracker.Engine.CurrentState);
-		}
-	}
+      Assert.IsInstanceOf<RazorRootState> (tracker.Engine.CurrentState);
+    }
+  }
 }
 

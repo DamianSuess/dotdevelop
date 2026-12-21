@@ -29,100 +29,100 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	class SimpleExpressionEvaluator
-	{
-		// Grammar:
-		// exp <- orExp
-		// orExp <- andExp ('|' andExp)*
-		// andExp <- notExp (('&'|'+') notExp)*
-		// notExp <- ('!') valueExp
-		// valueExp <- symbol | '(' orExp ')'
+  class SimpleExpressionEvaluator
+  {
+    // Grammar:
+    // exp <- orExp
+    // orExp <- andExp ('|' andExp)*
+    // andExp <- notExp (('&'|'+') notExp)*
+    // notExp <- ('!') valueExp
+    // valueExp <- symbol | '(' orExp ')'
 
-		public static bool Evaluate (string expression, IList<string> symbols)
-		{
-			int n = 0;
-			if (string.IsNullOrWhiteSpace (expression))
-				return true;
-			return EvaluateOr (expression, ref n, symbols);
-		}
+    public static bool Evaluate (string expression, IList<string> symbols)
+    {
+      int n = 0;
+      if (string.IsNullOrWhiteSpace (expression))
+        return true;
+      return EvaluateOr (expression, ref n, symbols);
+    }
 
-		static bool EvaluateOr (string expression, ref int n, IList<string> symbols)
-		{
-			while (true) {
-				if (EvaluateAnd (expression, ref n, symbols))
-					return true;
-				if (!SkipWhitespace (expression, ref n))
-					return false;
-				if (expression [n] != '|')
-					return false; // False so far
-				n++;
-			}
-		}
+    static bool EvaluateOr (string expression, ref int n, IList<string> symbols)
+    {
+      while (true) {
+        if (EvaluateAnd (expression, ref n, symbols))
+          return true;
+        if (!SkipWhitespace (expression, ref n))
+          return false;
+        if (expression [n] != '|')
+          return false; // False so far
+        n++;
+      }
+    }
 
-		static bool EvaluateAnd (string expression, ref int n, IList<string> symbols)
-		{
-			while (true) {
-				if (!EvaluateValue (expression, ref n, symbols))
-					return false;
-				if (!SkipWhitespace (expression, ref n))
-					return true;
-				var c = expression [n];
-				if (c != '&' && c != '+')
-					return true; // True so far and &/+ is optional
-				n++;
-			}
-		}
+    static bool EvaluateAnd (string expression, ref int n, IList<string> symbols)
+    {
+      while (true) {
+        if (!EvaluateValue (expression, ref n, symbols))
+          return false;
+        if (!SkipWhitespace (expression, ref n))
+          return true;
+        var c = expression [n];
+        if (c != '&' && c != '+')
+          return true; // True so far and &/+ is optional
+        n++;
+      }
+    }
 
-		static bool EvaluateNot (string expression, ref int n, IList<string> symbols)
-		{
-			if (!SkipWhitespace (expression, ref n))
-				return false;
+    static bool EvaluateNot (string expression, ref int n, IList<string> symbols)
+    {
+      if (!SkipWhitespace (expression, ref n))
+        return false;
 
-			if (expression [n] == '!') {
-				n++;
-				return !EvaluateValue (expression, ref n, symbols);
-			}
-			else
-				return EvaluateValue (expression, ref n, symbols);
-		}
+      if (expression [n] == '!') {
+        n++;
+        return !EvaluateValue (expression, ref n, symbols);
+      }
+      else
+        return EvaluateValue (expression, ref n, symbols);
+    }
 
-		static bool EvaluateValue (string expression, ref int n, IList<string> symbols)
-		{
-			if (!SkipWhitespace (expression, ref n))
-				return false;
-			if (expression [n] == '(') {
-				n++;
-				if (!EvaluateOr (expression, ref n, symbols))
-					return false;
-				if (!SkipWhitespace (expression, ref n))
-					return false;
-				if (expression [n] != ')')
-					return false;
-				n++;
-				return true;
-			} else
-				return EvaluateSymbol (expression, ref n, symbols);
-		}
+    static bool EvaluateValue (string expression, ref int n, IList<string> symbols)
+    {
+      if (!SkipWhitespace (expression, ref n))
+        return false;
+      if (expression [n] == '(') {
+        n++;
+        if (!EvaluateOr (expression, ref n, symbols))
+          return false;
+        if (!SkipWhitespace (expression, ref n))
+          return false;
+        if (expression [n] != ')')
+          return false;
+        n++;
+        return true;
+      } else
+        return EvaluateSymbol (expression, ref n, symbols);
+    }
 
-		static bool EvaluateSymbol (string expression, ref int n, IList<string> symbols)
-		{
-			if (!SkipWhitespace (expression, ref n))
-				return false;
-			var sn = n;
-			while (n < expression.Length) {
-				var c = expression [n];
-				if ("\"'`:;,+-*/\\!~|&%$@^()={}[]<>? \t\b\n\r".IndexOf (c) != -1)
-					break;
-				n++;
-			}
-			return n > sn && symbols.Contains (expression.Substring (sn, n - sn));
-		}
+    static bool EvaluateSymbol (string expression, ref int n, IList<string> symbols)
+    {
+      if (!SkipWhitespace (expression, ref n))
+        return false;
+      var sn = n;
+      while (n < expression.Length) {
+        var c = expression [n];
+        if ("\"'`:;,+-*/\\!~|&%$@^()={}[]<>? \t\b\n\r".IndexOf (c) != -1)
+          break;
+        n++;
+      }
+      return n > sn && symbols.Contains (expression.Substring (sn, n - sn));
+    }
 
-		static bool SkipWhitespace (string expression, ref int n)
-		{
-			while (n < expression.Length && char.IsWhiteSpace (expression, n))
-				n++;
-			return n < expression.Length;
-		}			       
-	}
+    static bool SkipWhitespace (string expression, ref int n)
+    {
+      while (n < expression.Length && char.IsWhiteSpace (expression, n))
+        n++;
+      return n < expression.Length;
+    }             
+  }
 }

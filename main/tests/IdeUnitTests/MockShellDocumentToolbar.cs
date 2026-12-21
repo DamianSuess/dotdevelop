@@ -30,37 +30,37 @@ using System.Collections.Generic;
 
 namespace IdeUnitTests
 {
-	public class MockShellDocumentToolbar: IShellDocumentToolbar
-	{
-		List<Control> controls = new List<Control> ();
+  public class MockShellDocumentToolbar: IShellDocumentToolbar
+  {
+    List<Control> controls = new List<Control> ();
 
-		public MockShellDocumentToolbar ()
-		{
-		}
+    public MockShellDocumentToolbar ()
+    {
+    }
 
-		public bool Visible { get; set; }
-		public bool Sensitive { get; set; }
+    public bool Visible { get; set; }
+    public bool Sensitive { get; set; }
 
-		public Control [] Children => controls.ToArray ();
+    public Control [] Children => controls.ToArray ();
 
-		public void Add (Control control, bool fill, int padding)
-		{
-		}
+    public void Add (Control control, bool fill, int padding)
+    {
+    }
 
-		public void AddSpace ()
-		{
-		}
+    public void AddSpace ()
+    {
+    }
 
-		public void Insert (Control w, int index)
-		{
-		}
+    public void Insert (Control w, int index)
+    {
+    }
 
-		public void Remove (Control widget)
-		{
-		}
+    public void Remove (Control widget)
+    {
+    }
 
-		public void ShowAll ()
-		{
-		}
-	}
+    public void ShowAll ()
+    {
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // ComboBoxTextEntryBackend.cs
 //  
 // Author:
-//	   Eric Maupin <ermau@xamarin.com>
+//     Eric Maupin <ermau@xamarin.com>
 //
 // Copyright (c) 2012 Xamarin, Inc.
 // 
@@ -34,240 +34,240 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	public class ComboBoxTextEntryBackend
-		: WidgetBackend, ITextEntryBackend
-	{
-		public ComboBoxTextEntryBackend (ExComboBox combobox)
-		{
-			if (combobox == null)
-				throw new ArgumentNullException ("combobox");
+  public class ComboBoxTextEntryBackend
+    : WidgetBackend, ITextEntryBackend
+  {
+    public ComboBoxTextEntryBackend (ExComboBox combobox)
+    {
+      if (combobox == null)
+        throw new ArgumentNullException ("combobox");
 
-			this.combobox = combobox;
-			this.combobox.GotFocus += OnGotFocus;
-			this.combobox.LostFocus += OnLostFocus;
-			this.combobox.Loaded += HandleLoaded;
-		}
+      this.combobox = combobox;
+      this.combobox.GotFocus += OnGotFocus;
+      this.combobox.LostFocus += OnLostFocus;
+      this.combobox.Loaded += HandleLoaded;
+    }
 
-		protected override void Initialize()
-		{
-			base.Initialize();
+    protected override void Initialize()
+    {
+      base.Initialize();
 
-			if (TextBox == null && combobox.ApplyTemplate())
-				HandleLoaded(this, null);
-		}
+      if (TextBox == null && combobox.ApplyTemplate())
+        HandleLoaded(this, null);
+    }
 
-		void HandleLoaded(object sender, RoutedEventArgs e)
-		{
-			if (Widget != TextBox)
-				Widget = TextBox;
-		}
+    void HandleLoaded(object sender, RoutedEventArgs e)
+    {
+      if (Widget != TextBox)
+        Widget = TextBox;
+    }
 
-		public string Text
-		{
-			get { return this.combobox.Text ?? String.Empty; }
-			set { this.combobox.Text = value ?? String.Empty; }
-		}
+    public string Text
+    {
+      get { return this.combobox.Text ?? String.Empty; }
+      set { this.combobox.Text = value ?? String.Empty; }
+    }
 
-		public Alignment TextAlignment
-		{
-			get { return DataConverter.ToXwtAlignment (this.combobox.HorizontalContentAlignment); }
-			set { this.combobox.HorizontalContentAlignment = DataConverter.ToWpfAlignment (value); }
-		}
+    public Alignment TextAlignment
+    {
+      get { return DataConverter.ToXwtAlignment (this.combobox.HorizontalContentAlignment); }
+      set { this.combobox.HorizontalContentAlignment = DataConverter.ToWpfAlignment (value); }
+    }
 
-		public string PlaceholderText
-		{
-			get { return this.placeholderText; }
-			set
-			{
-				if (this.placeholderText == value)
-					return;
+    public string PlaceholderText
+    {
+      get { return this.placeholderText; }
+      set
+      {
+        if (this.placeholderText == value)
+          return;
 
-				UpdatePlaceholder (value, focused: this.combobox.IsFocused);
-			}
-		}
+        UpdatePlaceholder (value, focused: this.combobox.IsFocused);
+      }
+    }
 
-		public bool ReadOnly
-		{
-			get { return this.combobox.IsReadOnly; }
-			set { this.combobox.IsReadOnly = value; }
-		}
+    public bool ReadOnly
+    {
+      get { return this.combobox.IsReadOnly; }
+      set { this.combobox.IsReadOnly = value; }
+    }
 
-		private bool showFrame = true;
-		public bool ShowFrame
-		{
-			get { return this.showFrame; }
-			set
-			{
-				if (this.showFrame == value)
-					return;
+    private bool showFrame = true;
+    public bool ShowFrame
+    {
+      get { return this.showFrame; }
+      set
+      {
+        if (this.showFrame == value)
+          return;
 
-				if (value)
-					this.combobox.ClearValue (Control.BorderBrushProperty);
-				else
-					this.combobox.BorderBrush = null;
+        if (value)
+          this.combobox.ClearValue (Control.BorderBrushProperty);
+        else
+          this.combobox.BorderBrush = null;
 
-				this.showFrame = value;
-			}
-		}
+        this.showFrame = value;
+      }
+    }
 
-		protected TextBox TextBox {
-			get { return combobox.TextBox; }
-		}
+    protected TextBox TextBox {
+      get { return combobox.TextBox; }
+    }
 
-		public int CursorPosition {
-			get {
-				if (ReadOnly)
-					return 0;
-				else 
-					return TextBox.SelectionStart;
-			}
-			set {
-				if (!ReadOnly) {
-					TextBox.Focus();
-					TextBox.SelectionStart = value;
-				}
-			}
-		}
+    public int CursorPosition {
+      get {
+        if (ReadOnly)
+          return 0;
+        else 
+          return TextBox.SelectionStart;
+      }
+      set {
+        if (!ReadOnly) {
+          TextBox.Focus();
+          TextBox.SelectionStart = value;
+        }
+      }
+    }
 
-		public int SelectionStart {
-			get {
-				if (ReadOnly)
-					return 0;
-				else 
-					return TextBox.SelectionStart;
-			}
-			set {
-				if (!ReadOnly) {
-					int cacheLength = SelectionLength;
-					TextBox.Focus ();
-					TextBox.SelectionStart = value;
-					TextBox.SelectionLength = cacheLength;
-				}
-			}
-		}
+    public int SelectionStart {
+      get {
+        if (ReadOnly)
+          return 0;
+        else 
+          return TextBox.SelectionStart;
+      }
+      set {
+        if (!ReadOnly) {
+          int cacheLength = SelectionLength;
+          TextBox.Focus ();
+          TextBox.SelectionStart = value;
+          TextBox.SelectionLength = cacheLength;
+        }
+      }
+    }
 
-		public int SelectionLength {
-			get {
-				if (ReadOnly)
-					return this.SelectedText.Length;
-				else
-					return TextBox.SelectionLength;
-			}
-			set {
-				if (!ReadOnly) {
-					int cacheStart = SelectionStart;
-					TextBox.Focus ();
-					TextBox.SelectionLength = value;
-					TextBox.SelectionStart = cacheStart;
-				}
-			}
-		}
+    public int SelectionLength {
+      get {
+        if (ReadOnly)
+          return this.SelectedText.Length;
+        else
+          return TextBox.SelectionLength;
+      }
+      set {
+        if (!ReadOnly) {
+          int cacheStart = SelectionStart;
+          TextBox.Focus ();
+          TextBox.SelectionLength = value;
+          TextBox.SelectionStart = cacheStart;
+        }
+      }
+    }
 
-		public string SelectedText {
-			get {
-				if (ReadOnly)
-					return this.SelectedText;
-				else
-					return TextBox.SelectedText;
-			}
-			set {
-				if (!ReadOnly) {
-					int cacheStart = SelectionStart;
-					int cacheLength = SelectionLength;
-					TextBox.Focus ();
-					TextBox.SelectionStart = cacheStart;
-					TextBox.SelectionLength = cacheLength;
-					TextBox.SelectedText = value;
-				}
-			}
-		}
+    public string SelectedText {
+      get {
+        if (ReadOnly)
+          return this.SelectedText;
+        else
+          return TextBox.SelectedText;
+      }
+      set {
+        if (!ReadOnly) {
+          int cacheStart = SelectionStart;
+          int cacheLength = SelectionLength;
+          TextBox.Focus ();
+          TextBox.SelectionStart = cacheStart;
+          TextBox.SelectionLength = cacheLength;
+          TextBox.SelectedText = value;
+        }
+      }
+    }
 
-		public bool MultiLine { get; set; }
+    public bool MultiLine { get; set; }
 
-		public bool HasCompletions {
-			get { return false; }
-		}
+    public bool HasCompletions {
+      get { return false; }
+    }
 
-		public void SetCompletions(string[] completions)
-		{
-			// TODO
-		}
+    public void SetCompletions(string[] completions)
+    {
+      // TODO
+    }
 
-		public void SetCompletionMatchFunc (Func<string, string, bool> matchFunc)
-		{
-		}
+    public void SetCompletionMatchFunc (Func<string, string, bool> matchFunc)
+    {
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is TextEntryEvent) {
-				switch ((TextEntryEvent)eventId) {
-				case TextEntryEvent.Changed:
-					this.combobox.TextChanged += OnTextChanged;
-					break;
-				case TextEntryEvent.SelectionChanged:
-					combobox.TextSelectionChanged += OnSelectionChanged;
-					break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is TextEntryEvent) {
+        switch ((TextEntryEvent)eventId) {
+        case TextEntryEvent.Changed:
+          this.combobox.TextChanged += OnTextChanged;
+          break;
+        case TextEntryEvent.SelectionChanged:
+          combobox.TextSelectionChanged += OnSelectionChanged;
+          break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is TextEntryEvent) {
-				switch ((TextEntryEvent)eventId) {
-				case TextEntryEvent.Changed:
-					this.combobox.TextChanged -= OnTextChanged;
-					break;
-				case TextEntryEvent.SelectionChanged:
-					combobox.TextSelectionChanged -= OnSelectionChanged;
-					break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is TextEntryEvent) {
+        switch ((TextEntryEvent)eventId) {
+        case TextEntryEvent.Changed:
+          this.combobox.TextChanged -= OnTextChanged;
+          break;
+        case TextEntryEvent.SelectionChanged:
+          combobox.TextSelectionChanged -= OnSelectionChanged;
+          break;
+        }
+      }
+    }
 
-		private readonly ExComboBox combobox;
-		private string placeholderText;
+    private readonly ExComboBox combobox;
+    private string placeholderText;
 
-		protected ITextEntryEventSink TextEntryEventSink {
-			get { return (ITextEntryEventSink) EventSink; }
-		}
+    protected ITextEntryEventSink TextEntryEventSink {
+      get { return (ITextEntryEventSink) EventSink; }
+    }
 
-		private void OnTextChanged (object sender, EventArgs e)
-		{
-			Context.InvokeUserCode (TextEntryEventSink.OnChanged);
-		}
+    private void OnTextChanged (object sender, EventArgs e)
+    {
+      Context.InvokeUserCode (TextEntryEventSink.OnChanged);
+    }
 
-		private void OnSelectionChanged (object s, EventArgs e)
-		{
-			Context.InvokeUserCode (TextEntryEventSink.OnSelectionChanged);
-		}
+    private void OnSelectionChanged (object s, EventArgs e)
+    {
+      Context.InvokeUserCode (TextEntryEventSink.OnSelectionChanged);
+    }
 
-		private void UpdatePlaceholder (string newPlaceholder, bool focused)
-		{
-			if (Text == this.placeholderText)
-				Text = newPlaceholder;
+    private void UpdatePlaceholder (string newPlaceholder, bool focused)
+    {
+      if (Text == this.placeholderText)
+        Text = newPlaceholder;
 
-			this.placeholderText = newPlaceholder;
+      this.placeholderText = newPlaceholder;
 
-			if (focused && (Text == PlaceholderText || String.IsNullOrEmpty (Text)))
-				this.combobox.ClearValue (Control.ForegroundProperty);
-			else if (!focused && String.IsNullOrEmpty (Text))
-			{
-				Text = PlaceholderText;
-				this.combobox.Foreground = Brushes.LightGray;
-			}
-		}
+      if (focused && (Text == PlaceholderText || String.IsNullOrEmpty (Text)))
+        this.combobox.ClearValue (Control.ForegroundProperty);
+      else if (!focused && String.IsNullOrEmpty (Text))
+      {
+        Text = PlaceholderText;
+        this.combobox.Foreground = Brushes.LightGray;
+      }
+    }
 
-		protected void OnGotFocus (object sender, RoutedEventArgs e)
-		{
-			UpdatePlaceholder (this.placeholderText, focused: true);
-		}
+    protected void OnGotFocus (object sender, RoutedEventArgs e)
+    {
+      UpdatePlaceholder (this.placeholderText, focused: true);
+    }
 
-		protected void OnLostFocus (object sender, RoutedEventArgs e)
-		{
-			UpdatePlaceholder (this.placeholderText, focused: false);
-		}
-	}
+    protected void OnLostFocus (object sender, RoutedEventArgs e)
+    {
+      UpdatePlaceholder (this.placeholderText, focused: false);
+    }
+  }
 }

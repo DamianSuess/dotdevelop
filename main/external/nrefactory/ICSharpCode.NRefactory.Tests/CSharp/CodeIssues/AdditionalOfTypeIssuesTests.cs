@@ -31,13 +31,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class AdditionalOfTypeIssuesTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestAdditionalCase ()
-		{
-			Test<AdditionalOfTypeIssues>(@"using System.Linq;
+  [TestFixture]
+  public class AdditionalOfTypeIssuesTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestAdditionalCase ()
+    {
+      Test<AdditionalOfTypeIssues>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -52,12 +52,12 @@ class Test
 		obj.OfType<Test> ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalid ()
-		{
-			TestWrongContext<AdditionalOfTypeIssues>(@"using System.Linq;
+    [Test]
+    public void TestInvalid ()
+    {
+      TestWrongContext<AdditionalOfTypeIssues>(@"using System.Linq;
 class Test
 {
 	public void Foo(object[] obj)
@@ -65,13 +65,13 @@ class Test
 		obj.OfType<IDisposable> ().Where(o => this is IDisposable);
 	}
 }");
-		}
+    }
 
 
 
 
 
 
-	}
+  }
 }
 

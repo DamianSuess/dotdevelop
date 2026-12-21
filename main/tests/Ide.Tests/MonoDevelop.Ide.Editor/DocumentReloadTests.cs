@@ -38,58 +38,58 @@ using MonoDevelop.Ide.TextEditing;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	[RequireService(typeof(TextEditorService))]
-	public class DocumentReloadTests : IdeTestBase
-	{
-		[Test]
-		public async Task Refactor_RenameClassNameAndFileName_ShouldNotPromptToReload ()
-		{
-			FilePath directory = UnitTests.Util.CreateTmpDir ("FileRenameShouldNotPromptToReload");
-			FilePath fileName = directory.Combine ("test.cs");
-			File.WriteAllText (fileName, "class Test {}");
+  [TestFixture]
+  [RequireService(typeof(TextEditorService))]
+  public class DocumentReloadTests : IdeTestBase
+  {
+    [Test]
+    public async Task Refactor_RenameClassNameAndFileName_ShouldNotPromptToReload ()
+    {
+      FilePath directory = UnitTests.Util.CreateTmpDir ("FileRenameShouldNotPromptToReload");
+      FilePath fileName = directory.Combine ("test.cs");
+      File.WriteAllText (fileName, "class Test {}");
 
-			var content = new TestViewContentWithDocumentReloadPresenter ();
-			await content.Initialize (new FileDescriptor (fileName, null, null));
+      var content = new TestViewContentWithDocumentReloadPresenter ();
+      await content.Initialize (new FileDescriptor (fileName, null, null));
 
-			using (var testCase = await TextEditorExtensionTestCase.Create (content, null, false)) {
-				var doc = testCase.Document;
-				await content.Load ();
+      using (var testCase = await TextEditorExtensionTestCase.Create (content, null, false)) {
+        var doc = testCase.Document;
+        await content.Load ();
 
-				bool reloadWarningDisplayed = false;
-				content.OnShowFileChangeWarning = multiple => {
-					reloadWarningDisplayed = true;
-				};
-				doc.Editor.Text = "class rename {}";
-				doc.IsDirty = true; // Refactor leaves file unsaved in text editor.
-				FilePath newFileName = fileName.ChangeName ("renamed");
-				FileService.RenameFile (fileName, newFileName);
-				// Simulate DefaultWorkbench which updates the view content name when the FileService
-				// fires the rename event.
-				content.FilePath = newFileName;
-				FileService.NotifyFileChanged (newFileName);
+        bool reloadWarningDisplayed = false;
+        content.OnShowFileChangeWarning = multiple => {
+          reloadWarningDisplayed = true;
+        };
+        doc.Editor.Text = "class rename {}";
+        doc.IsDirty = true; // Refactor leaves file unsaved in text editor.
+        FilePath newFileName = fileName.ChangeName ("renamed");
+        FileService.RenameFile (fileName, newFileName);
+        // Simulate DefaultWorkbench which updates the view content name when the FileService
+        // fires the rename event.
+        content.FilePath = newFileName;
+        FileService.NotifyFileChanged (newFileName);
 
-				Assert.IsFalse (reloadWarningDisplayed);
-			}
-		}
+        Assert.IsFalse (reloadWarningDisplayed);
+      }
+    }
 
-		class TestViewContentWithDocumentReloadPresenter : TestViewContent, IDocumentReloadPresenter
-		{
-			public void RemoveMessageBar ()
-			{
-			}
+    class TestViewContentWithDocumentReloadPresenter : TestViewContent, IDocumentReloadPresenter
+    {
+      public void RemoveMessageBar ()
+      {
+      }
 
-			public Action<bool> OnShowFileChangeWarning = multiple => { };
+      public Action<bool> OnShowFileChangeWarning = multiple => { };
 
-			public void ShowFileChangedWarning (bool multiple)
-			{
-				OnShowFileChangeWarning (multiple);
-			}
+      public void ShowFileChangedWarning (bool multiple)
+      {
+        OnShowFileChangeWarning (multiple);
+      }
 
-			public async Task Load ()
-			{
-				Document.Editor.Text = (await TextFileUtility.ReadAllTextAsync (FilePath)).Text;
-			}
-		}
-	}
+      public async Task Load ()
+      {
+        Document.Editor.Text = (await TextFileUtility.ReadAllTextAsync (FilePath)).Text;
+      }
+    }
+  }
 }

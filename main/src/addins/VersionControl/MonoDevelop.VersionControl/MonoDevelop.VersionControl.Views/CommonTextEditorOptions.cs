@@ -41,329 +41,329 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.VersionControl.Views
 {
-	// Code snatched from SourceEditor
-	class CommonTextEditorOptions : TextEditorOptions, Mono.TextEditor.ITextEditorOptions
-	{
-		static CommonTextEditorOptions instance;
-		//static TextStylePolicy defaultPolicy;
-		static bool inited;
+  // Code snatched from SourceEditor
+  class CommonTextEditorOptions : TextEditorOptions, Mono.TextEditor.ITextEditorOptions
+  {
+    static CommonTextEditorOptions instance;
+    //static TextStylePolicy defaultPolicy;
+    static bool inited;
 
-		public static CommonTextEditorOptions Instance {
-			get { return instance; }
-		}
+    public static CommonTextEditorOptions Instance {
+      get { return instance; }
+    }
 
-		static CommonTextEditorOptions ()
-		{
-			Init ();
-		}
+    static CommonTextEditorOptions ()
+    {
+      Init ();
+    }
 
-		public static void Init ()
-		{
-			if (inited)
-				return;
-			inited = true;
+    public static void Init ()
+    {
+      if (inited)
+        return;
+      inited = true;
 
-			TextStylePolicy policy = MonoDevelop.Projects.Policies.PolicyService.GetDefaultPolicy<TextStylePolicy> ("text/plain");
-			instance = new CommonTextEditorOptions (policy);
-			MonoDevelop.Projects.Policies.PolicyService.DefaultPolicies.PolicyChanged += instance.HandlePolicyChanged;
-		}
+      TextStylePolicy policy = MonoDevelop.Projects.Policies.PolicyService.GetDefaultPolicy<TextStylePolicy> ("text/plain");
+      instance = new CommonTextEditorOptions (policy);
+      MonoDevelop.Projects.Policies.PolicyService.DefaultPolicies.PolicyChanged += instance.HandlePolicyChanged;
+    }
 
-		void HandlePolicyChanged (object sender, MonoDevelop.Projects.Policies.PolicyChangedEventArgs args)
-		{
-			TextStylePolicy pol = MonoDevelop.Projects.Policies.PolicyService.GetDefaultPolicy<TextStylePolicy> ("text/plain");
-			UpdateStylePolicy (pol);
-		}
+    void HandlePolicyChanged (object sender, MonoDevelop.Projects.Policies.PolicyChangedEventArgs args)
+    {
+      TextStylePolicy pol = MonoDevelop.Projects.Policies.PolicyService.GetDefaultPolicy<TextStylePolicy> ("text/plain");
+      UpdateStylePolicy (pol);
+    }
 
-		CommonTextEditorOptions (MonoDevelop.Ide.Gui.Content.TextStylePolicy currentPolicy)
-		{
-			UpdateStylePolicy (currentPolicy);
-			MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.Changed += delegate(object sender, EventArgs e) {
-				OnChanged (e);
-			};
-		}
+    CommonTextEditorOptions (MonoDevelop.Ide.Gui.Content.TextStylePolicy currentPolicy)
+    {
+      UpdateStylePolicy (currentPolicy);
+      MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.Changed += delegate(object sender, EventArgs e) {
+        OnChanged (e);
+      };
+    }
 
-		public override void Dispose()
-		{
-			IdeServices.FontService.RemoveCallback (UpdateFont);
-		}
+    public override void Dispose()
+    {
+      IdeServices.FontService.RemoveCallback (UpdateFont);
+    }
 
-		void UpdateFont ()
-		{
-			base.FontName = FontName;
-			base.GutterFontName = GutterFontName;
-			this.OnChanged (EventArgs.Empty);
+    void UpdateFont ()
+    {
+      base.FontName = FontName;
+      base.GutterFontName = GutterFontName;
+      this.OnChanged (EventArgs.Empty);
 
-		}
+    }
 
-		void UpdateStylePolicy (MonoDevelop.Ide.Gui.Content.TextStylePolicy currentPolicy)
-		{
-			this.defaultEolMarker = TextStylePolicy.GetEolMarker (currentPolicy.EolMarker);
-			base.TabsToSpaces          = currentPolicy.TabsToSpaces; // PropertyService.Get ("TabsToSpaces", false);
-			base.IndentationSize       = currentPolicy.TabWidth; //PropertyService.Get ("TabIndent", 4);
-			base.RulerColumn           = currentPolicy.FileWidth; //PropertyService.Get ("RulerColumn", 80);
-			base.AllowTabsAfterNonTabs = !currentPolicy.NoTabsAfterNonTabs; //PropertyService.Get ("AllowTabsAfterNonTabs", true);
-			base.RemoveTrailingWhitespaces = currentPolicy.RemoveTrailingWhitespace; //PropertyService.Get ("RemoveTrailingWhitespaces", true);
-		}
+    void UpdateStylePolicy (MonoDevelop.Ide.Gui.Content.TextStylePolicy currentPolicy)
+    {
+      this.defaultEolMarker = TextStylePolicy.GetEolMarker (currentPolicy.EolMarker);
+      base.TabsToSpaces          = currentPolicy.TabsToSpaces; // PropertyService.Get ("TabsToSpaces", false);
+      base.IndentationSize       = currentPolicy.TabWidth; //PropertyService.Get ("TabIndent", 4);
+      base.RulerColumn           = currentPolicy.FileWidth; //PropertyService.Get ("RulerColumn", 80);
+      base.AllowTabsAfterNonTabs = !currentPolicy.NoTabsAfterNonTabs; //PropertyService.Get ("AllowTabsAfterNonTabs", true);
+      base.RemoveTrailingWhitespaces = currentPolicy.RemoveTrailingWhitespace; //PropertyService.Get ("RemoveTrailingWhitespaces", true);
+    }
 
-		#region new options
+    #region new options
 
-		public bool EnableAutoCodeCompletion {
-			get { return IdeApp.Preferences.EnableAutoCodeCompletion; }
-			set { IdeApp.Preferences.EnableAutoCodeCompletion.Set (value); }
-		}
+    public bool EnableAutoCodeCompletion {
+      get { return IdeApp.Preferences.EnableAutoCodeCompletion; }
+      set { IdeApp.Preferences.EnableAutoCodeCompletion.Set (value); }
+    }
 
-		public bool DefaultRegionsFolding {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.DefaultRegionsFolding;
-			}
-			set {
-			}
-		}
+    public bool DefaultRegionsFolding {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.DefaultRegionsFolding;
+      }
+      set {
+      }
+    }
 
-		public bool DefaultCommentFolding {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.DefaultCommentFolding;
-			}
-			set {
-			}
-		}
+    public bool DefaultCommentFolding {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.DefaultCommentFolding;
+      }
+      set {
+      }
+    }
 
-		public bool EnableSemanticHighlighting {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableSemanticHighlighting;
-			}
-			set {
-			}
-		}
+    public bool EnableSemanticHighlighting {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableSemanticHighlighting;
+      }
+      set {
+      }
+    }
 
-		public bool TabIsReindent {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.TabIsReindent;
-			}
-			set {
-			}
-		}
+    public bool TabIsReindent {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.TabIsReindent;
+      }
+      set {
+      }
+    }
 
-		public bool AutoInsertMatchingBracket {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.AutoInsertMatchingBracket;
-			}
-			set {
-			}
-		}
+    public bool AutoInsertMatchingBracket {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.AutoInsertMatchingBracket;
+      }
+      set {
+      }
+    }
 
-		public bool SmartSemicolonPlacement {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.SmartSemicolonPlacement;
-			}
-			set {
-			}
-		}
+    public bool SmartSemicolonPlacement {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.SmartSemicolonPlacement;
+      }
+      set {
+      }
+    }
 
-		public override IndentStyle IndentStyle {
-			get {
-				return (IndentStyle)MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.IndentStyle;
-			}
-			set {
-			}
-		}
+    public override IndentStyle IndentStyle {
+      get {
+        return (IndentStyle)MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.IndentStyle;
+      }
+      set {
+      }
+    }
 
-		public bool EnableHighlightUsages {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableHighlightUsages;
-			}
-			set {
-			}
-		}
+    public bool EnableHighlightUsages {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableHighlightUsages;
+      }
+      set {
+      }
+    }
 
-		public MonoDevelop.Ide.Editor.LineEndingConversion LineEndingConversion {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.LineEndingConversion;
-			}
-			set {
-			}
-		}
+    public MonoDevelop.Ide.Editor.LineEndingConversion LineEndingConversion {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.LineEndingConversion;
+      }
+      set {
+      }
+    }
 
 
-		#endregion
+    #endregion
 
-		#region old options
-		string defaultEolMarker;
-		public override string DefaultEolMarker {
-			get { return defaultEolMarker; }
-		}
+    #region old options
+    string defaultEolMarker;
+    public override string DefaultEolMarker {
+      get { return defaultEolMarker; }
+    }
 
-		public MonoDevelop.Ide.Editor.WordNavigationStyle WordNavigationStyle {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.WordNavigationStyle;
-			}
-			set {
-			}
-		}
+    public MonoDevelop.Ide.Editor.WordNavigationStyle WordNavigationStyle {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.WordNavigationStyle;
+      }
+      set {
+      }
+    }
 
-		IWordFindStrategy wordFindStrategy = null;
-		public override IWordFindStrategy WordFindStrategy {
-			get {
-				if (wordFindStrategy == null)
-					SetWordFindStrategy ();
-				return this.wordFindStrategy;
-			}
-			set {
-				throw new System.NotImplementedException ();
-			}
-		}
+    IWordFindStrategy wordFindStrategy = null;
+    public override IWordFindStrategy WordFindStrategy {
+      get {
+        if (wordFindStrategy == null)
+          SetWordFindStrategy ();
+        return this.wordFindStrategy;
+      }
+      set {
+        throw new System.NotImplementedException ();
+      }
+    }
 
-		void SetWordFindStrategy ()
-		{
-			switch (WordNavigationStyle) {
-			case MonoDevelop.Ide.Editor.WordNavigationStyle.Unix:
-				this.wordFindStrategy = new EmacsWordFindStrategy (true);
-				break;
-			case MonoDevelop.Ide.Editor.WordNavigationStyle.Windows:
-				this.wordFindStrategy = new SharpDevelopWordFindStrategy ();
-				break;
-			}
-		}
+    void SetWordFindStrategy ()
+    {
+      switch (WordNavigationStyle) {
+      case MonoDevelop.Ide.Editor.WordNavigationStyle.Unix:
+        this.wordFindStrategy = new EmacsWordFindStrategy (true);
+        break;
+      case MonoDevelop.Ide.Editor.WordNavigationStyle.Windows:
+        this.wordFindStrategy = new SharpDevelopWordFindStrategy ();
+        break;
+      }
+    }
 
-		public override bool ShowLineNumberMargin {
-			get {
-				return true;
-			}
-			set {
-			}
-		}
+    public override bool ShowLineNumberMargin {
+      get {
+        return true;
+      }
+      set {
+      }
+    }
 
-		public override bool ShowFoldMargin {
-			get {
-				return false;
-			}
-			set {
-			}
-		}
+    public override bool ShowFoldMargin {
+      get {
+        return false;
+      }
+      set {
+      }
+    }
 
-		public override bool HighlightCaretLine {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.HighlightCaretLine;
-			}
-			set {
-			}
-		}
+    public override bool HighlightCaretLine {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.HighlightCaretLine;
+      }
+      set {
+      }
+    }
 
-		public override bool EnableSyntaxHighlighting {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableSyntaxHighlighting;
-			}
-			set {
-			}
-		}
+    public override bool EnableSyntaxHighlighting {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableSyntaxHighlighting;
+      }
+      set {
+      }
+    }
 
-		public override bool HighlightMatchingBracket {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.HighlightMatchingBracket;
-			}
-			set {
-			}
-		}
+    public override bool HighlightMatchingBracket {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.HighlightMatchingBracket;
+      }
+      set {
+      }
+    }
 
-		public override bool ShowRuler {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.ShowRuler;
-			}
-			set {
-			}
-		}
+    public override bool ShowRuler {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.ShowRuler;
+      }
+      set {
+      }
+    }
 
-		public override bool EnableAnimations {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableAnimations;
-			}
-			set {
-			}
-		}
+    public override bool EnableAnimations {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableAnimations;
+      }
+      set {
+      }
+    }
 
-		public override bool DrawIndentationMarkers {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.DrawIndentationMarkers;
-			}
-			set {
-			}
-		}
+    public override bool DrawIndentationMarkers {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.DrawIndentationMarkers;
+      }
+      set {
+      }
+    }
 
-		public override Ide.Editor.ShowWhitespaces ShowWhitespaces {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.ShowWhitespaces;
-			}
-			set {
-			}
-		}
+    public override Ide.Editor.ShowWhitespaces ShowWhitespaces {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.ShowWhitespaces;
+      }
+      set {
+      }
+    }
 
-		public override Ide.Editor.IncludeWhitespaces IncludeWhitespaces {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.IncludeWhitespaces;
-			}
-			set {
-			}
-		}
+    public override Ide.Editor.IncludeWhitespaces IncludeWhitespaces {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.IncludeWhitespaces;
+      }
+      set {
+      }
+    }
 
-		public override bool WrapLines {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.WrapLines;
-			}
-			set {
-			}
-		}
+    public override bool WrapLines {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.WrapLines;
+      }
+      set {
+      }
+    }
 
-		public override bool EnableQuickDiff {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableQuickDiff;
-			}
-			set {
-			}
-		}
+    public override bool EnableQuickDiff {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EnableQuickDiff;
+      }
+      set {
+      }
+    }
 
-		public override string FontName {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.FontName;
-			}
-			set {
-				throw new InvalidOperationException ("Set font through font service");
-			}
-		}
+    public override string FontName {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.FontName;
+      }
+      set {
+        throw new InvalidOperationException ("Set font through font service");
+      }
+    }
 
-		public override string GutterFontName {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.GutterFontName;
-			}
-			set {
-				throw new InvalidOperationException ("Set font through font service");
-			}
-		}
+    public override string GutterFontName {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.GutterFontName;
+      }
+      set {
+        throw new InvalidOperationException ("Set font through font service");
+      }
+    }
 
-		public override string EditorThemeName {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EditorTheme;
-			}
-			set {
-			}
-		}
+    public override string EditorThemeName {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.EditorTheme;
+      }
+      set {
+      }
+    }
 
-		public override bool GenerateFormattingUndoStep {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.GenerateFormattingUndoStep;
-			}
-			set {
-			}
-		}
+    public override bool GenerateFormattingUndoStep {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.GenerateFormattingUndoStep;
+      }
+      set {
+      }
+    }
 
-		public override bool SmartBackspace {
-			get {
-				return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.SmartBackspace;
-			}
-			set {
-			}
-		}
+    public override bool SmartBackspace {
+      get {
+        return MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.SmartBackspace;
+      }
+      set {
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

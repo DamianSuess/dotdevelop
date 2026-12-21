@@ -32,13 +32,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantThisQualifierIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1 ()
-		{
-			var input = @"class Foo
+  [TestFixture]
+  public class RedundantThisQualifierIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1 ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -46,36 +46,36 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.EverywhereElse, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.EverywhereElse, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	void Bar (string str)
 	{
 		Bar (str);
 	}
 }");
-		}
-		
-		[Test]
-		public void TestSkipConstructors ()
-		{
-			var input = @"class Foo
+    }
+    
+    [Test]
+    public void TestSkipConstructors ()
+    {
+      var input = @"class Foo
 {
 	public Foo ()
 	{
 		this.Bar (str);
 	}
 }";
-			TestWrongContextWithSubIssue<RedundantThisQualifierIssue>(input, RedundantThisQualifierIssue.EverywhereElse);
-		}
+      TestWrongContextWithSubIssue<RedundantThisQualifierIssue>(input, RedundantThisQualifierIssue.EverywhereElse);
+    }
 
 
-		[Test]
-		public void TestInsideConstructors ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInsideConstructors ()
+    {
+      var input = @"class Foo
 {
 	public Foo ()
 	{
@@ -86,10 +86,10 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.InsideConstructors, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.InsideConstructors, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"class Foo
 {
 	public Foo ()
 	{
@@ -99,25 +99,25 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInsideConstructorsSkipMembers ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestInsideConstructorsSkipMembers ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
 		this.Bar (str);
 	}
 }";
-			TestWrongContextWithSubIssue<RedundantThisQualifierIssue>(input, RedundantThisQualifierIssue.InsideConstructors);
-		}
-		
-		[Test]
-		public void TestRequiredThisInAssignmentFromFieldToLocal ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+      TestWrongContextWithSubIssue<RedundantThisQualifierIssue>(input, RedundantThisQualifierIssue.InsideConstructors);
+    }
+    
+    [Test]
+    public void TestRequiredThisInAssignmentFromFieldToLocal ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -125,12 +125,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		var a = this.a;
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisInAssignmentFromDelegateToLocal ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRequiredThisInAssignmentFromDelegateToLocal ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -140,12 +140,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		};
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRedundantThisInAssignmentFromFieldToLocal ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRedundantThisInAssignmentFromFieldToLocal ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -160,12 +160,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		var b = a;
 	}
 }", RedundantThisQualifierIssue.EverywhereElse);
-		}
-		
-		[Test]
-		public void TestRedundantThisInAssignmentFromDelegateToLocal ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRedundantThisInAssignmentFromDelegateToLocal ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -184,12 +184,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		};
 	}
 }", RedundantThisQualifierIssue.EverywhereElse);
-		}
-		
-		[Test]
-		public void TestRequiredThisInExtensionMethodCall ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"static class Extensions
+    }
+    
+    [Test]
+    public void TestRequiredThisInExtensionMethodCall ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"static class Extensions
 {
 	public static void Ext (this Foo foo)
 	{
@@ -203,12 +203,12 @@ class Foo
 		this.Ext ();
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
+    }
 
-		[Test]
-		public void TestRequiredThisToAvoidCS0135 ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    [Test]
+    public void TestRequiredThisToAvoidCS0135 ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -219,12 +219,12 @@ class Foo
 		this.a = 2;
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
+    }
 
-		[Test]
-		public void TestRequiredThisToAvoidCS0844 ()
-		{
-			Test<RedundantThisQualifierIssue>(@"class Foo
+    [Test]
+    public void TestRequiredThisToAvoidCS0844 ()
+    {
+      Test<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -235,12 +235,12 @@ class Foo
 		var a = 2;
 	}
 }", 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisToAvoidCS0135WithLambda ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRequiredThisToAvoidCS0135WithLambda ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -249,12 +249,12 @@ class Foo
 		this.a = 2;
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisToAvoidCS0135WithDelegate ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRequiredThisToAvoidCS0135WithDelegate ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -263,12 +263,12 @@ class Foo
 		this.a = 2;
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisToAvoidCS0135WithForeach ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRequiredThisToAvoidCS0135WithForeach ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -278,12 +278,12 @@ class Foo
 			System.Console.WriteLine (a);
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisToAvoidCS0135WithFor ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRequiredThisToAvoidCS0135WithFor ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -293,12 +293,12 @@ class Foo
 			System.Console.WriteLine (a);
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisToAvoidCS0135WithUsing ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
+    }
+    
+    [Test]
+    public void TestRequiredThisToAvoidCS0135WithUsing ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Foo
 {
 	int a;
 	void Bar ()
@@ -308,12 +308,12 @@ class Foo
 			a.Flush();
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestRequiredThisToAvoidCS0135WithFixed ()
-		{
-			TestWithSubIssue<RedundantThisQualifierIssue>(@"class Baz
+    }
+    
+    [Test]
+    public void TestRequiredThisToAvoidCS0135WithFixed ()
+    {
+      TestWithSubIssue<RedundantThisQualifierIssue>(@"class Baz
 {
 	public int c;
 }
@@ -328,12 +328,12 @@ class Foo
 			Console.WriteLine(a == null);
 	}
 }", RedundantThisQualifierIssue.EverywhereElse, 0);
-		}
-		
-		[Test]
-		public void TestResharperDisableRestore ()
-		{
-			var input = @"class Foo
+    }
+    
+    [Test]
+    public void TestResharperDisableRestore ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -344,15 +344,15 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.EverywhereElse, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.EverywhereElse, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
-		[Test]
-		public void TestBatchFix ()
-		{
-			var input = @"class Foo
+    [Test]
+    public void TestBatchFix ()
+    {
+      var input = @"class Foo
 {
 	void Bar (string str)
 	{
@@ -361,10 +361,10 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.EverywhereElse, out context);
-			Assert.AreEqual (2, issues.Count);
-			CheckBatchFix (context, issues, issues[0].Actions.First().SiblingKey, @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssuesWithSubIssue (new RedundantThisQualifierIssue (), input, RedundantThisQualifierIssue.EverywhereElse, out context);
+      Assert.AreEqual (2, issues.Count);
+      CheckBatchFix (context, issues, issues[0].Actions.First().SiblingKey, @"class Foo
 {
 	void Bar (string str)
 	{
@@ -372,16 +372,16 @@ class Foo
 		Bar (str);
 	}
 }");
-		}
-		
-		[Test]
-		public void InvalidUseOfThisInFieldInitializer()
-		{
-			var input = @"class Foo
+    }
+    
+    [Test]
+    public void InvalidUseOfThisInFieldInitializer()
+    {
+      var input = @"class Foo
 {
 	int a = this.a;
 }";
-			TestWrongContextWithSubIssue<RedundantThisQualifierIssue>(input, RedundantThisQualifierIssue.EverywhereElse);
-		}
-	}
+      TestWrongContextWithSubIssue<RedundantThisQualifierIssue>(input, RedundantThisQualifierIssue.EverywhereElse);
+    }
+  }
 }

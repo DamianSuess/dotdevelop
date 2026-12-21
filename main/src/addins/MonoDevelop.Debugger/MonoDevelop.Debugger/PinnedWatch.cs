@@ -33,178 +33,178 @@ using Mono.Debugging.Backend;
 
 namespace MonoDevelop.Debugger
 {
-	public class PinnedWatch
-	{
-		[ProjectPathItemProperty]
-		FilePath file;
-		
-		[ItemProperty]
-		int line;
+  public class PinnedWatch
+  {
+    [ProjectPathItemProperty]
+    FilePath file;
+    
+    [ItemProperty]
+    int line;
 
-		[ItemProperty]
-		int column;
+    [ItemProperty]
+    int column;
 
-		[ItemProperty]
-		int endLine;
+    [ItemProperty]
+    int endLine;
 
-		[ItemProperty]
-		int endColumn;
+    [ItemProperty]
+    int endColumn;
 
-		[ItemProperty (DefaultValue = 0)]
-		int offsetX;
-		
-		[ItemProperty (DefaultValue = 0)]
-		int offsetY;
-		
-		[ItemProperty]
-		string expression;
-		
-		[ItemProperty]
-		bool liveUpdate;
-		
-		ObjectValue value;
-		bool evaluated;
-		
-		internal Breakpoint BoundTracer;
-		
-		public PinnedWatch ()
-		{
-		}
-		
-		internal PinnedWatchStore Store {
-			get; set;
-		}
-		
-		internal void Evaluate (bool notify)
-		{
-			if (DebuggingService.CurrentFrame != null) {
-				evaluated = true;
-				value = DebuggingService.CurrentFrame.GetExpressionValue (expression, true);
-				value.Name = expression;
-				if (notify)
-					NotifyChanged ();
-			}
-		}
-		
-		internal void UpdateFromTrace (string trace)
-		{
-			EvaluationResult res = new EvaluationResult (trace);
-			ObjectValueFlags flags = ObjectValueFlags.Primitive | ObjectValueFlags.Field;
-			string type = "";
-			if (value != null) {
-				flags = value.Flags;
-				type = value.TypeName;
-			}
-			value = ObjectValue.CreatePrimitive (null, new ObjectPath (Expression), type, res, flags);
-			evaluated = true;
-			NotifyChanged ();
-		}
-		
-		internal void Invalidate ()
-		{
-			value = null;
-			evaluated = false;
-			NotifyChanged ();
-		}
-		
-		public FilePath File {
-			get { return file; }
-			set { file = value; NotifyChanged (); }
-		}
-		
-		public bool LiveUpdate {
-			get { return liveUpdate; }
-			internal set { liveUpdate = value; }
-		}
+    [ItemProperty (DefaultValue = 0)]
+    int offsetX;
+    
+    [ItemProperty (DefaultValue = 0)]
+    int offsetY;
+    
+    [ItemProperty]
+    string expression;
+    
+    [ItemProperty]
+    bool liveUpdate;
+    
+    ObjectValue value;
+    bool evaluated;
+    
+    internal Breakpoint BoundTracer;
+    
+    public PinnedWatch ()
+    {
+    }
+    
+    internal PinnedWatchStore Store {
+      get; set;
+    }
+    
+    internal void Evaluate (bool notify)
+    {
+      if (DebuggingService.CurrentFrame != null) {
+        evaluated = true;
+        value = DebuggingService.CurrentFrame.GetExpressionValue (expression, true);
+        value.Name = expression;
+        if (notify)
+          NotifyChanged ();
+      }
+    }
+    
+    internal void UpdateFromTrace (string trace)
+    {
+      EvaluationResult res = new EvaluationResult (trace);
+      ObjectValueFlags flags = ObjectValueFlags.Primitive | ObjectValueFlags.Field;
+      string type = "";
+      if (value != null) {
+        flags = value.Flags;
+        type = value.TypeName;
+      }
+      value = ObjectValue.CreatePrimitive (null, new ObjectPath (Expression), type, res, flags);
+      evaluated = true;
+      NotifyChanged ();
+    }
+    
+    internal void Invalidate ()
+    {
+      value = null;
+      evaluated = false;
+      NotifyChanged ();
+    }
+    
+    public FilePath File {
+      get { return file; }
+      set { file = value; NotifyChanged (); }
+    }
+    
+    public bool LiveUpdate {
+      get { return liveUpdate; }
+      internal set { liveUpdate = value; }
+    }
 
-		public int Line {
-			get { return line; }
-			set { line = value; NotifyChanged (); }
-		}
+    public int Line {
+      get { return line; }
+      set { line = value; NotifyChanged (); }
+    }
 
-		public int Column {
-			get { return column; }
-			set { column = value; NotifyChanged (); }
-		}
+    public int Column {
+      get { return column; }
+      set { column = value; NotifyChanged (); }
+    }
 
-		public int EndLine {
-			get { return endLine; }
-			set { endLine = value; NotifyChanged (); }
-		}
+    public int EndLine {
+      get { return endLine; }
+      set { endLine = value; NotifyChanged (); }
+    }
 
-		public int EndColumn {
-			get { return endColumn; }
-			set { endColumn = value; NotifyChanged (); }
-		}
+    public int EndColumn {
+      get { return endColumn; }
+      set { endColumn = value; NotifyChanged (); }
+    }
 
-		public PinnedWatchLocation Location {
-			get { return new PinnedWatchLocation (File, Line, Column, EndLine, EndColumn); }
-			set {
-				if (value != null) {
-					file = value.FileName;
-					line = value.Line;
-					column = value.Column;
-					endLine = value.EndLine;
-					endColumn = value.EndColumn;
-				} else {
-					file = null;
-					line = 0;
-					column = 0;
-					endLine = 0;
-					endColumn = 0;
-				}
+    public PinnedWatchLocation Location {
+      get { return new PinnedWatchLocation (File, Line, Column, EndLine, EndColumn); }
+      set {
+        if (value != null) {
+          file = value.FileName;
+          line = value.Line;
+          column = value.Column;
+          endLine = value.EndLine;
+          endColumn = value.EndColumn;
+        } else {
+          file = null;
+          line = 0;
+          column = 0;
+          endLine = 0;
+          endColumn = 0;
+        }
 
-				NotifyChanged ();
-			}
-		}
+        NotifyChanged ();
+      }
+    }
 
-		public int OffsetX {
-			get { return offsetX; }
-			set { offsetX = value; NotifyChanged (); }
-		}
+    public int OffsetX {
+      get { return offsetX; }
+      set { offsetX = value; NotifyChanged (); }
+    }
 
-		public int OffsetY {
-			get { return offsetY; }
-			set { offsetY = value; NotifyChanged (); }
-		}
-		
-		internal void LoadValue (ObjectValue val)
-		{
-			value = val;
-			value.Name = expression;
-			evaluated = true;
-		}
-		
-		public ObjectValue Value {
-			get {
-				if (!evaluated)
-					Evaluate (false);
-				return value; 
-			}
-			set {
-				evaluated = true;
-				this.value = value;
-				value.Name = expression;
-				NotifyChanged (); 
-			}
-		}
-		
-		public string Expression {
-			get { return expression; }
-			set {
-				if (expression != value) {
-					evaluated = false;
-					expression = value;
-					NotifyChanged (); 
-				}
-			}
-		}
-		
-		void NotifyChanged ()
-		{
-			if (Store != null)
-				Store.NotifyWatchChanged (this);
-		}
-	}
+    public int OffsetY {
+      get { return offsetY; }
+      set { offsetY = value; NotifyChanged (); }
+    }
+    
+    internal void LoadValue (ObjectValue val)
+    {
+      value = val;
+      value.Name = expression;
+      evaluated = true;
+    }
+    
+    public ObjectValue Value {
+      get {
+        if (!evaluated)
+          Evaluate (false);
+        return value; 
+      }
+      set {
+        evaluated = true;
+        this.value = value;
+        value.Name = expression;
+        NotifyChanged (); 
+      }
+    }
+    
+    public string Expression {
+      get { return expression; }
+      set {
+        if (expression != value) {
+          evaluated = false;
+          expression = value;
+          NotifyChanged (); 
+        }
+      }
+    }
+    
+    void NotifyChanged ()
+    {
+      if (Store != null)
+        Store.NotifyWatchChanged (this);
+    }
+  }
 }
 

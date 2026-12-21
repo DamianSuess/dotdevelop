@@ -34,28 +34,28 @@ using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Ide.Editor.TextMate
 {
-	[Obsolete]
-	class ShowTextMateScopesHandler : CommandHandler
-	{
-		protected override void Run ()
-		{
-			var editor = IdeApp.Workbench.ActiveDocument?.Editor;
-			if (editor == null)
-				return;
+  [Obsolete]
+  class ShowTextMateScopesHandler : CommandHandler
+  {
+    protected override void Run ()
+    {
+      var editor = IdeApp.Workbench.ActiveDocument?.Editor;
+      if (editor == null)
+        return;
 
 
-			var scopeStack = editor.GetScopeStackAsync (editor.CaretOffset, CancellationToken.None).WaitAndGetResult (CancellationToken.None);
+      var scopeStack = editor.GetScopeStackAsync (editor.CaretOffset, CancellationToken.None).WaitAndGetResult (CancellationToken.None);
 
-			var sb = new StringBuilder ();
-			sb.AppendLine ();
-			foreach (var scope in scopeStack.Reverse ()) {
-				sb.AppendLine (Ambience.EscapeText (scope));
-			}
+      var sb = new StringBuilder ();
+      sb.AppendLine ();
+      foreach (var scope in scopeStack.Reverse ()) {
+        sb.AppendLine (Ambience.EscapeText (scope));
+      }
 
 
-			var window = new TooltipPopoverWindow ();
-			//window.Markup = "<span font='" + IdeServices.FontService.MonospaceFontName + "'>" + sb.ToString () + "</span>";
-			editor.ShowTooltipWindow (window);
-		}
-	}
+      var window = new TooltipPopoverWindow ();
+      //window.Markup = "<span font='" + IdeServices.FontService.MonospaceFontName + "'>" + sb.ToString () + "</span>";
+      editor.ShowTooltipWindow (window);
+    }
+  }
 }

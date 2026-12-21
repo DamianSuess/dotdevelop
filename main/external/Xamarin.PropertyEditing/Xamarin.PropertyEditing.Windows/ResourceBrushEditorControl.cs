@@ -4,13 +4,13 @@ using Xamarin.PropertyEditing.ViewModels;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	class ResourceBrushEditorControl : PropertyEditorControl
-	{
-		static ResourceBrushEditorControl ()
-		{
-			DefaultStyleKeyProperty.OverrideMetadata (typeof (ResourceBrushEditorControl), new FrameworkPropertyMetadata (typeof (ResourceBrushEditorControl)));
-		}
+  class ResourceBrushEditorControl : PropertyEditorControl
+  {
+    static ResourceBrushEditorControl ()
+    {
+      DefaultStyleKeyProperty.OverrideMetadata (typeof (ResourceBrushEditorControl), new FrameworkPropertyMetadata (typeof (ResourceBrushEditorControl)));
+    }
 
-		BrushPropertyViewModel ViewModel => DataContext as BrushPropertyViewModel;
-	}
+    BrushPropertyViewModel ViewModel => DataContext as BrushPropertyViewModel;
+  }
 }

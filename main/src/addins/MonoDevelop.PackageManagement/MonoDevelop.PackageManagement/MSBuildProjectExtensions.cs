@@ -37,98 +37,98 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class MSBuildProjectExtensions
-	{
-		static readonly XmlNamespaceManager namespaceManager =
-			new XmlNamespaceManager (new NameTable ());
-		
-		static MSBuildProjectExtensions ()
-		{
-			namespaceManager.AddNamespace ("tns", MSBuildProject.Schema);
-		}
-		
-		public static void AddImportIfMissing (
-			this MSBuildProject project,
-			string importedProjectFile,
-			ImportLocation importLocation,
-			string condition)
-		{
-			if (project.ImportExists (importedProjectFile))
-				return;
-			
-			project.AddImport (importedProjectFile, importLocation, condition);
-		}
-		
-		public static void AddImport (
-			this MSBuildProject project,
-			string importedProjectFile,
-			ImportLocation importLocation,
-			string condition)
-		{
-			MSBuildObject before = GetInsertBeforeObject (project, importLocation);
-			project.AddNewImport (importedProjectFile, condition, before);
-		}
+  internal static class MSBuildProjectExtensions
+  {
+    static readonly XmlNamespaceManager namespaceManager =
+      new XmlNamespaceManager (new NameTable ());
+    
+    static MSBuildProjectExtensions ()
+    {
+      namespaceManager.AddNamespace ("tns", MSBuildProject.Schema);
+    }
+    
+    public static void AddImportIfMissing (
+      this MSBuildProject project,
+      string importedProjectFile,
+      ImportLocation importLocation,
+      string condition)
+    {
+      if (project.ImportExists (importedProjectFile))
+        return;
+      
+      project.AddImport (importedProjectFile, importLocation, condition);
+    }
+    
+    public static void AddImport (
+      this MSBuildProject project,
+      string importedProjectFile,
+      ImportLocation importLocation,
+      string condition)
+    {
+      MSBuildObject before = GetInsertBeforeObject (project, importLocation);
+      project.AddNewImport (importedProjectFile, condition, before);
+    }
 
-		static MSBuildObject GetInsertBeforeObject (MSBuildProject project, ImportLocation importLocation)
-		{
-			if (importLocation == ImportLocation.Top) {
-				return project.GetAllObjects ().FirstOrDefault ();
-			}
+    static MSBuildObject GetInsertBeforeObject (MSBuildProject project, ImportLocation importLocation)
+    {
+      if (importLocation == ImportLocation.Top) {
+        return project.GetAllObjects ().FirstOrDefault ();
+      }
 
-			// Return an unknown MSBuildItem instead of null so the MSBuildProject adds the import as the last
-			// child in the project.
-			return new MSBuildItem ();
-		}
-		
-		public static void RemoveImportIfExists (this MSBuildProject project, string importedProjectFile)
-		{
-			project.RemoveImport (importedProjectFile);
-		}
-		
-		public static bool ImportExists (this MSBuildProject project, string importedProjectFile)
-		{
-			return project.GetImport (importedProjectFile) != null;
-		}
+      // Return an unknown MSBuildItem instead of null so the MSBuildProject adds the import as the last
+      // child in the project.
+      return new MSBuildItem ();
+    }
+    
+    public static void RemoveImportIfExists (this MSBuildProject project, string importedProjectFile)
+    {
+      project.RemoveImport (importedProjectFile);
+    }
+    
+    public static bool ImportExists (this MSBuildProject project, string importedProjectFile)
+    {
+      return project.GetImport (importedProjectFile) != null;
+    }
 
-		public static IEnumerable<ProjectPackageReference> GetEvaluatedPackageReferences (this MSBuildProject project)
-		{
-			return project.GetEvaluatedPackageReferenceItems ()
-				.Select (ProjectPackageReference.Create);
-		}
+    public static IEnumerable<ProjectPackageReference> GetEvaluatedPackageReferences (this MSBuildProject project)
+    {
+      return project.GetEvaluatedPackageReferenceItems ()
+        .Select (ProjectPackageReference.Create);
+    }
 
-		static IEnumerable<IMSBuildItemEvaluated> GetEvaluatedPackageReferenceItems (this MSBuildProject project)
-		{
-			if (project.EvaluatedItems != null) {
-				return project.EvaluatedItems
-					.Where (item => item.Name == "PackageReference");
-			}
+    static IEnumerable<IMSBuildItemEvaluated> GetEvaluatedPackageReferenceItems (this MSBuildProject project)
+    {
+      if (project.EvaluatedItems != null) {
+        return project.EvaluatedItems
+          .Where (item => item.Name == "PackageReference");
+      }
 
-			return Enumerable.Empty<IMSBuildItemEvaluated> ();
-		}
+      return Enumerable.Empty<IMSBuildItemEvaluated> ();
+    }
 
-		public static bool HasEvaluatedPackageReferences (this MSBuildProject project)
-		{
-			return project.GetEvaluatedPackageReferenceItems ().Any ();
-		}
+    public static bool HasEvaluatedPackageReferences (this MSBuildProject project)
+    {
+      return project.GetEvaluatedPackageReferenceItems ().Any ();
+    }
 
-		/// <summary>
-		/// Returns package references (e.g. NETStandard.Library) that are not directly defined
-		/// in the project file but included due to the sdk and target framework being used.
-		/// </summary>
-		public static IEnumerable<ProjectPackageReference> GetImportedPackageReferences (this MSBuildProject project, DotNetProject dotNetProject)
-		{
-			return project.GetEvaluatedPackageReferenceItems ()
-				.Where (item => item.IsImported)
-				.Select (item => CreateImportedPackageReference (item, dotNetProject));
-		}
+    /// <summary>
+    /// Returns package references (e.g. NETStandard.Library) that are not directly defined
+    /// in the project file but included due to the sdk and target framework being used.
+    /// </summary>
+    public static IEnumerable<ProjectPackageReference> GetImportedPackageReferences (this MSBuildProject project, DotNetProject dotNetProject)
+    {
+      return project.GetEvaluatedPackageReferenceItems ()
+        .Where (item => item.IsImported)
+        .Select (item => CreateImportedPackageReference (item, dotNetProject));
+    }
 
-		public static Action<ProjectPackageReference, DotNetProject> ModifyImportedPackageReference;
+    public static Action<ProjectPackageReference, DotNetProject> ModifyImportedPackageReference;
 
-		static ProjectPackageReference CreateImportedPackageReference (IMSBuildItemEvaluated item, DotNetProject project)
-		{
-			var packageReference = ProjectPackageReference.Create (item);
-			ModifyImportedPackageReference?.Invoke (packageReference, project);
-			return packageReference;
-		}
-	}
+    static ProjectPackageReference CreateImportedPackageReference (IMSBuildItemEvaluated item, DotNetProject project)
+    {
+      var packageReference = ProjectPackageReference.Create (item);
+      ModifyImportedPackageReference?.Invoke (packageReference, project);
+      return packageReference;
+    }
+  }
 }

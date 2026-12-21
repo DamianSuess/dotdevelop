@@ -2,7 +2,7 @@
 // RazorImplicitExpressionsParsingTests.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,111 +30,111 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public class RazorImplicitExpressionsParsingTests : RazorParsingTests
-	{
-		// Can't use $ as a trigger, because implicit expression terminates
+  [TestFixture]
+  public class RazorImplicitExpressionsParsingTests : RazorParsingTests
+  {
+    // Can't use $ as a trigger, because implicit expression terminates
 
-		[Test]
-		public void ImplicitExpression ()
-		{
-			parser.Parse ("@FoobarX", 'X', () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorImplicitExpression> ();
-				parser.AssertPath ("//@");
-			});
-		}
+    [Test]
+    public void ImplicitExpression ()
+    {
+      parser.Parse ("@FoobarX", 'X', () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorImplicitExpression> ();
+        parser.AssertPath ("//@");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionMethodCall ()
-		{
-			parser.Parse ("@Foo.Bar()X", 'X', () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorImplicitExpression> ();
-				parser.AssertPath ("//@");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionMethodCall ()
+    {
+      parser.Parse ("@Foo.Bar()X", 'X', () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorImplicitExpression> ();
+        parser.AssertPath ("//@");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionArray ()
-		{
-			parser.Parse ("@Foo[][]X", 'X', () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorImplicitExpression> ();
-				parser.AssertPath ("//@");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionArray ()
+    {
+      parser.Parse ("@Foo[][]X", 'X', () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorImplicitExpression> ();
+        parser.AssertPath ("//@");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionQuotes ()
-		{
-			parser.Parse ("@ViewData[\"Foo$\"]", () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorImplicitExpression> ();
-				parser.AssertPath ("//@");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionQuotes ()
+    {
+      parser.Parse ("@ViewData[\"Foo$\"]", () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorImplicitExpression> ();
+        parser.AssertPath ("//@");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionTerminatesAtWhitespace ()
-		{
-			parser.Parse ("@Foo X", 'X', () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionTerminatesAtWhitespace ()
+    {
+      parser.Parse ("@Foo X", 'X', () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionNotTerminatesAtWhitespaceInsideBrackets ()
-		{
-			parser.Parse ("@Html.Raw(a, bX, c) X", 'X', () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorImplicitExpression> ();
-				parser.AssertPath ("//@");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionNotTerminatesAtWhitespaceInsideBrackets ()
+    {
+      parser.Parse ("@Html.Raw(a, bX, c) X", 'X', () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorImplicitExpression> ();
+        parser.AssertPath ("//@");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionTerminatesAtTag ()
-		{
-			parser.Parse ("@Foo<p>X", 'X', () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("//p");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionTerminatesAtTag ()
+    {
+      parser.Parse ("@Foo<p>X", 'X', () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("//p");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionTerminatesAtTransition ()
-		{
-			parser.Parse ("@Foo@X", 'X', () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionTerminatesAtTransition ()
+    {
+      parser.Parse ("@Foo@X", 'X', () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void ImplicitExpressionInHtml ()
-		{
-			parser.Parse ("<body><p>@FoXo</p></body>X", 'X', () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorImplicitExpression> ();
-				parser.AssertPath ("//body/p/@");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void ImplicitExpressionInHtml ()
+    {
+      parser.Parse ("<body><p>@FoXo</p></body>X", 'X', () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorImplicitExpression> ();
+        parser.AssertPath ("//body/p/@");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void EmailAddressNotRecognizedAsExpression ()
-		{
-			parser.Parse ("foo@barX.com", 'X', () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
-	}
+    [Test]
+    public void EmailAddressNotRecognizedAsExpression ()
+    {
+      parser.Parse ("foo@barX.com", 'X', () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
+  }
 }

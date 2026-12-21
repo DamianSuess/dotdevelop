@@ -30,41 +30,41 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public abstract class WizardPage : Control
-	{
-		bool canMoveToNextPage = true;
+  public abstract class WizardPage : Control
+  {
+    bool canMoveToNextPage = true;
 
-		// Enables/disables the Next button. 
-		public bool CanMoveToNextPage {
-			get { return canMoveToNextPage; }
-			set {
-				if (canMoveToNextPage != value) {
-					canMoveToNextPage = value;
-					OnCanMoveToNextPageChanged ();
-				}
-			}
-		}
+    // Enables/disables the Next button. 
+    public bool CanMoveToNextPage {
+      get { return canMoveToNextPage; }
+      set {
+        if (canMoveToNextPage != value) {
+          canMoveToNextPage = value;
+          OnCanMoveToNextPageChanged ();
+        }
+      }
+    }
 
-		public event EventHandler CanMoveToNextPageChanged;
+    public event EventHandler CanMoveToNextPageChanged;
 
-		protected void OnCanMoveToNextPageChanged () => CanMoveToNextPageChanged?.Invoke (this, EventArgs.Empty);
+    protected void OnCanMoveToNextPageChanged () => CanMoveToNextPageChanged?.Invoke (this, EventArgs.Empty);
 
-		public event EventHandler NextPageRequested;
+    public event EventHandler NextPageRequested;
 
-		protected void OnNextPageRequested () => NextPageRequested?.Invoke (this, EventArgs.Empty);
+    protected void OnNextPageRequested () => NextPageRequested?.Invoke (this, EventArgs.Empty);
 
-		public abstract string Title { get; }
+    public abstract string Title { get; }
 
-//		// Called when a page is made active. This allows the wizard to update its UI 
-//		// if the user moved from another page which may have changed some values.
-//		public virtual void Activated ()
-//		{
-//		}
+//    // Called when a page is made active. This allows the wizard to update its UI 
+//    // if the user moved from another page which may have changed some values.
+//    public virtual void Activated ()
+//    {
+//    }
 //
-//		// Called when another page is displayed just before the next page is displayed.
-//		public virtual void Deactivated ()
-//		{
-//		}
-	}
+//    // Called when another page is displayed just before the next page is displayed.
+//    public virtual void Deactivated ()
+//    {
+//    }
+  }
 }
 

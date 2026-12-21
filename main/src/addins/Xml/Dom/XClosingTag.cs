@@ -28,33 +28,33 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public class XClosingTag : XNode, INamedXObject
-	{
-		public XClosingTag (DocumentLocation start) : base (start) {}
+  public class XClosingTag : XNode, INamedXObject
+  {
+    public XClosingTag (DocumentLocation start) : base (start) {}
 
-		public XClosingTag (XName name, DocumentLocation start) : base (start)
-		{
-			this.Name = name;
-		}
+    public XClosingTag (XName name, DocumentLocation start) : base (start)
+    {
+      this.Name = name;
+    }
 
-		public XName Name { get; set; }
+    public XName Name { get; set; }
 
-		public override bool IsComplete { get { return base.IsComplete && IsNamed; } }
-		public bool IsNamed { get { return Name.IsValid; } }
+    public override bool IsComplete { get { return base.IsComplete && IsNamed; } }
+    public bool IsNamed { get { return Name.IsValid; } }
 
-		protected XClosingTag () {}
-		protected override XObject NewInstance () { return new XClosingTag (); }
+    protected XClosingTag () {}
+    protected override XObject NewInstance () { return new XClosingTag (); }
 
-		protected override void ShallowCopyFrom (XObject copyFrom)
-		{
-			base.ShallowCopyFrom (copyFrom);
-			var copyFromAtt = (XClosingTag) copyFrom;
-			//immutable types
-			Name = copyFromAtt.Name;
-		}
+    protected override void ShallowCopyFrom (XObject copyFrom)
+    {
+      base.ShallowCopyFrom (copyFrom);
+      var copyFromAtt = (XClosingTag) copyFrom;
+      //immutable types
+      Name = copyFromAtt.Name;
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "/" + Name.FullName; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "/" + Name.FullName; }
+    }
+  }
 }

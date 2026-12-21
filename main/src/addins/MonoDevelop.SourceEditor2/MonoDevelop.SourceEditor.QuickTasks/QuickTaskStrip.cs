@@ -42,362 +42,362 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.SourceEditor.QuickTasks
 {
-	interface IMapMode
-	{
-		void ForceDraw ();
-	}
-	class QuickTaskStrip : VBox
-	{
-		public readonly static ConfigurationProperty<bool> EnableFancyFeatures = IdeApp.Preferences.EnableSourceAnalysis;
-		public readonly static bool MergeScrollBarAndQuickTasks = !MonoDevelop.Core.Platform.IsMac;
+  interface IMapMode
+  {
+    void ForceDraw ();
+  }
+  class QuickTaskStrip : VBox
+  {
+    public readonly static ConfigurationProperty<bool> EnableFancyFeatures = IdeApp.Preferences.EnableSourceAnalysis;
+    public readonly static bool MergeScrollBarAndQuickTasks = !MonoDevelop.Core.Platform.IsMac;
 
-		static QuickTaskStrip ()
-		{
-			EnableFancyFeatures.Changed += delegate {
-				PropertyService.Set ("ScrollBar.Mode", ScrollBarMode.Overview);
-			};
-		}
-		Adjustment adj;
+    static QuickTaskStrip ()
+    {
+      EnableFancyFeatures.Changed += delegate {
+        PropertyService.Set ("ScrollBar.Mode", ScrollBarMode.Overview);
+      };
+    }
+    Adjustment adj;
 
-		public Adjustment VAdjustment {
-			get {
-				return this.adj;
-			}
-			set {
-				adj = value;
-			}
-		}
+    public Adjustment VAdjustment {
+      get {
+        return this.adj;
+      }
+      set {
+        adj = value;
+      }
+    }
 
-		Mono.TextEditor.MonoTextEditor textEditor;
-		public Mono.TextEditor.MonoTextEditor TextEditor {
-			get {
-				return textEditor;
-			}
-			set {
-				if (value == null)
-					throw new ArgumentNullException ();
-				if (textEditor != null)
-					textEditor.EditorOptionsChanged -= TextEditor_EditorOptionsChanged;
-				textEditor = value;
-				textEditor.EditorOptionsChanged += TextEditor_EditorOptionsChanged;
-				SetupMode ();
-			}
-		}
+    Mono.TextEditor.MonoTextEditor textEditor;
+    public Mono.TextEditor.MonoTextEditor TextEditor {
+      get {
+        return textEditor;
+      }
+      set {
+        if (value == null)
+          throw new ArgumentNullException ();
+        if (textEditor != null)
+          textEditor.EditorOptionsChanged -= TextEditor_EditorOptionsChanged;
+        textEditor = value;
+        textEditor.EditorOptionsChanged += TextEditor_EditorOptionsChanged;
+        SetupMode ();
+      }
+    }
 
-		ScrollBarMode mode;
-		public ScrollBarMode ScrollBarMode {
-			get {
-				return this.mode;
-			}
-			set {
-				mode = value;
-				PropertyService.Set ("ScrollBar.Mode", value);
-				SetupMode ();
-			}
-		}
+    ScrollBarMode mode;
+    public ScrollBarMode ScrollBarMode {
+      get {
+        return this.mode;
+      }
+      set {
+        mode = value;
+        PropertyService.Set ("ScrollBar.Mode", value);
+        SetupMode ();
+      }
+    }
 
-		ImmutableDictionary<IQuickTaskProvider, ImmutableArray<QuickTask>> providerTasks = ImmutableDictionary<IQuickTaskProvider, ImmutableArray<QuickTask>>.Empty;
-		ImmutableDictionary<UsageProviderEditorExtension, ImmutableArray<Usage>> providerUsages = ImmutableDictionary<UsageProviderEditorExtension, ImmutableArray<Usage>>.Empty;
+    ImmutableDictionary<IQuickTaskProvider, ImmutableArray<QuickTask>> providerTasks = ImmutableDictionary<IQuickTaskProvider, ImmutableArray<QuickTask>>.Empty;
+    ImmutableDictionary<UsageProviderEditorExtension, ImmutableArray<Usage>> providerUsages = ImmutableDictionary<UsageProviderEditorExtension, ImmutableArray<Usage>>.Empty;
 
-		public IEnumerable<QuickTask> AllTasks {
-			get {
-				if (providerTasks == null)
-					yield break;
-				foreach (var tasks in providerTasks.Values) {
-					foreach (var task in tasks) {
-						if (task.Severity != DiagnosticSeverity.Hidden)
-							yield return task;
-					}
-				}
-			}
-		}
-		public IEnumerable<Usage> AllUsages {
-			get {
-				if (providerUsages == null)
-					yield break;
-				foreach (var tasks in providerUsages.Values) {
-					foreach (var task in tasks) {
-						yield return task;
-					}
-				}
-			}
-		}
+    public IEnumerable<QuickTask> AllTasks {
+      get {
+        if (providerTasks == null)
+          yield break;
+        foreach (var tasks in providerTasks.Values) {
+          foreach (var task in tasks) {
+            if (task.Severity != DiagnosticSeverity.Hidden)
+              yield return task;
+          }
+        }
+      }
+    }
+    public IEnumerable<Usage> AllUsages {
+      get {
+        if (providerUsages == null)
+          yield break;
+        foreach (var tasks in providerUsages.Values) {
+          foreach (var task in tasks) {
+            yield return task;
+          }
+        }
+      }
+    }
 
-		internal SourceEditorView SourceEditorView { get; private set; }
+    internal SourceEditorView SourceEditorView { get; private set; }
 
-		public QuickTaskStrip (SourceEditorView parentView)
-		{
-			SourceEditorView = parentView ?? throw new ArgumentNullException (nameof (parentView));
-			ScrollBarMode = PropertyService.Get ("ScrollBar.Mode", ScrollBarMode.Overview);
-			PropertyService.AddPropertyHandler ("ScrollBar.Mode", ScrollBarModeChanged);
-			EnableFancyFeatures.Changed += HandleChanged;
-			Events |= EventMask.ButtonPressMask;
+    public QuickTaskStrip (SourceEditorView parentView)
+    {
+      SourceEditorView = parentView ?? throw new ArgumentNullException (nameof (parentView));
+      ScrollBarMode = PropertyService.Get ("ScrollBar.Mode", ScrollBarMode.Overview);
+      PropertyService.AddPropertyHandler ("ScrollBar.Mode", ScrollBarModeChanged);
+      EnableFancyFeatures.Changed += HandleChanged;
+      Events |= EventMask.ButtonPressMask;
 
-			Accessible.Name = "MainWindow.QuickTaskStrip";
-			Accessible.SetShouldIgnore (false);
-			Accessible.SetRole (AtkCocoa.Roles.AXRuler);
-			Accessible.SetLabel (GettextCatalog.GetString ("Quick Task Strip"));
-			Accessible.Description = GettextCatalog.GetString ("An overview of the current file's messages, warnings and errors");
+      Accessible.Name = "MainWindow.QuickTaskStrip";
+      Accessible.SetShouldIgnore (false);
+      Accessible.SetRole (AtkCocoa.Roles.AXRuler);
+      Accessible.SetLabel (GettextCatalog.GetString ("Quick Task Strip"));
+      Accessible.Description = GettextCatalog.GetString ("An overview of the current file's messages, warnings and errors");
 
-			var actionHandler = new ActionDelegate (this);
-			actionHandler.PerformShowMenu += PerformShowMenu;
-		}
+      var actionHandler = new ActionDelegate (this);
+      actionHandler.PerformShowMenu += PerformShowMenu;
+    }
 
-		void HandleChanged (object sender, EventArgs e)
-		{
-			SetupMode ();
-		}
+    void HandleChanged (object sender, EventArgs e)
+    {
+      SetupMode ();
+    }
 
-		Widget mapMode;
-		QuickTaskOverviewMode overviewMode;
+    Widget mapMode;
+    QuickTaskOverviewMode overviewMode;
 
-		void SetupMode ()
-		{
-			if (adj == null || textEditor == null)
-				return;
+    void SetupMode ()
+    {
+      if (adj == null || textEditor == null)
+        return;
 
-			if (mapMode != null) {
-				mapMode.Destroy ();
-				mapMode = null;
-			}
-			if (overviewMode != null) {
-				overviewMode.Destroy ();
-				overviewMode = null;
-			}
+      if (mapMode != null) {
+        mapMode.Destroy ();
+        mapMode = null;
+      }
+      if (overviewMode != null) {
+        overviewMode.Destroy ();
+        overviewMode = null;
+      }
 
-			if (EnableFancyFeatures) {
-				switch (ScrollBarMode) {
-				case ScrollBarMode.Overview:
-					mapMode = overviewMode = new QuickTaskOverviewMode (this);
-					PackStart (mapMode, true, true, 0);
-					break;
-				case ScrollBarMode.Minimap:
-					mapMode = new QuickTaskMiniMapMode (this);
-					overviewMode = null;
-					PackStart (mapMode, true, true, 0);
-					break;
-				default:
-					throw new ArgumentOutOfRangeException ();
-				}
-			}
-			ShowAll ();
-		}
+      if (EnableFancyFeatures) {
+        switch (ScrollBarMode) {
+        case ScrollBarMode.Overview:
+          mapMode = overviewMode = new QuickTaskOverviewMode (this);
+          PackStart (mapMode, true, true, 0);
+          break;
+        case ScrollBarMode.Minimap:
+          mapMode = new QuickTaskMiniMapMode (this);
+          overviewMode = null;
+          PackStart (mapMode, true, true, 0);
+          break;
+        default:
+          throw new ArgumentOutOfRangeException ();
+        }
+      }
+      ShowAll ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			adj = null;
-			if (textEditor != null)
-				textEditor.EditorOptionsChanged -= TextEditor_EditorOptionsChanged;
-			textEditor = null;
-			providerTasks = null;
-			PropertyService.RemovePropertyHandler ("ScrollBar.Mode", ScrollBarModeChanged);
-			EnableFancyFeatures.Changed -= HandleChanged;
+    protected override void OnDestroyed ()
+    {
+      adj = null;
+      if (textEditor != null)
+        textEditor.EditorOptionsChanged -= TextEditor_EditorOptionsChanged;
+      textEditor = null;
+      providerTasks = null;
+      PropertyService.RemovePropertyHandler ("ScrollBar.Mode", ScrollBarModeChanged);
+      EnableFancyFeatures.Changed -= HandleChanged;
 
-			if (updateAccessibilityId != 0) {
-				GLib.Source.Remove (updateAccessibilityId);
-				updateAccessibilityId = 0;
-			}
+      if (updateAccessibilityId != 0) {
+        GLib.Source.Remove (updateAccessibilityId);
+        updateAccessibilityId = 0;
+      }
 
-			base.OnDestroyed ();
-		}
+      base.OnDestroyed ();
+    }
 
-		void ScrollBarModeChanged (object sender, PropertyChangedEventArgs args)
-		{
-			var newMode = (ScrollBarMode)args.NewValue;
-			this.ScrollBarMode = newMode;
-		}
-
-
-		uint updateAccessibilityId = 0;
-		void UpdateAccessibility ()
-		{
-			if (!IdeTheme.AccessibilityEnabled) {
-				return;
-			}
-
-			// If a timer is already scheduled then ignore this update
-			if (updateAccessibilityId != 0) {
-				return;
-			}
-
-			updateAccessibilityId = GLib.Timeout.Add (5000, UpdateAccessibilityTimer);
-		}
+    void ScrollBarModeChanged (object sender, PropertyChangedEventArgs args)
+    {
+      var newMode = (ScrollBarMode)args.NewValue;
+      this.ScrollBarMode = newMode;
+    }
 
 
-		bool UpdateAccessibilityTimer ()
-		{
-			AccessibilityElementProxy [] children = null;
-			updateAccessibilityId = 0;
+    uint updateAccessibilityId = 0;
+    void UpdateAccessibility ()
+    {
+      if (!IdeTheme.AccessibilityEnabled) {
+        return;
+      }
 
-			if (overviewMode != null && AccessibilityElementProxy.Enabled) {
-				children = overviewMode.UpdateAccessibility ();
-			}
+      // If a timer is already scheduled then ignore this update
+      if (updateAccessibilityId != 0) {
+        return;
+      }
 
-			Accessible.SetAccessibleChildren (children);
+      updateAccessibilityId = GLib.Timeout.Add (5000, UpdateAccessibilityTimer);
+    }
 
-			return false;
-		}
 
-		public void Update (IQuickTaskProvider provider)
-		{
-			if (providerTasks == null)
-				return;
-			providerTasks = providerTasks.SetItem (provider, provider.QuickTasks);
+    bool UpdateAccessibilityTimer ()
+    {
+      AccessibilityElementProxy [] children = null;
+      updateAccessibilityId = 0;
 
-			UpdateAccessibility ();
-			OnTaskProviderUpdated (EventArgs.Empty);
-		}
+      if (overviewMode != null && AccessibilityElementProxy.Enabled) {
+        children = overviewMode.UpdateAccessibility ();
+      }
 
-		public void Update (UsageProviderEditorExtension provider)
-		{
-			if (providerTasks == null)
-				return;
-			providerUsages = providerUsages.SetItem (provider, provider.Usages);
+      Accessible.SetAccessibleChildren (children);
 
-			UpdateAccessibility ();
-			OnTaskProviderUpdated (EventArgs.Empty);
-		}
+      return false;
+    }
 
-		protected virtual void OnTaskProviderUpdated (EventArgs e)
-		{
-			var handler = this.TaskProviderUpdated;
-			if (handler != null)
-				handler (this, e);
-		}
+    public void Update (IQuickTaskProvider provider)
+    {
+      if (providerTasks == null)
+        return;
+      providerTasks = providerTasks.SetItem (provider, provider.QuickTasks);
 
-		public event EventHandler TaskProviderUpdated;
+      UpdateAccessibility ();
+      OnTaskProviderUpdated (EventArgs.Empty);
+    }
 
-		internal void ShowMenu ()
-		{
-			int x, y;
-			TranslateCoordinates (Toplevel, 0, 0, out x, out y);
-			IdeApp.CommandService.ShowContextMenu (this, x, y, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
-		}
+    public void Update (UsageProviderEditorExtension provider)
+    {
+      if (providerTasks == null)
+        return;
+      providerUsages = providerUsages.SetItem (provider, provider.Usages);
 
-		void PerformShowMenu (object sender, EventArgs e)
-		{
-			ShowMenu (); 
-		}
+      UpdateAccessibility ();
+      OnTaskProviderUpdated (EventArgs.Empty);
+    }
 
-		protected override bool OnButtonPressEvent (EventButton evnt)
-		{
-			if (evnt.Button == 3) {
-				IdeApp.CommandService.ShowContextMenu (this, evnt, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
-			}
-			return base.OnButtonPressEvent (evnt);
-		}
+    protected virtual void OnTaskProviderUpdated (EventArgs e)
+    {
+      var handler = this.TaskProviderUpdated;
+      if (handler != null)
+        handler (this, e);
+    }
 
-		void TextEditor_EditorOptionsChanged (object sender, EventArgs e)
-		{
-			(mapMode as IMapMode)?.ForceDraw ();
-			QueueDraw ();
-		}
+    public event EventHandler TaskProviderUpdated;
 
-		#region Command handlers
-		[CommandHandler (ScrollbarCommand.Top)]
-		internal void GotoTop ()
-		{
-			VAdjustment.Value = VAdjustment.Lower;
-		}
+    internal void ShowMenu ()
+    {
+      int x, y;
+      TranslateCoordinates (Toplevel, 0, 0, out x, out y);
+      IdeApp.CommandService.ShowContextMenu (this, x, y, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
+    }
 
-		[CommandHandler (ScrollbarCommand.Bottom)]
-		internal void GotoBottom ()
-		{
-			VAdjustment.Value = Math.Max (VAdjustment.Lower, VAdjustment.Upper - VAdjustment.PageSize / 2);
-		}
+    void PerformShowMenu (object sender, EventArgs e)
+    {
+      ShowMenu (); 
+    }
 
-		[CommandHandler (ScrollbarCommand.PgUp)]
-		internal void GotoPgUp ()
-		{
-			VAdjustment.Value = Math.Max (VAdjustment.Lower, VAdjustment.Value - VAdjustment.PageSize);
-		}
+    protected override bool OnButtonPressEvent (EventButton evnt)
+    {
+      if (evnt.Button == 3) {
+        IdeApp.CommandService.ShowContextMenu (this, evnt, IdeApp.CommandService.CreateCommandEntrySet ("/MonoDevelop/SourceEditor2/ContextMenu/Scrollbar"), this);
+      }
+      return base.OnButtonPressEvent (evnt);
+    }
 
-		[CommandHandler (ScrollbarCommand.PgDown)]
-		internal void GotoPgDown ()
-		{
-			VAdjustment.Value = Math.Min (VAdjustment.Upper, VAdjustment.Value + VAdjustment.PageSize);
-		}
+    void TextEditor_EditorOptionsChanged (object sender, EventArgs e)
+    {
+      (mapMode as IMapMode)?.ForceDraw ();
+      QueueDraw ();
+    }
 
-		[CommandUpdateHandler (ScrollbarCommand.ShowMinimap)]
-		internal void UpdateShowMinimap (CommandInfo info)
-		{
-			info.Visible = EnableFancyFeatures;
-			info.Checked = ScrollBarMode == ScrollBarMode.Minimap;
-		}
+    #region Command handlers
+    [CommandHandler (ScrollbarCommand.Top)]
+    internal void GotoTop ()
+    {
+      VAdjustment.Value = VAdjustment.Lower;
+    }
 
-		[CommandHandler (ScrollbarCommand.ShowMinimap)]
-		internal void ShowShowMinimap ()
-		{
-			if (ScrollBarMode == ScrollBarMode.Overview)
-				ScrollBarMode = ScrollBarMode.Minimap;
-			else
-				ScrollBarMode = ScrollBarMode.Overview;
-		}
+    [CommandHandler (ScrollbarCommand.Bottom)]
+    internal void GotoBottom ()
+    {
+      VAdjustment.Value = Math.Max (VAdjustment.Lower, VAdjustment.Upper - VAdjustment.PageSize / 2);
+    }
 
-		#endregion
+    [CommandHandler (ScrollbarCommand.PgUp)]
+    internal void GotoPgUp ()
+    {
+      VAdjustment.Value = Math.Max (VAdjustment.Lower, VAdjustment.Value - VAdjustment.PageSize);
+    }
 
-		internal enum HoverMode { NextMessage, NextWarning, NextError }
-		internal QuickTask SearchNextTask (HoverMode mode)
-		{
-			var curLoc = TextEditor.Caret.Offset;
-			QuickTask firstTask = null;
-			foreach (var task in AllTasks.OrderBy (t => t.Location)) {
-				bool isNextTask = task.Location > curLoc;
-				if (mode == HoverMode.NextMessage ||
-					mode == HoverMode.NextWarning && task.Severity == DiagnosticSeverity.Warning ||
-					mode == HoverMode.NextError && task.Severity == DiagnosticSeverity.Error) {
-					if (isNextTask)
-						return task;
-					if (firstTask == null)
-						firstTask = task;
-				}
-			}
-			return firstTask;
-		}
+    [CommandHandler (ScrollbarCommand.PgDown)]
+    internal void GotoPgDown ()
+    {
+      VAdjustment.Value = Math.Min (VAdjustment.Upper, VAdjustment.Value + VAdjustment.PageSize);
+    }
 
-		internal QuickTask SearchPrevTask (HoverMode mode)
-		{
-			var curLoc = TextEditor.Caret.Offset;
-			QuickTask firstTask = null;
-			foreach (var task in AllTasks.OrderByDescending (t => t.Location)) {
-				bool isNextTask = task.Location < curLoc;
-				if (mode == HoverMode.NextMessage ||
-					mode == HoverMode.NextWarning && task.Severity == DiagnosticSeverity.Warning ||
-					mode == HoverMode.NextError && task.Severity == DiagnosticSeverity.Error) {
-					if (isNextTask)
-						return task;
-					if (firstTask == null)
-						firstTask = task;
-				}
-			}
-			return firstTask;
-		}
+    [CommandUpdateHandler (ScrollbarCommand.ShowMinimap)]
+    internal void UpdateShowMinimap (CommandInfo info)
+    {
+      info.Visible = EnableFancyFeatures;
+      info.Checked = ScrollBarMode == ScrollBarMode.Minimap;
+    }
 
-		internal void GotoTask (QuickTask quickTask, bool grabFocus = true)
-		{
-			if (quickTask == null)
-				return;
+    [CommandHandler (ScrollbarCommand.ShowMinimap)]
+    internal void ShowShowMinimap ()
+    {
+      if (ScrollBarMode == ScrollBarMode.Overview)
+        ScrollBarMode = ScrollBarMode.Minimap;
+      else
+        ScrollBarMode = ScrollBarMode.Overview;
+    }
 
-			GotoLocation (quickTask.Location, grabFocus);
-		}
+    #endregion
 
-		void GotoLocation (int location, bool grabFocus = true)
-		{
-			TextEditor.Caret.Offset = location;
-			TextEditor.CenterToCaret ();
-			TextEditor.StartCaretPulseAnimation ();
+    internal enum HoverMode { NextMessage, NextWarning, NextError }
+    internal QuickTask SearchNextTask (HoverMode mode)
+    {
+      var curLoc = TextEditor.Caret.Offset;
+      QuickTask firstTask = null;
+      foreach (var task in AllTasks.OrderBy (t => t.Location)) {
+        bool isNextTask = task.Location > curLoc;
+        if (mode == HoverMode.NextMessage ||
+          mode == HoverMode.NextWarning && task.Severity == DiagnosticSeverity.Warning ||
+          mode == HoverMode.NextError && task.Severity == DiagnosticSeverity.Error) {
+          if (isNextTask)
+            return task;
+          if (firstTask == null)
+            firstTask = task;
+        }
+      }
+      return firstTask;
+    }
 
-			if (grabFocus) {
-				TextEditor.GrabFocus ();
-			}
-		}
+    internal QuickTask SearchPrevTask (HoverMode mode)
+    {
+      var curLoc = TextEditor.Caret.Offset;
+      QuickTask firstTask = null;
+      foreach (var task in AllTasks.OrderByDescending (t => t.Location)) {
+        bool isNextTask = task.Location < curLoc;
+        if (mode == HoverMode.NextMessage ||
+          mode == HoverMode.NextWarning && task.Severity == DiagnosticSeverity.Warning ||
+          mode == HoverMode.NextError && task.Severity == DiagnosticSeverity.Error) {
+          if (isNextTask)
+            return task;
+          if (firstTask == null)
+            firstTask = task;
+        }
+      }
+      return firstTask;
+    }
 
-		internal void GotoUsage (Usage usage, bool grabFocus = true)
-		{
-			if (usage == null)
-				return;
+    internal void GotoTask (QuickTask quickTask, bool grabFocus = true)
+    {
+      if (quickTask == null)
+        return;
 
-			GotoLocation (usage.Offset, grabFocus);
-		}
-	}
+      GotoLocation (quickTask.Location, grabFocus);
+    }
+
+    void GotoLocation (int location, bool grabFocus = true)
+    {
+      TextEditor.Caret.Offset = location;
+      TextEditor.CenterToCaret ();
+      TextEditor.StartCaretPulseAnimation ();
+
+      if (grabFocus) {
+        TextEditor.GrabFocus ();
+      }
+    }
+
+    internal void GotoUsage (Usage usage, bool grabFocus = true)
+    {
+      if (usage == null)
+        return;
+
+      GotoLocation (usage.Offset, grabFocus);
+    }
+  }
 }

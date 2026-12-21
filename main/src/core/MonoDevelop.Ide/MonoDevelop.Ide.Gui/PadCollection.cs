@@ -33,42 +33,42 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Gui
 {
-	// TODO: convert to ReadOnlyCollection
-	public class PadCollection: List<Pad>
-	{
-		internal PadCollection ()
-		{
-		}
+  // TODO: convert to ReadOnlyCollection
+  public class PadCollection: List<Pad>
+  {
+    internal PadCollection ()
+    {
+    }
 
-		public Pad PropertyPad {
-			get {
-				return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.DesignerSupport.PropertyPad");
-			}
-		}
+    public Pad PropertyPad {
+      get {
+        return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.DesignerSupport.PropertyPad");
+      }
+    }
 
-		public Pad DocumentOutlinePad {
-			get {
-				return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.DesignerSupport.DocumentOutlinePad");
-			}
-		}
+    public Pad DocumentOutlinePad {
+      get {
+        return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.DesignerSupport.DocumentOutlinePad");
+      }
+    }
 
-		public Pad ToolboxPad {
-			get {
-				return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.DesignerSupport.ToolboxPad");
-			}
-		}
+    public Pad ToolboxPad {
+      get {
+        return IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id == "MonoDevelop.DesignerSupport.ToolboxPad");
+      }
+    }
 
-		public Pad SolutionPad {
-			get {
-				return IdeApp.Workbench.GetPad<ProjectSolutionPad> ();
-			}
-		}
+    public Pad SolutionPad {
+      get {
+        return IdeApp.Workbench.GetPad<ProjectSolutionPad> ();
+      }
+    }
 
-		public Pad ErrorsPad {
-			get {
-				return IdeApp.Workbench.GetPad<ErrorListPad> ();
-			}
-		}
-	}
+    public Pad ErrorsPad {
+      get {
+        return IdeApp.Workbench.GetPad<ErrorListPad> ();
+      }
+    }
+  }
 }
 

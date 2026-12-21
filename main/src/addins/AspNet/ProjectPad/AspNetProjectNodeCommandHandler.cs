@@ -36,63 +36,63 @@ using MonoDevelop.AspNet.Projects;
 
 namespace MonoDevelop.AspNet.ProjectPad
 {
-	class AspNetProjectNodeCommandHandler: NodeCommandHandler
-	{
-		
-		[CommandHandler (AspNetCommands.AddAspNetDirectory)]
-		public void OnAddSpecialDirectory (object ob)
-		{
-			var proj = CurrentNode.DataItem as DotNetProject;
-			if (proj == null)
-				return;
-			proj.AddDirectory ((string) ob);
-			IdeApp.ProjectOperations.SaveAsync (proj);
-		}
-		
-		[CommandUpdateHandler (AspNetCommands.AddAspNetDirectory)]
-		public void OnAddSpecialDirectoryUpdate (CommandArrayInfo info)
-		{
-			var proj = CurrentNode.DataItem as DotNetProject;
-			if (proj == null)
-				return;
+  class AspNetProjectNodeCommandHandler: NodeCommandHandler
+  {
+    
+    [CommandHandler (AspNetCommands.AddAspNetDirectory)]
+    public void OnAddSpecialDirectory (object ob)
+    {
+      var proj = CurrentNode.DataItem as DotNetProject;
+      if (proj == null)
+        return;
+      proj.AddDirectory ((string) ob);
+      IdeApp.ProjectOperations.SaveAsync (proj);
+    }
+    
+    [CommandUpdateHandler (AspNetCommands.AddAspNetDirectory)]
+    public void OnAddSpecialDirectoryUpdate (CommandArrayInfo info)
+    {
+      var proj = CurrentNode.DataItem as DotNetProject;
+      if (proj == null)
+        return;
 
-			var asp = proj.GetFlavor<AspNetAppProjectFlavor> ();
-			if (asp == null)
-				return;
+      var asp = proj.GetFlavor<AspNetAppProjectFlavor> ();
+      if (asp == null)
+        return;
 
-			List<string> dirs = new List<string> (asp.GetSpecialDirectories ());
-			dirs.Sort ();
-			List<FilePath> fullPaths = new List<FilePath> (dirs.Count);
-			foreach (string s in dirs)
-				fullPaths.Add (proj.BaseDirectory.Combine (s));
-			RemoveDirsNotInProject (fullPaths, proj);
+      List<string> dirs = new List<string> (asp.GetSpecialDirectories ());
+      dirs.Sort ();
+      List<FilePath> fullPaths = new List<FilePath> (dirs.Count);
+      foreach (string s in dirs)
+        fullPaths.Add (proj.BaseDirectory.Combine (s));
+      RemoveDirsNotInProject (fullPaths, proj);
 
-			if (fullPaths.Count == 0)
-				return;
+      if (fullPaths.Count == 0)
+        return;
 
-			foreach (string dir in dirs) {
-				if (!fullPaths.Contains (proj.BaseDirectory.Combine (dir)))
-					continue;
-				info.Add (dir.Replace("_", "__"), dir);
-			}
-		}
+      foreach (string dir in dirs) {
+        if (!fullPaths.Contains (proj.BaseDirectory.Combine (dir)))
+          continue;
+        info.Add (dir.Replace("_", "__"), dir);
+      }
+    }
 
-		static void RemoveDirsNotInProject (List<FilePath> dirs, Project proj)
-		{
-			//don't query project for existence of each dir, because proj.Files is much bigger than dirs
-			//instead we switch the loops
-			foreach (ProjectFile pf in proj.Files) {
-				for (int i = 0; i < dirs.Count; i++) {
-					// Equality comparison in case we don't have files in dirs[i].
-					if (pf.FilePath.IsChildPathOf (dirs[i]) || pf.FilePath == dirs[i]) {
-						dirs.RemoveAt (i);
-						if (dirs.Count == 0)
-							return;
-						break;
-					}
-				}
-			}
-		}
-	}
-	
+    static void RemoveDirsNotInProject (List<FilePath> dirs, Project proj)
+    {
+      //don't query project for existence of each dir, because proj.Files is much bigger than dirs
+      //instead we switch the loops
+      foreach (ProjectFile pf in proj.Files) {
+        for (int i = 0; i < dirs.Count; i++) {
+          // Equality comparison in case we don't have files in dirs[i].
+          if (pf.FilePath.IsChildPathOf (dirs[i]) || pf.FilePath == dirs[i]) {
+            dirs.RemoveAt (i);
+            if (dirs.Count == 0)
+              return;
+            break;
+          }
+        }
+      }
+    }
+  }
+  
 }

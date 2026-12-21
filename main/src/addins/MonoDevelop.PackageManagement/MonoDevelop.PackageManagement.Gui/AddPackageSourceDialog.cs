@@ -30,138 +30,138 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal partial class AddPackageSourceDialog
-	{
-		RegisteredPackageSourcesViewModel viewModel;
-		bool ignoreChanges;
+  internal partial class AddPackageSourceDialog
+  {
+    RegisteredPackageSourcesViewModel viewModel;
+    bool ignoreChanges;
 
-		public AddPackageSourceDialog (RegisteredPackageSourcesViewModel viewModel)
-		{
-			Build ();
-			this.viewModel = viewModel;
-			LoadViewModel ();
+    public AddPackageSourceDialog (RegisteredPackageSourcesViewModel viewModel)
+    {
+      Build ();
+      this.viewModel = viewModel;
+      LoadViewModel ();
 
-			addPackageSourceButton.Clicked += AddPackageSourceButtonClicked;
-			savePackageSourceButton.Clicked += SavePackageSourceButtonClicked;
-			browseButton.Clicked += BrowseButtonClicked;
+      addPackageSourceButton.Clicked += AddPackageSourceButtonClicked;
+      savePackageSourceButton.Clicked += SavePackageSourceButtonClicked;
+      browseButton.Clicked += BrowseButtonClicked;
 
-			packageSourceNameTextEntry.Changed += PackageSourceNameTextBoxChanged;
-			packageSourceNameTextEntry.Activated += TextEntryActivated;
-			packageSourceUrlTextEntry.Changed += PackageSourceUrlTextBoxChanged;
-			packageSourceUrlTextEntry.Activated += TextEntryActivated;
-			packageSourceUserNameTextEntry.Changed += PackageSourceUserNameTextBoxChanged;
-			packageSourceUserNameTextEntry.Activated += TextEntryActivated;
-			packageSourcePasswordTextEntry.Changed += PackageSourcePasswordTextBoxChanged;
-			packageSourcePasswordTextEntry.Activated += TextEntryActivated;
-		}
+      packageSourceNameTextEntry.Changed += PackageSourceNameTextBoxChanged;
+      packageSourceNameTextEntry.Activated += TextEntryActivated;
+      packageSourceUrlTextEntry.Changed += PackageSourceUrlTextBoxChanged;
+      packageSourceUrlTextEntry.Activated += TextEntryActivated;
+      packageSourceUserNameTextEntry.Changed += PackageSourceUserNameTextBoxChanged;
+      packageSourceUserNameTextEntry.Activated += TextEntryActivated;
+      packageSourcePasswordTextEntry.Changed += PackageSourcePasswordTextBoxChanged;
+      packageSourcePasswordTextEntry.Activated += TextEntryActivated;
+    }
 
-		void LoadViewModel ()
-		{
-			packageSourceNameTextEntry.Text = viewModel.NewPackageSourceName;
-			packageSourceUrlTextEntry.Text = viewModel.NewPackageSourceUrl;
-			packageSourceUserNameTextEntry.Text = viewModel.NewPackageSourceUserName;
-			packageSourcePasswordTextEntry.Password = viewModel.NewPackageSourcePassword;
+    void LoadViewModel ()
+    {
+      packageSourceNameTextEntry.Text = viewModel.NewPackageSourceName;
+      packageSourceUrlTextEntry.Text = viewModel.NewPackageSourceUrl;
+      packageSourceUserNameTextEntry.Text = viewModel.NewPackageSourceUserName;
+      packageSourcePasswordTextEntry.Password = viewModel.NewPackageSourcePassword;
 
-			addPackageSourceButton.Sensitive = viewModel.CanAddPackageSource;
-			addPackageSourceButton.Visible = !viewModel.IsEditingSelectedPackageSource;
-			savePackageSourceButton.Sensitive = viewModel.CanUpdatePackageSource;
-			savePackageSourceButton.Visible = viewModel.IsEditingSelectedPackageSource;
+      addPackageSourceButton.Sensitive = viewModel.CanAddPackageSource;
+      addPackageSourceButton.Visible = !viewModel.IsEditingSelectedPackageSource;
+      savePackageSourceButton.Sensitive = viewModel.CanUpdatePackageSource;
+      savePackageSourceButton.Visible = viewModel.IsEditingSelectedPackageSource;
 
-			if (viewModel.IsEditingSelectedPackageSource) {
-				Title = GettextCatalog.GetString ("Edit Package Source");
-			}
-		}
+      if (viewModel.IsEditingSelectedPackageSource) {
+        Title = GettextCatalog.GetString ("Edit Package Source");
+      }
+    }
 
-		void AddPackageSourceButtonClicked (object sender, EventArgs e)
-		{
-			AddPackageSourceAndCloseDialog ();
-		}
+    void AddPackageSourceButtonClicked (object sender, EventArgs e)
+    {
+      AddPackageSourceAndCloseDialog ();
+    }
 
-		void AddPackageSourceAndCloseDialog ()
-		{
-			if (viewModel.CanAddPackageSource) {
-				viewModel.AddPackageSource ();
-				Close ();
-			}
-		}
+    void AddPackageSourceAndCloseDialog ()
+    {
+      if (viewModel.CanAddPackageSource) {
+        viewModel.AddPackageSource ();
+        Close ();
+      }
+    }
 
-		void PackageSourceNameTextBoxChanged (object sender, EventArgs e)
-		{
-			if (ignoreChanges)
-				return;
+    void PackageSourceNameTextBoxChanged (object sender, EventArgs e)
+    {
+      if (ignoreChanges)
+        return;
 
-			viewModel.NewPackageSourceName = packageSourceNameTextEntry.Text;
-			UpdateAddPackageSourceButton ();
-		}
+      viewModel.NewPackageSourceName = packageSourceNameTextEntry.Text;
+      UpdateAddPackageSourceButton ();
+    }
 
-		void PackageSourceUrlTextBoxChanged (object sender, EventArgs e)
-		{
-			if (ignoreChanges)
-				return;
+    void PackageSourceUrlTextBoxChanged (object sender, EventArgs e)
+    {
+      if (ignoreChanges)
+        return;
 
-			viewModel.NewPackageSourceUrl = packageSourceUrlTextEntry.Text;
-			UpdateAddPackageSourceButton ();
-		}
+      viewModel.NewPackageSourceUrl = packageSourceUrlTextEntry.Text;
+      UpdateAddPackageSourceButton ();
+    }
 
-		void PackageSourceUserNameTextBoxChanged (object sender, EventArgs e)
-		{
-			viewModel.NewPackageSourceUserName = packageSourceUserNameTextEntry.Text;
-			UpdateAddPackageSourceButton ();
-		}
+    void PackageSourceUserNameTextBoxChanged (object sender, EventArgs e)
+    {
+      viewModel.NewPackageSourceUserName = packageSourceUserNameTextEntry.Text;
+      UpdateAddPackageSourceButton ();
+    }
 
-		void PackageSourcePasswordTextBoxChanged (object sender, EventArgs e)
-		{
-			viewModel.NewPackageSourcePassword = packageSourcePasswordTextEntry.Password;
-			UpdateAddPackageSourceButton ();
-		}
+    void PackageSourcePasswordTextBoxChanged (object sender, EventArgs e)
+    {
+      viewModel.NewPackageSourcePassword = packageSourcePasswordTextEntry.Password;
+      UpdateAddPackageSourceButton ();
+    }
 
-		void UpdateAddPackageSourceButton ()
-		{
-			addPackageSourceButton.Sensitive = viewModel.CanAddPackageSource;
-		}
+    void UpdateAddPackageSourceButton ()
+    {
+      addPackageSourceButton.Sensitive = viewModel.CanAddPackageSource;
+    }
 
-		void TextEntryActivated (object sender, EventArgs e)
-		{
-			if (viewModel.IsEditingSelectedPackageSource) {
-				UpdatePackageSourceAndCloseDialog ();
-			} else {
-				AddPackageSourceAndCloseDialog ();
-			}
-		}
+    void TextEntryActivated (object sender, EventArgs e)
+    {
+      if (viewModel.IsEditingSelectedPackageSource) {
+        UpdatePackageSourceAndCloseDialog ();
+      } else {
+        AddPackageSourceAndCloseDialog ();
+      }
+    }
 
-		void SavePackageSourceButtonClicked (object sender, EventArgs e)
-		{
-			UpdatePackageSourceAndCloseDialog ();
-		}
+    void SavePackageSourceButtonClicked (object sender, EventArgs e)
+    {
+      UpdatePackageSourceAndCloseDialog ();
+    }
 
-		void UpdatePackageSourceAndCloseDialog ()
-		{
-			if (viewModel.CanUpdatePackageSource) {
-				viewModel.UpdatePackageSource ();
-				Close ();
-			}
-		}
+    void UpdatePackageSourceAndCloseDialog ()
+    {
+      if (viewModel.CanUpdatePackageSource) {
+        viewModel.UpdatePackageSource ();
+        Close ();
+      }
+    }
 
-		void BrowseButtonClicked (object sender, EventArgs e)
-		{
-			if (viewModel.BrowsePackageFolder ()) {
-				UpdateAfterFolderSelected ();
-			}
+    void BrowseButtonClicked (object sender, EventArgs e)
+    {
+      if (viewModel.BrowsePackageFolder ()) {
+        UpdateAfterFolderSelected ();
+      }
 
-			// Ensure dialog has focus after browsing for a folder.
-			IdeServices.DesktopService.FocusWindow (this);
-		}
+      // Ensure dialog has focus after browsing for a folder.
+      IdeServices.DesktopService.FocusWindow (this);
+    }
 
-		void UpdateAfterFolderSelected ()
-		{
-			ignoreChanges = true;
+    void UpdateAfterFolderSelected ()
+    {
+      ignoreChanges = true;
 
-			packageSourceNameTextEntry.Text = viewModel.NewPackageSourceName;
-			packageSourceUrlTextEntry.Text = viewModel.NewPackageSourceUrl;
-			UpdateAddPackageSourceButton ();
+      packageSourceNameTextEntry.Text = viewModel.NewPackageSourceName;
+      packageSourceUrlTextEntry.Text = viewModel.NewPackageSourceUrl;
+      UpdateAddPackageSourceButton ();
 
-			ignoreChanges = false;
-		}
-	}
+      ignoreChanges = false;
+    }
+  }
 }
 

@@ -30,80 +30,80 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.DocFood
 {
-	class DocConfig
-	{
-		public Dictionary<string, List<string>> WordLists = new Dictionary<string, List<string>> ();
-		public Dictionary<string, string> WordExpansions = new Dictionary<string, string> ();
-		public Dictionary<string, string> Macros = new Dictionary<string, string> ();
-		public List<Node> Rules = new List<Node> ();
-		
-		public static DocConfig Instance {
-			get;
-			private set;
-		}
-		
-		static DocConfig ()
-		{
-			const string ManifestResourceName = "DocFood.config.xml";
-			using (var reader = XmlTextReader.Create (typeof (DocConfig).Assembly.GetManifestResourceStream (ManifestResourceName))) {
-				Instance = Read (reader);
-			}
-		}
-		
-		public static DocConfig Read (XmlReader reader)
-		{
-			DocConfig result = new DocConfig ();
-			XmlReadHelper.ReadList (reader, "DocFood", delegate () {
-				switch (reader.LocalName) {
-				case "WordLists":
-					XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
-						switch (reader.LocalName) {
-						case "List":
-							string name = reader.GetAttribute ("name");
-							List<string> words = new List<string> ();
-							XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
-								switch (reader.LocalName) {
-								case "Word":
-									words.Add (reader.ReadElementString ());
-									return true;
-								}
-								return false;
-							});
-							result.WordLists[name] = words;
-							return true;
-						}
-						return false;
-					});
-					return true;
-				case "WordExpansion":
-					XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
-						switch (reader.LocalName) {
-						case "Word":
-							result.WordExpansions[reader.GetAttribute ("from")] = reader.GetAttribute ("to");
-							return true;
-						}
-						return false;
-					});
-					return true;
-				case "Macros":
-					XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
-						switch (reader.LocalName) {
-						case "Macro":
-							result.Macros[reader.GetAttribute ("tag")] = reader.GetAttribute ("value");
-							return true;
-						}
-						return false;
-					});
-					return true;
-				case "Rules":
-					result.Rules = Node.ReadNodeList (reader, "Rules");
-					return true;
-				}
-				return false;
-			});
-			return result;
-		}
-	}
-	
+  class DocConfig
+  {
+    public Dictionary<string, List<string>> WordLists = new Dictionary<string, List<string>> ();
+    public Dictionary<string, string> WordExpansions = new Dictionary<string, string> ();
+    public Dictionary<string, string> Macros = new Dictionary<string, string> ();
+    public List<Node> Rules = new List<Node> ();
+    
+    public static DocConfig Instance {
+      get;
+      private set;
+    }
+    
+    static DocConfig ()
+    {
+      const string ManifestResourceName = "DocFood.config.xml";
+      using (var reader = XmlTextReader.Create (typeof (DocConfig).Assembly.GetManifestResourceStream (ManifestResourceName))) {
+        Instance = Read (reader);
+      }
+    }
+    
+    public static DocConfig Read (XmlReader reader)
+    {
+      DocConfig result = new DocConfig ();
+      XmlReadHelper.ReadList (reader, "DocFood", delegate () {
+        switch (reader.LocalName) {
+        case "WordLists":
+          XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
+            switch (reader.LocalName) {
+            case "List":
+              string name = reader.GetAttribute ("name");
+              List<string> words = new List<string> ();
+              XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
+                switch (reader.LocalName) {
+                case "Word":
+                  words.Add (reader.ReadElementString ());
+                  return true;
+                }
+                return false;
+              });
+              result.WordLists[name] = words;
+              return true;
+            }
+            return false;
+          });
+          return true;
+        case "WordExpansion":
+          XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
+            switch (reader.LocalName) {
+            case "Word":
+              result.WordExpansions[reader.GetAttribute ("from")] = reader.GetAttribute ("to");
+              return true;
+            }
+            return false;
+          });
+          return true;
+        case "Macros":
+          XmlReadHelper.ReadList (reader, reader.LocalName, delegate () {
+            switch (reader.LocalName) {
+            case "Macro":
+              result.Macros[reader.GetAttribute ("tag")] = reader.GetAttribute ("value");
+              return true;
+            }
+            return false;
+          });
+          return true;
+        case "Rules":
+          result.Rules = Node.ReadNodeList (reader, "Rules");
+          return true;
+        }
+        return false;
+      });
+      return result;
+    }
+  }
+  
 }
 

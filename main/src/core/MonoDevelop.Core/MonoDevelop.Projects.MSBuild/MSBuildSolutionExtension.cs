@@ -31,76 +31,76 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	/// <summary>
-	/// This class starts MSBuild build sessions when a build operation starts in the solution
-	/// </summary>
-	[ExportProjectModelExtension]
-	class MSBuildSolutionExtension: SolutionExtension
-	{
-		public static readonly object MSBuildProjectOperationId = typeof (MSBuildSolutionExtension);
+  /// <summary>
+  /// This class starts MSBuild build sessions when a build operation starts in the solution
+  /// </summary>
+  [ExportProjectModelExtension]
+  class MSBuildSolutionExtension: SolutionExtension
+  {
+    public static readonly object MSBuildProjectOperationId = typeof (MSBuildSolutionExtension);
 
-		internal protected override Task OnBeginBuildOperation (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
-		{
-			// If the context is a TargetEvaluationContext with a specific msbuild verbosity, use it
-			// otherwise use the global setting
-			var targetContext = operationContext as TargetEvaluationContext;
-			var verbosity = targetContext != null ? targetContext.LogVerbosity : Runtime.Preferences.MSBuildVerbosity.Value;
-			var logger = targetContext != null ? new ProxyLogger (null, targetContext.Loggers) : null;
+    internal protected override Task OnBeginBuildOperation (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
+    {
+      // If the context is a TargetEvaluationContext with a specific msbuild verbosity, use it
+      // otherwise use the global setting
+      var targetContext = operationContext as TargetEvaluationContext;
+      var verbosity = targetContext != null ? targetContext.LogVerbosity : Runtime.Preferences.MSBuildVerbosity.Value;
+      var logger = targetContext != null ? new ProxyLogger (null, targetContext.Loggers) : null;
 
-			// Start the build session
-			object sessionId = RemoteBuildEngineManager.StartBuildSession (monitor, logger, verbosity, GetSolutionConfigurations (configuration));
+      // Start the build session
+      object sessionId = RemoteBuildEngineManager.StartBuildSession (monitor, logger, verbosity, GetSolutionConfigurations (configuration));
 
-			// Store the session handle in the context, so that it can be later used to
-			// add builds to the session.
-			operationContext.SessionData [MSBuildProjectOperationId] = sessionId;
+      // Store the session handle in the context, so that it can be later used to
+      // add builds to the session.
+      operationContext.SessionData [MSBuildProjectOperationId] = sessionId;
 
-			return base.OnBeginBuildOperation (monitor, configuration, operationContext);
-		}
+      return base.OnBeginBuildOperation (monitor, configuration, operationContext);
+    }
 
-		internal protected override async Task OnEndBuildOperation (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext, BuildResult result)
-		{
-			// Remove the session from the context and notify the build engine
-			// manager that the session has finished.
-			var id = operationContext.SessionData [MSBuildProjectOperationId];
-			operationContext.SessionData.Remove (MSBuildProjectOperationId);
-			await RemoteBuildEngineManager.EndBuildSession (id);
-			await base.OnEndBuildOperation (monitor, configuration, operationContext, result);
-		}
+    internal protected override async Task OnEndBuildOperation (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext, BuildResult result)
+    {
+      // Remove the session from the context and notify the build engine
+      // manager that the session has finished.
+      var id = operationContext.SessionData [MSBuildProjectOperationId];
+      operationContext.SessionData.Remove (MSBuildProjectOperationId);
+      await RemoteBuildEngineManager.EndBuildSession (id);
+      await base.OnEndBuildOperation (monitor, configuration, operationContext, result);
+    }
 
-		ProjectConfigurationInfo [] GetSolutionConfigurations (ConfigurationSelector configuration)
-		{
-			List<ProjectConfigurationInfo> configs = new List<ProjectConfigurationInfo> ();
-			var sc = Solution.GetConfiguration (configuration);
-			foreach (var p in Solution.GetAllProjects ()) {
-				var c = p.GetConfiguration (configuration);
-				configs.Add (new ProjectConfigurationInfo () {
-					ProjectFile = p.FileName,
-					Configuration = c != null ? c.Name : "",
-					Platform = c != null ? GetExplicitPlatform (c) : "",
-					ProjectGuid = p.ItemId,
-					Enabled = sc == null || sc.BuildEnabledForItem (p)
-				});
-			}
-			return configs.ToArray ();
-		}
+    ProjectConfigurationInfo [] GetSolutionConfigurations (ConfigurationSelector configuration)
+    {
+      List<ProjectConfigurationInfo> configs = new List<ProjectConfigurationInfo> ();
+      var sc = Solution.GetConfiguration (configuration);
+      foreach (var p in Solution.GetAllProjects ()) {
+        var c = p.GetConfiguration (configuration);
+        configs.Add (new ProjectConfigurationInfo () {
+          ProjectFile = p.FileName,
+          Configuration = c != null ? c.Name : "",
+          Platform = c != null ? GetExplicitPlatform (c) : "",
+          ProjectGuid = p.ItemId,
+          Enabled = sc == null || sc.BuildEnabledForItem (p)
+        });
+      }
+      return configs.ToArray ();
+    }
 
-		//for some reason, MD internally handles "AnyCPU" as "", but we need to be explicit when
-		//passing it to the build engine
-		static string GetExplicitPlatform (SolutionItemConfiguration configObject)
-		{
-			if (string.IsNullOrEmpty (configObject.Platform)) {
-				return "AnyCPU";
-			}
-			return configObject.Platform;
-		}
+    //for some reason, MD internally handles "AnyCPU" as "", but we need to be explicit when
+    //passing it to the build engine
+    static string GetExplicitPlatform (SolutionItemConfiguration configObject)
+    {
+      if (string.IsNullOrEmpty (configObject.Platform)) {
+        return "AnyCPU";
+      }
+      return configObject.Platform;
+    }
 
-		public override void Dispose ()
-		{
-			if (Item is Solution)
-				// Dispose all builders bound to the solution being disposed
-				RemoteBuildEngineManager.UnloadSolution (Solution.FileName).Ignore ();
-			
-			base.Dispose ();
-		}
-	}
+    public override void Dispose ()
+    {
+      if (Item is Solution)
+        // Dispose all builders bound to the solution being disposed
+        RemoteBuildEngineManager.UnloadSolution (Solution.FileName).Ignore ();
+      
+      base.Dispose ();
+    }
+  }
 }

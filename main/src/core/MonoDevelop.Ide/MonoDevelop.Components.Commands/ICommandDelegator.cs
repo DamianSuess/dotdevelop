@@ -27,14 +27,14 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	/// <summary>
-	/// Redirects the command route to the object returned by
-	/// GetDelegatedCommandTarget and when done, continues with
-	/// the normal route
-	/// </summary>
-	public interface ICommandDelegator
-	{
-		object GetDelegatedCommandTarget (); 
-	}
+  /// <summary>
+  /// Redirects the command route to the object returned by
+  /// GetDelegatedCommandTarget and when done, continues with
+  /// the normal route
+  /// </summary>
+  public interface ICommandDelegator
+  {
+    object GetDelegatedCommandTarget (); 
+  }
 }
 

@@ -26,26 +26,26 @@
 
 namespace MonoDevelop.Projects
 {
-	public class DotNetProjectFrameworkConfigurationSelector : ConfigurationSelector
-	{
-		readonly ConfigurationSelector configuration;
-		readonly string framework;
+  public class DotNetProjectFrameworkConfigurationSelector : ConfigurationSelector
+  {
+    readonly ConfigurationSelector configuration;
+    readonly string framework;
 
-		public DotNetProjectFrameworkConfigurationSelector (ConfigurationSelector configuration, string framework)
-		{
-			this.configuration = configuration;
-			this.framework = framework;
-		}
+    public DotNetProjectFrameworkConfigurationSelector (ConfigurationSelector configuration, string framework)
+    {
+      this.configuration = configuration;
+      this.framework = framework;
+    }
 
-		public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
-		{
-			var original = configuration.GetConfiguration (target);
+    public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
+    {
+      var original = configuration.GetConfiguration (target);
 
-			if (original is DotNetProjectConfiguration itemConfiguration) {
-				return itemConfiguration.GetConfiguration (framework);
-			}
+      if (original is DotNetProjectConfiguration itemConfiguration) {
+        return itemConfiguration.GetConfiguration (framework);
+      }
 
-			return original;
-		}
-	}
+      return original;
+    }
+  }
 }

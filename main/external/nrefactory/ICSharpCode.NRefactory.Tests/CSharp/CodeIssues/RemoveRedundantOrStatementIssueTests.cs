@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RemoveRedundantOrStatementIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestOrCase ()
-		{
-			Test<RemoveRedundantOrStatementIssue>(@"
+  [TestFixture]
+  public class RemoveRedundantOrStatementIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestOrCase ()
+    {
+      Test<RemoveRedundantOrStatementIssue>(@"
 class MainClass
 {
 	static bool bb { get; set; }
@@ -52,12 +52,12 @@ class MainClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAndCase ()
-		{
-			Test<RemoveRedundantOrStatementIssue>(@"
+    [Test]
+    public void TestAndCase ()
+    {
+      Test<RemoveRedundantOrStatementIssue>(@"
 class MainClass
 {
 	static bool bb { get; set; }
@@ -75,13 +75,13 @@ class MainClass
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RemoveRedundantOrStatementIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RemoveRedundantOrStatementIssue>(@"
 class MainClass
 {
 	static bool bb { get; set; }
@@ -92,8 +92,8 @@ class MainClass
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

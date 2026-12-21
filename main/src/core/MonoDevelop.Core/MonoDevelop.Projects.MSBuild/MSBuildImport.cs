@@ -29,120 +29,120 @@ using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildImport: MSBuildElement
-	{
-		string target;
-		string sdk;
+  public class MSBuildImport: MSBuildElement
+  {
+    string target;
+    string sdk;
 
-		static readonly string [] knownAttributes = { "Sdk", "Project", "Label", "Condition" };
+    static readonly string [] knownAttributes = { "Sdk", "Project", "Label", "Condition" };
 
-		internal override string [] GetKnownAttributes ()
-		{
-			return knownAttributes;
-		}
+    internal override string [] GetKnownAttributes ()
+    {
+      return knownAttributes;
+    }
 
-		internal override void ReadAttribute (string name, string value)
-		{
-			if (name == "Project")
-				target = value;
-			else if (name == "Sdk")
-				sdk = value;
-			else
-				base.ReadAttribute (name, value);
-		}
+    internal override void ReadAttribute (string name, string value)
+    {
+      if (name == "Project")
+        target = value;
+      else if (name == "Sdk")
+        sdk = value;
+      else
+        base.ReadAttribute (name, value);
+    }
 
-		internal override string WriteAttribute (string name)
-		{
-			if (name == "Project")
-				return target;
-			else if (name == "Sdk")
-				return sdk;
-			else
-				return base.WriteAttribute (name);
-		}
+    internal override string WriteAttribute (string name)
+    {
+      if (name == "Project")
+        return target;
+      else if (name == "Sdk")
+        return sdk;
+      else
+        return base.WriteAttribute (name);
+    }
 
-		internal override string GetElementName ()
-		{
-			return "Import";
+    internal override string GetElementName ()
+    {
+      return "Import";
         }
 
-		public string Project {
-			get { return target; }
-			set { AssertCanModify (); target = value; NotifyImportChanged (); }
-		}
+    public string Project {
+      get { return target; }
+      set { AssertCanModify (); target = value; NotifyImportChanged (); }
+    }
 
-		public string Sdk {
-			get { return sdk; }
-			set { AssertCanModify (); sdk = value; NotifyImportChanged (); NotifySdkChanged (); }
-		}
+    public string Sdk {
+      get { return sdk; }
+      set { AssertCanModify (); sdk = value; NotifyImportChanged (); NotifySdkChanged (); }
+    }
 
-		void NotifyImportChanged ()
-		{
-			if (ParentProject != null)
-				ParentProject.NotifyImportChanged ();
-		}
+    void NotifyImportChanged ()
+    {
+      if (ParentProject != null)
+        ParentProject.NotifyImportChanged ();
+    }
 
-		void NotifySdkChanged ()
-		{
-			if (ParentProject != null)
-				ParentProject.NotifySdkChanged ();
-		}
+    void NotifySdkChanged ()
+    {
+      if (ParentProject != null)
+        ParentProject.NotifySdkChanged ();
+    }
 
-		internal override void Write (XmlWriter writer, WriteContext context)
-		{
-			if (context.Evaluating) {
-				var newTarget = MSBuildProjectService.GetImportRedirect (target);
-				if (newTarget != null) {
-					WritePatchedImport (writer, newTarget);
-					return;
-				}
-			}
+    internal override void Write (XmlWriter writer, WriteContext context)
+    {
+      if (context.Evaluating) {
+        var newTarget = MSBuildProjectService.GetImportRedirect (target);
+        if (newTarget != null) {
+          WritePatchedImport (writer, newTarget);
+          return;
+        }
+      }
 
-			base.Write (writer, context);
-		}
+      base.Write (writer, context);
+    }
 
-		internal void WritePatchedImport (XmlWriter writer, string newTarget)
-		{
-			/* If an import redirect exists, add a fake import to the project which will be used only
-			   if the original import doesn't exist. That is, the following import:
+    internal void WritePatchedImport (XmlWriter writer, string newTarget)
+    {
+      /* If an import redirect exists, add a fake import to the project which will be used only
+         if the original import doesn't exist. That is, the following import:
 
-			   <Import Project = "PathToReplace" />
+         <Import Project = "PathToReplace" />
 
-			   will be converted into:
+         will be converted into:
 
-			   <Import Project = "PathToReplace" Condition = "Exists('PathToReplace')"/>
-			   <Import Project = "ReplacementPath" Condition = "!Exists('PathToReplace')" />
-			*/
+         <Import Project = "PathToReplace" Condition = "Exists('PathToReplace')"/>
+         <Import Project = "ReplacementPath" Condition = "!Exists('PathToReplace')" />
+      */
 
-			// Modify the original import by adding a condition, so that this import will be used only
-			// if the targets file exists.
+      // Modify the original import by adding a condition, so that this import will be used only
+      // if the targets file exists.
 
-			string cond = "Exists('" + target + "')";
-			if (!string.IsNullOrEmpty (Condition))
-				cond = "( " + Condition + " ) AND " + cond;
-			
-			writer.WriteStartElement ("Import", Namespace);
-			writer.WriteAttributeString ("Project", target);
-			writer.WriteAttributeString ("Condition", cond);
-			writer.WriteEndElement ();
+      string cond = "Exists('" + target + "')";
+      if (!string.IsNullOrEmpty (Condition))
+        cond = "( " + Condition + " ) AND " + cond;
+      
+      writer.WriteStartElement ("Import", Namespace);
+      writer.WriteAttributeString ("Project", target);
+      writer.WriteAttributeString ("Condition", cond);
+      writer.WriteEndElement ();
 
-			// Now add the fake import, with a condition so that it will be used only if the original
-			// import does not exist.
+      // Now add the fake import, with a condition so that it will be used only if the original
+      // import does not exist.
 
-			cond = "!Exists('" + target + "')";
-			if (!string.IsNullOrEmpty (Condition))
-				cond = "( " + Condition + " ) AND " + cond;
+      cond = "!Exists('" + target + "')";
+      if (!string.IsNullOrEmpty (Condition))
+        cond = "( " + Condition + " ) AND " + cond;
 
-			writer.WriteStartElement ("Import", Namespace);
-			writer.WriteAttributeString ("Project", MSBuildProjectService.ToMSBuildPath (null, newTarget));
-			writer.WriteAttributeString ("Condition", cond);
-			writer.WriteEndElement ();
-		}
+      writer.WriteStartElement ("Import", Namespace);
+      writer.WriteAttributeString ("Project", MSBuildProjectService.ToMSBuildPath (null, newTarget));
+      writer.WriteAttributeString ("Condition", cond);
+      writer.WriteEndElement ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("<Import Project='{0}'>", Project);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("<Import Project='{0}'>", Project);
+    }
+  }
 
 }

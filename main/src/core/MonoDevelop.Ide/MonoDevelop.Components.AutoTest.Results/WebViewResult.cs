@@ -32,256 +32,256 @@ using WebKit;
 
 namespace MonoDevelop.Components.AutoTest.Results
 {
-	public class WebViewResult : AppResult
-	{
-		readonly DomElement node;
-		public WebViewResult (DomElement node)
-		{
-			this.node = node;
-		}
+  public class WebViewResult : AppResult
+  {
+    readonly DomElement node;
+    public WebViewResult (DomElement node)
+    {
+      this.node = node;
+    }
 
-		public override AppResult CheckType (Type desiredType)
-		{
-			// TODO: Implement this, we need to break API for CheckType
-			return null;
-		}
+    public override AppResult CheckType (Type desiredType)
+    {
+      // TODO: Implement this, we need to break API for CheckType
+      return null;
+    }
 
-		static readonly Selector clickSelector = new Selector ("click");
-		public override bool Click ()
-		{
-			bool clicked = node.RespondsToSelector (clickSelector);
-			if (clicked)
-				node.PerformSelector (clickSelector);
-			return clicked;
-		}
+    static readonly Selector clickSelector = new Selector ("click");
+    public override bool Click ()
+    {
+      bool clicked = node.RespondsToSelector (clickSelector);
+      if (clicked)
+        node.PerformSelector (clickSelector);
+      return clicked;
+    }
 
-		public override bool Click (double x, double y)
-		{
-			return Click ();
-		}
+    public override bool Click (double x, double y)
+    {
+      return Click ();
+    }
 
-		public override bool EnterText (string text)
-		{
-			if (node is DomHtmlInputElement input) {
-				input.Value += text;
-				return true;
-			}
+    public override bool EnterText (string text)
+    {
+      if (node is DomHtmlInputElement input) {
+        input.Value += text;
+        return true;
+      }
 
-			return true;
-		}
+      return true;
+    }
 
-		public override void Flash ()
-		{
-			throw new NotImplementedException ();
-		}
+    public override void Flash ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public override string GetResultType ()
-		{
-			return node.NodeType.ToString ();
-		}
+    public override string GetResultType ()
+    {
+      return node.NodeType.ToString ();
+    }
 
-		public override AppResult Marked (string mark)
-		{
-			return Property ("name", mark) ?? (node.Name.Contains (mark)
-				|| node.ClassName.Contains (mark)
-				|| node.NodeValue.Contains (mark)
-				? this
-				: null);
-		}
+    public override AppResult Marked (string mark)
+    {
+      return Property ("name", mark) ?? (node.Name.Contains (mark)
+        || node.ClassName.Contains (mark)
+        || node.NodeValue.Contains (mark)
+        ? this
+        : null);
+    }
 
-		public override AppResult Model (string column)
-		{
-			return null;
-		}
+    public override AppResult Model (string column)
+    {
+      return null;
+    }
 
-		public override List<AppResult> NextSiblings ()
-		{
-			var results = new List<AppResult> ();
+    public override List<AppResult> NextSiblings ()
+    {
+      var results = new List<AppResult> ();
 
-			DomElement nextSibling = node.NextElementSibling;
-			while (nextSibling != null) {
-				var result = DisposeWithResult (new WebViewResult (nextSibling) { SourceQuery = SourceQuery });
-				results.Add (result);
-				nextSibling = nextSibling.NextElementSibling;
-			}
+      DomElement nextSibling = node.NextElementSibling;
+      while (nextSibling != null) {
+        var result = DisposeWithResult (new WebViewResult (nextSibling) { SourceQuery = SourceQuery });
+        results.Add (result);
+        nextSibling = nextSibling.NextElementSibling;
+      }
 
-			return results;
-		}
+      return results;
+    }
 
-		public override ObjectProperties Properties ()
-		{
-			var props = new ObjectProperties ();
-			foreach (var attr in node.Attributes) {
-				props.Add (attr.Name, new ObjectResult (attr.NodeValue), null);
-			}
+    public override ObjectProperties Properties ()
+    {
+      var props = new ObjectProperties ();
+      foreach (var attr in node.Attributes) {
+        props.Add (attr.Name, new ObjectResult (attr.NodeValue), null);
+      }
 
-			return DisposeWithResult (props);
-		}
+      return DisposeWithResult (props);
+    }
 
-		public override AppResult Property (string propertyName, object value)
-		{
-			var attributeValue = node.GetAttribute (propertyName);
-			if (string.IsNullOrEmpty (attributeValue) || attributeValue != value.ToString ())
-				return null;
+    public override AppResult Property (string propertyName, object value)
+    {
+      var attributeValue = node.GetAttribute (propertyName);
+      if (string.IsNullOrEmpty (attributeValue) || attributeValue != value.ToString ())
+        return null;
 
-			return this;
-		}
+      return this;
+    }
 
-		public override bool Select ()
-		{
-			node.Focus ();
-			return true;
-		}
+    public override bool Select ()
+    {
+      node.Focus ();
+      return true;
+    }
 
-		static readonly Selector activeSelector = new Selector ("activeElement");
-		public override AppResult Selected ()
-		{
-			var doc = node.OwnerDocument;
+    static readonly Selector activeSelector = new Selector ("activeElement");
+    public override AppResult Selected ()
+    {
+      var doc = node.OwnerDocument;
 
-			if (doc.RespondsToSelector (activeSelector)) {
-				var result = doc.PerformSelector (activeSelector);
-				if (result == node)
-					return this;
-			}
+      if (doc.RespondsToSelector (activeSelector)) {
+        var result = doc.PerformSelector (activeSelector);
+        if (result == node)
+          return this;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public override void SetProperty (string propertyName, object value)
-		{
-			node.SetAttribute (propertyName, value.ToString ());
-		}
+    public override void SetProperty (string propertyName, object value)
+    {
+      node.SetAttribute (propertyName, value.ToString ());
+    }
 
-		public override AppResult Text (string text, bool exact)
-		{
-			return CheckText (node, text, exact)
-				? this
-				: null;
+    public override AppResult Text (string text, bool exact)
+    {
+      return CheckText (node, text, exact)
+        ? this
+        : null;
 
-			bool CheckText(DomElement elem, string toFind, bool full)
-			{
-				if (full)
-					return elem.TextContent == toFind;
-				return elem.TextContent?.Contains (toFind) ?? false;
-			}
-		}
+      bool CheckText(DomElement elem, string toFind, bool full)
+      {
+        if (full)
+          return elem.TextContent == toFind;
+        return elem.TextContent?.Contains (toFind) ?? false;
+      }
+    }
 
-		public override bool Toggle (bool active)
-		{
-			if (node is DomHtmlInputElement input && input.Type == "checkbox") {
-				input.Checked ^= true;
-				return true;
-			}
+    public override bool Toggle (bool active)
+    {
+      if (node is DomHtmlInputElement input && input.Type == "checkbox") {
+        input.Checked ^= true;
+        return true;
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		public override bool TypeKey (char key, string state = "")
-		{
-			throw new NotImplementedException ("WebView just crashes");
-		}
+    public override bool TypeKey (char key, string state = "")
+    {
+      throw new NotImplementedException ("WebView just crashes");
+    }
 
-		bool CrashingTypeKey(char key, string state)
-		{
-			ParseModifier (state, out bool ctrl, out bool alt, out bool shift, out bool meta);
+    bool CrashingTypeKey(char key, string state)
+    {
+      ParseModifier (state, out bool ctrl, out bool alt, out bool shift, out bool meta);
 
-			var view = node.OwnerDocument.DefaultView; //new FakeDomAbstractView ();//node.OwnerDocument.DefaultView;
-			var ev = new DomKeyboardEvent ("keypress", true, true, view, "U+" + ((int)key).ToString ("X4"), DomKeyLocation.Standard, ctrl, alt, shift, meta);
-			return node.DispatchEvent (ev);
-		}
+      var view = node.OwnerDocument.DefaultView; //new FakeDomAbstractView ();//node.OwnerDocument.DefaultView;
+      var ev = new DomKeyboardEvent ("keypress", true, true, view, "U+" + ((int)key).ToString ("X4"), DomKeyLocation.Standard, ctrl, alt, shift, meta);
+      return node.DispatchEvent (ev);
+    }
 
-		class FakeDomAbstractView : DomAbstractView
-		{
-			public FakeDomAbstractView() : base (IntPtr.Zero)
-			{
-			}
-		}
+    class FakeDomAbstractView : DomAbstractView
+    {
+      public FakeDomAbstractView() : base (IntPtr.Zero)
+      {
+      }
+    }
 
-		public override bool TypeKey (string keyString, string state = "")
-		{
-			var ch = ToKeyChar (keyString);
-			return TypeKey (ch, state);
-		}
+    public override bool TypeKey (string keyString, string state = "")
+    {
+      var ch = ToKeyChar (keyString);
+      return TypeKey (ch, state);
+    }
 
-		static char ToKeyChar (string keyString)
-		{
-			switch (keyString) {
-			case "ESC":
-				return (char)27;
+    static char ToKeyChar (string keyString)
+    {
+      switch (keyString) {
+      case "ESC":
+        return (char)27;
 
-			case "UP":
-				return (char)38;
+      case "UP":
+        return (char)38;
 
-			case "DOWN":
-				return (char)40;
+      case "DOWN":
+        return (char)40;
 
-			case "LEFT":
-				return (char)37;
+      case "LEFT":
+        return (char)37;
 
-			case "RIGHT":
-				return (char)39;
+      case "RIGHT":
+        return (char)39;
 
-			case "RETURN":
-				return (char)13;
+      case "RETURN":
+        return (char)13;
 
-			case "TAB":
-				return (char)9;
+      case "TAB":
+        return (char)9;
 
-			case "BKSP":
-				return (char)8;
+      case "BKSP":
+        return (char)8;
 
-			case "DELETE":
-				return (char)46;
+      case "DELETE":
+        return (char)46;
 
-			default:
-				throw new Exception ("Unknown keystring: " + keyString);
-			}
-		}
+      default:
+        throw new Exception ("Unknown keystring: " + keyString);
+      }
+    }
 
-		void ParseModifier (string modifierString, out bool ctrl, out bool alt, out bool shift, out bool meta)
-		{
-			ctrl = alt = shift = meta = false;
-			string [] modifiers = modifierString.Split ('|');
+    void ParseModifier (string modifierString, out bool ctrl, out bool alt, out bool shift, out bool meta)
+    {
+      ctrl = alt = shift = meta = false;
+      string [] modifiers = modifierString.Split ('|');
 
-			foreach (var m in modifiers) {
-				switch (m) {
-				case "Shift":
-					shift = true;
-					break;
+      foreach (var m in modifiers) {
+        switch (m) {
+        case "Shift":
+          shift = true;
+          break;
 
-				case "Control":
-					ctrl = true;
-					break;
+        case "Control":
+          ctrl = true;
+          break;
 
-				case "Meta":
-					meta = true;
-					break;
+        case "Meta":
+          meta = true;
+          break;
 
-				case "Mod1":
-					alt = true;
-					break;
+        case "Mod1":
+          alt = true;
+          break;
 
-				case "Mod2":
-				case "Mod3":
-				case "Mod4":
-				case "Mod5":
-				case "Super":
-				case "Hyper":
-					// ?
-					break;
+        case "Mod2":
+        case "Mod3":
+        case "Mod4":
+        case "Mod5":
+        case "Super":
+        case "Hyper":
+          // ?
+          break;
 
-				default:
-					break;
-				}
-			}
-		}
+        default:
+          break;
+        }
+      }
+    }
 
 
-		public override string ToString ()
-		{
-			return string.Format ("WebViewObject: Type: {0} Id: '{1}' Name: '{2}'", node.NodeType.ToString(), node.GetAttribute("id") ?? "", node.GetAttribute("name") ?? "");
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("WebViewObject: Type: {0} Id: '{1}' Name: '{2}'", node.NodeType.ToString(), node.GetAttribute("id") ?? "", node.GetAttribute("name") ?? "");
+    }
+  }
 }
 #endif
 

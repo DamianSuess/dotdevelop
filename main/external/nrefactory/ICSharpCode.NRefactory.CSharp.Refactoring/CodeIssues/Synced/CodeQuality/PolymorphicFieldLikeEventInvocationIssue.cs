@@ -32,46 +32,46 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription (
-		"Invocation of polymorphic field event",
-		Description = "Invocation of polymorphic field event leads to unpredictable result since invocation lists are not virtual",
-		Category = IssueCategories.CodeQualityIssues,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "PolymorphicFieldLikeEventInvocation")]
-	public class PolymorphicFieldLikeEventInvocationIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription (
+    "Invocation of polymorphic field event",
+    Description = "Invocation of polymorphic field event leads to unpredictable result since invocation lists are not virtual",
+    Category = IssueCategories.CodeQualityIssues,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "PolymorphicFieldLikeEventInvocation")]
+  public class PolymorphicFieldLikeEventInvocationIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<PolymorphicFieldLikeEventInvocationIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<PolymorphicFieldLikeEventInvocationIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				var rr = ctx.Resolve(invocationExpression.Target) as MemberResolveResult;
-				if (rr == null || rr.IsError)
-					return;
-				var evt = rr.Member as IEvent;
-				if (evt == null || !evt.IsOverride)
-					return;
-				if (evt.AddAccessor.HasBody) {
-					AddIssue(new CodeIssue(
-						invocationExpression.Target,
-						string.Format(ctx.TranslateString("The event `{0}' can only appear on the left hand side of `+=' or `-=' operator"), evt.Name)
-					));
-					return;
-				}
-				AddIssue(new CodeIssue(
-					invocationExpression,
-					ctx.TranslateString("Invocation of polymorphic field like event")));
-			}
-		}
-	}
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        var rr = ctx.Resolve(invocationExpression.Target) as MemberResolveResult;
+        if (rr == null || rr.IsError)
+          return;
+        var evt = rr.Member as IEvent;
+        if (evt == null || !evt.IsOverride)
+          return;
+        if (evt.AddAccessor.HasBody) {
+          AddIssue(new CodeIssue(
+            invocationExpression.Target,
+            string.Format(ctx.TranslateString("The event `{0}' can only appear on the left hand side of `+=' or `-=' operator"), evt.Name)
+          ));
+          return;
+        }
+        AddIssue(new CodeIssue(
+          invocationExpression,
+          ctx.TranslateString("Invocation of polymorphic field like event")));
+      }
+    }
+  }
 }
 

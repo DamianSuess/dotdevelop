@@ -2,7 +2,7 @@
 // RazorSpeculativeState.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -31,89 +31,89 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public class RazorSpeculativeState : RazorState
-	{
-		protected const int UNKNOWN = 0;
-		protected const int POSSIBLE_DIRECTIVE = 1;
-		protected const int POSSIBLE_STATEMENT = 2;
-		protected const int USING = 3;
+  public class RazorSpeculativeState : RazorState
+  {
+    protected const int UNKNOWN = 0;
+    protected const int POSSIBLE_DIRECTIVE = 1;
+    protected const int POSSIBLE_STATEMENT = 2;
+    protected const int USING = 3;
 
-		RazorExpressionState expressionState;
-		RazorDirectiveState directiveState;
-		RazorStatementState statementState;
+    RazorExpressionState expressionState;
+    RazorDirectiveState directiveState;
+    RazorStatementState statementState;
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			string key;
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      string key;
 
-			switch (context.StateTag) {
-			case UNKNOWN:
-				context.KeywordBuilder.Append (c);
-				key = context.KeywordBuilder.ToString ();
-				if (!RazorSymbols.CanBeStatementOrDirective (key)) {
-					context.Nodes.Push (new RazorImplicitExpression (context.LocationMinus (key.Length + 1)));
-					rollback = String.Empty;
-					return EnsureSetAndAdopted<RazorExpressionState> (ref expressionState);
-				}
-				if (key == "using")
-					context.StateTag = USING;
-				else if (RazorSymbols.IsDirective (key))
-					context.StateTag = POSSIBLE_DIRECTIVE;
-				else if (RazorSymbols.IsStatement (key))
-					context.StateTag = POSSIBLE_STATEMENT;
+      switch (context.StateTag) {
+      case UNKNOWN:
+        context.KeywordBuilder.Append (c);
+        key = context.KeywordBuilder.ToString ();
+        if (!RazorSymbols.CanBeStatementOrDirective (key)) {
+          context.Nodes.Push (new RazorImplicitExpression (context.LocationMinus (key.Length + 1)));
+          rollback = String.Empty;
+          return EnsureSetAndAdopted<RazorExpressionState> (ref expressionState);
+        }
+        if (key == "using")
+          context.StateTag = USING;
+        else if (RazorSymbols.IsDirective (key))
+          context.StateTag = POSSIBLE_DIRECTIVE;
+        else if (RazorSymbols.IsStatement (key))
+          context.StateTag = POSSIBLE_STATEMENT;
 
-				break;
+        break;
 
-			// Using can be either statement: @using (resource) {}, or directive: @using System.IO
-			case USING:
-				if (c == '(' || c == '\n')
-					return SwitchToStatement (context, ref rollback);
-				else if (Char.IsLetterOrDigit(c))
-					return SwitchToDirective (context, ref rollback);
+      // Using can be either statement: @using (resource) {}, or directive: @using System.IO
+      case USING:
+        if (c == '(' || c == '\n')
+          return SwitchToStatement (context, ref rollback);
+        else if (Char.IsLetterOrDigit(c))
+          return SwitchToDirective (context, ref rollback);
 
-				context.KeywordBuilder.Append (c);
-				break;
+        context.KeywordBuilder.Append (c);
+        break;
 
-			case POSSIBLE_STATEMENT:
-				if (Char.IsWhiteSpace (c) || c == '{' || c == '(')
-					return SwitchToStatement(context, ref rollback);
+      case POSSIBLE_STATEMENT:
+        if (Char.IsWhiteSpace (c) || c == '{' || c == '(')
+          return SwitchToStatement(context, ref rollback);
 
-				context.KeywordBuilder.Append (c);
-				context.StateTag = UNKNOWN;
-				break;
+        context.KeywordBuilder.Append (c);
+        context.StateTag = UNKNOWN;
+        break;
 
-			case POSSIBLE_DIRECTIVE:
-				if (Char.IsWhiteSpace (c) || c == '{')
-					return SwitchToDirective (context, ref rollback);
+      case POSSIBLE_DIRECTIVE:
+        if (Char.IsWhiteSpace (c) || c == '{')
+          return SwitchToDirective (context, ref rollback);
 
-				context.KeywordBuilder.Append (c);
-				context.StateTag = UNKNOWN;
-				break;
-			}
+        context.KeywordBuilder.Append (c);
+        context.StateTag = UNKNOWN;
+        break;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		XmlParserState SwitchToDirective (IXmlParserContext context, ref string rollback)
-		{
-			string key = context.KeywordBuilder.ToString ();
-			string name = key.Trim ();
-			var dir = new RazorDirective (context.LocationMinus (key.Length + 2)) {
-				Name = name,
-				IsSimpleDirective = RazorSymbols.IsSimpleDirective (name)
-			};
-			context.Nodes.Push (dir);
-			rollback = String.Empty;
-			return EnsureSetAndAdopted<RazorDirectiveState> (ref directiveState);
-		}
+    XmlParserState SwitchToDirective (IXmlParserContext context, ref string rollback)
+    {
+      string key = context.KeywordBuilder.ToString ();
+      string name = key.Trim ();
+      var dir = new RazorDirective (context.LocationMinus (key.Length + 2)) {
+        Name = name,
+        IsSimpleDirective = RazorSymbols.IsSimpleDirective (name)
+      };
+      context.Nodes.Push (dir);
+      rollback = String.Empty;
+      return EnsureSetAndAdopted<RazorDirectiveState> (ref directiveState);
+    }
 
-		XmlParserState SwitchToStatement (IXmlParserContext context, ref string rollback)
-		{
-			string key = context.KeywordBuilder.ToString ();
-			var stm = new RazorStatement (context.LocationMinus (key.Length + 2)) { Name = key.Trim () };
-			context.Nodes.Push (stm);
-			rollback = String.Empty;
-			return EnsureSetAndAdopted<RazorStatementState> (ref statementState);
-		}
-	}
+    XmlParserState SwitchToStatement (IXmlParserContext context, ref string rollback)
+    {
+      string key = context.KeywordBuilder.ToString ();
+      var stm = new RazorStatement (context.LocationMinus (key.Length + 2)) { Name = key.Trim () };
+      context.Nodes.Push (stm);
+      rollback = String.Empty;
+      return EnsureSetAndAdopted<RazorStatementState> (ref statementState);
+    }
+  }
 }

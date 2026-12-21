@@ -29,27 +29,27 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public class WorkspaceItemRenamedEventArgs: WorkspaceItemEventArgs
-	{
-		string oldName;
-		string newName;
-		
-		public WorkspaceItemRenamedEventArgs (WorkspaceItem item, string oldName, string newName) : base (item)
-		{
-			this.oldName = oldName;
-			this.newName = newName;
-		}
-		
-		public string OldName {
-			get {
-				return oldName;
-			}
-		}
-		
-		public string NewName {
-			get {
-				return newName;
-			}
-		}
-	}
+  public class WorkspaceItemRenamedEventArgs: WorkspaceItemEventArgs
+  {
+    string oldName;
+    string newName;
+    
+    public WorkspaceItemRenamedEventArgs (WorkspaceItem item, string oldName, string newName) : base (item)
+    {
+      this.oldName = oldName;
+      this.newName = newName;
+    }
+    
+    public string OldName {
+      get {
+        return oldName;
+      }
+    }
+    
+    public string NewName {
+      get {
+        return newName;
+      }
+    }
+  }
 }

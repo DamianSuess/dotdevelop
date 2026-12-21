@@ -31,59 +31,59 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.DocFood
 {
-	abstract class Node
-	{
-		public List<KeyValuePair<string, string>> Attributes {
-			get;
-			private set;
-		}
-		
-		public List<Node> Children = new List<Node> ();
-		
-		protected Node ()
-		{
-			Attributes = new List<KeyValuePair<string, string>> ();
-		}
-		
-		public abstract void Run (DocGenerator generator, ISymbol member);
-		
-		public void SetAttribute (string name, string value)
-		{
-			Attributes.Add (new KeyValuePair<string, string> (name, value));
-		}
-		
-		public abstract void Write (XmlWriter writer);
-		public static void WriteNodeList (XmlWriter writer, IEnumerable<Node> nodes)
-		{
-			if (nodes == null)
-				return;
-			foreach (var node in nodes) {
-				node.Write (writer);
-			}
-		}
-		
-		public static List<Node> ReadNodeList (XmlReader reader, string tag)
-		{
-			var result = new List<Node> ();
-			XmlReadHelper.ReadList (reader, tag, delegate () {
-				switch (reader.LocalName) {
-				case Section.XmlTag:
-					result.Add (Section.Read (reader));
-					return true;
-				case IfStatement.XmlTag:
-					result.Add (IfStatement.Read (reader));
-					return true;
-				case IfNotStatement.XmlTag:
-					result.Add (IfNotStatement.Read (reader));
-					return true;
-				case SwitchStatement.XmlTag:
-					result.Add (SwitchStatement.Read (reader));
-					return true;
-				}
-				return false;
-			});
-			return result;
-		}
-	}
+  abstract class Node
+  {
+    public List<KeyValuePair<string, string>> Attributes {
+      get;
+      private set;
+    }
+    
+    public List<Node> Children = new List<Node> ();
+    
+    protected Node ()
+    {
+      Attributes = new List<KeyValuePair<string, string>> ();
+    }
+    
+    public abstract void Run (DocGenerator generator, ISymbol member);
+    
+    public void SetAttribute (string name, string value)
+    {
+      Attributes.Add (new KeyValuePair<string, string> (name, value));
+    }
+    
+    public abstract void Write (XmlWriter writer);
+    public static void WriteNodeList (XmlWriter writer, IEnumerable<Node> nodes)
+    {
+      if (nodes == null)
+        return;
+      foreach (var node in nodes) {
+        node.Write (writer);
+      }
+    }
+    
+    public static List<Node> ReadNodeList (XmlReader reader, string tag)
+    {
+      var result = new List<Node> ();
+      XmlReadHelper.ReadList (reader, tag, delegate () {
+        switch (reader.LocalName) {
+        case Section.XmlTag:
+          result.Add (Section.Read (reader));
+          return true;
+        case IfStatement.XmlTag:
+          result.Add (IfStatement.Read (reader));
+          return true;
+        case IfNotStatement.XmlTag:
+          result.Add (IfNotStatement.Read (reader));
+          return true;
+        case SwitchStatement.XmlTag:
+          result.Add (SwitchStatement.Read (reader));
+          return true;
+        }
+        return false;
+      });
+      return result;
+    }
+  }
 }
 

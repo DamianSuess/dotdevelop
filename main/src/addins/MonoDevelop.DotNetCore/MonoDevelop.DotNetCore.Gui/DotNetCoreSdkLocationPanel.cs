@@ -35,78 +35,78 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.Gui
 {
-	class DotNetCoreSdkLocationPanel : OptionsPanel
-	{
-		DotNetCoreSdkLocationWidget widget;
+  class DotNetCoreSdkLocationPanel : OptionsPanel
+  {
+    DotNetCoreSdkLocationWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new DotNetCoreSdkLocationWidget (this);
-			return widget.ToGtkWidget ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      widget = new DotNetCoreSdkLocationWidget (this);
+      return widget.ToGtkWidget ();
+    }
 
-		public FilePath LoadSdkLocationSetting ()
-		{
-			return DotNetCoreRuntime.FileName;
-		}
+    public FilePath LoadSdkLocationSetting ()
+    {
+      return DotNetCoreRuntime.FileName;
+    }
 
-		public void SaveSdkLocationSetting (FilePath location)
-		{
-			if (location == DotNetCoreRuntime.FileName) {
-				return;
-			}
+    public void SaveSdkLocationSetting (FilePath location)
+    {
+      if (location == DotNetCoreRuntime.FileName) {
+        return;
+      }
 
-			var path = new DotNetCorePath (location);
-			DotNetCoreSdkPaths sdkPaths = GetSdkPaths (path);
+      var path = new DotNetCorePath (location);
+      DotNetCoreSdkPaths sdkPaths = GetSdkPaths (path);
 
-			DotNetCoreSdk.Update (sdkPaths);
-			DotNetCoreRuntime.Update (path);
+      DotNetCoreSdk.Update (sdkPaths);
+      DotNetCoreRuntime.Update (path);
 
-			// All open .NET Core projects need to be re-evaluated so the correct
-			// SDK MSBuild imports are used.
-			ReevaluateAllOpenDotNetCoreProjects ().Ignore ();
-		}
+      // All open .NET Core projects need to be re-evaluated so the correct
+      // SDK MSBuild imports are used.
+      ReevaluateAllOpenDotNetCoreProjects ().Ignore ();
+    }
 
-		public DotNetCoreSdkPaths SdkPaths { get; private set; }
-		public DotNetCorePath DotNetCorePath { get; private set; }
-		public DotNetCoreVersion[] RuntimeVersions { get; private set; }
+    public DotNetCoreSdkPaths SdkPaths { get; private set; }
+    public DotNetCorePath DotNetCorePath { get; private set; }
+    public DotNetCoreVersion[] RuntimeVersions { get; private set; }
 
-		public void ValidateSdkLocation (FilePath location)
-		{
-			if (!location.IsNullOrEmpty) {
-				DotNetCorePath = new DotNetCorePath (location);
-				SdkPaths = GetSdkPaths (DotNetCorePath);
-				RuntimeVersions = DotNetCoreRuntimeVersions.GetInstalledVersions (DotNetCorePath.FileName).ToArray ();
-			} else {
-				DotNetCorePath = null;
-				SdkPaths = new DotNetCoreSdkPaths ();
-				RuntimeVersions = Array.Empty<DotNetCoreVersion> ();
-			}
-		}
+    public void ValidateSdkLocation (FilePath location)
+    {
+      if (!location.IsNullOrEmpty) {
+        DotNetCorePath = new DotNetCorePath (location);
+        SdkPaths = GetSdkPaths (DotNetCorePath);
+        RuntimeVersions = DotNetCoreRuntimeVersions.GetInstalledVersions (DotNetCorePath.FileName).ToArray ();
+      } else {
+        DotNetCorePath = null;
+        SdkPaths = new DotNetCoreSdkPaths ();
+        RuntimeVersions = Array.Empty<DotNetCoreVersion> ();
+      }
+    }
 
-		static DotNetCoreSdkPaths GetSdkPaths (DotNetCorePath path)
-		{
-			var sdkPaths = new DotNetCoreSdkPaths (path.FileName, initializeSdkLocation: true);
-			sdkPaths.ResolveSDK ();
-			return sdkPaths;
-		}
+    static DotNetCoreSdkPaths GetSdkPaths (DotNetCorePath path)
+    {
+      var sdkPaths = new DotNetCoreSdkPaths (path.FileName, initializeSdkLocation: true);
+      sdkPaths.ResolveSDK ();
+      return sdkPaths;
+    }
 
-		async Task ReevaluateAllOpenDotNetCoreProjects ()
-		{
-			if (!IdeApp.Workspace.IsOpen)
-				return;
+    async Task ReevaluateAllOpenDotNetCoreProjects ()
+    {
+      if (!IdeApp.Workspace.IsOpen)
+        return;
 
-			var progressMonitor = new ProgressMonitor ();
-			foreach (var project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
-				if (project.HasFlavor<DotNetCoreProjectExtension> ()) {
-					await project.ReevaluateProject (progressMonitor);
-				}
-			}
-		}
+      var progressMonitor = new ProgressMonitor ();
+      foreach (var project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
+        if (project.HasFlavor<DotNetCoreProjectExtension> ()) {
+          await project.ReevaluateProject (progressMonitor);
+        }
+      }
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.ApplyChanges ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.ApplyChanges ();
+    }
+  }
 }

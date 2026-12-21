@@ -2,7 +2,7 @@
 // Test.Rules.Helpers.AssemblyCache
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) 2008 Daniel Abramov
 //
@@ -36,30 +36,30 @@ using Gendarme.Framework;
 using Gendarme.Framework.Rocks;
 
 namespace Test.Rules.Helpers {
-	
-	/// <summary>
-	/// Performs caching and mapping of AssemblyDefinitions.
-	/// </summary>
-	internal static class AssemblyCache {
-		
-		private static Dictionary<Assembly, AssemblyDefinition> cachedAssemblies = 
-			new Dictionary<Assembly, AssemblyDefinition> ();
+  
+  /// <summary>
+  /// Performs caching and mapping of AssemblyDefinitions.
+  /// </summary>
+  internal static class AssemblyCache {
+    
+    private static Dictionary<Assembly, AssemblyDefinition> cachedAssemblies = 
+      new Dictionary<Assembly, AssemblyDefinition> ();
 
-		/// <summary>
-		/// Gets an AssemblyDefinition for Reflection.Assembly or creates one.
-		/// </summary>
-		public static AssemblyDefinition GetDefinition (Assembly asm)
-		{
-			AssemblyDefinition def;
-			if (cachedAssemblies.TryGetValue (asm, out def))
-				return def;
+    /// <summary>
+    /// Gets an AssemblyDefinition for Reflection.Assembly or creates one.
+    /// </summary>
+    public static AssemblyDefinition GetDefinition (Assembly asm)
+    {
+      AssemblyDefinition def;
+      if (cachedAssemblies.TryGetValue (asm, out def))
+        return def;
 
-			def = AssemblyDefinition.ReadAssembly (
-				asm.Location,
-				new ReaderParameters { AssemblyResolver = AssemblyResolver.Resolver });
-			def.MainModule.LoadDebuggingSymbols ();
-			cachedAssemblies.Add (asm, def);
-			return def;
-		}
-	}
+      def = AssemblyDefinition.ReadAssembly (
+        asm.Location,
+        new ReaderParameters { AssemblyResolver = AssemblyResolver.Resolver });
+      def.MainModule.LoadDebuggingSymbols ();
+      cachedAssemblies.Add (asm, def);
+      return def;
+    }
+  }
 }

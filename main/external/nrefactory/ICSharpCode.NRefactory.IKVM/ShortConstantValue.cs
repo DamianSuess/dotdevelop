@@ -29,37 +29,37 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory
 {
-	[Serializable]
-	sealed class ShortConstantValue : IConstantValue, ISupportsInterning 
-	{
-		readonly short value;
+  [Serializable]
+  sealed class ShortConstantValue : IConstantValue, ISupportsInterning 
+  {
+    readonly short value;
 
-		public ShortConstantValue (short value)
-		{
-			this.value = value;
-		}
+    public ShortConstantValue (short value)
+    {
+      this.value = value;
+    }
 
-		public ResolveResult Resolve(ITypeResolveContext context)
-		{
-			return new ConstantResolveResult(KnownTypeReference.Int16.Resolve (context), value);
-		}
+    public ResolveResult Resolve(ITypeResolveContext context)
+    {
+      return new ConstantResolveResult(KnownTypeReference.Int16.Resolve (context), value);
+    }
 
-		[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase",
-			Justification = "The C# keyword is lower case")]
-		public override string ToString()
-		{
-			return value.ToString ();
-		}
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase",
+      Justification = "The C# keyword is lower case")]
+    public override string ToString()
+    {
+      return value.ToString ();
+    }
 
-		int ISupportsInterning.GetHashCodeForInterning()
-		{
-			return value.GetHashCode ();
-		}
+    int ISupportsInterning.GetHashCodeForInterning()
+    {
+      return value.GetHashCode ();
+    }
 
-		bool ISupportsInterning.EqualsForInterning(ISupportsInterning other)
-		{
-			var scv = other as ShortConstantValue;
-			return scv != null && value == scv.value;
-		}
-	}
+    bool ISupportsInterning.EqualsForInterning(ISupportsInterning other)
+    {
+      var scv = other as ShortConstantValue;
+      return scv != null && value == scv.value;
+    }
+  }
 }

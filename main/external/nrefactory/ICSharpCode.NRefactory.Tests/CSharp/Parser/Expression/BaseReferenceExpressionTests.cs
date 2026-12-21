@@ -21,14 +21,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class BaseReferenceExpressionTests
-	{
-		[Test]
-		public void BaseReferenceExpressionTest1()
-		{
-			MemberReferenceExpression fre = ParseUtilCSharp.ParseExpression<MemberReferenceExpression>("base.myField");
-			Assert.IsTrue(fre.Target is BaseReferenceExpression);
-		}
-	}
+  [TestFixture]
+  public class BaseReferenceExpressionTests
+  {
+    [Test]
+    public void BaseReferenceExpressionTest1()
+    {
+      MemberReferenceExpression fre = ParseUtilCSharp.ParseExpression<MemberReferenceExpression>("base.myField");
+      Assert.IsTrue(fre.Target is BaseReferenceExpression);
+    }
+  }
 }

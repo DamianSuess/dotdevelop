@@ -30,67 +30,67 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	[Flags]
-	public enum ReferenceUsageType {
-		Unknown    = 0,
-		Read       = 1,
-		Write      = 2,
-		[Obsolete("Please use Declaration")]
-		Declariton = 4,
-		Declaration = 4,
-		Keyword    = 8,
-		ReadWrite  = Read | Write
-	}
+  [Flags]
+  public enum ReferenceUsageType {
+    Unknown    = 0,
+    Read       = 1,
+    Write      = 2,
+    [Obsolete("Please use Declaration")]
+    Declariton = 4,
+    Declaration = 4,
+    Keyword    = 8,
+    ReadWrite  = Read | Write
+  }
 
-	public class MemberReference : SearchResult
-	{
-		public override FileProvider FileProvider {
-			get {
-				return new MonoDevelop.Ide.FindInFiles.FileProvider (FileName);
-			}
-		}
-		readonly string fileName;
-		public override string FileName {
-			get {
-				return fileName;
-			}
-		}
+  public class MemberReference : SearchResult
+  {
+    public override FileProvider FileProvider {
+      get {
+        return new MonoDevelop.Ide.FindInFiles.FileProvider (FileName);
+      }
+    }
+    readonly string fileName;
+    public override string FileName {
+      get {
+        return fileName;
+      }
+    }
 
-		public ReferenceUsageType ReferenceUsageType { get; set; }
-		public object EntityOrVariable { get; private set;}
-		
-		public MemberReference (object entity, string fileName, int offset, int length) : base (offset, length)
-		{
-			if (entity == null)
-				throw new System.ArgumentNullException ("entity");
-			if (fileName == null)
-				throw new ArgumentNullException ("fileName");
-			EntityOrVariable = entity;
-			this.fileName = fileName;
-		}
+    public ReferenceUsageType ReferenceUsageType { get; set; }
+    public object EntityOrVariable { get; private set;}
+    
+    public MemberReference (object entity, string fileName, int offset, int length) : base (offset, length)
+    {
+      if (entity == null)
+        throw new System.ArgumentNullException ("entity");
+      if (fileName == null)
+        throw new ArgumentNullException ("fileName");
+      EntityOrVariable = entity;
+      this.fileName = fileName;
+    }
 
-		public string GetName ()
-		{
-			if (EntityOrVariable is IEntity) {
-				return ((IEntity)EntityOrVariable).Name;
-			} 
-			if (EntityOrVariable is ITypeParameter) {
-				return ((ITypeParameter)EntityOrVariable).Name;
-			} 
-			if (EntityOrVariable is INamespace) {
-				return ((INamespace)EntityOrVariable).Name;
-			} 
-			return ((IVariable)EntityOrVariable).Name;
-		}
+    public string GetName ()
+    {
+      if (EntityOrVariable is IEntity) {
+        return ((IEntity)EntityOrVariable).Name;
+      } 
+      if (EntityOrVariable is ITypeParameter) {
+        return ((ITypeParameter)EntityOrVariable).Name;
+      } 
+      if (EntityOrVariable is INamespace) {
+        return ((INamespace)EntityOrVariable).Name;
+      } 
+      return ((IVariable)EntityOrVariable).Name;
+    }
 
-		public override Components.HslColor GetBackgroundMarkerColor (EditorTheme style)
-		{
-			var key = (ReferenceUsageType & ReferenceUsageType.Write) != 0 ||
-				(ReferenceUsageType & ReferenceUsageType.Declaration) != 0 ?
-				EditorThemeColors.ChangingUsagesRectangle : EditorThemeColors.UsagesRectangle;
+    public override Components.HslColor GetBackgroundMarkerColor (EditorTheme style)
+    {
+      var key = (ReferenceUsageType & ReferenceUsageType.Write) != 0 ||
+        (ReferenceUsageType & ReferenceUsageType.Declaration) != 0 ?
+        EditorThemeColors.ChangingUsagesRectangle : EditorThemeColors.UsagesRectangle;
 
-			return SyntaxHighlightingService.GetColor (style, key);
-		}
-	}
+      return SyntaxHighlightingService.GetColor (style, key);
+    }
+  }
 }
 

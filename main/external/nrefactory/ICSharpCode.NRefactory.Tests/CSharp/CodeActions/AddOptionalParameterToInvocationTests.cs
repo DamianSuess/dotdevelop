@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class AddOptionalParameterToInvocationTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimple ()
-		{
-			Test<AddOptionalParameterToInvocationAction> (@"
+  [TestFixture]
+  public class AddOptionalParameterToInvocationTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimple ()
+    {
+      Test<AddOptionalParameterToInvocationAction> (@"
 class TestClass
 {
 	public void Foo(string msg = ""Hello"") {}
@@ -50,12 +50,12 @@ class TestClass
 		Foo (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMultiple1 ()
-		{
-			Test<AddOptionalParameterToInvocationAction> (@"
+    [Test]
+    public void TestMultiple1 ()
+    {
+      Test<AddOptionalParameterToInvocationAction> (@"
 class TestClass
 {
 	public void Foo(string msg = ""Hello"", string msg2 = ""Bar"") {}
@@ -70,12 +70,12 @@ class TestClass
 		Foo (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExtensionMethod ()
-		{
-			Test<AddOptionalParameterToInvocationAction> (@"
+    [Test]
+    public void TestExtensionMethod ()
+    {
+      Test<AddOptionalParameterToInvocationAction> (@"
 static class Extensions
 {
 	public static void Foo(this string self, string msg = ""Hello"") {}
@@ -96,12 +96,12 @@ class TestClass
 		string.Foo (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMultiple2 ()
-		{
-			Test<AddOptionalParameterToInvocationAction> (@"
+    [Test]
+    public void TestMultiple2 ()
+    {
+      Test<AddOptionalParameterToInvocationAction> (@"
 class TestClass
 {
 	public void Foo(string msg = ""Hello"", string msg2 = ""Bar"") {}
@@ -116,12 +116,12 @@ class TestClass
 		Foo (msg2: ""Bar"");
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void TestMultiple3 ()
-		{
-			Test<AddOptionalParameterToInvocationAction> (@"
+    [Test]
+    public void TestMultiple3 ()
+    {
+      Test<AddOptionalParameterToInvocationAction> (@"
 class TestClass
 {
 	public void Foo(string msg = ""Hello"", string msg2 = ""Bar"") {}
@@ -136,12 +136,12 @@ class TestClass
 		Foo (""Hello"", ""Bar"");
 	}
 }", 2);
-		}
+    }
 
-		[Test]
-		public void TestNoMoreParameters ()
-		{
-			TestWrongContext<AddOptionalParameterToInvocationAction>(@"
+    [Test]
+    public void TestNoMoreParameters ()
+    {
+      TestWrongContext<AddOptionalParameterToInvocationAction>(@"
 class TestClass
 {
 	public void Foo(string msg = ""Hello"", string msg2 = ""Bar"") {}
@@ -150,12 +150,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestParams ()
-		{
-			TestWrongContext<AddOptionalParameterToInvocationAction>(@"
+    [Test]
+    public void TestParams ()
+    {
+      TestWrongContext<AddOptionalParameterToInvocationAction>(@"
 class TestClass
 {
 	public void Foo(params string[] p) {}
@@ -164,6 +164,6 @@ class TestClass
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }

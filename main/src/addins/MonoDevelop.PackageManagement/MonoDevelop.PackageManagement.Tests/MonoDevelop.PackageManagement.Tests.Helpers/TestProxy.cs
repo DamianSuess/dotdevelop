@@ -9,19 +9,19 @@ using System.Net;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	internal class TestProxy : IWebProxy
-	{
-		readonly Uri proxyAddress;
+  internal class TestProxy : IWebProxy
+  {
+    readonly Uri proxyAddress;
 
-		public TestProxy (Uri proxyAddress)
-		{
-			this.proxyAddress = proxyAddress;
-		}
+    public TestProxy (Uri proxyAddress)
+    {
+      this.proxyAddress = proxyAddress;
+    }
 
-		public ICredentials Credentials { get; set; }
+    public ICredentials Credentials { get; set; }
 
-		public Uri GetProxy (Uri destination) => proxyAddress;
+    public Uri GetProxy (Uri destination) => proxyAddress;
 
-		public bool IsBypassed (Uri host) => false;
-	}
+    public bool IsBypassed (Uri host) => false;
+  }
 }

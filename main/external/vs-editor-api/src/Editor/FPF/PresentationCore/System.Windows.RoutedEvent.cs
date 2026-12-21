@@ -1,6 +1,6 @@
 namespace System.Windows
 {
-	public  class RoutedEvent  : System.Object
-	{
-	}
+  public  class RoutedEvent  : System.Object
+  {
+  }
 }

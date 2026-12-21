@@ -36,61 +36,61 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Debugger
 {
-	public static class Extensions
-	{
-		public static bool CanDebug (this ProjectOperations opers, IBuildTarget entry)
-		{
-			ExecutionContext context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
-			return opers.CanExecute (entry, context);
-		}
+  public static class Extensions
+  {
+    public static bool CanDebug (this ProjectOperations opers, IBuildTarget entry)
+    {
+      ExecutionContext context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
+      return opers.CanExecute (entry, context);
+    }
 
-		public static AsyncOperation Debug (this ProjectOperations opers, IBuildTarget entry, bool buildBeforeExecuting = true)
-		{
-			ExecutionContext context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
+    public static AsyncOperation Debug (this ProjectOperations opers, IBuildTarget entry, bool buildBeforeExecuting = true)
+    {
+      ExecutionContext context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
 
-			return opers.Execute (entry, context, buildBeforeExecuting);
-		}
+      return opers.Execute (entry, context, buildBeforeExecuting);
+    }
 
-		public static bool CanDebugFile (this ProjectOperations opers, string file)
-		{
-			var context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
-			return opers.CanExecuteFile (file, context);
-		}
+    public static bool CanDebugFile (this ProjectOperations opers, string file)
+    {
+      var context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
+      return opers.CanExecuteFile (file, context);
+    }
 
-		public static AsyncOperation DebugFile (this ProjectOperations opers, string file)
-		{
-			var context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
-			return opers.ExecuteFile (file, context);
-		}
+    public static AsyncOperation DebugFile (this ProjectOperations opers, string file)
+    {
+      var context = new ExecutionContext (DebuggingService.GetExecutionHandler (), IdeApp.Workbench.ProgressMonitors.ConsoleFactory, IdeApp.Workspace.ActiveExecutionTarget);
+      return opers.ExecuteFile (file, context);
+    }
 
-		public static AsyncOperation DebugApplication (this ProjectOperations opers, string executableFile, string args, string workingDir, IDictionary<string,string> envVars)
-		{
-			if (!IdeApp.Workbench.Visible) {
-				IdeApp.Workbench.Present ();
-			}
+    public static AsyncOperation DebugApplication (this ProjectOperations opers, string executableFile, string args, string workingDir, IDictionary<string,string> envVars)
+    {
+      if (!IdeApp.Workbench.Visible) {
+        IdeApp.Workbench.Present ();
+      }
 
-			var monitor = IdeApp.Workbench.ProgressMonitors.GetRunProgressMonitor (System.IO.Path.GetFileName (executableFile));
+      var monitor = IdeApp.Workbench.ProgressMonitors.GetRunProgressMonitor (System.IO.Path.GetFileName (executableFile));
 
-			var oper = DebuggingService.Run (executableFile, args, workingDir, envVars, monitor.Console);
-			opers.AddRunOperation (oper);
+      var oper = DebuggingService.Run (executableFile, args, workingDir, envVars, monitor.Console);
+      opers.AddRunOperation (oper);
 
-			oper.Task.ContinueWith (t => {
-				monitor.Dispose ();
-			});
+      oper.Task.ContinueWith (t => {
+        monitor.Dispose ();
+      });
 
-			return oper;
-		}
+      return oper;
+    }
 
-		public static AsyncOperation AttachToProcess (this ProjectOperations opers, DebuggerEngine debugger, ProcessInfo proc)
-		{
-			if (!IdeApp.Workbench.Visible) {
-				IdeApp.Workbench.Present ();
-			}
+    public static AsyncOperation AttachToProcess (this ProjectOperations opers, DebuggerEngine debugger, ProcessInfo proc)
+    {
+      if (!IdeApp.Workbench.Visible) {
+        IdeApp.Workbench.Present ();
+      }
 
-			var oper = DebuggingService.AttachToProcess (debugger, proc);
+      var oper = DebuggingService.AttachToProcess (debugger, proc);
 
-			opers.AddRunOperation (oper);
-			return opers.CurrentRunOperation;
-		}
-	}
+      opers.AddRunOperation (oper);
+      return opers.CurrentRunOperation;
+    }
+  }
 }

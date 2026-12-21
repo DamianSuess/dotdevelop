@@ -33,40 +33,40 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[ExportWorkspaceServiceFactory (typeof (IErrorReportingService), ServiceLayer.Host), Shared]
-	sealed class MonoDevelopErrorReportingServiceFactory : IWorkspaceServiceFactory
-	{
-		public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
-		{
-			return new MonoDevelopErrorReportingService (workspaceServices.GetRequiredService<IInfoBarService> ());
-		}
+  [ExportWorkspaceServiceFactory (typeof (IErrorReportingService), ServiceLayer.Host), Shared]
+  sealed class MonoDevelopErrorReportingServiceFactory : IWorkspaceServiceFactory
+  {
+    public IWorkspaceService CreateService (HostWorkspaceServices workspaceServices)
+    {
+      return new MonoDevelopErrorReportingService (workspaceServices.GetRequiredService<IInfoBarService> ());
+    }
 
-		sealed class MonoDevelopErrorReportingService : IErrorReportingService
-		{
-			readonly IInfoBarService _infoBarService;
+    sealed class MonoDevelopErrorReportingService : IErrorReportingService
+    {
+      readonly IInfoBarService _infoBarService;
 
-			public MonoDevelopErrorReportingService (IInfoBarService infoBarService)
-			{
-				_infoBarService = infoBarService;
-			}
+      public MonoDevelopErrorReportingService (IInfoBarService infoBarService)
+      {
+        _infoBarService = infoBarService;
+      }
 
-			public void ShowErrorInfoInActiveView (string message, params InfoBarUI [] items) =>
-				_infoBarService.ShowInfoBarInActiveView (message, items);
+      public void ShowErrorInfoInActiveView (string message, params InfoBarUI [] items) =>
+        _infoBarService.ShowInfoBarInActiveView (message, items);
 
-			public void ShowGlobalErrorInfo (string message, params InfoBarUI [] items) =>
-				_infoBarService.ShowInfoBarInGlobalView (message, items);
+      public void ShowGlobalErrorInfo (string message, params InfoBarUI [] items) =>
+        _infoBarService.ShowInfoBarInGlobalView (message, items);
 
-			// These are usually analyzers which would crash the process.
-			public void ShowDetailedErrorInfo (Exception exception)
-			{
-				LoggingService.LogError("Roslyn reported an exception to the user", exception);
-				
-				var logFile = (string)typeof (LoggingService).InvokeMember ("logFile", BindingFlags.GetField | BindingFlags.Static | BindingFlags.NonPublic, null, null, null);
+      // These are usually analyzers which would crash the process.
+      public void ShowDetailedErrorInfo (Exception exception)
+      {
+        LoggingService.LogError("Roslyn reported an exception to the user", exception);
+        
+        var logFile = (string)typeof (LoggingService).InvokeMember ("logFile", BindingFlags.GetField | BindingFlags.Static | BindingFlags.NonPublic, null, null, null);
 
-				// If the output is redirected, open the log file, otherwise do not do anything.
-				if (logFile != null)
-					IdeServices.DesktopService.OpenFile (logFile);
-			}
-		}
-	}
+        // If the output is redirected, open the log file, otherwise do not do anything.
+        if (logFile != null)
+          IdeServices.DesktopService.OpenFile (logFile);
+      }
+    }
+  }
 }

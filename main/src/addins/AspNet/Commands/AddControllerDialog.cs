@@ -33,120 +33,120 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.Commands
 {
-	class AddControllerDialog : Dialog
-	{
-		IList<string> loadedTemplateList;
-		System.CodeDom.Compiler.CodeDomProvider provider;
+  class AddControllerDialog : Dialog
+  {
+    IList<string> loadedTemplateList;
+    System.CodeDom.Compiler.CodeDomProvider provider;
 
-		Button buttonCancel;
-		Button buttonOk;
-		Entry nameEntry;
-		ComboBox templateCombo;
+    Button buttonCancel;
+    Button buttonOk;
+    Entry nameEntry;
+    ComboBox templateCombo;
 
-		public string ControllerName {
-			get	{
-				return nameEntry.Text;
-			}
-			set {
-				nameEntry.Text = value ?? "";
-			}
-		}
+    public string ControllerName {
+      get  {
+        return nameEntry.Text;
+      }
+      set {
+        nameEntry.Text = value ?? "";
+      }
+    }
 
-		public string TemplateFile {
-			get	{
-				return loadedTemplateList[templateCombo.Active];
-			}
-		}
+    public string TemplateFile {
+      get  {
+        return loadedTemplateList[templateCombo.Active];
+      }
+    }
 
-		public AddControllerDialog (DotNetProject project)
-		{
-			Build ();
+    public AddControllerDialog (DotNetProject project)
+    {
+      Build ();
 
-			var ext = project.GetService<AspNetAppProjectFlavor> ();
-			provider = project.LanguageBinding.GetCodeDomProvider ();
+      var ext = project.GetService<AspNetAppProjectFlavor> ();
+      provider = project.LanguageBinding.GetCodeDomProvider ();
 
-			loadedTemplateList = ext.GetCodeTemplates ("AddController");
-			bool foundEmptyTemplate = false;
-			int templateIndex = 0;
-			foreach (string file in loadedTemplateList) {
-				string name = System.IO.Path.GetFileNameWithoutExtension (file);
-				//templateCombo.AppendText (name);
-				if (!foundEmptyTemplate) {
-					if (name == "Empty") {
-						templateCombo.Active = templateIndex;
-						foundEmptyTemplate = true;
-					} else
-						templateIndex++;
-				}
-			}
-			if (!foundEmptyTemplate)
-				throw new Exception ("The Empty.tt template is missing.");
+      loadedTemplateList = ext.GetCodeTemplates ("AddController");
+      bool foundEmptyTemplate = false;
+      int templateIndex = 0;
+      foreach (string file in loadedTemplateList) {
+        string name = System.IO.Path.GetFileNameWithoutExtension (file);
+        //templateCombo.AppendText (name);
+        if (!foundEmptyTemplate) {
+          if (name == "Empty") {
+            templateCombo.Active = templateIndex;
+            foundEmptyTemplate = true;
+          } else
+            templateIndex++;
+        }
+      }
+      if (!foundEmptyTemplate)
+        throw new Exception ("The Empty.tt template is missing.");
 
-			nameEntry.Text = "Controller";
-			nameEntry.Position = 0;
+      nameEntry.Text = "Controller";
+      nameEntry.Position = 0;
 
-			Validate ();
-		}
+      Validate ();
+    }
 
-		void Build ()
-		{
-			DefaultWidth = 400;
-			DefaultHeight = 150;
-			BorderWidth = 6;
-			Resizable = false;
+    void Build ()
+    {
+      DefaultWidth = 400;
+      DefaultHeight = 150;
+      BorderWidth = 6;
+      Resizable = false;
 
-			buttonCancel = new Button (Stock.Cancel);
-			AddActionWidget (buttonCancel, ResponseType.Cancel);
-			buttonOk = new Button (Stock.Ok);
-			AddActionWidget (buttonOk, ResponseType.Ok);
+      buttonCancel = new Button (Stock.Cancel);
+      AddActionWidget (buttonCancel, ResponseType.Cancel);
+      buttonOk = new Button (Stock.Ok);
+      AddActionWidget (buttonOk, ResponseType.Ok);
 
-			nameEntry = new Entry ();
-			//templateCombo = ComboBox.NewText ();
+      nameEntry = new Entry ();
+      //templateCombo = ComboBox.NewText ();
 
-			var nameLabel = new Label {
-				TextWithMnemonic = GettextCatalog.GetString ("_Name:"),
-				Xalign = 0,
-				MnemonicWidget = nameEntry
-			};
-			var templateLabel = new Label {
-				TextWithMnemonic = GettextCatalog.GetString ("_Template:"),
-				Xalign = 0,
-				MnemonicWidget = templateCombo
-			};
+      var nameLabel = new Label {
+        TextWithMnemonic = GettextCatalog.GetString ("_Name:"),
+        Xalign = 0,
+        MnemonicWidget = nameEntry
+      };
+      var templateLabel = new Label {
+        TextWithMnemonic = GettextCatalog.GetString ("_Template:"),
+        Xalign = 0,
+        MnemonicWidget = templateCombo
+      };
 
-			var table = new Table (2, 2, false) {
-				RowSpacing = 6,
-				ColumnSpacing = 6
-			};
+      var table = new Table (2, 2, false) {
+        RowSpacing = 6,
+        ColumnSpacing = 6
+      };
 
-			table.Attach (nameLabel, 0, 1, 0, 1, AttachOptions.Fill, 0, 0, 0);
-			table.Attach (nameEntry, 1, 2, 0, 1, AttachOptions.Fill | AttachOptions.Expand, 0, 0, 0);
-			table.Attach (templateLabel, 0, 1, 1, 2, AttachOptions.Fill, 0, 0, 0);
-			table.Attach (templateCombo, 1, 2, 1, 2, AttachOptions.Fill | AttachOptions.Expand, 0, 0, 0);
-			//VBox.PackStart (table);
+      table.Attach (nameLabel, 0, 1, 0, 1, AttachOptions.Fill, 0, 0, 0);
+      table.Attach (nameEntry, 1, 2, 0, 1, AttachOptions.Fill | AttachOptions.Expand, 0, 0, 0);
+      table.Attach (templateLabel, 0, 1, 1, 2, AttachOptions.Fill, 0, 0, 0);
+      table.Attach (templateCombo, 1, 2, 1, 2, AttachOptions.Fill | AttachOptions.Expand, 0, 0, 0);
+      //VBox.PackStart (table);
 
-			Child.ShowAll ();
-		}
+      Child.ShowAll ();
+    }
 
-		protected virtual void Validate (object sender, EventArgs e)
-		{
-			Validate ();
-		}
+    protected virtual void Validate (object sender, EventArgs e)
+    {
+      Validate ();
+    }
 
-		void Validate ()
-		{
-			buttonOk.Sensitive = IsValidName (ControllerName);
-		}
+    void Validate ()
+    {
+      buttonOk.Sensitive = IsValidName (ControllerName);
+    }
 
-		bool IsValidName (string name)
-		{
-			return !String.IsNullOrEmpty (name) && provider.IsValidIdentifier (name);
-		}
+    bool IsValidName (string name)
+    {
+      return !String.IsNullOrEmpty (name) && provider.IsValidIdentifier (name);
+    }
 
-		public bool IsValid()
-		{
-			return IsValidName (ControllerName);
-		}
-	}
+    public bool IsValid()
+    {
+      return IsValidName (ControllerName);
+    }
+  }
 }
 

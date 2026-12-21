@@ -29,48 +29,48 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects
 {
-	public class OperationContext
-	{
-		Dictionary<object, object> customData;
+  public class OperationContext
+  {
+    Dictionary<object, object> customData;
 
-		public OperationContext ()
-		{
-		}
+    public OperationContext ()
+    {
+    }
 
-		public OperationContext (OperationContext other): this ()
-		{
-			if (other != null)
-				CopyFrom (other);
-		}
+    public OperationContext (OperationContext other): this ()
+    {
+      if (other != null)
+        CopyFrom (other);
+    }
 
-		public Dictionary<object, object> SessionData {
-			get {
-				if (customData == null)
-					customData = new Dictionary<object, object> ();
-				return customData;
-			}
-		}
+    public Dictionary<object, object> SessionData {
+      get {
+        if (customData == null)
+          customData = new Dictionary<object, object> ();
+        return customData;
+      }
+    }
 
-		public virtual void CopyFrom (OperationContext other)
-		{
-			if (other.customData != null)
-				customData = new Dictionary<object, object> (other.customData);
-			else
-				customData = null;
-			ExecutionTarget = other.ExecutionTarget;
-			BatchOperationStarted = other.BatchOperationStarted;
-		}
+    public virtual void CopyFrom (OperationContext other)
+    {
+      if (other.customData != null)
+        customData = new Dictionary<object, object> (other.customData);
+      else
+        customData = null;
+      ExecutionTarget = other.ExecutionTarget;
+      BatchOperationStarted = other.BatchOperationStarted;
+    }
 
-		/// <summary>
-		/// Execution target for which the operation is being executed
-		/// </summary>
-		public ExecutionTarget ExecutionTarget { get; set; }
+    /// <summary>
+    /// Execution target for which the operation is being executed
+    /// </summary>
+    public ExecutionTarget ExecutionTarget { get; set; }
 
-		/// <summary>
-		/// Indicates that a build session has started
-		/// </summary>
-		/// <value><c>true</c> if batch operation started; otherwise, <c>false</c>.</value>
-		internal bool BatchOperationStarted { get; set; }
-	}
+    /// <summary>
+    /// Indicates that a build session has started
+    /// </summary>
+    /// <value><c>true</c> if batch operation started; otherwise, <c>false</c>.</value>
+    internal bool BatchOperationStarted { get; set; }
+  }
 }
 

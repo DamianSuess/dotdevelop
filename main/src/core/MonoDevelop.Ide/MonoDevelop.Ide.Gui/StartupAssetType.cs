@@ -28,32 +28,32 @@ using MonoDevelop.Ide.Extensions;
 
 namespace MonoDevelop.Ide.Gui
 {
-	/// <summary>
-	/// Indicates whether a document or solution was opened on starting the IDE.
-	/// </summary>
-	class StartupAssetType
-	{
-		public static StartupAssetType None = new StartupAssetType (0, nameof (None));
-		public static StartupAssetType Document = new StartupAssetType (1, nameof (Document));
-		public static StartupAssetType Solution = new StartupAssetType (2, nameof (Solution));
+  /// <summary>
+  /// Indicates whether a document or solution was opened on starting the IDE.
+  /// </summary>
+  class StartupAssetType
+  {
+    public static StartupAssetType None = new StartupAssetType (0, nameof (None));
+    public static StartupAssetType Document = new StartupAssetType (1, nameof (Document));
+    public static StartupAssetType Solution = new StartupAssetType (2, nameof (Solution));
 
-		StartupAssetType (int id, string name)
-		{
-			Id = id;
-			Name = name;
-		}
+    StartupAssetType (int id, string name)
+    {
+      Id = id;
+      Name = name;
+    }
 
-		public int Id { get; private set; }
-		public string Name { get; private set; }
+    public int Id { get; private set; }
+    public string Name { get; private set; }
 
-		public static StartupAssetType FromStartupInfo (StartupInfo startupInfo)
-		{
-			if (startupInfo.OpenedRecentProject || startupInfo.HasSolutionFile) {
-				return Solution;
-			} else if (startupInfo.OpenedFiles) {
-				return Document;
-			}
-			return None;
-		}
-	}
+    public static StartupAssetType FromStartupInfo (StartupInfo startupInfo)
+    {
+      if (startupInfo.OpenedRecentProject || startupInfo.HasSolutionFile) {
+        return Solution;
+      } else if (startupInfo.OpenedFiles) {
+        return Document;
+      }
+      return None;
+    }
+  }
 }

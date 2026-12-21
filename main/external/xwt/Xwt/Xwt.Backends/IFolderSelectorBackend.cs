@@ -26,41 +26,41 @@
 using System;
 namespace Xwt.Backends
 {
-	public interface IFolderSelectorBackend: IWidgetBackend
-	{
-		/// <summary>
-		/// Gets or sets the current folder.
-		/// </summary>
-		/// <value>The current folder.</value>
-		string CurrentFolder { get; set; }
+  public interface IFolderSelectorBackend: IWidgetBackend
+  {
+    /// <summary>
+    /// Gets or sets the current folder.
+    /// </summary>
+    /// <value>The current folder.</value>
+    string CurrentFolder { get; set; }
 
-		/// <summary>
-		/// Gets or sets the path to the folder
-		/// </summary>
-		/// <value>The name of the folder.</value>
-		string Folder { get; set; }
+    /// <summary>
+    /// Gets or sets the path to the folder
+    /// </summary>
+    /// <value>The name of the folder.</value>
+    string Folder { get; set; }
 
-		/// <summary>
-		/// Gets or sets the title of the folder selection dialog
-		/// </summary>
-		/// <value>The title.</value>
-		string Title { get; set; }
+    /// <summary>
+    /// Gets or sets the title of the folder selection dialog
+    /// </summary>
+    /// <value>The title.</value>
+    string Title { get; set; }
 
-		/// <summary>
-		/// Gets or sets a value indicating whether the user can create folders when using the folder selection dialog
-		/// </summary>
-		bool CanCreateFolders { get; set; }
+    /// <summary>
+    /// Gets or sets a value indicating whether the user can create folders when using the folder selection dialog
+    /// </summary>
+    bool CanCreateFolders { get; set; }
 
-	}
+  }
 
-	public interface IFolderSelectorEventSink : IWidgetEventSink
-	{
-		void OnFolderChanged ();
-	}
+  public interface IFolderSelectorEventSink : IWidgetEventSink
+  {
+    void OnFolderChanged ();
+  }
 
-	public enum FolderSelectorEvent
-	{
-		FolderChanged
-	}
+  public enum FolderSelectorEvent
+  {
+    FolderChanged
+  }
 }
 

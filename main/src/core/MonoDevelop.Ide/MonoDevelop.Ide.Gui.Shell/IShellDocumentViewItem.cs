@@ -31,14 +31,14 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	internal interface IShellDocumentViewItem
-	{
-		DocumentView Item { get; set; }
-		void SetTitle (string label, Xwt.Drawing.Image icon, string accessibilityDescription);
-		void SetDelegatedCommandTarget (object target);
-		void Dispose ();
-		void GrabViewFocus ();
-		event EventHandler GotFocus;
-		event EventHandler LostFocus;
-	}
+  internal interface IShellDocumentViewItem
+  {
+    DocumentView Item { get; set; }
+    void SetTitle (string label, Xwt.Drawing.Image icon, string accessibilityDescription);
+    void SetDelegatedCommandTarget (object target);
+    void Dispose ();
+    void GrabViewFocus ();
+    event EventHandler GotFocus;
+    event EventHandler LostFocus;
+  }
 }

@@ -29,22 +29,22 @@ using Xwt.Backends;
 
 namespace Xwt.Drawing
 {
-	public sealed class LinearGradient: Gradient
-	{
-		double xStart, yStart, xEnd, yEnd;
+  public sealed class LinearGradient: Gradient
+  {
+    double xStart, yStart, xEnd, yEnd;
 
-		public LinearGradient (double xStart, double yStart, double xEnd, double yEnd)
-		{
-			this.xStart = xStart;
-			this.xEnd = xEnd;
-			this.yStart = yStart;
-			this.yEnd = yEnd;
-		}
+    public LinearGradient (double xStart, double yStart, double xEnd, double yEnd)
+    {
+      this.xStart = xStart;
+      this.xEnd = xEnd;
+      this.yStart = yStart;
+      this.yEnd = yEnd;
+    }
 
-		protected override object CreateGradientBackend (GradientBackendHandler handler)
-		{
-			return handler.CreateLinear (xStart, yStart, xEnd, yEnd);
-		}
-	}
+    protected override object CreateGradientBackend (GradientBackendHandler handler)
+    {
+      return handler.CreateLinear (xStart, yStart, xEnd, yEnd);
+    }
+  }
 }
 

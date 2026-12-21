@@ -34,190 +34,190 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Debugger.Visualizer
 {
-	public class CStringVisualizer : ValueVisualizer
-	{
-		const int CHUNK_SIZE = 1024;
+  public class CStringVisualizer : ValueVisualizer
+  {
+    const int CHUNK_SIZE = 1024;
 
-		RawValueArray rawArray;
-		TextView textView;
-		uint idle_id;
-		int length;
-		int offset;
+    RawValueArray rawArray;
+    TextView textView;
+    uint idle_id;
+    int length;
+    int offset;
 
-		public CStringVisualizer ()
-		{
-		}
+    public CStringVisualizer ()
+    {
+    }
 
-		public override string Name {
-			get { return GettextCatalog.GetString ("C String"); }
-		}
+    public override string Name {
+      get { return GettextCatalog.GetString ("C String"); }
+    }
 
-		public override bool CanVisualize (ObjectValue val)
-		{
-			switch (val.TypeName) {
-			case "System.IO.MemoryStream":
-			case "Foundation.NSData":
-			case "sbyte[]":
-			case "byte[]":
-				return true;
-			default:
-				return false;
-			}
-		}
+    public override bool CanVisualize (ObjectValue val)
+    {
+      switch (val.TypeName) {
+      case "System.IO.MemoryStream":
+      case "Foundation.NSData":
+      case "sbyte[]":
+      case "byte[]":
+        return true;
+      default:
+        return false;
+      }
+    }
 
-		static void AppendByte (StringBuilder text, byte c)
-		{
-			switch (c) {
-			case 0x00: text.Append ("\\0"); break;
-			case 0x07: text.Append ("\\a"); break;
-			case 0x08: text.Append ("\\b"); break;
-			case 0x09: text.Append ("\\t"); break;
-			case 0x0A: text.Append ("\\n"); break;
-			case 0x0B: text.Append ("\\v"); break;
-			case 0x0D: text.Append ("\\r"); break;
-			default:
-				if (c < 020 || c > 0x7e) {
-					text.AppendFormat ("\\x{0:x2}", c);
-				} else {
-					text.Append ((char) c);
-				}
-				break;
-			}
-		}
+    static void AppendByte (StringBuilder text, byte c)
+    {
+      switch (c) {
+      case 0x00: text.Append ("\\0"); break;
+      case 0x07: text.Append ("\\a"); break;
+      case 0x08: text.Append ("\\b"); break;
+      case 0x09: text.Append ("\\t"); break;
+      case 0x0A: text.Append ("\\n"); break;
+      case 0x0B: text.Append ("\\v"); break;
+      case 0x0D: text.Append ("\\r"); break;
+      default:
+        if (c < 020 || c > 0x7e) {
+          text.AppendFormat ("\\x{0:x2}", c);
+        } else {
+          text.Append ((char) c);
+        }
+        break;
+      }
+    }
 
-		static string ByteArrayToCString (byte[] buf)
-		{
-			var text = new StringBuilder ();
+    static string ByteArrayToCString (byte[] buf)
+    {
+      var text = new StringBuilder ();
 
-			for (int i = 0; i < buf.Length; i++)
-				AppendByte (text, buf[i]);
+      for (int i = 0; i < buf.Length; i++)
+        AppendByte (text, buf[i]);
 
-			return text.ToString ();
-		}
+      return text.ToString ();
+    }
 
-		static string SByteArrayToCString (sbyte[] buf)
-		{
-			var text = new StringBuilder ();
+    static string SByteArrayToCString (sbyte[] buf)
+    {
+      var text = new StringBuilder ();
 
-			for (int i = 0; i < buf.Length; i++)
-				AppendByte (text, (byte) buf[i]);
+      for (int i = 0; i < buf.Length; i++)
+        AppendByte (text, (byte) buf[i]);
 
-			return text.ToString ();
-		}
+      return text.ToString ();
+    }
 
-		bool GetNextSByteArrayChunk ()
-		{
-			int amount = Math.Min (length - offset, CHUNK_SIZE);
-			var chunk = rawArray.GetValues (offset, amount) as sbyte[];
-			var text = SByteArrayToCString (chunk);
-			var iter = textView.Buffer.EndIter;
+    bool GetNextSByteArrayChunk ()
+    {
+      int amount = Math.Min (length - offset, CHUNK_SIZE);
+      var chunk = rawArray.GetValues (offset, amount) as sbyte[];
+      var text = SByteArrayToCString (chunk);
+      var iter = textView.Buffer.EndIter;
 
-			textView.Buffer.Insert (ref iter, text);
-			offset += amount;
+      textView.Buffer.Insert (ref iter, text);
+      offset += amount;
 
-			if (offset < length)
-				return true;
+      if (offset < length)
+        return true;
 
-			idle_id = 0;
+      idle_id = 0;
 
-			// Remove this idle callback
-			return false;
-		}
+      // Remove this idle callback
+      return false;
+    }
 
-		bool GetNextByteArrayChunk ()
-		{
-			int amount = Math.Min (length - offset, CHUNK_SIZE);
-			var chunk = rawArray.GetValues (offset, amount) as byte[];
-			var text = ByteArrayToCString (chunk);
-			var iter = textView.Buffer.EndIter;
+    bool GetNextByteArrayChunk ()
+    {
+      int amount = Math.Min (length - offset, CHUNK_SIZE);
+      var chunk = rawArray.GetValues (offset, amount) as byte[];
+      var text = ByteArrayToCString (chunk);
+      var iter = textView.Buffer.EndIter;
 
-			textView.Buffer.Insert (ref iter, text);
-			offset += amount;
+      textView.Buffer.Insert (ref iter, text);
+      offset += amount;
 
-			if (offset < length)
-				return true;
+      if (offset < length)
+        return true;
 
-			idle_id = 0;
+      idle_id = 0;
 
-			// Remove this idle callback
-			return false;
-		}
+      // Remove this idle callback
+      return false;
+    }
 
-		void PopulateTextView (ObjectValue value)
-		{
-			var session = DebuggingService.DebuggerSession;
-			var ops = session.EvaluationOptions.Clone ();
-			ops.AllowTargetInvoke = true;
+    void PopulateTextView (ObjectValue value)
+    {
+      var session = DebuggingService.DebuggerSession;
+      var ops = session.EvaluationOptions.Clone ();
+      ops.AllowTargetInvoke = true;
 
-			switch (value.TypeName) {
-			case "MonoTouch.Foundation.NSData":
-			case "MonoMac.Foundation.NSData":
-			case "System.IO.MemoryStream":
-			case "Foundation.NSData":
-				var stream = value.GetRawValue (ops) as RawValue;
-				rawArray = stream.CallMethod ("ToArray") as RawValueArray;
-				break;
-			default:
-				rawArray = value.GetRawValue (ops) as RawValueArray;
-				break;
-			}
+      switch (value.TypeName) {
+      case "MonoTouch.Foundation.NSData":
+      case "MonoMac.Foundation.NSData":
+      case "System.IO.MemoryStream":
+      case "Foundation.NSData":
+        var stream = value.GetRawValue (ops) as RawValue;
+        rawArray = stream.CallMethod ("ToArray") as RawValueArray;
+        break;
+      default:
+        rawArray = value.GetRawValue (ops) as RawValueArray;
+        break;
+      }
 
-			length = rawArray.Length;
-			offset = 0;
+      length = rawArray.Length;
+      offset = 0;
 
-			if (length > 0) {
-				switch (value.TypeName) {
-				case "sbyte[]":
-					idle_id = GLib.Idle.Add (GetNextSByteArrayChunk);
-					break;
-				case "MonoTouch.Foundation.NSData":
-				case "MonoMac.Foundation.NSData":
-				case "System.IO.MemoryStream":
-				case "Foundation.NSData":
-				case "byte[]":
-					idle_id = GLib.Idle.Add (GetNextByteArrayChunk);
-					break;
-				default:
-					return;
-				}
+      if (length > 0) {
+        switch (value.TypeName) {
+        case "sbyte[]":
+          idle_id = GLib.Idle.Add (GetNextSByteArrayChunk);
+          break;
+        case "MonoTouch.Foundation.NSData":
+        case "MonoMac.Foundation.NSData":
+        case "System.IO.MemoryStream":
+        case "Foundation.NSData":
+        case "byte[]":
+          idle_id = GLib.Idle.Add (GetNextByteArrayChunk);
+          break;
+        default:
+          return;
+        }
 
-				textView.Destroyed += delegate {
-					if (idle_id != 0) {
-						GLib.Source.Remove (idle_id);
-						idle_id = 0;
-					}
-				};
-			}
-		}
+        textView.Destroyed += delegate {
+          if (idle_id != 0) {
+            GLib.Source.Remove (idle_id);
+            idle_id = 0;
+          }
+        };
+      }
+    }
 
-		public override Widget GetVisualizerWidget (ObjectValue val)
-		{
-			textView = new TextView { WrapMode = WrapMode.Char };
+    public override Widget GetVisualizerWidget (ObjectValue val)
+    {
+      textView = new TextView { WrapMode = WrapMode.Char };
 
-			var scrolled = new ScrolledWindow () {
-				HscrollbarPolicy = PolicyType.Automatic,
-				VscrollbarPolicy = PolicyType.Automatic,
-				ShadowType = ShadowType.In
-			};
-			scrolled.Add (textView);
+      var scrolled = new ScrolledWindow () {
+        HscrollbarPolicy = PolicyType.Automatic,
+        VscrollbarPolicy = PolicyType.Automatic,
+        ShadowType = ShadowType.In
+      };
+      scrolled.Add (textView);
 
-			var check = new CheckButton (GettextCatalog.GetString ("Wrap text"));
-			check.Active = true;
-			check.Toggled += delegate {
-				if (check.Active)
-					textView.WrapMode = WrapMode.WordChar;
-				else
-					textView.WrapMode = WrapMode.None;
-			};
+      var check = new CheckButton (GettextCatalog.GetString ("Wrap text"));
+      check.Active = true;
+      check.Toggled += delegate {
+        if (check.Active)
+          textView.WrapMode = WrapMode.WordChar;
+        else
+          textView.WrapMode = WrapMode.None;
+      };
 
-			var box = new VBox (false, 6);
-			box.PackStart (scrolled, true, true, 0);
-			box.PackStart (check, false, false, 0);
-			box.ShowAll ();
+      var box = new VBox (false, 6);
+      box.PackStart (scrolled, true, true, 0);
+      box.PackStart (check, false, false, 0);
+      box.ShowAll ();
 
-			PopulateTextView (val);
+      PopulateTextView (val);
 
-			return box;
-		}
-	}
+      return box;
+    }
+  }
 }

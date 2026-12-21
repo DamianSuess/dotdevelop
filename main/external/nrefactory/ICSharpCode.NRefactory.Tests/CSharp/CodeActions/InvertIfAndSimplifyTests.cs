@@ -3,14 +3,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	class InvertIfAndSimplifyTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test()
-		{
-			Test<InvertIfAndSimplify>(
-				@"class TestClass
+  [TestFixture]
+  class InvertIfAndSimplifyTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test()
+    {
+      Test<InvertIfAndSimplify>(
+        @"class TestClass
 {
 	void Test ()
 	{
@@ -24,7 +24,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
         }
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	void Test ()
 	{
@@ -34,14 +34,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Case2 ();
 	}
 }"
-				);
-		}
+        );
+    }
 
-		[Test]
-		public void TestNonVoidMoreComplexMethod()
-		{
-			Test<InvertIfAndSimplify>(
-				@"class TestClass
+    [Test]
+    public void TestNonVoidMoreComplexMethod()
+    {
+      Test<InvertIfAndSimplify>(
+        @"class TestClass
 {
 	int Test ()
 	{
@@ -55,7 +55,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	int Test ()
 	{
@@ -66,15 +66,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Case1 ();
 	}
 }"
-				);
+        );
 
-		}
+    }
 
-		[Test]
-		public void TestComplexMethod()
-		{
-			Test<InvertIfAndSimplify>(
-				@"class TestClass
+    [Test]
+    public void TestComplexMethod()
+    {
+      Test<InvertIfAndSimplify>(
+        @"class TestClass
 {
 	int Test ()
 	{
@@ -86,7 +86,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
         return 0;
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	int Test ()
 	{
@@ -96,14 +96,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		return 0;
 	}
 }"
-				);
-		}
+        );
+    }
 
-		[Test]
-		public void TestComment()
-		{
-			Test<InvertIfAndSimplify>(
-				@"class TestClass
+    [Test]
+    public void TestComment()
+    {
+      Test<InvertIfAndSimplify>(
+        @"class TestClass
 {
 	int Test ()
 	{
@@ -117,7 +117,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }",
-				@"class TestClass
+        @"class TestClass
 {
 	int Test ()
 	{
@@ -128,8 +128,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Case1 ();
 	}
 }"
-				);
+        );
 
-		}
-	}
+    }
+  }
 }

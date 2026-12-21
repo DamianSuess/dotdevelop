@@ -30,8 +30,8 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Core.AddIns
 {
-	public interface ITargetRuntimeFactory
-	{
-		IEnumerable<TargetRuntime> CreateRuntimes ();
-	}
+  public interface ITargetRuntimeFactory
+  {
+    IEnumerable<TargetRuntime> CreateRuntimes ();
+  }
 }

@@ -35,17 +35,17 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.Ide.Codons
 {
-	internal class CombineOpenCondition : ConditionType
-	{
-		public CombineOpenCondition ()
-		{
-			IdeApp.Workspace.FirstWorkspaceItemOpened += delegate { NotifyChanged(); };
-			IdeApp.Workspace.LastWorkspaceItemClosed += delegate { NotifyChanged(); };
-		}
-		
-		public override bool Evaluate (NodeElement condition)
-		{
-			return IdeApp.Workspace.IsOpen;
-		}
-	}
+  internal class CombineOpenCondition : ConditionType
+  {
+    public CombineOpenCondition ()
+    {
+      IdeApp.Workspace.FirstWorkspaceItemOpened += delegate { NotifyChanged(); };
+      IdeApp.Workspace.LastWorkspaceItemClosed += delegate { NotifyChanged(); };
+    }
+    
+    public override bool Evaluate (NodeElement condition)
+    {
+      return IdeApp.Workspace.IsOpen;
+    }
+  }
 }

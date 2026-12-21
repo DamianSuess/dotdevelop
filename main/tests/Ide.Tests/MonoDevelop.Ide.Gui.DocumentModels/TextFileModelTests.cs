@@ -32,112 +32,112 @@ using System.Text;
 
 namespace MonoDevelop.Ide.Gui.DocumentModels
 {
-	public class TextFileModelTests: FileModelTests
-	{
-		public override DocumentModel CreateModel ()
-		{
-			return new TextFileModel ();
-		}
+  public class TextFileModelTests: FileModelTests
+  {
+    public override DocumentModel CreateModel ()
+    {
+      return new TextFileModel ();
+    }
 
-		public TextFileModel CreateTextFileModel ()
-		{
-			return (TextFileModel)CreateModel ();
-		}
+    public TextFileModel CreateTextFileModel ()
+    {
+      return (TextFileModel)CreateModel ();
+    }
 
-		[Test]
-		public void TextFileModelAccessingUnitialized ()
-		{
-			try {
-				var file = CreateTextFileModel ();
-				file.SetText ("Foo");
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
+    [Test]
+    public void TextFileModelAccessingUnitialized ()
+    {
+      try {
+        var file = CreateTextFileModel ();
+        file.SetText ("Foo");
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
 
-			try {
-				var file = CreateTextFileModel ();
-				file.GetText ();
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
-		}
+      try {
+        var file = CreateTextFileModel ();
+        file.GetText ();
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
+    }
 
-		[Test]
-		public void TextFileModelAccessingUnitializedForLinked ()
-		{
-			try {
-				var file = CreateTextFileModel ();
-				file.LinkToFile ("/foo.txt");
-				file.SetText ("Foo");
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
+    [Test]
+    public void TextFileModelAccessingUnitializedForLinked ()
+    {
+      try {
+        var file = CreateTextFileModel ();
+        file.LinkToFile ("/foo.txt");
+        file.SetText ("Foo");
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
 
-			try {
-				var file = CreateTextFileModel ();
-				file.LinkToFile ("/foo.txt");
-				file.GetText ();
-				Assert.Fail ("Expected InvalidOperationException");
-			} catch (InvalidOperationException) { }
-		}
+      try {
+        var file = CreateTextFileModel ();
+        file.LinkToFile ("/foo.txt");
+        file.GetText ();
+        Assert.Fail ("Expected InvalidOperationException");
+      } catch (InvalidOperationException) { }
+    }
 
-		[Test]
-		public async Task DetectAbsenceOfByteOrderMark ()
-		{
-			string fileName;
-			fileName = Path.GetTempFileName ();
-			try {
-				var enc = Encoding.UTF8;
-				var bytes = enc.GetBytes ("Test");
-				Assert.AreEqual (4, bytes.Length);
-				using (var f = File.OpenWrite (fileName))
-					f.Write (bytes, 0, bytes.Length);
+    [Test]
+    public async Task DetectAbsenceOfByteOrderMark ()
+    {
+      string fileName;
+      fileName = Path.GetTempFileName ();
+      try {
+        var enc = Encoding.UTF8;
+        var bytes = enc.GetBytes ("Test");
+        Assert.AreEqual (4, bytes.Length);
+        using (var f = File.OpenWrite (fileName))
+          f.Write (bytes, 0, bytes.Length);
 
-				var file = (TextFileModel) CreateFileModel ();
-				await file.LinkToFile (fileName);
-				await file.Load ();
-				Assert.AreEqual ("Test", file.GetText ());
+        var file = (TextFileModel) CreateFileModel ();
+        await file.LinkToFile (fileName);
+        await file.Load ();
+        Assert.AreEqual ("Test", file.GetText ());
 
-				await file.Save ();
-				Assert.AreEqual (4, new FileInfo (fileName).Length);
+        await file.Save ();
+        Assert.AreEqual (4, new FileInfo (fileName).Length);
 
-				file.SetText ("Testa");
-				await file.Save ();
-				Assert.AreEqual (5, new FileInfo (fileName).Length);
+        file.SetText ("Testa");
+        await file.Save ();
+        Assert.AreEqual (5, new FileInfo (fileName).Length);
 
-			} finally {
-				File.Delete (fileName);
-			}
-		}
+      } finally {
+        File.Delete (fileName);
+      }
+    }
 
-		[Test]
-		public async Task DetectByteOrderMark ()
-		{
-			string fileName;
-			fileName = Path.GetTempFileName ();
-			try {
-				var enc = Encoding.UTF8;
-				var bytes = enc.GetBytes ("Test");
-				var bom = enc.GetPreamble ();
-				Assert.AreEqual (3, bom.Length);
-				Assert.AreEqual (4, bytes.Length);
-				using (var f = File.OpenWrite (fileName)) {
-					f.Write (bom, 0, bom.Length);
-					f.Write (bytes, 0, bytes.Length);
-				}
+    [Test]
+    public async Task DetectByteOrderMark ()
+    {
+      string fileName;
+      fileName = Path.GetTempFileName ();
+      try {
+        var enc = Encoding.UTF8;
+        var bytes = enc.GetBytes ("Test");
+        var bom = enc.GetPreamble ();
+        Assert.AreEqual (3, bom.Length);
+        Assert.AreEqual (4, bytes.Length);
+        using (var f = File.OpenWrite (fileName)) {
+          f.Write (bom, 0, bom.Length);
+          f.Write (bytes, 0, bytes.Length);
+        }
 
-				var file = (TextFileModel)CreateFileModel ();
-				await file.LinkToFile (fileName);
-				await file.Load ();
-				Assert.AreEqual ("Test", file.GetText ());
+        var file = (TextFileModel)CreateFileModel ();
+        await file.LinkToFile (fileName);
+        await file.Load ();
+        Assert.AreEqual ("Test", file.GetText ());
 
-				await file.Save ();
-				Assert.AreEqual (7, new FileInfo (fileName).Length);
+        await file.Save ();
+        Assert.AreEqual (7, new FileInfo (fileName).Length);
 
-				file.SetText ("Testa");
-				await file.Save ();
-				Assert.AreEqual (8, new FileInfo (fileName).Length);
+        file.SetText ("Testa");
+        await file.Save ();
+        Assert.AreEqual (8, new FileInfo (fileName).Length);
 
-			} finally {
-				File.Delete (fileName);
-			}
-		}
-	}
+      } finally {
+        File.Delete (fileName);
+      }
+    }
+  }
 }

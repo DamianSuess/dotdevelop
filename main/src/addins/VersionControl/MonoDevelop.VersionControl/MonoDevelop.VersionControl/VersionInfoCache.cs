@@ -34,137 +34,137 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl
 {
-	class VersionInfoCache : IDisposable
-	{
-		readonly ConcurrentDictionary<FilePath, VersionInfo> fileStatus = new ConcurrentDictionary<FilePath, VersionInfo> ();
-		readonly ConcurrentDictionary<FilePath, DirectoryStatus> directoryStatus = new ConcurrentDictionary<FilePath, DirectoryStatus> ();
-		Repository repo;
+  class VersionInfoCache : IDisposable
+  {
+    readonly ConcurrentDictionary<FilePath, VersionInfo> fileStatus = new ConcurrentDictionary<FilePath, VersionInfo> ();
+    readonly ConcurrentDictionary<FilePath, DirectoryStatus> directoryStatus = new ConcurrentDictionary<FilePath, DirectoryStatus> ();
+    Repository repo;
 
-		public VersionInfoCache (Repository repo)
-		{
-			this.repo = repo;
-		}
+    public VersionInfoCache (Repository repo)
+    {
+      this.repo = repo;
+    }
 
-		public void ClearCachedVersionInfo (FilePath rootPath)
-		{
-			FileUpdateEventArgs args = null;
-			var canonicalPath = rootPath.CanonicalPath;
+    public void ClearCachedVersionInfo (FilePath rootPath)
+    {
+      FileUpdateEventArgs args = null;
+      var canonicalPath = rootPath.CanonicalPath;
 
-			foreach (var p in fileStatus.Where (e => e.Key.IsChildPathOf (rootPath) || e.Key == canonicalPath)) {
-				p.Value.RequiresRefresh = true;
+      foreach (var p in fileStatus.Where (e => e.Key.IsChildPathOf (rootPath) || e.Key == canonicalPath)) {
+        p.Value.RequiresRefresh = true;
 
-				var a = new FileUpdateEventArgs (repo, p.Value.LocalPath, p.Value.IsDirectory);
-				if (args == null)
-					args = a;
-				else
-					args.MergeWith (a);
-			}
+        var a = new FileUpdateEventArgs (repo, p.Value.LocalPath, p.Value.IsDirectory);
+        if (args == null)
+          args = a;
+        else
+          args.MergeWith (a);
+      }
 
-			foreach (var p in directoryStatus.Where (e => e.Key.IsChildPathOf (rootPath) || e.Key == canonicalPath)) {
-				p.Value.RequiresRefresh = true;
-			}
+      foreach (var p in directoryStatus.Where (e => e.Key.IsChildPathOf (rootPath) || e.Key == canonicalPath)) {
+        p.Value.RequiresRefresh = true;
+      }
 
-			if (args != null) {
-				//	Console.WriteLine ("Notifying Status " + string.Join (", ", args.Select (p => p.FilePath.FullPath)));
-				VersionControlService.NotifyFileStatusChanged (args);
-			}
-		}
+      if (args != null) {
+        //  Console.WriteLine ("Notifying Status " + string.Join (", ", args.Select (p => p.FilePath.FullPath)));
+        VersionControlService.NotifyFileStatusChanged (args);
+      }
+    }
 
-		public VersionInfo GetStatus (FilePath localPath)
-		{
-			fileStatus.TryGetValue (localPath, out var vi);
+    public VersionInfo GetStatus (FilePath localPath)
+    {
+      fileStatus.TryGetValue (localPath, out var vi);
 
-			return vi;
-		}
+      return vi;
+    }
 
-		public DirectoryStatus GetDirectoryStatus (FilePath localPath)
-		{
-			if (directoryStatus.TryGetValue (localPath.CanonicalPath, out var vis))
-				return vis;
-			return null;
-		}
+    public DirectoryStatus GetDirectoryStatus (FilePath localPath)
+    {
+      if (directoryStatus.TryGetValue (localPath.CanonicalPath, out var vis))
+        return vis;
+      return null;
+    }
 
-		public async Task SetStatusAsync (VersionInfo versionInfo, bool notify = true, CancellationToken cancellationToken = default)
-		{
-			if (!versionInfo.IsInitialized)
-				await versionInfo.InitAsync (repo, cancellationToken).ConfigureAwait (false);
+    public async Task SetStatusAsync (VersionInfo versionInfo, bool notify = true, CancellationToken cancellationToken = default)
+    {
+      if (!versionInfo.IsInitialized)
+        await versionInfo.InitAsync (repo, cancellationToken).ConfigureAwait (false);
 
-			if (fileStatus.TryGetValue (versionInfo.LocalPath, out var vi) && vi.Equals (versionInfo)) {
-				vi.RequiresRefresh = false;
-				return;
-			}
+      if (fileStatus.TryGetValue (versionInfo.LocalPath, out var vi) && vi.Equals (versionInfo)) {
+        vi.RequiresRefresh = false;
+        return;
+      }
 
-			fileStatus [versionInfo.LocalPath] = versionInfo;
+      fileStatus [versionInfo.LocalPath] = versionInfo;
 
-			if (notify)
-				VersionControlService.NotifyFileStatusChanged (new FileUpdateEventArgs (repo, versionInfo.LocalPath, versionInfo.IsDirectory));
-		}
+      if (notify)
+        VersionControlService.NotifyFileStatusChanged (new FileUpdateEventArgs (repo, versionInfo.LocalPath, versionInfo.IsDirectory));
+    }
 
-		public async Task SetStatusAsync (IEnumerable<VersionInfo> versionInfos, CancellationToken cancellationToken = default)
-		{
-			FileUpdateEventArgs args = null;
+    public async Task SetStatusAsync (IEnumerable<VersionInfo> versionInfos, CancellationToken cancellationToken = default)
+    {
+      FileUpdateEventArgs args = null;
 
-			foreach (var versionInfo in versionInfos) {
-				if (!versionInfo.IsInitialized)
-					await versionInfo.InitAsync (repo, cancellationToken);
+      foreach (var versionInfo in versionInfos) {
+        if (!versionInfo.IsInitialized)
+          await versionInfo.InitAsync (repo, cancellationToken);
 
-				if (fileStatus.TryGetValue (versionInfo.LocalPath, out var vi) && vi.Equals (versionInfo)) {
-					vi.RequiresRefresh = false;
-					continue;
-				}
+        if (fileStatus.TryGetValue (versionInfo.LocalPath, out var vi) && vi.Equals (versionInfo)) {
+          vi.RequiresRefresh = false;
+          continue;
+        }
 
-				fileStatus [versionInfo.LocalPath] = versionInfo;
+        fileStatus [versionInfo.LocalPath] = versionInfo;
 
-				var a = new FileUpdateEventArgs (repo, versionInfo.LocalPath, versionInfo.IsDirectory);
-				if (args == null)
-					args = a;
-				else
-					args.MergeWith (a);
-			}
+        var a = new FileUpdateEventArgs (repo, versionInfo.LocalPath, versionInfo.IsDirectory);
+        if (args == null)
+          args = a;
+        else
+          args.MergeWith (a);
+      }
 
-			if (args != null) {
-				//	Console.WriteLine ("Notifying Status " + string.Join (", ", args.Select (p => p.FilePath.FullPath)));
-				VersionControlService.NotifyFileStatusChanged (args);
-			}
-		}
+      if (args != null) {
+        //  Console.WriteLine ("Notifying Status " + string.Join (", ", args.Select (p => p.FilePath.FullPath)));
+        VersionControlService.NotifyFileStatusChanged (args);
+      }
+    }
 
-		public async Task SetDirectoryStatusAsync (FilePath localDirectory, VersionInfo [] versionInfos, bool hasRemoteStatus, CancellationToken cancellationToken = default)
-		{
-			if (directoryStatus.TryGetValue (localDirectory.CanonicalPath, out var vis)) {
-				if (versionInfos.Length == vis.FileInfo.Length && (hasRemoteStatus == vis.HasRemoteStatus)) {
-					bool allEqual = true;
-					for (int n = 0; n < versionInfos.Length; n++) {
-						if (!versionInfos [n].Equals (vis.FileInfo [n])) {
-							allEqual = false;
-							break;
-						}
-					}
-					if (allEqual) {
-						vis.RequiresRefresh = false;
-						return;
-					}
-				}
-			}
-			directoryStatus [localDirectory.CanonicalPath] = new DirectoryStatus { FileInfo = versionInfos, HasRemoteStatus = hasRemoteStatus };
-			await SetStatusAsync (versionInfos, cancellationToken: cancellationToken);
-		}
+    public async Task SetDirectoryStatusAsync (FilePath localDirectory, VersionInfo [] versionInfos, bool hasRemoteStatus, CancellationToken cancellationToken = default)
+    {
+      if (directoryStatus.TryGetValue (localDirectory.CanonicalPath, out var vis)) {
+        if (versionInfos.Length == vis.FileInfo.Length && (hasRemoteStatus == vis.HasRemoteStatus)) {
+          bool allEqual = true;
+          for (int n = 0; n < versionInfos.Length; n++) {
+            if (!versionInfos [n].Equals (vis.FileInfo [n])) {
+              allEqual = false;
+              break;
+            }
+          }
+          if (allEqual) {
+            vis.RequiresRefresh = false;
+            return;
+          }
+        }
+      }
+      directoryStatus [localDirectory.CanonicalPath] = new DirectoryStatus { FileInfo = versionInfos, HasRemoteStatus = hasRemoteStatus };
+      await SetStatusAsync (versionInfos, cancellationToken: cancellationToken);
+    }
 
-		public void Dispose ()
-		{
-			if (fileStatus != null) {
-				fileStatus.Clear ();
-			}
-			if (directoryStatus != null) {
-				directoryStatus.Clear ();
-			}
-			repo = null;
-		}
-	}
+    public void Dispose ()
+    {
+      if (fileStatus != null) {
+        fileStatus.Clear ();
+      }
+      if (directoryStatus != null) {
+        directoryStatus.Clear ();
+      }
+      repo = null;
+    }
+  }
 
-	class DirectoryStatus
-	{
-		public VersionInfo [] FileInfo { get; set; }
-		public bool HasRemoteStatus { get; set; }
-		public bool RequiresRefresh { get; set; }
-	}
+  class DirectoryStatus
+  {
+    public VersionInfo [] FileInfo { get; set; }
+    public bool HasRemoteStatus { get; set; }
+    public bool RequiresRefresh { get; set; }
+  }
 }

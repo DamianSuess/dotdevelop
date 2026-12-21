@@ -31,84 +31,84 @@ using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildProjectExtensions: MSBuildElement
-	{
-		public MSBuildProjectExtensions ()
-		{
-		}
+  public class MSBuildProjectExtensions: MSBuildElement
+  {
+    public MSBuildProjectExtensions ()
+    {
+    }
 
-		internal override void Read (MSBuildXmlReader reader)
-		{
-			if (reader.ForEvaluation)
-				reader.Read ();
-			else
-				base.Read (reader);
-		}
+    internal override void Read (MSBuildXmlReader reader)
+    {
+      if (reader.ForEvaluation)
+        reader.Read ();
+      else
+        base.Read (reader);
+    }
 
-		internal override bool ContentRequiredForEvaluation {
-			get {
-				return false;
-			}
-		}
+    internal override bool ContentRequiredForEvaluation {
+      get {
+        return false;
+      }
+    }
 
-		internal override string GetElementName ()
-		{
-			return "ProjectExtensions";
-		}
+    internal override string GetElementName ()
+    {
+      return "ProjectExtensions";
+    }
 
-		internal bool IsEmpty {
-			get {
-				return !ChildNodes.OfType<MSBuildXmlElement> ().Any ();
-			}
-		}
+    internal bool IsEmpty {
+      get {
+        return !ChildNodes.OfType<MSBuildXmlElement> ().Any ();
+      }
+    }
 
-		public XmlElement GetProjectExtension (string section)
-		{
-			var elem = ChildNodes.OfType<MSBuildXmlElement> ().FirstOrDefault (n => n.Name == section);
-			if (elem != null) {
-				var w = new StringWriter ();
-				using (var tw = new XmlTextWriter (w))
-					elem.Write (tw, new WriteContext ());
-				var doc = new XmlDocument ();
-				doc.LoadXml (w.ToString ());
-				return doc.DocumentElement;
-			} else
-				return null;
-		}
+    public XmlElement GetProjectExtension (string section)
+    {
+      var elem = ChildNodes.OfType<MSBuildXmlElement> ().FirstOrDefault (n => n.Name == section);
+      if (elem != null) {
+        var w = new StringWriter ();
+        using (var tw = new XmlTextWriter (w))
+          elem.Write (tw, new WriteContext ());
+        var doc = new XmlDocument ();
+        doc.LoadXml (w.ToString ());
+        return doc.DocumentElement;
+      } else
+        return null;
+    }
 
-		public void SetProjectExtension (XmlElement value)
-		{
-			AssertCanModify ();
-			var sr = new StringReader (value.OuterXml);
-			var xr = new XmlTextReader (sr);
-			xr.MoveToContent ();
-			var cr = new MSBuildXmlReader { XmlReader = xr };
-			var section = value.LocalName;
+    public void SetProjectExtension (XmlElement value)
+    {
+      AssertCanModify ();
+      var sr = new StringReader (value.OuterXml);
+      var xr = new XmlTextReader (sr);
+      xr.MoveToContent ();
+      var cr = new MSBuildXmlReader { XmlReader = xr };
+      var section = value.LocalName;
 
-			MSBuildXmlElement elem = new MSBuildXmlElement ();
-			elem.Read (cr);
+      MSBuildXmlElement elem = new MSBuildXmlElement ();
+      elem.Read (cr);
 
-			int i = ChildNodes.FindIndex (n => (n is MSBuildXmlElement) && ((MSBuildXmlElement)n).Name == section);
-			if (i == -1)
-				ChildNodes = ChildNodes.Add (elem);
-			else {
-				ChildNodes = ChildNodes.RemoveAt (i);
-				ChildNodes = ChildNodes.Insert (i, elem);
-			}
-			elem.ParentNode = this;
-			elem.ResetIndent (false);
-			NotifyChanged ();
-		}
+      int i = ChildNodes.FindIndex (n => (n is MSBuildXmlElement) && ((MSBuildXmlElement)n).Name == section);
+      if (i == -1)
+        ChildNodes = ChildNodes.Add (elem);
+      else {
+        ChildNodes = ChildNodes.RemoveAt (i);
+        ChildNodes = ChildNodes.Insert (i, elem);
+      }
+      elem.ParentNode = this;
+      elem.ResetIndent (false);
+      NotifyChanged ();
+    }
 
-		public void RemoveProjectExtension (string section)
-		{
-			AssertCanModify ();
-			int i = ChildNodes.FindIndex (n => (n is MSBuildXmlElement) && ((MSBuildXmlElement)n).Name == section);
-			if (i != -1) {
-				ChildNodes = ChildNodes.RemoveAt (i);
-				NotifyChanged ();
-			}
-		}
-	}
+    public void RemoveProjectExtension (string section)
+    {
+      AssertCanModify ();
+      int i = ChildNodes.FindIndex (n => (n is MSBuildXmlElement) && ((MSBuildXmlElement)n).Name == section);
+      if (i != -1) {
+        ChildNodes = ChildNodes.RemoveAt (i);
+        NotifyChanged ();
+      }
+    }
+  }
 }
 

@@ -31,43 +31,43 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core.Web
 {
-	/// <summary>
-	/// Task based wrapper around the synchronous ICredentialProvider
-	/// </summary>
-	class CredentialService : ICredentialService
-	{
-		/// <summary>
-		/// Provides credentials for http requests.
-		/// </summary>
-		/// <param name="uri">
-		/// The URI of a web resource for which credentials are needed.
-		/// </param>
-		/// <param name="proxy">
-		/// The currently configured proxy. It may be necessary for CredentialProviders
-		/// to use this proxy in order to acquire credentials from their authentication source.
-		/// </param>
-		/// <param name="type">
-		/// The type of credential request that is being made.
-		/// </param>
-		/// <param name="cancellationToken">A cancellation token.</param>
-		/// <returns>A credential object, or null if no credentials could be acquired.</returns>
-		public Task<ICredentials> GetCredentialsAsync (
-			Uri uri,
-			IWebProxy proxy,
-			CredentialType type,
-			bool isRetry,
-			CancellationToken cancellationToken)
-		{
-			if (uri == null)
-				throw new ArgumentNullException (nameof (uri));
+  /// <summary>
+  /// Task based wrapper around the synchronous ICredentialProvider
+  /// </summary>
+  class CredentialService : ICredentialService
+  {
+    /// <summary>
+    /// Provides credentials for http requests.
+    /// </summary>
+    /// <param name="uri">
+    /// The URI of a web resource for which credentials are needed.
+    /// </param>
+    /// <param name="proxy">
+    /// The currently configured proxy. It may be necessary for CredentialProviders
+    /// to use this proxy in order to acquire credentials from their authentication source.
+    /// </param>
+    /// <param name="type">
+    /// The type of credential request that is being made.
+    /// </param>
+    /// <param name="cancellationToken">A cancellation token.</param>
+    /// <returns>A credential object, or null if no credentials could be acquired.</returns>
+    public Task<ICredentials> GetCredentialsAsync (
+      Uri uri,
+      IWebProxy proxy,
+      CredentialType type,
+      bool isRetry,
+      CancellationToken cancellationToken)
+    {
+      if (uri == null)
+        throw new ArgumentNullException (nameof (uri));
 
-			var cp = WebRequestHelper.CredentialProvider;
-			if (cp == null)
-				return null;
+      var cp = WebRequestHelper.CredentialProvider;
+      if (cp == null)
+        return null;
 
-			return Task.Run (() => {
-				return cp.GetCredentials (uri, proxy, type, isRetry);
-			});
-		}
-	}
+      return Task.Run (() => {
+        return cp.GetCredentials (uri, proxy, type, isRetry);
+      });
+    }
+  }
 }

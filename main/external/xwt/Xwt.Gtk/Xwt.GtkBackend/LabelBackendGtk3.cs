@@ -27,25 +27,25 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class LabelBackend
-	{
-		void SetAlignmentGtk ()
-		{
-			switch (TextAlignment) {
-				case Alignment.Start:
-					Label.Xalign = 0f;
-					break;
-				case Alignment.End:
-					Label.Xalign = 1;
-					break;
-				case Alignment.Center:
-					Label.Xalign = 0.5f;
-					break;
-			}
-		}
+  public partial class LabelBackend
+  {
+    void SetAlignmentGtk ()
+    {
+      switch (TextAlignment) {
+        case Alignment.Start:
+          Label.Xalign = 0f;
+          break;
+        case Alignment.End:
+          Label.Xalign = 1;
+          break;
+        case Alignment.Center:
+          Label.Xalign = 0.5f;
+          break;
+      }
+    }
 
-		void ToggleSizeCheckEventsForWrap (WrapMode wrapMode)
-		{}
-	}
+    void ToggleSizeCheckEventsForWrap (WrapMode wrapMode)
+    {}
+  }
 }
 

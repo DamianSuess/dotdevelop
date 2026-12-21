@@ -26,19 +26,19 @@
 using System;
 namespace MonoDevelop.Projects.Extensions
 {
-	public class SupportsTargetCondition : ItemTypeCondition
-	{
-		Project project;
+  public class SupportsTargetCondition : ItemTypeCondition
+  {
+    Project project;
 
-		public SupportsTargetCondition (Project project)
-		{
-			this.project = project;
-		}
+    public SupportsTargetCondition (Project project)
+    {
+      this.project = project;
+    }
 
-		public override bool Evaluate (Mono.Addins.NodeElement conditionNode)
-		{
-			return project.SupportsTarget (conditionNode.GetAttribute ("value"));
-		}
-	}
+    public override bool Evaluate (Mono.Addins.NodeElement conditionNode)
+    {
+      return project.SupportsTarget (conditionNode.GetAttribute ("value"));
+    }
+  }
 }
 

@@ -17,11 +17,11 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
 {
     internal class TextSelection : ITextSelection
     {
-		private Mono.TextEditor.MonoTextEditor _textEditor;
+    private Mono.TextEditor.MonoTextEditor _textEditor;
         private ITextView _textView;
-		private List<VirtualSnapshotSpan> _virtualSelectedSpans;
+    private List<VirtualSnapshotSpan> _virtualSelectedSpans;
 
-		public TextSelection(Mono.TextEditor.MonoTextEditor textArea)
+    public TextSelection(Mono.TextEditor.MonoTextEditor textArea)
         {
             _textEditor = textArea;
             _textView = textArea;
@@ -31,7 +31,7 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
 
         void OnSelectionChanged(object s, EventArgs args)
         {
-			_virtualSelectedSpans = null;
+      _virtualSelectedSpans = null;
             // TODO: push both ways?
             SelectionChanged?.Invoke(this, new EventArgs());
         }
@@ -192,49 +192,49 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
             }
         }
 
-		private void EnsureVirtualSelectedSpans ()
-		{
-			if (_virtualSelectedSpans == null) {
-				_virtualSelectedSpans = new List<VirtualSnapshotSpan> ();
-				if (this.IsEmpty) {
-					VirtualSnapshotPoint caretPoint = this.ActivePoint; //== this.AnchorPoint
-					_virtualSelectedSpans.Add (new VirtualSnapshotSpan (caretPoint, caretPoint));
-				} else {
-					if (this.Mode == TextSelectionMode.Box) {
-						SnapshotPoint current = this.Start.Position;
-						VirtualSnapshotPoint end = this.End;
+    private void EnsureVirtualSelectedSpans ()
+    {
+      if (_virtualSelectedSpans == null) {
+        _virtualSelectedSpans = new List<VirtualSnapshotSpan> ();
+        if (this.IsEmpty) {
+          VirtualSnapshotPoint caretPoint = this.ActivePoint; //== this.AnchorPoint
+          _virtualSelectedSpans.Add (new VirtualSnapshotSpan (caretPoint, caretPoint));
+        } else {
+          if (this.Mode == TextSelectionMode.Box) {
+            SnapshotPoint current = this.Start.Position;
+            VirtualSnapshotPoint end = this.End;
 
-						do {
-							ITextViewLine line = _textView.GetTextViewLineContainingBufferPosition (current);
+            do {
+              ITextViewLine line = _textView.GetTextViewLineContainingBufferPosition (current);
 
-							VirtualSnapshotSpan? span = this.GetSelectionOnTextViewLine (line);
-							if (span.HasValue)
-								_virtualSelectedSpans.Add (span.Value);
+              VirtualSnapshotSpan? span = this.GetSelectionOnTextViewLine (line);
+              if (span.HasValue)
+                _virtualSelectedSpans.Add (span.Value);
 
-							if (line.LineBreakLength == 0 && line.IsLastTextViewLineForSnapshotLine)
-								break;      //Just processed last text view line in buffer.
+              if (line.LineBreakLength == 0 && line.IsLastTextViewLineForSnapshotLine)
+                break;      //Just processed last text view line in buffer.
 
-							current = line.EndIncludingLineBreak;
-						}
-						while ((current.Position <= end.Position.Position) ||                               //Continue while the virtual space version of current
-							   (end.IsInVirtualSpace && (current.Position == end.Position.Position)));      //is less than the virtual space position of the end of selection.
-					} else {
-						_virtualSelectedSpans.Add (new VirtualSnapshotSpan (this.Start, this.End));
-					}
-				}
-			}
-		}
+              current = line.EndIncludingLineBreak;
+            }
+            while ((current.Position <= end.Position.Position) ||                               //Continue while the virtual space version of current
+                 (end.IsInVirtualSpace && (current.Position == end.Position.Position)));      //is less than the virtual space position of the end of selection.
+          } else {
+            _virtualSelectedSpans.Add (new VirtualSnapshotSpan (this.Start, this.End));
+          }
+        }
+      }
+    }
 
-		public ReadOnlyCollection<VirtualSnapshotSpan> VirtualSelectedSpans
+    public ReadOnlyCollection<VirtualSnapshotSpan> VirtualSelectedSpans
         {
             get
             {
                 // Our code doesn't invalidate this in all places, so for now ensure we invalidate always
                 // to avoid hard to diagnose bugs.
                 // This isn't called often so is not a perf concern.
-				_virtualSelectedSpans = null;
-				EnsureVirtualSelectedSpans ();
-				return new ReadOnlyCollection<VirtualSnapshotSpan> (_virtualSelectedSpans);
+        _virtualSelectedSpans = null;
+        EnsureVirtualSelectedSpans ();
+        return new ReadOnlyCollection<VirtualSnapshotSpan> (_virtualSelectedSpans);
             }
         }
 

@@ -28,9 +28,9 @@ using System;
 
 namespace MonoDevelop.Ide.BuildOutputView
 {
-	interface IBuildOutputContextProvider
-	{
-		bool IsShowingDiagnostics { get; }
-		string SearchString { get; }
-	}
+  interface IBuildOutputContextProvider
+  {
+    bool IsShowingDiagnostics { get; }
+    string SearchString { get; }
+  }
 }

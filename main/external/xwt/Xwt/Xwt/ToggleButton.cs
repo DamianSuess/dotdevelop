@@ -29,77 +29,77 @@ using Xwt.Drawing;
 
 namespace Xwt
 {
-	[BackendType (typeof(IToggleButtonBackend))]
-	public class ToggleButton: Button
-	{
-		EventHandler toggledEvent;
-		
-		protected new class WidgetBackendHost: Button.WidgetBackendHost, IToggleButtonEventSink
-		{
-			public void OnToggled ()
-			{
-				((ToggleButton)Parent).OnToggled (EventArgs.Empty);
-			}
-		}
-		
-		static ToggleButton ()
-		{
-			MapEvent (ToggleButtonEvent.Toggled, typeof(ToggleButton), "OnToggled");
-		}
-		
-		public ToggleButton ()
-		{
-		}
-		
-		public ToggleButton (string label)
-		{
-			VerifyConstructorCall (this);
-			Label = label;
-		}
-		
-		public ToggleButton (Image img, string label)
-		{
-			VerifyConstructorCall (this);
-			Label = label;
-			Image = img;
-		}
-		
-		public ToggleButton (Image img)
-		{
-			VerifyConstructorCall (this);
-			Image = img;
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
-		
-		IToggleButtonBackend Backend {
-			get { return (IToggleButtonBackend) BackendHost.Backend; }
-		}
-		
-		public bool Active {
-			get { return Backend.Active; }
-			set { Backend.Active = value; }
-		}
-		
-		protected void OnToggled (EventArgs a)
-		{
-			if (toggledEvent != null)
-				toggledEvent (this, a);
-		}
-		
-		public event EventHandler Toggled {
-			add {
-				BackendHost.OnBeforeEventAdd (ToggleButtonEvent.Toggled, toggledEvent);
-				toggledEvent += value;
-			}
-			remove {
-				toggledEvent -= value;
-				BackendHost.OnAfterEventRemove (ToggleButtonEvent.Toggled, toggledEvent);
-			}
-		}
-	}
+  [BackendType (typeof(IToggleButtonBackend))]
+  public class ToggleButton: Button
+  {
+    EventHandler toggledEvent;
+    
+    protected new class WidgetBackendHost: Button.WidgetBackendHost, IToggleButtonEventSink
+    {
+      public void OnToggled ()
+      {
+        ((ToggleButton)Parent).OnToggled (EventArgs.Empty);
+      }
+    }
+    
+    static ToggleButton ()
+    {
+      MapEvent (ToggleButtonEvent.Toggled, typeof(ToggleButton), "OnToggled");
+    }
+    
+    public ToggleButton ()
+    {
+    }
+    
+    public ToggleButton (string label)
+    {
+      VerifyConstructorCall (this);
+      Label = label;
+    }
+    
+    public ToggleButton (Image img, string label)
+    {
+      VerifyConstructorCall (this);
+      Label = label;
+      Image = img;
+    }
+    
+    public ToggleButton (Image img)
+    {
+      VerifyConstructorCall (this);
+      Image = img;
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
+    
+    IToggleButtonBackend Backend {
+      get { return (IToggleButtonBackend) BackendHost.Backend; }
+    }
+    
+    public bool Active {
+      get { return Backend.Active; }
+      set { Backend.Active = value; }
+    }
+    
+    protected void OnToggled (EventArgs a)
+    {
+      if (toggledEvent != null)
+        toggledEvent (this, a);
+    }
+    
+    public event EventHandler Toggled {
+      add {
+        BackendHost.OnBeforeEventAdd (ToggleButtonEvent.Toggled, toggledEvent);
+        toggledEvent += value;
+      }
+      remove {
+        toggledEvent -= value;
+        BackendHost.OnAfterEventRemove (ToggleButtonEvent.Toggled, toggledEvent);
+      }
+    }
+  }
 }
 

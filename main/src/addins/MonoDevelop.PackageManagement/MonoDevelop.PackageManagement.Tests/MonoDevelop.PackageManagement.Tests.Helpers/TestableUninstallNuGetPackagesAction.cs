@@ -26,41 +26,41 @@
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableUninstallNuGetPackagesAction : UninstallNuGetPackagesAction
-	{
-		public FakeNuGetProjectContext ProjectContext;
-		public FakeNuGetPackageManager PackageManager;
-		public PackageManagementEvents PackageManagementEvents;
+  class TestableUninstallNuGetPackagesAction : UninstallNuGetPackagesAction
+  {
+    public FakeNuGetProjectContext ProjectContext;
+    public FakeNuGetPackageManager PackageManager;
+    public PackageManagementEvents PackageManagementEvents;
 
-		public TestableUninstallNuGetPackagesAction (
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject project)
-			: this (
-				solutionManager,
-				project,
-				new FakeNuGetProjectContext (),
-				new FakeNuGetPackageManager (),
-				new PackageManagementEvents ())
-		{
-		}
+    public TestableUninstallNuGetPackagesAction (
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject project)
+      : this (
+        solutionManager,
+        project,
+        new FakeNuGetProjectContext (),
+        new FakeNuGetPackageManager (),
+        new PackageManagementEvents ())
+    {
+    }
 
-		public TestableUninstallNuGetPackagesAction (
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject dotNetProject,
-			FakeNuGetProjectContext projectContext,
-			FakeNuGetPackageManager packageManager,
-			PackageManagementEvents packageManagementEvents)
-			: base (
-				solutionManager,
-				dotNetProject,
-				projectContext,
-				packageManager,
-				packageManagementEvents)
-		{
-			ProjectContext = projectContext;
-			PackageManager = packageManager;
+    public TestableUninstallNuGetPackagesAction (
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject dotNetProject,
+      FakeNuGetProjectContext projectContext,
+      FakeNuGetPackageManager packageManager,
+      PackageManagementEvents packageManagementEvents)
+      : base (
+        solutionManager,
+        dotNetProject,
+        projectContext,
+        packageManager,
+        packageManagementEvents)
+    {
+      ProjectContext = projectContext;
+      PackageManager = packageManager;
 
-			PackageManagementEvents = packageManagementEvents;
-		}
-	}
+      PackageManagementEvents = packageManagementEvents;
+    }
+  }
 }

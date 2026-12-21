@@ -32,19 +32,19 @@ using MonoDevelop.Ide.FindInFiles;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public sealed class Usage : AbstractSegment
-	{
-		public readonly ReferenceUsageType UsageType;
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public sealed class Usage : AbstractSegment
+  {
+    public readonly ReferenceUsageType UsageType;
 
-		public Usage (TextSegment segment, ReferenceUsageType usageType) : base (segment.Offset, segment.Length)
-		{
-			UsageType = usageType;
-		}
+    public Usage (TextSegment segment, ReferenceUsageType usageType) : base (segment.Offset, segment.Length)
+    {
+      UsageType = usageType;
+    }
 
-		public Usage (int offset, int length, ReferenceUsageType usageType) : base (offset, length)
-		{
-			UsageType = usageType;
-		}
-	}
+    public Usage (int offset, int length, ReferenceUsageType usageType) : base (offset, length)
+    {
+      UsageType = usageType;
+    }
+  }
 }

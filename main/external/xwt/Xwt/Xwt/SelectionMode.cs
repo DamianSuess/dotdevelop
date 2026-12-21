@@ -28,11 +28,11 @@ using System;
 
 namespace Xwt
 {
-	public enum SelectionMode
-	{
-		Single,
-		Multiple,
-		None
-	}
+  public enum SelectionMode
+  {
+    Single,
+    Multiple,
+    None
+  }
 }
 

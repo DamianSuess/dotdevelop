@@ -27,23 +27,23 @@ using System;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public enum SpecialKey
-	{
-		None,
-		BackSpace = 0xff08,
-		Tab = 0xff09,
-		Return = 0xff0d,
-		Escape = 0xff1b,
-		Space = 0x20,
-		PageUp = 0xff55,
-		PageDown = 0xff56,
-		End = 0xff57,
-		Home = 0xff50,
-		Left = 0xff51,
-		Up = 0xff52,
-		Right = 0xff53,
-		Down = 0xff54,
-		Delete = 0xffff
-	}
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public enum SpecialKey
+  {
+    None,
+    BackSpace = 0xff08,
+    Tab = 0xff09,
+    Return = 0xff0d,
+    Escape = 0xff1b,
+    Space = 0x20,
+    PageUp = 0xff55,
+    PageDown = 0xff56,
+    End = 0xff57,
+    Home = 0xff50,
+    Left = 0xff51,
+    Up = 0xff52,
+    Right = 0xff53,
+    Down = 0xff54,
+    Delete = 0xffff
+  }
 }

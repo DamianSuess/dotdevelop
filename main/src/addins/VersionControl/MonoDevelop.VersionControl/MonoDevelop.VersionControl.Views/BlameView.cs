@@ -37,102 +37,102 @@ using MonoDevelop.Ide.Commands;
 
 namespace MonoDevelop.VersionControl.Views
 {
-	public interface IBlameView
-	{
-	}
+  public interface IBlameView
+  {
+  }
 
-	internal class BlameView : DocumentController, IBlameView
-	{
-		BlameWidget widget;
-		VersionControlDocumentInfo info;
+  internal class BlameView : DocumentController, IBlameView
+  {
+    BlameWidget widget;
+    VersionControlDocumentInfo info;
 
-		protected override Control OnGetViewControl (DocumentViewContent view)
-		{
-			if (widget == null)
-				widget = new BlameWidget (info);
-			return widget;
-		}
+    protected override Control OnGetViewControl (DocumentViewContent view)
+    {
+      if (widget == null)
+        widget = new BlameWidget (info);
+      return widget;
+    }
 
-		public BlameView (VersionControlDocumentInfo info)
-		{
-			this.info = info;
-		}
+    public BlameView (VersionControlDocumentInfo info)
+    {
+      this.info = info;
+    }
 
-		#region IAttachableViewContent implementation
+    #region IAttachableViewContent implementation
 
-		protected override void OnContentShown ()
-		{
-			info.Start ();
-			widget.Reset ();
+    protected override void OnContentShown ()
+    {
+      info.Start ();
+      widget.Reset ();
 
-			var textView = info.Controller.GetContent<ITextView> ();
-			if (textView != null) {
-				var (line, column) = textView.Caret.Position.BufferPosition.GetLineAndColumn1Based ();
-				widget.Editor.SetCaretTo (line, column, highlight: false, centerCaret: false);
-			}
+      var textView = info.Controller.GetContent<ITextView> ();
+      if (textView != null) {
+        var (line, column) = textView.Caret.Position.BufferPosition.GetLineAndColumn1Based ();
+        widget.Editor.SetCaretTo (line, column, highlight: false, centerCaret: false);
+      }
 
-			if (widget.Allocation.Height == 1 && widget.Allocation.Width == 1) {
-				widget.SizeAllocated += HandleComparisonWidgetSizeAllocated;
-			} else {
-				HandleComparisonWidgetSizeAllocated (null, new Gtk.SizeAllocatedArgs ());
-			}
-		}
+      if (widget.Allocation.Height == 1 && widget.Allocation.Width == 1) {
+        widget.SizeAllocated += HandleComparisonWidgetSizeAllocated;
+      } else {
+        HandleComparisonWidgetSizeAllocated (null, new Gtk.SizeAllocatedArgs ());
+      }
+    }
 
-		void HandleComparisonWidgetSizeAllocated (object o, Gtk.SizeAllocatedArgs args)
-		{
-			widget.Editor.SizeAllocated -= HandleComparisonWidgetSizeAllocated;
-			var textView = info.Controller.GetContent<ITextView> ();
-			if (textView != null) {
-				int firstLineNumber = textView.TextViewLines.FirstVisibleLine.Start.GetContainingLine ().LineNumber;
-				widget.Editor.VAdjustment.Value = widget.Editor.LineToY (firstLineNumber + 1);
-				widget.Editor.GrabFocus ();
-			}
-		}
+    void HandleComparisonWidgetSizeAllocated (object o, Gtk.SizeAllocatedArgs args)
+    {
+      widget.Editor.SizeAllocated -= HandleComparisonWidgetSizeAllocated;
+      var textView = info.Controller.GetContent<ITextView> ();
+      if (textView != null) {
+        int firstLineNumber = textView.TextViewLines.FirstVisibleLine.Start.GetContainingLine ().LineNumber;
+        widget.Editor.VAdjustment.Value = widget.Editor.LineToY (firstLineNumber + 1);
+        widget.Editor.GrabFocus ();
+      }
+    }
 
-		protected override void OnUnfocused ()
-		{
-			var textView = info.Controller.GetContent<ITextView> ();
-			if (textView != null) {
-				var pos = widget.Editor.Caret.Offset;
-				var snapshot = textView.TextSnapshot;
-				var point = new SnapshotPoint (snapshot, Math.Max (0, Math.Min (snapshot.Length - 1, pos)));
-				textView.Caret.MoveTo (point);
+    protected override void OnUnfocused ()
+    {
+      var textView = info.Controller.GetContent<ITextView> ();
+      if (textView != null) {
+        var pos = widget.Editor.Caret.Offset;
+        var snapshot = textView.TextSnapshot;
+        var point = new SnapshotPoint (snapshot, Math.Max (0, Math.Min (snapshot.Length - 1, pos)));
+        textView.Caret.MoveTo (point);
 
-				int line = GetLineInCenter (widget.Editor);
-				line = Math.Min (line, snapshot.LineCount - 1);
-				var middleLine = snapshot.GetLineFromLineNumber (line);
-				textView.ViewScroller.EnsureSpanVisible (new SnapshotSpan (textView.TextSnapshot, middleLine.Start, 0), EnsureSpanVisibleOptions.AlwaysCenter);
-			}
-		}
+        int line = GetLineInCenter (widget.Editor);
+        line = Math.Min (line, snapshot.LineCount - 1);
+        var middleLine = snapshot.GetLineFromLineNumber (line);
+        textView.ViewScroller.EnsureSpanVisible (new SnapshotSpan (textView.TextSnapshot, middleLine.Start, 0), EnsureSpanVisibleOptions.AlwaysCenter);
+      }
+    }
 
-		int GetLineInCenter (MonoTextEditor editor)
-		{
-			double midY = editor.VAdjustment.Value + editor.Allocation.Height / 2;
-			return editor.YToLine (midY) - 1;
-		}
+    int GetLineInCenter (MonoTextEditor editor)
+    {
+      double midY = editor.VAdjustment.Value + editor.Allocation.Height / 2;
+      return editor.YToLine (midY) - 1;
+    }
 
-		#endregion
+    #endregion
 
-		#region IClipboardHandler implementation
+    #region IClipboardHandler implementation
 
-		[CommandUpdateHandler (EditCommands.Copy)]
-		protected void OnUpdateCopy (CommandInfo info)
-		{
-			info.Enabled = this.widget.Editor.IsSomethingSelected;
-		}
+    [CommandUpdateHandler (EditCommands.Copy)]
+    protected void OnUpdateCopy (CommandInfo info)
+    {
+      info.Enabled = this.widget.Editor.IsSomethingSelected;
+    }
 
-		[CommandHandler (EditCommands.Copy)]
-		protected void Copy ()
-		{
-			this.widget.Editor.RunAction (ClipboardActions.Copy);
-		}
+    [CommandHandler (EditCommands.Copy)]
+    protected void Copy ()
+    {
+      this.widget.Editor.RunAction (ClipboardActions.Copy);
+    }
 
-		[CommandHandler (EditCommands.SelectAll)]
-		protected void SelectAll ()
-		{
-			this.widget.Editor.RunAction (SelectionActions.SelectAll);
-		}
+    [CommandHandler (EditCommands.SelectAll)]
+    protected void SelectAll ()
+    {
+      this.widget.Editor.RunAction (SelectionActions.SelectAll);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

@@ -28,21 +28,21 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	class TestableInstrumentationService : PackageManagementInstrumentationService
-	{
-		public PackageMetadata InstallPackageMetadata;
+  class TestableInstrumentationService : PackageManagementInstrumentationService
+  {
+    public PackageMetadata InstallPackageMetadata;
 
-		public override void IncrementInstallPackageCounter (PackageMetadata metadata)
-		{
-			InstallPackageMetadata = metadata;
-		}
+    public override void IncrementInstallPackageCounter (PackageMetadata metadata)
+    {
+      InstallPackageMetadata = metadata;
+    }
 
-		public PackageMetadata UninstallPackageMetadata;
+    public PackageMetadata UninstallPackageMetadata;
 
-		public override void IncrementUninstallPackageCounter (PackageMetadata metadata)
-		{
-			UninstallPackageMetadata = metadata;
-		}
-	}
+    public override void IncrementUninstallPackageCounter (PackageMetadata metadata)
+    {
+      UninstallPackageMetadata = metadata;
+    }
+  }
 }
 

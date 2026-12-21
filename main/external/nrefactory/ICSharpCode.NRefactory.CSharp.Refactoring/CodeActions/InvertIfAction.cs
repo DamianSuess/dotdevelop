@@ -29,34 +29,34 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Invert if", Description = "Inverts an 'if ... else' expression.")]
-	public class InvertIfAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			// TODO: Invert if without else
-			// ex. if (cond) DoSomething () == if (!cond) return; DoSomething ()
-			// beware of loop contexts return should be continue then.
-			
-			var ifStatement = GetIfElseStatement(context);
-			if (!(ifStatement != null && !ifStatement.TrueStatement.IsNull && !ifStatement.FalseStatement.IsNull)) {
-				yield break;
+  [ContextAction("Invert if", Description = "Inverts an 'if ... else' expression.")]
+  public class InvertIfAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      // TODO: Invert if without else
+      // ex. if (cond) DoSomething () == if (!cond) return; DoSomething ()
+      // beware of loop contexts return should be continue then.
+      
+      var ifStatement = GetIfElseStatement(context);
+      if (!(ifStatement != null && !ifStatement.TrueStatement.IsNull && !ifStatement.FalseStatement.IsNull)) {
+        yield break;
 
-			}
-			yield return new CodeAction (context.TranslateString("Invert if"), script => {
-				script.Replace(ifStatement.Condition, CSharpUtil.InvertCondition(ifStatement.Condition.Clone()));
-				script.Replace(ifStatement.TrueStatement, ifStatement.FalseStatement.Clone());
-				script.Replace(ifStatement.FalseStatement, ifStatement.TrueStatement.Clone());
-				script.FormatText(ifStatement);
-			}, ifStatement);
-		}
-		
-		static IfElseStatement GetIfElseStatement (RefactoringContext context)
-		{
-			var result = context.GetNode<IfElseStatement> ();
-			if (result != null && result.IfToken.Contains (context.Location))
-				return result;
-			return null;
-		}
-	}
+      }
+      yield return new CodeAction (context.TranslateString("Invert if"), script => {
+        script.Replace(ifStatement.Condition, CSharpUtil.InvertCondition(ifStatement.Condition.Clone()));
+        script.Replace(ifStatement.TrueStatement, ifStatement.FalseStatement.Clone());
+        script.Replace(ifStatement.FalseStatement, ifStatement.TrueStatement.Clone());
+        script.FormatText(ifStatement);
+      }, ifStatement);
+    }
+    
+    static IfElseStatement GetIfElseStatement (RefactoringContext context)
+    {
+      var result = context.GetNode<IfElseStatement> ();
+      if (result != null && result.IfToken.Contains (context.Location))
+        return result;
+      return null;
+    }
+  }
 }

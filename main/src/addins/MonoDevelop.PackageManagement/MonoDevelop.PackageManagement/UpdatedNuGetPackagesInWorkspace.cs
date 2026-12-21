@@ -32,114 +32,114 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdatedNuGetPackagesInWorkspace : IUpdatedNuGetPackagesInWorkspace
-	{
-		CheckForNuGetPackageUpdatesTaskRunner taskRunner;
-		IPackageManagementEvents packageManagementEvents;
-		List<ISolution> pendingSolutions = new List<ISolution> ();
-		List<UpdatedNuGetPackagesInProject> projectsWithUpdatedPackages = new List<UpdatedNuGetPackagesInProject> ();
+  internal class UpdatedNuGetPackagesInWorkspace : IUpdatedNuGetPackagesInWorkspace
+  {
+    CheckForNuGetPackageUpdatesTaskRunner taskRunner;
+    IPackageManagementEvents packageManagementEvents;
+    List<ISolution> pendingSolutions = new List<ISolution> ();
+    List<UpdatedNuGetPackagesInProject> projectsWithUpdatedPackages = new List<UpdatedNuGetPackagesInProject> ();
 
-		public UpdatedNuGetPackagesInWorkspace (
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.packageManagementEvents = packageManagementEvents;
-			this.taskRunner = CreateTaskRunner ();
-		}
+    public UpdatedNuGetPackagesInWorkspace (
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.packageManagementEvents = packageManagementEvents;
+      this.taskRunner = CreateTaskRunner ();
+    }
 
-		protected virtual CheckForNuGetPackageUpdatesTaskRunner CreateTaskRunner ()
-		{
-			return new CheckForNuGetPackageUpdatesTaskRunner (this);
-		}
+    protected virtual CheckForNuGetPackageUpdatesTaskRunner CreateTaskRunner ()
+    {
+      return new CheckForNuGetPackageUpdatesTaskRunner (this);
+    }
 
-		public void Clear ()
-		{
-			taskRunner.Stop ();
-			projectsWithUpdatedPackages = new List<UpdatedNuGetPackagesInProject> ();
-			pendingSolutions = new List<ISolution> ();
-		}
+    public void Clear ()
+    {
+      taskRunner.Stop ();
+      projectsWithUpdatedPackages = new List<UpdatedNuGetPackagesInProject> ();
+      pendingSolutions = new List<ISolution> ();
+    }
 
-		public void Clear (ISolution solution)
-		{
-			projectsWithUpdatedPackages.RemoveAll (project => project.ParentSolution.Equals (solution));
-			pendingSolutions.RemoveAll (pendingSolution => pendingSolution.Equals (solution));
-		}
+    public void Clear (ISolution solution)
+    {
+      projectsWithUpdatedPackages.RemoveAll (project => project.ParentSolution.Equals (solution));
+      pendingSolutions.RemoveAll (pendingSolution => pendingSolution.Equals (solution));
+    }
 
-		public void CheckForUpdates (ISolution solution)
-		{
-			CheckForUpdates (solution, null);
-		}
+    public void CheckForUpdates (ISolution solution)
+    {
+      CheckForUpdates (solution, null);
+    }
 
-		public void CheckForUpdates (ISolution solution, ISourceRepositoryProvider sourceRepositoryProvider)
-		{
-			GuiDispatch (() => {
+    public void CheckForUpdates (ISolution solution, ISourceRepositoryProvider sourceRepositoryProvider)
+    {
+      GuiDispatch (() => {
 
-				if (taskRunner.IsRunning) {
-					pendingSolutions.Add (solution);
-					return;
-				}
+        if (taskRunner.IsRunning) {
+          pendingSolutions.Add (solution);
+          return;
+        }
 
-				taskRunner.Start (GetProjects (solution), sourceRepositoryProvider);
-			});
-		}
+        taskRunner.Start (GetProjects (solution), sourceRepositoryProvider);
+      });
+    }
 
-		IEnumerable<IDotNetProject> GetProjects (ISolution solution)
-		{
-			if (solution != null) {
-				foreach (IDotNetProject project in solution.GetAllProjects ()) {
-					yield return project;
-				}
-			}
-		}
+    IEnumerable<IDotNetProject> GetProjects (ISolution solution)
+    {
+      if (solution != null) {
+        foreach (IDotNetProject project in solution.GetAllProjects ()) {
+          yield return project;
+        }
+      }
+    }
 
-		public void CheckForUpdatesCompleted (IEnumerable<UpdatedNuGetPackagesInProject> projects)
-		{
-			projectsWithUpdatedPackages.AddRange (projects.ToList ());
+    public void CheckForUpdatesCompleted (IEnumerable<UpdatedNuGetPackagesInProject> projects)
+    {
+      projectsWithUpdatedPackages.AddRange (projects.ToList ());
 
-			if (AnyUpdates ()) {
-				packageManagementEvents.OnUpdatedPackagesAvailable ();
-			}
+      if (AnyUpdates ()) {
+        packageManagementEvents.OnUpdatedPackagesAvailable ();
+      }
 
-			if (pendingSolutions.Any ()) {
-				var solution = pendingSolutions[0];
-				pendingSolutions.RemoveAt (0);
-				CheckForUpdates (solution);
-			}
-		}
+      if (pendingSolutions.Any ()) {
+        var solution = pendingSolutions[0];
+        pendingSolutions.RemoveAt (0);
+        CheckForUpdates (solution);
+      }
+    }
 
-		public UpdatedNuGetPackagesInProject GetUpdatedPackages (IDotNetProject project)
-		{
-			UpdatedNuGetPackagesInProject updatedPackages = projectsWithUpdatedPackages
-				.FirstOrDefault (item => item.Project.Equals (project));
+    public UpdatedNuGetPackagesInProject GetUpdatedPackages (IDotNetProject project)
+    {
+      UpdatedNuGetPackagesInProject updatedPackages = projectsWithUpdatedPackages
+        .FirstOrDefault (item => item.Project.Equals (project));
 
-			if (updatedPackages != null) {
-				return updatedPackages;
-			}
-			return new UpdatedNuGetPackagesInProject (project);
-		}
+      if (updatedPackages != null) {
+        return updatedPackages;
+      }
+      return new UpdatedNuGetPackagesInProject (project);
+    }
 
-		public bool AnyUpdates ()
-		{
-			return GuiSyncDispatch (() => {
-				return projectsWithUpdatedPackages.Any ();
-			});
-		}
+    public bool AnyUpdates ()
+    {
+      return GuiSyncDispatch (() => {
+        return projectsWithUpdatedPackages.Any ();
+      });
+    }
 
-		protected virtual void GuiDispatch (Action action)
-		{
-			Runtime.RunInMainThread (action).Wait ();
-		}
+    protected virtual void GuiDispatch (Action action)
+    {
+      Runtime.RunInMainThread (action).Wait ();
+    }
 
-		T GuiSyncDispatch<T> (Func<T> action)
-		{
-			T result = default(T);
-			GuiDispatch (() => result = action ());
-			return result;
-		}
+    T GuiSyncDispatch<T> (Func<T> action)
+    {
+      T result = default(T);
+      GuiDispatch (() => result = action ());
+      return result;
+    }
 
-		protected virtual void LogError (string message, Exception ex)
-		{
-			LoggingService.LogError (message, ex);
-		}
-	}
+    protected virtual void LogError (string message, Exception ex)
+    {
+      LoggingService.LogError (message, ex);
+    }
+  }
 }
 

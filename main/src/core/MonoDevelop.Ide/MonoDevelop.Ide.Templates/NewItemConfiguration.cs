@@ -32,46 +32,46 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class NewItemConfiguration : IStringTagModel
-	{
-		Dictionary<string, string> parameters;
+  public class NewItemConfiguration : IStringTagModel
+  {
+    Dictionary<string, string> parameters;
 
-		public NewItemConfiguration ()
-		{
-			parameters = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
-		}
+    public NewItemConfiguration ()
+    {
+      parameters = new Dictionary<string, string> (StringComparer.OrdinalIgnoreCase);
+    }
 
-		public string Directory { get; set; }
-		public string Name { get; set; }
+    public string Directory { get; set; }
+    public string Name { get; set; }
 
-		public string NameWithoutExtension {
-			get {
-				if (!string.IsNullOrEmpty (Name)) {
-					return Path.GetFileNameWithoutExtension (Name);
-				}
-				return string.Empty;
-			}
-		}
+    public string NameWithoutExtension {
+      get {
+        if (!string.IsNullOrEmpty (Name)) {
+          return Path.GetFileNameWithoutExtension (Name);
+        }
+        return string.Empty;
+      }
+    }
 
-		public string this [string name] {
-			get {
-				string result;
-				if (parameters.TryGetValue (name, out result)) {
-					return result;
-				}
-				return string.Empty;
-			}
-			set {
-				parameters [name] = value;
-			}
-		}
+    public string this [string name] {
+      get {
+        string result;
+        if (parameters.TryGetValue (name, out result)) {
+          return result;
+        }
+        return string.Empty;
+      }
+      set {
+        parameters [name] = value;
+      }
+    }
 
-		object IStringTagModel.GetValue (string name)
-		{
-			string result;
-			if (parameters.TryGetValue (name, out result))
-				return result;
-			return null;
-		}
-	}
+    object IStringTagModel.GetValue (string name)
+    {
+      string result;
+      if (parameters.TryGetValue (name, out result))
+        return result;
+      return null;
+    }
+  }
 }

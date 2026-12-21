@@ -36,135 +36,135 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class RestoreNuGetPackagesAction : IPackageAction
-	{
-		IPackageRestoreManager restoreManager;
-		MonoDevelopBuildIntegratedRestorer buildIntegratedRestorer;
-		NuGetAwareProjectPackageRestoreManager nugetAwareRestorer;
-		IMonoDevelopSolutionManager solutionManager;
-		IPackageManagementEvents packageManagementEvents;
-		Solution solution;
-		List<NuGetProject> nugetProjects;
-		List<INuGetAwareProject> nugetAwareProjects;
+  internal class RestoreNuGetPackagesAction : IPackageAction
+  {
+    IPackageRestoreManager restoreManager;
+    MonoDevelopBuildIntegratedRestorer buildIntegratedRestorer;
+    NuGetAwareProjectPackageRestoreManager nugetAwareRestorer;
+    IMonoDevelopSolutionManager solutionManager;
+    IPackageManagementEvents packageManagementEvents;
+    Solution solution;
+    List<NuGetProject> nugetProjects;
+    List<INuGetAwareProject> nugetAwareProjects;
 
-		public RestoreNuGetPackagesAction (Solution solution)
-			: this (solution, PackageManagementServices.Workspace.GetSolutionManager (solution))
-		{
-		}
+    public RestoreNuGetPackagesAction (Solution solution)
+      : this (solution, PackageManagementServices.Workspace.GetSolutionManager (solution))
+    {
+    }
 
-		internal RestoreNuGetPackagesAction (Solution solution, IMonoDevelopSolutionManager solutionManager)
-		{
-			this.solution = solution;
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
-			RestorePackagesConfigProjects = true;
+    internal RestoreNuGetPackagesAction (Solution solution, IMonoDevelopSolutionManager solutionManager)
+    {
+      this.solution = solution;
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+      RestorePackagesConfigProjects = true;
 
-			this.solutionManager = solutionManager;
-			solutionManager.ClearProjectCache ();
-		}
+      this.solutionManager = solutionManager;
+      solutionManager.ClearProjectCache ();
+    }
 
-		async Task PrepareForExecute ()
-		{
-			nugetProjects = (await solutionManager.GetNuGetProjectsAsync ()).ToList ();
+    async Task PrepareForExecute ()
+    {
+      nugetProjects = (await solutionManager.GetNuGetProjectsAsync ()).ToList ();
 
-			if (AnyProjectsUsingPackagesConfig ()) {
-				restoreManager = new PackageRestoreManager (
-					solutionManager.CreateSourceRepositoryProvider (),
-					solutionManager.Settings,
-					solutionManager
-				);
-			}
+      if (AnyProjectsUsingPackagesConfig ()) {
+        restoreManager = new PackageRestoreManager (
+          solutionManager.CreateSourceRepositoryProvider (),
+          solutionManager.Settings,
+          solutionManager
+        );
+      }
 
-			if (AnyDotNetCoreProjectsOrProjectsUsingProjectJson ()) {
-				buildIntegratedRestorer = new MonoDevelopBuildIntegratedRestorer (solutionManager);
-			}
+      if (AnyDotNetCoreProjectsOrProjectsUsingProjectJson ()) {
+        buildIntegratedRestorer = new MonoDevelopBuildIntegratedRestorer (solutionManager);
+      }
 
-			if (AnyNuGetAwareProjects ()) {
-				nugetAwareRestorer = new NuGetAwareProjectPackageRestoreManager (solutionManager);
-			}
-		}
+      if (AnyNuGetAwareProjects ()) {
+        nugetAwareRestorer = new NuGetAwareProjectPackageRestoreManager (solutionManager);
+      }
+    }
 
-		bool AnyProjectsUsingPackagesConfig ()
-		{
-			return nugetProjects.Any (project => !(project is BuildIntegratedNuGetProject));
-		}
+    bool AnyProjectsUsingPackagesConfig ()
+    {
+      return nugetProjects.Any (project => !(project is BuildIntegratedNuGetProject));
+    }
 
-		bool AnyDotNetCoreProjectsOrProjectsUsingProjectJson ()
-		{
-			return GetBuildIntegratedNuGetProjects ().Any ();
-		}
+    bool AnyDotNetCoreProjectsOrProjectsUsingProjectJson ()
+    {
+      return GetBuildIntegratedNuGetProjects ().Any ();
+    }
 
-		IEnumerable<BuildIntegratedNuGetProject> GetBuildIntegratedNuGetProjects ()
-		{
-			return nugetProjects.OfType<BuildIntegratedNuGetProject> ();
-		}
+    IEnumerable<BuildIntegratedNuGetProject> GetBuildIntegratedNuGetProjects ()
+    {
+      return nugetProjects.OfType<BuildIntegratedNuGetProject> ();
+    }
 
-		bool AnyNuGetAwareProjects ()
-		{
-			nugetAwareProjects = solution.GetAllProjects ().OfType<INuGetAwareProject> ().ToList ();
-			return nugetAwareProjects.Any ();
-		}
+    bool AnyNuGetAwareProjects ()
+    {
+      nugetAwareProjects = solution.GetAllProjects ().OfType<INuGetAwareProject> ().ToList ();
+      return nugetAwareProjects.Any ();
+    }
 
-		public bool RestorePackagesConfigProjects { get; set; }
+    public bool RestorePackagesConfigProjects { get; set; }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Restore; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Restore; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			Task task = ExecuteAsync (cancellationToken);
-			using (var restoreTask = new PackageRestoreTask (task)) {
-				task.Wait ();
-			}
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      Task task = ExecuteAsync (cancellationToken);
+      using (var restoreTask = new PackageRestoreTask (task)) {
+        task.Wait ();
+      }
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			await PrepareForExecute ();
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      await PrepareForExecute ();
 
-			if (restoreManager != null && RestorePackagesConfigProjects) {
-				using (var monitor = new PackageRestoreMonitor (restoreManager)) {
-					await restoreManager.RestoreMissingPackagesInSolutionAsync (
-						solutionManager.SolutionDirectory,
-						new NuGetProjectContext (solutionManager.Settings),
-						cancellationToken);
-				}
-			}
+      if (restoreManager != null && RestorePackagesConfigProjects) {
+        using (var monitor = new PackageRestoreMonitor (restoreManager)) {
+          await restoreManager.RestoreMissingPackagesInSolutionAsync (
+            solutionManager.SolutionDirectory,
+            new NuGetProjectContext (solutionManager.Settings),
+            cancellationToken);
+        }
+      }
 
-			if (buildIntegratedRestorer != null) {
-				await buildIntegratedRestorer.RestorePackages (
-					GetBuildIntegratedNuGetProjects (),
-					cancellationToken);
-			}
+      if (buildIntegratedRestorer != null) {
+        await buildIntegratedRestorer.RestorePackages (
+          GetBuildIntegratedNuGetProjects (),
+          cancellationToken);
+      }
 
-			if (nugetAwareRestorer != null) {
-				await nugetAwareRestorer.RestoreMissingPackagesAsync (
-					nugetAwareProjects,
-					new NuGetProjectContext (solutionManager.Settings),
-					cancellationToken);
-			}
+      if (nugetAwareRestorer != null) {
+        await nugetAwareRestorer.RestoreMissingPackagesAsync (
+          nugetAwareProjects,
+          new NuGetProjectContext (solutionManager.Settings),
+          cancellationToken);
+      }
 
-			await Runtime.RunInMainThread (() => RefreshProjectReferences ());
+      await Runtime.RunInMainThread (() => RefreshProjectReferences ());
 
-			packageManagementEvents.OnPackagesRestored ();
-		}
+      packageManagementEvents.OnPackagesRestored ();
+    }
 
-		void RefreshProjectReferences ()
-		{
-			foreach (DotNetProject dotNetProject in solution.GetAllDotNetProjects ()) {
-				dotNetProject.RefreshReferenceStatus ();
-			}
-		}
-	}
+    void RefreshProjectReferences ()
+    {
+      foreach (DotNetProject dotNetProject in solution.GetAllDotNetProjects ()) {
+        dotNetProject.RefreshReferenceStatus ();
+      }
+    }
+  }
 }
 

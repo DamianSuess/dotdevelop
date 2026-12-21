@@ -29,40 +29,40 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class TextOperation : Operation, IFilterOperation
-	{
-		string Text;
-		bool Exact;
+  public class TextOperation : Operation, IFilterOperation
+  {
+    string Text;
+    bool Exact;
 
-		public TextOperation (string text, bool exact = true)
-		{
-			Text = text;
-			Exact = exact;
-		}
+    public TextOperation (string text, bool exact = true)
+    {
+      Text = text;
+      Exact = exact;
+    }
 
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				AppResult newResult = result.Text (Text, Exact);
-				if (newResult != null) {
-					newResultSet.Add (newResult);
-				}
-			}
+      foreach (var result in resultSet) {
+        AppResult newResult = result.Text (Text, Exact);
+        if (newResult != null) {
+          newResultSet.Add (newResult);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public AppResult Filter (AppResult result)
-		{
-			return result.Text (Text, Exact);
-		}
+    public AppResult Filter (AppResult result)
+    {
+      return result.Text (Text, Exact);
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("Text (\"{0}\", {1})", Text, Exact);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("Text (\"{0}\", {1})", Text, Exact);
+    }
+  }
 }
 

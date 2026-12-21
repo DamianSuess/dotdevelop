@@ -29,22 +29,22 @@ using SimpleApp;
 
 namespace HelloWorldExtension
 {
-	[WriterWithMetadata ("meta1", 1, Id="xxx")]
-	public class HelloWriterWithMetadata: IWriterWithMetadata
-	{
-		public string Write ()
-		{
-			return "mt1";
-		}
-	}
-	
-	[WriterWithMetadata ("meta2", 2)]
-	public class HelloWriterWithMetadata2: IWriterWithMetadata
-	{
-		public string Write ()
-		{
-			return "mt2";
-		}
-	}
+  [WriterWithMetadata ("meta1", 1, Id="xxx")]
+  public class HelloWriterWithMetadata: IWriterWithMetadata
+  {
+    public string Write ()
+    {
+      return "mt1";
+    }
+  }
+  
+  [WriterWithMetadata ("meta2", 2)]
+  public class HelloWriterWithMetadata2: IWriterWithMetadata
+  {
+    public string Write ()
+    {
+      return "mt2";
+    }
+  }
 }
 

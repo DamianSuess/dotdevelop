@@ -10,7 +10,7 @@
     <RootNamespace>ConsoleProject</RootNamespace>
     <AssemblyName>ConsoleProject</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-	<Test>Foo</Test>
+  <Test>Foo</Test>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>True</DebugSymbols>
@@ -40,6 +40,6 @@
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Target Name="Test">
-		<Message Text="$(Test)" />
+    <Message Text="$(Test)" />
   </Target>
 </Project>

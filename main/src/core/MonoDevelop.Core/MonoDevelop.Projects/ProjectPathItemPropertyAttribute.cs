@@ -33,98 +33,98 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public class ProjectPathItemProperty: ItemPropertyAttribute
-	{
-		public ProjectPathItemProperty ()
-		{
-			SerializationDataType = typeof (PathDataType);
-		}
-		
-		public ProjectPathItemProperty (string name): base (name)
-		{
-			SerializationDataType = typeof (PathDataType);
-		}
-	}
-	
-	public class PathDataType: PrimitiveDataType
-	{
-		public PathDataType (Type type): base (type)
-		{
-			if (type != typeof (string) && type != typeof (FilePath))
-				throw new InvalidOperationException ("ProjectPathItemProperty can only be applied to fields of type string and FilePath");
-		}
+  public class ProjectPathItemProperty: ItemPropertyAttribute
+  {
+    public ProjectPathItemProperty ()
+    {
+      SerializationDataType = typeof (PathDataType);
+    }
+    
+    public ProjectPathItemProperty (string name): base (name)
+    {
+      SerializationDataType = typeof (PathDataType);
+    }
+  }
+  
+  public class PathDataType: PrimitiveDataType
+  {
+    public PathDataType (Type type): base (type)
+    {
+      if (type != typeof (string) && type != typeof (FilePath))
+        throw new InvalidOperationException ("ProjectPathItemProperty can only be applied to fields of type string and FilePath");
+    }
 
-		internal protected override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
-		{
-			FilePath path = value is string ? new FilePath ((string) value) : (FilePath) value;
-			if (path.IsNullOrEmpty) return null;
-			FilePath basePath = Path.GetDirectoryName (serCtx.BaseFile);
-			string file = path.ToRelative (basePath);
-			if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
-				file = file.Replace (Path.DirectorySeparatorChar, serCtx.DirectorySeparatorChar);
-			return new DataValue (Name, file);
-		}
-		
-		internal protected override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
-		{
-			string file = ((DataValue)data).Value;
-			if (!string.IsNullOrEmpty (file)) {
-				if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
-					file = file.Replace (serCtx.DirectorySeparatorChar, Path.DirectorySeparatorChar);
-				string basePath = Path.GetDirectoryName (serCtx.BaseFile);
-				file = FileService.RelativeToAbsolutePath (basePath, file);
-			}
-			if (ValueType == typeof (string))
-				return file;
-			else
-				return (FilePath) file;
-		}
-	}
-	
-	public class RelativeProjectPathItemProperty: ItemPropertyAttribute
-	{
-		public RelativeProjectPathItemProperty ()
-		{
-			SerializationDataType = typeof (RelativePathDataType);
-		}
-		
-		public RelativeProjectPathItemProperty (string name): base (name)
-		{
-			SerializationDataType = typeof (RelativePathDataType);
-		}
-	}
-	
-	public class RelativePathDataType : PrimitiveDataType
-	{
-		public RelativePathDataType (Type type): base (type)
-		{
-			if (type != typeof (string) && type != typeof (FilePath))
-				throw new InvalidOperationException ("ProjectPathItemProperty can only be applied to fields of type string and FilePath");
-		}
+    internal protected override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
+    {
+      FilePath path = value is string ? new FilePath ((string) value) : (FilePath) value;
+      if (path.IsNullOrEmpty) return null;
+      FilePath basePath = Path.GetDirectoryName (serCtx.BaseFile);
+      string file = path.ToRelative (basePath);
+      if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
+        file = file.Replace (Path.DirectorySeparatorChar, serCtx.DirectorySeparatorChar);
+      return new DataValue (Name, file);
+    }
+    
+    internal protected override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
+    {
+      string file = ((DataValue)data).Value;
+      if (!string.IsNullOrEmpty (file)) {
+        if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
+          file = file.Replace (serCtx.DirectorySeparatorChar, Path.DirectorySeparatorChar);
+        string basePath = Path.GetDirectoryName (serCtx.BaseFile);
+        file = FileService.RelativeToAbsolutePath (basePath, file);
+      }
+      if (ValueType == typeof (string))
+        return file;
+      else
+        return (FilePath) file;
+    }
+  }
+  
+  public class RelativeProjectPathItemProperty: ItemPropertyAttribute
+  {
+    public RelativeProjectPathItemProperty ()
+    {
+      SerializationDataType = typeof (RelativePathDataType);
+    }
+    
+    public RelativeProjectPathItemProperty (string name): base (name)
+    {
+      SerializationDataType = typeof (RelativePathDataType);
+    }
+  }
+  
+  public class RelativePathDataType : PrimitiveDataType
+  {
+    public RelativePathDataType (Type type): base (type)
+    {
+      if (type != typeof (string) && type != typeof (FilePath))
+        throw new InvalidOperationException ("ProjectPathItemProperty can only be applied to fields of type string and FilePath");
+    }
 
-		internal protected override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
-		{
-			FilePath path = value is string ? new FilePath ((string) value) : (FilePath) value;
-			if (path.IsNullOrEmpty) return null;
-			string file = path;
-			if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
-				file = file.Replace (Path.DirectorySeparatorChar, serCtx.DirectorySeparatorChar);
-			return new DataValue (Name, file);
-		}
-		
-		internal protected override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
-		{
-			string file = ((DataValue)data).Value;
-			if (!string.IsNullOrEmpty (file)) {
-				if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
-					file = file.Replace (serCtx.DirectorySeparatorChar, Path.DirectorySeparatorChar);
-			}
-			if (ValueType == typeof (string))
-				return file;
-			else
-				return (FilePath) file;
-		}
-	}
+    internal protected override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
+    {
+      FilePath path = value is string ? new FilePath ((string) value) : (FilePath) value;
+      if (path.IsNullOrEmpty) return null;
+      string file = path;
+      if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
+        file = file.Replace (Path.DirectorySeparatorChar, serCtx.DirectorySeparatorChar);
+      return new DataValue (Name, file);
+    }
+    
+    internal protected override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
+    {
+      string file = ((DataValue)data).Value;
+      if (!string.IsNullOrEmpty (file)) {
+        if (Path.DirectorySeparatorChar != serCtx.DirectorySeparatorChar)
+          file = file.Replace (serCtx.DirectorySeparatorChar, Path.DirectorySeparatorChar);
+      }
+      if (ValueType == typeof (string))
+        return file;
+      else
+        return (FilePath) file;
+    }
+  }
 }
 
 

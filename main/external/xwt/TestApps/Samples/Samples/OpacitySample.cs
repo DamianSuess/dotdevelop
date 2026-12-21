@@ -28,46 +28,46 @@ using Xwt;
 
 namespace Samples
 {
-	public class OpacitySample: VBox
-	{
-		public OpacitySample ()
-		{
-			bool transparent = false;
+  public class OpacitySample: VBox
+  {
+    public OpacitySample ()
+    {
+      bool transparent = false;
 
-			Button b = new Button ("Toggle Widget Opacity");
-			if (!Toolkit.CurrentEngine.SupportedFeatures.HasFlag (ToolkitFeatures.WidgetOpacity)) {
-				b.Label += ": Not supported";
-				b.Sensitive = false;
-			}
-			b.Clicked += delegate {
-				if (transparent) {
-					b.Opacity = 1;
-				}
-				else {
-					b.Opacity = 0.5;
-				}
-				transparent = !transparent;
-			};
-			PackStart (b);
+      Button b = new Button ("Toggle Widget Opacity");
+      if (!Toolkit.CurrentEngine.SupportedFeatures.HasFlag (ToolkitFeatures.WidgetOpacity)) {
+        b.Label += ": Not supported";
+        b.Sensitive = false;
+      }
+      b.Clicked += delegate {
+        if (transparent) {
+          b.Opacity = 1;
+        }
+        else {
+          b.Opacity = 0.5;
+        }
+        transparent = !transparent;
+      };
+      PackStart (b);
 
-			bool winTransparent = false;
+      bool winTransparent = false;
 
-			Button bw = new Button ("Toggle Window Opacity");
-			if (!Toolkit.CurrentEngine.SupportedFeatures.HasFlag (ToolkitFeatures.WindowOpacity)) {
-				bw.Label += ": Not supported";
-				bw.Sensitive = false;
-			}
-			bw.Clicked += delegate {
-				if (winTransparent) {
-					ParentWindow.Opacity = 1;
-				}
-				else {
-					ParentWindow.Opacity = 0.5;
-				}
-				winTransparent = !winTransparent;
-			};
-			PackStart (bw);
-		}
-	}
+      Button bw = new Button ("Toggle Window Opacity");
+      if (!Toolkit.CurrentEngine.SupportedFeatures.HasFlag (ToolkitFeatures.WindowOpacity)) {
+        bw.Label += ": Not supported";
+        bw.Sensitive = false;
+      }
+      bw.Clicked += delegate {
+        if (winTransparent) {
+          ParentWindow.Opacity = 1;
+        }
+        else {
+          ParentWindow.Opacity = 0.5;
+        }
+        winTransparent = !winTransparent;
+      };
+      PackStart (bw);
+    }
+  }
 }
 

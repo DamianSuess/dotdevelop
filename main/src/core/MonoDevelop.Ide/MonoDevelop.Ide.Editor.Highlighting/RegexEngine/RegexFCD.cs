@@ -16,13 +16,13 @@
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
     using System;
-	using System.Text;
-	using System.Collections;
+  using System.Text;
+  using System.Collections;
     using System.Globalization;
     
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexFCD
-	{
+  {
         private int[]      _intStack;
         private int        _intDepth;    
         private RegexFC[]  _fcStack;
@@ -491,12 +491,12 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     break;
 
                 default:
-				throw new ArgumentException();
+        throw new ArgumentException();
             }
         }
     }
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexFC {
         internal RegexCharClass _cc;
         internal bool _nullable;
@@ -565,9 +565,9 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
         }
     }
 
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     internal sealed class RegexPrefix
-	{
+  {
         internal String _prefix;
         internal bool _caseInsensitive;
 

@@ -34,148 +34,148 @@ using Gdk;
 
 namespace MonoDevelop.Components
 {
-	public class EventBoxTooltip : IDisposable
-	{
-		EventBox eventBox;
-		TooltipPopoverWindow tooltipWindow;
-		ImageView image;
-		Pixbuf normalPixbuf;
-		Pixbuf activePixbuf;
-		string tip;
-		bool mouseOver;
+  public class EventBoxTooltip : IDisposable
+  {
+    EventBox eventBox;
+    TooltipPopoverWindow tooltipWindow;
+    ImageView image;
+    Pixbuf normalPixbuf;
+    Pixbuf activePixbuf;
+    string tip;
+    bool mouseOver;
 
-		public Atk.Object Accessible {
-			get {
-				return eventBox.Accessible;
-			}
-		}
+    public Atk.Object Accessible {
+      get {
+        return eventBox.Accessible;
+      }
+    }
 
-		/// <summary>
-		/// The EventBox should have Visible set to false otherwise the tooltip pop window
-		/// will have the wrong location.
-		/// </summary>
-		public EventBoxTooltip (EventBox eventBox)
-		{
-			this.eventBox = eventBox;
-			eventBox.CanFocus = true;
+    /// <summary>
+    /// The EventBox should have Visible set to false otherwise the tooltip pop window
+    /// will have the wrong location.
+    /// </summary>
+    public EventBoxTooltip (EventBox eventBox)
+    {
+      this.eventBox = eventBox;
+      eventBox.CanFocus = true;
 
-			eventBox.EnterNotifyEvent += HandleEnterNotifyEvent;
-			eventBox.LeaveNotifyEvent += HandleLeaveNotifyEvent;
-			eventBox.FocusInEvent += HandleFocusInEvent;
-			eventBox.FocusOutEvent += HandleFocusOutEvent;
+      eventBox.EnterNotifyEvent += HandleEnterNotifyEvent;
+      eventBox.LeaveNotifyEvent += HandleLeaveNotifyEvent;
+      eventBox.FocusInEvent += HandleFocusInEvent;
+      eventBox.FocusOutEvent += HandleFocusOutEvent;
 
-			image = eventBox.Child as ImageView;
+      image = eventBox.Child as ImageView;
 
-			if (image != null) {
-				normalPixbuf = image.Image.ToPixbuf ();
-				activePixbuf = normalPixbuf.ColorShiftPixbuf ();
-			}
+      if (image != null) {
+        normalPixbuf = image.Image.ToPixbuf ();
+        activePixbuf = normalPixbuf.ColorShiftPixbuf ();
+      }
 
-			eventBox.FocusGrabbed += (sender, e) => {
-				if (image != null)
-					image.Image = activePixbuf.ToXwtImage ();
-			};
+      eventBox.FocusGrabbed += (sender, e) => {
+        if (image != null)
+          image.Image = activePixbuf.ToXwtImage ();
+      };
 
-			eventBox.Focused += (o, args) => {
-				if (image != null)
-					image.Image = normalPixbuf.ToXwtImage ();
-			};
+      eventBox.Focused += (o, args) => {
+        if (image != null)
+          image.Image = normalPixbuf.ToXwtImage ();
+      };
 
-			Position = PopupPosition.TopLeft;
+      Position = PopupPosition.TopLeft;
 
-			// Accessibility: Disguise this eventbox as a label
-			eventBox.Accessible.SetRole (AtkCocoa.Roles.AXStaticText);
-			eventBox.CanFocus = true;
-		}
+      // Accessibility: Disguise this eventbox as a label
+      eventBox.Accessible.SetRole (AtkCocoa.Roles.AXStaticText);
+      eventBox.CanFocus = true;
+    }
 
-		[GLib.ConnectBefore]
-		void HandleLeaveNotifyEvent (object sender, EventArgs e)
-		{
-			mouseOver = false;
-			HideTooltip ();
-		}
+    [GLib.ConnectBefore]
+    void HandleLeaveNotifyEvent (object sender, EventArgs e)
+    {
+      mouseOver = false;
+      HideTooltip ();
+    }
 
-		[GLib.ConnectBefore]
-		void HandleEnterNotifyEvent (object sender, EventArgs e)
-		{
-			mouseOver = true;
-			ShowTooltip ();
-		}
+    [GLib.ConnectBefore]
+    void HandleEnterNotifyEvent (object sender, EventArgs e)
+    {
+      mouseOver = true;
+      ShowTooltip ();
+    }
 
-		[GLib.ConnectBefore]
-		void HandleFocusOutEvent (object sender, EventArgs e)
-		{
-			mouseOver = false;
-			HideTooltip ();
-		}
+    [GLib.ConnectBefore]
+    void HandleFocusOutEvent (object sender, EventArgs e)
+    {
+      mouseOver = false;
+      HideTooltip ();
+    }
 
-		[GLib.ConnectBefore]
-		void HandleFocusInEvent (object sender, EventArgs e)
-		{
-			mouseOver = true;
-			ShowTooltip ();
-		}
+    [GLib.ConnectBefore]
+    void HandleFocusInEvent (object sender, EventArgs e)
+    {
+      mouseOver = true;
+      ShowTooltip ();
+    }
 
-		void UpdateAccessibility ()
-		{
-			eventBox.Accessible.SetLabel (tip);
-		}
+    void UpdateAccessibility ()
+    {
+      eventBox.Accessible.SetLabel (tip);
+    }
 
-		bool ShowTooltip ()
-		{
-			if (!string.IsNullOrEmpty (tip)) {
-				HideTooltip ();
-				tooltipWindow = TooltipPopoverWindow.Create ();
-				tooltipWindow.ShowArrow = true;
-				if (UseMarkup)
-					tooltipWindow.Markup = tip;
-				else
-					tooltipWindow.Text = tip;
-				tooltipWindow.Severity = Severity;
-				var rect = new Gdk.Rectangle (0, 0, eventBox.Allocation.Width, eventBox.Allocation.Height + 5);
-				tooltipWindow.ShowPopup (eventBox, rect, Position);
-			}
-			return false;
-		}
+    bool ShowTooltip ()
+    {
+      if (!string.IsNullOrEmpty (tip)) {
+        HideTooltip ();
+        tooltipWindow = TooltipPopoverWindow.Create ();
+        tooltipWindow.ShowArrow = true;
+        if (UseMarkup)
+          tooltipWindow.Markup = tip;
+        else
+          tooltipWindow.Text = tip;
+        tooltipWindow.Severity = Severity;
+        var rect = new Gdk.Rectangle (0, 0, eventBox.Allocation.Width, eventBox.Allocation.Height + 5);
+        tooltipWindow.ShowPopup (eventBox, rect, Position);
+      }
+      return false;
+    }
 
-		void HideTooltip ()
-		{
-			if (tooltipWindow != null) {
-				tooltipWindow.Destroy ();
-				tooltipWindow = null;
-			}
-		}
+    void HideTooltip ()
+    {
+      if (tooltipWindow != null) {
+        tooltipWindow.Destroy ();
+        tooltipWindow = null;
+      }
+    }
 
-		public void Dispose ()
-		{
-			HideTooltip ();
-			eventBox.EnterNotifyEvent -= HandleEnterNotifyEvent;
-			eventBox.LeaveNotifyEvent -= HandleLeaveNotifyEvent;
-			eventBox.FocusInEvent -= HandleFocusInEvent;
-			eventBox.FocusOutEvent -= HandleFocusOutEvent;
-		}
+    public void Dispose ()
+    {
+      HideTooltip ();
+      eventBox.EnterNotifyEvent -= HandleEnterNotifyEvent;
+      eventBox.LeaveNotifyEvent -= HandleLeaveNotifyEvent;
+      eventBox.FocusInEvent -= HandleFocusInEvent;
+      eventBox.FocusOutEvent -= HandleFocusOutEvent;
+    }
 
-		public string ToolTip {
-			get { return tip; }
-			set {
-				tip = value;
-				if (tooltipWindow != null) {
-					if (!string.IsNullOrEmpty (tip)) {
-						if (UseMarkup)
-							tooltipWindow.Markup = value;
-						else
-							tooltipWindow.Text = value;
-					} else
-						HideTooltip ();
-				} else if (!string.IsNullOrEmpty (tip) && mouseOver)
-					ShowTooltip ();
-				UpdateAccessibility ();
-			}
-		}
+    public string ToolTip {
+      get { return tip; }
+      set {
+        tip = value;
+        if (tooltipWindow != null) {
+          if (!string.IsNullOrEmpty (tip)) {
+            if (UseMarkup)
+              tooltipWindow.Markup = value;
+            else
+              tooltipWindow.Text = value;
+          } else
+            HideTooltip ();
+        } else if (!string.IsNullOrEmpty (tip) && mouseOver)
+          ShowTooltip ();
+        UpdateAccessibility ();
+      }
+    }
 
-		public TaskSeverity? Severity { get; set; }
-		public PopupPosition Position { get; set; }
-		public bool UseMarkup { get; set; }
-	}
+    public TaskSeverity? Severity { get; set; }
+    public PopupPosition Position { get; set; }
+    public bool UseMarkup { get; set; }
+  }
 }
 

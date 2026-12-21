@@ -27,59 +27,59 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public abstract class Caret
-	{
-		public abstract DocumentLocation Location {
-			get;
-			set;
-		}
+  public abstract class Caret
+  {
+    public abstract DocumentLocation Location {
+      get;
+      set;
+    }
 
-		public virtual int Line {
-			get {
-				return Location.Line;
-			}
-			set {
-				Location = new DocumentLocation (value, Column);
-			}
-		}
+    public virtual int Line {
+      get {
+        return Location.Line;
+      }
+      set {
+        Location = new DocumentLocation (value, Column);
+      }
+    }
 
-		public virtual int Column {
-			get {
-				return Location.Column;
-			}
-			set {
-				Location = new DocumentLocation (Line, value);
-			}
-		}
+    public virtual int Column {
+      get {
+        return Location.Column;
+      }
+      set {
+        Location = new DocumentLocation (Line, value);
+      }
+    }
 
-		public abstract int Offset {
-			get;
-			set;
-		}
+    public abstract int Offset {
+      get;
+      set;
+    }
 
-		protected virtual void OnPositionChanged (CaretLocationEventArgs args)
-		{
-			if (PositionChanged != null)
-				PositionChanged (this, args);
-		}
+    protected virtual void OnPositionChanged (CaretLocationEventArgs args)
+    {
+      if (PositionChanged != null)
+        PositionChanged (this, args);
+    }
 
-		public event EventHandler<CaretLocationEventArgs> PositionChanged;
-	}
+    public event EventHandler<CaretLocationEventArgs> PositionChanged;
+  }
 
-	public enum CaretChangeReason {
-		BufferChange,
-		Movement
-	}
+  public enum CaretChangeReason {
+    BufferChange,
+    Movement
+  }
 
-	public class CaretLocationEventArgs : DocumentLocationEventArgs
-	{
-		public Microsoft.VisualStudio.Text.ITextSnapshot Snapshot { get; }
-		public CaretChangeReason CaretChangeReason { get; } 
+  public class CaretLocationEventArgs : DocumentLocationEventArgs
+  {
+    public Microsoft.VisualStudio.Text.ITextSnapshot Snapshot { get; }
+    public CaretChangeReason CaretChangeReason { get; } 
 
-		public CaretLocationEventArgs (DocumentLocation location, Microsoft.VisualStudio.Text.ITextSnapshot textSnapshot, CaretChangeReason reason) : base (location)
-		{
-			Snapshot = textSnapshot;
-			CaretChangeReason = reason;
-		}
-	}
+    public CaretLocationEventArgs (DocumentLocation location, Microsoft.VisualStudio.Text.ITextSnapshot textSnapshot, CaretChangeReason reason) : base (location)
+    {
+      Snapshot = textSnapshot;
+      CaretChangeReason = reason;
+    }
+  }
 }

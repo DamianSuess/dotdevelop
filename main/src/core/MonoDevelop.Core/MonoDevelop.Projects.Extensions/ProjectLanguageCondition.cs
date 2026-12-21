@@ -31,36 +31,36 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	public class ProjectLanguageCondition: ConditionType
-	{
-		string language;
-		object target;
-		
-		public ProjectLanguageCondition (object obj)
-		{
-			TargetProject = obj;
-		}
-		
-		public object TargetProject {
-			get { return target; }
-			set {
-				if (target != value) {
-					target = value;
-					DotNetProject dp = target as DotNetProject;
-					if (dp != null)
-						language = dp.LanguageName;
-					else
-						language = null;
-					NotifyChanged ();
-				}
-			}
-		}
-		
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			if (string.IsNullOrEmpty (language))
-				return false;
-			return language == conditionNode.GetAttribute ("value");
-		}
-	}
+  public class ProjectLanguageCondition: ConditionType
+  {
+    string language;
+    object target;
+    
+    public ProjectLanguageCondition (object obj)
+    {
+      TargetProject = obj;
+    }
+    
+    public object TargetProject {
+      get { return target; }
+      set {
+        if (target != value) {
+          target = value;
+          DotNetProject dp = target as DotNetProject;
+          if (dp != null)
+            language = dp.LanguageName;
+          else
+            language = null;
+          NotifyChanged ();
+        }
+      }
+    }
+    
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      if (string.IsNullOrEmpty (language))
+        return false;
+      return language == conditionNode.GetAttribute ("value");
+    }
+  }
 }

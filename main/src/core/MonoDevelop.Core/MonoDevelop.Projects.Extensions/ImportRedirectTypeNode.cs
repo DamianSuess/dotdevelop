@@ -28,13 +28,13 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	class ImportRedirectTypeNode: ExtensionNode
-	{
-		[NodeAttribute ("project")]
-		public string Project { get; set; }
+  class ImportRedirectTypeNode: ExtensionNode
+  {
+    [NodeAttribute ("project")]
+    public string Project { get; set; }
 
-		[NodeAttribute ("target")]
-		public string Target { get; set; }
-	}
+    [NodeAttribute ("target")]
+    public string Target { get; set; }
+  }
 }
 

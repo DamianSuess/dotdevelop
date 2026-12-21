@@ -30,52 +30,52 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger.Visualizer
 {
-	public class PixbufVisualizer: ValueVisualizer
-	{
-		#region IValueVisualizer implementation
-		public override bool CanVisualize (ObjectValue val)
-		{
-			return val.TypeName == "Gdk.Pixbuf";
-		}
+  public class PixbufVisualizer: ValueVisualizer
+  {
+    #region IValueVisualizer implementation
+    public override bool CanVisualize (ObjectValue val)
+    {
+      return val.TypeName == "Gdk.Pixbuf";
+    }
 
-		public override bool IsDefaultVisualizer (ObjectValue val)
-		{
-			return true;
-		}
-		
-		public override Gtk.Widget GetVisualizerWidget (ObjectValue val)
-		{
-			var ops = DebuggingService.DebuggerSession.EvaluationOptions.Clone ();
-			string file = Path.GetTempFileName ();
-			Gdk.Pixbuf pixbuf;
+    public override bool IsDefaultVisualizer (ObjectValue val)
+    {
+      return true;
+    }
+    
+    public override Gtk.Widget GetVisualizerWidget (ObjectValue val)
+    {
+      var ops = DebuggingService.DebuggerSession.EvaluationOptions.Clone ();
+      string file = Path.GetTempFileName ();
+      Gdk.Pixbuf pixbuf;
 
-			ops.AllowTargetInvoke = true;
+      ops.AllowTargetInvoke = true;
 
-			try {
-				var pix = (RawValue) val.GetRawValue (ops);
-				pix.CallMethod ("Save", file, "png");
-				pixbuf = new Gdk.Pixbuf (file);
-			} finally {
-				File.Delete (file);
-			}
+      try {
+        var pix = (RawValue) val.GetRawValue (ops);
+        pix.CallMethod ("Save", file, "png");
+        pixbuf = new Gdk.Pixbuf (file);
+      } finally {
+        File.Delete (file);
+      }
 
-			var sc = new Gtk.ScrolledWindow ();
-			sc.ShadowType = Gtk.ShadowType.In;
-			sc.HscrollbarPolicy = Gtk.PolicyType.Automatic;
-			sc.VscrollbarPolicy = Gtk.PolicyType.Automatic;
-			var image = new Gtk.Image (pixbuf);
-			sc.AddWithViewport (image);
-			sc.ShowAll ();
-			return sc;
-		}
+      var sc = new Gtk.ScrolledWindow ();
+      sc.ShadowType = Gtk.ShadowType.In;
+      sc.HscrollbarPolicy = Gtk.PolicyType.Automatic;
+      sc.VscrollbarPolicy = Gtk.PolicyType.Automatic;
+      var image = new Gtk.Image (pixbuf);
+      sc.AddWithViewport (image);
+      sc.ShowAll ();
+      return sc;
+    }
 
-		public override string Name {
-			get {
-				return "Pixbuf";
-			}
-		}
-		
-		#endregion
-	}
+    public override string Name {
+      get {
+        return "Pixbuf";
+      }
+    }
+    
+    #endregion
+  }
 }
 

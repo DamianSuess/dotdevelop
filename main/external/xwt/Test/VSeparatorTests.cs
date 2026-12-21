@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class VSeparatorTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new VSeparator ();
-		}
-	}
+  public class VSeparatorTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new VSeparator ();
+    }
+  }
 }
 

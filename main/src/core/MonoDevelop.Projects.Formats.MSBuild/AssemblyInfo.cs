@@ -53,5 +53,5 @@ using System.Runtime.CompilerServices;
 
 class MSBuildConsts
 {
-	public const string Version = "15.0";
+  public const string Version = "15.0";
 }

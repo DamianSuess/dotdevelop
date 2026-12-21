@@ -31,10 +31,10 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Projects
 {
-	public class UnknownConfiguration: SolutionItemConfiguration
-	{
-		public UnknownConfiguration (): base ("Unknown Configuration")
-		{
-		}
-	}
+  public class UnknownConfiguration: SolutionItemConfiguration
+  {
+    public UnknownConfiguration (): base ("Unknown Configuration")
+    {
+    }
+  }
 }

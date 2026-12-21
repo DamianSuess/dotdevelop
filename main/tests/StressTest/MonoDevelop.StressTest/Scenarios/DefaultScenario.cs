@@ -34,95 +34,95 @@ using UserInterfaceTests;
 
 namespace MonoDevelop.StressTest
 {
-	[NoLeak(typeof (Projects.Solution))]
-	public class DefaultScenario : IEditorTestScenario
-	{
-		readonly FilePath[] filesToOpen = Array.Empty<FilePath> ();
+  [NoLeak(typeof (Projects.Solution))]
+  public class DefaultScenario : IEditorTestScenario
+  {
+    readonly FilePath[] filesToOpen = Array.Empty<FilePath> ();
 
-		public DefaultScenario (FilePath solutionFileName)
-		{
-			SolutionFileName = solutionFileName;
-		}
+    public DefaultScenario (FilePath solutionFileName)
+    {
+      SolutionFileName = solutionFileName;
+    }
 
-		public DefaultScenario (FilePath solutionFileName, IEnumerable<string> filesToOpen) : this (solutionFileName)
-		{
-			this.filesToOpen = filesToOpen
-				.Select (fileToOpen => solutionFileName.ParentDirectory.Combine (fileToOpen))
-				.ToArray ();
-		}
+    public DefaultScenario (FilePath solutionFileName, IEnumerable<string> filesToOpen) : this (solutionFileName)
+    {
+      this.filesToOpen = filesToOpen
+        .Select (fileToOpen => solutionFileName.ParentDirectory.Combine (fileToOpen))
+        .ToArray ();
+    }
 
-		public EditorTestRun EditorRunConfiguration { get; } = EditorTestRun.Default;
-		public FilePath SolutionFileName { get; set; }
-		public IEnumerable<string> TextToEnter { get; set; } = Enumerable.Empty<string> ();
+    public EditorTestRun EditorRunConfiguration { get; } = EditorTestRun.Default;
+    public FilePath SolutionFileName { get; set; }
+    public IEnumerable<string> TextToEnter { get; set; } = Enumerable.Empty<string> ();
 
-		bool firstRun = true;
+    bool firstRun = true;
 
-		[NoLeak ("MonoDevelop.SourceEditor.ExtensibleTextEditor")]
-		[NoLeak ("Microsoft.VisualStudio.Text.Editor.Implementation.CocoaTextViewControl")] // vs-editor-core part of the chain
-		[NoLeak ("MonoDevelop.TextEditor.CocoaTextViewContent")] // MD part of the chain.
-		public void Run ()
-		{
-			if (firstRun) {
-				Workbench.OpenWorkspace (SolutionFileName);
-				firstRun = false;
-			}
+    [NoLeak ("MonoDevelop.SourceEditor.ExtensibleTextEditor")]
+    [NoLeak ("Microsoft.VisualStudio.Text.Editor.Implementation.CocoaTextViewControl")] // vs-editor-core part of the chain
+    [NoLeak ("MonoDevelop.TextEditor.CocoaTextViewContent")] // MD part of the chain.
+    public void Run ()
+    {
+      if (firstRun) {
+        Workbench.OpenWorkspace (SolutionFileName);
+        firstRun = false;
+      }
 
-			RunTypingTest ();
+      RunTypingTest ();
 
-			// Rebuild.
-			WorkbenchExtensions.RebuildSolution ();
+      // Rebuild.
+      WorkbenchExtensions.RebuildSolution ();
 
-			// Debug.
-			WorkbenchExtensions.Debug ();
+      // Debug.
+      WorkbenchExtensions.Debug ();
 
-			// Force focus of text editor. Otherwise the text editor is not
-			// properly focused after the debug session finishes - the caret
-			// does not blink and TextEditorCommands no longer work.
-			// AutoTestClientSession.EnterText works without needing to
-			// focus the workbench.
-			WorkbenchExtensions.GrabDesktopFocus ();
+      // Force focus of text editor. Otherwise the text editor is not
+      // properly focused after the debug session finishes - the caret
+      // does not blink and TextEditorCommands no longer work.
+      // AutoTestClientSession.EnterText works without needing to
+      // focus the workbench.
+      WorkbenchExtensions.GrabDesktopFocus ();
 
-			// Close all documents.
-			WorkbenchExtensions.CloseAllOpenFiles ();
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
-		}
+      // Close all documents.
+      WorkbenchExtensions.CloseAllOpenFiles ();
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
+    }
 
-		void RunTypingTest ()
-		{
-			var openFile = filesToOpen.LastOrDefault ();
-			if (openFile == null) {
-				return;
-			}
+    void RunTypingTest ()
+    {
+      var openFile = filesToOpen.LastOrDefault ();
+      if (openFile == null) {
+        return;
+      }
 
-			// Open files.
-			WorkbenchExtensions.OpenFiles (filesToOpen);
+      // Open files.
+      WorkbenchExtensions.OpenFiles (filesToOpen);
 
-			// Wait for the text area to be available.
-			var area = TestService.Session.WaitForElement (IdeQuery.TextAreaForFile (openFile), 30000);
-			Assert.That (area, Has.Length.EqualTo (1));
+      // Wait for the text area to be available.
+      var area = TestService.Session.WaitForElement (IdeQuery.TextAreaForFile (openFile), 30000);
+      Assert.That (area, Has.Length.EqualTo (1));
 
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
 
-			// Go to the start of the document.
-			TextEditor.MoveCaretToDocumentStart ();
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
+      // Go to the start of the document.
+      TextEditor.MoveCaretToDocumentStart ();
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
 
-			if (!TextToEnter.Any ()) {
-				return;
-			}
+      if (!TextToEnter.Any ()) {
+        return;
+      }
 
-			// Make some changes to the active file and then remove the changes.
-			TextEditor.EnterText (TextToEnter);
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
+      // Make some changes to the active file and then remove the changes.
+      TextEditor.EnterText (TextToEnter);
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
 
-			WorkbenchExtensions.SaveFile ();
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
+      WorkbenchExtensions.SaveFile ();
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
 
-			TextEditor.DeleteToLineStart ();
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
+      TextEditor.DeleteToLineStart ();
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
 
-			WorkbenchExtensions.SaveFile ();
-			UserInterfaceTests.Ide.WaitForIdeIdle ();
-		}
-	}
+      WorkbenchExtensions.SaveFile ();
+      UserInterfaceTests.Ide.WaitForIdeIdle ();
+    }
+  }
 }

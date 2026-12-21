@@ -29,40 +29,40 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class SeparatorBackend: ViewBackend<NSBox,IWidgetEventSink>, ISeparatorBackend
-	{
-		public SeparatorBackend ()
-		{
-		}
-		
-		public void Initialize (Orientation dir)
-		{
-			ViewObject = new SeparatorWidget ();
-			ResetFittingSize ();
-		}
-	}
-	
-	class SeparatorWidget: NSBox, IViewObject
-	{
-		public SeparatorWidget ()
-		{
-			BoxType = NSBoxType.NSBoxSeparator;
-		}
-		
-		public ViewBackend Backend { get; set; }
-		
-		public NSView View {
-			get { return this; }
-		}
+  public class SeparatorBackend: ViewBackend<NSBox,IWidgetEventSink>, ISeparatorBackend
+  {
+    public SeparatorBackend ()
+    {
+    }
+    
+    public void Initialize (Orientation dir)
+    {
+      ViewObject = new SeparatorWidget ();
+      ResetFittingSize ();
+    }
+  }
+  
+  class SeparatorWidget: NSBox, IViewObject
+  {
+    public SeparatorWidget ()
+    {
+      BoxType = NSBoxType.NSBoxSeparator;
+    }
+    
+    public ViewBackend Backend { get; set; }
+    
+    public NSView View {
+      get { return this; }
+    }
 
-		public override bool AllowsVibrancy {
-			get {
-				// we don't support vibrancy
-				if (EffectiveAppearance.AllowsVibrancy)
-					return false;
-				return base.AllowsVibrancy;
-			}
-		}
-	}
+    public override bool AllowsVibrancy {
+      get {
+        // we don't support vibrancy
+        if (EffectiveAppearance.AllowsVibrancy)
+          return false;
+        return base.AllowsVibrancy;
+      }
+    }
+  }
 }
 

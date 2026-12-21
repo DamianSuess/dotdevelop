@@ -6,34 +6,34 @@ using System;
 
 namespace MonoDevelop.Debugger
 {
-	class ImageSourceGlyphFactory<T> : IGlyphFactory
-		where T : IGlyphTag
-	{
-		private readonly ImageId imageId;
-		readonly IImageService imageService;
+  class ImageSourceGlyphFactory<T> : IGlyphFactory
+    where T : IGlyphTag
+  {
+    private readonly ImageId imageId;
+    readonly IImageService imageService;
 #if MAC
-		private AppKit.NSImage nsImageCache;
+    private AppKit.NSImage nsImageCache;
 #endif
-		public ImageSourceGlyphFactory (ImageId imageId, IImageService imageService)
-		{
-			this.imageId = imageId;
-			this.imageService = imageService;
-		}
+    public ImageSourceGlyphFactory (ImageId imageId, IImageService imageService)
+    {
+      this.imageId = imageId;
+      this.imageService = imageService;
+    }
 
-		public object GenerateGlyph (ITextViewLine line, IGlyphTag tag)
-		{
-			if (!(tag is T)) {
-				return null;
-			}
+    public object GenerateGlyph (ITextViewLine line, IGlyphTag tag)
+    {
+      if (!(tag is T)) {
+        return null;
+      }
 #if MAC
-			if (nsImageCache == null)
-				nsImageCache = (AppKit.NSImage)imageService.GetImage (imageId);
-			var imageView = AppKit.NSImageView.FromImage (nsImageCache);
-			imageView.SetFrameSize (imageView.FittingSize);
-			return imageView;
+      if (nsImageCache == null)
+        nsImageCache = (AppKit.NSImage)imageService.GetImage (imageId);
+      var imageView = AppKit.NSImageView.FromImage (nsImageCache);
+      imageView.SetFrameSize (imageView.FittingSize);
+      return imageView;
 #else
-			throw new NotImplementedException ();
+      throw new NotImplementedException ();
 #endif
-		}
-	}
+    }
+  }
 }

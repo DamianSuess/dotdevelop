@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class FormatStringProblemIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TooFewArguments()
-		{
-			var input = @"
+  [TestFixture]
+  public class FormatStringProblemIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TooFewArguments()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -43,17 +43,17 @@ class TestClass
 		string.Format(""{0}"");
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
 
-		[Test]
-		public void SupportsFixedArguments()
-		{
-			var input = @"
+    [Test]
+    public void SupportsFixedArguments()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -65,16 +65,16 @@ class TestClass
 	{
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresCallWithUnknownNumberOfArguments()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresCallWithUnknownNumberOfArguments()
+    {
+      var input = @"
 class TestClass
 {
 	string Bar(params object[] args)
@@ -82,16 +82,16 @@ class TestClass
 		return string.Format(""{1}"", args);
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void FormatItemIndexOutOfRangeOfArguments()
-		{
-			var input = @"
+    [Test]
+    public void FormatItemIndexOutOfRangeOfArguments()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -99,16 +99,16 @@ class TestClass
 		string.Format(""{1}"", 1);
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-		}
-		
-		[Test]
-		public void FormatItemIndexOutOfRangeOfArguments_ExplicitArrayCreation()
-		{
-			var input = @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+    }
+    
+    [Test]
+    public void FormatItemIndexOutOfRangeOfArguments_ExplicitArrayCreation()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -116,16 +116,16 @@ class TestClass
 		string.Format(""{1}"", new object[] { 1 });
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-		}
-		
-		[Test]
-		public void FormatItemMissingEndBrace()
-		{
-			var input = @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+    }
+    
+    [Test]
+    public void FormatItemMissingEndBrace()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -134,15 +134,15 @@ class TestClass
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new FormatStringProblemIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-			
-		[Test]
-		public void UnescapedLeftBrace()
-		{
-				var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new FormatStringProblemIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
+      
+    [Test]
+    public void UnescapedLeftBrace()
+    {
+        var input = @"
 class TestClass
 {
 	void Foo()
@@ -151,15 +151,15 @@ class TestClass
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresStringWithGoodArguments()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresStringWithGoodArguments()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -167,16 +167,16 @@ class TestClass
 		string.Format(""{0}"", ""arg0"");
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresStringWithGoodArguments_ExplicitArrayCreation()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresStringWithGoodArguments_ExplicitArrayCreation()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -184,16 +184,16 @@ class TestClass
 		string.Format(""{0} {1}"", new object[] { ""arg0"", ""arg1"" });
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
-		[Test]
-		public void IgnoresNonFormattingCall()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresNonFormattingCall()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -201,16 +201,16 @@ class TestClass
 		string lower = string.ToLower(""{0}"");
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void HandlesCallsWithExtraArguments()
-		{
-			var input = @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void HandlesCallsWithExtraArguments()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo()
@@ -218,17 +218,17 @@ class TestClass
 		Foo(1);
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new FormatStringProblemIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
 
-		[Test]
-		public void TooManyArguments()
-		{
-			TestIssue<FormatStringProblemIssue>(@"
+    [Test]
+    public void TooManyArguments()
+    {
+      TestIssue<FormatStringProblemIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -236,12 +236,12 @@ class TestClass
 		string.Format(""{0}"", 1, 2);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void UnreferencedArgument()
-		{
-			TestIssue<FormatStringProblemIssue>(@"
+    [Test]
+    public void UnreferencedArgument()
+    {
+      TestIssue<FormatStringProblemIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -249,15 +249,15 @@ class TestClass
 		string.Format(""{0} {2}"", 1, 2, 3);
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 14405 - Incorrect "argument not used in string format" warning
-		/// </summary>
-		[Test]
-		public void TestBug14405()
-		{
-			TestWrongContext<FormatStringProblemIssue>(@"
+    /// <summary>
+    /// Bug 14405 - Incorrect "argument not used in string format" warning
+    /// </summary>
+    [Test]
+    public void TestBug14405()
+    {
+      TestWrongContext<FormatStringProblemIssue>(@"
 using System;
 class TestClass
 {
@@ -266,11 +266,11 @@ class TestClass
 		DateTime.ParseExact(""expiresString"", ""s"", System.Globalization.CultureInfo.InvariantCulture);
 	}
 }");
-		}
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<FormatStringProblemIssue>(@"
+    }
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<FormatStringProblemIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -279,15 +279,15 @@ class TestClass
 		string.Format(""{0}"", 1, 2);
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 15867 - Wrong Context for string formatting
-		/// </summary>
-		[Test]
-		public void TestBug15867()
-		{
-			TestWrongContext<FormatStringProblemIssue>(@"
+    /// <summary>
+    /// Bug 15867 - Wrong Context for string formatting
+    /// </summary>
+    [Test]
+    public void TestBug15867()
+    {
+      TestWrongContext<FormatStringProblemIssue>(@"
 class TestClass
 {
 	void Foo()
@@ -296,7 +296,7 @@ class TestClass
 		d.ToString(""G29"", System.Globalization.CultureInfo.InvariantCulture);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -35,12 +35,12 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public class MemberNodeCommandHandler : NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			var member = CurrentNode.DataItem as ISymbol;
-			IdeApp.ProjectOperations.JumpToDeclaration (member);
-		}
-	}
+  public class MemberNodeCommandHandler : NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      var member = CurrentNode.DataItem as ISymbol;
+      IdeApp.ProjectOperations.JumpToDeclaration (member);
+    }
+  }
 }

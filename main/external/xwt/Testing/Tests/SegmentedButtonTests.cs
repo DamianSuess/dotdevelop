@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class SegmentedButtonTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new SegmentedButton ();
-		}
-	}
+  public class SegmentedButtonTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new SegmentedButton ();
+    }
+  }
 }
 

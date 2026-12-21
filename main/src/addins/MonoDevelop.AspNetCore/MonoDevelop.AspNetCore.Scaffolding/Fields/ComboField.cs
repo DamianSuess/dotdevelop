@@ -29,17 +29,17 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class ComboField : ScaffolderField
-	{
-		public ComboField (string commandLineName, string displayName, Task<IEnumerable<string>> options, bool isEditable = false, string placeholderText = null) : base (commandLineName, displayName)
-		{
-			Options = options;
-			IsEditable = isEditable;
-			PlaceholderText = placeholderText;
-		}
+  class ComboField : ScaffolderField
+  {
+    public ComboField (string commandLineName, string displayName, Task<IEnumerable<string>> options, bool isEditable = false, string placeholderText = null) : base (commandLineName, displayName)
+    {
+      Options = options;
+      IsEditable = isEditable;
+      PlaceholderText = placeholderText;
+    }
 
-		public bool IsEditable { get; }
-		public string PlaceholderText { get; }
-		public Task<IEnumerable<string>> Options { get; }
-	}
+    public bool IsEditable { get; }
+    public string PlaceholderText { get; }
+    public Task<IEnumerable<string>> Options { get; }
+  }
 }

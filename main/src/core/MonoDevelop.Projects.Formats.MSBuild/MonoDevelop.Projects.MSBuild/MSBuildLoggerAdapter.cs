@@ -31,105 +31,105 @@ using Microsoft.Build.Utilities;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	class MSBuildLoggerAdapter: LoggerAdapter
-	{
-		ILogger [] loggers;
-		IEventSource eventSource;
-		TargetLogger eventsLogger;
-		readonly List<MSBuildTargetResult> results = new List<MSBuildTargetResult> ();
+  class MSBuildLoggerAdapter: LoggerAdapter
+  {
+    ILogger [] loggers;
+    IEventSource eventSource;
+    TargetLogger eventsLogger;
+    readonly List<MSBuildTargetResult> results = new List<MSBuildTargetResult> ();
 
-		class LocalLogger : Logger
-		{
-			internal MSBuildLoggerAdapter Adapter;
+    class LocalLogger : Logger
+    {
+      internal MSBuildLoggerAdapter Adapter;
 
-			public override void Initialize (IEventSource eventSource)
-			{
-				Adapter.Initialize (eventSource);
-			}
+      public override void Initialize (IEventSource eventSource)
+      {
+        Adapter.Initialize (eventSource);
+      }
 
-			public override void Shutdown ()
-			{
-				Adapter.Shutdown ();
-			}
-		}
+      public override void Shutdown ()
+      {
+        Adapter.Shutdown ();
+      }
+    }
 
-		/// <summary>
-		/// MSBuild loggers bound to the MD loggers
-		/// </summary>
-		/// <value>The loggers.</value>
-		public ILogger [] Loggers {
-			get {
-				return loggers;
-			}
-		}
+    /// <summary>
+    /// MSBuild loggers bound to the MD loggers
+    /// </summary>
+    /// <value>The loggers.</value>
+    public ILogger [] Loggers {
+      get {
+        return loggers;
+      }
+    }
 
-		public MSBuildLoggerAdapter (IEngineLogWriter logWriter, MSBuildVerbosity verbosity) : base (logWriter)
-		{
-			// LocalLogger will be used to collect build result information.
-			// ConsoleLogger is used for the regular build output
-			// TargetLogger collects and fordwards build events requested by the client
+    public MSBuildLoggerAdapter (IEngineLogWriter logWriter, MSBuildVerbosity verbosity) : base (logWriter)
+    {
+      // LocalLogger will be used to collect build result information.
+      // ConsoleLogger is used for the regular build output
+      // TargetLogger collects and fordwards build events requested by the client
 
-			var logger = new LocalLogger () { Adapter = this };
-			if (logWriter != null) {
-				var consoleLogger = new ConsoleLogger (ProjectBuilder.GetVerbosity (verbosity), LogWrite, null, null);
-				eventsLogger = new TargetLogger (logWriter.RequiredEvents, LogEvent);
-				loggers = new ILogger [] { logger, consoleLogger, eventsLogger };
-			} else {
-				loggers = new ILogger [] { logger };
-			}
-		}
+      var logger = new LocalLogger () { Adapter = this };
+      if (logWriter != null) {
+        var consoleLogger = new ConsoleLogger (ProjectBuilder.GetVerbosity (verbosity), LogWrite, null, null);
+        eventsLogger = new TargetLogger (logWriter.RequiredEvents, LogEvent);
+        loggers = new ILogger [] { logger, consoleLogger, eventsLogger };
+      } else {
+        loggers = new ILogger [] { logger };
+      }
+    }
 
-		public override IEngineLogWriter EngineLogWriter {
-			get {
-				return base.EngineLogWriter;
-			}
-			set {
-				base.EngineLogWriter = value;
-				eventsLogger.EventFilter = value.RequiredEvents;
-			}
-		}
+    public override IEngineLogWriter EngineLogWriter {
+      get {
+        return base.EngineLogWriter;
+      }
+      set {
+        base.EngineLogWriter = value;
+        eventsLogger.EventFilter = value.RequiredEvents;
+      }
+    }
 
-		public List<MSBuildTargetResult> BuildResult {
-			get { return results; }
-		}
+    public List<MSBuildTargetResult> BuildResult {
+      get { return results; }
+    }
 
-		public void AddLogger (ILogger logger)
-		{
-			var newLoggers = new ILogger [loggers.Length + 1];
-			Array.Copy (loggers, newLoggers, loggers.Length);
-			newLoggers [loggers.Length] = logger;
-			loggers = newLoggers;
-		}
+    public void AddLogger (ILogger logger)
+    {
+      var newLoggers = new ILogger [loggers.Length + 1];
+      Array.Copy (loggers, newLoggers, loggers.Length);
+      newLoggers [loggers.Length] = logger;
+      loggers = newLoggers;
+    }
 
-		void Initialize (IEventSource eventSource)
-		{
-			this.eventSource = eventSource;
-			eventSource.WarningRaised += EventSourceWarningRaised;
-			eventSource.ErrorRaised += EventSourceErrorRaised;
-		}
+    void Initialize (IEventSource eventSource)
+    {
+      this.eventSource = eventSource;
+      eventSource.WarningRaised += EventSourceWarningRaised;
+      eventSource.ErrorRaised += EventSourceErrorRaised;
+    }
 
-		void Shutdown ()
-		{
-			eventSource.ErrorRaised -= EventSourceErrorRaised;
-			eventSource.WarningRaised -= EventSourceWarningRaised;
-		}
+    void Shutdown ()
+    {
+      eventSource.ErrorRaised -= EventSourceErrorRaised;
+      eventSource.WarningRaised -= EventSourceWarningRaised;
+    }
 
-		void EventSourceWarningRaised (object sender, BuildWarningEventArgs e)
-		{
-			results.Add (new MSBuildTargetResult (
-				e.ProjectFile, true, e.Subcategory, e.Code, e.File,
-				e.LineNumber, e.ColumnNumber, e.ColumnNumber, e.EndLineNumber,
-				e.Message, e.HelpKeyword)
-			);
-		}
+    void EventSourceWarningRaised (object sender, BuildWarningEventArgs e)
+    {
+      results.Add (new MSBuildTargetResult (
+        e.ProjectFile, true, e.Subcategory, e.Code, e.File,
+        e.LineNumber, e.ColumnNumber, e.ColumnNumber, e.EndLineNumber,
+        e.Message, e.HelpKeyword)
+      );
+    }
 
-		void EventSourceErrorRaised (object sender, BuildErrorEventArgs e)
-		{
-			results.Add (new MSBuildTargetResult (
-				e.ProjectFile, false, e.Subcategory, e.Code, e.File,
-				e.LineNumber, e.ColumnNumber, e.ColumnNumber, e.EndLineNumber,
-				e.Message, e.HelpKeyword)
-			);
-		}
-	}
+    void EventSourceErrorRaised (object sender, BuildErrorEventArgs e)
+    {
+      results.Add (new MSBuildTargetResult (
+        e.ProjectFile, false, e.Subcategory, e.Code, e.File,
+        e.LineNumber, e.ColumnNumber, e.ColumnNumber, e.EndLineNumber,
+        e.Message, e.HelpKeyword)
+      );
+    }
+  }
 }

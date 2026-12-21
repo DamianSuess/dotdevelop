@@ -2,7 +2,7 @@
 // HtmlResultWriter.cs
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2006, 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,44 +36,44 @@ using Gendarme.Framework;
 
 namespace Gendarme {
 
-	public class HtmlResultWriter : ResultWriter {
+  public class HtmlResultWriter : ResultWriter {
 
-		private string temp_filename;
+    private string temp_filename;
 
-		public HtmlResultWriter (IRunner runner, string fileName)
-			: base (runner, fileName)
-		{
-			temp_filename = Path.GetTempFileName ();
-		}
+    public HtmlResultWriter (IRunner runner, string fileName)
+      : base (runner, fileName)
+    {
+      temp_filename = Path.GetTempFileName ();
+    }
 
-		protected override void Write()
-		{
-			using (XmlResultWriter writer = new XmlResultWriter (Runner, temp_filename)) {
-				writer.Report ();
-			}
-		}
+    protected override void Write()
+    {
+      using (XmlResultWriter writer = new XmlResultWriter (Runner, temp_filename)) {
+        writer.Report ();
+      }
+    }
 
-		protected override void Finish ()
-		{
-			// load XSL file from embedded resource
-			using (Stream s = Helpers.GetStreamFromResource ("gendarme.xsl")) {
-				if (s == null)
-					throw new InvalidDataException ("Could not locate XSL style sheet inside resources.");
-				// process the XML result with the XSL file
-				XslCompiledTransform xslt = new XslCompiledTransform ();
-				using (XmlTextReader xmlReader = new XmlTextReader (s))
-					xslt.Load (xmlReader);
-				xslt.Transform (temp_filename, FileName);
-			}
-		}
+    protected override void Finish ()
+    {
+      // load XSL file from embedded resource
+      using (Stream s = Helpers.GetStreamFromResource ("gendarme.xsl")) {
+        if (s == null)
+          throw new InvalidDataException ("Could not locate XSL style sheet inside resources.");
+        // process the XML result with the XSL file
+        XslCompiledTransform xslt = new XslCompiledTransform ();
+        using (XmlTextReader xmlReader = new XmlTextReader (s))
+          xslt.Load (xmlReader);
+        xslt.Transform (temp_filename, FileName);
+      }
+    }
 
-		[ThreadModel (ThreadModel.SingleThread)]
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing) {
-				if (File.Exists (temp_filename))
-					File.Delete (temp_filename);
-			}
-		}
-	}
+    [ThreadModel (ThreadModel.SingleThread)]
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing) {
+        if (File.Exists (temp_filename))
+          File.Delete (temp_filename);
+      }
+    }
+  }
 }

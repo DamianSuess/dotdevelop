@@ -33,11 +33,11 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class CodeCompletionAccessibleTests : TestBase
-	{
-		
-		static string testClass = @"
+  [TestFixture]
+  public class CodeCompletionAccessibleTests : TestBase
+  {
+    
+    static string testClass = @"
 using System;
 
 public class TestClass
@@ -78,10 +78,10 @@ public class TestClass
 	private static int PrivStaticProperty { get; set; }
 	private static void PrivStaticMethod () { }
 ";
-		[Test()]
-		public void TestDerivedClassGeneralAccess ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(testClass + @"}
+    [Test()]
+    public void TestDerivedClassGeneralAccess ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(testClass + @"}
 // from
 class Test : TestClass {
 	public void Foo ()
@@ -89,48 +89,48 @@ class Test : TestClass {
 		$a$
 	}
 }", provider => {
-				Assert.IsNotNull (provider.Find ("PubField"), "'PubField' not found.");
-				Assert.IsNotNull (provider.Find ("PubProperty"), "'PubProperty' not found.");
-				Assert.IsNotNull (provider.Find ("PubMethod"), "'PubMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("ProtField"), "'ProtField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtProperty"), "'ProtProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtMethod"), "'ProtMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("ProtOrInternalField"), "'ProtOrInternalField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"), "'ProtOrInternalProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"), "'ProtOrInternalMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("ProtAndInternalField"), "'ProtAndInternalField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtAndInternalProperty"), "'ProtAndInternalProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtAndInternalMethod"), "'ProtAndInternalMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("InternalField"), "'InternalField' not found.");
-				Assert.IsNotNull (provider.Find ("InternalProperty"), "'InternalProperty' not found.");
-				Assert.IsNotNull (provider.Find ("InternalMethod"), "'InternalMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("PubStaticField"), "'PubStaticField' not found.");
-				Assert.IsNotNull (provider.Find ("PubStaticProperty"), "'PubStaticProperty' not found.");
-				Assert.IsNotNull (provider.Find ("PubStaticMethod"), "'PubStaticMethod' not found.");
-				
-				Assert.IsNotNull (provider.Find ("ProtStaticField"), "'ProtStaticField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtStaticProperty"), "'ProtStaticProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtStaticMethod"), "'ProtStaticMethod' not found.");
-				
-				Assert.IsNull (provider.Find ("PrivField"), "'PrivField' found.");
-				Assert.IsNull (provider.Find ("PrivProperty"), "'PrivProperty' found.");
-				Assert.IsNull (provider.Find ("PrivMethod"), "'PrivMethod' found.");
+        Assert.IsNotNull (provider.Find ("PubField"), "'PubField' not found.");
+        Assert.IsNotNull (provider.Find ("PubProperty"), "'PubProperty' not found.");
+        Assert.IsNotNull (provider.Find ("PubMethod"), "'PubMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("ProtField"), "'ProtField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtProperty"), "'ProtProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtMethod"), "'ProtMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("ProtOrInternalField"), "'ProtOrInternalField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"), "'ProtOrInternalProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"), "'ProtOrInternalMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("ProtAndInternalField"), "'ProtAndInternalField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtAndInternalProperty"), "'ProtAndInternalProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtAndInternalMethod"), "'ProtAndInternalMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("InternalField"), "'InternalField' not found.");
+        Assert.IsNotNull (provider.Find ("InternalProperty"), "'InternalProperty' not found.");
+        Assert.IsNotNull (provider.Find ("InternalMethod"), "'InternalMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("PubStaticField"), "'PubStaticField' not found.");
+        Assert.IsNotNull (provider.Find ("PubStaticProperty"), "'PubStaticProperty' not found.");
+        Assert.IsNotNull (provider.Find ("PubStaticMethod"), "'PubStaticMethod' not found.");
+        
+        Assert.IsNotNull (provider.Find ("ProtStaticField"), "'ProtStaticField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtStaticProperty"), "'ProtStaticProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtStaticMethod"), "'ProtStaticMethod' not found.");
+        
+        Assert.IsNull (provider.Find ("PrivField"), "'PrivField' found.");
+        Assert.IsNull (provider.Find ("PrivProperty"), "'PrivProperty' found.");
+        Assert.IsNull (provider.Find ("PrivMethod"), "'PrivMethod' found.");
 
-				Assert.IsNull (provider.Find ("PrivStaticField"), "'PrivStaticField' found.");
-				Assert.IsNull (provider.Find ("PrivStaticProperty"), "'PrivStaticProperty' found.");
-				Assert.IsNull (provider.Find ("PrivStaticMethod"), "'PrivStaticMethod' found.");
-			});
-		}
-	
-		[Test()]
-		public void TestDerivedClassMemberReferenceAccess ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest(testClass + @"}
+        Assert.IsNull (provider.Find ("PrivStaticField"), "'PrivStaticField' found.");
+        Assert.IsNull (provider.Find ("PrivStaticProperty"), "'PrivStaticProperty' found.");
+        Assert.IsNull (provider.Find ("PrivStaticMethod"), "'PrivStaticMethod' found.");
+      });
+    }
+  
+    [Test()]
+    public void TestDerivedClassMemberReferenceAccess ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest(testClass + @"}
 // from
 class Test : TestClass {
 	public void Foo ()
@@ -138,101 +138,101 @@ class Test : TestClass {
 		$this.$
 	}
 }", provider => {
-				Assert.IsNotNull (provider.Find ("PubField"), "'PubField' not found.");
-				Assert.IsNotNull (provider.Find ("PubProperty"), "'PubProperty' not found.");
-				Assert.IsNotNull (provider.Find ("PubMethod"), "'PubMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("ProtField"), "'ProtField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtProperty"), "'ProtProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtMethod"), "'ProtMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("ProtOrInternalField"), "'ProtOrInternalField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"), "'ProtOrInternalProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"), "'ProtOrInternalMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("ProtAndInternalField"), "'ProtAndInternalField' not found.");
-				Assert.IsNotNull (provider.Find ("ProtAndInternalProperty"), "'ProtAndInternalProperty' not found.");
-				Assert.IsNotNull (provider.Find ("ProtAndInternalMethod"), "'ProtAndInternalMethod' not found.");
-	
-				Assert.IsNotNull (provider.Find ("InternalField"), "'InternalField' not found.");
-				Assert.IsNotNull (provider.Find ("InternalProperty"), "'InternalProperty' not found.");
-				Assert.IsNotNull (provider.Find ("InternalMethod"), "'InternalMethod' not found.");
-	
-//				Assert.IsNotNull (provider.Find ("PubStaticField"), "'PubStaticField' not found.");
-//				Assert.IsNotNull (provider.Find ("PubStaticProperty"), "'PubStaticProperty' not found.");
-//				Assert.IsNotNull (provider.Find ("PubStaticMethod"), "'PubStaticMethod' not found.");
-//				
-//				Assert.IsNotNull (provider.Find ("ProtStaticField"), "'ProtStaticField' not found.");
-//				Assert.IsNotNull (provider.Find ("ProtStaticProperty"), "'ProtStaticProperty' not found.");
-//				Assert.IsNotNull (provider.Find ("ProtStaticMethod"), "'ProtStaticMethod' not found.");
-//				
-				Assert.IsNull (provider.Find ("PrivField"), "'PrivField' found.");
-				Assert.IsNull (provider.Find ("PrivProperty"), "'PrivProperty' found.");
-				Assert.IsNull (provider.Find ("PrivMethod"), "'PrivMethod' found.");
+        Assert.IsNotNull (provider.Find ("PubField"), "'PubField' not found.");
+        Assert.IsNotNull (provider.Find ("PubProperty"), "'PubProperty' not found.");
+        Assert.IsNotNull (provider.Find ("PubMethod"), "'PubMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("ProtField"), "'ProtField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtProperty"), "'ProtProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtMethod"), "'ProtMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("ProtOrInternalField"), "'ProtOrInternalField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"), "'ProtOrInternalProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"), "'ProtOrInternalMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("ProtAndInternalField"), "'ProtAndInternalField' not found.");
+        Assert.IsNotNull (provider.Find ("ProtAndInternalProperty"), "'ProtAndInternalProperty' not found.");
+        Assert.IsNotNull (provider.Find ("ProtAndInternalMethod"), "'ProtAndInternalMethod' not found.");
+  
+        Assert.IsNotNull (provider.Find ("InternalField"), "'InternalField' not found.");
+        Assert.IsNotNull (provider.Find ("InternalProperty"), "'InternalProperty' not found.");
+        Assert.IsNotNull (provider.Find ("InternalMethod"), "'InternalMethod' not found.");
+  
+//        Assert.IsNotNull (provider.Find ("PubStaticField"), "'PubStaticField' not found.");
+//        Assert.IsNotNull (provider.Find ("PubStaticProperty"), "'PubStaticProperty' not found.");
+//        Assert.IsNotNull (provider.Find ("PubStaticMethod"), "'PubStaticMethod' not found.");
+//        
+//        Assert.IsNotNull (provider.Find ("ProtStaticField"), "'ProtStaticField' not found.");
+//        Assert.IsNotNull (provider.Find ("ProtStaticProperty"), "'ProtStaticProperty' not found.");
+//        Assert.IsNotNull (provider.Find ("ProtStaticMethod"), "'ProtStaticMethod' not found.");
+//        
+        Assert.IsNull (provider.Find ("PrivField"), "'PrivField' found.");
+        Assert.IsNull (provider.Find ("PrivProperty"), "'PrivProperty' found.");
+        Assert.IsNull (provider.Find ("PrivMethod"), "'PrivMethod' found.");
 
-				Assert.IsNull (provider.Find ("PrivStaticField"), "'PrivStaticField' found.");
-				Assert.IsNull (provider.Find ("PrivStaticProperty"), "'PrivStaticProperty' found.");
-				Assert.IsNull (provider.Find ("PrivStaticMethod"), "'PrivStaticMethod' found.");
-			});
-		}
-	
+        Assert.IsNull (provider.Find ("PrivStaticField"), "'PrivStaticField' found.");
+        Assert.IsNull (provider.Find ("PrivStaticProperty"), "'PrivStaticProperty' found.");
+        Assert.IsNull (provider.Find ("PrivStaticMethod"), "'PrivStaticMethod' found.");
+      });
+    }
+  
 
 
-		[Test()]
-		public void TestNonStaticClassAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+    [Test()]
+    public void TestNonStaticClassAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"
 	void TestMethod () 
 	{
 		$this.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			CodeCompletionBugTests.CheckProtectedObjectMembers (provider); // 5 from System.Object
-			Assert.IsNotNull (provider.Find ("PubField"));
-			Assert.IsNotNull (provider.Find ("PubProperty"));
-			Assert.IsNotNull (provider.Find ("PubMethod"));
-			
-			Assert.IsNotNull (provider.Find ("ProtField"));
-			Assert.IsNotNull (provider.Find ("ProtProperty"));
-			Assert.IsNotNull (provider.Find ("ProtMethod"));
-			
-			Assert.IsNotNull (provider.Find ("PrivField"));
-			Assert.IsNotNull (provider.Find ("PrivProperty"));
-			Assert.IsNotNull (provider.Find ("PrivMethod"));
-		}
-		
-		[Test()]
-		public void TestInternalAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+      Assert.IsNotNull (provider, "provider == null");
+      
+      CodeCompletionBugTests.CheckProtectedObjectMembers (provider); // 5 from System.Object
+      Assert.IsNotNull (provider.Find ("PubField"));
+      Assert.IsNotNull (provider.Find ("PubProperty"));
+      Assert.IsNotNull (provider.Find ("PubMethod"));
+      
+      Assert.IsNotNull (provider.Find ("ProtField"));
+      Assert.IsNotNull (provider.Find ("ProtProperty"));
+      Assert.IsNotNull (provider.Find ("ProtMethod"));
+      
+      Assert.IsNotNull (provider.Find ("PrivField"));
+      Assert.IsNotNull (provider.Find ("PrivProperty"));
+      Assert.IsNotNull (provider.Find ("PrivMethod"));
+    }
+    
+    [Test()]
+    public void TestInternalAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"
 	void TestMethod () 
 	{
 		$this.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			Assert.IsNotNull (provider.Find ("InternalField"));
-			Assert.IsNotNull (provider.Find ("InternalProperty"));
-			Assert.IsNotNull (provider.Find ("InternalMethod"));
-			
-			Assert.IsNotNull (provider.Find ("ProtAndInternalField"));
-			Assert.IsNotNull (provider.Find ("ProtAndInternalProperty"));
-			Assert.IsNotNull (provider.Find ("ProtAndInternalMethod"));
-			
-			Assert.IsNotNull (provider.Find ("ProtOrInternalField"));
-			Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"));
-			Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"));
-		}
-		
-		[Test()]
-		public void TestInternalAccessOutside ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+      Assert.IsNotNull (provider, "provider == null");
+      
+      Assert.IsNotNull (provider.Find ("InternalField"));
+      Assert.IsNotNull (provider.Find ("InternalProperty"));
+      Assert.IsNotNull (provider.Find ("InternalMethod"));
+      
+      Assert.IsNotNull (provider.Find ("ProtAndInternalField"));
+      Assert.IsNotNull (provider.Find ("ProtAndInternalProperty"));
+      Assert.IsNotNull (provider.Find ("ProtAndInternalMethod"));
+      
+      Assert.IsNotNull (provider.Find ("ProtOrInternalField"));
+      Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"));
+      Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"));
+    }
+    
+    [Test()]
+    public void TestInternalAccessOutside ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"
 } 
 class Test2 {
@@ -242,47 +242,47 @@ class Test2 {
 		$tc.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			Assert.IsNotNull (provider.Find ("InternalField"), "InternalField == null");
-			Assert.IsNotNull (provider.Find ("InternalProperty"), "InternalProperty == null");
-			Assert.IsNotNull (provider.Find ("InternalMethod"), "InternalMethod == null");
-			
-			Assert.IsNotNull (provider.Find ("ProtOrInternalField"), "ProtOrInternalField == null");
-			Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"), "ProtOrInternalProperty == null");
-			Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"), "ProtOrInternalMethod == null");
-		}
-		
-		[Test()]
-		public void TestStaticClassAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+      Assert.IsNotNull (provider, "provider == null");
+      
+      Assert.IsNotNull (provider.Find ("InternalField"), "InternalField == null");
+      Assert.IsNotNull (provider.Find ("InternalProperty"), "InternalProperty == null");
+      Assert.IsNotNull (provider.Find ("InternalMethod"), "InternalMethod == null");
+      
+      Assert.IsNotNull (provider.Find ("ProtOrInternalField"), "ProtOrInternalField == null");
+      Assert.IsNotNull (provider.Find ("ProtOrInternalProperty"), "ProtOrInternalProperty == null");
+      Assert.IsNotNull (provider.Find ("ProtOrInternalMethod"), "ProtOrInternalMethod == null");
+    }
+    
+    [Test()]
+    public void TestStaticClassAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"
 	void TestMethod () 
 	{
 		$TestClass.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			CodeCompletionBugTests.CheckStaticObjectMembers (provider); // 2 from System.Object
-			Assert.IsNotNull (provider.Find ("PubStaticField"));
-			Assert.IsNotNull (provider.Find ("PubStaticProperty"));
-			Assert.IsNotNull (provider.Find ("PubStaticMethod"));
-			
-			Assert.IsNotNull (provider.Find ("ProtStaticField"));
-			Assert.IsNotNull (provider.Find ("ProtStaticProperty"));
-			Assert.IsNotNull (provider.Find ("ProtStaticMethod"));
-			
-			Assert.IsNotNull (provider.Find ("PrivStaticField"));
-			Assert.IsNotNull (provider.Find ("PrivStaticProperty"));
-			Assert.IsNotNull (provider.Find ("PrivStaticMethod"));
-		}
-		
-		[Test()]
-		public void TestExternalNonStaticClassAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+      Assert.IsNotNull (provider, "provider == null");
+      
+      CodeCompletionBugTests.CheckStaticObjectMembers (provider); // 2 from System.Object
+      Assert.IsNotNull (provider.Find ("PubStaticField"));
+      Assert.IsNotNull (provider.Find ("PubStaticProperty"));
+      Assert.IsNotNull (provider.Find ("PubStaticMethod"));
+      
+      Assert.IsNotNull (provider.Find ("ProtStaticField"));
+      Assert.IsNotNull (provider.Find ("ProtStaticProperty"));
+      Assert.IsNotNull (provider.Find ("ProtStaticMethod"));
+      
+      Assert.IsNotNull (provider.Find ("PrivStaticField"));
+      Assert.IsNotNull (provider.Find ("PrivStaticProperty"));
+      Assert.IsNotNull (provider.Find ("PrivStaticMethod"));
+    }
+    
+    [Test()]
+    public void TestExternalNonStaticClassAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"}
 class AClass {
 	void TestMethod () 
@@ -291,18 +291,18 @@ class AClass {
 		$c.$ 
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			CodeCompletionBugTests.CheckObjectMembers (provider);
-			Assert.IsNotNull (provider.Find ("PubField"));
-			Assert.IsNotNull (provider.Find ("PubProperty"));
-			Assert.IsNotNull (provider.Find ("PubMethod"));
-		}
-		
-		[Test()]
-		public void TestExternalStaticClassAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+      Assert.IsNotNull (provider, "provider == null");
+      
+      CodeCompletionBugTests.CheckObjectMembers (provider);
+      Assert.IsNotNull (provider.Find ("PubField"));
+      Assert.IsNotNull (provider.Find ("PubProperty"));
+      Assert.IsNotNull (provider.Find ("PubMethod"));
+    }
+    
+    [Test()]
+    public void TestExternalStaticClassAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"}
 class AClass {
 	void TestMethod () 
@@ -310,18 +310,18 @@ class AClass {
 		$TestClass.$ 
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			CodeCompletionBugTests.CheckStaticObjectMembers (provider); // 2 members
-			Assert.IsNotNull (provider.Find ("PubStaticField"));
-			Assert.IsNotNull (provider.Find ("PubStaticProperty"));
-			Assert.IsNotNull (provider.Find ("PubStaticMethod"));
-		}
-		
-		[Test()]
-		public void TestExternalNonStaticSubclassAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
+      Assert.IsNotNull (provider, "provider == null");
+      
+      CodeCompletionBugTests.CheckStaticObjectMembers (provider); // 2 members
+      Assert.IsNotNull (provider.Find ("PubStaticField"));
+      Assert.IsNotNull (provider.Find ("PubStaticProperty"));
+      Assert.IsNotNull (provider.Find ("PubStaticMethod"));
+    }
+    
+    [Test()]
+    public void TestExternalNonStaticSubclassAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (testClass +
 @"}
 class AClass : TestClass {
 	void TestMethod () 
@@ -329,21 +329,21 @@ class AClass : TestClass {
 		$this.$ 
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			
-			CodeCompletionBugTests.CheckProtectedObjectMembers (provider);
-			Assert.IsNotNull (provider.Find ("PubField"));
-			Assert.IsNotNull (provider.Find ("PubProperty"));
-			Assert.IsNotNull (provider.Find ("PubMethod"));
-			Assert.IsNotNull (provider.Find ("ProtField"));
-			Assert.IsNotNull (provider.Find ("ProtProperty"));
-			Assert.IsNotNull (provider.Find ("ProtMethod"));
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      
+      CodeCompletionBugTests.CheckProtectedObjectMembers (provider);
+      Assert.IsNotNull (provider.Find ("PubField"));
+      Assert.IsNotNull (provider.Find ("PubProperty"));
+      Assert.IsNotNull (provider.Find ("PubMethod"));
+      Assert.IsNotNull (provider.Find ("ProtField"));
+      Assert.IsNotNull (provider.Find ("ProtProperty"));
+      Assert.IsNotNull (provider.Find ("ProtMethod"));
+    }
 
-		[Test()]
-		public void TestThisProtectedMemberAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestThisProtectedMemberAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -359,14 +359,14 @@ class Test2 : Test
 		$this.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
 
-		[Test()]
-		public void TestBasePrivateMemberAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestBasePrivateMemberAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 testClass + @"
 }
 
@@ -377,16 +377,16 @@ class Test : TestClass
 		$base.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNull (provider.Find ("PrivField"), "field 'PrivField' found, but shouldn't.");
-			Assert.IsNull (provider.Find ("PrivProperty"), "property 'PrivProperty' found, but shouldn't.");
-			Assert.IsNull (provider.Find ("PrivMethod"), "method 'PrivMethod' found, but shouldn't.");
-			
-		}
-		[Test()]
-		public void TestBaseProtectedMemberAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNull (provider.Find ("PrivField"), "field 'PrivField' found, but shouldn't.");
+      Assert.IsNull (provider.Find ("PrivProperty"), "property 'PrivProperty' found, but shouldn't.");
+      Assert.IsNull (provider.Find ("PrivMethod"), "method 'PrivMethod' found, but shouldn't.");
+      
+    }
+    [Test()]
+    public void TestBaseProtectedMemberAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -402,13 +402,13 @@ class Test2 : Test
 		$base.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
-		}
-		[Test()]
-		public void TestBasePublicMemberAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "method 'Test' not found.");
+    }
+    [Test()]
+    public void TestBasePublicMemberAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 testClass + @"
 class Test : TestClass
 {
@@ -417,17 +417,17 @@ class Test : TestClass
 		$base.$
 	}
 } }");
-			Assert.IsNotNull (provider, "provider == null");
-			CodeCompletionBugTests.CheckObjectMembers (provider);
-			Assert.IsNotNull (provider.Find ("PubField"), "field 'PubField' not found.");
-			Assert.IsNotNull (provider.Find ("PubProperty"), "property 'PubProperty' not found.");
-			Assert.IsNotNull (provider.Find ("PubMethod"), "method 'PubMethod' not found.");
-			
-		}
-		[Test()]
-		public void TestProtectedMemberAccess2 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      CodeCompletionBugTests.CheckObjectMembers (provider);
+      Assert.IsNotNull (provider.Find ("PubField"), "field 'PubField' not found.");
+      Assert.IsNotNull (provider.Find ("PubProperty"), "property 'PubProperty' not found.");
+      Assert.IsNotNull (provider.Find ("PubMethod"), "method 'PubMethod' not found.");
+      
+    }
+    [Test()]
+    public void TestProtectedMemberAccess2 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -443,28 +443,28 @@ class Test2
 		$(new Test ()).$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNull (provider.Find ("Test"), "method 'Test' found, but shouldn't.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNull (provider.Find ("Test"), "method 'Test' found, but shouldn't.");
+    }
 
-		[Test()]
-		public void TestGenericParameter ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+    [Test()]
+    public void TestGenericParameter ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 class Foo<T>
 {
 	$public $
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("T"), "generic parameter 'T' not found");
-		}
-		
-		[Test()]
-		public void TestUnclosedMember ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("T"), "generic parameter 'T' not found");
+    }
+    
+    [Test()]
+    public void TestUnclosedMember ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 
 class C
@@ -476,15 +476,15 @@ class C
 
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("C"), "class 'C' not found");
-		}
-		
-		
-		[Test()]
-		public void TestUnclosedMember2 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("C"), "class 'C' not found");
+    }
+    
+    
+    [Test()]
+    public void TestUnclosedMember2 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"using System;
 
 namespace ConsoleTest
@@ -507,14 +507,14 @@ namespace ConsoleTest
 			$M$
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("MainClass"), "class 'MainClass' not found");
-		}
-		
-		[Test()]
-		public void TestGenericParameterB ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("MainClass"), "class 'MainClass' not found");
+    }
+    
+    [Test()]
+    public void TestGenericParameterB ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 class Foo<T>
 {
@@ -524,15 +524,15 @@ class Foo<T>
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("T"), "generic parameter 'T' not found");
-			Assert.IsNotNull (provider.Find ("TValue"), "generic parameter 'TValue' found");
-		}
-		
-		[Test()]
-		public void TestGenericParameterC ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("T"), "generic parameter 'T' not found");
+      Assert.IsNotNull (provider.Find ("TValue"), "generic parameter 'TValue' found");
+    }
+    
+    [Test()]
+    public void TestGenericParameterC ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 class Foo<T>
 {
@@ -542,15 +542,15 @@ class Foo<T>
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("T"), "generic parameter 'T' not found");
-			Assert.IsNotNull (provider.Find ("TValue"), "generic parameter 'TValue' not found");
-		}
-		
-		[Test()]
-		public void TestInheritedInnerClasses ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("T"), "generic parameter 'T' not found");
+      Assert.IsNotNull (provider.Find ("TValue"), "generic parameter 'TValue' not found");
+    }
+    
+    [Test()]
+    public void TestInheritedInnerClasses ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class A {
 	public class B {
@@ -566,14 +566,14 @@ public class C : A
 		$something.$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("MethodB"), "method 'MethodB' not found");
-		}
-		
-		[Test()]
-		public void TestNamespaceAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("MethodB"), "method 'MethodB' not found");
+    }
+    
+    [Test()]
+    public void TestNamespaceAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 namespace Foo.Bar {
 	class B
@@ -590,14 +590,14 @@ namespace Foo {
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("B"), "class 'B' not found");
-		}
-		
-		[Test()]
-		public void TestNamespaceAccess2 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("B"), "class 'B' not found");
+    }
+    
+    [Test()]
+    public void TestNamespaceAccess2 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 namespace Foo.Bar {
 	class B
@@ -615,16 +615,16 @@ namespace FooBar {
 		}
 	}
 }");
-			// either provider == null, or B not found
-			if (provider != null)
-				Assert.IsNull (provider.Find ("B"), "class 'B' found, but shouldn't");
-		}
-		
-		
-		[Test()]
-		public void TestNamespaceAccess3 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      // either provider == null, or B not found
+      if (provider != null)
+        Assert.IsNull (provider.Find ("B"), "class 'B' found, but shouldn't");
+    }
+    
+    
+    [Test()]
+    public void TestNamespaceAccess3 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 namespace SomeTest.TestNS {
 	class TestClass 
@@ -645,14 +645,14 @@ namespace A {
 	}
 }		
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNull (provider.Find ("TestNS"), "namespace 'TestNS' found, but shouldn't");
-		}
-		
-		[Test()]
-		public void TestNamespaceAccess4 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNull (provider.Find ("TestNS"), "namespace 'TestNS' found, but shouldn't");
+    }
+    
+    [Test()]
+    public void TestNamespaceAccess4 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 namespace SomeTest.TestNS {
 	class TestClass 
@@ -672,14 +672,14 @@ namespace SomeTest {
 	}
 }		
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestNS"), "namespace 'TestNS' not found");
-		}
-		
-		[Test()]
-		public void TestHideClassesWithPrivateConstructor ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestNS"), "namespace 'TestNS' not found");
+    }
+    
+    [Test()]
+    public void TestHideClassesWithPrivateConstructor ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class A
 {
@@ -701,15 +701,15 @@ class Example
 	}
 }		
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("A"), "class 'A' not found");
-			Assert.IsNull (provider.Find ("TestClass"), "class 'TestClass' found, but shouldn't.");
-		}
-		
-		[Test()]
-		public void TestAttributePropertyAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("A"), "class 'A' not found");
+      Assert.IsNull (provider.Find ("TestClass"), "class 'TestClass' found, but shouldn't.");
+    }
+    
+    [Test()]
+    public void TestAttributePropertyAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class TestAttribute : System.Attribute
 {
@@ -730,15 +730,15 @@ public class Program
 	
 }	
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("MyIntProperty"), "property 'MyIntProperty' not found");
-			Assert.IsNotNull (provider.Find ("MyStringProperty"), "property 'MyStringProperty' not found");
-		}
-		
-		[Test()]
-		public void TestInnerClassEnumAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("MyIntProperty"), "property 'MyIntProperty' not found");
+      Assert.IsNotNull (provider.Find ("MyStringProperty"), "property 'MyStringProperty' not found");
+    }
+    
+    [Test()]
+    public void TestInnerClassEnumAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class TestInnerEnum
 {
@@ -752,16 +752,16 @@ public class TestInnerEnum
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("A"), "field 'A' not found");
-			Assert.IsNotNull (provider.Find ("B"), "field 'B' not found");
-			Assert.IsNotNull (provider.Find ("C"), "field 'C' not found");
-		}
-		
-		[Test()]
-		public void TestInnerClassPrivateOuterMembersAccess ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("A"), "field 'A' not found");
+      Assert.IsNotNull (provider.Find ("B"), "field 'B' not found");
+      Assert.IsNotNull (provider.Find ("C"), "field 'C' not found");
+    }
+    
+    [Test()]
+    public void TestInnerClassPrivateOuterMembersAccess ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class TestClass
 {
@@ -778,14 +778,14 @@ public class TestClass
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
-		}
-		
-		[Test()]
-		public void TestExplicitGenericMethodParameter ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
+    }
+    
+    [Test()]
+    public void TestExplicitGenericMethodParameter ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class TestClass
 {
@@ -803,14 +803,14 @@ public class Test
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
+    }
 
-		[Test()]
-		public void TestImplicitGenericMethodParameter ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestImplicitGenericMethodParameter ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class TestClass
 {
@@ -828,14 +828,14 @@ public class Test
 	}
 }
  ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
-		}
-		
-		[Test()]
-		public void TestImplicitGenericMethodParameterComplex ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
+    }
+    
+    [Test()]
+    public void TestImplicitGenericMethodParameterComplex ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 using System;
 
@@ -863,14 +863,14 @@ class Test
 		
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
+    }
 
-		[Test()]
-		public void TestImplicitGenericArrayMethodParameter ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestImplicitGenericArrayMethodParameter ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 public class TestClass
 {
@@ -889,14 +889,14 @@ public class Test
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
-		}
-		
-		[Test()]
-		public void TestExplicitResolving ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
+    }
+    
+    [Test()]
+    public void TestExplicitResolving ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 interface IMyInterface {
 	object this [object i] { get; }
@@ -926,15 +926,15 @@ class TestClass
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
-		}
-		
-		[Test()]
-		public void TestAlias ()
-			
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("TestMethod"), "method 'TestMethod' not found");
+    }
+    
+    [Test()]
+    public void TestAlias ()
+      
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 namespace A
 {
@@ -969,14 +969,14 @@ namespace X
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("MyMethod"), "method 'MyMethod' not found");			
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("MyMethod"), "method 'MyMethod' not found");      
+    }
 
-		[Test()]
-		public void TestEnumInnerClass ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestEnumInnerClass ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 using System;
 namespace CaptainHook.Mail
@@ -1001,16 +1001,16 @@ namespace CaptainHook.Mail
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNull (provider.Find ("CaptainHook.Mail.TestClass.ParsingState"), "class 'CaptainHook.Mail.TestClass.ParsingState' found!");
-			Assert.IsNull (provider.Find ("TestClass.ParsingState"), "class 'TestClass.ParsingState' found!");
-			Assert.IsNotNull (provider.Find ("ParsingState"), "class 'ParsingState' not found");
-		}
-		
-		[Test()]
-		public void TestInheritableTypeContext ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNull (provider.Find ("CaptainHook.Mail.TestClass.ParsingState"), "class 'CaptainHook.Mail.TestClass.ParsingState' found!");
+      Assert.IsNull (provider.Find ("TestClass.ParsingState"), "class 'TestClass.ParsingState' found!");
+      Assert.IsNotNull (provider.Find ("ParsingState"), "class 'ParsingState' not found");
+    }
+    
+    [Test()]
+    public void TestInheritableTypeContext ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -1020,15 +1020,15 @@ class Test
 
 $class Test2 : Test.$
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Inner"), "class 'Inner' not found.");
-			Assert.IsNull (provider.Find ("Foo"), "method 'Foo' found.");
-		}
-		
-		[Test()]
-		public void TestInheritableTypeContextCase2 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Inner"), "class 'Inner' not found.");
+      Assert.IsNull (provider.Find ("Foo"), "method 'Foo' found.");
+    }
+    
+    [Test()]
+    public void TestInheritableTypeContextCase2 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 namespace A {
 	class Test
@@ -1042,16 +1042,16 @@ namespace A {
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Inner"), "class 'Inner' not found.");
-			Assert.IsNull (provider.Find ("Foo"), "method 'Foo' found.");
-		}
-		
-		
-		[Test()]
-		public void TestInheritableTypeWhereContext ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Inner"), "class 'Inner' not found.");
+      Assert.IsNull (provider.Find ("Foo"), "method 'Foo' found.");
+    }
+    
+    
+    [Test()]
+    public void TestInheritableTypeWhereContext ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"
 class Test
 {
@@ -1061,15 +1061,15 @@ class Test
 
 $class Test2<T> where T : Test.$
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Inner"), "class 'Inner' not found.");
-			Assert.IsNull (provider.Find ("Foo"), "method 'Foo' found.");
-		}
-		
-		[Test()]
-		public void TestEnumAssignment ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Inner"), "class 'Inner' not found.");
+      Assert.IsNull (provider.Find ("Foo"), "method 'Foo' found.");
+    }
+    
+    [Test()]
+    public void TestEnumAssignment ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 public enum TestEnum { A, B, C}
 
@@ -1080,17 +1080,17 @@ class TestClass
 		$TestEnum test = $
 	}
 }");
-			Assert.IsNotNull (provider, "provider not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
-		
-		[Test()]
-		public void TestEnumAssignmentCase2 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
+    
+    [Test()]
+    public void TestEnumAssignmentCase2 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 public enum TestEnum { A, B, C}
 
@@ -1102,17 +1102,17 @@ class TestClass
 		$test = $
 	}
 }");
-			Assert.IsNotNull (provider, "provider not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
-		
-		[Test()]
-		public void TestEnumAsParameter ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
+    
+    [Test()]
+    public void TestEnumAsParameter ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 public enum TestEnum { A, B, C}
 
@@ -1124,17 +1124,17 @@ class TestClass
 		$Bar ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
-	
-		[Test]
-		public void TestEnumInExtensionMethod()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider(@"
+      Assert.IsNotNull (provider, "provider not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
+  
+    [Test]
+    public void TestEnumInExtensionMethod()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider(@"
 public enum TestEnum { A, B, C}
 static class Ext { public static void Foo(this object o, TestEnum str) {} }
 class Test
@@ -1144,17 +1144,17 @@ class Test
 		$args.Foo($
 	}
 }");
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
-		
-		
-		[Test]
-		public void TestEnumInExtensionMethodStaticInvocation()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider(@"
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
+    
+    
+    [Test]
+    public void TestEnumInExtensionMethodStaticInvocation()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider(@"
 public enum TestEnum { A, B, C}
 static class Ext { public static void Foo(this object o, TestEnum str) {} }
 class Test
@@ -1164,17 +1164,17 @@ class Test
 		$Ext.Foo(args, $
 	}
 }");
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
 
 
-		[Test()]
-		public void TestEnumAsParameterCase2 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+    [Test()]
+    public void TestEnumAsParameterCase2 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 public enum TestEnum { A, B, C}
 
@@ -1186,17 +1186,17 @@ class TestClass
 		$Bar (5, $
 	}
 }");
-			Assert.IsNotNull (provider, "provider not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
-		
-		[Test()]
-		public void TestInnerEnums ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider, "provider not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
+    
+    [Test()]
+    public void TestInnerEnums ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 public class InnerEnumTest
 {
@@ -1212,18 +1212,18 @@ class TestClass
 		$test.Bar ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider not found.");
-			Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum"), "enum 'InnerEnumTest.TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum.A"), "enum 'InnerEnumTest.TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum.B"), "enum 'InnerEnumTest.TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum.C"), "enum 'InnerEnumTest.TestEnum.C' not found.");
-		}
+      Assert.IsNotNull (provider, "provider not found.");
+      Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum"), "enum 'InnerEnumTest.TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum.A"), "enum 'InnerEnumTest.TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum.B"), "enum 'InnerEnumTest.TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("InnerEnumTest.TestEnum.C"), "enum 'InnerEnumTest.TestEnum.C' not found.");
+    }
 
-		[Test()]
-		public void TestEnumInBinaryOperatorExpression ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (
-				@"
+    [Test()]
+    public void TestEnumInBinaryOperatorExpression ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (
+        @"
 [Flags]
 public enum TestEnum { A, B, C}
 
@@ -1234,18 +1234,18 @@ public void Foo ()
 $TestEnum test = TestEnum.A | T$
 }
 }", provider => {
-				Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-				Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-				Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-				Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-			});
-		}
-		
-		[Test()]
-		public void TestEnumComparison ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider(
-				@"
+        Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+        Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+        Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+        Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+      });
+    }
+    
+    [Test()]
+    public void TestEnumComparison ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider(
+        @"
 public enum TestEnum { A, B, C}
 
 class TestClass
@@ -1257,19 +1257,19 @@ class TestClass
 		$if (A(1,2,""foo"") == $
 	}
 }");
-			Assert.IsFalse(provider.AutoCompleteEmptyMatch);
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
+      Assert.IsFalse(provider.AutoCompleteEmptyMatch);
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
 
-		
-		[Test()]
-		public void TestEnumComparisonCase2 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider(
-				@"
+    
+    [Test()]
+    public void TestEnumComparisonCase2 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider(
+        @"
 public enum TestEnum { A, B, C}
 
 class TestClass
@@ -1281,17 +1281,17 @@ class TestClass
 		$if (A(1,2,""foo"") != $
 	}
 }");
-			Assert.IsFalse(provider.AutoCompleteEmptyMatch);
-			Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
-			Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
-		}
+      Assert.IsFalse(provider.AutoCompleteEmptyMatch);
+      Assert.IsNotNull (provider.Find ("TestEnum"), "enum 'TestEnum' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.A"), "enum 'TestEnum.A' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.B"), "enum 'TestEnum.B' not found.");
+      Assert.IsNotNull (provider.Find ("TestEnum.C"), "enum 'TestEnum.C' not found.");
+    }
 
-		[Test()]
-		public void TestPrimimitiveTypeCompletionString ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+    [Test()]
+    public void TestPrimimitiveTypeCompletionString ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
 @"using System;
 
 class Test
@@ -1302,23 +1302,23 @@ class Test
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("ToString"), "method 'ToString' not found.");
-		}
-		
-		
-		[Test()]
-		public void TestUsingContext ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (@"$using System.$");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("IO"), "namespace 'IO' not found.");
-		}
-		
-		[Test()]
-		public void TestNamedArgumentContext1 ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("ToString"), "method 'ToString' not found.");
+    }
+    
+    
+    [Test()]
+    public void TestUsingContext ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (@"$using System.$");
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("IO"), "namespace 'IO' not found.");
+    }
+    
+    [Test()]
+    public void TestNamedArgumentContext1 ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (@"
 using System;
 
 class Test {
@@ -1330,27 +1330,27 @@ public static void Query(MySqlConnection conn, string database, string table)
 			});
 		}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("WriteLine"), "method 'WriteLine' not found.");
-		}
-		[Test()]
-		public void TestAttributeContextClass ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("WriteLine"), "method 'WriteLine' not found.");
+    }
+    [Test()]
+    public void TestAttributeContextClass ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"
 using System;
 
 $[O$
 class Test {
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
-			Assert.IsNotNull (provider.Find ("Serializable"), "attribute 'Serializable' not found.");
-		}
-		
-		[Test()]
-		public void TestAttributeContextInNamespace ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
+      Assert.IsNotNull (provider.Find ("Serializable"), "attribute 'Serializable' not found.");
+    }
+    
+    [Test()]
+    public void TestAttributeContextInNamespace ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"
 using System;
 
 namespace Test {
@@ -1359,29 +1359,29 @@ namespace Test {
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
-			Assert.IsNotNull (provider.Find ("Serializable"), "attribute 'Serializable' not found.");
-		}
-		
-		[Test()]
-		public void TestAttributeContextMember ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
+      Assert.IsNotNull (provider.Find ("Serializable"), "attribute 'Serializable' not found.");
+    }
+    
+    [Test()]
+    public void TestAttributeContextMember ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"
 using System;
 
 class Test {
 	$[O$
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
-			Assert.IsNotNull (provider.Find ("Serializable"), "attribute 'Serializable' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
+      Assert.IsNotNull (provider.Find ("Serializable"), "attribute 'Serializable' not found.");
+    }
 
-		[Test()]
-		public void TestAttributeContextBug ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"
+    [Test()]
+    public void TestAttributeContextBug ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"
 using System;
 
 namespace AttrCompletionTest
@@ -1395,54 +1395,54 @@ namespace AttrCompletionTest
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
-			Assert.IsNotNull (provider.Find ("Some"), "attribute 'Serializable' not found.");
-		}
-		
-		[Test()]
-		public void TestAttributeInNonAttributeContext ()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Obsolete"), "attribute 'Obsolete' not found.");
+      Assert.IsNotNull (provider.Find ("Some"), "attribute 'Serializable' not found.");
+    }
+    
+    [Test()]
+    public void TestAttributeInNonAttributeContext ()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (@"
 using System;
 
 class Test {
 $$
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("ObsoleteAttribute"), "attribute 'ObsoleteAttribute' not found.");
-		}
-		
-		// 'from' in comment activates linq context
-		[Test()]
-		public void TestBreakingComment ()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("ObsoleteAttribute"), "attribute 'ObsoleteAttribute' not found.");
+    }
+    
+    // 'from' in comment activates linq context
+    [Test()]
+    public void TestBreakingComment ()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (@"
 using System;
 // from
 class Test {
 $$
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Test"), "class 'Test' not found.");
-		}
-		
-		[Test()]
-		public void TestAttributeContextParameterCompletion ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$[Obsolete(System.$");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("Console"), "'Console' not found.");
-		}
-		
-		
-		/// <summary>
-		/// Bug 3320 - Constants accessed by class name do not show in completion list
-		/// </summary>
-		[Test()]
-		public void TestBug3320 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Test"), "class 'Test' not found.");
+    }
+    
+    [Test()]
+    public void TestAttributeContextParameterCompletion ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$[Obsolete(System.$");
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("Console"), "'Console' not found.");
+    }
+    
+    
+    /// <summary>
+    /// Bug 3320 - Constants accessed by class name do not show in completion list
+    /// </summary>
+    [Test()]
+    public void TestBug3320 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 public class Foo
 {
     public const int Bar = 5;
@@ -1452,14 +1452,14 @@ public class Foo
         $Foo.$
     } 
 }", provider => {
-				Assert.IsNotNull (provider.Find ("Bar"), "'Bar' not found.");
-			});
-		}
+        Assert.IsNotNull (provider.Find ("Bar"), "'Bar' not found.");
+      });
+    }
 
-		[Test()]
-		public void TestImplicitShadowing ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    [Test()]
+    public void TestImplicitShadowing ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 
 		namespace ConsoleApplication2
@@ -1483,18 +1483,18 @@ using System;
 				}
 			}
 		}", provider => {
-				int count = 0;
-				foreach (var data in provider.Data) 
-					if (data.DisplayText == "Foo")
-						count += data.HasOverloads ? data.OverloadedData.Count () : 1;
-				Assert.AreEqual (1, count);
-			});
-		}
+        int count = 0;
+        foreach (var data in provider.Data) 
+          if (data.DisplayText == "Foo")
+            count += data.HasOverloads ? data.OverloadedData.Count () : 1;
+        Assert.AreEqual (1, count);
+      });
+    }
 
-		[Test()]
-		public void TestOverrideFiltering ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    [Test()]
+    public void TestOverrideFiltering ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 
 namespace ConsoleApplication2
@@ -1523,22 +1523,22 @@ namespace ConsoleApplication2
     }
 }
 ", provider => {
-				int count = 0;
-				foreach (var data in provider.Data) 
-					if (data.DisplayText == "Foo")
-						count += data.HasOverloads ? data.OverloadedData.Count () : 1;
-				Assert.AreEqual (1, count);
-			});
-		}
+        int count = 0;
+        foreach (var data in provider.Data) 
+          if (data.DisplayText == "Foo")
+            count += data.HasOverloads ? data.OverloadedData.Count () : 1;
+        Assert.AreEqual (1, count);
+      });
+    }
 
 
-		/// <summary>
-		/// Bug 5648 - Types are displayed even when cannot be used 
-		/// </summary>
-		[Test()]
-		public void TestBug5648 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    /// <summary>
+    /// Bug 5648 - Types are displayed even when cannot be used 
+    /// </summary>
+    [Test()]
+    public void TestBug5648 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 
 namespace N
@@ -1546,18 +1546,18 @@ namespace N
 	$e$
 }
 ", provider => {
-				Assert.IsNotNull (provider.Find ("enum"), "'enum' not found.");
-				Assert.IsNotNull (provider.Find ("namespace"), "'namespace' not found.");
-				Assert.IsNotNull (provider.Find ("public"), "'public' not found.");
-				Assert.IsNull (provider.Find ("CharEnumerator"), "'CharEnumerator' found.");
-				Assert.IsNull (provider.Find ("Console"), "'Console' found.");
-			});
-		}
+        Assert.IsNotNull (provider.Find ("enum"), "'enum' not found.");
+        Assert.IsNotNull (provider.Find ("namespace"), "'namespace' not found.");
+        Assert.IsNotNull (provider.Find ("public"), "'public' not found.");
+        Assert.IsNull (provider.Find ("CharEnumerator"), "'CharEnumerator' found.");
+        Assert.IsNull (provider.Find ("Console"), "'Console' found.");
+      });
+    }
 
-		[Test()]
-		public void CheckInstanceMembersAreHiddenInStaticMethod ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    [Test()]
+    public void CheckInstanceMembersAreHiddenInStaticMethod ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 
 class Test
@@ -1572,18 +1572,18 @@ class Test
 	}
 }
 ", provider => {
-				Assert.IsNotNull (provider.Find ("Main"), "'Main' not found.");
-				Assert.IsNotNull (provider.Find ("Test"), "'Test' not found.");
-				Assert.IsNull (provider.Find ("foo"), "'foo' found.");
-				Assert.IsNull (provider.Find ("Foo"), "'Foo' found.");
-				Assert.IsNull (provider.Find ("TestMethod"), "'TestMethod' found.");
-			});
-		}
-		
-		[Test]
-		public void TestVariableHiding ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+        Assert.IsNotNull (provider.Find ("Main"), "'Main' not found.");
+        Assert.IsNotNull (provider.Find ("Test"), "'Test' not found.");
+        Assert.IsNull (provider.Find ("foo"), "'foo' found.");
+        Assert.IsNull (provider.Find ("Foo"), "'Foo' found.");
+        Assert.IsNull (provider.Find ("TestMethod"), "'TestMethod' found.");
+      });
+    }
+    
+    [Test]
+    public void TestVariableHiding ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 
 class Test
@@ -1596,14 +1596,14 @@ class Test
 	}
 }
 ", provider => {
-				Assert.AreEqual (1, provider.Data.Count (p => p.DisplayText == "test"));
-			});
-		}
+        Assert.AreEqual (1, provider.Data.Count (p => p.DisplayText == "test"));
+      });
+    }
 
-		[Test]
-		public void TestOverloadCount ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"
+    [Test]
+    public void TestOverloadCount ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"
 using System;
 
 class Test
@@ -1618,11 +1618,11 @@ class Test
 	}
 }
 ", provider => {
-				Assert.AreEqual (1, provider.Data.Count (p => p.DisplayText == "Foo"));
-				var data = provider.Find ("Foo");
-				Assert.AreEqual (3, data.OverloadedData.Count ());
+        Assert.AreEqual (1, provider.Data.Count (p => p.DisplayText == "Foo"));
+        var data = provider.Find ("Foo");
+        Assert.AreEqual (3, data.OverloadedData.Count ());
 
-			});
-		}
-	}
+      });
+    }
+  }
 }

@@ -29,58 +29,58 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
-	partial class PackageSourcesLoadErrorWidget : Gtk.Bin
-	{
-		Label mainMessageLabel;
-		Label secondaryMessageLabel;
-		Label openNuGetConfigFileLabel;
+  partial class PackageSourcesLoadErrorWidget : Gtk.Bin
+  {
+    Label mainMessageLabel;
+    Label secondaryMessageLabel;
+    Label openNuGetConfigFileLabel;
 
-		void Build ()
-		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+    void Build ()
+    {
+      MonoDevelop.Components.Gui.Initialize (this);
+      MonoDevelop.Components.BinContainer.Attach (this);
 
-			var vbox = new VBox ();
-			vbox.Spacing = 6;
+      var vbox = new VBox ();
+      vbox.Spacing = 6;
 
-			mainMessageLabel = new Label ();
-			mainMessageLabel.LineWrap = true;
-			mainMessageLabel.LineWrapMode = Pango.WrapMode.Word;
-			mainMessageLabel.Xalign = 0;
-			mainMessageLabel.Yalign = 0;
+      mainMessageLabel = new Label ();
+      mainMessageLabel.LineWrap = true;
+      mainMessageLabel.LineWrapMode = Pango.WrapMode.Word;
+      mainMessageLabel.Xalign = 0;
+      mainMessageLabel.Yalign = 0;
 
-			vbox.PackStart (mainMessageLabel, false, false, 6);
+      vbox.PackStart (mainMessageLabel, false, false, 6);
 
-			secondaryMessageLabel = new Label ();
-			secondaryMessageLabel.LineWrap = true;
-			secondaryMessageLabel.LineWrapMode = Pango.WrapMode.Word;
-			secondaryMessageLabel.Xalign = 0;
-			secondaryMessageLabel.Yalign = 0;
-			vbox.PackStart (secondaryMessageLabel, false, false, 6);
+      secondaryMessageLabel = new Label ();
+      secondaryMessageLabel.LineWrap = true;
+      secondaryMessageLabel.LineWrapMode = Pango.WrapMode.Word;
+      secondaryMessageLabel.Xalign = 0;
+      secondaryMessageLabel.Yalign = 0;
+      vbox.PackStart (secondaryMessageLabel, false, false, 6);
 
-			openNuGetConfigFileLabel = new Label ();
-			openNuGetConfigFileLabel.UseMarkup = true;
-			openNuGetConfigFileLabel.Markup = GetOpenNuGetConfigFileLabel ();
-			openNuGetConfigFileLabel.Xalign = 0;
-			openNuGetConfigFileLabel.Yalign = 0;
+      openNuGetConfigFileLabel = new Label ();
+      openNuGetConfigFileLabel.UseMarkup = true;
+      openNuGetConfigFileLabel.Markup = GetOpenNuGetConfigFileLabel ();
+      openNuGetConfigFileLabel.Xalign = 0;
+      openNuGetConfigFileLabel.Yalign = 0;
 
-			vbox.PackStart (openNuGetConfigFileLabel, true, true, 6);
+      vbox.PackStart (openNuGetConfigFileLabel, true, true, 6);
 
-			Add (vbox);
+      Add (vbox);
 
-			ShowAll ();
-		}
+      ShowAll ();
+    }
 
-		string GetOpenNuGetConfigFileLabel ()
-		{
-			string text = GettextCatalog.GetString ("Open NuGet.Config file...");
-			return "<a href=\"page://openfile\">" + text + "</a>";
-		}
+    string GetOpenNuGetConfigFileLabel ()
+    {
+      string text = GettextCatalog.GetString ("Open NuGet.Config file...");
+      return "<a href=\"page://openfile\">" + text + "</a>";
+    }
 
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			secondaryMessageLabel.SetSizeRequest (allocation.Width - 20, -1);
-		}
-	}
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      secondaryMessageLabel.SetSizeRequest (allocation.Width - 20, -1);
+    }
+  }
 }

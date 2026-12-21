@@ -39,62 +39,62 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Tests
 {
-	[TestFixture]
-	[RequireService(typeof(RootWorkspace))]
-	class PublishProfileTests: TestBase
-	{
-		[TestCase ("Debug", "Any CPU", "netcoreapp2.0", "bin/Debug/netcoreapp2.0/publish")]
-		[TestCase ("Release", "x86", "netcoreapp2.1", "bin/Debug/netcoreapp2.1/publish")]
-		public void PublishProfilesCanBeRead (string configuration, string platform, string targetFramework, string publishDir)
-		{
-			var profile = new ProjectPublishProfile {
-				LastUsedBuildConfiguration = configuration,
-				LastUsedPlatform = platform,
-				TargetFramework = targetFramework,
-				PublishUrl = publishDir
-			};
+  [TestFixture]
+  [RequireService(typeof(RootWorkspace))]
+  class PublishProfileTests: TestBase
+  {
+    [TestCase ("Debug", "Any CPU", "netcoreapp2.0", "bin/Debug/netcoreapp2.0/publish")]
+    [TestCase ("Release", "x86", "netcoreapp2.1", "bin/Debug/netcoreapp2.1/publish")]
+    public void PublishProfilesCanBeRead (string configuration, string platform, string targetFramework, string publishDir)
+    {
+      var profile = new ProjectPublishProfile {
+        LastUsedBuildConfiguration = configuration,
+        LastUsedPlatform = platform,
+        TargetFramework = targetFramework,
+        PublishUrl = publishDir
+      };
 
-			string tmpFile = Path.GetTempFileName ();
-			File.WriteAllText (tmpFile, ProjectPublishProfile.WriteModel (profile));
+      string tmpFile = Path.GetTempFileName ();
+      File.WriteAllText (tmpFile, ProjectPublishProfile.WriteModel (profile));
 
-			var readProfile = ProjectPublishProfile.ReadModel (tmpFile);
+      var readProfile = ProjectPublishProfile.ReadModel (tmpFile);
 
-			Assert.That (profile.LastUsedBuildConfiguration, Is.EqualTo (readProfile.LastUsedBuildConfiguration));
-			Assert.That (profile.LastUsedPlatform, Is.EqualTo (readProfile.LastUsedPlatform));
-			Assert.That (profile.TargetFramework, Is.EqualTo (readProfile.TargetFramework));
-			Assert.That (profile.PublishUrl, Is.EqualTo (readProfile.PublishUrl));
-		}
+      Assert.That (profile.LastUsedBuildConfiguration, Is.EqualTo (readProfile.LastUsedBuildConfiguration));
+      Assert.That (profile.LastUsedPlatform, Is.EqualTo (readProfile.LastUsedPlatform));
+      Assert.That (profile.TargetFramework, Is.EqualTo (readProfile.TargetFramework));
+      Assert.That (profile.PublishUrl, Is.EqualTo (readProfile.PublishUrl));
+    }
 
-		[Test]
-		public async Task GetDefaultFolderWhenPublish ()
-		{
-			var solutionFileName = Util.GetSampleProject ("restore-netcore-offline", "dotnetcoreconsole.sln");
-			var solution = (Solution)await MonoDevelop.Projects.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			var project = solution.GetAllProjects ().OfType<DotNetProject>().Single ();
+    [Test]
+    public async Task GetDefaultFolderWhenPublish ()
+    {
+      var solutionFileName = Util.GetSampleProject ("restore-netcore-offline", "dotnetcoreconsole.sln");
+      var solution = (Solution)await MonoDevelop.Projects.Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      var project = solution.GetAllProjects ().OfType<DotNetProject>().Single ();
 
-			var resolver = new DefaultFolderResolver (project);
+      var resolver = new DefaultFolderResolver (project);
 
-			//if there is a Release configuration id, the expected relative path should follow: "bin/Release/<netcore-version>/publish"
-			var expected = $"bin/{DefaultFolderResolver.DefaultConfiguration}/{GetShortFrameworkIdentifier (project.TargetFramework.Id)}/publish";
-			Assert.That (resolver.GetDefaultFolder (UriKind.Relative) == expected);
+      //if there is a Release configuration id, the expected relative path should follow: "bin/Release/<netcore-version>/publish"
+      var expected = $"bin/{DefaultFolderResolver.DefaultConfiguration}/{GetShortFrameworkIdentifier (project.TargetFramework.Id)}/publish";
+      Assert.That (resolver.GetDefaultFolder (UriKind.Relative) == expected);
 
-			//if there is NOT a Release configuration id, the expected relative path should follow: "bin/<CurrentActiveConfig>/<netcore-version>/publish"
-			project.Configurations.Remove ("Release");
-			IdeServices.Workspace.ActiveConfigurationId = "Debug";
-			expected = $"bin/{project.GetActiveConfiguration ()}/{GetShortFrameworkIdentifier (project.TargetFramework.Id)}/publish";
-			Assert.That (resolver.GetDefaultFolder (UriKind.Relative) == expected);
+      //if there is NOT a Release configuration id, the expected relative path should follow: "bin/<CurrentActiveConfig>/<netcore-version>/publish"
+      project.Configurations.Remove ("Release");
+      IdeServices.Workspace.ActiveConfigurationId = "Debug";
+      expected = $"bin/{project.GetActiveConfiguration ()}/{GetShortFrameworkIdentifier (project.TargetFramework.Id)}/publish";
+      Assert.That (resolver.GetDefaultFolder (UriKind.Relative) == expected);
 
-			solution.Dispose ();
-		}
+      solution.Dispose ();
+    }
 
-		string GetShortFrameworkIdentifier (TargetFrameworkMoniker framework)
-		{
-			string shortFrameworkIdentifier = framework.Identifier;
+    string GetShortFrameworkIdentifier (TargetFrameworkMoniker framework)
+    {
+      string shortFrameworkIdentifier = framework.Identifier;
 
-			if (shortFrameworkIdentifier [0] == '.')
-				shortFrameworkIdentifier = shortFrameworkIdentifier.Substring (1);
+      if (shortFrameworkIdentifier [0] == '.')
+        shortFrameworkIdentifier = shortFrameworkIdentifier.Substring (1);
 
-			return shortFrameworkIdentifier.ToLower () + framework.Version;
-		}
-	}
+      return shortFrameworkIdentifier.ToLower () + framework.Version;
+    }
+  }
 }

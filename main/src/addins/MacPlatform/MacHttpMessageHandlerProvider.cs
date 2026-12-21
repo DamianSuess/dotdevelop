@@ -32,35 +32,35 @@ using Foundation;
 
 namespace MonoDevelop.MacIntegration
 {
-	class MacHttpMessageHandlerProvider : HttpMessageHandlerProvider
-	{
-		readonly DefaultHttpMessageHandlerProvider defaultProvider = new DefaultHttpMessageHandlerProvider ();
+  class MacHttpMessageHandlerProvider : HttpMessageHandlerProvider
+  {
+    readonly DefaultHttpMessageHandlerProvider defaultProvider = new DefaultHttpMessageHandlerProvider ();
 
-		public override HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings)
-		{
-			if (MacPlatformSettings.UseNSUrlSessionHandler) {
-				return CreateNSUrlSessionHandler (uri, settings);
-			}
+    public override HttpMessageHandler CreateHttpMessageHandler (Uri uri, HttpClientSettings settings)
+    {
+      if (MacPlatformSettings.UseNSUrlSessionHandler) {
+        return CreateNSUrlSessionHandler (uri, settings);
+      }
 
-			return defaultProvider.CreateHttpMessageHandler (uri, settings);
-		}
+      return defaultProvider.CreateHttpMessageHandler (uri, settings);
+    }
 
-		HttpMessageHandler CreateNSUrlSessionHandler (Uri uri, HttpClientSettings settings)
-		{
-			var config = NSUrlSessionConfiguration.DefaultSessionConfiguration;
-			config.RequestCachePolicy = NSUrlRequestCachePolicy.ReloadIgnoringLocalCacheData;
-			config.URLCache = null;
+    HttpMessageHandler CreateNSUrlSessionHandler (Uri uri, HttpClientSettings settings)
+    {
+      var config = NSUrlSessionConfiguration.DefaultSessionConfiguration;
+      config.RequestCachePolicy = NSUrlRequestCachePolicy.ReloadIgnoringLocalCacheData;
+      config.URLCache = null;
 
-			var sessionHandler = new NSUrlSessionCredentialsHandler (config) {
-				DisableCaching = true,
-				AllowAutoRedirect = settings.AllowAutoRedirect,
-			};
+      var sessionHandler = new NSUrlSessionCredentialsHandler (config) {
+        DisableCaching = true,
+        AllowAutoRedirect = settings.AllowAutoRedirect,
+      };
 
-			if (!settings.SourceAuthenticationRequired) {
-				return sessionHandler;
-			}
+      if (!settings.SourceAuthenticationRequired) {
+        return sessionHandler;
+      }
 
-			return new HttpSourceAuthenticationHandler (uri, sessionHandler, sessionHandler);
-		}
-	}
+      return new HttpSourceAuthenticationHandler (uri, sessionHandler, sessionHandler);
+    }
+  }
 }

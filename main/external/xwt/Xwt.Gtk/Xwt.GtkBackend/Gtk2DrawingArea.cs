@@ -27,20 +27,20 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkDrawingArea: Gtk.DrawingArea
-	{
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-		{
-			using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
-				ctx.Translate (Allocation.X, Allocation.Y);
-				return OnDrawn (ctx);
-			}
-		}
+  public class GtkDrawingArea: Gtk.DrawingArea
+  {
+    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+    {
+      using (var ctx = Gdk.CairoHelper.Create (GdkWindow)) {
+        ctx.Translate (Allocation.X, Allocation.Y);
+        return OnDrawn (ctx);
+      }
+    }
 
-		protected virtual bool OnDrawn (Cairo.Context cr)
-		{
-			return true;
-		}
-	}
+    protected virtual bool OnDrawn (Cairo.Context cr)
+    {
+      return true;
+    }
+  }
 }
 

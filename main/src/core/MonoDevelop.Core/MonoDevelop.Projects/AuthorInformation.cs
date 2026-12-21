@@ -33,53 +33,53 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Projects
 {
-	[DataItem]
-	public sealed class AuthorInformation
-	{
-		
-		public AuthorInformation (string name, string email, string copyright, string company, string trademark)
-		{
-			this.Name = name;
-			this.Email = email;
-			this.Copyright = copyright;
-			this.Company = company;
-			this.Trademark = trademark;
-		}
-		
-		internal AuthorInformation ()
-		{
-		}
-		
-		[ItemProperty]
-		public string Name { get; private set; }
-		
-		[ItemProperty]
-		public string Email { get; private set; }
-		
-		[ItemProperty]
-		public string Copyright { get; private set; }
-		
-		[ItemProperty]
-		public string Company { get; private set; }
-		
-		[ItemProperty]
-		public string Trademark { get; private set; }
-		
-		public static AuthorInformation Default {
-			get {
-				string name = Runtime.Preferences.AuthorName.Value;
-				string email = Runtime.Preferences.AuthorEmail;
-				string copyright = Runtime.Preferences.AuthorCopyright ?? name;
-				string company = Runtime.Preferences.AuthorCompany;
-				string trademark = Runtime.Preferences.AuthorTrademark;
-				return new AuthorInformation (name, email, copyright, company, trademark);
-			}
-		}
-		
-		public bool IsValid {
-			get {
-				return !String.IsNullOrEmpty (Name) && !String.IsNullOrEmpty (Email);
-			}
-		}
-	}
+  [DataItem]
+  public sealed class AuthorInformation
+  {
+    
+    public AuthorInformation (string name, string email, string copyright, string company, string trademark)
+    {
+      this.Name = name;
+      this.Email = email;
+      this.Copyright = copyright;
+      this.Company = company;
+      this.Trademark = trademark;
+    }
+    
+    internal AuthorInformation ()
+    {
+    }
+    
+    [ItemProperty]
+    public string Name { get; private set; }
+    
+    [ItemProperty]
+    public string Email { get; private set; }
+    
+    [ItemProperty]
+    public string Copyright { get; private set; }
+    
+    [ItemProperty]
+    public string Company { get; private set; }
+    
+    [ItemProperty]
+    public string Trademark { get; private set; }
+    
+    public static AuthorInformation Default {
+      get {
+        string name = Runtime.Preferences.AuthorName.Value;
+        string email = Runtime.Preferences.AuthorEmail;
+        string copyright = Runtime.Preferences.AuthorCopyright ?? name;
+        string company = Runtime.Preferences.AuthorCompany;
+        string trademark = Runtime.Preferences.AuthorTrademark;
+        return new AuthorInformation (name, email, copyright, company, trademark);
+      }
+    }
+    
+    public bool IsValid {
+      get {
+        return !String.IsNullOrEmpty (Name) && !String.IsNullOrEmpty (Email);
+      }
+    }
+  }
 }

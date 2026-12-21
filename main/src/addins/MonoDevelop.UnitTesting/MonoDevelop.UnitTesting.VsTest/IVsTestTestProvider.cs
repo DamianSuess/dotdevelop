@@ -30,9 +30,9 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	interface IVsTestTestProvider
-	{
-		Project Project { get; }
-		IEnumerable<TestCase> GetTests ();
-	}
+  interface IVsTestTestProvider
+  {
+    Project Project { get; }
+    IEnumerable<TestCase> GetTests ();
+  }
 }

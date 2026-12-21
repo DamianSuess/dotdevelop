@@ -34,32 +34,32 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class SolutionExtensions
-	{
-		public static IEnumerable<DotNetProject> GetAllDotNetProjects (this Solution solution)
-		{
-			return solution.GetAllProjects ().OfType<DotNetProject> ();
-		}
+  internal static class SolutionExtensions
+  {
+    public static IEnumerable<DotNetProject> GetAllDotNetProjects (this Solution solution)
+    {
+      return solution.GetAllProjects ().OfType<DotNetProject> ();
+    }
 
-		public static IEnumerable<DotNetProject> GetAllProjectsWithPackages (this Solution solution)
-		{
-			return solution
-				.GetAllDotNetProjects ()
-				.Where (project => project.HasPackages ());
-		}
+    public static IEnumerable<DotNetProject> GetAllProjectsWithPackages (this Solution solution)
+    {
+      return solution
+        .GetAllDotNetProjects ()
+        .Where (project => project.HasPackages ());
+    }
 
-		public static bool CanUpdatePackages (this Solution solution)
-		{
-			return solution
-				.GetAllDotNetProjects ()
-				.Any (project => project.CanUpdatePackages ());
-		}
+    public static bool CanUpdatePackages (this Solution solution)
+    {
+      return solution
+        .GetAllDotNetProjects ()
+        .Any (project => project.CanUpdatePackages ());
+    }
 
-		public static bool CanRestorePackages (this Solution solution)
-		{
-			return solution
-				.GetAllDotNetProjects ()
-				.Any (project => project.CanRestorePackages ());
-		}
-	}
+    public static bool CanRestorePackages (this Solution solution)
+    {
+      return solution
+        .GetAllDotNetProjects ()
+        .Any (project => project.CanRestorePackages ());
+    }
+  }
 }

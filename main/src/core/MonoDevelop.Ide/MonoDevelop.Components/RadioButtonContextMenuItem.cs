@@ -29,61 +29,61 @@ using System.Linq;
 
 namespace MonoDevelop.Components
 {
-	public class RadioButtonContextMenuItem: ContextMenuItem
-	{
-		bool isChecked;
-		RadioButtonContextMenuItemGroup radioGroup;
+  public class RadioButtonContextMenuItem: ContextMenuItem
+  {
+    bool isChecked;
+    RadioButtonContextMenuItemGroup radioGroup;
 
-		public RadioButtonContextMenuItem ()
-		{
-		}
+    public RadioButtonContextMenuItem ()
+    {
+    }
 
-		public RadioButtonContextMenuItem (string label)
-		{
-			Label = label;
-		}
+    public RadioButtonContextMenuItem (string label)
+    {
+      Label = label;
+    }
 
-		public bool Checked {
-			get {
-				return isChecked;
-			}
+    public bool Checked {
+      get {
+        return isChecked;
+      }
 
-			set {
-				if (value)
-					ValidateCheckedValue ();
-				isChecked = value;
-			}
-		}
+      set {
+        if (value)
+          ValidateCheckedValue ();
+        isChecked = value;
+      }
+    }
 
-		public RadioButtonContextMenuItemGroup Group {
-			get { return radioGroup; }
-			set {
-				if (radioGroup != null)
-					radioGroup.Items.Remove (this);
-				radioGroup = value;
-				if (radioGroup != null) {
-					radioGroup.Items.Add (this);
-					if (Checked)
-						ValidateCheckedValue ();
-				}
-			}
-		}
+    public RadioButtonContextMenuItemGroup Group {
+      get { return radioGroup; }
+      set {
+        if (radioGroup != null)
+          radioGroup.Items.Remove (this);
+        radioGroup = value;
+        if (radioGroup != null) {
+          radioGroup.Items.Add (this);
+          if (Checked)
+            ValidateCheckedValue ();
+        }
+      }
+    }
 
-		protected override void DoClick ()
-		{
-			ValidateCheckedValue ();
-			isChecked = true;
-			base.DoClick ();
-		}
+    protected override void DoClick ()
+    {
+      ValidateCheckedValue ();
+      isChecked = true;
+      base.DoClick ();
+    }
 
-		void ValidateCheckedValue ()
-		{
-			if (radioGroup != null) {
-				foreach (var rb in radioGroup.Items.OfType<RadioButtonContextMenuItem> ()) {
-					if (rb != this && rb.Checked)
-						rb.Checked = false;
-				}
-			}
-		}
-	}
+    void ValidateCheckedValue ()
+    {
+      if (radioGroup != null) {
+        foreach (var rb in radioGroup.Items.OfType<RadioButtonContextMenuItem> ()) {
+          if (rb != this && rb.Checked)
+            rb.Checked = false;
+        }
+      }
+    }
+  }
 }

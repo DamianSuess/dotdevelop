@@ -31,72 +31,72 @@ using Mono.Debugger.Soft;
 
 namespace Mono.Debugging.Soft
 {
-	public class ArrayAdaptor : ICollectionAdaptor
-	{
-		readonly ArrayMirror array;
-		int[] dimensions, bounds;
-		
-		public ArrayAdaptor (ArrayMirror array)
-		{
-			this.array = array;
-		}
+  public class ArrayAdaptor : ICollectionAdaptor
+  {
+    readonly ArrayMirror array;
+    int[] dimensions, bounds;
+    
+    public ArrayAdaptor (ArrayMirror array)
+    {
+      this.array = array;
+    }
 
-		public int[] GetLowerBounds ()
-		{
-			if (bounds == null) {
-				bounds = new int[array.Rank];
-				for (int i = 0; i < array.Rank; i++)
-					bounds[i] = array.GetLowerBound (i);
-			}
+    public int[] GetLowerBounds ()
+    {
+      if (bounds == null) {
+        bounds = new int[array.Rank];
+        for (int i = 0; i < array.Rank; i++)
+          bounds[i] = array.GetLowerBound (i);
+      }
 
-			return bounds;
-		}
-		
-		public int[] GetDimensions ()
-		{
-			if (dimensions == null) {
-				dimensions = new int[array.Rank];
-				for (int i = 0; i < array.Rank; i++)
-					dimensions[i] = array.GetLength (i);
-			}
+      return bounds;
+    }
+    
+    public int[] GetDimensions ()
+    {
+      if (dimensions == null) {
+        dimensions = new int[array.Rank];
+        for (int i = 0; i < array.Rank; i++)
+          dimensions[i] = array.GetLength (i);
+      }
 
-			return dimensions;
-		}
-		
-		public object GetElement (int[] indices)
-		{
-			int i = GetIndex (indices);
-			return array.GetValues (i, 1)[0];
-		}
+      return dimensions;
+    }
+    
+    public object GetElement (int[] indices)
+    {
+      int i = GetIndex (indices);
+      return array.GetValues (i, 1)[0];
+    }
 
-		public Array GetElements (int[] indices, int count)
-		{
-			int i = GetIndex (indices);
-			return array.GetValues (i, count).ToArray ();
-		}
-		
-		public void SetElement (int[] indices, object val)
-		{
-			array.SetValues (GetIndex (indices), new Value[] { (Value) val });
-		}
+    public Array GetElements (int[] indices, int count)
+    {
+      int i = GetIndex (indices);
+      return array.GetValues (i, count).ToArray ();
+    }
+    
+    public void SetElement (int[] indices, object val)
+    {
+      array.SetValues (GetIndex (indices), new Value[] { (Value) val });
+    }
 
-		int GetIndex (int [] indices)
-		{
-			int ts = 1;
-			int i = 0;
-			int [] dims = GetDimensions ();
-			var lowerBounds = GetLowerBounds ();
-			for (int n = indices.Length - 1; n >= 0; n--) {
-				i += (indices [n] - lowerBounds [n]) * ts;
-				ts *= dims [n];
-			}
-			return i;
-		}
-		
-		public object ElementType {
-			get {
-				return array.Type.GetElementType ();
-			}
-		}
-	}
+    int GetIndex (int [] indices)
+    {
+      int ts = 1;
+      int i = 0;
+      int [] dims = GetDimensions ();
+      var lowerBounds = GetLowerBounds ();
+      for (int n = indices.Length - 1; n >= 0; n--) {
+        i += (indices [n] - lowerBounds [n]) * ts;
+        ts *= dims [n];
+      }
+      return i;
+    }
+    
+    public object ElementType {
+      get {
+        return array.Type.GetElementType ();
+      }
+    }
+  }
 }

@@ -29,110 +29,110 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public enum DatePickerStyle {
-		Time,
-		Date,
-		DateTime
-	}
-	
-	[BackendType (typeof(IDatePickerBackend))]
-	public class DatePicker : Widget
-	{
-		public DatePicker () : this (DatePickerStyle.DateTime, DateTime.Now)
-		{
-		}
+  public enum DatePickerStyle {
+    Time,
+    Date,
+    DateTime
+  }
+  
+  [BackendType (typeof(IDatePickerBackend))]
+  public class DatePicker : Widget
+  {
+    public DatePicker () : this (DatePickerStyle.DateTime, DateTime.Now)
+    {
+    }
 
-		public DatePicker (DateTime initialDateTime) : this (DatePickerStyle.DateTime, initialDateTime)
-		{
-		}
+    public DatePicker (DateTime initialDateTime) : this (DatePickerStyle.DateTime, initialDateTime)
+    {
+    }
 
-		public DatePicker (DatePickerStyle style) : this (style, DateTime.Now)
-		{
-		}
+    public DatePicker (DatePickerStyle style) : this (style, DateTime.Now)
+    {
+    }
 
-		public DatePicker (DatePickerStyle style, DateTime initialDateTime)
-		{
-			VerifyConstructorCall (this);
-			Style = style;
-			DateTime = initialDateTime;
-		}
+    public DatePicker (DatePickerStyle style, DateTime initialDateTime)
+    {
+      VerifyConstructorCall (this);
+      Style = style;
+      DateTime = initialDateTime;
+    }
 
-		static DatePicker ()
-		{
-			MapEvent (DatePickerEvent.ValueChanged, typeof (DatePicker), "OnValueChanged");
-		}
+    static DatePicker ()
+    {
+      MapEvent (DatePickerEvent.ValueChanged, typeof (DatePicker), "OnValueChanged");
+    }
 
-		protected new class WidgetBackendHost: Widget.WidgetBackendHost, IDatePickerEventSink
-		{
-			public void ValueChanged ()
-			{
-				((DatePicker)Parent).OnValueChanged (EventArgs.Empty);
-			}
-		}
-		
-		IDatePickerBackend Backend {
-			get { return (IDatePickerBackend) BackendHost.Backend; }
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
-		
-		public DateTime DateTime {
-			get {
-				return Backend.DateTime;
-			}
-			set {
-				Backend.DateTime = value;
-			}
-		}
+    protected new class WidgetBackendHost: Widget.WidgetBackendHost, IDatePickerEventSink
+    {
+      public void ValueChanged ()
+      {
+        ((DatePicker)Parent).OnValueChanged (EventArgs.Empty);
+      }
+    }
+    
+    IDatePickerBackend Backend {
+      get { return (IDatePickerBackend) BackendHost.Backend; }
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
+    
+    public DateTime DateTime {
+      get {
+        return Backend.DateTime;
+      }
+      set {
+        Backend.DateTime = value;
+      }
+    }
 
-		public DateTime MinimumDateTime {
-			get {
-				return Backend.MinimumDateTime;
-			}
-			set {
-				Backend.MinimumDateTime = value;
-			}
-		}
+    public DateTime MinimumDateTime {
+      get {
+        return Backend.MinimumDateTime;
+      }
+      set {
+        Backend.MinimumDateTime = value;
+      }
+    }
 
-		public DateTime MaximumDateTime {
-			get {
-				return Backend.MaximumDateTime;
-			}
-			set {
-				Backend.MaximumDateTime = value;
-			}
-		}
-		
-		public DatePickerStyle Style {
-			get {
-				return Backend.Style;
-			}
-			set {
-				Backend.Style = value;
-			}
-		}
-		
-		protected virtual void OnValueChanged (EventArgs e)
-		{
-			if (valueChanged != null)
-				valueChanged (this, e);
-		}
+    public DateTime MaximumDateTime {
+      get {
+        return Backend.MaximumDateTime;
+      }
+      set {
+        Backend.MaximumDateTime = value;
+      }
+    }
+    
+    public DatePickerStyle Style {
+      get {
+        return Backend.Style;
+      }
+      set {
+        Backend.Style = value;
+      }
+    }
+    
+    protected virtual void OnValueChanged (EventArgs e)
+    {
+      if (valueChanged != null)
+        valueChanged (this, e);
+    }
 
-		EventHandler valueChanged;
-		
-		public event EventHandler ValueChanged {
-			add {
-				BackendHost.OnBeforeEventAdd (DatePickerEvent.ValueChanged, valueChanged);
-				valueChanged += value;
-			}
-			remove {
-				valueChanged -= value;
-				BackendHost.OnAfterEventRemove (DatePickerEvent.ValueChanged, valueChanged);
-			}
-		}
-	}
+    EventHandler valueChanged;
+    
+    public event EventHandler ValueChanged {
+      add {
+        BackendHost.OnBeforeEventAdd (DatePickerEvent.ValueChanged, valueChanged);
+        valueChanged += value;
+      }
+      remove {
+        valueChanged -= value;
+        BackendHost.OnAfterEventRemove (DatePickerEvent.ValueChanged, valueChanged);
+      }
+    }
+  }
 }
 

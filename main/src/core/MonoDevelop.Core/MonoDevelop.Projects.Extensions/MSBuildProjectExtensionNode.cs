@@ -28,21 +28,21 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	public class MSBuildProjectExtensionNode: TypeExtensionNode
-	{
-		[NodeAttribute (Description = "GUID of the extension. The extension will be loaded if the project has this GUID in the project type GUID list. " +
-			"If not specified, the SupportsItem method will be called on the extension to determine if it is supported or not.")]
+  public class MSBuildProjectExtensionNode: TypeExtensionNode
+  {
+    [NodeAttribute (Description = "GUID of the extension. The extension will be loaded if the project has this GUID in the project type GUID list. " +
+      "If not specified, the SupportsItem method will be called on the extension to determine if it is supported or not.")]
 #pragma warning disable CS0649
-		string guid;
+    string guid;
 #pragma warning restore CS0649
 
-		public MSBuildProjectExtensionNode ()
-		{
-		}
+    public MSBuildProjectExtensionNode ()
+    {
+    }
 
-		public string Guid {
-			get { return guid; }
-		}
-	}
+    public string Guid {
+      get { return guid; }
+    }
+  }
 }
 

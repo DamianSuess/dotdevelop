@@ -35,34 +35,34 @@ using MonoDevelop.Xml.Parser;
 
 namespace MonoDevelop.Xml.Editor
 {
-	class XmlDocumentParser : TypeSystemParser
-	{
-		public override Task<ParsedDocument> Parse (ParseOptions options, CancellationToken cancellationToken)
-		{
-			return Task.Run (() => ParseInternal (options, cancellationToken));
-		}
+  class XmlDocumentParser : TypeSystemParser
+  {
+    public override Task<ParsedDocument> Parse (ParseOptions options, CancellationToken cancellationToken)
+    {
+      return Task.Run (() => ParseInternal (options, cancellationToken));
+    }
 
-		ParsedDocument ParseInternal (ParseOptions options, CancellationToken cancellationToken)
-		{
-			var doc = new XmlParsedDocument (options.FileName);
-			doc.Flags |= ParsedDocumentFlags.NonSerializable;
-			var xmlParser = new XmlParser (new XmlRootState (), true);
+    ParsedDocument ParseInternal (ParseOptions options, CancellationToken cancellationToken)
+    {
+      var doc = new XmlParsedDocument (options.FileName);
+      doc.Flags |= ParsedDocumentFlags.NonSerializable;
+      var xmlParser = new XmlParser (new XmlRootState (), true);
 
-			try {
-				xmlParser.Parse (options.Content.CreateReader ());
-			} catch (Exception ex) {
-				Core.LoggingService.LogError ("Unhandled error parsing xml document", ex);
-			}
+      try {
+        xmlParser.Parse (options.Content.CreateReader ());
+      } catch (Exception ex) {
+        Core.LoggingService.LogError ("Unhandled error parsing xml document", ex);
+      }
 
-			doc.XDocument = xmlParser.Nodes.GetRoot ();
-			doc.AddRange (xmlParser.Errors);
+      doc.XDocument = xmlParser.Nodes.GetRoot ();
+      doc.AddRange (xmlParser.Errors);
 
-			if (doc.XDocument != null && doc.XDocument.RootElement != null) {
-				if (!doc.XDocument.RootElement.IsEnded)
-					doc.XDocument.RootElement.End (xmlParser.Location);
-			}
+      if (doc.XDocument != null && doc.XDocument.RootElement != null) {
+        if (!doc.XDocument.RootElement.IsEnded)
+          doc.XDocument.RootElement.End (xmlParser.Location);
+      }
 
-			return doc;
-		}
-	}
+      return doc;
+    }
+  }
 }

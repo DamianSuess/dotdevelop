@@ -2,7 +2,7 @@
 // Unit tests for AvoidUnsealedUninheritedInternalClassesRule
 //
 // Authors:
-//	Scott Peterson <lunchtimemama@gmail.com>
+//  Scott Peterson <lunchtimemama@gmail.com>
 //
 // Copyright (C) 2008 Scott Peterson
 //
@@ -31,80 +31,80 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	public class Visible {
-	}
+  public class Visible {
+  }
 
-	public class Outer {
-		internal class UnsealedInner {
-		}
+  public class Outer {
+    internal class UnsealedInner {
+    }
 
-		internal sealed class SealedInner {
-		}
-	}
+    internal sealed class SealedInner {
+    }
+  }
 
-	internal abstract class Abstract {
-	}
+  internal abstract class Abstract {
+  }
 
-	internal class Concrete : Abstract {
-	}
+  internal class Concrete : Abstract {
+  }
 
-	internal class Base : Abstract {
-	}
+  internal class Base : Abstract {
+  }
 
-	internal sealed class Final : Base {
-	}
+  internal sealed class Final : Base {
+  }
 
-	internal sealed class Sealed {
-	}
+  internal sealed class Sealed {
+  }
 
-	internal class Unsealed {
-	}
+  internal class Unsealed {
+  }
 
-	[TestFixture]
-	public class AvoidUnsealedUninheritedInternalTypeTest : TypeRuleTestFixture<AvoidUnsealedUninheritedInternalTypeRule>{
+  [TestFixture]
+  public class AvoidUnsealedUninheritedInternalTypeTest : TypeRuleTestFixture<AvoidUnsealedUninheritedInternalTypeRule>{
 
-		[Test]
-		public void TestVisable ()
-		{
-			AssertRuleSuccess<Visible> ();
-		}
+    [Test]
+    public void TestVisable ()
+    {
+      AssertRuleSuccess<Visible> ();
+    }
 
-		[Test]
-		public void TestUnsealedInner ()
-		{
-			AssertRuleFailure<Outer.UnsealedInner> (1);
-		}
+    [Test]
+    public void TestUnsealedInner ()
+    {
+      AssertRuleFailure<Outer.UnsealedInner> (1);
+    }
 
-		[Test]
-		public void TestSealedInner ()
-		{
-			AssertRuleSuccess<Outer.SealedInner> ();
-		}
+    [Test]
+    public void TestSealedInner ()
+    {
+      AssertRuleSuccess<Outer.SealedInner> ();
+    }
 
-		[Test]
-		public void TestAbstract ()
-		{
-			AssertRuleSuccess<Abstract> ();
-		}
+    [Test]
+    public void TestAbstract ()
+    {
+      AssertRuleSuccess<Abstract> ();
+    }
 
-		[Test]
-		public void TestConcrete ()
-		{
-			AssertRuleFailure<Concrete> (1);
-			AssertRuleSuccess<Base> ();
-		}
+    [Test]
+    public void TestConcrete ()
+    {
+      AssertRuleFailure<Concrete> (1);
+      AssertRuleSuccess<Base> ();
+    }
 
-		[Test]
-		public void TestSealed ()
-		{
-			AssertRuleSuccess<Sealed> ();
-			AssertRuleSuccess<Final> ();
-		}
+    [Test]
+    public void TestSealed ()
+    {
+      AssertRuleSuccess<Sealed> ();
+      AssertRuleSuccess<Final> ();
+    }
 
-		[Test]
-		public void TestUnsealed ()
-		{
-			AssertRuleFailure<Unsealed> (1);
-		}
-	}
+    [Test]
+    public void TestUnsealed ()
+    {
+      AssertRuleFailure<Unsealed> (1);
+    }
+  }
 }

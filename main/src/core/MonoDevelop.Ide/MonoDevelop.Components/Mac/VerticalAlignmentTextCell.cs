@@ -34,56 +34,56 @@ using Foundation;
 
 namespace MonoDevelop.Components.Mac
 {
-	public class VerticalAlignmentTextCell : NSTextFieldCell
-	{
-		public NSTextBlockVerticalAlignment VerticalAligment { get; set; }
+  public class VerticalAlignmentTextCell : NSTextFieldCell
+  {
+    public NSTextBlockVerticalAlignment VerticalAligment { get; set; }
 
-		public VerticalAlignmentTextCell (NSTextBlockVerticalAlignment verticalAlignment = NSTextBlockVerticalAlignment.Top)
-		{
-			VerticalAligment = verticalAlignment;
-		}
+    public VerticalAlignmentTextCell (NSTextBlockVerticalAlignment verticalAlignment = NSTextBlockVerticalAlignment.Top)
+    {
+      VerticalAligment = verticalAlignment;
+    }
 
-		public VerticalAlignmentTextCell (NSCoder coder) : base (coder)
-		{
-		}
+    public VerticalAlignmentTextCell (NSCoder coder) : base (coder)
+    {
+    }
 
-		public VerticalAlignmentTextCell (string aString) : base (aString)
-		{
-		}
+    public VerticalAlignmentTextCell (string aString) : base (aString)
+    {
+    }
 
-		public VerticalAlignmentTextCell (NSImage image) : base (image)
-		{
-		}
+    public VerticalAlignmentTextCell (NSImage image) : base (image)
+    {
+    }
 
-		protected VerticalAlignmentTextCell (NSObjectFlag t) : base (t)
-		{
-		}
+    protected VerticalAlignmentTextCell (NSObjectFlag t) : base (t)
+    {
+    }
 
-		protected internal VerticalAlignmentTextCell (IntPtr handle) : base (handle)
-		{
-		}
+    protected internal VerticalAlignmentTextCell (IntPtr handle) : base (handle)
+    {
+    }
 
-		public override CGRect DrawingRectForBounds (CGRect theRect)
-		{
-			var newRect = base.DrawingRectForBounds (theRect);
-			if (VerticalAligment == NSTextBlockVerticalAlignment.Top)
-				return newRect;
-			
-			var textSize = CellSizeForBounds (theRect);
-			//Center in the proposed rect
-			float heightDelta = (float)(newRect.Size.Height - textSize.Height);
-			float height = (float)newRect.Height;
-			float y = (float)newRect.Y;
-			if (heightDelta > 0) {
-				height -= heightDelta;
-				if (VerticalAligment == NSTextBlockVerticalAlignment.Bottom)
-					y += heightDelta;
-				else
-					y += heightDelta / 2f;
-			}
-			return new CGRect (newRect.X, y, newRect.Width, height);
-		}
-	}
+    public override CGRect DrawingRectForBounds (CGRect theRect)
+    {
+      var newRect = base.DrawingRectForBounds (theRect);
+      if (VerticalAligment == NSTextBlockVerticalAlignment.Top)
+        return newRect;
+      
+      var textSize = CellSizeForBounds (theRect);
+      //Center in the proposed rect
+      float heightDelta = (float)(newRect.Size.Height - textSize.Height);
+      float height = (float)newRect.Height;
+      float y = (float)newRect.Y;
+      if (heightDelta > 0) {
+        height -= heightDelta;
+        if (VerticalAligment == NSTextBlockVerticalAlignment.Bottom)
+          y += heightDelta;
+        else
+          y += heightDelta / 2f;
+      }
+      return new CGRect (newRect.X, y, newRect.Width, height);
+    }
+  }
 }
 
 #endif

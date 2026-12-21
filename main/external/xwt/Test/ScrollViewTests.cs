@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class ScrollViewTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ScrollView ();
-		}
-	}
+  public class ScrollViewTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ScrollView ();
+    }
+  }
 }
 

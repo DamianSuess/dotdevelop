@@ -35,127 +35,127 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	class SdkProjectReloadMonitor
-	{
-		static readonly SdkProjectReloadMonitor reloadMonitor = new SdkProjectReloadMonitor ();
+  class SdkProjectReloadMonitor
+  {
+    static readonly SdkProjectReloadMonitor reloadMonitor = new SdkProjectReloadMonitor ();
 
-		SdkProjectReloadMonitor ()
-		{
-			if (IdeApp.IsInitialized) {
-				PackageManagementServices.ProjectService.ProjectReloaded += ProjectReloaded;
-				FileService.FileChanged += FileChanged;
-			}
-		}
+    SdkProjectReloadMonitor ()
+    {
+      if (IdeApp.IsInitialized) {
+        PackageManagementServices.ProjectService.ProjectReloaded += ProjectReloaded;
+        FileService.FileChanged += FileChanged;
+      }
+    }
 
-		public static void Initialize ()
-		{
-		}
+    public static void Initialize ()
+    {
+    }
 
-		void ProjectReloaded (object sender, ProjectReloadedEventArgs e)
-		{
-			Runtime.AssertMainThread ();
-			try {
-				if (IsSdkProjectReloaded (e.NewProject)) {
-					OnSdkProjectReloaded (e);
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("DotNetCoreProjectReloadMonitor error", ex);
-			}
-		}
+    void ProjectReloaded (object sender, ProjectReloadedEventArgs e)
+    {
+      Runtime.AssertMainThread ();
+      try {
+        if (IsSdkProjectReloaded (e.NewProject)) {
+          OnSdkProjectReloaded (e);
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("DotNetCoreProjectReloadMonitor error", ex);
+      }
+    }
 
-		bool IsSdkProjectReloaded (IDotNetProject project)
-		{
-			// Ignore reloads when NuGet package restore is running.
-			if (PackageManagementServices.BackgroundPackageActionRunner.IsRunning)
-				return false;
+    bool IsSdkProjectReloaded (IDotNetProject project)
+    {
+      // Ignore reloads when NuGet package restore is running.
+      if (PackageManagementServices.BackgroundPackageActionRunner.IsRunning)
+        return false;
 
-			return project.DotNetProject.HasFlavor<SdkProjectExtension> ();
-		}
+      return project.DotNetProject.HasFlavor<SdkProjectExtension> ();
+    }
 
-		void OnSdkProjectReloaded (ProjectReloadedEventArgs e)
-		{
-			SdkProjectBuilderMaintainer.OnProjectReload (e);
-			RestorePackagesInProjectHandler.Run (e.NewProject.DotNetProject, restoreTransitiveProjectReferences: true);
-		}
+    void OnSdkProjectReloaded (ProjectReloadedEventArgs e)
+    {
+      SdkProjectBuilderMaintainer.OnProjectReload (e);
+      RestorePackagesInProjectHandler.Run (e.NewProject.DotNetProject, restoreTransitiveProjectReferences: true);
+    }
 
-		async void FileChanged (object sender, FileEventArgs e)
-		{
-			Runtime.AssertMainThread ();
+    async void FileChanged (object sender, FileEventArgs e)
+    {
+      Runtime.AssertMainThread ();
 
-			try {
-				if (!PackageManagementServices.BackgroundPackageActionRunner.IsRunning) {
-					await OnFileChanged (e);
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("DotNetCoreProjectReloadMonitor error", ex);
-			}
-		}
+      try {
+        if (!PackageManagementServices.BackgroundPackageActionRunner.IsRunning) {
+          await OnFileChanged (e);
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("DotNetCoreProjectReloadMonitor error", ex);
+      }
+    }
 
-		async Task OnFileChanged (IEnumerable<FileEventInfo> files)
-		{
-			var projectFiles = GetProjectFiles (files);
-			if (!projectFiles.Any ())
-				return;
+    async Task OnFileChanged (IEnumerable<FileEventInfo> files)
+    {
+      var projectFiles = GetProjectFiles (files);
+      if (!projectFiles.Any ())
+        return;
 
-			var unknownProjects = GetUnknownProjects ();
-			if (!unknownProjects.Any ())
-				return;
+      var unknownProjects = GetUnknownProjects ();
+      if (!unknownProjects.Any ())
+        return;
 
-			var projectsToReload = GetProjectsToReload (unknownProjects, projectFiles);
-			if (!projectsToReload.Any ())
-				return;
+      var projectsToReload = GetProjectsToReload (unknownProjects, projectFiles);
+      if (!projectsToReload.Any ())
+        return;
 
-			var reloadedProjects = await ReloadProjects (projectsToReload);
+      var reloadedProjects = await ReloadProjects (projectsToReload);
 
-			if (reloadedProjects.Any ()) {
-				RestorePackages (reloadedProjects);
-			}
-		}
+      if (reloadedProjects.Any ()) {
+        RestorePackages (reloadedProjects);
+      }
+    }
 
-		IEnumerable<FileEventInfo> GetProjectFiles (IEnumerable<FileEventInfo> files)
-		{
-			return files.Where (file => file.FileName.HasSupportedDotNetCoreProjectFileExtension ())
-				.ToList ();
-		}
+    IEnumerable<FileEventInfo> GetProjectFiles (IEnumerable<FileEventInfo> files)
+    {
+      return files.Where (file => file.FileName.HasSupportedDotNetCoreProjectFileExtension ())
+        .ToList ();
+    }
 
-		/// <summary>
-		/// Gets all unknown projects that are not deliberately unloaded.
-		/// Deliberately unloaded projects have Enabled set to false.
-		/// </summary>
-		IEnumerable<UnknownSolutionItem> GetUnknownProjects ()
-		{
-			return IdeApp.Workspace.GetAllItems<UnknownSolutionItem> ()
-				.Where (project => project.Enabled)
-				.ToList ();
-		}
+    /// <summary>
+    /// Gets all unknown projects that are not deliberately unloaded.
+    /// Deliberately unloaded projects have Enabled set to false.
+    /// </summary>
+    IEnumerable<UnknownSolutionItem> GetUnknownProjects ()
+    {
+      return IdeApp.Workspace.GetAllItems<UnknownSolutionItem> ()
+        .Where (project => project.Enabled)
+        .ToList ();
+    }
 
-		IEnumerable<UnknownSolutionItem> GetProjectsToReload (
-			IEnumerable<UnknownSolutionItem> unknownProjects,
-			IEnumerable<FileEventInfo> projectFiles)
-		{
-			var projectFileNames = projectFiles.Select (projectFile => projectFile.FileName).ToList ();
-			return unknownProjects.Where (project => projectFileNames.Contains (project.FileName)).ToList ();
-		}
+    IEnumerable<UnknownSolutionItem> GetProjectsToReload (
+      IEnumerable<UnknownSolutionItem> unknownProjects,
+      IEnumerable<FileEventInfo> projectFiles)
+    {
+      var projectFileNames = projectFiles.Select (projectFile => projectFile.FileName).ToList ();
+      return unknownProjects.Where (project => projectFileNames.Contains (project.FileName)).ToList ();
+    }
 
-		async Task<IEnumerable<DotNetProject>> ReloadProjects (IEnumerable<UnknownSolutionItem> projectsToReload)
-		{
-			var reloadedProjects = new List<DotNetProject> ();
-			using (ProgressMonitor monitor = IdeApp.Workbench.ProgressMonitors.GetProjectLoadProgressMonitor (true)) {
-				foreach (var project in projectsToReload) {
-					var reloadedProject = (await project.ParentFolder.ReloadItem (monitor, project)) as DotNetProject;
-					if (reloadedProject != null && reloadedProject.HasFlavor<SdkProjectExtension> ()) {
-						reloadedProjects.Add (reloadedProject);
-					}
-				}
-			}
-			return reloadedProjects;
-		}
+    async Task<IEnumerable<DotNetProject>> ReloadProjects (IEnumerable<UnknownSolutionItem> projectsToReload)
+    {
+      var reloadedProjects = new List<DotNetProject> ();
+      using (ProgressMonitor monitor = IdeApp.Workbench.ProgressMonitors.GetProjectLoadProgressMonitor (true)) {
+        foreach (var project in projectsToReload) {
+          var reloadedProject = (await project.ParentFolder.ReloadItem (monitor, project)) as DotNetProject;
+          if (reloadedProject != null && reloadedProject.HasFlavor<SdkProjectExtension> ()) {
+            reloadedProjects.Add (reloadedProject);
+          }
+        }
+      }
+      return reloadedProjects;
+    }
 
-		void RestorePackages (IEnumerable<DotNetProject> projects)
-		{
-			var actions = projects.Select (project => new RestoreNuGetPackagesInDotNetCoreProject (project)).ToList ();
-			var message = ProgressMonitorStatusMessageFactory.CreateRestoringPackagesInProjectMessage ();
-			PackageManagementServices.BackgroundPackageActionRunner.Run (message, actions);
-		}
-	}
+    void RestorePackages (IEnumerable<DotNetProject> projects)
+    {
+      var actions = projects.Select (project => new RestoreNuGetPackagesInDotNetCoreProject (project)).ToList ();
+      var message = ProgressMonitorStatusMessageFactory.CreateRestoringPackagesInProjectMessage ();
+      PackageManagementServices.BackgroundPackageActionRunner.Run (message, actions);
+    }
+  }
 }

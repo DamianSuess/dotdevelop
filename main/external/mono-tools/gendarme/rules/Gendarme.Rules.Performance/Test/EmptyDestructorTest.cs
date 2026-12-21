@@ -2,7 +2,7 @@
 // Unit tests for RemoveUnneededFinalizerRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005-2006, 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,102 +34,102 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class RemoveUnneededFinalizerTest : TypeRuleTestFixture<RemoveUnneededFinalizerRule> {
+  [TestFixture]
+  public class RemoveUnneededFinalizerTest : TypeRuleTestFixture<RemoveUnneededFinalizerRule> {
 
-		class NoDestructorClass {
-		}
+    class NoDestructorClass {
+    }
 
-		[Test]
-		public void NoDestructor ()
-		{
-			AssertRuleDoesNotApply<NoDestructorClass> ();
-		}
+    [Test]
+    public void NoDestructor ()
+    {
+      AssertRuleDoesNotApply<NoDestructorClass> ();
+    }
 
-		class EmptyDestructorClass {
+    class EmptyDestructorClass {
 
-			~EmptyDestructorClass ()
-			{
-			}
-		}
+      ~EmptyDestructorClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void EmptyDestructor ()
-		{
-			AssertRuleFailure<EmptyDestructorClass> (1);
-		}
+    [Test]
+    public void EmptyDestructor ()
+    {
+      AssertRuleFailure<EmptyDestructorClass> (1);
+    }
 
-		class DestructorClass {
+    class DestructorClass {
 
-			IntPtr ptr;
+      IntPtr ptr;
 
-			public DestructorClass ()
-			{
-				ptr = (IntPtr) 1;
-			}
+      public DestructorClass ()
+      {
+        ptr = (IntPtr) 1;
+      }
 
-			public IntPtr Handle {
-				get { return ptr; }
-			}
+      public IntPtr Handle {
+        get { return ptr; }
+      }
 
-			~DestructorClass ()
-			{
-				ptr = IntPtr.Zero;
-			}
-		}
+      ~DestructorClass ()
+      {
+        ptr = IntPtr.Zero;
+      }
+    }
 
-		[Test]
-		public void Destructor ()
-		{
-			AssertRuleSuccess<DestructorClass> ();
-		}
+    [Test]
+    public void Destructor ()
+    {
+      AssertRuleSuccess<DestructorClass> ();
+    }
 
-		class NullifyFieldClass : DestructorClass {
+    class NullifyFieldClass : DestructorClass {
 
-			object field;
+      object field;
 
-			~NullifyFieldClass ()
-			{
-				field = null;
-			}
-		}
+      ~NullifyFieldClass ()
+      {
+        field = null;
+      }
+    }
 
-		[Test]
-		public void NullifyField ()
-		{
-			AssertRuleFailure<NullifyFieldClass> (1);
-		}
+    [Test]
+    public void NullifyField ()
+    {
+      AssertRuleFailure<NullifyFieldClass> (1);
+    }
 
-		class SettingFieldClass : DestructorClass {
+    class SettingFieldClass : DestructorClass {
 
-			object field;
+      object field;
 
-			~SettingFieldClass ()
-			{
-				field = this;
-			}
-		}
+      ~SettingFieldClass ()
+      {
+        field = this;
+      }
+    }
 
-		class DelegatedCleanupClass : DestructorClass {
+    class DelegatedCleanupClass : DestructorClass {
 
-			object field;
+      object field;
 
-			~DelegatedCleanupClass ()
-			{
-				Cleanup ();
-			}
+      ~DelegatedCleanupClass ()
+      {
+        Cleanup ();
+      }
 
-			void Cleanup ()
-			{
-				field = null;
-			}
-		}
+      void Cleanup ()
+      {
+        field = null;
+      }
+    }
 
-		[Test]
-		public void MoreCoverage ()
-		{
-			AssertRuleSuccess<SettingFieldClass> ();
-			AssertRuleSuccess<DelegatedCleanupClass> ();
-		}
-	}
+    [Test]
+    public void MoreCoverage ()
+    {
+      AssertRuleSuccess<SettingFieldClass> ();
+      AssertRuleSuccess<DelegatedCleanupClass> ();
+    }
+  }
 }

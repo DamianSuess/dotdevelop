@@ -30,37 +30,37 @@ using Xwt.CairoBackend;
 
 namespace Xwt.GtkBackend
 {
-	public class SearchTextEntryBackend: TextEntryBackend, ISearchTextEntryBackend
-	{
-		public override void Initialize ()
-		{
-			base.Initialize ();
-			TextEntry.PrimaryIconName = "edit-find-symbolic";
-			TextEntry.PrimaryIconActivatable = false;
-			TextEntry.PrimaryIconSensitive = false;
-			TextEntry.Changed += ShowHideClearButton;
-			TextEntry.IconRelease += ResetSearch;
-		}
+  public class SearchTextEntryBackend: TextEntryBackend, ISearchTextEntryBackend
+  {
+    public override void Initialize ()
+    {
+      base.Initialize ();
+      TextEntry.PrimaryIconName = "edit-find-symbolic";
+      TextEntry.PrimaryIconActivatable = false;
+      TextEntry.PrimaryIconSensitive = false;
+      TextEntry.Changed += ShowHideClearButton;
+      TextEntry.IconRelease += ResetSearch;
+    }
 
-		void ResetSearch (object o, Gtk.IconReleaseArgs args)
-		{
-			if (args.P0 == Gtk.EntryIconPosition.Secondary)
-				Text = String.Empty;
-		}
+    void ResetSearch (object o, Gtk.IconReleaseArgs args)
+    {
+      if (args.P0 == Gtk.EntryIconPosition.Secondary)
+        Text = String.Empty;
+    }
 
-		void ShowHideClearButton (object sender, EventArgs e)
-		{
-			if (String.IsNullOrEmpty (this.Text)) {
-				TextEntry.SecondaryIconName = null;
-				TextEntry.SecondaryIconActivatable = false;
-				TextEntry.SecondaryIconSensitive = false;
-			} else {
-				TextEntry.SecondaryIconName = "edit-clear-symbolic";
-				TextEntry.SecondaryIconActivatable = true;
-				TextEntry.SecondaryIconSensitive = true;
-			}
-		}
-	}
+    void ShowHideClearButton (object sender, EventArgs e)
+    {
+      if (String.IsNullOrEmpty (this.Text)) {
+        TextEntry.SecondaryIconName = null;
+        TextEntry.SecondaryIconActivatable = false;
+        TextEntry.SecondaryIconSensitive = false;
+      } else {
+        TextEntry.SecondaryIconName = "edit-clear-symbolic";
+        TextEntry.SecondaryIconActivatable = true;
+        TextEntry.SecondaryIconSensitive = true;
+      }
+    }
+  }
 }
 
 

@@ -29,30 +29,30 @@ using MonoDevelop.SourceEditor.Wrappers;
 
 namespace MonoDevelop.SourceEditor.Wrappers
 {
-	class SelectionSurroundingProviderWrapper : ISelectionSurroundingProvider
-	{
-		readonly MonoDevelop.Ide.Editor.Extension.SelectionSurroundingProvider surroundingProvider;
+  class SelectionSurroundingProviderWrapper : ISelectionSurroundingProvider
+  {
+    readonly MonoDevelop.Ide.Editor.Extension.SelectionSurroundingProvider surroundingProvider;
 
-		public SelectionSurroundingProviderWrapper (MonoDevelop.Ide.Editor.Extension.SelectionSurroundingProvider surroundingProvider)
-		{
-			if (surroundingProvider == null)
-				throw new ArgumentNullException ("surroundingProvider");
-			this.surroundingProvider = surroundingProvider;
-		}
+    public SelectionSurroundingProviderWrapper (MonoDevelop.Ide.Editor.Extension.SelectionSurroundingProvider surroundingProvider)
+    {
+      if (surroundingProvider == null)
+        throw new ArgumentNullException ("surroundingProvider");
+      this.surroundingProvider = surroundingProvider;
+    }
 
-		#region ISelectionSurroundingProvider implementation
+    #region ISelectionSurroundingProvider implementation
 
-		bool ISelectionSurroundingProvider.GetSelectionSurroundings (TextEditorData textEditorData, uint unicodeKey, out string start, out string end)
-		{
-			return surroundingProvider.GetSelectionSurroundings (unicodeKey, out start, out end);
-		}
+    bool ISelectionSurroundingProvider.GetSelectionSurroundings (TextEditorData textEditorData, uint unicodeKey, out string start, out string end)
+    {
+      return surroundingProvider.GetSelectionSurroundings (unicodeKey, out start, out end);
+    }
 
-		void ISelectionSurroundingProvider.HandleSpecialSelectionKey (TextEditorData textEditorData, uint unicodeKey)
-		{
-			surroundingProvider.HandleSpecialSelectionKey (unicodeKey);
-		}
+    void ISelectionSurroundingProvider.HandleSpecialSelectionKey (TextEditorData textEditorData, uint unicodeKey)
+    {
+      surroundingProvider.HandleSpecialSelectionKey (unicodeKey);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

@@ -29,61 +29,61 @@ using System.Linq;
 
 namespace Mono.TextEditor.Tests.Actions
 {
-	[TestFixture()]
-	class FoldActionTests : TextEditorTestBase
-	{
-		[Test()]
-		public void TestOpenFold ()
-		{
-			var data = Create (@"$+[Foo]");
-			FoldActions.OpenFold (data);
-			Check (data, @"$-[Foo]");
-		}
+  [TestFixture()]
+  class FoldActionTests : TextEditorTestBase
+  {
+    [Test()]
+    public void TestOpenFold ()
+    {
+      var data = Create (@"$+[Foo]");
+      FoldActions.OpenFold (data);
+      Check (data, @"$-[Foo]");
+    }
 
-		[Test()]
-		public void TestClose ()
-		{
-			var data = Create (@"$-[Foo]");
-			FoldActions.CloseFold (data);
-			Check (data, @"$+[Foo]");
-		}
+    [Test()]
+    public void TestClose ()
+    {
+      var data = Create (@"$-[Foo]");
+      FoldActions.CloseFold (data);
+      Check (data, @"$+[Foo]");
+    }
 
-		[Test()]
-		public void TestToggleFold ()
-		{
-			var data = Create (@"$+[Foo]");
-			FoldActions.ToggleFold (data);
-			Check (data, @"$-[Foo]");
-			FoldActions.ToggleFold (data);
-			Check (data, @"$+[Foo]");
-		}
+    [Test()]
+    public void TestToggleFold ()
+    {
+      var data = Create (@"$+[Foo]");
+      FoldActions.ToggleFold (data);
+      Check (data, @"$-[Foo]");
+      FoldActions.ToggleFold (data);
+      Check (data, @"$+[Foo]");
+    }
 
 
-		[Test()]
-		public void TestToggleAllFolds ()
-		{
-			var data = Create (@"$+[Foo]-[Bar]");
-			FoldActions.ToggleAllFolds (data);
-			Check (data, @"$-[Foo]-[Bar]");
-			FoldActions.ToggleAllFolds (data);
-			Check (data, @"$+[Foo]+[Bar]");
-		}
+    [Test()]
+    public void TestToggleAllFolds ()
+    {
+      var data = Create (@"$+[Foo]-[Bar]");
+      FoldActions.ToggleAllFolds (data);
+      Check (data, @"$-[Foo]-[Bar]");
+      FoldActions.ToggleAllFolds (data);
+      Check (data, @"$+[Foo]+[Bar]");
+    }
 
-		[Test()]
-		public void TestOpenAllFolds ()
-		{
-			var data = Create (@"$+[Foo]-[Bar]");
-			FoldActions.OpenAllFolds (data);
-			Check (data, @"$-[Foo]-[Bar]");
-		}
-		
-		[Test()]
-		public void TestCloseAllFolds ()
-		{
-			var data = Create (@"$+[Foo]-[Bar]");
-			FoldActions.CloseAllFolds (data);
-			Check (data, @"$+[Foo]+[Bar]");
-		}
-	}
+    [Test()]
+    public void TestOpenAllFolds ()
+    {
+      var data = Create (@"$+[Foo]-[Bar]");
+      FoldActions.OpenAllFolds (data);
+      Check (data, @"$-[Foo]-[Bar]");
+    }
+    
+    [Test()]
+    public void TestCloseAllFolds ()
+    {
+      var data = Create (@"$+[Foo]-[Bar]");
+      FoldActions.CloseAllFolds (data);
+      Check (data, @"$+[Foo]+[Bar]");
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // Test.Rules.Interoperability.Com.DoNotUseAutoDualClassInterfaceTypeTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -38,69 +38,69 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.Interoperability.Com {
 
-	[TestFixture]
-	public class DoNotUseAutoDualClassInterfaceTypeTest : TypeRuleTestFixture<DoNotUseAutoDualClassInterfaceTypeRule> {
+  [TestFixture]
+  public class DoNotUseAutoDualClassInterfaceTypeTest : TypeRuleTestFixture<DoNotUseAutoDualClassInterfaceTypeRule> {
 
-		[ComVisible (true)]
-		[ClassInterface (ClassInterfaceType.AutoDual)]
-		public class BadClass {
-			// do something
-		}
+    [ComVisible (true)]
+    [ClassInterface (ClassInterfaceType.AutoDual)]
+    public class BadClass {
+      // do something
+    }
 
-		[ComVisible (true)]
-		[ClassInterface (2)]
-		public class BadClassShortConstuctor {
-			// do something
-		}
+    [ComVisible (true)]
+    [ClassInterface (2)]
+    public class BadClassShortConstuctor {
+      // do something
+    }
 
-		[ComVisible (false)]
-		[ClassInterface (ClassInterfaceType.AutoDual)]
-		public class DoesNotApplyInvisible {
-			// do something
-		}
+    [ComVisible (false)]
+    [ClassInterface (ClassInterfaceType.AutoDual)]
+    public class DoesNotApplyInvisible {
+      // do something
+    }
 
-		[ComVisible (true)]
-		public class GoodNoInterfaceAttribute {
-			// do something
-		}
+    [ComVisible (true)]
+    public class GoodNoInterfaceAttribute {
+      // do something
+    }
 
-		[ComVisible (true)]
-		[ClassInterface (ClassInterfaceType.None)]
-		public class GoodClassNone : ICloneable {
-			public object Clone ()
-			{
-				return new object ();
-			}
-		}
+    [ComVisible (true)]
+    [ClassInterface (ClassInterfaceType.None)]
+    public class GoodClassNone : ICloneable {
+      public object Clone ()
+      {
+        return new object ();
+      }
+    }
 
-		[ComVisible (true)]
-		[ClassInterface ((short)0)]
-		public class GoodClassNoneShortConstructor : ICloneable {
-			public object Clone ()
-			{
-				return new object ();
-			}
-		}
+    [ComVisible (true)]
+    [ClassInterface ((short)0)]
+    public class GoodClassNoneShortConstructor : ICloneable {
+      public object Clone ()
+      {
+        return new object ();
+      }
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<DoesNotApplyInvisible> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<DoesNotApplyInvisible> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodClassNone> ();
-			AssertRuleSuccess<GoodClassNoneShortConstructor> ();
-			AssertRuleSuccess<GoodNoInterfaceAttribute> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodClassNone> ();
+      AssertRuleSuccess<GoodClassNoneShortConstructor> ();
+      AssertRuleSuccess<GoodNoInterfaceAttribute> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadClass> ();
-			AssertRuleFailure<BadClassShortConstuctor> ();
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadClass> ();
+      AssertRuleFailure<BadClassShortConstuctor> ();
+    }
+  }
 }

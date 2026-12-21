@@ -32,45 +32,45 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestablePackageCompatibilityChecker : PackageCompatibilityChecker
-	{
-		protected override void GuiDispatch (Action handler)
-		{
-			handler.Invoke ();
-		}
+  class TestablePackageCompatibilityChecker : PackageCompatibilityChecker
+  {
+    protected override void GuiDispatch (Action handler)
+    {
+      handler.Invoke ();
+    }
 
-		public Dictionary<PackageReference, PackageReference> PackageReferencesToUpdate;
+    public Dictionary<PackageReference, PackageReference> PackageReferencesToUpdate;
 
-		protected override void UpdatePackageReferences (string packageReferenceFileName, Dictionary<PackageReference, PackageReference> packageReferencesToUpdate)
-		{
-			PackageReferencesToUpdate = packageReferencesToUpdate;
-		}
+    protected override void UpdatePackageReferences (string packageReferenceFileName, Dictionary<PackageReference, PackageReference> packageReferencesToUpdate)
+    {
+      PackageReferencesToUpdate = packageReferencesToUpdate;
+    }
 
-		public FakePackageCompatibilityNuGetProject NuGetProject = new FakePackageCompatibilityNuGetProject ();
+    public FakePackageCompatibilityNuGetProject NuGetProject = new FakePackageCompatibilityNuGetProject ();
 
-		protected override Task<IPackageCompatibilityNuGetProject> GetNuGetProject (IDotNetProject project)
-		{
-			return Task.FromResult (NuGetProject as IPackageCompatibilityNuGetProject);
-		}
+    protected override Task<IPackageCompatibilityNuGetProject> GetNuGetProject (IDotNetProject project)
+    {
+      return Task.FromResult (NuGetProject as IPackageCompatibilityNuGetProject);
+    }
 
-		public Action<TestablePackageCompatibility> OnCreatePackageCompatibility = item => { };
+    public Action<TestablePackageCompatibility> OnCreatePackageCompatibility = item => { };
 
-		protected override PackageCompatibility CreatePackageCompatibility (
-			NuGetFramework targetFramework,
-			PackageReference packageReference,
-			string packageFileName)
-		{
-			var packageCompatibility = new TestablePackageCompatibility (targetFramework, packageReference, packageFileName);
-			OnCreatePackageCompatibility (packageCompatibility);
-			return packageCompatibility;
-		}
+    protected override PackageCompatibility CreatePackageCompatibility (
+      NuGetFramework targetFramework,
+      PackageReference packageReference,
+      string packageFileName)
+    {
+      var packageCompatibility = new TestablePackageCompatibility (targetFramework, packageReference, packageFileName);
+      OnCreatePackageCompatibility (packageCompatibility);
+      return packageCompatibility;
+    }
 
-		public bool FileExistsReturnValue = true;
+    public bool FileExistsReturnValue = true;
 
-		protected override bool FileExists (string fileName)
-		{
-			return FileExistsReturnValue;
-		}
-	}
+    protected override bool FileExists (string fileName)
+    {
+      return FileExistsReturnValue;
+    }
+  }
 }
 

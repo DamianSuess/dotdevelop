@@ -32,20 +32,20 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	class TestablePackageDependenciesNodeBuilder : PackageDependenciesNodeBuilder
-	{
-		public List<object> ChildNodes = new List<object> ();
+  class TestablePackageDependenciesNodeBuilder : PackageDependenciesNodeBuilder
+  {
+    public List<object> ChildNodes = new List<object> ();
 
-		public IEnumerable<PackageDependencyNode> ChildNodesAsPackageDependencyNodes ()
-		{
-			return ChildNodes.OfType<PackageDependencyNode> ();
-		}
+    public IEnumerable<PackageDependencyNode> ChildNodesAsPackageDependencyNodes ()
+    {
+      return ChildNodes.OfType<PackageDependencyNode> ();
+    }
 
-		protected override void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
-		{
-			foreach (var dataObject in dataObjects) {
-				ChildNodes.Add (dataObject);
-			}
-		}
-	}
+    protected override void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
+    {
+      foreach (var dataObject in dataObjects) {
+        ChildNodes.Add (dataObject);
+      }
+    }
+  }
 }

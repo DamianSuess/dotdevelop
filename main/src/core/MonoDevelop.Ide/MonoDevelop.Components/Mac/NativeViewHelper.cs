@@ -32,105 +32,105 @@ using Foundation;
 
 namespace MonoDevelop.Components.Mac
 {
-	internal class UnfocusableScrollview : NSScrollView
-	{
-		public override bool AcceptsFirstResponder () => false;
-	}
+  internal class UnfocusableScrollview : NSScrollView
+  {
+    public override bool AcceptsFirstResponder () => false;
+  }
 
-	internal class UnfocusableStackView : NSStackView
-	{
-		public override bool AcceptsFirstResponder ()
-		{
-			return false;
-		}
-	}
+  internal class UnfocusableStackView : NSStackView
+  {
+    public override bool AcceptsFirstResponder ()
+    {
+      return false;
+    }
+  }
 
-	static class NativeViewHelper
-	{
-		public static NSStackView CreateVerticalStackView (int spacing = 10, bool translatesAutoresizingMaskIntoConstraints = false) => new UnfocusableStackView () {
-			Orientation = NSUserInterfaceLayoutOrientation.Vertical,
-			Alignment = NSLayoutAttribute.Leading,
-			Spacing = spacing,
-			Distribution = NSStackViewDistribution.Fill,
-			TranslatesAutoresizingMaskIntoConstraints = translatesAutoresizingMaskIntoConstraints
-		};
+  static class NativeViewHelper
+  {
+    public static NSStackView CreateVerticalStackView (int spacing = 10, bool translatesAutoresizingMaskIntoConstraints = false) => new UnfocusableStackView () {
+      Orientation = NSUserInterfaceLayoutOrientation.Vertical,
+      Alignment = NSLayoutAttribute.Leading,
+      Spacing = spacing,
+      Distribution = NSStackViewDistribution.Fill,
+      TranslatesAutoresizingMaskIntoConstraints = translatesAutoresizingMaskIntoConstraints
+    };
 
-		public static NSStackView CreateHorizontalStackView (int spacing = 10) => new UnfocusableStackView () {
-			Orientation = NSUserInterfaceLayoutOrientation.Horizontal,
-			Alignment = NSLayoutAttribute.CenterY,
-			Spacing = spacing,
-			Distribution = NSStackViewDistribution.Fill,
-			TranslatesAutoresizingMaskIntoConstraints = false
-		};
+    public static NSStackView CreateHorizontalStackView (int spacing = 10) => new UnfocusableStackView () {
+      Orientation = NSUserInterfaceLayoutOrientation.Horizontal,
+      Alignment = NSLayoutAttribute.CenterY,
+      Spacing = spacing,
+      Distribution = NSStackViewDistribution.Fill,
+      TranslatesAutoresizingMaskIntoConstraints = false
+    };
 
-		public static NSAttributedString GetAttributedStringFromFormattedText (string formattedText)
-		{
-			formattedText = formattedText.Replace ("&amp;", "&");
-			var formated = Xwt.FormattedText.FromMarkup (formattedText);
-			return Xwt.Mac.Util.ToAttributedString (formated);
-		}
+    public static NSAttributedString GetAttributedStringFromFormattedText (string formattedText)
+    {
+      formattedText = formattedText.Replace ("&amp;", "&");
+      var formated = Xwt.FormattedText.FromMarkup (formattedText);
+      return Xwt.Mac.Util.ToAttributedString (formated);
+    }
 
-		public static NSAttributedString GetAttributedString (string text, NSColor foregroundColor, NSFont font)
-		{
-			//There is no need create NSStringAttributes element
-			var attributed = new NSAttributedString (text, new NSStringAttributes {
-				ForegroundColor = foregroundColor, Font = font
-			});
-			return attributed;
-		}
+    public static NSAttributedString GetAttributedString (string text, NSColor foregroundColor, NSFont font)
+    {
+      //There is no need create NSStringAttributes element
+      var attributed = new NSAttributedString (text, new NSStringAttributes {
+        ForegroundColor = foregroundColor, Font = font
+      });
+      return attributed;
+    }
 
-		static readonly NSAttributedString NewLine = new NSAttributedString ("\n");
+    static readonly NSAttributedString NewLine = new NSAttributedString ("\n");
 
-		public static NSAttributedString GetMultiLineAttributedString (string title, string description, nfloat fontSize, NSColor titleColor, NSColor descriptionColor, NSParagraphStyle pstyle = null)
-		{
-			var result = new NSMutableAttributedString ();
-			if (!String.IsNullOrEmpty (title)) {
-				result.Append (new NSAttributedString (title, new NSStringAttributes {
-					Font = NSFont.SystemFontOfSize (fontSize),
-					ForegroundColor = titleColor
-				}));
-			}
+    public static NSAttributedString GetMultiLineAttributedString (string title, string description, nfloat fontSize, NSColor titleColor, NSColor descriptionColor, NSParagraphStyle pstyle = null)
+    {
+      var result = new NSMutableAttributedString ();
+      if (!String.IsNullOrEmpty (title)) {
+        result.Append (new NSAttributedString (title, new NSStringAttributes {
+          Font = NSFont.SystemFontOfSize (fontSize),
+          ForegroundColor = titleColor
+        }));
+      }
 
-			if (!String.IsNullOrEmpty (description)) {
-				result.Append (NewLine);
-				result.Append (new NSAttributedString (description, new NSStringAttributes {
-					Font = NSFont.SystemFontOfSize (fontSize - 2),
-					ForegroundColor = descriptionColor,
-					ParagraphStyle = pstyle ?? NSParagraphStyle.DefaultParagraphStyle
-				}));
-			}
+      if (!String.IsNullOrEmpty (description)) {
+        result.Append (NewLine);
+        result.Append (new NSAttributedString (description, new NSStringAttributes {
+          Font = NSFont.SystemFontOfSize (fontSize - 2),
+          ForegroundColor = descriptionColor,
+          ParagraphStyle = pstyle ?? NSParagraphStyle.DefaultParagraphStyle
+        }));
+      }
 
-			return result;
-		}
+      return result;
+    }
 
-		public static NSAttributedString GetMultiLineAttributedStringWithImage (NSImage image, string title, string description, nfloat fontSize, NSColor titleColor, NSColor descriptionColor)
-		{
-			var attrString = new NSMutableAttributedString ("");
+    public static NSAttributedString GetMultiLineAttributedStringWithImage (NSImage image, string title, string description, nfloat fontSize, NSColor titleColor, NSColor descriptionColor)
+    {
+      var attrString = new NSMutableAttributedString ("");
 
-			if (image != null) {
-				var cell = new NSTextAttachmentCell (image);
-				image.AlignmentRect = new CoreGraphics.CGRect (0, 5, image.Size.Width, image.Size.Height);
-				cell.Alignment = NSTextAlignment.Natural;
-				attrString.Append (NSAttributedString.FromAttachment (new NSTextAttachment { AttachmentCell = cell }));
-				attrString.Append (new NSAttributedString ("  "));
-			}
+      if (image != null) {
+        var cell = new NSTextAttachmentCell (image);
+        image.AlignmentRect = new CoreGraphics.CGRect (0, 5, image.Size.Width, image.Size.Height);
+        cell.Alignment = NSTextAlignment.Natural;
+        attrString.Append (NSAttributedString.FromAttachment (new NSTextAttachment { AttachmentCell = cell }));
+        attrString.Append (new NSAttributedString ("  "));
+      }
 
-			var pstyle = new NSMutableParagraphStyle ();
-			pstyle.HeadIndent = pstyle.FirstLineHeadIndent = 24;
-			attrString.Append (GetMultiLineAttributedString (title, description, fontSize, titleColor, descriptionColor, pstyle));
+      var pstyle = new NSMutableParagraphStyle ();
+      pstyle.HeadIndent = pstyle.FirstLineHeadIndent = 24;
+      attrString.Append (GetMultiLineAttributedString (title, description, fontSize, titleColor, descriptionColor, pstyle));
 
-			return attrString;
-		}
+      return attrString;
+    }
 
-		public static NSFont GetSystemFont (bool bold, float size = 0.0f)
-		{
-			if (size <= 0) {
-				size = (float)NSFont.SystemFontSize;
-			}
-			if (bold)
-				return NSFont.BoldSystemFontOfSize (size);
-			return NSFont.SystemFontOfSize (size);
-		}
-	}
+    public static NSFont GetSystemFont (bool bold, float size = 0.0f)
+    {
+      if (size <= 0) {
+        size = (float)NSFont.SystemFontSize;
+      }
+      if (bold)
+        return NSFont.BoldSystemFontOfSize (size);
+      return NSFont.SystemFontOfSize (size);
+    }
+  }
 }
 #endif

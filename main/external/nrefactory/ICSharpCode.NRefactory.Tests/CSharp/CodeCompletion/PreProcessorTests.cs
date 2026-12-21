@@ -28,78 +28,78 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	public class PreProcessorTests: TestBase
-	{
-		[Test]
-		public void TestPreProcessorContext ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"$#$", provider => {
-				Assert.IsNotNull (provider.Find ("if"), "directive 'if' not found.");
-				Assert.IsNotNull (provider.Find ("region"), "directive 'region' not found.");
-			});
-		}
-		
-		[Test]
-		public void TestPreProcessorContext2 ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"// $#$", provider => {
-				Assert.IsNull (provider.Find ("if"), "directive 'if' not found.");
-				Assert.IsNull (provider.Find ("region"), "directive 'region' not found.");
-			});
-		}
-		
-		
-		[Test]
-		public void TestIfContext ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"$#if D$", provider => {
-				Assert.IsNotNull (provider.Find ("DEBUG"), "define 'DEBUG' not found.");
-			});
-		}	
+  public class PreProcessorTests: TestBase
+  {
+    [Test]
+    public void TestPreProcessorContext ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"$#$", provider => {
+        Assert.IsNotNull (provider.Find ("if"), "directive 'if' not found.");
+        Assert.IsNotNull (provider.Find ("region"), "directive 'region' not found.");
+      });
+    }
+    
+    [Test]
+    public void TestPreProcessorContext2 ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"// $#$", provider => {
+        Assert.IsNull (provider.Find ("if"), "directive 'if' not found.");
+        Assert.IsNull (provider.Find ("region"), "directive 'region' not found.");
+      });
+    }
+    
+    
+    [Test]
+    public void TestIfContext ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"$#if D$", provider => {
+        Assert.IsNotNull (provider.Find ("DEBUG"), "define 'DEBUG' not found.");
+      });
+    }  
 
-		[Test]
-		public void TestIfInsideComment ()
-		{
-			CodeCompletionBugTests.CombinedProviderTest (@"$// #if D$", provider => {
-				Assert.IsNull (provider.Find ("DEBUG"), "define 'DEBUG' found.");
-			});
-		}
+    [Test]
+    public void TestIfInsideComment ()
+    {
+      CodeCompletionBugTests.CombinedProviderTest (@"$// #if D$", provider => {
+        Assert.IsNull (provider.Find ("DEBUG"), "define 'DEBUG' found.");
+      });
+    }
 
-		/// <summary>
-		/// Bug 10051 - Cannot type negate conditional
-		/// </summary>
-		[Test]
-		public void TestBug10051 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$#if $");
-			Assert.IsTrue (provider == null || provider.Count == 0);
-			
-			provider = CodeCompletionBugTests.CreateProvider (@"$#if $", true);
-			Assert.IsNotNull (provider.Find ("DEBUG"), "define 'DEBUG' not found.");
-		}	
+    /// <summary>
+    /// Bug 10051 - Cannot type negate conditional
+    /// </summary>
+    [Test]
+    public void TestBug10051 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$#if $");
+      Assert.IsTrue (provider == null || provider.Count == 0);
+      
+      provider = CodeCompletionBugTests.CreateProvider (@"$#if $", true);
+      Assert.IsNotNull (provider.Find ("DEBUG"), "define 'DEBUG' not found.");
+    }  
 
-		/// <summary>
-		///Bug 10079 - Cannot type && conditional
-		/// </summary>
-		[Test]
-		public void TestBug10079 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$#if TRUE &$");
-			Assert.IsTrue (provider == null || provider.Count == 0);
-			
-			provider = CodeCompletionBugTests.CreateProvider (@"$#if TRUE && $", true);
-			Assert.IsNotNull (provider.Find ("DEBUG"), "define 'DEBUG' not found.");
-		}	
+    /// <summary>
+    ///Bug 10079 - Cannot type && conditional
+    /// </summary>
+    [Test]
+    public void TestBug10079 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$#if TRUE &$");
+      Assert.IsTrue (provider == null || provider.Count == 0);
+      
+      provider = CodeCompletionBugTests.CreateProvider (@"$#if TRUE && $", true);
+      Assert.IsNotNull (provider.Find ("DEBUG"), "define 'DEBUG' not found.");
+    }  
 
 
-		/// <summary>
-		/// Bug 10294 - Comments in preprocessor directives are not handler correctly
-		/// </summary>
-		[Test]
-		public void TestBug10294 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (@"$#if TRUE // D$",true);
-			Assert.IsTrue (provider == null || provider.Count == 0);
-		}
-	}
+    /// <summary>
+    /// Bug 10294 - Comments in preprocessor directives are not handler correctly
+    /// </summary>
+    [Test]
+    public void TestBug10294 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (@"$#if TRUE // D$",true);
+      Assert.IsTrue (provider == null || provider.Count == 0);
+    }
+  }
 }

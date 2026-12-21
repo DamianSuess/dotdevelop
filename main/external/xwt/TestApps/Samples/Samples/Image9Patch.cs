@@ -29,28 +29,28 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class Image9Patch: Canvas
-	{
-		Image img_ss, img_tt, img_st, img_ts;
+  public class Image9Patch: Canvas
+  {
+    Image img_ss, img_tt, img_st, img_ts;
 
-		public Image9Patch ()
-		{
-			img_ss = Image.FromResource ("ninep-ss.9.png");
-			img_tt = Image.FromResource ("ninep-tt.9.png");
-			img_st = Image.FromResource ("ninep-st.9.png");
-			img_ts = Image.FromResource ("ninep-ts.9.png");
-			Margin = 30;
-		}
+    public Image9Patch ()
+    {
+      img_ss = Image.FromResource ("ninep-ss.9.png");
+      img_tt = Image.FromResource ("ninep-tt.9.png");
+      img_st = Image.FromResource ("ninep-st.9.png");
+      img_ts = Image.FromResource ("ninep-ts.9.png");
+      Margin = 30;
+    }
 
-		protected override void OnDraw (Context ctx, Rectangle dirtyRect)
-		{
-			var w = Math.Truncate (Bounds.Width / 2);
-			var h = Math.Truncate (Bounds.Height / 2);
-			ctx.DrawImage (img_ss, new Rectangle (0, 0, w, h).Inflate (-10, -10));
-			ctx.DrawImage (img_tt, new Rectangle (w, 0, w, h).Inflate (-10, -10));
-			ctx.DrawImage (img_st, new Rectangle (0, h, w, h).Inflate (-10, -10));
-			ctx.DrawImage (img_ts, new Rectangle (w, h, w, h).Inflate (-10, -10));
-		}
-	}
+    protected override void OnDraw (Context ctx, Rectangle dirtyRect)
+    {
+      var w = Math.Truncate (Bounds.Width / 2);
+      var h = Math.Truncate (Bounds.Height / 2);
+      ctx.DrawImage (img_ss, new Rectangle (0, 0, w, h).Inflate (-10, -10));
+      ctx.DrawImage (img_tt, new Rectangle (w, 0, w, h).Inflate (-10, -10));
+      ctx.DrawImage (img_st, new Rectangle (0, h, w, h).Inflate (-10, -10));
+      ctx.DrawImage (img_ts, new Rectangle (w, h, w, h).Inflate (-10, -10));
+    }
+  }
 }
 

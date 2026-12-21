@@ -31,38 +31,38 @@ using Mono.Addins;
 
 namespace MonoDevelop.AspNet.Html
 {
-	class DocTypeExtensionNode : ExtensionNode
-	{
+  class DocTypeExtensionNode : ExtensionNode
+  {
 #pragma warning disable 0649
 
-		[NodeAttribute("name", true, Description = "The human-readable name of the schema. It's expected to be a substring of the full doctype declaration that's uniquely identifiable." )]
-		string name;
-		
-		[NodeAttribute("fullName", true, Description = "The full doctype declaration." )]
-		string fullName;
-		
-		[NodeAttribute("xsdFile", false, Description = "An XML schema that can be used to provide code completion for documents using this doctype." )]
-		string xsdFile;
-		
-		[NodeAttribute("completionDocTypeName", false, Description = "The name of another doctype declaration that can be used to provide useful code completion for for documents using this doctype.")]
-		string completionDocTypeName;
+    [NodeAttribute("name", true, Description = "The human-readable name of the schema. It's expected to be a substring of the full doctype declaration that's uniquely identifiable." )]
+    string name;
+    
+    [NodeAttribute("fullName", true, Description = "The full doctype declaration." )]
+    string fullName;
+    
+    [NodeAttribute("xsdFile", false, Description = "An XML schema that can be used to provide code completion for documents using this doctype." )]
+    string xsdFile;
+    
+    [NodeAttribute("completionDocTypeName", false, Description = "The name of another doctype declaration that can be used to provide useful code completion for for documents using this doctype.")]
+    string completionDocTypeName;
 
 #pragma warning restore 0649
-		
-		public string Name {
-			get { return name; }
-		}
-		
-		public string FullName {
-			get { return fullName; }
-		}
-		
-		public string XsdFile {
-			get { return xsdFile; }
-		}
-		
-		public string CompletionDocTypeName {
-			get { return completionDocTypeName; }
-		}
-	}
+    
+    public string Name {
+      get { return name; }
+    }
+    
+    public string FullName {
+      get { return fullName; }
+    }
+    
+    public string XsdFile {
+      get { return xsdFile; }
+    }
+    
+    public string CompletionDocTypeName {
+      get { return completionDocTypeName; }
+    }
+  }
 }

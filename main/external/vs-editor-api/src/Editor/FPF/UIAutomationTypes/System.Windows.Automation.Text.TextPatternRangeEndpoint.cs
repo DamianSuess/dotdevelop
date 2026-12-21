@@ -1,8 +1,8 @@
 namespace System.Windows.Automation.Text
 {
-	public  enum TextPatternRangeEndpoint 
-	{		Start,
-		End,
+  public  enum TextPatternRangeEndpoint 
+  {    Start,
+    End,
 
-	}
+  }
 }

@@ -28,16 +28,16 @@ using System;
 
 namespace MonoDevelop.Ide.CodeFormatting
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	public partial class OverrideTextSettingsPolicyWidget : Gtk.Bin
-	{
-		public OverrideTextSettingsPolicyWidget ()
-		{
-			this.Build();
-			this.checkbuttonUseDefault.Toggled += delegate {
-				label7.Sensitive = label8.Sensitive = tabWidthSpin.Sensitive = tabsToSpaceCheck.Sensitive = tabsAfterNonTabsCheck.Sensitive = removeTrailingWhitespaceCheck.Sensitive = !this.checkbuttonUseDefault.Active;
-			};
-			this.checkbuttonUseDefault.Active = true;
-		}
-	}
+  [System.ComponentModel.ToolboxItem(true)]
+  public partial class OverrideTextSettingsPolicyWidget : Gtk.Bin
+  {
+    public OverrideTextSettingsPolicyWidget ()
+    {
+      this.Build();
+      this.checkbuttonUseDefault.Toggled += delegate {
+        label7.Sensitive = label8.Sensitive = tabWidthSpin.Sensitive = tabsToSpaceCheck.Sensitive = tabsAfterNonTabsCheck.Sensitive = removeTrailingWhitespaceCheck.Sensitive = !this.checkbuttonUseDefault.Active;
+      };
+      this.checkbuttonUseDefault.Active = true;
+    }
+  }
 }

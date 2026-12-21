@@ -34,25 +34,25 @@ using UnitTests;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	[TestFixture]
-	public class PackProjectTests
-	{
-		[Test]
-		public async Task Should_pack_multi_target_project ()
-		{
-			FilePath solFile = Util.GetSampleProject ("DotNetCoreMultiTargetFrameworkProperty", "DotNetCoreMultiTargetFrameworkProperty.sln");
+  [TestFixture]
+  public class PackProjectTests
+  {
+    [Test]
+    public async Task Should_pack_multi_target_project ()
+    {
+      FilePath solFile = Util.GetSampleProject ("DotNetCoreMultiTargetFrameworkProperty", "DotNetCoreMultiTargetFrameworkProperty.sln");
 
-			var sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-			var p = (DotNetProject)sol.Items [0];
+      var sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+      var p = (DotNetProject)sol.Items [0];
 
-			var packTarget = new PackProjectBuildTarget (p);
-			var monitor = Util.GetMonitor ();
-			var res = await p.RunTarget (monitor, "Restore", ConfigurationSelector.Default);
-			var result = await packTarget.Build (monitor, ConfigurationSelector.Default);
-			Assert.AreEqual (0, result.ErrorCount);
-			var nupkg = sol.FileName.ParentDirectory.Combine ("bin", "Debug", "DotNetCoreMultiTargetFrameworkProperty.1.0.0.nupkg");
-			Assert.IsTrue (File.Exists (nupkg));
-		}
-	}
+      var packTarget = new PackProjectBuildTarget (p);
+      var monitor = Util.GetMonitor ();
+      var res = await p.RunTarget (monitor, "Restore", ConfigurationSelector.Default);
+      var result = await packTarget.Build (monitor, ConfigurationSelector.Default);
+      Assert.AreEqual (0, result.ErrorCount);
+      var nupkg = sol.FileName.ParentDirectory.Combine ("bin", "Debug", "DotNetCoreMultiTargetFrameworkProperty.1.0.0.nupkg");
+      Assert.IsTrue (File.Exists (nupkg));
+    }
+  }
 }
-	
+  

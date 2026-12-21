@@ -35,72 +35,72 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CSharp.ClassOutline
 {
-	/// <summary>
-	/// Stores sorting status and is serialized to configuration properties.
-	/// </summary>
-	/// <remarks>
-	/// Stores the sorting configuration, e.g. if the class outline is currently sorted
-	/// or what primary sort key values the individual node groups have. This class is
-	/// serialized to the configuration file MonoDevelopProperties.xml.
-	/// </remarks>
-	/// <seealso cref="MonoDevelop.CSharp.ClassOutline.CSharpOutlineTextEditorExtension"/>
-	class OutlineSettings
-	{
-		const string KEY_GROUP_ORDER = "MonoDevelop.DesignerSupport.ClassOutline.GroupOrder";
-		const string KEY_IS_GROUPED = "MonoDevelop.DesignerSupport.ClassOutline.IsGrouped";
-		const string KEY_IS_SORTED  = "MonoDevelop.DesignerSupport.ClassOutline.IsSorted";
-		
-		public const string GroupRegions = "Regions";
-		public const string GroupNamespaces = "Namespaces";
-		public const string GroupTypes = "Types";
-		public const string GroupFields = "Fields";
-		public const string GroupProperties = "Properties";
-		public const string GroupEvents = "Events";
-		public const string GroupMethods = "Methods";
-		
-		static Dictionary<string,string> groupNames = new Dictionary<string, string> {
-			{ GroupRegions,    GettextCatalog.GetString ("Regions") },
-			{ GroupNamespaces, GettextCatalog.GetString ("Namespaces") },
-			{ GroupTypes,      GettextCatalog.GetString ("Types") },
-			{ GroupProperties, GettextCatalog.GetString ("Properties") },
-			{ GroupFields,     GettextCatalog.GetString ("Fields") },
-			{ GroupEvents,     GettextCatalog.GetString ("Events") },
-			{ GroupMethods,    GettextCatalog.GetString ("Methods") },
-		};
-		
-		OutlineSettings ()
-		{
-		}
-		
-		public static OutlineSettings Load ()
-		{
-			var cs = new OutlineSettings ();
-			cs.IsGrouped = PropertyService.Get (KEY_IS_GROUPED, false);
-			cs.IsSorted = PropertyService.Get (KEY_IS_SORTED, false);
-			
-			string s = PropertyService.Get (KEY_GROUP_ORDER, "");
-			if (s.Length == 0) {
-				cs.GroupOrder = groupNames.Keys.ToArray ();
-			} else {
-				cs.GroupOrder = s.Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
-			}
-			return cs;
-		}
-		
-		public void Save ()
-		{
-			PropertyService.Set (KEY_IS_GROUPED, IsGrouped);
-			PropertyService.Set (KEY_IS_SORTED, IsSorted);
-			PropertyService.Set (KEY_GROUP_ORDER, string.Join (",", GroupOrder));
-		}
-		
-		public static string GetGroupName (string group)
-		{
-			return groupNames [group];
-		}
-		
-		public string[] GroupOrder { get; set; }
-		public bool IsGrouped { get; set; }
-		public bool IsSorted { get; set; }
-	}
+  /// <summary>
+  /// Stores sorting status and is serialized to configuration properties.
+  /// </summary>
+  /// <remarks>
+  /// Stores the sorting configuration, e.g. if the class outline is currently sorted
+  /// or what primary sort key values the individual node groups have. This class is
+  /// serialized to the configuration file MonoDevelopProperties.xml.
+  /// </remarks>
+  /// <seealso cref="MonoDevelop.CSharp.ClassOutline.CSharpOutlineTextEditorExtension"/>
+  class OutlineSettings
+  {
+    const string KEY_GROUP_ORDER = "MonoDevelop.DesignerSupport.ClassOutline.GroupOrder";
+    const string KEY_IS_GROUPED = "MonoDevelop.DesignerSupport.ClassOutline.IsGrouped";
+    const string KEY_IS_SORTED  = "MonoDevelop.DesignerSupport.ClassOutline.IsSorted";
+    
+    public const string GroupRegions = "Regions";
+    public const string GroupNamespaces = "Namespaces";
+    public const string GroupTypes = "Types";
+    public const string GroupFields = "Fields";
+    public const string GroupProperties = "Properties";
+    public const string GroupEvents = "Events";
+    public const string GroupMethods = "Methods";
+    
+    static Dictionary<string,string> groupNames = new Dictionary<string, string> {
+      { GroupRegions,    GettextCatalog.GetString ("Regions") },
+      { GroupNamespaces, GettextCatalog.GetString ("Namespaces") },
+      { GroupTypes,      GettextCatalog.GetString ("Types") },
+      { GroupProperties, GettextCatalog.GetString ("Properties") },
+      { GroupFields,     GettextCatalog.GetString ("Fields") },
+      { GroupEvents,     GettextCatalog.GetString ("Events") },
+      { GroupMethods,    GettextCatalog.GetString ("Methods") },
+    };
+    
+    OutlineSettings ()
+    {
+    }
+    
+    public static OutlineSettings Load ()
+    {
+      var cs = new OutlineSettings ();
+      cs.IsGrouped = PropertyService.Get (KEY_IS_GROUPED, false);
+      cs.IsSorted = PropertyService.Get (KEY_IS_SORTED, false);
+      
+      string s = PropertyService.Get (KEY_GROUP_ORDER, "");
+      if (s.Length == 0) {
+        cs.GroupOrder = groupNames.Keys.ToArray ();
+      } else {
+        cs.GroupOrder = s.Split (new char[] {','}, StringSplitOptions.RemoveEmptyEntries);
+      }
+      return cs;
+    }
+    
+    public void Save ()
+    {
+      PropertyService.Set (KEY_IS_GROUPED, IsGrouped);
+      PropertyService.Set (KEY_IS_SORTED, IsSorted);
+      PropertyService.Set (KEY_GROUP_ORDER, string.Join (",", GroupOrder));
+    }
+    
+    public static string GetGroupName (string group)
+    {
+      return groupNames [group];
+    }
+    
+    public string[] GroupOrder { get; set; }
+    public bool IsGrouped { get; set; }
+    public bool IsSorted { get; set; }
+  }
 }

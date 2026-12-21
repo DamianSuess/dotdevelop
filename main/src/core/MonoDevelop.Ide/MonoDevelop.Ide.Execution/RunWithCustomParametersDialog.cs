@@ -35,117 +35,117 @@ using System.Data;
 
 namespace MonoDevelop.Ide.Execution
 {
-	class RunWithCustomParametersDialog: Dialog
-	{
-		RunConfigurationEditor editor;
-		Project project;
-		ProjectRunConfiguration runConfig;
-		ComboBox modeCombo;
-		DialogButton runButton;
+  class RunWithCustomParametersDialog: Dialog
+  {
+    RunConfigurationEditor editor;
+    Project project;
+    ProjectRunConfiguration runConfig;
+    ComboBox modeCombo;
+    DialogButton runButton;
 
-		public RunWithCustomParametersDialog (Project project)
-		{
-			this.project = project;
-			runConfig = project.CreateRunConfiguration ("Custom");
+    public RunWithCustomParametersDialog (Project project)
+    {
+      this.project = project;
+      runConfig = project.CreateRunConfiguration ("Custom");
 
-			Title = GettextCatalog.GetString ("Custom Parameters");
+      Title = GettextCatalog.GetString ("Custom Parameters");
 
-			Width = 650;
-			Height = 400;
+      Width = 650;
+      Height = 400;
 
-			editor = RunConfigurationService.CreateEditorForConfiguration (runConfig);
-			editor.Load (project, runConfig);
+      editor = RunConfigurationService.CreateEditorForConfiguration (runConfig);
+      editor.Load (project, runConfig);
 
-			var box = new VBox ();
-			Content = box;
-			var c = editor.CreateControl ().GetNativeWidget<Gtk.Widget> ();
-			box.PackStart (box.Surface.ToolkitEngine.WrapWidget (c, NativeWidgetSizing.DefaultPreferredSize), true);
+      var box = new VBox ();
+      Content = box;
+      var c = editor.CreateControl ().GetNativeWidget<Gtk.Widget> ();
+      box.PackStart (box.Surface.ToolkitEngine.WrapWidget (c, NativeWidgetSizing.DefaultPreferredSize), true);
 
-			box.PackStart (new HSeparator ());
+      box.PackStart (new HSeparator ());
 
-			var hbox = new HBox ();
-			hbox.PackStart (new Label ("Run Action: "));
-			hbox.PackStart (modeCombo = new ComboBox ());
-			box.PackStart (hbox);
+      var hbox = new HBox ();
+      hbox.PackStart (new Label ("Run Action: "));
+      hbox.PackStart (modeCombo = new ComboBox ());
+      box.PackStart (hbox);
 
-			runButton = new DialogButton (new Command ("run", GettextCatalog.GetString ("Run")));
+      runButton = new DialogButton (new Command ("run", GettextCatalog.GetString ("Run")));
 
-			Buttons.Add (Command.Cancel);
-			Buttons.Add (runButton);
+      Buttons.Add (Command.Cancel);
+      Buttons.Add (runButton);
 
-			LoadModes ();
-			UpdateStatus ();
+      LoadModes ();
+      UpdateStatus ();
 
-			editor.Changed += Editor_Changed;
-			modeCombo.SelectionChanged += (s,a) => UpdateStatus ();
-		}
+      editor.Changed += Editor_Changed;
+      modeCombo.SelectionChanged += (s,a) => UpdateStatus ();
+    }
 
-		void LoadModes ()
-		{
-			var currentMode = modeCombo.SelectedItem;
-			modeCombo.Items.Clear ();
-			var modes = GetExecutionConfigurations ();
-			foreach (var mode in modes) {
-				string label = /*modes.Count (m => m.ModeSet == mode.ModeSet) == 1 ? mode.ModeSet.Name :*/ mode.ModeSet.Name + " – " + mode.Mode.Name;
-				modeCombo.Items.Add (mode, label);
-			}
-			modeCombo.SelectedItem = currentMode;
-			if (modeCombo.SelectedIndex == -1)
-				modeCombo.SelectedIndex = 0;
-		}
+    void LoadModes ()
+    {
+      var currentMode = modeCombo.SelectedItem;
+      modeCombo.Items.Clear ();
+      var modes = GetExecutionConfigurations ();
+      foreach (var mode in modes) {
+        string label = /*modes.Count (m => m.ModeSet == mode.ModeSet) == 1 ? mode.ModeSet.Name :*/ mode.ModeSet.Name + " – " + mode.Mode.Name;
+        modeCombo.Items.Add (mode, label);
+      }
+      modeCombo.SelectedItem = currentMode;
+      if (modeCombo.SelectedIndex == -1)
+        modeCombo.SelectedIndex = 0;
+    }
 
-		void Editor_Changed (object sender, EventArgs e)
-		{
-			LoadModes ();
-			UpdateStatus ();
-		}
+    void Editor_Changed (object sender, EventArgs e)
+    {
+      LoadModes ();
+      UpdateStatus ();
+    }
 
-		void UpdateStatus ()
-		{
-			runButton.Sensitive = editor.Validate () && modeCombo.SelectedItem != null;
-			if (SelectedExecutionModeSet != null)
-				runButton.Label = SelectedExecutionModeSet.Name;
-		}
+    void UpdateStatus ()
+    {
+      runButton.Sensitive = editor.Validate () && modeCombo.SelectedItem != null;
+      if (SelectedExecutionModeSet != null)
+        runButton.Label = SelectedExecutionModeSet.Name;
+    }
 
-		protected override void OnCommandActivated (Command cmd)
-		{
-			if (cmd == runButton.Command)
-				editor.Save ();
-			base.OnCommandActivated (cmd);
-		}
+    protected override void OnCommandActivated (Command cmd)
+    {
+      if (cmd == runButton.Command)
+        editor.Save ();
+      base.OnCommandActivated (cmd);
+    }
 
-		List<ExecutionConfiguration> GetExecutionConfigurations ()
-		{
-			var ctx = new CommandExecutionContext (project, h => project.CanExecute (new ExecutionContext (h, null, IdeApp.Workspace.ActiveExecutionTarget), IdeApp.Workspace.ActiveConfiguration, runConfig));
-			var res = new List<ExecutionConfiguration> ();
-			foreach (var modeSet in Runtime.ProcessService.GetExecutionModes ()) {
-				foreach (var mode in modeSet.ExecutionModes) {
-					if (ctx.CanExecute (mode.ExecutionHandler))
-						res.Add (new ExecutionConfiguration (runConfig, modeSet, mode));
-				}
-			}
-			return res;
-		}
+    List<ExecutionConfiguration> GetExecutionConfigurations ()
+    {
+      var ctx = new CommandExecutionContext (project, h => project.CanExecute (new ExecutionContext (h, null, IdeApp.Workspace.ActiveExecutionTarget), IdeApp.Workspace.ActiveConfiguration, runConfig));
+      var res = new List<ExecutionConfiguration> ();
+      foreach (var modeSet in Runtime.ProcessService.GetExecutionModes ()) {
+        foreach (var mode in modeSet.ExecutionModes) {
+          if (ctx.CanExecute (mode.ExecutionHandler))
+            res.Add (new ExecutionConfiguration (runConfig, modeSet, mode));
+        }
+      }
+      return res;
+    }
 
-		public RunConfiguration SelectedConfiguration {
-			get {
-				return runConfig;
-			}
-		}
+    public RunConfiguration SelectedConfiguration {
+      get {
+        return runConfig;
+      }
+    }
 
-		public IExecutionMode SelectedExecutionMode {
-			get {
-				var c = (ExecutionConfiguration)modeCombo.SelectedItem;
-				return c?.Mode;
-			}
-		}
+    public IExecutionMode SelectedExecutionMode {
+      get {
+        var c = (ExecutionConfiguration)modeCombo.SelectedItem;
+        return c?.Mode;
+      }
+    }
 
-		public IExecutionModeSet SelectedExecutionModeSet {
-			get {
-				var c = (ExecutionConfiguration)modeCombo.SelectedItem;
-				return c?.ModeSet;
-			}
-		}
-	}
+    public IExecutionModeSet SelectedExecutionModeSet {
+      get {
+        var c = (ExecutionConfiguration)modeCombo.SelectedItem;
+        return c?.ModeSet;
+      }
+    }
+  }
 }
 

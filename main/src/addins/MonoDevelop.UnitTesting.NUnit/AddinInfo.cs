@@ -4,9 +4,9 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("UnitTesting.NUnit", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Testing")]
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Testing")]
 
 [assembly:AddinName ("NUnit support")]
 [assembly:AddinDescription ("Integrates NUnit into the MonoDevelop IDE")]

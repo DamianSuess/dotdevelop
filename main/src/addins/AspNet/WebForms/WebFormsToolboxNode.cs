@@ -40,164 +40,164 @@ using MonoDevelop.AspNet.WebForms.Parser;
 
 namespace MonoDevelop.AspNet.WebForms
 {
-	
-	[Serializable]
-	public class WebFormsToolboxNode : ToolboxItemToolboxNode, ITextToolboxNode
-	{
-		
-		[ItemProperty ("text")]
-		string text;
-		
-		[NonSerialized]
-		string defaultText;
-		
-		static readonly string aspNetDomain = GettextCatalog.GetString ("ASP.NET Controls");
-		
-		public WebFormsToolboxNode () : base () {}
-		public WebFormsToolboxNode (ToolboxItem item) : base (item)
-		{
-		}
-		
-		public string Text {
-			get {
-				if (string.IsNullOrEmpty (text)) {
-					if (defaultText == null) {
-						string ctrlName = base.Type.TypeName.Substring (base.Type.TypeName.LastIndexOf ('.') + 1);
-						defaultText = "<{0}:" + ctrlName + " runat=\"server\"></{0}:" + ctrlName + ">";
-					}
-					return defaultText;
-				}
-				return text;
-			}
-			set {
-				if (value != Text)
-					text = value;
-			}
-		}
-		
-		public override bool Equals (object obj)
-		{
-			WebFormsToolboxNode other = obj as WebFormsToolboxNode;
-			return (other != null) && (this.text != other.text) && base.Equals (other);
-		}
-		
-		public override int GetHashCode ()
-		{
-			int code = base.GetHashCode ();
-			if (text != null)
-				code ^= text.GetHashCode ();
-			return code;
-		}
-		
-		void RegisterReference (MonoDevelop.Projects.DotNetProject project)
-		{
-			var dnp = project;
-			var pr = base.Type.GetProjectReference ();
-			
-			//add the reference if it doesn't match an existing one
-			bool match = false;
-			foreach (var p in dnp.References)
-				if (p.Equals (pr))
-					match = true;
-			if (!match)
-				dnp.References.Add (pr);
-		}
-		
-		public void InsertAtCaret (MonoDevelop.Ide.Gui.Document document)
-		{
-			var tag = GetTextWithDirective (document, true);
-			document.Editor.InsertAtCaret (tag);
-		}
-		
-		string GetTextWithDirective (MonoDevelop.Ide.Gui.Document document, bool insertDirective)
-		{
-			string tag = Text;
-			
-			if (!tag.Contains ("{0}"))
-				return tag;
-			
-			if (Type.AssemblyName.StartsWith ("System.Web.UI.WebControls", StringComparison.Ordinal))
-				return string.Format (tag, "asp");
-			
-			//register the assembly and look up the class
-			//FIXME: only do this on the insert, not the preview - or remove it afterwards
-			RegisterReference ((MonoDevelop.Projects.DotNetProject) document.Owner);
-			
-			var database = document.GetCompilationAsync ().Result;
-			
-			var cls = database.GetTypeByMetadataName (Type.Load ().FullName);
-			if (cls == null)
-				return tag;
+  
+  [Serializable]
+  public class WebFormsToolboxNode : ToolboxItemToolboxNode, ITextToolboxNode
+  {
+    
+    [ItemProperty ("text")]
+    string text;
+    
+    [NonSerialized]
+    string defaultText;
+    
+    static readonly string aspNetDomain = GettextCatalog.GetString ("ASP.NET Controls");
+    
+    public WebFormsToolboxNode () : base () {}
+    public WebFormsToolboxNode (ToolboxItem item) : base (item)
+    {
+    }
+    
+    public string Text {
+      get {
+        if (string.IsNullOrEmpty (text)) {
+          if (defaultText == null) {
+            string ctrlName = base.Type.TypeName.Substring (base.Type.TypeName.LastIndexOf ('.') + 1);
+            defaultText = "<{0}:" + ctrlName + " runat=\"server\"></{0}:" + ctrlName + ">";
+          }
+          return defaultText;
+        }
+        return text;
+      }
+      set {
+        if (value != Text)
+          text = value;
+      }
+    }
+    
+    public override bool Equals (object obj)
+    {
+      WebFormsToolboxNode other = obj as WebFormsToolboxNode;
+      return (other != null) && (this.text != other.text) && base.Equals (other);
+    }
+    
+    public override int GetHashCode ()
+    {
+      int code = base.GetHashCode ();
+      if (text != null)
+        code ^= text.GetHashCode ();
+      return code;
+    }
+    
+    void RegisterReference (MonoDevelop.Projects.DotNetProject project)
+    {
+      var dnp = project;
+      var pr = base.Type.GetProjectReference ();
+      
+      //add the reference if it doesn't match an existing one
+      bool match = false;
+      foreach (var p in dnp.References)
+        if (p.Equals (pr))
+          match = true;
+      if (!match)
+        dnp.References.Add (pr);
+    }
+    
+    public void InsertAtCaret (MonoDevelop.Ide.Gui.Document document)
+    {
+      var tag = GetTextWithDirective (document, true);
+      document.Editor.InsertAtCaret (tag);
+    }
+    
+    string GetTextWithDirective (MonoDevelop.Ide.Gui.Document document, bool insertDirective)
+    {
+      string tag = Text;
+      
+      if (!tag.Contains ("{0}"))
+        return tag;
+      
+      if (Type.AssemblyName.StartsWith ("System.Web.UI.WebControls", StringComparison.Ordinal))
+        return string.Format (tag, "asp");
+      
+      //register the assembly and look up the class
+      //FIXME: only do this on the insert, not the preview - or remove it afterwards
+      RegisterReference ((MonoDevelop.Projects.DotNetProject) document.Owner);
+      
+      var database = document.GetCompilationAsync ().Result;
+      
+      var cls = database.GetTypeByMetadataName (Type.Load ().FullName);
+      if (cls == null)
+        return tag;
 
-			var ed = document.GetContent<WebFormsEditorExtension> (true);
-			if (ed == null)
-				return tag;
+      var ed = document.GetContent<WebFormsEditorExtension> (true);
+      if (ed == null)
+        return tag;
 
-			var assemName = SystemAssemblyService.ParseAssemblyName (Type.AssemblyName);
+      var assemName = SystemAssemblyService.ParseAssemblyName (Type.AssemblyName);
 
-			WebFormsPageInfo.RegisterDirective directive;
-			string prefix = ed.ReferenceManager.GetTagPrefixWithNewDirective (cls, assemName.Name, null, out directive);
-			
-			if (prefix == null)
-				return tag;
-			
-			tag = string.Format (tag, prefix);
-			
-			if (directive != null && insertDirective)
-				ed.ReferenceManager.AddRegisterDirective (directive, document.Editor, true);
-			
-			return tag;
-		}
-		
-		[Browsable(false)]
-		public override string ItemDomain {
-			get { return aspNetDomain; }
-		}
-		
-		public bool IsCompatibleWith (MonoDevelop.Ide.Gui.Document document)
-		{
-			switch (AspNetAppProjectFlavor.DetermineWebSubtype (document.FileName)) {
-			case WebSubtype.WebForm:
-			case WebSubtype.MasterPage:
-			case WebSubtype.WebControl:
-				break;
-			default:
-				return false;
-			}
-			
-			var clrVersion = ClrVersion.Net_2_0;
-			var aspProj = document.Owner as DotNetProject;
-			if (aspProj != null && aspProj.TargetFramework.ClrVersion != ClrVersion.Default)
-				clrVersion = aspProj.TargetFramework.ClrVersion;
-			
-			foreach (var tbfa in ItemFilters) {
-				ClrVersion filterVersion;
-				switch (tbfa.FilterString) {
-				case "ClrVersion.Net_1_1":
-					filterVersion = ClrVersion.Net_1_1;
-					break;
-				case "ClrVersion.Net_2_0":
-					filterVersion = ClrVersion.Net_2_0;
-					break;
-				case "ClrVersion.Net_4_0":
-					filterVersion = ClrVersion.Net_4_0;
-					break;
-				default:
-					continue;
-				}
-				
-				if (tbfa.FilterType == ToolboxItemFilterType.Require && filterVersion != clrVersion)
-					return false;
-				
-				if (tbfa.FilterType == ToolboxItemFilterType.Prevent && filterVersion == clrVersion)
-					return false;
-			}
-			return true;
-		}
-		
-		public string GetDragPreview (MonoDevelop.Ide.Gui.Document document)
-		{
-			return GetTextWithDirective (document, false);
-		}
-	}
+      WebFormsPageInfo.RegisterDirective directive;
+      string prefix = ed.ReferenceManager.GetTagPrefixWithNewDirective (cls, assemName.Name, null, out directive);
+      
+      if (prefix == null)
+        return tag;
+      
+      tag = string.Format (tag, prefix);
+      
+      if (directive != null && insertDirective)
+        ed.ReferenceManager.AddRegisterDirective (directive, document.Editor, true);
+      
+      return tag;
+    }
+    
+    [Browsable(false)]
+    public override string ItemDomain {
+      get { return aspNetDomain; }
+    }
+    
+    public bool IsCompatibleWith (MonoDevelop.Ide.Gui.Document document)
+    {
+      switch (AspNetAppProjectFlavor.DetermineWebSubtype (document.FileName)) {
+      case WebSubtype.WebForm:
+      case WebSubtype.MasterPage:
+      case WebSubtype.WebControl:
+        break;
+      default:
+        return false;
+      }
+      
+      var clrVersion = ClrVersion.Net_2_0;
+      var aspProj = document.Owner as DotNetProject;
+      if (aspProj != null && aspProj.TargetFramework.ClrVersion != ClrVersion.Default)
+        clrVersion = aspProj.TargetFramework.ClrVersion;
+      
+      foreach (var tbfa in ItemFilters) {
+        ClrVersion filterVersion;
+        switch (tbfa.FilterString) {
+        case "ClrVersion.Net_1_1":
+          filterVersion = ClrVersion.Net_1_1;
+          break;
+        case "ClrVersion.Net_2_0":
+          filterVersion = ClrVersion.Net_2_0;
+          break;
+        case "ClrVersion.Net_4_0":
+          filterVersion = ClrVersion.Net_4_0;
+          break;
+        default:
+          continue;
+        }
+        
+        if (tbfa.FilterType == ToolboxItemFilterType.Require && filterVersion != clrVersion)
+          return false;
+        
+        if (tbfa.FilterType == ToolboxItemFilterType.Prevent && filterVersion == clrVersion)
+          return false;
+      }
+      return true;
+    }
+    
+    public string GetDragPreview (MonoDevelop.Ide.Gui.Document document)
+    {
+      return GetTextWithDirective (document, false);
+    }
+  }
 }

@@ -29,75 +29,75 @@ using Xwt.Drawing;
 
 namespace Xwt.GtkBackend
 {
-	#if XWT_GTK3
-	using FontSelectionDialog = Gtk3FontChooserDialog;
-	#else
-	using FontSelectionDialog = Gtk.FontSelectionDialog;
-	#endif
+  #if XWT_GTK3
+  using FontSelectionDialog = Gtk3FontChooserDialog;
+  #else
+  using FontSelectionDialog = Gtk.FontSelectionDialog;
+  #endif
 
-	public class SelectFontDialogBackend: ISelectFontDialogBackend
-	{
-		readonly FontSelectionDialog dlg;
-		string defaultTitle;
-		string defaultPreviewText;
-		ApplicationContext context;
+  public class SelectFontDialogBackend: ISelectFontDialogBackend
+  {
+    readonly FontSelectionDialog dlg;
+    string defaultTitle;
+    string defaultPreviewText;
+    ApplicationContext context;
 
-		public Font SelectedFont {
-			get;
-			set;
-		}
+    public Font SelectedFont {
+      get;
+      set;
+    }
 
-		public string Title {
-			get;
-			set;
-		}
+    public string Title {
+      get;
+      set;
+    }
 
-		public string PreviewText {
-			get;
-			set;
-		}
+    public string PreviewText {
+      get;
+      set;
+    }
 
-		public SelectFontDialogBackend ()
-		{
-			dlg = new FontSelectionDialog (null);
-			defaultTitle = dlg.Title;
-			defaultPreviewText = dlg.PreviewText;
-		}
+    public SelectFontDialogBackend ()
+    {
+      dlg = new FontSelectionDialog (null);
+      defaultTitle = dlg.Title;
+      defaultPreviewText = dlg.PreviewText;
+    }
 
-		public void Initialize (ApplicationContext actx)
-		{
-			context = actx;
-		}
+    public void Initialize (ApplicationContext actx)
+    {
+      context = actx;
+    }
 
-		public bool Run (IWindowFrameBackend parent)
-		{
-			if (!String.IsNullOrEmpty (Title))
-				dlg.Title = Title;
-			else
-				dlg.Title = defaultTitle;
+    public bool Run (IWindowFrameBackend parent)
+    {
+      if (!String.IsNullOrEmpty (Title))
+        dlg.Title = Title;
+      else
+        dlg.Title = defaultTitle;
 
-			if (!String.IsNullOrEmpty (PreviewText))
-				dlg.PreviewText = PreviewText;
-			else
-				dlg.PreviewText = defaultPreviewText;
+      if (!String.IsNullOrEmpty (PreviewText))
+        dlg.PreviewText = PreviewText;
+      else
+        dlg.PreviewText = defaultPreviewText;
 
-			if (SelectedFont != null)
-				dlg.SetFontName (SelectedFont.ToString ());
+      if (SelectedFont != null)
+        dlg.SetFontName (SelectedFont.ToString ());
 
-			var p = parent != null ? context.Toolkit.GetNativeWindow (parent) as Gtk.Window : null;
-			int result = MessageService.RunCustomDialog (dlg, p);
+      var p = parent != null ? context.Toolkit.GetNativeWindow (parent) as Gtk.Window : null;
+      int result = MessageService.RunCustomDialog (dlg, p);
 
-			if (result == (int)Gtk.ResponseType.Ok) {
-				SelectedFont = Font.FromName (dlg.FontName);
-				return true;
-			}
-			return false;
-		}
+      if (result == (int)Gtk.ResponseType.Ok) {
+        SelectedFont = Font.FromName (dlg.FontName);
+        return true;
+      }
+      return false;
+    }
 
-		public void Dispose ()
-		{
-			dlg.Destroy ();
-		}
-	}
+    public void Dispose ()
+    {
+      dlg.Destroy ();
+    }
+  }
 }
 

@@ -26,10 +26,10 @@
 using System;
 namespace IdeUnitTests
 {
-	public class MockViewBuilder
-	{
-		public MockViewBuilder ()
-		{
-		}
-	}
+  public class MockViewBuilder
+  {
+    public MockViewBuilder ()
+    {
+    }
+  }
 }

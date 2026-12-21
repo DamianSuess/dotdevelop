@@ -30,62 +30,62 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="A template category.")]
-	class TemplateCategoryCodon : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A template category.")]
+  class TemplateCategoryCodon : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		// OBSOLETE: This member is ignored when generating translations.
-		[NodeAttribute ("name", "Name of the category.", Localizable=true)]
-		string name;
+    // OBSOLETE: This member is ignored when generating translations.
+    [NodeAttribute ("name", "Name of the category.", Localizable=true)]
+    string name;
 
-		[NodeAttribute ("_name", "Name of the category.", Localizable=true)]
-		string _name;
+    [NodeAttribute ("_name", "Name of the category.", Localizable=true)]
+    string _name;
 
-		[NodeAttribute("icon", "Icon for the category.")]
-		string icon;
+    [NodeAttribute("icon", "Icon for the category.")]
+    string icon;
 
-		[NodeAttribute ("default", "Category is the default for templates.")]
-		string isDefault;
+    [NodeAttribute ("default", "Category is the default for templates.")]
+    string isDefault;
 
-		[NodeAttribute ("mappedCategories", "Legacy categories that will be used for mapping templates.")]
-		string mappedCategories;
+    [NodeAttribute ("mappedCategories", "Legacy categories that will be used for mapping templates.")]
+    string mappedCategories;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public TemplateCategory ToTemplateCategory ()
-		{
-			var category = new TemplateCategory (Id, _name ?? name, icon);
-			category.MappedCategories = mappedCategories;
-			category.IsDefault = IsDefaultCategory ();
+    public TemplateCategory ToTemplateCategory ()
+    {
+      var category = new TemplateCategory (Id, _name ?? name, icon);
+      category.MappedCategories = mappedCategories;
+      category.IsDefault = IsDefaultCategory ();
 
-			AddChildren (category);
-			return category;
-		}
+      AddChildren (category);
+      return category;
+    }
 
-		public TemplateCategory ToTopLevelTemplateCategory ()
-		{
-			var category = ToTemplateCategory ();
-			category.IsTopLevel = true;
-			return category;
-		}
+    public TemplateCategory ToTopLevelTemplateCategory ()
+    {
+      var category = ToTemplateCategory ();
+      category.IsTopLevel = true;
+      return category;
+    }
 
-		bool IsDefaultCategory ()
-		{
-			bool result = false;
-			if (bool.TryParse (isDefault, out result)) {
-				return result;
-			}
-			return false;
-		}
+    bool IsDefaultCategory ()
+    {
+      bool result = false;
+      if (bool.TryParse (isDefault, out result)) {
+        return result;
+      }
+      return false;
+    }
 
-		void AddChildren (TemplateCategory category)
-		{
-			foreach (var childCodon in ChildNodes.OfType<TemplateCategoryCodon> ()) {
-				category.AddCategory (childCodon.ToTemplateCategory ());
-			}
-		}
-	}
+    void AddChildren (TemplateCategory category)
+    {
+      foreach (var childCodon in ChildNodes.OfType<TemplateCategoryCodon> ()) {
+        category.AddCategory (childCodon.ToTemplateCategory ());
+      }
+    }
+  }
 }
 

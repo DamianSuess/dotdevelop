@@ -28,14 +28,14 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	public class RunConfigurationEditorExtensionNode: TypeExtensionNode
-	{
-		[NodeAttribute ("runConfigurationType")]
-		public string RunConfigurationType { get; internal set; }
-	
-		public RunConfigurationEditorExtensionNode ()
-		{
-		}
-	}
+  public class RunConfigurationEditorExtensionNode: TypeExtensionNode
+  {
+    [NodeAttribute ("runConfigurationType")]
+    public string RunConfigurationType { get; internal set; }
+  
+    public RunConfigurationEditorExtensionNode ()
+    {
+    }
+  }
 }
 

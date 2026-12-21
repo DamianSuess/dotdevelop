@@ -2,7 +2,7 @@
 // Unit tests for DoNotUseThreadStaticWithInstanceFieldsRule
 //
 // Authors:
-//	Jesse Jones <jesjones@mindspring.com>
+//  Jesse Jones <jesjones@mindspring.com>
 //
 // Copyright (C) 2009 Jesse Jones
 //
@@ -36,45 +36,45 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Concurrency {
 
-	[TestFixture]
-	public sealed class DoNotUseThreadStaticWithInstanceFieldsTest : TypeRuleTestFixture<DoNotUseThreadStaticWithInstanceFieldsRule> {
+  [TestFixture]
+  public sealed class DoNotUseThreadStaticWithInstanceFieldsTest : TypeRuleTestFixture<DoNotUseThreadStaticWithInstanceFieldsRule> {
 
-		private sealed class Good1 {
-			[ThreadStatic]
-			public static string name;
-		}
-		
-		private sealed class Bad1 {
-			[ThreadStatic]
-			public string name1;
-		}
-		
-		private sealed class Bad2 {
-			[ThreadStatic]
-			public string name1;
+    private sealed class Good1 {
+      [ThreadStatic]
+      public static string name;
+    }
+    
+    private sealed class Bad1 {
+      [ThreadStatic]
+      public string name1;
+    }
+    
+    private sealed class Bad2 {
+      [ThreadStatic]
+      public string name1;
 
-			[ThreadStatic]
-			public static string name;		// this one is OK
+      [ThreadStatic]
+      public static string name;    // this one is OK
 
-			[ThreadStatic]
-			public string name2;
-		}
-		
-		[Test]
-		public void NotApplicable ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+      [ThreadStatic]
+      public string name2;
+    }
+    
+    [Test]
+    public void NotApplicable ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		[Test]
-		public void Cases ()
-		{
-			AssertRuleSuccess<Good1> ();
-			
-			AssertRuleFailure<Bad1> ();
-			AssertRuleFailure<Bad2> (2);
-		}
-	}
+    [Test]
+    public void Cases ()
+    {
+      AssertRuleSuccess<Good1> ();
+      
+      AssertRuleFailure<Bad1> ();
+      AssertRuleFailure<Bad2> (2);
+    }
+  }
 }

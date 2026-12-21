@@ -30,15 +30,15 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core
 {
-	static class WebCertificateService
-	{
-		const string WebCertificateProvidersPath = "/MonoDevelop/Core/WebCertificateProvider";
-		
-		public static bool GetIsCertificateTrusted (string uri, string certificateFingerprint)
-		{
-			var provider = AddinManager.GetExtensionObjects <IWebCertificateProvider> (WebCertificateProvidersPath).FirstOrDefault ();
-			return provider == null ? false : provider.GetIsCertificateTrusted (uri, certificateFingerprint);
-		}
-	}
+  static class WebCertificateService
+  {
+    const string WebCertificateProvidersPath = "/MonoDevelop/Core/WebCertificateProvider";
+    
+    public static bool GetIsCertificateTrusted (string uri, string certificateFingerprint)
+    {
+      var provider = AddinManager.GetExtensionObjects <IWebCertificateProvider> (WebCertificateProvidersPath).FirstOrDefault ();
+      return provider == null ? false : provider.GetIsCertificateTrusted (uri, certificateFingerprint);
+    }
+  }
 }
 

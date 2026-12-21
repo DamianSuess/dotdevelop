@@ -36,168 +36,168 @@ using NuGet.Resolver;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdateNuGetPackageAction : INuGetPackageAction, INuGetProjectActionsProvider
-	{
-		INuGetPackageManager packageManager;
-		IDotNetProject dotNetProject;
-		NuGetProject project;
-		List<SourceRepository> primarySources;
-		ISourceRepositoryProvider sourceRepositoryProvider;
-		IEnumerable<NuGetProjectAction> actions;
-		IPackageManagementEvents packageManagementEvents;
-		INuGetProjectContext context;
+  internal class UpdateNuGetPackageAction : INuGetPackageAction, INuGetProjectActionsProvider
+  {
+    INuGetPackageManager packageManager;
+    IDotNetProject dotNetProject;
+    NuGetProject project;
+    List<SourceRepository> primarySources;
+    ISourceRepositoryProvider sourceRepositoryProvider;
+    IEnumerable<NuGetProjectAction> actions;
+    IPackageManagementEvents packageManagementEvents;
+    INuGetProjectContext context;
 
-		public UpdateNuGetPackageAction (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject dotNetProject)
-			: this (
-				solutionManager,
-				dotNetProject,
-				new NuGetProjectContext (solutionManager.Settings),
-				new MonoDevelopNuGetPackageManager (solutionManager),
-				PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public UpdateNuGetPackageAction (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject dotNetProject)
+      : this (
+        solutionManager,
+        dotNetProject,
+        new NuGetProjectContext (solutionManager.Settings),
+        new MonoDevelopNuGetPackageManager (solutionManager),
+        PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public UpdateNuGetPackageAction (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject dotNetProject,
-			INuGetProjectContext projectContext,
-			INuGetPackageManager packageManager,
-			IPackageManagementEvents packageManagementEvents)
-		{
-			this.dotNetProject = dotNetProject;
-			this.context = projectContext;
-			this.packageManager = packageManager;
-			this.packageManagementEvents = packageManagementEvents;
+    public UpdateNuGetPackageAction (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject dotNetProject,
+      INuGetProjectContext projectContext,
+      INuGetPackageManager packageManager,
+      IPackageManagementEvents packageManagementEvents)
+    {
+      this.dotNetProject = dotNetProject;
+      this.context = projectContext;
+      this.packageManager = packageManager;
+      this.packageManagementEvents = packageManagementEvents;
 
-			project = solutionManager.GetNuGetProject (dotNetProject);
+      project = solutionManager.GetNuGetProject (dotNetProject);
 
-			sourceRepositoryProvider = solutionManager.CreateSourceRepositoryProvider ();
-			primarySources = sourceRepositoryProvider.GetRepositories ().ToList ();
-		}
+      sourceRepositoryProvider = solutionManager.CreateSourceRepositoryProvider ();
+      primarySources = sourceRepositoryProvider.GetRepositories ().ToList ();
+    }
 
-		public string PackageId { get; set; }
-		public bool IncludePrerelease { get; set; }
+    public string PackageId { get; set; }
+    public bool IncludePrerelease { get; set; }
 
-		public PackageActionType ActionType {
-			get { return PackageActionType.Install; }
-		}
+    public PackageActionType ActionType {
+      get { return PackageActionType.Install; }
+    }
 
-		public void Execute ()
-		{
-			Execute (CancellationToken.None);
-		}
+    public void Execute ()
+    {
+      Execute (CancellationToken.None);
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-			using (var monitor = new NuGetPackageEventsMonitor (dotNetProject, packageManagementEvents)) {
-				ExecuteAsync (cancellationToken).Wait ();
-			}
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+      using (var monitor = new NuGetPackageEventsMonitor (dotNetProject, packageManagementEvents)) {
+        ExecuteAsync (cancellationToken).Wait ();
+      }
+    }
 
-		async Task ExecuteAsync (CancellationToken cancellationToken)
-		{
-			var resolutionContext = CreateResolutionContext ();
+    async Task ExecuteAsync (CancellationToken cancellationToken)
+    {
+      var resolutionContext = CreateResolutionContext ();
 
-			actions = await packageManager.PreviewUpdatePackagesAsync (
-				PackageId,
-				project,
-				resolutionContext,
-				context,
-				primarySources,
-				new SourceRepository[0],
-				cancellationToken);
+      actions = await packageManager.PreviewUpdatePackagesAsync (
+        PackageId,
+        project,
+        resolutionContext,
+        context,
+        primarySources,
+        new SourceRepository[0],
+        cancellationToken);
 
-			if (!actions.Any ()) {
-				packageManagementEvents.OnNoUpdateFound (dotNetProject);
-				return;
-			}
+      if (!actions.Any ()) {
+        packageManagementEvents.OnNoUpdateFound (dotNetProject);
+        return;
+      }
 
-			await CheckLicenses (cancellationToken);
+      await CheckLicenses (cancellationToken);
 
-			SetDirectInstall ();
+      SetDirectInstall ();
 
-			using (IDisposable fileMonitor = CreateFileMonitor ()) {
-				using (var referenceMaintainer = new ProjectReferenceMaintainer (project)) {
-					await packageManager.ExecuteNuGetProjectActionsAsync (
-						project,
-						actions,
-						context,
-						resolutionContext.SourceCacheContext,
-						cancellationToken);
+      using (IDisposable fileMonitor = CreateFileMonitor ()) {
+        using (var referenceMaintainer = new ProjectReferenceMaintainer (project)) {
+          await packageManager.ExecuteNuGetProjectActionsAsync (
+            project,
+            actions,
+            context,
+            resolutionContext.SourceCacheContext,
+            cancellationToken);
 
-					await referenceMaintainer.ApplyChanges ();
-				}
-			}
+          await referenceMaintainer.ApplyChanges ();
+        }
+      }
 
-			packageManager.ClearDirectInstall (context);
+      packageManager.ClearDirectInstall (context);
 
-			project.OnAfterExecuteActions (actions);
+      project.OnAfterExecuteActions (actions);
 
-			await project.RunPostProcessAsync (context, cancellationToken);
-		}
+      await project.RunPostProcessAsync (context, cancellationToken);
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		ResolutionContext CreateResolutionContext ()
-		{
-			return new ResolutionContext (
-				DependencyBehavior.Lowest,
-				IncludePrerelease,
-				false,
-				VersionConstraints.None
-			);
-		}
+    ResolutionContext CreateResolutionContext ()
+    {
+      return new ResolutionContext (
+        DependencyBehavior.Lowest,
+        IncludePrerelease,
+        false,
+        VersionConstraints.None
+      );
+    }
 
-		Task CheckLicenses (CancellationToken cancellationToken)
-		{
-			return NuGetPackageLicenseAuditor.AcceptLicenses (
-				primarySources,
-				actions,
-				packageManager,
-				GetLicenseAcceptanceService (),
-				cancellationToken);
-		}
+    Task CheckLicenses (CancellationToken cancellationToken)
+    {
+      return NuGetPackageLicenseAuditor.AcceptLicenses (
+        primarySources,
+        actions,
+        packageManager,
+        GetLicenseAcceptanceService (),
+        cancellationToken);
+    }
 
-		void SetDirectInstall ()
-		{
-			var matchedAction = actions.FirstOrDefault (IsInstallActionForPackageBeingUpdated);
-			if (matchedAction != null) {
-				packageManager.SetDirectInstall (matchedAction.PackageIdentity, context);
-			}
-		}
+    void SetDirectInstall ()
+    {
+      var matchedAction = actions.FirstOrDefault (IsInstallActionForPackageBeingUpdated);
+      if (matchedAction != null) {
+        packageManager.SetDirectInstall (matchedAction.PackageIdentity, context);
+      }
+    }
 
-		bool IsInstallActionForPackageBeingUpdated (NuGetProjectAction action)
-		{
-			return action.PackageIdentity.Id == PackageId &&
-				action.NuGetProjectActionType == NuGetProjectActionType.Install;
-		}
+    bool IsInstallActionForPackageBeingUpdated (NuGetProjectAction action)
+    {
+      return action.PackageIdentity.Id == PackageId &&
+        action.NuGetProjectActionType == NuGetProjectActionType.Install;
+    }
 
-		protected virtual ILicenseAcceptanceService GetLicenseAcceptanceService ()
-		{
-			return new LicenseAcceptanceService ();
-		}
+    protected virtual ILicenseAcceptanceService GetLicenseAcceptanceService ()
+    {
+      return new LicenseAcceptanceService ();
+    }
 
-		public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
-		{
-			return actions;
-		}
+    public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
+    {
+      return actions;
+    }
 
-		IDisposable CreateFileMonitor ()
-		{
-			return new PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
-				packageManagementEvents,
-				GetFileRemover ());
-		}
+    IDisposable CreateFileMonitor ()
+    {
+      return new PreventPackagesConfigFileBeingRemovedOnUpdateMonitor (
+        packageManagementEvents,
+        GetFileRemover ());
+    }
 
-		protected virtual IFileRemover GetFileRemover ()
-		{
-			return new FileRemover ();
-		}
-	}
+    protected virtual IFileRemover GetFileRemover ()
+    {
+      return new FileRemover ();
+    }
+  }
 }
 

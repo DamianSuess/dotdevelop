@@ -39,9 +39,9 @@ using MonoDevelop.Core.Instrumentation;
 using System.Threading;
 namespace MonoDevelop.Core
 {
-	public interface IApplicationInfo
-	{
-		string Id { get; }
-		string Description { get; }
-	}
+  public interface IApplicationInfo
+  {
+    string Id { get; }
+    string Description { get; }
+  }
 }

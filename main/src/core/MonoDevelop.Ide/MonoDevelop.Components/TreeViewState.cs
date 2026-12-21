@@ -32,147 +32,147 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components
 {
-	public class TreeViewState
-	{
-		List<NodeInfo> state;
-		TreeView tree;
-		int idColumn;
-		
-		class NodeInfo {
-			public object Id;
-			public bool Expanded;
-			public bool Selected;
-			public List<NodeInfo> ChildInfo;
-		}
-		
-		public TreeViewState (TreeView tree, int idColumn)
-		{
-			this.tree = tree;
-			this.idColumn = idColumn;
-		}
-		
-		public void Save ()
-		{
-			TreeIter iter;
+  public class TreeViewState
+  {
+    List<NodeInfo> state;
+    TreeView tree;
+    int idColumn;
+    
+    class NodeInfo {
+      public object Id;
+      public bool Expanded;
+      public bool Selected;
+      public List<NodeInfo> ChildInfo;
+    }
+    
+    public TreeViewState (TreeView tree, int idColumn)
+    {
+      this.tree = tree;
+      this.idColumn = idColumn;
+    }
+    
+    public void Save ()
+    {
+      TreeIter iter;
 
-			state = new List<NodeInfo> ();
-			if (!tree.Model.GetIterFirst (out iter))
-				return;
+      state = new List<NodeInfo> ();
+      if (!tree.Model.GetIterFirst (out iter))
+        return;
 
-			Save (state, iter);
-		}
-		
-		void Save (ICollection<NodeInfo> collection, TreeIter iter)
-		{
-			do {
-				TreeIter child;
+      Save (state, iter);
+    }
+    
+    void Save (ICollection<NodeInfo> collection, TreeIter iter)
+    {
+      do {
+        TreeIter child;
 
-				var node = new NodeInfo {
-					Expanded = tree.GetRowExpanded (tree.Model.GetPath (iter)),
-					Selected = tree.Selection.IterIsSelected (iter),
-					Id = tree.Model.GetValue (iter, idColumn)
-				};
+        var node = new NodeInfo {
+          Expanded = tree.GetRowExpanded (tree.Model.GetPath (iter)),
+          Selected = tree.Selection.IterIsSelected (iter),
+          Id = tree.Model.GetValue (iter, idColumn)
+        };
 
-				collection.Add (node);
+        collection.Add (node);
 
-				if (tree.Model.IterChildren (out child, iter)) {
-					node.ChildInfo = new List<NodeInfo> ();
-					Save (node.ChildInfo, child);
-				}
-			} while (tree.Model.IterNext (ref iter));
-		}
-		
-		public void Load ()
-		{
-			if (state == null)
-				throw new InvalidOperationException ("State not saved");
+        if (tree.Model.IterChildren (out child, iter)) {
+          node.ChildInfo = new List<NodeInfo> ();
+          Save (node.ChildInfo, child);
+        }
+      } while (tree.Model.IterNext (ref iter));
+    }
+    
+    public void Load ()
+    {
+      if (state == null)
+        throw new InvalidOperationException ("State not saved");
 
-			TreeIter iter;
-			if (!tree.Model.GetIterFirst (out iter))
-				return;
+      TreeIter iter;
+      if (!tree.Model.GetIterFirst (out iter))
+        return;
 
-			Load (state, iter);
-			state = null;
-		}
-		
-		void Load (List<NodeInfo> info, TreeIter iter)
-		{
-			var nodes = new Dictionary<NodeInfo, TreeIter> ();
-			var infoCopy = new List<NodeInfo> (info);
-			bool oneSelected = false;
+      Load (state, iter);
+      state = null;
+    }
+    
+    void Load (List<NodeInfo> info, TreeIter iter)
+    {
+      var nodes = new Dictionary<NodeInfo, TreeIter> ();
+      var infoCopy = new List<NodeInfo> (info);
+      bool oneSelected = false;
 
-			do {
-				object id = tree.Model.GetValue (iter, idColumn);
-				NodeInfo ni = ExtractNodeInfo (info, id);
+      do {
+        object id = tree.Model.GetValue (iter, idColumn);
+        NodeInfo ni = ExtractNodeInfo (info, id);
 
-				if (ni != null) {
-					nodes[ni] = iter;
+        if (ni != null) {
+          nodes[ni] = iter;
 
-					if (ni.Expanded)
-						tree.ExpandRow (tree.Model.GetPath (iter), false);
-					else
-						tree.CollapseRow (tree.Model.GetPath (iter));
+          if (ni.Expanded)
+            tree.ExpandRow (tree.Model.GetPath (iter), false);
+          else
+            tree.CollapseRow (tree.Model.GetPath (iter));
 
-					if (ni.Selected) {
-						oneSelected = true;
-						tree.Selection.SelectIter (iter);
-					} else {
-						tree.Selection.UnselectIter (iter);
-					}
+          if (ni.Selected) {
+            oneSelected = true;
+            tree.Selection.SelectIter (iter);
+          } else {
+            tree.Selection.UnselectIter (iter);
+          }
 
-					if (ni.ChildInfo != null) {
-						TreeIter child;
+          if (ni.ChildInfo != null) {
+            TreeIter child;
 
-						if (tree.Model.IterChildren (out child, iter))
-							Load (ni.ChildInfo, child);
-					}
-				}
-			} while (tree.Model.IterNext (ref iter));
-			
-			// If this tree level had a selected node and this node has been deleted, then
-			// try to select and adjacent node
-			if (!oneSelected) {
-				// 'info' contains the nodes that have not been inserted
-				if (info.Any (n => n.Selected)) {
-					NodeInfo adjacent = FindAdjacentNode (infoCopy, nodes, info[0]);
+            if (tree.Model.IterChildren (out child, iter))
+              Load (ni.ChildInfo, child);
+          }
+        }
+      } while (tree.Model.IterNext (ref iter));
+      
+      // If this tree level had a selected node and this node has been deleted, then
+      // try to select and adjacent node
+      if (!oneSelected) {
+        // 'info' contains the nodes that have not been inserted
+        if (info.Any (n => n.Selected)) {
+          NodeInfo adjacent = FindAdjacentNode (infoCopy, nodes, info[0]);
 
-					if (adjacent != null) {
-						iter = nodes [adjacent];
-						tree.Selection.SelectIter (iter);
-					}
-				}
-			}
-		}
-		
-		static NodeInfo FindAdjacentNode (IList<NodeInfo> infos, IDictionary<NodeInfo,TreeIter> nodes, NodeInfo referenceNode)
-		{
-			int index = infos.IndexOf (referenceNode);
+          if (adjacent != null) {
+            iter = nodes [adjacent];
+            tree.Selection.SelectIter (iter);
+          }
+        }
+      }
+    }
+    
+    static NodeInfo FindAdjacentNode (IList<NodeInfo> infos, IDictionary<NodeInfo,TreeIter> nodes, NodeInfo referenceNode)
+    {
+      int index = infos.IndexOf (referenceNode);
 
-			for (int i = index; i < infos.Count; i++) {
-				if (nodes.ContainsKey (infos[i]))
-					return infos[i];
-			}
+      for (int i = index; i < infos.Count; i++) {
+        if (nodes.ContainsKey (infos[i]))
+          return infos[i];
+      }
 
-			for (int i = index - 1; i >= 0; i--) {
-				if (nodes.ContainsKey (infos[i]))
-					return infos[i];
-			}
+      for (int i = index - 1; i >= 0; i--) {
+        if (nodes.ContainsKey (infos[i]))
+          return infos[i];
+      }
 
-			return null;
-		}
-		
-		static NodeInfo ExtractNodeInfo (IList<NodeInfo> info, object id)
-		{
-			for (int i = 0; i < info.Count; i++) {
-				var ni = info[i];
+      return null;
+    }
+    
+    static NodeInfo ExtractNodeInfo (IList<NodeInfo> info, object id)
+    {
+      for (int i = 0; i < info.Count; i++) {
+        var ni = info[i];
 
-				if (object.Equals (ni.Id, id)) {
-					info.RemoveAt (i);
-					return ni;
-				}
-			}
+        if (object.Equals (ni.Id, id)) {
+          info.RemoveAt (i);
+          return ni;
+        }
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

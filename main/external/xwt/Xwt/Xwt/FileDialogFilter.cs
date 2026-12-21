@@ -31,26 +31,26 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class FileDialogFilter
-	{
-		public FileDialogFilter (string name, params string[] patterns)
-		{
-			this.Name = name;
-			this.Patterns = patterns.ToArray ();
-		}
+  public class FileDialogFilter
+  {
+    public FileDialogFilter (string name, params string[] patterns)
+    {
+      this.Name = name;
+      this.Patterns = patterns.ToArray ();
+    }
 
-		/// <summary>Label for the filter</summary>
-		public string Name { get; private set; }
+    /// <summary>Label for the filter</summary>
+    public string Name { get; private set; }
 
-		/// <summary>Filename glob patterns permitted by this filter</summary>
-		public IEnumerable<string> Patterns { get; private set; }
-	}
+    /// <summary>Filename glob patterns permitted by this filter</summary>
+    public IEnumerable<string> Patterns { get; private set; }
+  }
 
-	public class FileDialogFilterCollection: ObjectCollection<FileDialogFilter>
-	{
-		internal FileDialogFilterCollection (Action<FileDialogFilter,bool> changeHandler): base (changeHandler)
-		{
-		}
-	}
+  public class FileDialogFilterCollection: ObjectCollection<FileDialogFilter>
+  {
+    internal FileDialogFilterCollection (Action<FileDialogFilter,bool> changeHandler): base (changeHandler)
+    {
+    }
+  }
 }
 

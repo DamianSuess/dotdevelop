@@ -31,13 +31,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class PossibleMultipleEnumerationIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariableInvocation ()
-		{
-			var input = @"
+  [TestFixture]
+  public class PossibleMultipleEnumerationIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariableInvocation ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -50,10 +50,10 @@ class TestClass
 		var y = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (
-				input,
-				2,
-				@"
+      Test<PossibleMultipleEnumerationIssue> (
+        input,
+        2,
+        @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -67,12 +67,12 @@ class TestClass
 		var y = enumerable.Count ();
 	}
 }", 0);
-		}
+    }
 
-		[Test] 
-		public void TestVariableForeach ()
-		{
-			var input = @"
+    [Test] 
+    public void TestVariableForeach ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -84,10 +84,10 @@ class TestClass
 		foreach (var y in e) ;
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (
-				input, 
-				2,
-				@"
+      Test<PossibleMultipleEnumerationIssue> (
+        input, 
+        2,
+        @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -100,12 +100,12 @@ class TestClass
 		foreach (var y in enumerable) ;
 	}
 }", 1, 1);
-		}
+    }
 
-		[Test]
-		public void TestVariableMixed ()
-		{
-			var input = @"
+    [Test]
+    public void TestVariableMixed ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -117,13 +117,13 @@ class TestClass
 		var y = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestParameter ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -134,13 +134,13 @@ class TestClass
 		var y = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestObjectMethodInvocation ()
-		{
-			var input = @"
+    [Test]
+    public void TestObjectMethodInvocation ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -152,13 +152,13 @@ class TestClass
 		var b = e.ToString ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestIf ()
-		{
-			var input = @"
+    [Test]
+    public void TestIf ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -174,13 +174,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestIf2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestIf2 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -196,13 +196,13 @@ class TestClass
 		var c = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 3);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 3);
+    }
 
-		[Test]
-		public void TestIf3 ()
-		{
-			var input = @"
+    [Test]
+    public void TestIf3 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -217,13 +217,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestFor ()
-		{
-			var input = @"
+    [Test]
+    public void TestFor ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -236,13 +236,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 1);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestWhile ()
-		{
-			var input = @"
+    [Test]
+    public void TestWhile ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -256,13 +256,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 1);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestWhile2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestWhile2 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -275,13 +275,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 1);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestWhile3 ()
-		{
-			var input = @"
+    [Test]
+    public void TestWhile3 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -299,13 +299,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestWhile4 ()
-		{
-			var input = @"
+    [Test]
+    public void TestWhile4 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -321,13 +321,13 @@ class TestClass
 		}
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestDo ()
-		{
-			var input = @"
+    [Test]
+    public void TestDo ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -343,13 +343,13 @@ class TestClass
 		} while ((e = GetEnum ()) != null);
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestDo2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestDo2 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -364,13 +364,13 @@ class TestClass
 		} while ((e = GetEnum ()) != null);
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestLambda ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambda ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -386,13 +386,13 @@ class TestClass
 		var z = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestLambda2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambda2 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -405,13 +405,13 @@ class TestClass
 		Action a = () => Test(e.First (), e.Count ());
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestLambda3 ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambda3 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -427,13 +427,13 @@ class TestClass
 		Action a = () => e.Count();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestLambda4 ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambda4 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -446,13 +446,13 @@ class TestClass
 		Action a = () => Test(e.ToString (), e.ToString ());
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestConditionalExpression ()
-		{
-			var input = @"
+    [Test]
+    public void TestConditionalExpression ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -465,12 +465,12 @@ class TestClass
 		Action b = () => i > 0 ? e.First () : e.FirstOrDefault ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
-		[Test]
-		public void TestConditionalExpression2 ()
-		{
-			var input = @"
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
+    [Test]
+    public void TestConditionalExpression2 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -483,13 +483,13 @@ class TestClass
 		var b = e.First ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestConstantConditionalExpression ()
-		{
-			var input = @"
+    [Test]
+    public void TestConstantConditionalExpression ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -502,13 +502,13 @@ class TestClass
 		var b = e.First ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestAssignmentInConditionalExpression ()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignmentInConditionalExpression ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -523,13 +523,13 @@ class TestClass
 		var x2 = e.First ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestAssignmentInConditionalExpression2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignmentInConditionalExpression2 ()
+    {
+      var input = @"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -544,13 +544,13 @@ class TestClass
 		var x2 = e.First ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestAssignment ()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignment ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -562,13 +562,13 @@ class TestClass
 		var y = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestAssignment2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestAssignment2 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -583,13 +583,13 @@ class TestClass
 		var b = e.First ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -600,13 +600,13 @@ class TestClass
 		IEnumerable<object> e2;
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestExpression ()
-		{
-			var input = @"
+    [Test]
+    public void TestExpression ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -619,13 +619,13 @@ class TestClass
 		var x = Test (e.First (), e.Count ());
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestExpression2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestExpression2 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -638,13 +638,13 @@ class TestClass
 		var x = Test (e.First (), e = new objct[0], e.Count ());
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestOutArgument ()
-		{
-			var input = @"
+    [Test]
+    public void TestOutArgument ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -661,13 +661,13 @@ class TestClass
 		var y = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 0);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestOutArgument2 ()
-		{
-			var input = @"
+    [Test]
+    public void TestOutArgument2 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -685,13 +685,13 @@ class TestClass
 		var z = e.Count ();
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestOutArgument3 ()
-		{
-			var input = @"
+    [Test]
+    public void TestOutArgument3 ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -706,13 +706,13 @@ class TestClass
 		Test (e.First (), out e, e.First ());
 	}
 }";
-			Test<PossibleMultipleEnumerationIssue> (input, 2);
-		}
+      Test<PossibleMultipleEnumerationIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable ()
+    {
+      var input = @"
 using System.Collections.Generic;
 using System.Linq;
 class TestClass
@@ -727,7 +727,7 @@ class TestClass
 		// ReSharper restore PossibleMultipleEnumeration
 	}
 }";
-			TestWrongContext<PossibleMultipleEnumerationIssue> (input);
-		}
-	}
+      TestWrongContext<PossibleMultipleEnumerationIssue> (input);
+    }
+  }
 }

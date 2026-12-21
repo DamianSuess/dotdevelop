@@ -37,37 +37,37 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Platform
 {
-	class AddFileDialogHandler: IAddFileDialogHandler
-	{
-		public bool Run (AddFileDialogData data)
-		{
-			var parent = data.TransientFor ?? MessageService.RootWindow;
-			var dialog = new CommonOpenFileDialog ();
-			dialog.SetCommonFormProperties (data);
+  class AddFileDialogHandler: IAddFileDialogHandler
+  {
+    public bool Run (AddFileDialogData data)
+    {
+      var parent = data.TransientFor ?? MessageService.RootWindow;
+      var dialog = new CommonOpenFileDialog ();
+      dialog.SetCommonFormProperties (data);
 
-			var buildActionCombo = new CommonFileDialogComboBox ();
-			var group = new CommonFileDialogGroupBox ("overridebuildaction", "Override build action:"); 
-			buildActionCombo.Items.Add (new CommonFileDialogComboBoxItem (GettextCatalog.GetString ("Default")));
-			foreach (var ba in data.BuildActions) {
-				if (ba == "--")
-					continue;
+      var buildActionCombo = new CommonFileDialogComboBox ();
+      var group = new CommonFileDialogGroupBox ("overridebuildaction", "Override build action:"); 
+      buildActionCombo.Items.Add (new CommonFileDialogComboBoxItem (GettextCatalog.GetString ("Default")));
+      foreach (var ba in data.BuildActions) {
+        if (ba == "--")
+          continue;
 
-				buildActionCombo.Items.Add (new CommonFileDialogComboBoxItem (ba));
-			}
+        buildActionCombo.Items.Add (new CommonFileDialogComboBoxItem (ba));
+      }
 
-			buildActionCombo.SelectedIndex = 0;
-			group.Items.Add (buildActionCombo);
-			dialog.Controls.Add (group);
+      buildActionCombo.SelectedIndex = 0;
+      group.Items.Add (buildActionCombo);
+      dialog.Controls.Add (group);
 
-			if (!GdkWin32.RunModalWin32Dialog (dialog, parent))
-				return false;
+      if (!GdkWin32.RunModalWin32Dialog (dialog, parent))
+        return false;
 
-			dialog.GetCommonFormProperties (data);
-			var idx = buildActionCombo.SelectedIndex;
-			if (idx > 0)
-				data.OverrideAction = buildActionCombo.Items [idx].Text;
+      dialog.GetCommonFormProperties (data);
+      var idx = buildActionCombo.SelectedIndex;
+      if (idx > 0)
+        data.OverrideAction = buildActionCombo.Items [idx].Text;
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

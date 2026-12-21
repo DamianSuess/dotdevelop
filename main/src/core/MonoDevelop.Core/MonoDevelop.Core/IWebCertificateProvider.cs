@@ -28,9 +28,9 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	public interface IWebCertificateProvider
-	{
-		bool GetIsCertificateTrusted (string uri, string certificateFingerprint);
-	}
+  public interface IWebCertificateProvider
+  {
+    bool GetIsCertificateTrusted (string uri, string certificateFingerprint);
+  }
 }
 

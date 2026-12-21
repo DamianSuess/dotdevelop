@@ -31,22 +31,22 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.VersionControl
 {
-	[PolicyType ("Version control commit message style")]
-	[DataItem ("VersionControlPolicy")]
-	public class VersionControlPolicy: IEquatable<VersionControlPolicy>
-	{
-		public VersionControlPolicy()
-		{
-			this.CommitMessageStyle = new CommitMessageStyle ();
-			this.CommitMessageStyle.LineAlign = 2;
-		}
+  [PolicyType ("Version control commit message style")]
+  [DataItem ("VersionControlPolicy")]
+  public class VersionControlPolicy: IEquatable<VersionControlPolicy>
+  {
+    public VersionControlPolicy()
+    {
+      this.CommitMessageStyle = new CommitMessageStyle ();
+      this.CommitMessageStyle.LineAlign = 2;
+    }
 
-		[ItemProperty]
-		public CommitMessageStyle CommitMessageStyle { get; set; }
-		
-		public bool Equals (VersionControlPolicy other)
-		{
-			return CommitMessageStyle.Equals (other.CommitMessageStyle);
-		}
-	}
+    [ItemProperty]
+    public CommitMessageStyle CommitMessageStyle { get; set; }
+    
+    public bool Equals (VersionControlPolicy other)
+    {
+      return CommitMessageStyle.Equals (other.CommitMessageStyle);
+    }
+  }
 }

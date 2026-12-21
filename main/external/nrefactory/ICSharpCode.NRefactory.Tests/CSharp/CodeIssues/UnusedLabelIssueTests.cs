@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnusedLabelIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestUnusedLabelInMethod ()
-		{
-			Test<UnusedLabelIssue>(@"
+  [TestFixture]
+  public class UnusedLabelIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestUnusedLabelInMethod ()
+    {
+      Test<UnusedLabelIssue>(@"
 class Foo
 {
 	void Test()
@@ -51,12 +51,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase ()
-		{
-			TestWrongContext<UnusedLabelIssue>(@"
+    [Test]
+    public void TestInvalidCase ()
+    {
+      TestWrongContext<UnusedLabelIssue>(@"
 class Foo
 {
 	void Test()
@@ -66,12 +66,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<UnusedLabelIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<UnusedLabelIssue>(@"
 class Foo
 {
 	void Test()
@@ -81,12 +81,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPragmaDisable ()
-		{
-			TestWrongContext<UnusedLabelIssue>(@"
+    [Test]
+    public void TestPragmaDisable ()
+    {
+      TestWrongContext<UnusedLabelIssue>(@"
 class Foo
 {
 	void Test()
@@ -97,7 +97,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

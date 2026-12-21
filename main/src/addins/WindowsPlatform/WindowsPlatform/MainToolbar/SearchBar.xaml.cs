@@ -21,120 +21,120 @@ using System.Globalization;
 
 namespace WindowsPlatform.MainToolbar
 {
-	/// <summary>
-	/// Interaction logic for SearchBar.xaml
-	/// </summary>
-	public partial class SearchBarControl : UserControl, INotifyPropertyChanged
-	{
-		readonly Xwt.Drawing.Image searchIcon, clearIcon;
+  /// <summary>
+  /// Interaction logic for SearchBar.xaml
+  /// </summary>
+  public partial class SearchBarControl : UserControl, INotifyPropertyChanged
+  {
+    readonly Xwt.Drawing.Image searchIcon, clearIcon;
 
-		public SearchBarControl ()
-		{
-			InitializeComponent ();
-			DataContext = this;
+    public SearchBarControl ()
+    {
+      InitializeComponent ();
+      DataContext = this;
 
-			SearchBar.GotKeyboardFocus += (o, e) => {
-				if (searchText == placeholderText)
-					SearchText = string.Empty;
-			};
-			IdeApp.Workbench.RootWindow.SetFocus += (o, e) =>
-			{
-				if (Keyboard.FocusedElement == SearchBar) {
-					Keyboard.ClearFocus ();
-					IdeApp.Workbench.RootWindow.Present ();
-				}
-			};
+      SearchBar.GotKeyboardFocus += (o, e) => {
+        if (searchText == placeholderText)
+          SearchText = string.Empty;
+      };
+      IdeApp.Workbench.RootWindow.SetFocus += (o, e) =>
+      {
+        if (Keyboard.FocusedElement == SearchBar) {
+          Keyboard.ClearFocus ();
+          IdeApp.Workbench.RootWindow.Present ();
+        }
+      };
 
-			searchIcon = Stock.SearchboxSearch.GetStockIcon ().WithSize (Xwt.IconSize.Small);
-			clearIcon = ((MonoDevelop.Core.IconId)"md-searchbox-clear").GetStockIcon ().WithSize (Xwt.IconSize.Small);
-			SearchIcon.Image = searchIcon;
-			SearchIcon.Focusable = false;
-		}
+      searchIcon = Stock.SearchboxSearch.GetStockIcon ().WithSize (Xwt.IconSize.Small);
+      clearIcon = ((MonoDevelop.Core.IconId)"md-searchbox-clear").GetStockIcon ().WithSize (Xwt.IconSize.Small);
+      SearchIcon.Image = searchIcon;
+      SearchIcon.Focusable = false;
+    }
 
-		string placeholderText;
-		public string PlaceholderText {
-			get	{
-				return placeholderText;
-			}
-			set	{
-				var oldPlaceholderText = placeholderText;
-				placeholderText = value;
-				if (string.IsNullOrEmpty (SearchText) || searchText == oldPlaceholderText)
-					SearchText = placeholderText;
-				UpdateIcon ();
+    string placeholderText;
+    public string PlaceholderText {
+      get  {
+        return placeholderText;
+      }
+      set  {
+        var oldPlaceholderText = placeholderText;
+        placeholderText = value;
+        if (string.IsNullOrEmpty (SearchText) || searchText == oldPlaceholderText)
+          SearchText = placeholderText;
+        UpdateIcon ();
             }
-		}
+    }
 
-		string searchText;
-		public string SearchText
-		{
-			get { return searchText; }
-			set	{
-				searchText = value;
-				UpdateIcon ();
-				RaisePropertyChanged ();
-			}
-		}
+    string searchText;
+    public string SearchText
+    {
+      get { return searchText; }
+      set  {
+        searchText = value;
+        UpdateIcon ();
+        RaisePropertyChanged ();
+      }
+    }
 
-		bool isClearShown = false;
-		void UpdateIcon ()
-		{
-			if (string.IsNullOrEmpty (searchText) || searchText == PlaceholderText) {
-				if (isClearShown) {
-					SearchIcon.Image = searchIcon;
-					isClearShown = false;
-				}
-			} else if (!isClearShown) {
-				SearchIcon.Image = clearIcon;
-				isClearShown = true;
-			}
-		}
+    bool isClearShown = false;
+    void UpdateIcon ()
+    {
+      if (string.IsNullOrEmpty (searchText) || searchText == PlaceholderText) {
+        if (isClearShown) {
+          SearchIcon.Image = searchIcon;
+          isClearShown = false;
+        }
+      } else if (!isClearShown) {
+        SearchIcon.Image = clearIcon;
+        isClearShown = true;
+      }
+    }
 
-		IEnumerable<ISearchMenuModel> searchMenuItems;
+    IEnumerable<ISearchMenuModel> searchMenuItems;
         public IEnumerable<ISearchMenuModel> SearchMenuItems
-		{
-			get { return searchMenuItems; }
-			set {
-				searchMenuItems = value;
+    {
+      get { return searchMenuItems; }
+      set {
+        searchMenuItems = value;
 
-				foreach (MenuItem menuItem in SearchIcon.ContextMenu.Items)
-					menuItem.Click -= OnMenuItemClicked;
+        foreach (MenuItem menuItem in SearchIcon.ContextMenu.Items)
+          menuItem.Click -= OnMenuItemClicked;
 
-				SearchIcon.ContextMenu.Items.Clear ();
-				foreach (var item in value) {
-					var menuItem = new SimpleMenuItem {
-						Header = item.DisplayString,
-						Tag = item,
-					};
-					menuItem.Click += OnMenuItemClicked;
-					SearchIcon.ContextMenu.Items.Add (menuItem);
-				}
-			}
-		}
+        SearchIcon.ContextMenu.Items.Clear ();
+        foreach (var item in value) {
+          var menuItem = new SimpleMenuItem {
+            Header = item.DisplayString,
+            Tag = item,
+          };
+          menuItem.Click += OnMenuItemClicked;
+          SearchIcon.ContextMenu.Items.Add (menuItem);
+        }
+      }
+    }
 
-		void OnIconClicked (object sender, RoutedEventArgs args)
-		{
-			if (isClearShown)
-				ClearIconClicked?.Invoke(this, EventArgs.Empty);
-			else
-				SearchIcon.ContextMenu.IsOpen = true;
-		}
+    void OnIconClicked (object sender, RoutedEventArgs args)
+    {
+      if (isClearShown)
+        ClearIconClicked?.Invoke(this, EventArgs.Empty);
+      else
+        SearchIcon.ContextMenu.IsOpen = true;
+    }
 
-		void OnMenuItemClicked (object sender, RoutedEventArgs args)
-		{
-			var menuItem = (MenuItem)sender;
-			var searchModel = (ISearchMenuModel)menuItem.Tag;
-			searchModel.NotifyActivated ();
-			SearchBar.Focus ();
-		}
+    void OnMenuItemClicked (object sender, RoutedEventArgs args)
+    {
+      var menuItem = (MenuItem)sender;
+      var searchModel = (ISearchMenuModel)menuItem.Tag;
+      searchModel.NotifyActivated ();
+      SearchBar.Focus ();
+    }
 
-		void RaisePropertyChanged ([CallerMemberName] string propName = null)
-		{
-			if (PropertyChanged != null)
-				PropertyChanged (this, new PropertyChangedEventArgs (propName));
-		}
+    void RaisePropertyChanged ([CallerMemberName] string propName = null)
+    {
+      if (PropertyChanged != null)
+        PropertyChanged (this, new PropertyChangedEventArgs (propName));
+    }
 
-		public event EventHandler ClearIconClicked;
-		public event PropertyChangedEventHandler PropertyChanged;
-	}
+    public event EventHandler ClearIconClicked;
+    public event PropertyChangedEventHandler PropertyChanged;
+  }
 }

@@ -30,45 +30,45 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.WebReferences.WS
 {
-	[ExportProjectItemType ("WebReferenceUrl")]
-	public class WebReferenceUrl: ProjectItem
-	{
-		public WebReferenceUrl ()
-		{
-			UrlBehavior = "Dynamic";
-		}
-		
-		public WebReferenceUrl (string url): this ()
-		{
-			Include = url;
-			UpdateFromURL = url;
-		}
+  [ExportProjectItemType ("WebReferenceUrl")]
+  public class WebReferenceUrl: ProjectItem
+  {
+    public WebReferenceUrl ()
+    {
+      UrlBehavior = "Dynamic";
+    }
+    
+    public WebReferenceUrl (string url): this ()
+    {
+      Include = url;
+      UpdateFromURL = url;
+    }
 
-		protected override void Read (Project project, MonoDevelop.Projects.MSBuild.IMSBuildItemEvaluated buildItem)
-		{
-			base.Read (project, buildItem);
-		}
-		
-		[ItemProperty]
-		public string UrlBehavior { get; set; }
-		
-		[ProjectPathItemProperty]
-		public FilePath RelPath { get; set; }
-		
-		[ItemProperty]
-		public string UpdateFromURL { get; private set; }
-		
-		[ItemProperty]
-		public string ServiceLocationURL { get; set; }
-		
-		[ItemProperty]
-		public string CachedDynamicPropName { get; set; }
-		
-		[ItemProperty]
-		public string CachedAppSettingsObjectName { get; set; }
-		
-		[ItemProperty]
-		public string CachedSettingsPropName {get; set; }
-	}
+    protected override void Read (Project project, MonoDevelop.Projects.MSBuild.IMSBuildItemEvaluated buildItem)
+    {
+      base.Read (project, buildItem);
+    }
+    
+    [ItemProperty]
+    public string UrlBehavior { get; set; }
+    
+    [ProjectPathItemProperty]
+    public FilePath RelPath { get; set; }
+    
+    [ItemProperty]
+    public string UpdateFromURL { get; private set; }
+    
+    [ItemProperty]
+    public string ServiceLocationURL { get; set; }
+    
+    [ItemProperty]
+    public string CachedDynamicPropName { get; set; }
+    
+    [ItemProperty]
+    public string CachedAppSettingsObjectName { get; set; }
+    
+    [ItemProperty]
+    public string CachedSettingsPropName {get; set; }
+  }
 }
 

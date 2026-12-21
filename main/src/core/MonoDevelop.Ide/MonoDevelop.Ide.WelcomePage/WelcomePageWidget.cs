@@ -47,170 +47,170 @@ using System.Xml.Linq;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageWidget : Gtk.EventBox
-	{
-		public Xwt.Drawing.Image LogoImage { get; set; }
-		public int LogoHeight { get; set; }
-		public Xwt.Drawing.Image TopBorderImage { get; set; }
-		public Xwt.Drawing.Image BackgroundImage { get; set; }
-		public string BackgroundColor { get; set; }
+  public class WelcomePageWidget : Gtk.EventBox
+  {
+    public Xwt.Drawing.Image LogoImage { get; set; }
+    public int LogoHeight { get; set; }
+    public Xwt.Drawing.Image TopBorderImage { get; set; }
+    public Xwt.Drawing.Image BackgroundImage { get; set; }
+    public string BackgroundColor { get; set; }
 
-		protected double OverdrawOpacity {
-			get { return Background.OverdrawOpacity; }
-			set { Background.OverdrawOpacity = value; }
-		}
+    protected double OverdrawOpacity {
+      get { return Background.OverdrawOpacity; }
+      set { Background.OverdrawOpacity = value; }
+    }
 
-		protected int OverdrawOffset {
-			get { return Background.OverdrawOffset; }
-			set { Background.OverdrawOffset = value; }
-		}
+    protected int OverdrawOffset {
+      get { return Background.OverdrawOffset; }
+      set { Background.OverdrawOffset = value; }
+    }
 
-		WelcomePageWidgetBackground Background { get; set; }
+    WelcomePageWidgetBackground Background { get; set; }
 
-		public bool ShowScrollbars { get; set; }
+    public bool ShowScrollbars { get; set; }
 
-		public WelcomePageWidget ()
-		{
-			ShowScrollbars = true;
-			VisibleWindow = false;
+    public WelcomePageWidget ()
+    {
+      ShowScrollbars = true;
+      VisibleWindow = false;
 
-			UpdateTeme (null, null);
-			LogoHeight = 90;
+      UpdateTeme (null, null);
+      LogoHeight = 90;
 
-			var background = new WelcomePageWidgetBackground ();
-			background.Accessible.SetShouldIgnore (true);
-			Background = background;
-			background.Owner = this;
-			var mainAlignment = new Gtk.Alignment (0f, 0f, 1f, 1f);
-			mainAlignment.Accessible.SetShouldIgnore (true);
-			background.Add (mainAlignment);
+      var background = new WelcomePageWidgetBackground ();
+      background.Accessible.SetShouldIgnore (true);
+      Background = background;
+      background.Owner = this;
+      var mainAlignment = new Gtk.Alignment (0f, 0f, 1f, 1f);
+      mainAlignment.Accessible.SetShouldIgnore (true);
+      background.Add (mainAlignment);
 
-			BuildContent (mainAlignment);
+      BuildContent (mainAlignment);
 
-			if (ShowScrollbars) {
-				var scroller = new ScrolledWindow ();
-				scroller.Accessible.SetShouldIgnore (true);
-				scroller.AddWithViewport (background);
-				((Gtk.Viewport)scroller.Child).ShadowType = ShadowType.None;
-				scroller.Child.Accessible.SetShouldIgnore (true);
+      if (ShowScrollbars) {
+        var scroller = new ScrolledWindow ();
+        scroller.Accessible.SetShouldIgnore (true);
+        scroller.AddWithViewport (background);
+        ((Gtk.Viewport)scroller.Child).ShadowType = ShadowType.None;
+        scroller.Child.Accessible.SetShouldIgnore (true);
 
-				scroller.ShadowType = ShadowType.None;
-				scroller.FocusChain = new Widget[] { background };
-				scroller.Show ();
-				Add (scroller);
-			} else
-				this.Add (background);
+        scroller.ShadowType = ShadowType.None;
+        scroller.FocusChain = new Widget[] { background };
+        scroller.Show ();
+        Add (scroller);
+      } else
+        this.Add (background);
 
-			if (LogoImage != null) {
-				var logoHeight = LogoHeight;
-				mainAlignment.SetPadding ((uint)(logoHeight + Styles.WelcomeScreen.Spacing), 0, (uint)Styles.WelcomeScreen.Spacing, 0);
-			}
+      if (LogoImage != null) {
+        var logoHeight = LogoHeight;
+        mainAlignment.SetPadding ((uint)(logoHeight + Styles.WelcomeScreen.Spacing), 0, (uint)Styles.WelcomeScreen.Spacing, 0);
+      }
 
-			ShowAll ();
+      ShowAll ();
 
-			IdeApp.Workbench.GuiLocked += OnLock;
-			IdeApp.Workbench.GuiUnlocked += OnUnlock;
-			MonoDevelop.Ide.Gui.Styles.Changed += UpdateTeme;
-		}
+      IdeApp.Workbench.GuiLocked += OnLock;
+      IdeApp.Workbench.GuiUnlocked += OnUnlock;
+      MonoDevelop.Ide.Gui.Styles.Changed += UpdateTeme;
+    }
 
-		void UpdateTeme (object sender, EventArgs e)
-		{
-			BackgroundColor = Styles.WelcomeScreen.BackgroundColor;
-		}
+    void UpdateTeme (object sender, EventArgs e)
+    {
+      BackgroundColor = Styles.WelcomeScreen.BackgroundColor;
+    }
 
-		void OnLock (object s, EventArgs a)
-		{
-			Sensitive = false;
-		}
-		
-		void OnUnlock (object s, EventArgs a)
-		{
-			Sensitive = true;
-		}
+    void OnLock (object s, EventArgs a)
+    {
+      Sensitive = false;
+    }
+    
+    void OnUnlock (object s, EventArgs a)
+    {
+      Sensitive = true;
+    }
 
-		protected virtual void BuildContent (Container parent)
-		{
-		}
+    protected virtual void BuildContent (Container parent)
+    {
+    }
 
-		
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
-			IdeApp.Workbench.GuiLocked -= OnLock;
-			IdeApp.Workbench.GuiUnlocked -= OnUnlock;
-			MonoDevelop.Ide.Gui.Styles.Changed -= UpdateTeme;
-		}
+    
+    protected override void OnDestroyed ()
+    {
+      base.OnDestroyed ();
+      IdeApp.Workbench.GuiLocked -= OnLock;
+      IdeApp.Workbench.GuiUnlocked -= OnUnlock;
+      MonoDevelop.Ide.Gui.Styles.Changed -= UpdateTeme;
+    }
 
-		public class WelcomePageWidgetBackground : Gtk.EventBox
-		{
-			public WelcomePageWidget Owner { get; set; }
+    public class WelcomePageWidgetBackground : Gtk.EventBox
+    {
+      public WelcomePageWidget Owner { get; set; }
 
-			public double OverdrawOpacity { get; set; }
-			public int OverdrawOffset { get; set; }
+      public double OverdrawOpacity { get; set; }
+      public int OverdrawOffset { get; set; }
 
-			Gdk.Color backgroundColor = Gdk.Color.Zero;
+      Gdk.Color backgroundColor = Gdk.Color.Zero;
 
-			public WelcomePageWidgetBackground ()
-			{
-				MonoDevelop.Ide.Gui.Styles.Changed += UpdateTeme;
-			}
+      public WelcomePageWidgetBackground ()
+      {
+        MonoDevelop.Ide.Gui.Styles.Changed += UpdateTeme;
+      }
 
-			void UpdateTeme (object sender, EventArgs e)
-			{
-				if (!Gdk.Color.Parse (Owner.BackgroundColor, ref backgroundColor) && !Gdk.Color.Parse (Styles.WelcomeScreen.BackgroundColor, ref backgroundColor))
-					backgroundColor = Style.White;
-				ModifyBg (StateType.Normal, backgroundColor);
-			}
+      void UpdateTeme (object sender, EventArgs e)
+      {
+        if (!Gdk.Color.Parse (Owner.BackgroundColor, ref backgroundColor) && !Gdk.Color.Parse (Styles.WelcomeScreen.BackgroundColor, ref backgroundColor))
+          backgroundColor = Style.White;
+        ModifyBg (StateType.Normal, backgroundColor);
+      }
 
-			protected override void OnRealized ()
-			{
-				UpdateTeme (null, null);
-				base.OnRealized ();
-			}
+      protected override void OnRealized ()
+      {
+        UpdateTeme (null, null);
+        base.OnRealized ();
+      }
 
-			void DrawOverdraw (Cairo.Context context, double opacity)
-			{
-				if (Owner.BackgroundImage == null)
-					return;
+      void DrawOverdraw (Cairo.Context context, double opacity)
+      {
+        if (Owner.BackgroundImage == null)
+          return;
 
-				context.RenderTiled (this, Owner.BackgroundImage, Allocation, new Gdk.Rectangle (Allocation.X, Allocation.Y + OverdrawOffset, Allocation.Width, Allocation.Height - OverdrawOffset), opacity);
-			}
+        context.RenderTiled (this, Owner.BackgroundImage, Allocation, new Gdk.Rectangle (Allocation.X, Allocation.Y + OverdrawOffset, Allocation.Width, Allocation.Height - OverdrawOffset), opacity);
+      }
 
-			void DrawBackground (Cairo.Context context, Gdk.Rectangle area)
-			{
-				if (Owner.BackgroundImage == null)
-					return;
+      void DrawBackground (Cairo.Context context, Gdk.Rectangle area)
+      {
+        if (Owner.BackgroundImage == null)
+          return;
 
-				context.RenderTiled (this, Owner.BackgroundImage, area, area, 1);
-			}
+        context.RenderTiled (this, Owner.BackgroundImage, area, area, 1);
+      }
 
-			protected override bool OnDrawn (Cairo.Context context)
-			{
-				context.Save ();
-				context.SetSourceColor (backgroundColor.ToCairoColor ());
-				context.Paint ();
-				DrawBackground (context, new Rectangle (0, 0, AllocatedWidth, AllocatedHeight));
-				if (Owner.LogoImage != null) {
-					context.DrawImage (this, Owner.LogoImage, 0, 0);
-					var tile = Owner.TopBorderImage;
-					if (tile != null && tile.Width > 0) {
-						for (double x = Owner.LogoImage.Width; x < AllocatedWidth; x += tile.Width)
-							context.DrawImage (this, tile, x, 0);
-					}
-				}
-				context.Restore ();
-				foreach (Widget widget in Children)
-					PropagateDraw (widget, context);
-				if (OverdrawOpacity > 0)
-					DrawOverdraw (context, OverdrawOpacity);
-				return true;
-			}
+      protected override bool OnDrawn (Cairo.Context context)
+      {
+        context.Save ();
+        context.SetSourceColor (backgroundColor.ToCairoColor ());
+        context.Paint ();
+        DrawBackground (context, new Rectangle (0, 0, AllocatedWidth, AllocatedHeight));
+        if (Owner.LogoImage != null) {
+          context.DrawImage (this, Owner.LogoImage, 0, 0);
+          var tile = Owner.TopBorderImage;
+          if (tile != null && tile.Width > 0) {
+            for (double x = Owner.LogoImage.Width; x < AllocatedWidth; x += tile.Width)
+              context.DrawImage (this, tile, x, 0);
+          }
+        }
+        context.Restore ();
+        foreach (Widget widget in Children)
+          PropagateDraw (widget, context);
+        if (OverdrawOpacity > 0)
+          DrawOverdraw (context, OverdrawOpacity);
+        return true;
+      }
 
-			protected override void OnDestroyed ()
-			{
-				MonoDevelop.Ide.Gui.Styles.Changed -= UpdateTeme;
-				base.OnDestroyed ();
-			}
-		}
-	}
+      protected override void OnDestroyed ()
+      {
+        MonoDevelop.Ide.Gui.Styles.Changed -= UpdateTeme;
+        base.OnDestroyed ();
+      }
+    }
+  }
 }

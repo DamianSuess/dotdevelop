@@ -34,50 +34,50 @@ using MonoDevelop.Components.Mac;
 
 namespace MonoDevelop.DesignerSupport.Toolbox.NativeViews
 {
-	sealed class NSEventArgs : EventArgs
-	{
-		public NSEventArgs (NSEvent nsEvent)
-		{
-			Event = nsEvent;
-		}
+  sealed class NSEventArgs : EventArgs
+  {
+    public NSEventArgs (NSEvent nsEvent)
+    {
+      Event = nsEvent;
+    }
 
-		public bool Handled { get; set; }
-		public NSEvent Event { get; set; }
-	}
+    public bool Handled { get; set; }
+    public NSEvent Event { get; set; }
+  }
 
-	class ToggleButton : NSButton
-	{
-		public event EventHandler Focused;
+  class ToggleButton : NSButton
+  {
+    public event EventHandler Focused;
 
-		public override CGSize IntrinsicContentSize => Hidden ? CGSize.Empty : new CGSize (25, 25);
+    public override CGSize IntrinsicContentSize => Hidden ? CGSize.Empty : new CGSize (25, 25);
 
-		public ToggleButton () 
-		{
-			Title = "";
-			BezelStyle = NSBezelStyle.RoundRect;
-			SetButtonType (NSButtonType.OnOff);
-			FocusRingType = NSFocusRingType.Default;
-		}
+    public ToggleButton () 
+    {
+      Title = "";
+      BezelStyle = NSBezelStyle.RoundRect;
+      SetButtonType (NSButtonType.OnOff);
+      FocusRingType = NSFocusRingType.Default;
+    }
 
-		public override bool BecomeFirstResponder ()
-		{
-			Focused?.Invoke (this, EventArgs.Empty);
-			return base.BecomeFirstResponder ();
-		}
+    public override bool BecomeFirstResponder ()
+    {
+      Focused?.Invoke (this, EventArgs.Empty);
+      return base.BecomeFirstResponder ();
+    }
 
-		public bool Active {
-			get => State == NSCellStateValue.On;
-			set {
-				State = value ? NSCellStateValue.On : NSCellStateValue.Off;
-			}
-		}
+    public bool Active {
+      get => State == NSCellStateValue.On;
+      set {
+        State = value ? NSCellStateValue.On : NSCellStateValue.Off;
+      }
+    }
 
-		public override void KeyDown (NSEvent theEvent)
-		{
-			if ((int)theEvent.ModifierFlags == (int) KeyModifierFlag.None && (theEvent.KeyCode == (int)KeyCodes.Enter || theEvent.KeyCode == (int)KeyCodes.Space)) {
-				PerformClick (this);
-			}
-		}
-	}
+    public override void KeyDown (NSEvent theEvent)
+    {
+      if ((int)theEvent.ModifierFlags == (int) KeyModifierFlag.None && (theEvent.KeyCode == (int)KeyCodes.Enter || theEvent.KeyCode == (int)KeyCodes.Space)) {
+        PerformClick (this);
+      }
+    }
+  }
 }
 #endif

@@ -52,8 +52,8 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
         internal IContentTypeRegistryService ContentTypeRegistryService { get; set; }
 
 // oe NOT IMPLEMENTED...
-//oe	[Import]
-//oe	internal IEditorOperationsFactoryService EditorOperationsProvider { get; set; }
+//oe  [Import]
+//oe  internal IEditorOperationsFactoryService EditorOperationsProvider { get; set; }
 
         [Import]
         internal ITextBufferFactoryService TextBufferFactoryService { get; set; }
@@ -65,15 +65,15 @@ namespace Microsoft.VisualStudio.Text.Editor.Implementation
         internal IBufferGraphFactoryService BufferGraphFactoryService { get; set; }
 
 // oe NOT IMPLEMENTED...
-//oe	[Import]
-//oe	internal IClassificationTypeRegistryService ClassificationTypeRegistryService { get; set; }
+//oe  [Import]
+//oe  internal IClassificationTypeRegistryService ClassificationTypeRegistryService { get; set; }
 
         [Import]
         internal IEditorOptionsFactoryService EditorOptionsFactoryService { get; set; }
 
 // oe NOT IMPLEMENTED...
-//oe	[Import]
-//oe	internal ITextSearchService2 TextSearchService { get; set; }
+//oe  [Import]
+//oe  internal ITextSearchService2 TextSearchService { get; set; }
 
         [Import]
         internal ITextStructureNavigatorSelectorService TextStructureNavigatorSelectorService { get; set; }

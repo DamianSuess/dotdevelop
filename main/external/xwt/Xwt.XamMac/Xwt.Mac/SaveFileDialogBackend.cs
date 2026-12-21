@@ -31,18 +31,18 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class SaveFileDialogBackend : FileDialogBackend, ISaveFileDialogBackend
-	{
-		protected override NSSavePanel GetFilePanel ()
-		{
-			return NSSavePanel.SavePanel;
-		}
+  public class SaveFileDialogBackend : FileDialogBackend, ISaveFileDialogBackend
+  {
+    protected override NSSavePanel GetFilePanel ()
+    {
+      return NSSavePanel.SavePanel;
+    }
 
-		protected override void OnInitialize (IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
-		{
-			base.OnInitialize (filters, multiselect, initialFileName);
+    protected override void OnInitialize (IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
+    {
+      base.OnInitialize (filters, multiselect, initialFileName);
 
-			Panel.Prompt = Application.TranslationCatalog.GetString ("Select File");
-		}
-	}
+      Panel.Prompt = Application.TranslationCatalog.GetString ("Select File");
+    }
+  }
 }

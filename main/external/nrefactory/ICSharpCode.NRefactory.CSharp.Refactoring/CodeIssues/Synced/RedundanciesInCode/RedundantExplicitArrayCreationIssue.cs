@@ -31,70 +31,70 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Redundant explicit type in array creation",
-		Description = "Redundant explicit type in array creation",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantExplicitArrayCreation")]
-	public class RedundantExplicitArrayCreationIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Redundant explicit type in array creation",
+    Description = "Redundant explicit type in array creation",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantExplicitArrayCreation")]
+  public class RedundantExplicitArrayCreationIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantExplicitArrayCreationIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantExplicitArrayCreationIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitSyntaxTree(SyntaxTree syntaxTree)
-			{
-				if (!ctx.Supports(new Version(3, 0)))
-					return;
-				base.VisitSyntaxTree(syntaxTree);
-			}
+      public override void VisitSyntaxTree(SyntaxTree syntaxTree)
+      {
+        if (!ctx.Supports(new Version(3, 0)))
+          return;
+        base.VisitSyntaxTree(syntaxTree);
+      }
 
-			public override void VisitArrayCreateExpression(ArrayCreateExpression arrayCreateExpression)
-			{
-				base.VisitArrayCreateExpression(arrayCreateExpression);
-				if (arrayCreateExpression.Arguments.Count != 0)
-					return;
-				var arrayType = arrayCreateExpression.Type;
-				if (arrayType.IsNull)
-					return;
-				var arrayTypeRR = ctx.Resolve(arrayType);
-				if (arrayTypeRR.IsError)
-					return;
+      public override void VisitArrayCreateExpression(ArrayCreateExpression arrayCreateExpression)
+      {
+        base.VisitArrayCreateExpression(arrayCreateExpression);
+        if (arrayCreateExpression.Arguments.Count != 0)
+          return;
+        var arrayType = arrayCreateExpression.Type;
+        if (arrayType.IsNull)
+          return;
+        var arrayTypeRR = ctx.Resolve(arrayType);
+        if (arrayTypeRR.IsError)
+          return;
 
-				IType elementType = null;
-				foreach (var element in arrayCreateExpression.Initializer.Elements) {
-					var elementTypeRR = ctx.Resolve(element);
-					if (elementTypeRR.IsError)
-						return;
-					if (elementType == null) {
-						elementType = elementTypeRR.Type;
-						continue;
-					}
-					if (elementType != elementTypeRR.Type)
-						return;
-				}
-				if (elementType != arrayTypeRR.Type)
-					return;
+        IType elementType = null;
+        foreach (var element in arrayCreateExpression.Initializer.Elements) {
+          var elementTypeRR = ctx.Resolve(element);
+          if (elementTypeRR.IsError)
+            return;
+          if (elementType == null) {
+            elementType = elementTypeRR.Type;
+            continue;
+          }
+          if (elementType != elementTypeRR.Type)
+            return;
+        }
+        if (elementType != arrayTypeRR.Type)
+          return;
 
-				AddIssue(
-					new CodeIssue (
-						arrayType,
-						ctx.TranslateString("Redundant explicit array type specification"),
-						ctx.TranslateString("Remove redundant type specification"),
-						s => s.Remove(arrayType) 
-					) { IssueMarker = IssueMarker.GrayOut }
-				);
-			}
-		}
-	}
+        AddIssue(
+          new CodeIssue (
+            arrayType,
+            ctx.TranslateString("Redundant explicit array type specification"),
+            ctx.TranslateString("Remove redundant type specification"),
+            s => s.Remove(arrayType) 
+          ) { IssueMarker = IssueMarker.GrayOut }
+        );
+      }
+    }
+  }
 }
 

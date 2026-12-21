@@ -29,123 +29,123 @@ using MonoDevelop.Projects;
 using NUnit.Framework;
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	class RestoreNuGetPackagesInNuGetIntegratedProjectTests
-	{
-		RestoreNuGetPackagesInNuGetIntegratedProject action;
-		FakeSolutionManager solutionManager;
-		FakeSolution fakeSolution;
-		DotNetProject dotNetProject;
-		FakeDotNetProject fakeDotNetProject;
-		TestableDotNetCoreNuGetProject nugetProject;
-		FakeMonoDevelopBuildIntegratedRestorer buildIntegratedRestorer;
+  [TestFixture]
+  class RestoreNuGetPackagesInNuGetIntegratedProjectTests
+  {
+    RestoreNuGetPackagesInNuGetIntegratedProject action;
+    FakeSolutionManager solutionManager;
+    FakeSolution fakeSolution;
+    DotNetProject dotNetProject;
+    FakeDotNetProject fakeDotNetProject;
+    TestableDotNetCoreNuGetProject nugetProject;
+    FakeMonoDevelopBuildIntegratedRestorer buildIntegratedRestorer;
 
-		void CreateProject ()
-		{
-			solutionManager = new FakeSolutionManager ();
-			fakeSolution = new FakeSolution ();
-			CreateNuGetProject ();
-			fakeDotNetProject = new FakeDotNetProject (dotNetProject.FileName);
-			fakeDotNetProject.ParentSolution = fakeSolution;
-			fakeDotNetProject.DotNetProject = dotNetProject;
-			fakeSolution.Projects.Add (fakeDotNetProject);
-		}
+    void CreateProject ()
+    {
+      solutionManager = new FakeSolutionManager ();
+      fakeSolution = new FakeSolution ();
+      CreateNuGetProject ();
+      fakeDotNetProject = new FakeDotNetProject (dotNetProject.FileName);
+      fakeDotNetProject.ParentSolution = fakeSolution;
+      fakeDotNetProject.DotNetProject = dotNetProject;
+      fakeSolution.Projects.Add (fakeDotNetProject);
+    }
 
-		void CreateAction (bool restoreTransitiveProjectReferences = false)
-		{
-			action = new RestoreNuGetPackagesInNuGetIntegratedProject (
-				fakeDotNetProject,
-				nugetProject,
-				solutionManager,
-				buildIntegratedRestorer,
-				restoreTransitiveProjectReferences);
-		}
+    void CreateAction (bool restoreTransitiveProjectReferences = false)
+    {
+      action = new RestoreNuGetPackagesInNuGetIntegratedProject (
+        fakeDotNetProject,
+        nugetProject,
+        solutionManager,
+        buildIntegratedRestorer,
+        restoreTransitiveProjectReferences);
+    }
 
-		void CreateNuGetProject (string projectName = "MyProject", string fileName = @"d:\projects\MyProject\MyProject.csproj")
-		{
-			dotNetProject = CreateDotNetCoreProject (projectName, fileName);
-			var solution = new Solution ();
-			solution.RootFolder.AddItem (dotNetProject);
-			nugetProject = new TestableDotNetCoreNuGetProject (dotNetProject);
-			buildIntegratedRestorer = nugetProject.BuildIntegratedRestorer;
-		}
+    void CreateNuGetProject (string projectName = "MyProject", string fileName = @"d:\projects\MyProject\MyProject.csproj")
+    {
+      dotNetProject = CreateDotNetCoreProject (projectName, fileName);
+      var solution = new Solution ();
+      solution.RootFolder.AddItem (dotNetProject);
+      nugetProject = new TestableDotNetCoreNuGetProject (dotNetProject);
+      buildIntegratedRestorer = nugetProject.BuildIntegratedRestorer;
+    }
 
-		TestableDotNetCoreNuGetProject CreateNuGetProject (DotNetProject project)
-		{
-			var dotNetProjectProxy = new FakeDotNetProject ();
-			dotNetProjectProxy.DotNetProject = project;
-			fakeSolution.Projects.Add (dotNetProjectProxy);
+    TestableDotNetCoreNuGetProject CreateNuGetProject (DotNetProject project)
+    {
+      var dotNetProjectProxy = new FakeDotNetProject ();
+      dotNetProjectProxy.DotNetProject = project;
+      fakeSolution.Projects.Add (dotNetProjectProxy);
 
-			var dotNetCoreNuGetProject = new TestableDotNetCoreNuGetProject (project);
-			dotNetCoreNuGetProject.BuildIntegratedRestorer = null;
+      var dotNetCoreNuGetProject = new TestableDotNetCoreNuGetProject (project);
+      dotNetCoreNuGetProject.BuildIntegratedRestorer = null;
 
-			solutionManager.NuGetProjectsUsingDotNetProjects.Add (project, dotNetCoreNuGetProject);
+      solutionManager.NuGetProjectsUsingDotNetProjects.Add (project, dotNetCoreNuGetProject);
 
-			return dotNetCoreNuGetProject;
-		}
+      return dotNetCoreNuGetProject;
+    }
 
-		static DummyDotNetProject CreateDotNetCoreProject (string projectName = "MyProject", string fileName = @"d:\projects\MyProject\MyProject.csproj")
-		{
-			var project = new DummyDotNetProject ();
-			project.Name = projectName;
-			project.FileName = fileName.ToNativePath ();
-			return project;
-		}
+    static DummyDotNetProject CreateDotNetCoreProject (string projectName = "MyProject", string fileName = @"d:\projects\MyProject\MyProject.csproj")
+    {
+      var project = new DummyDotNetProject ();
+      project.Name = projectName;
+      project.FileName = fileName.ToNativePath ();
+      return project;
+    }
 
-		[Test]
-		public void Execute_BuildIntegratedRestorer_PackagesRestoredForProject ()
-		{
-			CreateProject ();
-			CreateAction ();
+    [Test]
+    public void Execute_BuildIntegratedRestorer_PackagesRestoredForProject ()
+    {
+      CreateProject ();
+      CreateAction ();
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (nugetProject, buildIntegratedRestorer.ProjectRestored);
-		}
+      Assert.AreEqual (nugetProject, buildIntegratedRestorer.ProjectRestored);
+    }
 
-		[Test]
-		public void Execute_Events_PackagesRestoredEventFired ()
-		{
-			CreateProject ();
-			CreateAction ();
-			bool packagesRestoredEventFired = false;
-			PackageManagementServices.PackageManagementEvents.PackagesRestored += (sender, e) => {
-				packagesRestoredEventFired = true;
-			};
+    [Test]
+    public void Execute_Events_PackagesRestoredEventFired ()
+    {
+      CreateProject ();
+      CreateAction ();
+      bool packagesRestoredEventFired = false;
+      PackageManagementServices.PackageManagementEvents.PackagesRestored += (sender, e) => {
+        packagesRestoredEventFired = true;
+      };
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.IsTrue (packagesRestoredEventFired);
-		}
+      Assert.IsTrue (packagesRestoredEventFired);
+    }
 
-		[Test]
-		public void Execute_ReferenceStatus_IsRefreshed ()
-		{
-			CreateProject ();
-			CreateAction ();
+    [Test]
+    public void Execute_ReferenceStatus_IsRefreshed ()
+    {
+      CreateProject ();
+      CreateAction ();
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.IsTrue (fakeDotNetProject.IsReferenceStatusRefreshed);
-		}
+      Assert.IsTrue (fakeDotNetProject.IsReferenceStatusRefreshed);
+    }
 
-		[Test]
-		public void IncludeTransitiveProjectReferences_ThreeProjectsOneReferencedAnother_TwoProjectsRestored ()
-		{
-			CreateProject ();
-			var referencingProject = CreateDotNetCoreProject ();
-			dotNetProject.ParentSolution.RootFolder.AddItem (referencingProject);
-			referencingProject.References.Add (ProjectReference.CreateProjectReference (dotNetProject));
-			var otherProject = CreateDotNetCoreProject ();
-			dotNetProject.ParentSolution.RootFolder.AddItem (otherProject);
-			var referencingNuGetProject = CreateNuGetProject (referencingProject);
-			CreateAction (true);
+    [Test]
+    public void IncludeTransitiveProjectReferences_ThreeProjectsOneReferencedAnother_TwoProjectsRestored ()
+    {
+      CreateProject ();
+      var referencingProject = CreateDotNetCoreProject ();
+      dotNetProject.ParentSolution.RootFolder.AddItem (referencingProject);
+      referencingProject.References.Add (ProjectReference.CreateProjectReference (dotNetProject));
+      var otherProject = CreateDotNetCoreProject ();
+      dotNetProject.ParentSolution.RootFolder.AddItem (otherProject);
+      var referencingNuGetProject = CreateNuGetProject (referencingProject);
+      CreateAction (true);
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (2, buildIntegratedRestorer.ProjectsRestored.Count);
-			Assert.AreEqual (buildIntegratedRestorer.ProjectsRestored[0], nugetProject);
-			Assert.AreEqual (buildIntegratedRestorer.ProjectsRestored[1], referencingNuGetProject);
-		}
-	}
+      Assert.AreEqual (2, buildIntegratedRestorer.ProjectsRestored.Count);
+      Assert.AreEqual (buildIntegratedRestorer.ProjectsRestored[0], nugetProject);
+      Assert.AreEqual (buildIntegratedRestorer.ProjectsRestored[1], referencingNuGetProject);
+    }
+  }
 }

@@ -35,59 +35,59 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Gettext.NodeBuilders
 {
-	class ProjectFileNodeBuilderExtension: NodeBuilderExtension
-	{
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(ProjectFile).IsAssignableFrom (dataType);
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof (ProjectFileNodeCommandHandler); }
-		}
-	}
-	
-	class ProjectFileNodeCommandHandler: NodeCommandHandler
-	{
-		const string scanForTranslationsProperty = "Gettext.ScanForTranslations";
-		
-		[CommandHandler (Commands.ScanForTranslations)]
-		[AllowMultiSelection]
-		public void Handler ()
-		{
-			//if all of the selection is already checked, then toggle checks them off
-			//else it turns them on. hence we need to find if they're all checked,
-			bool allChecked = true;
-			foreach (ITreeNavigator node in CurrentNodes) {
-				ProjectFile file = (ProjectFile) node.DataItem;
-				if (!file.Metadata.GetValue (scanForTranslationsProperty, true)) {
-					allChecked = false;
-					break;
-				}
-			}
-			
-			Set<SolutionItem> projects = new Set<SolutionItem> ();
-			
-			foreach (ITreeNavigator node in CurrentNodes) {
-				ProjectFile file = (ProjectFile) node.DataItem;
-				projects.Add (file.Project);
-				file.Metadata.SetValue (scanForTranslationsProperty, !allChecked, true);
-			}
-				
-			IdeApp.ProjectOperations.SaveAsync (projects);
-		}
-		
-		[CommandUpdateHandler (Commands.ScanForTranslations)]
-		public void UpdateHandler (CommandInfo cinfo)
-		{
-			foreach (ITreeNavigator node in CurrentNodes) {
-				ProjectFile file = (ProjectFile) node.DataItem;
-				if (file.Metadata.GetValue (scanForTranslationsProperty, true)) {
-					cinfo.Checked = true;
-				} else if (cinfo.Checked) {
-					cinfo.CheckedInconsistent = true;
-				}
-			}
-		}
-	}
+  class ProjectFileNodeBuilderExtension: NodeBuilderExtension
+  {
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(ProjectFile).IsAssignableFrom (dataType);
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof (ProjectFileNodeCommandHandler); }
+    }
+  }
+  
+  class ProjectFileNodeCommandHandler: NodeCommandHandler
+  {
+    const string scanForTranslationsProperty = "Gettext.ScanForTranslations";
+    
+    [CommandHandler (Commands.ScanForTranslations)]
+    [AllowMultiSelection]
+    public void Handler ()
+    {
+      //if all of the selection is already checked, then toggle checks them off
+      //else it turns them on. hence we need to find if they're all checked,
+      bool allChecked = true;
+      foreach (ITreeNavigator node in CurrentNodes) {
+        ProjectFile file = (ProjectFile) node.DataItem;
+        if (!file.Metadata.GetValue (scanForTranslationsProperty, true)) {
+          allChecked = false;
+          break;
+        }
+      }
+      
+      Set<SolutionItem> projects = new Set<SolutionItem> ();
+      
+      foreach (ITreeNavigator node in CurrentNodes) {
+        ProjectFile file = (ProjectFile) node.DataItem;
+        projects.Add (file.Project);
+        file.Metadata.SetValue (scanForTranslationsProperty, !allChecked, true);
+      }
+        
+      IdeApp.ProjectOperations.SaveAsync (projects);
+    }
+    
+    [CommandUpdateHandler (Commands.ScanForTranslations)]
+    public void UpdateHandler (CommandInfo cinfo)
+    {
+      foreach (ITreeNavigator node in CurrentNodes) {
+        ProjectFile file = (ProjectFile) node.DataItem;
+        if (file.Metadata.GetValue (scanForTranslationsProperty, true)) {
+          cinfo.Checked = true;
+        } else if (cinfo.Checked) {
+          cinfo.CheckedInconsistent = true;
+        }
+      }
+    }
+  }
 }

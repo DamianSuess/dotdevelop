@@ -29,40 +29,40 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Debugger
 {
-	public abstract class PreviewVisualizer
-	{
-		/// <summary>
-		/// Determines whether this instance can visualize the specified value
-		/// </summary>
-		/// <returns>
-		/// <c>true</c> if this instance can visualize the specified value; otherwise, <c>false</c>.
-		/// </returns>
-		/// <param name='val'>
-		/// The value
-		/// </param>
-		/// <remarks>
-		/// This method must check the value and return <c>true</c> if it is able to display that value.
-		/// Typically, this method will check the TypeName of the value.
-		/// </remarks>
-		public abstract bool CanVisualize (ObjectValue val);
+  public abstract class PreviewVisualizer
+  {
+    /// <summary>
+    /// Determines whether this instance can visualize the specified value
+    /// </summary>
+    /// <returns>
+    /// <c>true</c> if this instance can visualize the specified value; otherwise, <c>false</c>.
+    /// </returns>
+    /// <param name='val'>
+    /// The value
+    /// </param>
+    /// <remarks>
+    /// This method must check the value and return <c>true</c> if it is able to display that value.
+    /// Typically, this method will check the TypeName of the value.
+    /// </remarks>
+    public abstract bool CanVisualize (ObjectValue val);
 
-		/// <summary>
-		/// Gets a visualizer widget for a value
-		/// </summary>
-		/// <returns>
-		/// The visualizer widget.
-		/// </returns>
-		/// <param name='val'>
-		/// A value
-		/// </param>
-		/// <remarks>
-		/// This method is called to get a widget for displaying the specified value.
-		/// The method should create the widget and load the required information from
-		/// the value. Notice that the ObjectValue.Value property returns a string
-		/// representation of the value. If the visualizer needs to get values from
-		/// the object properties, it can use the ObjectValue.GetRawValue method.
-		/// </remarks>
-		public abstract Control GetVisualizerWidget (ObjectValue val);
-	}
+    /// <summary>
+    /// Gets a visualizer widget for a value
+    /// </summary>
+    /// <returns>
+    /// The visualizer widget.
+    /// </returns>
+    /// <param name='val'>
+    /// A value
+    /// </param>
+    /// <remarks>
+    /// This method is called to get a widget for displaying the specified value.
+    /// The method should create the widget and load the required information from
+    /// the value. Notice that the ObjectValue.Value property returns a string
+    /// representation of the value. If the visualizer needs to get values from
+    /// the object properties, it can use the ObjectValue.GetRawValue method.
+    /// </remarks>
+    public abstract Control GetVisualizerWidget (ObjectValue val);
+  }
 }
 

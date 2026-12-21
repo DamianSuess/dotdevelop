@@ -44,38 +44,38 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassBrowser
 {
-	
-	class ClassBrowserPadWidget : VBox
-	{
-		ExtensibleTreeView treeView;
+  
+  class ClassBrowserPadWidget : VBox
+  {
+    ExtensibleTreeView treeView;
 
-		public ClassBrowserPadWidget (ExtensibleTreeView treeView, IPadWindow window)
-		{
-			this.treeView = treeView;
-			PackStart (treeView, true, true, 0);
+    public ClassBrowserPadWidget (ExtensibleTreeView treeView, IPadWindow window)
+    {
+      this.treeView = treeView;
+      PackStart (treeView, true, true, 0);
 
-			IdeApp.Workspace.WorkspaceItemOpened += OnOpenCombine;
-			IdeApp.Workspace.WorkspaceItemClosed += OnCloseCombine;
-					
-			this.ShowAll ();
-		}
+      IdeApp.Workspace.WorkspaceItemOpened += OnOpenCombine;
+      IdeApp.Workspace.WorkspaceItemClosed += OnCloseCombine;
+          
+      this.ShowAll ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			base.OnDestroyed ();
+    protected override void OnDestroyed ()
+    {
+      base.OnDestroyed ();
 
-			IdeApp.Workspace.WorkspaceItemOpened -= OnOpenCombine;
-			IdeApp.Workspace.WorkspaceItemClosed -= OnCloseCombine;
-		}
+      IdeApp.Workspace.WorkspaceItemOpened -= OnOpenCombine;
+      IdeApp.Workspace.WorkspaceItemClosed -= OnCloseCombine;
+    }
 
-		void OnOpenCombine (object sender, WorkspaceItemEventArgs e)
-		{
-			treeView.LoadTree (e.Item);
-		}
-		
-		void OnCloseCombine (object sender, WorkspaceItemEventArgs e)
-		{
-			treeView.Clear ();
-		}		
-	}
+    void OnOpenCombine (object sender, WorkspaceItemEventArgs e)
+    {
+      treeView.LoadTree (e.Item);
+    }
+    
+    void OnCloseCombine (object sender, WorkspaceItemEventArgs e)
+    {
+      treeView.Clear ();
+    }    
+  }
 }

@@ -31,102 +31,102 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("A throw statement throws the caught exception by passing it explicitly",
-//	                  Description = "Finds throws that throws the caught exception and therefore should be empty.",
-//	                  Category = IssueCategories.CodeQualityIssues,
-//	                  Severity = Severity.Warning,
+//  [IssueDescription("A throw statement throws the caught exception by passing it explicitly",
+//                    Description = "Finds throws that throws the caught exception and therefore should be empty.",
+//                    Category = IssueCategories.CodeQualityIssues,
+//                    Severity = Severity.Warning,
 //                      AnalysisDisableKeyword = "PossibleIntendedRethrow")]
-	public class ExceptionRethrowIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<ExceptionRethrowIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
-			
-			public override void VisitCatchClause(CatchClause catchClause)
-			{
-				base.VisitCatchClause(catchClause);
-				var exceptionResolveResult = ctx.Resolve(catchClause.VariableNameToken) as LocalResolveResult;
-				if (exceptionResolveResult == null)
-					return;
+  public class ExceptionRethrowIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<ExceptionRethrowIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
+      
+      public override void VisitCatchClause(CatchClause catchClause)
+      {
+        base.VisitCatchClause(catchClause);
+        var exceptionResolveResult = ctx.Resolve(catchClause.VariableNameToken) as LocalResolveResult;
+        if (exceptionResolveResult == null)
+          return;
 
-				var catchVisitor = new CatchClauseVisitor(ctx, exceptionResolveResult.Variable);
-				catchClause.Body.AcceptVisitor(catchVisitor);
+        var catchVisitor = new CatchClauseVisitor(ctx, exceptionResolveResult.Variable);
+        catchClause.Body.AcceptVisitor(catchVisitor);
 
-				foreach (var throwStatement in catchVisitor.OffendingThrows) {
-					var localThrowStatement = throwStatement;
-					var title = ctx.TranslateString("The exception is rethrown with explicit usage of the variable");
-					var action = new CodeAction(ctx.TranslateString("Change to 'throw;'"), script => {
-						script.Replace(localThrowStatement, new ThrowStatement());
-					}, catchClause);
-					AddIssue(new CodeIssue(localThrowStatement, title, action));
-				}
-			}
-		}
-		
-		class CatchClauseVisitor : DepthFirstAstVisitor
-		{
-			BaseRefactoringContext ctx;
+        foreach (var throwStatement in catchVisitor.OffendingThrows) {
+          var localThrowStatement = throwStatement;
+          var title = ctx.TranslateString("The exception is rethrown with explicit usage of the variable");
+          var action = new CodeAction(ctx.TranslateString("Change to 'throw;'"), script => {
+            script.Replace(localThrowStatement, new ThrowStatement());
+          }, catchClause);
+          AddIssue(new CodeIssue(localThrowStatement, title, action));
+        }
+      }
+    }
+    
+    class CatchClauseVisitor : DepthFirstAstVisitor
+    {
+      BaseRefactoringContext ctx;
 
-			IVariable parameter;
+      IVariable parameter;
 
-			bool variableWritten = false;
+      bool variableWritten = false;
 
-			public CatchClauseVisitor(BaseRefactoringContext context, IVariable parameter)
-			{
-				ctx = context;
-				this.parameter = parameter;
-				OffendingThrows = new List<ThrowStatement>();
-			}
+      public CatchClauseVisitor(BaseRefactoringContext context, IVariable parameter)
+      {
+        ctx = context;
+        this.parameter = parameter;
+        OffendingThrows = new List<ThrowStatement>();
+      }
 
-			public IList<ThrowStatement> OffendingThrows { get; private set; }
+      public IList<ThrowStatement> OffendingThrows { get; private set; }
 
-			void HandlePotentialWrite (Expression expression)
-			{
-				var variableResolveResult = ctx.Resolve(expression) as LocalResolveResult;
-				if (variableResolveResult == null)
-					return;
-				variableWritten |= variableResolveResult.Equals(parameter);
-			}
+      void HandlePotentialWrite (Expression expression)
+      {
+        var variableResolveResult = ctx.Resolve(expression) as LocalResolveResult;
+        if (variableResolveResult == null)
+          return;
+        variableWritten |= variableResolveResult.Equals(parameter);
+      }
 
-			public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
-			{
-				base.VisitAssignmentExpression(assignmentExpression);
+      public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
+      {
+        base.VisitAssignmentExpression(assignmentExpression);
 
-				var variableResolveResult = ctx.Resolve(assignmentExpression.Left) as LocalResolveResult;
-				if (variableResolveResult == null)
-					return;
-				variableWritten |= variableResolveResult.Variable.Equals(parameter);
-			}
+        var variableResolveResult = ctx.Resolve(assignmentExpression.Left) as LocalResolveResult;
+        if (variableResolveResult == null)
+          return;
+        variableWritten |= variableResolveResult.Variable.Equals(parameter);
+      }
 
-			public override void VisitDirectionExpression(DirectionExpression directionExpression)
-			{
-				base.VisitDirectionExpression(directionExpression);
+      public override void VisitDirectionExpression(DirectionExpression directionExpression)
+      {
+        base.VisitDirectionExpression(directionExpression);
 
-				HandlePotentialWrite(directionExpression);
-			}
+        HandlePotentialWrite(directionExpression);
+      }
 
-			public override void VisitThrowStatement(ThrowStatement throwStatement)
-			{
-				base.VisitThrowStatement(throwStatement);
+      public override void VisitThrowStatement(ThrowStatement throwStatement)
+      {
+        base.VisitThrowStatement(throwStatement);
 
-				if (variableWritten)
-					return;
+        if (variableWritten)
+          return;
 
-				var argumentResolveResult = ctx.Resolve(throwStatement.Expression) as LocalResolveResult;
-				if (argumentResolveResult == null)
-					return;
-				if (parameter.Equals(argumentResolveResult.Variable))
-					OffendingThrows.Add(throwStatement);
-			}
-		}
-		
-	}
+        var argumentResolveResult = ctx.Resolve(throwStatement.Expression) as LocalResolveResult;
+        if (argumentResolveResult == null)
+          return;
+        if (parameter.Equals(argumentResolveResult.Variable))
+          OffendingThrows.Add(throwStatement);
+      }
+    }
+    
+  }
 }
 

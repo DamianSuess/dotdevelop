@@ -27,18 +27,18 @@ using System;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public enum ProjectReloadCapability
-	{
-		None = 0,
+  public enum ProjectReloadCapability
+  {
+    None = 0,
 
-		/// <summary>
-		/// It can keep unsaved data. Some status (such as undo queue) may be lost.
-		/// </summary>
-		UnsavedData = 1,
+    /// <summary>
+    /// It can keep unsaved data. Some status (such as undo queue) may be lost.
+    /// </summary>
+    UnsavedData = 1,
 
-		/// <summary>
-		/// It can keep unsaved data and status.
-		/// </summary>
-		Full = 2
-	}
+    /// <summary>
+    /// It can keep unsaved data and status.
+    /// </summary>
+    Full = 2
+  }
 }

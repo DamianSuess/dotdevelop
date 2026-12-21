@@ -28,31 +28,31 @@ using Gtk;
 
 namespace Xwt.GtkBackend
 {
-	public class HeaderBoxGtk : Bin
-	{
-		public HeaderBoxGtk ()
-		{
-		}
+  public class HeaderBoxGtk : Bin
+  {
+    public HeaderBoxGtk ()
+    {
+    }
 
-		public HeaderBoxGtk (IntPtr p): base (p)
-		{
-		}
+    public HeaderBoxGtk (IntPtr p): base (p)
+    {
+    }
 
-		protected virtual void OnSizeRequested (ref Requisition requisition)
-		{
-		}
+    protected virtual void OnSizeRequested (ref Requisition requisition)
+    {
+    }
 
-		protected override bool OnDrawn (Cairo.Context cr)
-		{
-			Gdk.Rectangle rect = Allocation;
-			rect.X = rect.Y = 0;
-			OnDrawn (cr, rect);
-			return base.OnDrawn (cr);
-		}
+    protected override bool OnDrawn (Cairo.Context cr)
+    {
+      Gdk.Rectangle rect = Allocation;
+      rect.X = rect.Y = 0;
+      OnDrawn (cr, rect);
+      return base.OnDrawn (cr);
+    }
 
-		protected virtual void OnDrawn (Cairo.Context cr, Gdk.Rectangle allocation)
-		{
-		}
-	}
+    protected virtual void OnDrawn (Cairo.Context cr, Gdk.Rectangle allocation)
+    {
+    }
+  }
 }
 

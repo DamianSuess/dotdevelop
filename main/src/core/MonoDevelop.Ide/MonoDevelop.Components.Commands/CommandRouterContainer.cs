@@ -31,42 +31,42 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Components.Commands
 {
-	/// <summary>
-	/// A container which can be used to redirect the command
-	/// route to a different parent
-	/// </summary>
-	public class CommandRouterContainer: Gtk.HBox, ICommandDelegatorRouter
-	{
-		bool continueToParent;
-		
-		protected object Delegated {
-			get;
-			set;
-		}
-		
-		protected CommandRouterContainer (bool continueToParent)
-		{
-			this.continueToParent = continueToParent;
-		}
+  /// <summary>
+  /// A container which can be used to redirect the command
+  /// route to a different parent
+  /// </summary>
+  public class CommandRouterContainer: Gtk.HBox, ICommandDelegatorRouter
+  {
+    bool continueToParent;
+    
+    protected object Delegated {
+      get;
+      set;
+    }
+    
+    protected CommandRouterContainer (bool continueToParent)
+    {
+      this.continueToParent = continueToParent;
+    }
 
-		public CommandRouterContainer (Control child, object target, bool continueToParent) : this (continueToParent)
-		{
-			Accessible.SetShouldIgnore (true);
-			if (child != null) {
-				PackStart (child, true, true, 0);
-				child = null;
-			}
-			Delegated = target;
-		}
-		
-		public virtual object GetNextCommandTarget ()
-		{
-			return continueToParent ? Parent : null;
-		}
-		
-		public virtual object GetDelegatedCommandTarget ()
-		{
-			return Delegated;
-		}
-	}
+    public CommandRouterContainer (Control child, object target, bool continueToParent) : this (continueToParent)
+    {
+      Accessible.SetShouldIgnore (true);
+      if (child != null) {
+        PackStart (child, true, true, 0);
+        child = null;
+      }
+      Delegated = target;
+    }
+    
+    public virtual object GetNextCommandTarget ()
+    {
+      return continueToParent ? Parent : null;
+    }
+    
+    public virtual object GetDelegatedCommandTarget ()
+    {
+      return Delegated;
+    }
+  }
 }

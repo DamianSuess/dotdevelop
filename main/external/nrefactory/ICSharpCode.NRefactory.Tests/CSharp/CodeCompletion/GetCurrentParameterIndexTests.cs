@@ -32,69 +32,69 @@ using System.Text;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class GetCurrentParameterIndexTests
-	{
-		static int GetIndex(string text)
-		{
-			var editorText = new StringBuilder();
-			int trigger = 0, end = 0;
-			for (int i = 0; i < text.Length; i++) {
-				if (text[i] == '@') {
-					trigger = editorText.Length;
-					continue;
-				}
-				if (text[i] == '$') {
-					end = editorText.Length;
-					continue;
-				}
-				editorText.Append(text [i]);
-			}
+  [TestFixture]
+  public class GetCurrentParameterIndexTests
+  {
+    static int GetIndex(string text)
+    {
+      var editorText = new StringBuilder();
+      int trigger = 0, end = 0;
+      for (int i = 0; i < text.Length; i++) {
+        if (text[i] == '@') {
+          trigger = editorText.Length;
+          continue;
+        }
+        if (text[i] == '$') {
+          end = editorText.Length;
+          continue;
+        }
+        editorText.Append(text [i]);
+      }
 
-			var doc = new ReadOnlyDocument(editorText.ToString ());
-			var pctx = new CSharpProjectContent();
-			var rctx = new CSharpTypeResolveContext(pctx.CreateCompilation().MainAssembly);
-			var ctxProvider = new DefaultCompletionContextProvider(doc, new CSharpUnresolvedFile());
-			var engine = new CSharpParameterCompletionEngine(doc, ctxProvider, new ParameterCompletionTests.TestFactory(pctx), pctx, rctx);
+      var doc = new ReadOnlyDocument(editorText.ToString ());
+      var pctx = new CSharpProjectContent();
+      var rctx = new CSharpTypeResolveContext(pctx.CreateCompilation().MainAssembly);
+      var ctxProvider = new DefaultCompletionContextProvider(doc, new CSharpUnresolvedFile());
+      var engine = new CSharpParameterCompletionEngine(doc, ctxProvider, new ParameterCompletionTests.TestFactory(pctx), pctx, rctx);
 
-			return engine.GetCurrentParameterIndex(trigger, end);
-		}
+      return engine.GetCurrentParameterIndex(trigger, end);
+    }
 
-		[Test]
-		public void TestFirstParameterStart ()
-		{
-			var index = GetIndex("@Test($");
-			Assert.AreEqual(0, index);
-		}
+    [Test]
+    public void TestFirstParameterStart ()
+    {
+      var index = GetIndex("@Test($");
+      Assert.AreEqual(0, index);
+    }
 
-		[Test]
-		public void TestFirstParameter ()
-		{
-			var index = GetIndex("@Test(foo$");
-			Assert.AreEqual(1, index);
-		}
+    [Test]
+    public void TestFirstParameter ()
+    {
+      var index = GetIndex("@Test(foo$");
+      Assert.AreEqual(1, index);
+    }
 
-		[Test]
-		public void TestSecondParameter ()
-		{
-			var index = GetIndex("@Test(foo, $");
-			Assert.AreEqual(2, index);
-		}
+    [Test]
+    public void TestSecondParameter ()
+    {
+      var index = GetIndex("@Test(foo, $");
+      Assert.AreEqual(2, index);
+    }
 
-		
-		[Test]
-		public void TestAfterMethod ()
-		{
-			var index = GetIndex("@Test(foo) $");
-			Assert.AreEqual(-1, index);
-		}
+    
+    [Test]
+    public void TestAfterMethod ()
+    {
+      var index = GetIndex("@Test(foo) $");
+      Assert.AreEqual(-1, index);
+    }
 
-		[Test]
-		public void TestJaggedMethod ()
-		{
-			var index = GetIndex("@Foo(Test($");
-			Assert.AreEqual(-1, index);
-		}
-	}
+    [Test]
+    public void TestJaggedMethod ()
+    {
+      var index = GetIndex("@Foo(Test($");
+      Assert.AreEqual(-1, index);
+    }
+  }
 }
 

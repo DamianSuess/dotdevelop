@@ -36,45 +36,45 @@ using MonoDevelop.Ide.Tasks;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	[RequireService (typeof (TextEditorService))]
-	[RequireService (typeof (TaskService))]
-	public class AbstractCodeFormatterTests : IdeTestBase
-	{
-		class TestAbstractCodeFormatter : AbstractCodeFormatter
-		{
-			protected override ITextSource FormatImplementation (PolicyContainer policyParent, string mimeType, ITextSource input, int startOffset, int length)
-			{
-				return input;
-			}
+  [TestFixture]
+  [RequireService (typeof (TextEditorService))]
+  [RequireService (typeof (TaskService))]
+  public class AbstractCodeFormatterTests : IdeTestBase
+  {
+    class TestAbstractCodeFormatter : AbstractCodeFormatter
+    {
+      protected override ITextSource FormatImplementation (PolicyContainer policyParent, string mimeType, ITextSource input, int startOffset, int length)
+      {
+        return input;
+      }
 
-			protected override void CorrectIndentingImplementation (PolicyContainer policyParent, TextEditor editor, int line)
-			{
-				// nothing
-			}
-		}
+      protected override void CorrectIndentingImplementation (PolicyContainer policyParent, TextEditor editor, int line)
+      {
+        // nothing
+      }
+    }
 
-		protected override Task InternalSetup (string rootDir)
-		{
-			return base.InternalSetup (rootDir);
-		}
+    protected override Task InternalSetup (string rootDir)
+    {
+      return base.InternalSetup (rootDir);
+    }
 
-		[Test]
-		public void Test677780  ()
-		{
-			var formatter = new TestAbstractCodeFormatter ();
-			var editor = TextEditorFactory.CreateNewEditor ();
-			editor.Text = new string ('\n', 9);
-			try {
-				formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 0);
-				Assert.Fail ();
-			} catch (ArgumentOutOfRangeException) { }
-			formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 1);
-			formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 10);
-			try {
-				formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 11);
-				Assert.Fail ();
-			} catch (ArgumentOutOfRangeException) { }
-		}
-	}
+    [Test]
+    public void Test677780  ()
+    {
+      var formatter = new TestAbstractCodeFormatter ();
+      var editor = TextEditorFactory.CreateNewEditor ();
+      editor.Text = new string ('\n', 9);
+      try {
+        formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 0);
+        Assert.Fail ();
+      } catch (ArgumentOutOfRangeException) { }
+      formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 1);
+      formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 10);
+      try {
+        formatter.CorrectIndenting (PolicyService.InvariantPolicies, editor, 11);
+        Assert.Fail ();
+      } catch (ArgumentOutOfRangeException) { }
+    }
+  }
 }

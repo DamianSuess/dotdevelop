@@ -29,38 +29,38 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace Mono.TextEditor
 {
-	class DefaultIndentationTracker : IndentationTracker
-	{
-		readonly TextDocument doc;
+  class DefaultIndentationTracker : IndentationTracker
+  {
+    readonly TextDocument doc;
 
-		public override IndentationTrackerFeatures SupportedFeatures {
-			get {
-				return IndentationTrackerFeatures.SkipFixVirtualIndentation;
-			}
-		}
+    public override IndentationTrackerFeatures SupportedFeatures {
+      get {
+        return IndentationTrackerFeatures.SkipFixVirtualIndentation;
+      }
+    }
 
-		public DefaultIndentationTracker (TextDocument doc)
-		{
-			this.doc = doc;
-		}
+    public DefaultIndentationTracker (TextDocument doc)
+    {
+      this.doc = doc;
+    }
 
-		public override string GetIndentationString (int lineNumber)
-		{
-			return GetIndentationString (lineNumber, 1);
-		}
-		
-		string GetIndentationString (int lineNumber, int column)
-		{
-			var line = doc.GetLine (lineNumber);
-			while (line != null) {
-				if (line.Length == 0) {
-					line = line.PreviousLine;
-					continue;
-				}
-				return line.GetIndentation (doc);
-			}
-			return "";
-		}
+    public override string GetIndentationString (int lineNumber)
+    {
+      return GetIndentationString (lineNumber, 1);
+    }
+    
+    string GetIndentationString (int lineNumber, int column)
+    {
+      var line = doc.GetLine (lineNumber);
+      while (line != null) {
+        if (line.Length == 0) {
+          line = line.PreviousLine;
+          continue;
+        }
+        return line.GetIndentation (doc);
+      }
+      return "";
+    }
 
-	}
+  }
 }

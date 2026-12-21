@@ -39,11 +39,11 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Projects
 {
-	public class CombineOptionsDialog : MultiConfigItemOptionsDialog
-	{
-		public CombineOptionsDialog (Window parentWindow, Solution solution) : base (parentWindow, solution)
-		{
-			this.Title = GettextCatalog.GetString ("Solution Options") + " – " + solution.Name;
-		}
-	}
+  public class CombineOptionsDialog : MultiConfigItemOptionsDialog
+  {
+    public CombineOptionsDialog (Window parentWindow, Solution solution) : base (parentWindow, solution)
+    {
+      this.Title = GettextCatalog.GetString ("Solution Options") + " – " + solution.Name;
+    }
+  }
 }

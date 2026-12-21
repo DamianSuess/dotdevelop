@@ -22,15 +22,15 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.TypeSystem
 {
-	[TestFixture]
-	public class LazyLoadedCecilLoaderTests : TypeSystemTests
-	{
-		[TestFixtureSetUp]
-		public void FixtureSetUp()
-		{
-			CecilLoader loader = new CecilLoader() { IncludeInternalMembers = true, LazyLoad = true };
-			IUnresolvedAssembly pc = loader.LoadAssemblyFile(typeof(TestCase.SimplePublicClass).Assembly.Location);
-			base.compilation = new SimpleCompilation(pc, CecilLoaderTests.Mscorlib);
-		}
-	}
+  [TestFixture]
+  public class LazyLoadedCecilLoaderTests : TypeSystemTests
+  {
+    [TestFixtureSetUp]
+    public void FixtureSetUp()
+    {
+      CecilLoader loader = new CecilLoader() { IncludeInternalMembers = true, LazyLoad = true };
+      IUnresolvedAssembly pc = loader.LoadAssemblyFile(typeof(TestCase.SimplePublicClass).Assembly.Location);
+      base.compilation = new SimpleCompilation(pc, CecilLoaderTests.Mscorlib);
+    }
+  }
 }

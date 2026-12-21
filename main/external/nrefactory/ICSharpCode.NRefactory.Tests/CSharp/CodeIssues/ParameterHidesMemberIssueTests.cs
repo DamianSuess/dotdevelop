@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ParameterHidesMemberIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestField ()
-		{
-			var input = @"
+  [TestFixture]
+  public class ParameterHidesMemberIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestField ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -43,13 +43,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 1);
-		}
+      Test<ParameterHidesMemberIssue> (input, 1);
+    }
 
         [Test]
-		public void TestDisable ()
-		{
-			var input = @"
+    public void TestDisable ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -58,13 +58,13 @@ class TestClass
 	{
 	}
 }";
-			TestWrongContext<ParameterHidesMemberIssue> (input);
-		}
+      TestWrongContext<ParameterHidesMemberIssue> (input);
+    }
 
-		[Test]
-		public void TestMethod ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethod ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod2 ()
@@ -73,13 +73,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 1);
-		}
+      Test<ParameterHidesMemberIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestConstructor ()
-		{
-			var input = @"
+    [Test]
+    public void TestConstructor ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -87,13 +87,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestStatic ()
-		{
-			var input = @"
+    [Test]
+    public void TestStatic ()
+    {
+      var input = @"
 class TestClass
 {
 	static int i;
@@ -101,13 +101,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestStaticNoIssue ()
-		{
-			var input = @"
+      Test<ParameterHidesMemberIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestStaticNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	static int i;
@@ -119,13 +119,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestAccessiblePrivate ()
-		{
-			var input = @"
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestAccessiblePrivate ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -134,13 +134,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestAccessiblePrivateDueToTypeNesting ()
-		{
-			var input = @"
+      Test<ParameterHidesMemberIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestAccessiblePrivateDueToTypeNesting ()
+    {
+      var input = @"
 class RootClass
 {
 	int i;
@@ -157,13 +157,13 @@ class RootClass
 		}
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 2);
-		}
-		
-		[Test]
-		public void TestInternalAccessibility ()
-		{
-			var input = @"
+      Test<ParameterHidesMemberIssue> (input, 2);
+    }
+    
+    [Test]
+    public void TestInternalAccessibility ()
+    {
+      var input = @"
 class BaseClass
 {
 	internal int i;
@@ -174,13 +174,13 @@ class TestClass : BaseClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestInaccessiblePrivate ()
-		{
-			var input = @"
+      Test<ParameterHidesMemberIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestInaccessiblePrivate ()
+    {
+      var input = @"
 class BaseClass
 {
 	private int i;
@@ -191,40 +191,40 @@ class TestClass : BaseClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestIgnorePublicMethods ()
-		{
-			var input = @"
+    [Test]
+    public void TestIgnorePublicMethods ()
+    {
+      var input = @"
 class TestClass
 {
 	private int i;
 
 	public void SetI (int i) { this.i = i; }
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
 
 
-		[Test]
-		public void TestIgnoreAbstractMethods ()
-		{
-			var input = @"
+    [Test]
+    public void TestIgnoreAbstractMethods ()
+    {
+      var input = @"
 abstract class TestClass
 {
 	private int i;
 
 	public abstract void Method (int i);
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestIgnoreOverridenMethods ()
-		{
-			var input = @"
+    [Test]
+    public void TestIgnoreOverridenMethods ()
+    {
+      var input = @"
 class TestClass
 {
 	private int i;
@@ -233,13 +233,13 @@ class TestClass
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestIgnoreInterfaceImplementations ()
-		{
-			var input = @"
+    [Test]
+    public void TestIgnoreInterfaceImplementations ()
+    {
+      var input = @"
 interface ITest {
 	void Method (int i);
 }
@@ -252,7 +252,7 @@ class TestClass : ITest
 	{
 	}
 }";
-			Test<ParameterHidesMemberIssue> (input, 0);
-		}
-	}
+      Test<ParameterHidesMemberIssue> (input, 0);
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // Unit tests for AvoidRedundancyInMethodNameRule
 //
 // Authors:
-//	Cedric Vivier <cedricv@neonux.com>
+//  Cedric Vivier <cedricv@neonux.com>
 //
 // Copyright (C) 2008 Cedric Vivier
 //
@@ -35,119 +35,119 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Naming {
 
-	class Package {
-	}
+  class Package {
+  }
 
-	class PostOffice {
-		public PostOffice () {}
-		public virtual void SendPackage (Package package) {}
-		public static bool IsPackageValid (Package package) { return true; }
-		public static void CheckPackageValid (Package package) { }
-		public static void SendPackageTo (Package package, string address) {}
-	}
+  class PostOffice {
+    public PostOffice () {}
+    public virtual void SendPackage (Package package) {}
+    public static bool IsPackageValid (Package package) { return true; }
+    public static void CheckPackageValid (Package package) { }
+    public static void SendPackageTo (Package package, string address) {}
+  }
 
-	class DerivedPostOffice : PostOffice {
-		public override void SendPackage (Package package) {}
-	}
+  class DerivedPostOffice : PostOffice {
+    public override void SendPackage (Package package) {}
+  }
 
-	[TestFixture]
-	public class AvoidRedundancyInMethodNameTest : MethodRuleTestFixture<AvoidRedundancyInMethodNameRule> {
+  [TestFixture]
+  public class AvoidRedundancyInMethodNameTest : MethodRuleTestFixture<AvoidRedundancyInMethodNameRule> {
 
-		private void NoParam ()
-		{
-		}
+    private void NoParam ()
+    {
+    }
 
-		private bool Property
-		{
-			get { return true; }
-		}
+    private bool Property
+    {
+      get { return true; }
+    }
 
-		private void ByRefParamPackage (ref Package package)
-		{
-		}
+    private void ByRefParamPackage (ref Package package)
+    {
+    }
 
-		private void OutParamPackage (out Package package)
-		{
-			package = null;
-		}
+    private void OutParamPackage (out Package package)
+    {
+      package = null;
+    }
 
-		private void Shorter (Package package)
-		{
-		}
+    private void Shorter (Package package)
+    {
+    }
 
-		private void ParseString (string text)
-		{
-		}
+    private void ParseString (string text)
+    {
+    }
 
-		private Package GetRealPackage (Package package)
-		{
-			return null;
-		}
+    private Package GetRealPackage (Package package)
+    {
+      return null;
+    }
 
-		private void SetPackage (Package package)
-		{
-		}
+    private void SetPackage (Package package)
+    {
+    }
 
-		private void PackageSomething (Package package, string something)
-		{
-		}
+    private void PackageSomething (Package package, string something)
+    {
+    }
 
-		private void Send (Package package)
-		{
-		}
+    private void Send (Package package)
+    {
+    }
 
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("NoParam");
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("get_Property");
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("ByRefParamPackage");
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("OutParamPackage");
-			AssertRuleDoesNotApply<PostOffice> (".ctor");//constructor
-			AssertRuleDoesNotApply<DerivedPostOffice> ("SendPackage");//override
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("Shorter");//...than parameter type name
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("SetPackage");//too vague
-			AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("Send");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("NoParam");
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("get_Property");
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("ByRefParamPackage");
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("OutParamPackage");
+      AssertRuleDoesNotApply<PostOffice> (".ctor");//constructor
+      AssertRuleDoesNotApply<DerivedPostOffice> ("SendPackage");//override
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("Shorter");//...than parameter type name
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("SetPackage");//too vague
+      AssertRuleDoesNotApply<AvoidRedundancyInMethodNameTest> ("Send");
+    }
 
-		[Test]
-		public void Failure1 ()
-		{
-			AssertRuleFailure<PostOffice> ("SendPackage", 1);
-			Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Send'"), "SendPackage");
-		}
+    [Test]
+    public void Failure1 ()
+    {
+      AssertRuleFailure<PostOffice> ("SendPackage", 1);
+      Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Send'"), "SendPackage");
+    }
 
-		[Test]
-		public void Failure2 ()
-		{
-			AssertRuleFailure<PostOffice> ("IsPackageValid", 1);
-			Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Test.Rules.Naming.Package' as property 'IsValid'"), "IsPackageValid");
-		}
+    [Test]
+    public void Failure2 ()
+    {
+      AssertRuleFailure<PostOffice> ("IsPackageValid", 1);
+      Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Test.Rules.Naming.Package' as property 'IsValid'"), "IsPackageValid");
+    }
 
-		[Test]
-		public void Failure3 ()
-		{
-			AssertRuleFailure<PostOffice> ("CheckPackageValid", 1);
-			Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Test.Rules.Naming.Package' as method 'CheckValid'"), "CheckPackageValid");
-		}
+    [Test]
+    public void Failure3 ()
+    {
+      AssertRuleFailure<PostOffice> ("CheckPackageValid", 1);
+      Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Test.Rules.Naming.Package' as method 'CheckValid'"), "CheckPackageValid");
+    }
 
-		[Test]
-		public void Failure4 ()
-		{
-			AssertRuleFailure<PostOffice> ("SendPackageTo", 1);
-			Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Test.Rules.Naming.Package' as method 'SendTo'"), "SendPackageTo");
-		}
+    [Test]
+    public void Failure4 ()
+    {
+      AssertRuleFailure<PostOffice> ("SendPackageTo", 1);
+      Assert.IsTrue (-1 != Runner.Defects [0].Text.IndexOf ("'Test.Rules.Naming.Package' as method 'SendTo'"), "SendPackageTo");
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<AvoidRedundancyInMethodNameTest> ("GetRealPackage");//return type is also parameter type
-			AssertRuleSuccess<AvoidRedundancyInMethodNameTest> ("PackageSomething");//starts with parameter type name, most likely on purpose/action naming
-			AssertRuleSuccess<AvoidRedundancyInMethodNameTest> ("ParseString");//third-party type
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<AvoidRedundancyInMethodNameTest> ("GetRealPackage");//return type is also parameter type
+      AssertRuleSuccess<AvoidRedundancyInMethodNameTest> ("PackageSomething");//starts with parameter type name, most likely on purpose/action naming
+      AssertRuleSuccess<AvoidRedundancyInMethodNameTest> ("ParseString");//third-party type
+    }
 
-	}
+  }
 
 }
 

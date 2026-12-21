@@ -27,40 +27,40 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class PropertyOperation : Operation, IFilterOperation
-	{
-		internal string PropertyName;
-		object DesiredValue;
+  public class PropertyOperation : Operation, IFilterOperation
+  {
+    internal string PropertyName;
+    object DesiredValue;
 
-		public PropertyOperation (string propertyName, object desiredValue)
-		{
-			PropertyName = propertyName;
-			DesiredValue = desiredValue;
-		}
+    public PropertyOperation (string propertyName, object desiredValue)
+    {
+      PropertyName = propertyName;
+      DesiredValue = desiredValue;
+    }
 
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				AppResult newResult = result.Property (PropertyName, DesiredValue);
-				if (newResult != null) {
-					newResultSet.Add (newResult);
-				}
-			}
+      foreach (var result in resultSet) {
+        AppResult newResult = result.Property (PropertyName, DesiredValue);
+        if (newResult != null) {
+          newResultSet.Add (newResult);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public AppResult Filter (AppResult result)
-		{
-			return result.Property (PropertyName, DesiredValue);
-		}
+    public AppResult Filter (AppResult result)
+    {
+      return result.Property (PropertyName, DesiredValue);
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("Property ({0}, {1})", PropertyName, DesiredValue);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("Property ({0}, {1})", PropertyName, DesiredValue);
+    }
+  }
 }
 

@@ -30,49 +30,49 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	class RadioButtonCellViewBackend : CellViewBackend
-	{
-		public override void OnInitialize(CellView cellView, FrameworkElementFactory factory)
-		{
-			factory.AddHandler (UngroupedRadioButton.ToggleEvent, new RoutedEventHandler (HandleToggled));
-			base.OnInitialize(cellView, factory);
-		}
+  class RadioButtonCellViewBackend : CellViewBackend
+  {
+    public override void OnInitialize(CellView cellView, FrameworkElementFactory factory)
+    {
+      factory.AddHandler (UngroupedRadioButton.ToggleEvent, new RoutedEventHandler (HandleToggled));
+      base.OnInitialize(cellView, factory);
+    }
 
-		void HandleToggled(object sender, RoutedEventArgs e)
-		{
-			var view = (IRadioButtonCellViewFrontend)CellView;
-			Load(sender as FrameworkElement);
-			SetCurrentEventRow();
-			e.Handled = view.RaiseToggled();
-		}
-	}
+    void HandleToggled(object sender, RoutedEventArgs e)
+    {
+      var view = (IRadioButtonCellViewFrontend)CellView;
+      Load(sender as FrameworkElement);
+      SetCurrentEventRow();
+      e.Handled = view.RaiseToggled();
+    }
+  }
 
-	class UngroupedRadioButton : SWC.RadioButton
-	{
-		public UngroupedRadioButton()
-		{
-			GroupName = Guid.NewGuid().ToString();
-		}
+  class UngroupedRadioButton : SWC.RadioButton
+  {
+    public UngroupedRadioButton()
+    {
+      GroupName = Guid.NewGuid().ToString();
+    }
 
-		public static readonly RoutedEvent ToggleEvent = EventManager.RegisterRoutedEvent("Toggle", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(UngroupedRadioButton));
+    public static readonly RoutedEvent ToggleEvent = EventManager.RegisterRoutedEvent("Toggle", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(UngroupedRadioButton));
 
-		public event RoutedEventHandler Toggle
-		{
-			add { AddHandler(ToggleEvent, value); }
-			remove { RemoveHandler(ToggleEvent, value); }
-		}
+    public event RoutedEventHandler Toggle
+    {
+      add { AddHandler(ToggleEvent, value); }
+      remove { RemoveHandler(ToggleEvent, value); }
+    }
 
-		protected virtual void OnToggle(RoutedEventArgs e)
-		{
-			RaiseEvent(e);
-		}
+    protected virtual void OnToggle(RoutedEventArgs e)
+    {
+      RaiseEvent(e);
+    }
 
-		protected override void OnToggle()
-		{
-			var args = new RoutedEventArgs(ToggleEvent);
-			OnToggle(args);
-			if (!args.Handled)
-				base.OnToggle();
-		}
-	}
+    protected override void OnToggle()
+    {
+      var args = new RoutedEventArgs(ToggleEvent);
+      OnToggle(args);
+      if (!args.Handled)
+        base.OnToggle();
+    }
+  }
 }

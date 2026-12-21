@@ -35,58 +35,58 @@ using System.Runtime.InteropServices;
 
 namespace Xwt.WPFBackend
 {
-	public class SelectColorDialogBackend
-		: Backend, ISelectColorDialogBackend
-	{
-		private ColorDialogWithTitle dialog;
+  public class SelectColorDialogBackend
+    : Backend, ISelectColorDialogBackend
+  {
+    private ColorDialogWithTitle dialog;
 
-		public SelectColorDialogBackend()
-		{
-			dialog = new ColorDialogWithTitle();
-		}
+    public SelectColorDialogBackend()
+    {
+      dialog = new ColorDialogWithTitle();
+    }
 
-		public bool Run(IWindowFrameBackend parent, string title, bool supportsAlpha)
-		{
-			//TODO: Support alpha + create custom WPF solution?
-			dialog.Title = title;
-			if (parent != null)
-				return (this.dialog.ShowDialog(new XwtWin32Window(parent)) == DialogResult.OK);
-			else
-				return (this.dialog.ShowDialog() == DialogResult.OK);
-		}
+    public bool Run(IWindowFrameBackend parent, string title, bool supportsAlpha)
+    {
+      //TODO: Support alpha + create custom WPF solution?
+      dialog.Title = title;
+      if (parent != null)
+        return (this.dialog.ShowDialog(new XwtWin32Window(parent)) == DialogResult.OK);
+      else
+        return (this.dialog.ShowDialog() == DialogResult.OK);
+    }
 
-		public void Dispose()
-		{
-			this.dialog.Dispose();
-		}
+    public void Dispose()
+    {
+      this.dialog.Dispose();
+    }
 
-		public Color Color
-		{
-			get
-			{
-				return Color.FromBytes(this.dialog.Color.R, this.dialog.Color.G, this.dialog.Color.B, this.dialog.Color.A);
-			}
-			set
-			{
-				this.dialog.Color = System.Drawing.Color.FromArgb((byte)(value.Alpha * 255), (byte)(value.Red * 255), (byte)(value.Green * 255), (byte)(value.Blue * 255));
-			}
-		}
+    public Color Color
+    {
+      get
+      {
+        return Color.FromBytes(this.dialog.Color.R, this.dialog.Color.G, this.dialog.Color.B, this.dialog.Color.A);
+      }
+      set
+      {
+        this.dialog.Color = System.Drawing.Color.FromArgb((byte)(value.Alpha * 255), (byte)(value.Red * 255), (byte)(value.Green * 255), (byte)(value.Blue * 255));
+      }
+    }
 
 
-		private class ColorDialogWithTitle : ColorDialog
-		{
-			public string Title { get; set; }
-			[DllImport("user32.dll")]
-			private static extern bool SetWindowText(IntPtr hWnd, string title);
-			protected override IntPtr HookProc(IntPtr hWnd, int msg, IntPtr wparam, IntPtr lparam)
-			{
-				IntPtr hookProc = base.HookProc(hWnd, msg, wparam, lparam);
-				if (msg == 0x0110 && Title != null)//WM_INITDIALOG
-				{
-					SetWindowText(hWnd, Title);
-				}
-				return hookProc;
-			}
-		}
-	}
+    private class ColorDialogWithTitle : ColorDialog
+    {
+      public string Title { get; set; }
+      [DllImport("user32.dll")]
+      private static extern bool SetWindowText(IntPtr hWnd, string title);
+      protected override IntPtr HookProc(IntPtr hWnd, int msg, IntPtr wparam, IntPtr lparam)
+      {
+        IntPtr hookProc = base.HookProc(hWnd, msg, wparam, lparam);
+        if (msg == 0x0110 && Title != null)//WM_INITDIALOG
+        {
+          SetWindowText(hWnd, Title);
+        }
+        return hookProc;
+      }
+    }
+  }
 }

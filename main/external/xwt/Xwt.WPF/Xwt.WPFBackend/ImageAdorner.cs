@@ -31,67 +31,67 @@ using System.Windows.Media;
 
 namespace Xwt.WPFBackend
 {
-	public class ImageAdorner
-		: Adorner
-	{
-		public ImageAdorner (UIElement owner, object image)
-			: base (owner)
-		{
-			var source = DataConverter.AsImageSource (image);
-			this.child = new Image {
-			    Source = source,
-				Width = source.Width,
-				Height = source.Height
-			};
-		}
+  public class ImageAdorner
+    : Adorner
+  {
+    public ImageAdorner (UIElement owner, object image)
+      : base (owner)
+    {
+      var source = DataConverter.AsImageSource (image);
+      this.child = new Image {
+          Source = source,
+        Width = source.Width,
+        Height = source.Height
+      };
+    }
 
-		public System.Windows.Point Offset
-		{
-			set
-			{
-				this.offset = value;
-				UpdatePosition ();
-			}
-		}
+    public System.Windows.Point Offset
+    {
+      set
+      {
+        this.offset = value;
+        UpdatePosition ();
+      }
+    }
 
-		public override GeneralTransform GetDesiredTransform (GeneralTransform transform)
-		{
-			GeneralTransformGroup result = new GeneralTransformGroup();
-			result.Children.Add (transform);
-			result.Children.Add (new TranslateTransform (this.offset.X, this.offset.Y));
-			return result;
-		}
+    public override GeneralTransform GetDesiredTransform (GeneralTransform transform)
+    {
+      GeneralTransformGroup result = new GeneralTransformGroup();
+      result.Children.Add (transform);
+      result.Children.Add (new TranslateTransform (this.offset.X, this.offset.Y));
+      return result;
+    }
 
-		private System.Windows.Point offset;
-		private readonly UIElement child;
+    private System.Windows.Point offset;
+    private readonly UIElement child;
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-		    this.child.Measure (constraint);
-		    return this.child.DesiredSize;
-		}
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+        this.child.Measure (constraint);
+        return this.child.DesiredSize;
+    }
 
-		protected override System.Windows.Size ArrangeOverride (System.Windows.Size finalSize)
-		{
-		    this.child.Arrange (new Rect (this.child.DesiredSize));
-		    return finalSize;
-		}
+    protected override System.Windows.Size ArrangeOverride (System.Windows.Size finalSize)
+    {
+        this.child.Arrange (new Rect (this.child.DesiredSize));
+        return finalSize;
+    }
 
-		protected override Visual GetVisualChild (int index)
-		{
-			return this.child;
-		}
+    protected override Visual GetVisualChild (int index)
+    {
+      return this.child;
+    }
 
-		protected override int VisualChildrenCount
-		{
-			get { return 1; }
-		}
+    protected override int VisualChildrenCount
+    {
+      get { return 1; }
+    }
 
-		protected void UpdatePosition()
-		{
-			AdornerLayer layer = (AdornerLayer) Parent;
-			if (layer != null)
-				layer.Update (AdornedElement);
-		}
-	}
+    protected void UpdatePosition()
+    {
+      AdornerLayer layer = (AdornerLayer) Parent;
+      if (layer != null)
+        layer.Update (AdornedElement);
+    }
+  }
 }

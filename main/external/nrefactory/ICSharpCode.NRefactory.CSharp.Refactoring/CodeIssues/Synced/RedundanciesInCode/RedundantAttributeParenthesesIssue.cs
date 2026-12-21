@@ -29,35 +29,35 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Parentheses are redundant if attribute has no arguments",
-		Description = "Parentheses are redundant if attribute has no arguments.",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantAttributeParentheses")]
-	public class RedundantAttributeParenthesesIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Parentheses are redundant if attribute has no arguments",
+    Description = "Parentheses are redundant if attribute has no arguments.",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantAttributeParentheses")]
+  public class RedundantAttributeParenthesesIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantAttributeParenthesesIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantAttributeParenthesesIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitAttribute(Attribute attribute)
-			{
-				base.VisitAttribute(attribute);
+      public override void VisitAttribute(Attribute attribute)
+      {
+        base.VisitAttribute(attribute);
 
-				if (attribute.Arguments.Count > 0 || !attribute.HasArgumentList)
-					return;
+        if (attribute.Arguments.Count > 0 || !attribute.HasArgumentList)
+          return;
 
-				AddIssue(new CodeIssue(attribute.LParToken.StartLocation, attribute.RParToken.EndLocation, ctx.TranslateString("Parentheses are redundant if attribute has no arguments"), ctx.TranslateString("Remove '()'"), script =>
-					script.Replace(attribute, new Attribute { Type = attribute.Type.Clone() })) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        AddIssue(new CodeIssue(attribute.LParToken.StartLocation, attribute.RParToken.EndLocation, ctx.TranslateString("Parentheses are redundant if attribute has no arguments"), ctx.TranslateString("Remove '()'"), script =>
+          script.Replace(attribute, new Attribute { Type = attribute.Type.Clone() })) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

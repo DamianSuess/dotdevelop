@@ -2,7 +2,7 @@
 // Test.Rules.NUnit.TestMethodsMustBePublicTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -37,49 +37,49 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.NUnit {
 
-	[TestFixture]
-	public class TestMethodsMustBePublicTest : MethodRuleTestFixture<TestMethodsMustBePublicRule> {
-		// [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
-		private void PrivateTestMethod ()
-		{
-		}
+  [TestFixture]
+  public class TestMethodsMustBePublicTest : MethodRuleTestFixture<TestMethodsMustBePublicRule> {
+    // [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
+    private void PrivateTestMethod ()
+    {
+    }
 
-		// [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
-		internal void InternalTestMethod ()
-		{
-		}
+    // [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
+    internal void InternalTestMethod ()
+    {
+    }
 
-		// [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
-		protected void ProtectedTestMethod ()
-		{
-		}
+    // [Test] -- added later using Cecil to avoid NUnit treating this as a unit test
+    protected void ProtectedTestMethod ()
+    {
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<TestMethodsMustBePublicTest> ("Good");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<TestMethodsMustBePublicTest> ("Good");
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			MethodDefinition m = DefinitionLoader.GetMethodDefinition<TestMethodsMustBePublicTest> ("PrivateTestMethod");
-			m.AddTestAttribute ();
-			AssertRuleFailure (m);
+    [Test]
+    public void Bad ()
+    {
+      MethodDefinition m = DefinitionLoader.GetMethodDefinition<TestMethodsMustBePublicTest> ("PrivateTestMethod");
+      m.AddTestAttribute ();
+      AssertRuleFailure (m);
 
-			m = DefinitionLoader.GetMethodDefinition<TestMethodsMustBePublicTest> ("InternalTestMethod");
-			m.AddTestAttribute ();
-			AssertRuleFailure (m);
+      m = DefinitionLoader.GetMethodDefinition<TestMethodsMustBePublicTest> ("InternalTestMethod");
+      m.AddTestAttribute ();
+      AssertRuleFailure (m);
 
-			m = DefinitionLoader.GetMethodDefinition<TestMethodsMustBePublicTest> ("ProtectedTestMethod");
-			m.AddTestAttribute ();
-			AssertRuleFailure (m);
-		}
-	}
+      m = DefinitionLoader.GetMethodDefinition<TestMethodsMustBePublicTest> ("ProtectedTestMethod");
+      m.AddTestAttribute ();
+      AssertRuleFailure (m);
+    }
+  }
 }

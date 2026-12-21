@@ -31,52 +31,52 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
+  [TestFixture]
     public class ReplaceWithSingleCallToAnyIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestWhereAnyCase1 ()
-		{
-			var input = @"using System.Linq;
+  {
+    [Test]
+    public void TestWhereAnyCase1 ()
+    {
+      var input = @"using System.Linq;
 public class CSharpDemo {
 	public void Bla () {
 		int[] arr;
 		var bla = arr.Where (x => x < 4).Any ();
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithSingleCallToAnyIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"using System.Linq;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithSingleCallToAnyIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"using System.Linq;
 public class CSharpDemo {
 	public void Bla () {
 		int[] arr;
 		var bla = arr.Any (x => x < 4);
 	}
 }");
-		}
-		
-		[Test]
-		public void TestWhereAnyWrongWhere1 ()
-		{
-			var input = @"using System.Linq;
+    }
+    
+    [Test]
+    public void TestWhereAnyWrongWhere1 ()
+    {
+      var input = @"using System.Linq;
 public class CSharpDemo {
 	public void Bla () {
 		int[] arr;
 		var bla = arr.Where ((x, i) => x + i < 4).Any ();
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithSingleCallToAnyIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void TestWhereAnyWrongWhere2 ()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithSingleCallToAnyIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void TestWhereAnyWrongWhere2 ()
+    {
+      var input = @"using System;
 using System.Linq;
 public class X
 {
@@ -87,11 +87,11 @@ public class X
 		var bla = ex.Where (x => x + 1).Any ();
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ReplaceWithSingleCallToAnyIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ReplaceWithSingleCallToAnyIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
         [Test]
         public void TestDisable()
@@ -109,5 +109,5 @@ public class CSharpDemo {
             var issues = GetIssues(new ReplaceWithSingleCallToAnyIssue(), input, out context);
             Assert.AreEqual(0, issues.Count);
         }
-	}
+  }
 }

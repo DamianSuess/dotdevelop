@@ -2,9 +2,9 @@
 // Gendarme.Framework.SolutionAttribute class
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2008 Néstor Salceda
+//   (C) 2008 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -29,17 +29,17 @@
 using System;
 
 namespace Gendarme.Framework {
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
-	public sealed class SolutionAttribute : Attribute {
-		
-		public SolutionAttribute (string solution) 
-		{
-			Solution = solution;
-		}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
+  public sealed class SolutionAttribute : Attribute {
+    
+    public SolutionAttribute (string solution) 
+    {
+      Solution = solution;
+    }
 
-		public string Solution {
-			get;
-			private set;
-		}
-	}
+    public string Solution {
+      get;
+      private set;
+    }
+  }
 }

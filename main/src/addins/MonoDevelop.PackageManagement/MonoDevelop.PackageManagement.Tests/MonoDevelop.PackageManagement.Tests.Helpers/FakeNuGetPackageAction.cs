@@ -30,52 +30,52 @@ using NuGet.PackageManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeNuGetPackageAction : INuGetPackageAction, INuGetProjectActionsProvider
-	{
-		public FakeNuGetPackageAction ()
-		{
-			PackageId = "Test";
-		}
+  class FakeNuGetPackageAction : INuGetPackageAction, INuGetProjectActionsProvider
+  {
+    public FakeNuGetPackageAction ()
+    {
+      PackageId = "Test";
+    }
 
-		public string PackageId { get; set; }
+    public string PackageId { get; set; }
 
-		public PackageActionType ActionType { get; set; }
+    public PackageActionType ActionType { get; set; }
 
-		public void Execute ()
-		{
-		}
+    public void Execute ()
+    {
+    }
 
-		public void Execute (CancellationToken cancellationToken)
-		{
-		}
+    public void Execute (CancellationToken cancellationToken)
+    {
+    }
 
-		public List<NuGetProjectAction> ProjectActions = new List<NuGetProjectAction> ();
+    public List<NuGetProjectAction> ProjectActions = new List<NuGetProjectAction> ();
 
-		public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
-		{
-			return ProjectActions;
-		}
+    public IEnumerable<NuGetProjectAction> GetNuGetProjectActions ()
+    {
+      return ProjectActions;
+    }
 
-		public bool HasPackageScriptsToRun ()
-		{
-			return false;
-		}
+    public bool HasPackageScriptsToRun ()
+    {
+      return false;
+    }
 
-		public void AddNuGetProjectInstallAction (string packageId, string packageVersion)
-		{
-			AddNuGetProjectAction (packageId, packageVersion, NuGetProjectActionType.Install);
-		}
+    public void AddNuGetProjectInstallAction (string packageId, string packageVersion)
+    {
+      AddNuGetProjectAction (packageId, packageVersion, NuGetProjectActionType.Install);
+    }
 
-		public void AddNuGetProjectUninstallAction (string packageId, string packageVersion)
-		{
-			AddNuGetProjectAction (packageId, packageVersion, NuGetProjectActionType.Uninstall);
-		}
+    public void AddNuGetProjectUninstallAction (string packageId, string packageVersion)
+    {
+      AddNuGetProjectAction (packageId, packageVersion, NuGetProjectActionType.Uninstall);
+    }
 
-		void AddNuGetProjectAction (string packageId, string packageVersion, NuGetProjectActionType actionType)
-		{
-			var projectAction = new FakeNuGetProjectAction (packageId, packageVersion, actionType);
-			ProjectActions.Add (projectAction);
-		}
-	}
+    void AddNuGetProjectAction (string packageId, string packageVersion, NuGetProjectActionType actionType)
+    {
+      var projectAction = new FakeNuGetProjectAction (packageId, packageVersion, actionType);
+      ProjectActions.Add (projectAction);
+    }
+  }
 }
 

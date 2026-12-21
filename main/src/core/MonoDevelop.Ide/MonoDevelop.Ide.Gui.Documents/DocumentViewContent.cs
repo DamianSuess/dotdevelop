@@ -32,149 +32,149 @@ using MonoDevelop.Ide.Gui.Content;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// A document view that shows the content in a control
-	/// </summary>
-	public sealed class DocumentViewContent : DocumentView
-	{
-		private Func<CancellationToken,Task<Control>> asyncContentLoader;
-		private Func<Control> contentLoader;
-		IShellDocumentViewContent shellContentView;
-		DocumentToolbar toolbarTop;
-		DocumentToolbar toolbarBottom;
-		IPathedDocument pathDoc;
-		Control control;
+  /// <summary>
+  /// A document view that shows the content in a control
+  /// </summary>
+  public sealed class DocumentViewContent : DocumentView
+  {
+    private Func<CancellationToken,Task<Control>> asyncContentLoader;
+    private Func<Control> contentLoader;
+    IShellDocumentViewContent shellContentView;
+    DocumentToolbar toolbarTop;
+    DocumentToolbar toolbarBottom;
+    IPathedDocument pathDoc;
+    Control control;
 
-		public DocumentViewContent (Func<CancellationToken,Task<Control>> contentLoader)
-		{
-			this.asyncContentLoader = contentLoader;
-			ActiveViewInHierarchy = this;
-		}
+    public DocumentViewContent (Func<CancellationToken,Task<Control>> contentLoader)
+    {
+      this.asyncContentLoader = contentLoader;
+      ActiveViewInHierarchy = this;
+    }
 
-		public DocumentViewContent (Func<Control> contentLoader)
-		{
-			ContentLoader = contentLoader;
-			ActiveViewInHierarchy = this;
-		}
+    public DocumentViewContent (Func<Control> contentLoader)
+    {
+      ContentLoader = contentLoader;
+      ActiveViewInHierarchy = this;
+    }
 
-		internal override IShellDocumentViewItem OnCreateShellView (IWorkbenchWindow window)
-		{
-			shellContentView = window.CreateViewContent ();
-			shellContentView.SetContentLoader (LoadControl);
-			if (pathDoc != null) {
-				shellContentView.ShowPathBar (pathDoc);
-				pathDoc = null;
-			}
-			shellContentView.ContentInserted += ShellContentView_ContentInserted;
-			return shellContentView;
-		}
+    internal override IShellDocumentViewItem OnCreateShellView (IWorkbenchWindow window)
+    {
+      shellContentView = window.CreateViewContent ();
+      shellContentView.SetContentLoader (LoadControl);
+      if (pathDoc != null) {
+        shellContentView.ShowPathBar (pathDoc);
+        pathDoc = null;
+      }
+      shellContentView.ContentInserted += ShellContentView_ContentInserted;
+      return shellContentView;
+    }
 
-		internal override void DetachFromView ()
-		{
-			shellContentView.ContentInserted -= ShellContentView_ContentInserted;
-			base.DetachFromView ();
-		}
+    internal override void DetachFromView ()
+    {
+      shellContentView.ContentInserted -= ShellContentView_ContentInserted;
+      base.DetachFromView ();
+    }
 
-		/// <summary>
-		/// Async callback to be invoked to retrieve the control that the view will display
-		/// </summary>
-		public Func<CancellationToken,Task<Control>> AsyncContentLoader {
-			get => asyncContentLoader;
-			set {
-				if (asyncContentLoader != value) {
-					asyncContentLoader = value;
-					if (shellContentView != null) {
-						var oldControl = control;
-						control = null;
-						shellContentView.SetContentLoader (LoadControl);
-						if (oldControl != null) {
-							if (control == null)
-								shellContentView.ReloadContent (); // Make sure the shell view uses the new control
-							oldControl.Dispose ();
-						}
-					}
-				}
-			}
-		}
+    /// <summary>
+    /// Async callback to be invoked to retrieve the control that the view will display
+    /// </summary>
+    public Func<CancellationToken,Task<Control>> AsyncContentLoader {
+      get => asyncContentLoader;
+      set {
+        if (asyncContentLoader != value) {
+          asyncContentLoader = value;
+          if (shellContentView != null) {
+            var oldControl = control;
+            control = null;
+            shellContentView.SetContentLoader (LoadControl);
+            if (oldControl != null) {
+              if (control == null)
+                shellContentView.ReloadContent (); // Make sure the shell view uses the new control
+              oldControl.Dispose ();
+            }
+          }
+        }
+      }
+    }
 
-		/// <summary>
-		/// Callback to be invoked to retrieve the control that the view will display
-		/// </summary>
-		public Func<Control> ContentLoader {
-			get => contentLoader;
-			set {
-				if (contentLoader != value) {
-					contentLoader = value;
-					AsyncContentLoader = delegate (CancellationToken ct) {
-						return Task.FromResult<Control> (contentLoader ());
-					};
-				}
-			}
-		}
+    /// <summary>
+    /// Callback to be invoked to retrieve the control that the view will display
+    /// </summary>
+    public Func<Control> ContentLoader {
+      get => contentLoader;
+      set {
+        if (contentLoader != value) {
+          contentLoader = value;
+          AsyncContentLoader = delegate (CancellationToken ct) {
+            return Task.FromResult<Control> (contentLoader ());
+          };
+        }
+      }
+    }
 
-		async Task<Control> LoadControl (CancellationToken cancellationToken)
-		{
-			// The document view is going to be created. Make sure the controller is loaded
-			await LoadController ();
+    async Task<Control> LoadControl (CancellationToken cancellationToken)
+    {
+      // The document view is going to be created. Make sure the controller is loaded
+      await LoadController ();
 
-			return control = await asyncContentLoader (cancellationToken);
-		}
+      return control = await asyncContentLoader (cancellationToken);
+    }
 
-		public DocumentToolbar GetToolbar (DocumentToolbarKind kind = DocumentToolbarKind.Top)
-		{
-			if (shellContentView == null)
-				throw new InvalidOperationException ("Toolbar can't be requested before the view content is created");
+    public DocumentToolbar GetToolbar (DocumentToolbarKind kind = DocumentToolbarKind.Top)
+    {
+      if (shellContentView == null)
+        throw new InvalidOperationException ("Toolbar can't be requested before the view content is created");
 
-			if (kind == DocumentToolbarKind.Top) {
-				if (toolbarTop == null)
-					toolbarTop = new DocumentToolbar (shellContentView.GetToolbar (DocumentToolbarKind.Top));
-				return toolbarTop;
-			}
-			if (kind == DocumentToolbarKind.Bottom) {
-				if (toolbarBottom == null)
-					toolbarBottom = new DocumentToolbar (shellContentView.GetToolbar (DocumentToolbarKind.Bottom));
-				return toolbarBottom;
-			}
-			throw new NotSupportedException ();
-		}
+      if (kind == DocumentToolbarKind.Top) {
+        if (toolbarTop == null)
+          toolbarTop = new DocumentToolbar (shellContentView.GetToolbar (DocumentToolbarKind.Top));
+        return toolbarTop;
+      }
+      if (kind == DocumentToolbarKind.Bottom) {
+        if (toolbarBottom == null)
+          toolbarBottom = new DocumentToolbar (shellContentView.GetToolbar (DocumentToolbarKind.Bottom));
+        return toolbarBottom;
+      }
+      throw new NotSupportedException ();
+    }
 
-		public void ShowPathBar (IPathedDocument pathDoc)
-		{
-			if (shellContentView == null)
-				this.pathDoc = pathDoc;
-			else {
-				shellContentView.ShowPathBar (pathDoc);
-				this.pathDoc = null;
-			}
-		}
+    public void ShowPathBar (IPathedDocument pathDoc)
+    {
+      if (shellContentView == null)
+        this.pathDoc = pathDoc;
+      else {
+        shellContentView.ShowPathBar (pathDoc);
+        this.pathDoc = null;
+      }
+    }
 
-		public void HidePathBar ()
-		{
-			if (shellContentView == null)
-				this.pathDoc = null;
-			else
-				shellContentView.HidePathBar ();
-		}
+    public void HidePathBar ()
+    {
+      if (shellContentView == null)
+        this.pathDoc = null;
+      else
+        shellContentView.HidePathBar ();
+    }
 
-		protected override void OnDispose ()
-		{
-			base.OnDispose ();
-			if (control != null) {
-				control.Dispose ();
-				control = null;
-			}
-		}
+    protected override void OnDispose ()
+    {
+      base.OnDispose ();
+      if (control != null) {
+        control.Dispose ();
+        control = null;
+      }
+    }
 
-		internal override void OnActivated ()
-		{
-			base.OnActivated ();
-			if (Parent != null)
-				Parent.ActiveViewInHierarchy = this;
-		}
+    internal override void OnActivated ()
+    {
+      base.OnActivated ();
+      if (Parent != null)
+        Parent.ActiveViewInHierarchy = this;
+    }
 
-		void ShellContentView_ContentInserted (object sender, EventArgs e)
-		{
-			OnContentInserted ();
-		}
-	}
+    void ShellContentView_ContentInserted (object sender, EventArgs e)
+    {
+      OnContentInserted ();
+    }
+  }
 }

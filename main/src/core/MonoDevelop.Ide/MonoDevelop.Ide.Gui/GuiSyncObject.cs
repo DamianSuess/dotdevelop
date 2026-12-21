@@ -29,8 +29,8 @@ using System;
 
 namespace MonoDevelop.Ide.Gui
 {
-	[SyncContext (typeof(GuiSyncContext))]
-	public class GuiSyncObject: SyncObject
-	{
-	}
+  [SyncContext (typeof(GuiSyncContext))]
+  public class GuiSyncObject: SyncObject
+  {
+  }
 }

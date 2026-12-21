@@ -31,15 +31,15 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects
 {
-	public class ExportProjectTypeAttribute: ExportSolutionItemTypeAttribute
-	{
-		protected ExportProjectTypeAttribute ()
-		{
-		}
+  public class ExportProjectTypeAttribute: ExportSolutionItemTypeAttribute
+  {
+    protected ExportProjectTypeAttribute ()
+    {
+    }
 
-		public ExportProjectTypeAttribute ([NodeAttribute ("guid")] string guid): base (guid)
-		{
-		}
-	}
+    public ExportProjectTypeAttribute ([NodeAttribute ("guid")] string guid): base (guid)
+    {
+    }
+  }
 }
 

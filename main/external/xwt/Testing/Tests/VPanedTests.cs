@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class VPanedTests: PanedTests
-	{
-		public override Paned CreatePaned ()
-		{
-			return new VPaned ();
-		}
-	}
+  public class VPanedTests: PanedTests
+  {
+    public override Paned CreatePaned ()
+    {
+      return new VPaned ();
+    }
+  }
 }
 

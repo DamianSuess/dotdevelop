@@ -30,13 +30,13 @@ using AppKit;
 
 namespace Xwt.Mac
 {
-	interface ICellSource
-	{
-		object GetValue (object pos, int nField);
-		void SetValue (object pos, int nField, object value);
-		void SetCurrentEventRow (object pos);
-		void InvalidateRowHeight (object pos);
-		List<NSTableColumn> Columns { get; }
-		NSTableView TableView { get; }
-	}
+  interface ICellSource
+  {
+    object GetValue (object pos, int nField);
+    void SetValue (object pos, int nField, object value);
+    void SetCurrentEventRow (object pos);
+    void InvalidateRowHeight (object pos);
+    List<NSTableColumn> Columns { get; }
+    NSTableView TableView { get; }
+  }
 }

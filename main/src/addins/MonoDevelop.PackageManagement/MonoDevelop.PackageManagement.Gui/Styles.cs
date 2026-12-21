@@ -28,60 +28,60 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class Styles
-	{
-		public static Xwt.Drawing.Color LineBorderColor { get; internal set; }
-		public static Xwt.Drawing.Color BackgroundColor { get; internal set; }
-		public static Xwt.Drawing.Color PackageInfoBackgroundColor { get; internal set; }
-		public static Xwt.Drawing.Color CellBackgroundColor { get; internal set; }
-		public static Xwt.Drawing.Color CellSelectionColor { get; internal set; }
-		public static Xwt.Drawing.Color CellStrongSelectionColor { get; internal set; }
-		public static Xwt.Drawing.Color CellTextColor { get; internal set; }
-		public static Xwt.Drawing.Color CellTextSelectionColor { get; internal set; }
-		public static Xwt.Drawing.Color PackageSourceUrlTextColor { get; internal set; }
-		public static Xwt.Drawing.Color PackageSourceUrlSelectedTextColor { get; internal set; }
-		public static Xwt.Drawing.Color PackageSourceErrorTextColor { get; internal set; }
-		public static Xwt.Drawing.Color PackageSourceErrorSelectedTextColor { get; internal set; }
-		public static Xwt.Drawing.Color ErrorBackgroundColor { get; internal set; }
-		public static Xwt.Drawing.Color ErrorForegroundColor { get; internal set; }
+  internal static class Styles
+  {
+    public static Xwt.Drawing.Color LineBorderColor { get; internal set; }
+    public static Xwt.Drawing.Color BackgroundColor { get; internal set; }
+    public static Xwt.Drawing.Color PackageInfoBackgroundColor { get; internal set; }
+    public static Xwt.Drawing.Color CellBackgroundColor { get; internal set; }
+    public static Xwt.Drawing.Color CellSelectionColor { get; internal set; }
+    public static Xwt.Drawing.Color CellStrongSelectionColor { get; internal set; }
+    public static Xwt.Drawing.Color CellTextColor { get; internal set; }
+    public static Xwt.Drawing.Color CellTextSelectionColor { get; internal set; }
+    public static Xwt.Drawing.Color PackageSourceUrlTextColor { get; internal set; }
+    public static Xwt.Drawing.Color PackageSourceUrlSelectedTextColor { get; internal set; }
+    public static Xwt.Drawing.Color PackageSourceErrorTextColor { get; internal set; }
+    public static Xwt.Drawing.Color PackageSourceErrorSelectedTextColor { get; internal set; }
+    public static Xwt.Drawing.Color ErrorBackgroundColor { get; internal set; }
+    public static Xwt.Drawing.Color ErrorForegroundColor { get; internal set; }
 
-		static Styles ()
-		{
-			LoadStyles ();
-			Ide.Gui.Styles.Changed +=  (o, e) => LoadStyles ();
-		}
+    static Styles ()
+    {
+      LoadStyles ();
+      Ide.Gui.Styles.Changed +=  (o, e) => LoadStyles ();
+    }
 
-		public static void LoadStyles ()
-		{
-			if (IdeApp.Preferences.UserInterfaceTheme == Theme.Light) {
-				CellBackgroundColor = Ide.Gui.Styles.PadBackground;
-			} else {
-				CellBackgroundColor = Xwt.Drawing.Color.FromName ("#3c3c3c");
-			}
+    public static void LoadStyles ()
+    {
+      if (IdeApp.Preferences.UserInterfaceTheme == Theme.Light) {
+        CellBackgroundColor = Ide.Gui.Styles.PadBackground;
+      } else {
+        CellBackgroundColor = Xwt.Drawing.Color.FromName ("#3c3c3c");
+      }
 
-			// Shared
+      // Shared
 
-			BackgroundColor = Ide.Gui.Styles.PrimaryBackgroundColor;
+      BackgroundColor = Ide.Gui.Styles.PrimaryBackgroundColor;
 
-			CellTextColor = Ide.Gui.Styles.BaseForegroundColor;
-			CellStrongSelectionColor = Ide.Gui.Styles.BaseSelectionBackgroundColor;
-			CellSelectionColor = Ide.Gui.Styles.BaseSelectionBackgroundColor;
-			CellTextSelectionColor = Ide.Gui.Styles.BaseSelectionTextColor;
+      CellTextColor = Ide.Gui.Styles.BaseForegroundColor;
+      CellStrongSelectionColor = Ide.Gui.Styles.BaseSelectionBackgroundColor;
+      CellSelectionColor = Ide.Gui.Styles.BaseSelectionBackgroundColor;
+      CellTextSelectionColor = Ide.Gui.Styles.BaseSelectionTextColor;
 
-			PackageInfoBackgroundColor = Ide.Gui.Styles.SecondaryBackgroundLighterColor;
-			PackageSourceErrorTextColor = Ide.Gui.Styles.ErrorForegroundColor;
-			PackageSourceUrlTextColor = Ide.Gui.Styles.SecondaryTextColor;
+      PackageInfoBackgroundColor = Ide.Gui.Styles.SecondaryBackgroundLighterColor;
+      PackageSourceErrorTextColor = Ide.Gui.Styles.ErrorForegroundColor;
+      PackageSourceUrlTextColor = Ide.Gui.Styles.SecondaryTextColor;
 
-			PackageSourceErrorSelectedTextColor = PackageSourceErrorTextColor;
+      PackageSourceErrorSelectedTextColor = PackageSourceErrorTextColor;
 
-			// Blue selection text color only on Mac
-			PackageSourceUrlSelectedTextColor = Platform.IsMac ? Xwt.Drawing.Color.FromName ("#ffffff") : Ide.Gui.Styles.SecondaryTextColor;
+      // Blue selection text color only on Mac
+      PackageSourceUrlSelectedTextColor = Platform.IsMac ? Xwt.Drawing.Color.FromName ("#ffffff") : Ide.Gui.Styles.SecondaryTextColor;
 
-			LineBorderColor = Ide.Gui.Styles.SeparatorColor;
+      LineBorderColor = Ide.Gui.Styles.SeparatorColor;
 
-			ErrorBackgroundColor = Ide.Gui.Styles.StatusWarningBackgroundColor;
-			ErrorForegroundColor = Ide.Gui.Styles.StatusWarningTextColor;
-		}
-	}
+      ErrorBackgroundColor = Ide.Gui.Styles.StatusWarningBackgroundColor;
+      ErrorForegroundColor = Ide.Gui.Styles.StatusWarningTextColor;
+    }
+  }
 }
 

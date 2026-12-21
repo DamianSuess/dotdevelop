@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertImplicitToExplicittImplementationTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<ConvertImplicitToExplicitImplementationAction> (@"
+  [TestFixture]
+  public class ConvertImplicitToExplicittImplementationTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<ConvertImplicitToExplicitImplementationAction> (@"
 interface ITest
 {
 	void Method ();
@@ -56,12 +56,12 @@ class TestClass : ITest
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMultipleInterfaces ()
-		{
-			TestWrongContext<ConvertImplicitToExplicitImplementationAction> (@"
+    [Test]
+    public void TestMultipleInterfaces ()
+    {
+      TestWrongContext<ConvertImplicitToExplicitImplementationAction> (@"
 interface ITest
 {
 	void Method ();
@@ -76,24 +76,24 @@ class TestClass : ITest, ITest2
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNonImplicitImplementation ()
-		{
-			TestWrongContext<ConvertImplicitToExplicitImplementationAction> (@"
+    [Test]
+    public void TestNonImplicitImplementation ()
+    {
+      TestWrongContext<ConvertImplicitToExplicitImplementationAction> (@"
 class TestClass
 {
 	void $Method ()
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInterfaceMethod ()
-		{
-			TestWrongContext<ConvertImplicitToExplicitImplementationAction> (@"
+    [Test]
+    public void TestInterfaceMethod ()
+    {
+      TestWrongContext<ConvertImplicitToExplicitImplementationAction> (@"
 interface ITest
 {
 	void Method ();
@@ -102,7 +102,7 @@ interface ITest2 : ITest
 {
 	void $Method ();
 }");
-		}
+    }
 
-	}
+  }
 }

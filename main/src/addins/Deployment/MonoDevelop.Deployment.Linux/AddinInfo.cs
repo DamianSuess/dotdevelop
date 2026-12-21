@@ -4,15 +4,15 @@ using Mono.Addins;
 using Mono.Addins.Description;
 
 [assembly:Addin ("Deployment.Linux", 
-	Namespace = "MonoDevelop",
-	Version = MonoDevelop.BuildInfo.Version,
-	Category = "Deployment",
-	EnabledByDefault =
-	#if GNOME
-		true
-	#else
-		false
-	#endif
+  Namespace = "MonoDevelop",
+  Version = MonoDevelop.BuildInfo.Version,
+  Category = "Deployment",
+  EnabledByDefault =
+  #if GNOME
+    true
+  #else
+    false
+  #endif
 )]
 
 [assembly:AddinName ("Deployment Services for Linux")]

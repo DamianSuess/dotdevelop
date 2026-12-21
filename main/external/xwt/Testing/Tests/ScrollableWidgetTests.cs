@@ -28,62 +28,62 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public abstract class ScrollableWidgetTests: WidgetTests
-	{
-		public abstract IScrollableWidget CreateScrollableWidget ();
+  public abstract class ScrollableWidgetTests: WidgetTests
+  {
+    public abstract IScrollableWidget CreateScrollableWidget ();
 
-		[Test]
-		public void BasicScrolling ()
-		{
-			var list = CreateScrollableWidget ();
+    [Test]
+    public void BasicScrolling ()
+    {
+      var list = CreateScrollableWidget ();
 
-			Window w = new Window ();
-			w.Content = (Widget) list;
-			w.Width = w.Height = 300;
-			ShowWindow (w);
+      Window w = new Window ();
+      w.Content = (Widget) list;
+      w.Width = w.Height = 300;
+      ShowWindow (w);
 
-			// Vertical
+      // Vertical
 
-			Assert.AreEqual (list.VerticalScrollControl.LowerValue, list.VerticalScrollControl.Value);
+      Assert.AreEqual (list.VerticalScrollControl.LowerValue, list.VerticalScrollControl.Value);
 
-			int changed = 0;
-			list.VerticalScrollControl.ValueChanged += delegate {
-				changed++;
-			};
+      int changed = 0;
+      list.VerticalScrollControl.ValueChanged += delegate {
+        changed++;
+      };
 
-			var mid = Math.Truncate ((list.VerticalScrollControl.UpperValue - list.VerticalScrollControl.LowerValue) / 2);
-			list.VerticalScrollControl.Value = mid;
+      var mid = Math.Truncate ((list.VerticalScrollControl.UpperValue - list.VerticalScrollControl.LowerValue) / 2);
+      list.VerticalScrollControl.Value = mid;
 
-			Assert.AreEqual (1, changed);
-			Assert.AreEqual (mid, list.VerticalScrollControl.Value);
+      Assert.AreEqual (1, changed);
+      Assert.AreEqual (mid, list.VerticalScrollControl.Value);
 
-			Assert.IsTrue (list.VerticalScrollControl.UpperValue > list.VerticalScrollControl.LowerValue);
-			Assert.IsTrue (list.VerticalScrollControl.PageSize > 0);
-			Assert.IsTrue (list.VerticalScrollControl.PageIncrement > 0);
-			Assert.IsTrue (list.VerticalScrollControl.StepIncrement > 0);
-			Assert.IsTrue (list.VerticalScrollControl.PageIncrement <= list.VerticalScrollControl.PageSize);
+      Assert.IsTrue (list.VerticalScrollControl.UpperValue > list.VerticalScrollControl.LowerValue);
+      Assert.IsTrue (list.VerticalScrollControl.PageSize > 0);
+      Assert.IsTrue (list.VerticalScrollControl.PageIncrement > 0);
+      Assert.IsTrue (list.VerticalScrollControl.StepIncrement > 0);
+      Assert.IsTrue (list.VerticalScrollControl.PageIncrement <= list.VerticalScrollControl.PageSize);
 
-			// Horizontal
+      // Horizontal
 
-			Assert.AreEqual (list.VerticalScrollControl.LowerValue, list.HorizontalScrollControl.Value);
+      Assert.AreEqual (list.VerticalScrollControl.LowerValue, list.HorizontalScrollControl.Value);
 
-			changed = 0;
-			list.HorizontalScrollControl.ValueChanged += delegate {
-				changed++;
-			};
+      changed = 0;
+      list.HorizontalScrollControl.ValueChanged += delegate {
+        changed++;
+      };
 
-			mid = Math.Truncate ((list.HorizontalScrollControl.UpperValue - list.HorizontalScrollControl.LowerValue) / 2);
-			list.HorizontalScrollControl.Value = mid;
+      mid = Math.Truncate ((list.HorizontalScrollControl.UpperValue - list.HorizontalScrollControl.LowerValue) / 2);
+      list.HorizontalScrollControl.Value = mid;
 
-			Assert.AreEqual (1, changed);
-			Assert.AreEqual (mid, list.HorizontalScrollControl.Value);
+      Assert.AreEqual (1, changed);
+      Assert.AreEqual (mid, list.HorizontalScrollControl.Value);
 
-			Assert.IsTrue (list.HorizontalScrollControl.UpperValue > list.HorizontalScrollControl.LowerValue);
-			Assert.IsTrue (list.HorizontalScrollControl.PageSize > 0);
-			Assert.IsTrue (list.HorizontalScrollControl.PageIncrement > 0);
-			Assert.IsTrue (list.HorizontalScrollControl.StepIncrement > 0);
-			Assert.IsTrue (list.HorizontalScrollControl.PageIncrement <= list.HorizontalScrollControl.PageSize);
-		}
-	}
+      Assert.IsTrue (list.HorizontalScrollControl.UpperValue > list.HorizontalScrollControl.LowerValue);
+      Assert.IsTrue (list.HorizontalScrollControl.PageSize > 0);
+      Assert.IsTrue (list.HorizontalScrollControl.PageIncrement > 0);
+      Assert.IsTrue (list.HorizontalScrollControl.StepIncrement > 0);
+      Assert.IsTrue (list.HorizontalScrollControl.PageIncrement <= list.HorizontalScrollControl.PageSize);
+    }
+  }
 }
 

@@ -30,8 +30,8 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IFolderBrowser
-	{
-		string SelectFolder();
-	}
+  internal interface IFolderBrowser
+  {
+    string SelectFolder();
+  }
 }

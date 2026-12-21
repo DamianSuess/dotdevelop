@@ -31,61 +31,61 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class DocumentationPanel : Gtk.DrawingArea
-	{
-		Pango.Layout layout;
-		
-		string markup;
-		public string Markup {
-			get { return markup; }
-			set { markup = value; CalculateSize ();}
-		}
-		
-		public DocumentationPanel ()
-		{
-			layout = new Pango.Layout (PangoContext);
-			layout.Wrap = Pango.WrapMode.Word;
-			//layout.FontDescription = Pango.FontDescription.FromString (PropertyService.Get<string> ("FontName"));
-		}
-		
-		protected override void OnDestroyed ()
-		{
-			if (layout != null) {
-				layout.Dispose ();
-				layout = null;
-			}
-			base.OnDestroyed ();
-		}
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class DocumentationPanel : Gtk.DrawingArea
+  {
+    Pango.Layout layout;
+    
+    string markup;
+    public string Markup {
+      get { return markup; }
+      set { markup = value; CalculateSize ();}
+    }
+    
+    public DocumentationPanel ()
+    {
+      layout = new Pango.Layout (PangoContext);
+      layout.Wrap = Pango.WrapMode.Word;
+      //layout.FontDescription = Pango.FontDescription.FromString (PropertyService.Get<string> ("FontName"));
+    }
+    
+    protected override void OnDestroyed ()
+    {
+      if (layout != null) {
+        layout.Dispose ();
+        layout = null;
+      }
+      base.OnDestroyed ();
+    }
 
-		// protected override bool OnExposeEvent (EventExpose evnt)
-		// {
-		// 	Gdk.Window win = evnt.Window;
-		// 	win.DrawRectangle (Style.BaseGC (string.IsNullOrEmpty (Markup) ? StateType.Insensitive : StateType.Normal), true, evnt.Area);
-		// 	int x = 0;
-		// 	int y = 0;
-		// 	if (string.IsNullOrEmpty (Markup)) {
-		// 		layout.SetMarkup (GettextCatalog.GetString ("No documentation available."));
-		// 		int width, height;
-		// 		layout.GetPixelSize (out width, out height);
-		// 		x = (Allocation.Width - width) / 2;
-		// 		y = (Allocation.Height - height) / 2;
-		// 	} else {
-		// 		layout.SetMarkup (Markup);
-		// 	}
-		// 	layout.Width = Allocation.Width * (int)Pango.Scale.PangoScale;
-		// 	win.DrawLayout (Style.TextGC (StateType.Normal), x, y, layout);
-		// 	return true;
-		// }
-		
-		public void CalculateSize ()
-		{
-			layout.SetMarkup (Markup ?? "");
-			layout.Width = Allocation.Width * (int)Pango.Scale.PangoScale;
-			int width, height;
-			layout.GetPixelSize (out width, out height);
-			SetSizeRequest (width, height);
-		}
+    // protected override bool OnExposeEvent (EventExpose evnt)
+    // {
+    //   Gdk.Window win = evnt.Window;
+    //   win.DrawRectangle (Style.BaseGC (string.IsNullOrEmpty (Markup) ? StateType.Insensitive : StateType.Normal), true, evnt.Area);
+    //   int x = 0;
+    //   int y = 0;
+    //   if (string.IsNullOrEmpty (Markup)) {
+    //     layout.SetMarkup (GettextCatalog.GetString ("No documentation available."));
+    //     int width, height;
+    //     layout.GetPixelSize (out width, out height);
+    //     x = (Allocation.Width - width) / 2;
+    //     y = (Allocation.Height - height) / 2;
+    //   } else {
+    //     layout.SetMarkup (Markup);
+    //   }
+    //   layout.Width = Allocation.Width * (int)Pango.Scale.PangoScale;
+    //   win.DrawLayout (Style.TextGC (StateType.Normal), x, y, layout);
+    //   return true;
+    // }
+    
+    public void CalculateSize ()
+    {
+      layout.SetMarkup (Markup ?? "");
+      layout.Width = Allocation.Width * (int)Pango.Scale.PangoScale;
+      int width, height;
+      layout.GetPixelSize (out width, out height);
+      SetSizeRequest (width, height);
+    }
  
-	}
+  }
 }

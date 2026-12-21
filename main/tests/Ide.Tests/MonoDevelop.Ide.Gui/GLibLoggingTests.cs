@@ -34,75 +34,75 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Gui
 {
-	[TestFixture]
-	public class GLibLoggingTests
-	{
-		[Test]
-		public void ValidateCrashIsSentForGLibExceptions ()
-		{
-			var old = GLibLogging.Enabled;
-			var crashReporter = new CapturingCrashReporter ();
+  [TestFixture]
+  public class GLibLoggingTests
+  {
+    [Test]
+    public void ValidateCrashIsSentForGLibExceptions ()
+    {
+      var old = GLibLogging.Enabled;
+      var crashReporter = new CapturingCrashReporter ();
 
-			try {
-				GLibLogging.Enabled = true;
+      try {
+        GLibLogging.Enabled = true;
 
-				LoggingService.RegisterCrashReporter (crashReporter);
+        LoggingService.RegisterCrashReporter (crashReporter);
 
-				new GLib.Log ().WriteLog ("Gtk", GLib.LogLevelFlags.Warning, "{0}", "should not be captured");
-				Assert.IsNull (crashReporter.LastException);
+        new GLib.Log ().WriteLog ("Gtk", GLib.LogLevelFlags.Warning, "{0}", "should not be captured");
+        Assert.IsNull (crashReporter.LastException);
 
-				new GLib.Log ().WriteLog ("Gtk", GLib.LogLevelFlags.Critical, "{0}", "critical should be captured");
-				Assert.That (crashReporter.LastException.Message, Contains.Substring ("critical should be captured"));
-				Assert.That (crashReporter.LastException.Source, Is.Not.Null);
+        new GLib.Log ().WriteLog ("Gtk", GLib.LogLevelFlags.Critical, "{0}", "critical should be captured");
+        Assert.That (crashReporter.LastException.Message, Contains.Substring ("critical should be captured"));
+        Assert.That (crashReporter.LastException.Source, Is.Not.Null);
 
-				var stacktrace = crashReporter.LastException.StackTrace;
-				AssertGLibStackTrace (stacktrace);
+        var stacktrace = crashReporter.LastException.StackTrace;
+        AssertGLibStackTrace (stacktrace);
 
-				// Error will cause the application to exit, so we can't test for that, but it follows the same code as Critical.
-			} finally {
-				LoggingService.UnregisterCrashReporter (crashReporter);
-				GLibLogging.Enabled = old;
-			}
-		}
+        // Error will cause the application to exit, so we can't test for that, but it follows the same code as Critical.
+      } finally {
+        LoggingService.UnregisterCrashReporter (crashReporter);
+        GLibLogging.Enabled = old;
+      }
+    }
 
-		[Test]
-		public void GLibLoggingHaveFullStacktracesInLog ()
-		{
-			var old = GLibLogging.Enabled;
+    [Test]
+    public void GLibLoggingHaveFullStacktracesInLog ()
+    {
+      var old = GLibLogging.Enabled;
 
-			try {
-				GLibLogging.Enabled = true;
+      try {
+        GLibLogging.Enabled = true;
 
-				var flagsToCheck = new [] {
-					(GLib.LogLevelFlags.Critical, LogLevel.Error),
-					(GLib.LogLevelFlags.Debug, LogLevel.Debug),
-					(GLib.LogLevelFlags.Info, LogLevel.Info),
-					//(GLib.LogLevelFlags.Error, LogLevel.Fatal),
-				};
+        var flagsToCheck = new [] {
+          (GLib.LogLevelFlags.Critical, LogLevel.Error),
+          (GLib.LogLevelFlags.Debug, LogLevel.Debug),
+          (GLib.LogLevelFlags.Info, LogLevel.Info),
+          //(GLib.LogLevelFlags.Error, LogLevel.Fatal),
+        };
 
-				foreach (var (glibLevel, coreLevel) in flagsToCheck) {
-					var logger = new CapturingLogger ();
+        foreach (var (glibLevel, coreLevel) in flagsToCheck) {
+          var logger = new CapturingLogger ();
 
-					LoggingService.AddLogger (logger);
-					try {
-						new GLib.Log ().WriteLog ("Gtk", glibLevel, "{0}: should be captured", glibLevel);
-						var (_, message) = logger.LogMessages.Single (x => x.Level == coreLevel);
-						AssertGLibStackTrace (message);
-					} finally {
-						LoggingService.RemoveLogger (logger.Name);
-					}
-				}
-			} finally {
-				GLibLogging.Enabled = old;
-			}
-		}
+          LoggingService.AddLogger (logger);
+          try {
+            new GLib.Log ().WriteLog ("Gtk", glibLevel, "{0}: should be captured", glibLevel);
+            var (_, message) = logger.LogMessages.Single (x => x.Level == coreLevel);
+            AssertGLibStackTrace (message);
+          } finally {
+            LoggingService.RemoveLogger (logger.Name);
+          }
+        }
+      } finally {
+        GLibLogging.Enabled = old;
+      }
+    }
 
-		static void AssertGLibStackTrace(string stacktrace)
-		{
-			Assert.That (stacktrace, Contains.Substring ("at MonoDevelopProcessHost.Main"));
-			Assert.That (stacktrace, Contains.Substring ("at GLib.Log.g_log"));
-			Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.Ide.Gui.GLibLogging.LoggerMethod"));
-			Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.Ide.Gui.GLibLoggingTests"));
-		}
-	}
+    static void AssertGLibStackTrace(string stacktrace)
+    {
+      Assert.That (stacktrace, Contains.Substring ("at MonoDevelopProcessHost.Main"));
+      Assert.That (stacktrace, Contains.Substring ("at GLib.Log.g_log"));
+      Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.Ide.Gui.GLibLogging.LoggerMethod"));
+      Assert.That (stacktrace, Contains.Substring ("at MonoDevelop.Ide.Gui.GLibLoggingTests"));
+    }
+  }
 }

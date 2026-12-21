@@ -36,192 +36,192 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// Controller extensions are bound to a document controller and can participate in the serialization
-	/// of the document, or implement additional commands, and can (optionally) provide additional views
-	/// for a model or controller.
-	/// </summary>
-	[TypeExtensionPoint (Path = DocumentController.DocumentControllerExtensionsPath, ExtensionAttributeType = typeof (ExportDocumentControllerExtensionAttribute), Name = "Document controller extensions")]
-	public class DocumentControllerExtension : ChainedExtension, IDisposable, ICommandRouter
-	{
-		DocumentControllerExtension next;
+  /// <summary>
+  /// Controller extensions are bound to a document controller and can participate in the serialization
+  /// of the document, or implement additional commands, and can (optionally) provide additional views
+  /// for a model or controller.
+  /// </summary>
+  [TypeExtensionPoint (Path = DocumentController.DocumentControllerExtensionsPath, ExtensionAttributeType = typeof (ExportDocumentControllerExtensionAttribute), Name = "Document controller extensions")]
+  public class DocumentControllerExtension : ChainedExtension, IDisposable, ICommandRouter
+  {
+    DocumentControllerExtension next;
 
-		internal TypeExtensionNode<ExportDocumentControllerExtensionAttribute> SourceExtensionNode { get; set; }
+    internal TypeExtensionNode<ExportDocumentControllerExtensionAttribute> SourceExtensionNode { get; set; }
 
-		internal string Id => GetType ().FullName + "_" + SourceExtensionNode?.Data.NodeId;
+    internal string Id => GetType ().FullName + "_" + SourceExtensionNode?.Data.NodeId;
 
-		/// <summary>
-		/// Gets the capability of this view for being reassigned a project
-		/// </summary>
-		public virtual ProjectReloadCapability ProjectReloadCapability => Controller.OnGetProjectReloadCapability ();
+    /// <summary>
+    /// Gets the capability of this view for being reassigned a project
+    /// </summary>
+    public virtual ProjectReloadCapability ProjectReloadCapability => Controller.OnGetProjectReloadCapability ();
 
-		/// <summary>
-		/// Controller to which this extension is bound
-		/// </summary>
-		/// <value>The controller.</value>
-		protected DocumentController Controller { get; private set; }
+    /// <summary>
+    /// Controller to which this extension is bound
+    /// </summary>
+    /// <value>The controller.</value>
+    protected DocumentController Controller { get; private set; }
 
-		/// <summary>
-		/// Called to check if this controller extension is supported for the provided controller.
-		/// If the extension is supported, it will be attached to the controller. If it is not,
-		/// it will be disposed and discarded.
-		/// </summary>
-		/// <returns>True if the extension is supported</returns>
-		/// <param name="controller">Controller.</param>
-		public virtual Task<bool> SupportsController (DocumentController controller)
-		{
-			return Task.FromResult (SourceExtensionNode == null || SourceExtensionNode.Data.CanHandle (controller));
-		}
+    /// <summary>
+    /// Called to check if this controller extension is supported for the provided controller.
+    /// If the extension is supported, it will be attached to the controller. If it is not,
+    /// it will be disposed and discarded.
+    /// </summary>
+    /// <returns>True if the extension is supported</returns>
+    /// <param name="controller">Controller.</param>
+    public virtual Task<bool> SupportsController (DocumentController controller)
+    {
+      return Task.FromResult (SourceExtensionNode == null || SourceExtensionNode.Data.CanHandle (controller));
+    }
 
-		internal Task Init (DocumentController controller, Properties status)
-		{
-			Controller = controller;
-			return Initialize (status);
-		}
+    internal Task Init (DocumentController controller, Properties status)
+    {
+      Controller = controller;
+      return Initialize (status);
+    }
 
-		protected override void InitializeChain (ChainedExtension next)
-		{
-			base.InitializeChain (next);
-			this.next = FindNextImplementation<DocumentControllerExtension> (next);
-		}
+    protected override void InitializeChain (ChainedExtension next)
+    {
+      base.InitializeChain (next);
+      this.next = FindNextImplementation<DocumentControllerExtension> (next);
+    }
 
-		/// <summary>
-		/// Initializes the controller
-		/// </summary>
-		/// <returns>The initialize.</returns>
-		/// <param name="status">Status of the controller/view, returned by a GetDocumentStatus() call from a previous session</param>
-		public virtual Task Initialize (Properties status)
-		{
-			return Task.CompletedTask;
-		}
+    /// <summary>
+    /// Initializes the controller
+    /// </summary>
+    /// <returns>The initialize.</returns>
+    /// <param name="status">Status of the controller/view, returned by a GetDocumentStatus() call from a previous session</param>
+    public virtual Task Initialize (Properties status)
+    {
+      return Task.CompletedTask;
+    }
 
-		/// <summary>
-		/// Saves the document. If the controller has a model, the default implementation will save the model.
-		/// </summary>
-		public virtual Task OnSave ()
-		{
-			return next.OnSave ();
-		}
+    /// <summary>
+    /// Saves the document. If the controller has a model, the default implementation will save the model.
+    /// </summary>
+    public virtual Task OnSave ()
+    {
+      return next.OnSave ();
+    }
 
-		/// <summary>
-		/// Sets the current editing status of the extension
-		/// </summary>
-		public virtual void SetDocumentStatus (Properties properties)
-		{
-		}
+    /// <summary>
+    /// Sets the current editing status of the extension
+    /// </summary>
+    public virtual void SetDocumentStatus (Properties properties)
+    {
+    }
 
-		/// <summary>
-		/// Returns the current editing status of the controller extension.
-		/// </summary>
-		public virtual Properties GetDocumentStatus ()
-		{
-			return null;
-		}
+    /// <summary>
+    /// Returns the current editing status of the controller extension.
+    /// </summary>
+    public virtual Properties GetDocumentStatus ()
+    {
+      return null;
+    }
 
-		/// <summary>
-		/// Return true if the document has been modified
-		/// </summary>
-		public bool IsDirty { get; set; }
+    /// <summary>
+    /// Return true if the document has been modified
+    /// </summary>
+    public bool IsDirty { get; set; }
 
-		/// <summary>
-		/// Creates and initializes the view for the controller
-		/// </summary>
-		/// <returns>The initialize view.</returns>
-		internal protected virtual Task<DocumentView> OnInitializeView ()
-		{
-			return next.OnInitializeView ();
-		}
+    /// <summary>
+    /// Creates and initializes the view for the controller
+    /// </summary>
+    /// <returns>The initialize view.</returns>
+    internal protected virtual Task<DocumentView> OnInitializeView ()
+    {
+      return next.OnInitializeView ();
+    }
 
-		internal void OnExtensionChainCreated ()
-		{
-		}
+    internal void OnExtensionChainCreated ()
+    {
+    }
 
-		protected virtual void OnFocused ()
-		{
-		}
+    protected virtual void OnFocused ()
+    {
+    }
 
-		protected virtual void OnUnfocused ()
-		{
-		}
+    protected virtual void OnUnfocused ()
+    {
+    }
 
-		internal protected virtual void OnContentShown ()
-		{
-		}
+    internal protected virtual void OnContentShown ()
+    {
+    }
 
-		internal protected virtual void OnContentHidden ()
-		{
-		}
+    internal protected virtual void OnContentHidden ()
+    {
+    }
 
-		/// <summary>
-		/// Invoked when the document that contains this controller has been closed, and before the controller hierarchy is disposed
-		/// </summary>
-		internal protected virtual void OnClosed ()
-		{
-		}
+    /// <summary>
+    /// Invoked when the document that contains this controller has been closed, and before the controller hierarchy is disposed
+    /// </summary>
+    internal protected virtual void OnClosed ()
+    {
+    }
 
-		public IEnumerable<object> GetContents (Type type)
-		{
-			return OnGetContents (type);
-		}
+    public IEnumerable<object> GetContents (Type type)
+    {
+      return OnGetContents (type);
+    }
 
-		public void NotifyContentChanged ()
-		{
-			Controller?.NotifyContentChanged ();
-		}
+    public void NotifyContentChanged ()
+    {
+      Controller?.NotifyContentChanged ();
+    }
 
-		protected virtual object OnGetContent (Type type)
-		{
-			if (type.IsInstanceOfType (this))
-				return this;
-			else
-				return null;
-		}
+    protected virtual object OnGetContent (Type type)
+    {
+      if (type.IsInstanceOfType (this))
+        return this;
+      else
+        return null;
+    }
 
-		protected virtual IEnumerable<object> OnGetContents (Type type)
-		{
-			var c = OnGetContent (type);
-			if (c != null)
-				yield return c;
-		}
+    protected virtual IEnumerable<object> OnGetContents (Type type)
+    {
+      var c = OnGetContent (type);
+      if (c != null)
+        yield return c;
+    }
 
-		internal void RunContentChanged ()
-		{
-			try {
-				OnContentChanged ();
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (ex);
-			}
-		}
+    internal void RunContentChanged ()
+    {
+      try {
+        OnContentChanged ();
+      } catch (Exception ex) {
+        LoggingService.LogInternalError (ex);
+      }
+    }
 
-		protected virtual void OnContentChanged ()
-		{
-		}
+    protected virtual void OnContentChanged ()
+    {
+    }
 
-		internal void RunOwnerChanged ()
-		{
-			try {
-				OnOwnerChanged ();
-			} catch (Exception ex) {
-				LoggingService.LogInternalError (ex);
-			}
-		}
+    internal void RunOwnerChanged ()
+    {
+      try {
+        OnOwnerChanged ();
+      } catch (Exception ex) {
+        LoggingService.LogInternalError (ex);
+      }
+    }
 
-		protected virtual void OnOwnerChanged ()
-		{
-		}
+    protected virtual void OnOwnerChanged ()
+    {
+    }
 
-		object ICommandRouter.GetNextCommandTarget ()
-		{
-			return next;
-		}
-	}
+    object ICommandRouter.GetNextCommandTarget ()
+    {
+      return next;
+    }
+  }
 
-	[ExportDocumentControllerExtension(Id = "Default")]
-	class DefaultDocumentControllerExtension : DocumentControllerExtension
-	{
-		public override Task<bool> SupportsController (DocumentController controller)
-		{
-			return Task.FromResult (false);
-		}
-	}
+  [ExportDocumentControllerExtension(Id = "Default")]
+  class DefaultDocumentControllerExtension : DocumentControllerExtension
+  {
+    public override Task<bool> SupportsController (DocumentController controller)
+    {
+      return Task.FromResult (false);
+    }
+  }
 }

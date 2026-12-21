@@ -115,9 +115,9 @@ namespace Microsoft.VisualStudio.Text.Editor.DragDrop
     /// </remarks>
     public interface IDropHandlerProvider
     {
-	    /// <summary>
-	    /// Gets an <see cref="IDropHandler"/> for a specified <see cref="ICocoaTextView"/>. 
-	    /// </summary>
+      /// <summary>
+      /// Gets an <see cref="IDropHandler"/> for a specified <see cref="ICocoaTextView"/>. 
+      /// </summary>
         /// <param name="cocoaTextView">The text view for which to get the drop handler.</param>
         /// <returns>The <see cref="IDropHandler"/>.</returns>
         /// <remarks>This method is expected to return non-null values.</remarks>

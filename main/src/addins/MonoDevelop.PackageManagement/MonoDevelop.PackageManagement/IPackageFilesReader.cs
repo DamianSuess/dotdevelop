@@ -29,7 +29,7 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement
 {
-	interface IPackageFilesReader : IPackageContentReader, IDisposable
-	{
-	}
+  interface IPackageFilesReader : IPackageContentReader, IDisposable
+  {
+  }
 }

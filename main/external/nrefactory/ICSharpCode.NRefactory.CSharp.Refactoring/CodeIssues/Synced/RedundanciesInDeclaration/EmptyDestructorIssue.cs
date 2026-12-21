@@ -31,93 +31,93 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Empty destructor",
-	                   Description = "Empty destructor is redundant",
-	                   Category = IssueCategories.RedundanciesInDeclarations,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "EmptyDestructor"
-	                   )]
-	public class EmptyDestructorIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Empty destructor",
+                     Description = "Empty destructor is redundant",
+                     Category = IssueCategories.RedundanciesInDeclarations,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "EmptyDestructor"
+                     )]
+  public class EmptyDestructorIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<EmptyDestructorIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<EmptyDestructorIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
-			{
-				if (IsEmpty (destructorDeclaration.Body)) {
-					AddIssue(new CodeIssue(destructorDeclaration.NameToken,
-					         ctx.TranslateString("Empty destructor is redundant"),
-						GetFixAction(destructorDeclaration)) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
+      public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
+      {
+        if (IsEmpty (destructorDeclaration.Body)) {
+          AddIssue(new CodeIssue(destructorDeclaration.NameToken,
+                   ctx.TranslateString("Empty destructor is redundant"),
+            GetFixAction(destructorDeclaration)) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+      }
 
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-			}
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+      }
 
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-			}
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+      }
 
-			public override void VisitEventDeclaration(EventDeclaration eventDeclaration)
-			{
-			}
+      public override void VisitEventDeclaration(EventDeclaration eventDeclaration)
+      {
+      }
 
-			public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
-			{
-			}
+      public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
+      {
+      }
 
-			public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
-			{
-			}
+      public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
+      {
+      }
 
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-			}
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+      }
 
-			public override void VisitUsingDeclaration(UsingDeclaration usingDeclaration)
-			{
-			}
+      public override void VisitUsingDeclaration(UsingDeclaration usingDeclaration)
+      {
+      }
 
-			public override void VisitUsingAliasDeclaration(UsingAliasDeclaration usingDeclaration)
-			{
-			}
+      public override void VisitUsingAliasDeclaration(UsingAliasDeclaration usingDeclaration)
+      {
+      }
 
-			public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
-			{
-			}
+      public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
+      {
+      }
 
-			bool IsEmpty(AstNode node)
-			{
-				if (node is EmptyStatement) {
-					return true;
-				}
+      bool IsEmpty(AstNode node)
+      {
+        if (node is EmptyStatement) {
+          return true;
+        }
 
-				BlockStatement block = node as BlockStatement;
-				return block != null && block.Statements.All(IsEmpty);
-			}
+        BlockStatement block = node as BlockStatement;
+        return block != null && block.Statements.All(IsEmpty);
+      }
 
-			CodeAction GetFixAction(DestructorDeclaration destructorDeclaration)
-			{
-				return new CodeAction(ctx.TranslateString("Remove redundant destructor"), script =>
-				{
-					script.Remove(destructorDeclaration);
-				}, destructorDeclaration.NameToken);
-			}
-		}
-	}
+      CodeAction GetFixAction(DestructorDeclaration destructorDeclaration)
+      {
+        return new CodeAction(ctx.TranslateString("Remove redundant destructor"), script =>
+        {
+          script.Remove(destructorDeclaration);
+        }, destructorDeclaration.NameToken);
+      }
+    }
+  }
 }
 

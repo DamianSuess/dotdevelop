@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertIfStatementToConditionalTernaryExpressionActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestAssignment ()
-		{
-			Test<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+  [TestFixture]
+  public class ConvertIfStatementToConditionalTernaryExpressionActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestAssignment ()
+    {
+      Test<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -56,12 +56,12 @@ class TestClass
 		a = i > 0 ? 0 : 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddAssignment ()
-		{
-			Test<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+    [Test]
+    public void TestAddAssignment ()
+    {
+      Test<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -82,12 +82,12 @@ class TestClass
 		a += i > 0 ? 0 : 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIfElse ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+    [Test]
+    public void TestIfElse ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -102,12 +102,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void MultipleStatementsInIf ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+    [Test]
+    public void MultipleStatementsInIf ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -121,13 +121,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDifferentAssignmentOperator ()
-		{
+    [Test]
+    public void TestDifferentAssignmentOperator ()
+    {
 
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -140,13 +140,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Ignore("Are there any cases where this is needed ?")]
-		[Test]
-		public void TestInsertNecessaryParentheses ()
-		{
-			Test<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+    [Ignore("Are there any cases where this is needed ?")]
+    [Test]
+    public void TestInsertNecessaryParentheses ()
+    {
+      Test<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -169,13 +169,13 @@ class TestClass
 		a = i > 0 ? (b = 0) : 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidImplicitElse ()
-		{
+    [Test]
+    public void TestInvalidImplicitElse ()
+    {
 
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionAction> (@"
 class TestClass
 {
 	void TestMethod (int i)
@@ -186,7 +186,7 @@ class TestClass
 		a = 1;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

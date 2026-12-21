@@ -32,8 +32,8 @@ using System.Collections;
 
 namespace MonoDevelop.Core.Serialization
 {
-	[AttributeUsage (AttributeTargets.Property | AttributeTargets.Field)]
-	public class ExpandedCollectionAttribute: Attribute
-	{
-	}
+  [AttributeUsage (AttributeTargets.Property | AttributeTargets.Field)]
+  public class ExpandedCollectionAttribute: Attribute
+  {
+  }
 }

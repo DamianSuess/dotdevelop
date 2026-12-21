@@ -28,24 +28,24 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class RazorPageScaffolderBase : ScaffolderBase
-	{
-		protected BoolField PageModelField { get { return new BoolField ("--noPageModel", GettextCatalog.GetString("Generate PageModel class"), isChecked: true, isInverted: true); } }
-		protected BoolField PartialViewField { get { return new BoolField ("--partialView", GettextCatalog.GetString ("Create as a partial view")); } }
-		protected BoolField ReferenceScriptLibrariesField { get { return new BoolField ("--referenceScriptLibraries", GettextCatalog.GetString ("Reference script libraries"), isChecked: true, enabled: true); } }
-		protected BoolField LayoutPageField { get { return new BoolField ("--useDefaultLayout", GettextCatalog.GetString ("Use a layout page"), isChecked: true, isInverted: true); } }
-		protected FileField CustomLayoutField { get { return new FileField ("", GettextCatalog.GetString ("Leave empty if is set in a Razor _viewstart file"), "*.cshtml"); } }
-		protected StringField NameField { get { return new StringField ("", GettextCatalog.GetString ("Name of the Razor Page:")); } }
+  class RazorPageScaffolderBase : ScaffolderBase
+  {
+    protected BoolField PageModelField { get { return new BoolField ("--noPageModel", GettextCatalog.GetString("Generate PageModel class"), isChecked: true, isInverted: true); } }
+    protected BoolField PartialViewField { get { return new BoolField ("--partialView", GettextCatalog.GetString ("Create as a partial view")); } }
+    protected BoolField ReferenceScriptLibrariesField { get { return new BoolField ("--referenceScriptLibraries", GettextCatalog.GetString ("Reference script libraries"), isChecked: true, enabled: true); } }
+    protected BoolField LayoutPageField { get { return new BoolField ("--useDefaultLayout", GettextCatalog.GetString ("Use a layout page"), isChecked: true, isInverted: true); } }
+    protected FileField CustomLayoutField { get { return new FileField ("", GettextCatalog.GetString ("Leave empty if is set in a Razor _viewstart file"), "*.cshtml"); } }
+    protected StringField NameField { get { return new StringField ("", GettextCatalog.GetString ("Name of the Razor Page:")); } }
 
-		public override string CommandLineName => "razorpage";
+    public override string CommandLineName => "razorpage";
 
-		protected IEnumerable<ScaffolderField> fields;
+    protected IEnumerable<ScaffolderField> fields;
 
-		public RazorPageScaffolderBase (ScaffolderArgs args)
-		{
-			var defaultNamespace = args.ParentFolder.Combine ("file.cs");
+    public RazorPageScaffolderBase (ScaffolderArgs args)
+    {
+      var defaultNamespace = args.ParentFolder.Combine ("file.cs");
 
-			DefaultArgs.Add (new CommandLineArg ("--namespaceName", args.Project.GetDefaultNamespace (defaultNamespace)));
-		}
-	}
+      DefaultArgs.Add (new CommandLineArg ("--namespaceName", args.Project.GetDefaultNamespace (defaultNamespace)));
+    }
+  }
 }

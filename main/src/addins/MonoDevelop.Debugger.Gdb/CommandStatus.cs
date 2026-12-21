@@ -29,10 +29,10 @@ using System;
 
 namespace MonoDevelop.Debugger.Gdb
 {
-	enum CommandStatus
-	{
-		Done,
-		Running,
-		Error
-	}
+  enum CommandStatus
+  {
+    Done,
+    Running,
+    Error
+  }
 }

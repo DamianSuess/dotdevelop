@@ -34,33 +34,33 @@ using System.Reflection;
 
 namespace MonoDevelop.DesignerSupport
 {
-	class PropertyDescriptorEventInfo
-	: IEventInfo
-	{
-		public PropertyDescriptorEventInfo (EventInfo info)
-		{
-			this.info = info ?? throw new ArgumentNullException (nameof (info));
-		}
+  class PropertyDescriptorEventInfo
+  : IEventInfo
+  {
+    public PropertyDescriptorEventInfo (EventInfo info)
+    {
+      this.info = info ?? throw new ArgumentNullException (nameof (info));
+    }
 
-		public string Name => this.info.Name;
+    public string Name => this.info.Name;
 
-		public IReadOnlyList<string> GetHandlers (object target)
-		{
-			//TODO:
-			if (target == null)
-				return Array.Empty<string> ();
+    public IReadOnlyList<string> GetHandlers (object target)
+    {
+      //TODO:
+      if (target == null)
+        return Array.Empty<string> ();
 
-			Type targetType = target.GetType ();
-			FieldInfo field = targetType.GetField ($"Event{Name}", BindingFlags.Static | BindingFlags.Instance | BindingFlags.FlattenHierarchy | BindingFlags.NonPublic | BindingFlags.IgnoreCase);
-			Delegate d = field?.GetValue (target) as Delegate;
-			if (d == null)
-				return Array.Empty<string> ();
+      Type targetType = target.GetType ();
+      FieldInfo field = targetType.GetField ($"Event{Name}", BindingFlags.Static | BindingFlags.Instance | BindingFlags.FlattenHierarchy | BindingFlags.NonPublic | BindingFlags.IgnoreCase);
+      Delegate d = field?.GetValue (target) as Delegate;
+      if (d == null)
+        return Array.Empty<string> ();
 
-			return d.GetInvocationList ().Select (i => i.Method.Name).ToList ();
-		}
+      return d.GetInvocationList ().Select (i => i.Method.Name).ToList ();
+    }
 
-		private readonly EventInfo info;
-	}
+    private readonly EventInfo info;
+  }
 }
 
 #endif

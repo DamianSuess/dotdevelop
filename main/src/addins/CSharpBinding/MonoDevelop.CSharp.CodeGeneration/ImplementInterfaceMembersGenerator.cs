@@ -34,67 +34,67 @@
 //
 //namespace MonoDevelop.CodeGeneration
 //{
-//	class ImplementInterfaceMembersGenerator : ICodeGenerator
-//	{
-//		public string Icon {
-//			get {
-//				return "md-method";
-//			}
-//		}
-//		
-//		public string Text {
-//			get {
-//				return GettextCatalog.GetString ("Implement interface members");
-//			}
-//		}
-//		
-//		public string GenerateDescription {
-//			get {
-//				return GettextCatalog.GetString ("Select members to be implemented.");
-//			}
-//		}
-//		
-//		public bool IsValid (CodeGenerationOptions options)
-//		{
-//			return new OverrideMethods (options).IsValid ();
-//		}
-//		
-//		public IGenerateAction InitalizeSelection (CodeGenerationOptions options, Gtk.TreeView treeView)
-//		{
-//			OverrideMethods overrideMethods = new OverrideMethods (options);
-//			overrideMethods.Initialize (treeView);
-//			return overrideMethods;
-//		}
-//		
-//		class OverrideMethods : AbstractGenerateAction
-//		{
-//			public OverrideMethods (CodeGenerationOptions options) : base (options)
-//			{
-//			}
-//			
-//			protected override IEnumerable<object> GetValidMembers ()
-//			{
-//				var type = Options.EnclosingType;
-//				if (type == null || Options.EnclosingMember != null)
-//					yield break;
+//  class ImplementInterfaceMembersGenerator : ICodeGenerator
+//  {
+//    public string Icon {
+//      get {
+//        return "md-method";
+//      }
+//    }
+//    
+//    public string Text {
+//      get {
+//        return GettextCatalog.GetString ("Implement interface members");
+//      }
+//    }
+//    
+//    public string GenerateDescription {
+//      get {
+//        return GettextCatalog.GetString ("Select members to be implemented.");
+//      }
+//    }
+//    
+//    public bool IsValid (CodeGenerationOptions options)
+//    {
+//      return new OverrideMethods (options).IsValid ();
+//    }
+//    
+//    public IGenerateAction InitalizeSelection (CodeGenerationOptions options, Gtk.TreeView treeView)
+//    {
+//      OverrideMethods overrideMethods = new OverrideMethods (options);
+//      overrideMethods.Initialize (treeView);
+//      return overrideMethods;
+//    }
+//    
+//    class OverrideMethods : AbstractGenerateAction
+//    {
+//      public OverrideMethods (CodeGenerationOptions options) : base (options)
+//      {
+//      }
+//      
+//      protected override IEnumerable<object> GetValidMembers ()
+//      {
+//        var type = Options.EnclosingType;
+//        if (type == null || Options.EnclosingMember != null)
+//          yield break;
 //
-//				foreach (var baseType in Options.EnclosingType.Interfaces) {
-//					bool ifm;
-////					foreach (var t in ICSharpCode.NRefactory.CSharp.Refactoring.ImplementInterfaceAction.CollectMembersToImplement (type, baseType, false, out ifm)) {
-////						yield return t;
-////					}
-//				}
-//			}
-//			
-//			protected override IEnumerable<string> GenerateCode (List<object> includedMembers)
-//			{
-//				var generator = Options.CreateCodeGenerator ();
-//				generator.AutoIndent = false;
-//				foreach (Tuple<IMember, bool> member in includedMembers)
-//					yield return "";
-//					//					yield return generator.CreateMemberImplementation (Options.EnclosingType, Options.EnclosingPart, member.Item1, member.Item2).Code;
-//			}
-//		}
-//	}
+//        foreach (var baseType in Options.EnclosingType.Interfaces) {
+//          bool ifm;
+////          foreach (var t in ICSharpCode.NRefactory.CSharp.Refactoring.ImplementInterfaceAction.CollectMembersToImplement (type, baseType, false, out ifm)) {
+////            yield return t;
+////          }
+//        }
+//      }
+//      
+//      protected override IEnumerable<string> GenerateCode (List<object> includedMembers)
+//      {
+//        var generator = Options.CreateCodeGenerator ();
+//        generator.AutoIndent = false;
+//        foreach (Tuple<IMember, bool> member in includedMembers)
+//          yield return "";
+//          //          yield return generator.CreateMemberImplementation (Options.EnclosingType, Options.EnclosingPart, member.Item1, member.Item2).Code;
+//      }
+//    }
+//  }
 //}
 //

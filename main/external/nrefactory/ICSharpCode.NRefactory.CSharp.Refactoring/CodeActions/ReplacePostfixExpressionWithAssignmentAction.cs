@@ -31,24 +31,24 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Replace postfix expression with assignment", Description = "Replace postfix expression with assignment")]
-	public class ReplacePostfixExpressionWithAssignmentAction : SpecializedCodeAction<UnaryOperatorExpression>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, UnaryOperatorExpression node)
-		{
-			if (node.Operator != UnaryOperatorType.PostIncrement && node.Operator != UnaryOperatorType.PostDecrement)
-				return null;
-			string desc = node.Operator == UnaryOperatorType.PostIncrement ? context.TranslateString("Replace with '{0} += 1'") : context.TranslateString("Replace with '{0} -= 1'");
-			return new CodeAction(
-				string.Format(desc, CSharpUtil.GetInnerMostExpression(node.Expression)),
-				s => s.Replace(node, new AssignmentExpression (
-					CSharpUtil.GetInnerMostExpression(node.Expression).Clone(),
-					node.Operator == UnaryOperatorType.PostIncrement ? AssignmentOperatorType.Add : AssignmentOperatorType.Subtract,
-					new PrimitiveExpression(1)
-				)),
-				node.OperatorToken
-			);
-		}
-	}
+  [ContextAction("Replace postfix expression with assignment", Description = "Replace postfix expression with assignment")]
+  public class ReplacePostfixExpressionWithAssignmentAction : SpecializedCodeAction<UnaryOperatorExpression>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, UnaryOperatorExpression node)
+    {
+      if (node.Operator != UnaryOperatorType.PostIncrement && node.Operator != UnaryOperatorType.PostDecrement)
+        return null;
+      string desc = node.Operator == UnaryOperatorType.PostIncrement ? context.TranslateString("Replace with '{0} += 1'") : context.TranslateString("Replace with '{0} -= 1'");
+      return new CodeAction(
+        string.Format(desc, CSharpUtil.GetInnerMostExpression(node.Expression)),
+        s => s.Replace(node, new AssignmentExpression (
+          CSharpUtil.GetInnerMostExpression(node.Expression).Clone(),
+          node.Operator == UnaryOperatorType.PostIncrement ? AssignmentOperatorType.Add : AssignmentOperatorType.Subtract,
+          new PrimitiveExpression(1)
+        )),
+        node.OperatorToken
+      );
+    }
+  }
 }
 

@@ -34,56 +34,56 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[Obsolete ("Use the Visual Studio Editor APIs")]
-	class TypeSystemParserNode : TypeExtensionNode
-	{
-		const string ApiDefinitionBuildAction = "ObjcBindingApiDefinition";
+  [Obsolete ("Use the Visual Studio Editor APIs")]
+  class TypeSystemParserNode : TypeExtensionNode
+  {
+    const string ApiDefinitionBuildAction = "ObjcBindingApiDefinition";
 
-		[NodeAttribute (Description="The build actions.")]
-		string[] buildActions = { MonoDevelop.Projects.BuildAction.Compile, ApiDefinitionBuildAction };
+    [NodeAttribute (Description="The build actions.")]
+    string[] buildActions = { MonoDevelop.Projects.BuildAction.Compile, ApiDefinitionBuildAction };
 
-		public string[] BuildActions {
-			get {
-				return buildActions;
-			}
-			set {
-				buildActions = value;
-			}
-		}
+    public string[] BuildActions {
+      get {
+        return buildActions;
+      }
+      set {
+        buildActions = value;
+      }
+    }
 
-		[NodeAttribute (Description="The mime type.")]
-		string mimeType;
+    [NodeAttribute (Description="The mime type.")]
+    string mimeType;
 
-		public string MimeType {
-			get {
-				return mimeType;
-			}
-			set {
-				mimeType = value;
-			}
-		}
-		
-		TypeSystemParser cachedInstance;
-		
-		public TypeSystemParser Parser {
-			get {
-				return cachedInstance ?? (cachedInstance = (TypeSystemParser)CreateInstance ());
-			}
-		}
-		
-		HashSet<string> mimeTypes;
-		public bool CanParse (string mimeType, string buildAction)
-		{
-			if (mimeTypes == null)
-				mimeTypes  = this.mimeType != null ? new HashSet<string> (this.mimeType.Split (',').Select (s => s.Trim ()), StringComparer.Ordinal) : new HashSet<string> (StringComparer.Ordinal);
-			if (!mimeTypes.Contains (mimeType))
-				return false;
+    public string MimeType {
+      get {
+        return mimeType;
+      }
+      set {
+        mimeType = value;
+      }
+    }
+    
+    TypeSystemParser cachedInstance;
+    
+    public TypeSystemParser Parser {
+      get {
+        return cachedInstance ?? (cachedInstance = (TypeSystemParser)CreateInstance ());
+      }
+    }
+    
+    HashSet<string> mimeTypes;
+    public bool CanParse (string mimeType, string buildAction)
+    {
+      if (mimeTypes == null)
+        mimeTypes  = this.mimeType != null ? new HashSet<string> (this.mimeType.Split (',').Select (s => s.Trim ()), StringComparer.Ordinal) : new HashSet<string> (StringComparer.Ordinal);
+      if (!mimeTypes.Contains (mimeType))
+        return false;
 
-			foreach (var action in buildActions) {
- 				if (string.Equals (action, buildAction, StringComparison.OrdinalIgnoreCase) || action == "*")
-					return true;
-			}
-			return false;
-		}
-	}
+      foreach (var action in buildActions) {
+         if (string.Equals (action, buildAction, StringComparison.OrdinalIgnoreCase) || action == "*")
+          return true;
+      }
+      return false;
+    }
+  }
 }

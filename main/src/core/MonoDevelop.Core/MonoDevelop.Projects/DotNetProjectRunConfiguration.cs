@@ -26,15 +26,15 @@
 using System;
 namespace MonoDevelop.Projects
 {
-	public class DotNetProjectRunConfiguration: ProcessRunConfiguration
-	{
-		public DotNetProjectRunConfiguration (string name) : base (name)
-		{
-		}
+  public class DotNetProjectRunConfiguration: ProcessRunConfiguration
+  {
+    public DotNetProjectRunConfiguration (string name) : base (name)
+    {
+    }
 
-		public virtual bool CanRunLibrary {
-			get { return false; }
-		}
-	}
+    public virtual bool CanRunLibrary {
+      get { return false; }
+    }
+  }
 }
 

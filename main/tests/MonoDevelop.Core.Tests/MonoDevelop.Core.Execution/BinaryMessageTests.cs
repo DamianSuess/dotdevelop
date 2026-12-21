@@ -28,98 +28,98 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Core.Execution
 {
-	[TestFixture]
-	public class BinaryMessageTests
-	{
-		public class Data
-		{
-			public Data (Array arr, int expectedEnumerations, int[][] expectedValues)
-			{
-				ExpectedEnumerations = expectedEnumerations;
-				Array = arr;
-			}
+  [TestFixture]
+  public class BinaryMessageTests
+  {
+    public class Data
+    {
+      public Data (Array arr, int expectedEnumerations, int[][] expectedValues)
+      {
+        ExpectedEnumerations = expectedEnumerations;
+        Array = arr;
+      }
 
-			public int ExpectedEnumerations { get; }
-			public Array Array { get; }
-		}
+      public int ExpectedEnumerations { get; }
+      public Array Array { get; }
+    }
 
-		public Data [] TestCase = {
-			new Data (new int[1, 2, 3], 6, new int[][] {
-				new int[] {0, 0, 0},
-				new int[] {0, 0, 1},
-				new int[] {0, 0, 2},
-				new int[] {0, 1, 0},
-				new int[] {0, 1, 1},
-				new int[] {0, 1, 2},
-			}),
-			new Data (new int[0, 0, 0], 0, new int[][] {}),
-			new Data (new int[0, 0, 1], 1, new int[][] { new int[] { 0, 0, 0 } }),
-			new Data (new int[3, 3, 3], 27, new int[][] {
-				new int[] {0, 0, 0},
-				new int[] {0, 0, 1},
-				new int[] {0, 0, 2},
+    public Data [] TestCase = {
+      new Data (new int[1, 2, 3], 6, new int[][] {
+        new int[] {0, 0, 0},
+        new int[] {0, 0, 1},
+        new int[] {0, 0, 2},
+        new int[] {0, 1, 0},
+        new int[] {0, 1, 1},
+        new int[] {0, 1, 2},
+      }),
+      new Data (new int[0, 0, 0], 0, new int[][] {}),
+      new Data (new int[0, 0, 1], 1, new int[][] { new int[] { 0, 0, 0 } }),
+      new Data (new int[3, 3, 3], 27, new int[][] {
+        new int[] {0, 0, 0},
+        new int[] {0, 0, 1},
+        new int[] {0, 0, 2},
 
-				new int[] {0, 1, 0},
-				new int[] {0, 1, 1},
-				new int[] {0, 1, 2},
+        new int[] {0, 1, 0},
+        new int[] {0, 1, 1},
+        new int[] {0, 1, 2},
 
-				new int[] {0, 2, 0},
-				new int[] {0, 2, 1},
-				new int[] {0, 2, 2},
+        new int[] {0, 2, 0},
+        new int[] {0, 2, 1},
+        new int[] {0, 2, 2},
 
-				new int[] {1, 0, 0},
-				new int[] {1, 0, 1},
-				new int[] {1, 0, 2},
+        new int[] {1, 0, 0},
+        new int[] {1, 0, 1},
+        new int[] {1, 0, 2},
 
-				new int[] {1, 1, 0},
-				new int[] {1, 1, 1},
-				new int[] {1, 1, 2},
+        new int[] {1, 1, 0},
+        new int[] {1, 1, 1},
+        new int[] {1, 1, 2},
 
-				new int[] {1, 2, 0},
-				new int[] {1, 2, 1},
-				new int[] {1, 2, 2},
+        new int[] {1, 2, 0},
+        new int[] {1, 2, 1},
+        new int[] {1, 2, 2},
 
-				new int[] {2, 0, 0},
-				new int[] {2, 0, 1},
-				new int[] {2, 0, 2},
+        new int[] {2, 0, 0},
+        new int[] {2, 0, 1},
+        new int[] {2, 0, 2},
 
-				new int[] {2, 1, 0},
-				new int[] {2, 1, 1},
-				new int[] {2, 1, 2},
+        new int[] {2, 1, 0},
+        new int[] {2, 1, 1},
+        new int[] {2, 1, 2},
 
-				new int[] {2, 2, 0},
-				new int[] {2, 2, 1},
-				new int[] {2, 2, 2},
-			}),
-		};
+        new int[] {2, 2, 0},
+        new int[] {2, 2, 1},
+        new int[] {2, 2, 2},
+      }),
+    };
 
-		[TestCaseSource ("TestCase")]
-		public void TestIteration (Data data)
-		{
-			var iter = new BinaryMessage.MultiDimensionalIterator (data.Array);
-			int count = 0;
-			(bool, int []) res;
-			while ((res = iter.TryMoveNext ()).Item1) {
-				count++;
-			}
+    [TestCaseSource ("TestCase")]
+    public void TestIteration (Data data)
+    {
+      var iter = new BinaryMessage.MultiDimensionalIterator (data.Array);
+      int count = 0;
+      (bool, int []) res;
+      while ((res = iter.TryMoveNext ()).Item1) {
+        count++;
+      }
 
-			Assert.AreEqual (data.ExpectedEnumerations, count);
-		}
+      Assert.AreEqual (data.ExpectedEnumerations, count);
+    }
 
-		[Test]
-		public void TestFill ()
-		{
-			int count = 0;
-			var toFill = new int [3, 3, 3];
+    [Test]
+    public void TestFill ()
+    {
+      int count = 0;
+      var toFill = new int [3, 3, 3];
 
-			var iter = new BinaryMessage.MultiDimensionalIterator (toFill);
-			iter.Fill (() => count++);
+      var iter = new BinaryMessage.MultiDimensionalIterator (toFill);
+      iter.Fill (() => count++);
 
-			int expected = 0;
-			foreach (var val in toFill) {
-				Assert.AreEqual (expected, val);
-				expected++;
-			}
-		}
-	}
+      int expected = 0;
+      foreach (var val in toFill) {
+        Assert.AreEqual (expected, val);
+        expected++;
+      }
+    }
+  }
 }

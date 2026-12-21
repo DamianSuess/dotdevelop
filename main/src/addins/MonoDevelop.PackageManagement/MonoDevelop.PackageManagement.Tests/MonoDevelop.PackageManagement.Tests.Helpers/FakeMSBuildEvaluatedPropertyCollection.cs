@@ -31,63 +31,63 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakeMSBuildEvaluatedPropertyCollection : IMSBuildEvaluatedPropertyCollection
-	{
-		public IEnumerable<IMSBuildPropertyEvaluated> Properties {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+  public class FakeMSBuildEvaluatedPropertyCollection : IMSBuildEvaluatedPropertyCollection
+  {
+    public IEnumerable<IMSBuildPropertyEvaluated> Properties {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public IEnumerable<IMSBuildPropertyEvaluated> GetProperties ()
-		{
-			throw new NotImplementedException ();
-		}
+    public IEnumerable<IMSBuildPropertyEvaluated> GetProperties ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public FilePath GetPathValue (string name, FilePath defaultValue = default (FilePath), bool relativeToProject = true, FilePath relativeToPath = default (FilePath))
-		{
-			throw new NotImplementedException ();
-		}
+    public FilePath GetPathValue (string name, FilePath defaultValue = default (FilePath), bool relativeToProject = true, FilePath relativeToPath = default (FilePath))
+    {
+      throw new NotImplementedException ();
+    }
 
-		public IMSBuildPropertyEvaluated GetProperty (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public IMSBuildPropertyEvaluated GetProperty (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Dictionary<string, string> PropertiesDictionary = new Dictionary<string, string> ();
+    public Dictionary<string, string> PropertiesDictionary = new Dictionary<string, string> ();
 
-		public string GetValue (string name, string defaultValue = null)
-		{
-			string result = defaultValue;
-			if (PropertiesDictionary.TryGetValue (name, out result))
-				return result;
+    public string GetValue (string name, string defaultValue = null)
+    {
+      string result = defaultValue;
+      if (PropertiesDictionary.TryGetValue (name, out result))
+        return result;
 
-			return defaultValue;
-		}
+      return defaultValue;
+    }
 
-		public object GetValue (string name, Type type, object defaultValue)
-		{
-			throw new NotImplementedException ();
-		}
+    public object GetValue (string name, Type type, object defaultValue)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public T GetValue<T> (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public T GetValue<T> (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public T GetValue<T> (string name, T defaultValue)
-		{
-			throw new NotImplementedException ();
-		}
+    public T GetValue<T> (string name, T defaultValue)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool HasProperty (string name)
-		{
-			throw new NotImplementedException ();
-		}
+    public bool HasProperty (string name)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool TryGetPathValue (string name, out FilePath value, FilePath defaultValue = default (FilePath), bool relativeToProject = true, FilePath relativeToPath = default (FilePath))
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public bool TryGetPathValue (string name, out FilePath value, FilePath defaultValue = default (FilePath), bool relativeToProject = true, FilePath relativeToPath = default (FilePath))
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

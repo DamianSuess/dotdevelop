@@ -8,12 +8,12 @@ using System.Windows.Forms;
 
 namespace DateAddin
 {
-	[Command ("Insert Date")]
-	class InsertDateCommand: ICommand
-	{
-		public void Run ()
-		{
-			Program.MainWindow.Editor.SelectedText = DateTime.Now.ToShortDateString ();
-		}
-	}
+  [Command ("Insert Date")]
+  class InsertDateCommand: ICommand
+  {
+    public void Run ()
+    {
+      Program.MainWindow.Editor.SelectedText = DateTime.Now.ToShortDateString ();
+    }
+  }
 }

@@ -1,11 +1,11 @@
 ﻿namespace Xamarin.PropertyEditing.Windows
 {
-	internal class EnumEditorControl
-		: PropertyEditorControl
-	{
-		public EnumEditorControl ()
-		{
-			DefaultStyleKey = typeof(EnumEditorControl);
-		}
-	}
+  internal class EnumEditorControl
+    : PropertyEditorControl
+  {
+    public EnumEditorControl ()
+    {
+      DefaultStyleKey = typeof(EnumEditorControl);
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // RazorSymbols.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -31,91 +31,91 @@ using System.Text;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public static class RazorSymbols
-	{
-		// Single line directives
-		static string[] simpleDirectives = {
-			"inherits",
-			"sessionstate",
-			"model",
-			"layout",
-			"using",
+  public static class RazorSymbols
+  {
+    // Single line directives
+    static string[] simpleDirectives = {
+      "inherits",
+      "sessionstate",
+      "model",
+      "layout",
+      "using",
 
-			//FIXME: these should be for RazorHostKind.Template only
-			"__class",
-			"__property",
-		};
+      //FIXME: these should be for RazorHostKind.Template only
+      "__class",
+      "__property",
+    };
 
-		// Block directives
-		static string[] complexDirectives = {
-			"functions",
-			"section",
-			"helper",
-		};
+    // Block directives
+    static string[] complexDirectives = {
+      "functions",
+      "section",
+      "helper",
+    };
 
-		static IEnumerable<string> directives = complexDirectives.Concat (simpleDirectives);
+    static IEnumerable<string> directives = complexDirectives.Concat (simpleDirectives);
 
-		static string[] statements = {
-			"for",
-			"foreach",
-			"while",
-			"switch",
-			"lock",
-			"if",
-			"try",
-			"do",
-		};
+    static string[] statements = {
+      "for",
+      "foreach",
+      "while",
+      "switch",
+      "lock",
+      "if",
+      "try",
+      "do",
+    };
 
-		public static bool IsDirective (string name)
-		{
-			return directives.Any (d => d == name);
-		}
+    public static bool IsDirective (string name)
+    {
+      return directives.Any (d => d == name);
+    }
 
-		public static bool IsSimpleDirective (string name)
-		{
-			return simpleDirectives.Any (d => d == name);
-		}
+    public static bool IsSimpleDirective (string name)
+    {
+      return simpleDirectives.Any (d => d == name);
+    }
 
-		public static bool IsComplexDirective (string name)
-		{
-			return !IsSimpleDirective (name);
-		}
+    public static bool IsComplexDirective (string name)
+    {
+      return !IsSimpleDirective (name);
+    }
 
-		public static bool IsStatement (string name)
-		{
-			return statements.Any (s => s == name);
-		}
+    public static bool IsStatement (string name)
+    {
+      return statements.Any (s => s == name);
+    }
 
-		public static bool CanBeStatementOrDirective(string name)
-		{
-			if (statements.Any (s => s.StartsWith (name, StringComparison.Ordinal)))
-				return true;
-			return directives.Any (d => d.StartsWith (name, StringComparison.Ordinal));
-		}
+    public static bool CanBeStatementOrDirective(string name)
+    {
+      if (statements.Any (s => s.StartsWith (name, StringComparison.Ordinal)))
+        return true;
+      return directives.Any (d => d.StartsWith (name, StringComparison.Ordinal));
+    }
 
-		static string[] continuedKeywords = {
-			"if", "else", "else if", "try", "catch"
-		};
+    static string[] continuedKeywords = {
+      "if", "else", "else if", "try", "catch"
+    };
 
-		public static bool CanBeContinued (string name)
-		{
-			return continuedKeywords.Any (w => w == name);
-		}
+    public static bool CanBeContinued (string name)
+    {
+      return continuedKeywords.Any (w => w == name);
+    }
 
-		public static IEnumerable<string> PossibleKeywordsAfter (string name)
-		{
-			switch (name) {
-			case "if":
-			case "else if":
-				yield return "else if";
-				yield return "else";
-				break;
-			case "try":
-			case "catch":
-				yield return "catch";
-				yield return "finally";
-				break;
-			}
-		}
-	}
+    public static IEnumerable<string> PossibleKeywordsAfter (string name)
+    {
+      switch (name) {
+      case "if":
+      case "else if":
+        yield return "else if";
+        yield return "else";
+        break;
+      case "try":
+      case "catch":
+        yield return "catch";
+        yield return "finally";
+        break;
+      }
+    }
+  }
 }

@@ -43,41 +43,41 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	class GotoDeclarationHandler : CommandHandler
-	{
-		internal static MonoDevelop.Ide.FindInFiles.SearchResult GetJumpTypePartSearchResult (Microsoft.CodeAnalysis.ISymbol part, Microsoft.CodeAnalysis.Location location)
-		{
-			var provider = new MonoDevelop.Ide.FindInFiles.FileProvider (location.SourceTree.FilePath);
-			var doc = TextEditorFactory.CreateNewDocument ();
-			doc.Text = provider.ReadString ().ReadToEnd ();
-			int position = location.SourceSpan.Start;
-			while (position + part.Name.Length < doc.Length) {
-				if (doc.GetTextAt (position, part.Name.Length) == part.Name)
-					break;
-				position++;
-			}
-			return new MonoDevelop.Ide.FindInFiles.SearchResult (provider, position, part.Name.Length);
-		}
+  class GotoDeclarationHandler : CommandHandler
+  {
+    internal static MonoDevelop.Ide.FindInFiles.SearchResult GetJumpTypePartSearchResult (Microsoft.CodeAnalysis.ISymbol part, Microsoft.CodeAnalysis.Location location)
+    {
+      var provider = new MonoDevelop.Ide.FindInFiles.FileProvider (location.SourceTree.FilePath);
+      var doc = TextEditorFactory.CreateNewDocument ();
+      doc.Text = provider.ReadString ().ReadToEnd ();
+      int position = location.SourceSpan.Start;
+      while (position + part.Name.Length < doc.Length) {
+        if (doc.GetTextAt (position, part.Name.Length) == part.Name)
+          break;
+        position++;
+      }
+      return new MonoDevelop.Ide.FindInFiles.SearchResult (provider, position, part.Name.Length);
+    }
 
-		protected override void Run (object data)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.FileName == FilePath.Null || doc.Editor == null)
-				return;
-			Run (doc);
-		}
+    protected override void Run (object data)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.FileName == FilePath.Null || doc.Editor == null)
+        return;
+      Run (doc);
+    }
 
-		public static void Run (MonoDevelop.Ide.Gui.Document doc)
-		{
-			GoToDefinitionService.TryGoToDefinition (doc.DocumentContext.AnalysisDocument, doc.Editor.CaretOffset, default(CancellationToken));
-		}
-		
-		public static void JumpToDeclaration (MonoDevelop.Ide.Gui.Document doc, RefactoringSymbolInfo info)
-		{
-			if (info.Symbol != null)
-				RefactoringService.RoslynJumpToDeclaration (info.Symbol, doc.Owner as Projects.Project);
-			if (info.CandidateSymbols.Length > 0)
-				RefactoringService.RoslynJumpToDeclaration (info.CandidateSymbols[0], doc.Owner as Projects.Project);
-		}
-	}
+    public static void Run (MonoDevelop.Ide.Gui.Document doc)
+    {
+      GoToDefinitionService.TryGoToDefinition (doc.DocumentContext.AnalysisDocument, doc.Editor.CaretOffset, default(CancellationToken));
+    }
+    
+    public static void JumpToDeclaration (MonoDevelop.Ide.Gui.Document doc, RefactoringSymbolInfo info)
+    {
+      if (info.Symbol != null)
+        RefactoringService.RoslynJumpToDeclaration (info.Symbol, doc.Owner as Projects.Project);
+      if (info.CandidateSymbols.Length > 0)
+        RefactoringService.RoslynJumpToDeclaration (info.CandidateSymbols[0], doc.Owner as Projects.Project);
+    }
+  }
 }

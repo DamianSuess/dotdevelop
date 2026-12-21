@@ -33,42 +33,42 @@ using System.ComponentModel;
 
 namespace MonoDevelop.DesignerSupport
 {
-	class FilePathPropertyInfo
-		: DescriptorPropertyInfo, IEquatable<DescriptorPropertyInfo>
-	{
-		public FilePathPropertyInfo (TypeDescriptorContext typeDescriptorContext, ValueSources valueSources) : base (typeDescriptorContext, valueSources)
-		{
-		}
+  class FilePathPropertyInfo
+    : DescriptorPropertyInfo, IEquatable<DescriptorPropertyInfo>
+  {
+    public FilePathPropertyInfo (TypeDescriptorContext typeDescriptorContext, ValueSources valueSources) : base (typeDescriptorContext, valueSources)
+    {
+    }
 
-		public override Type Type => typeof (Xamarin.PropertyEditing.Common.FilePath);
+    public override Type Type => typeof (Xamarin.PropertyEditing.Common.FilePath);
 
-		internal override void SetValue<T> (object target, T value)
-		{
-			try {
-				if (value is Xamarin.PropertyEditing.Common.FilePath filePath) {
-					PropertyDescriptor.SetValue (PropertyProvider, new MonoDevelop.Core.FilePath (filePath.Source));
-				} else {
-					throw new Exception (string.Format ("Value: {0} of type {1} is not a DirectoryPath", value, value.GetType ()));
-				}
-			} catch (Exception ex) {
-				LogInternalError ($"Error trying to get and convert value:'{value}' T:{typeof (T).FullName} ", ex);
-			}
-		}
+    internal override void SetValue<T> (object target, T value)
+    {
+      try {
+        if (value is Xamarin.PropertyEditing.Common.FilePath filePath) {
+          PropertyDescriptor.SetValue (PropertyProvider, new MonoDevelop.Core.FilePath (filePath.Source));
+        } else {
+          throw new Exception (string.Format ("Value: {0} of type {1} is not a DirectoryPath", value, value.GetType ()));
+        }
+      } catch (Exception ex) {
+        LogInternalError ($"Error trying to get and convert value:'{value}' T:{typeof (T).FullName} ", ex);
+      }
+    }
 
-		internal override T GetValue<T> (object target)
-		{
-			try {
-				var currentObject = PropertyDescriptor.GetValue (PropertyProvider);
-				if (currentObject is Core.FilePath filePath) {
-					T result = (T)(object)new Xamarin.PropertyEditing.Common.FilePath (filePath.FullPath);
-					return result;
-				}
-			} catch (Exception ex) {
-				LogInternalError ($"Error trying to get and convert value:'{target}' T:{typeof (T).FullName} ", ex);
-			}
-			return base.GetValue<T> (target);
-		}
-	}
+    internal override T GetValue<T> (object target)
+    {
+      try {
+        var currentObject = PropertyDescriptor.GetValue (PropertyProvider);
+        if (currentObject is Core.FilePath filePath) {
+          T result = (T)(object)new Xamarin.PropertyEditing.Common.FilePath (filePath.FullPath);
+          return result;
+        }
+      } catch (Exception ex) {
+        LogInternalError ($"Error trying to get and convert value:'{target}' T:{typeof (T).FullName} ", ex);
+      }
+      return base.GetValue<T> (target);
+    }
+  }
 }
 
 #endif

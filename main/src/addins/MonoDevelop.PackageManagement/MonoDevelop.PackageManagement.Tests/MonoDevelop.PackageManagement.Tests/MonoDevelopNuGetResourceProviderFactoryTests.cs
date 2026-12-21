@@ -32,39 +32,39 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class MonoDevelopNuGetResourceProviderFactoryTests
-	{
-		[Test]
-		public void CustomProviderFactory_HasSameProvidersAsDefault_ExceptHttpHandlerResourceProvider ()
-		{
-			bool customHttpHandlerResourceV3Provider = false;
-			var customProviderItems = new List<string> ();
-			var defaultProviderItems = new List<string> ();
+  [TestFixture]
+  public class MonoDevelopNuGetResourceProviderFactoryTests
+  {
+    [Test]
+    public void CustomProviderFactory_HasSameProvidersAsDefault_ExceptHttpHandlerResourceProvider ()
+    {
+      bool customHttpHandlerResourceV3Provider = false;
+      var customProviderItems = new List<string> ();
+      var defaultProviderItems = new List<string> ();
 
-			// Touch the MonoDevelopNuGetResourceProviderFactory so it initializes the NuGet Respository.Provider.
-			// The NuGet addin uses MonoDevelopNuGetResourceProviderFactory directly some parts of NuGet create
-			// new SourceRepository instances using Repository.Provider directory.
-			var _ = MonoDevelopNuGetResourceProviderFactory.GetProviders ();
+      // Touch the MonoDevelopNuGetResourceProviderFactory so it initializes the NuGet Respository.Provider.
+      // The NuGet addin uses MonoDevelopNuGetResourceProviderFactory directly some parts of NuGet create
+      // new SourceRepository instances using Repository.Provider directory.
+      var _ = MonoDevelopNuGetResourceProviderFactory.GetProviders ();
 
-			foreach (Lazy<INuGetResourceProvider> item in Repository.Provider.GetCoreV3 ()) {
-				Type type = item.Value.GetType ();
-				if (type == typeof (MonoDevelopHttpHandlerResourceV3Provider)) {
-					type = typeof (HttpHandlerResourceV3Provider);
-					customHttpHandlerResourceV3Provider = true;
-				}
-				customProviderItems.Add (type.Name);
-			}
+      foreach (Lazy<INuGetResourceProvider> item in Repository.Provider.GetCoreV3 ()) {
+        Type type = item.Value.GetType ();
+        if (type == typeof (MonoDevelopHttpHandlerResourceV3Provider)) {
+          type = typeof (HttpHandlerResourceV3Provider);
+          customHttpHandlerResourceV3Provider = true;
+        }
+        customProviderItems.Add (type.Name);
+      }
 
-			var defaultProviderFactory = new Repository.ProviderFactory ();
+      var defaultProviderFactory = new Repository.ProviderFactory ();
 
-			foreach (Lazy<INuGetResourceProvider> item in defaultProviderFactory.GetCoreV3 ()) {
-				Type type = item.Value.GetType ();
-				defaultProviderItems.Add (type.Name);
-			}
+      foreach (Lazy<INuGetResourceProvider> item in defaultProviderFactory.GetCoreV3 ()) {
+        Type type = item.Value.GetType ();
+        defaultProviderItems.Add (type.Name);
+      }
 
-			Assert.AreEqual (defaultProviderItems, customProviderItems);
-			Assert.IsTrue (customHttpHandlerResourceV3Provider, "Custom MonoDevelopHttpHandlerResourceV3Provider not used");
-		}
-	}
+      Assert.AreEqual (defaultProviderItems, customProviderItems);
+      Assert.IsTrue (customHttpHandlerResourceV3Provider, "Custom MonoDevelopHttpHandlerResourceV3Provider not used");
+    }
+  }
 }

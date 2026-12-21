@@ -2,7 +2,7 @@
 // IgnoreFileList - Ignore defects based on a file descriptions
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008-2011 Novell, Inc (http://www.novell.com)
 //
@@ -37,152 +37,152 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme {
 
-	public class IgnoreFileList : BasicIgnoreList {
+  public class IgnoreFileList : BasicIgnoreList {
 
-		private string current_rule;
-		private Dictionary<string, HashSet<string>> assemblies = new Dictionary<string, HashSet<string>> ();
-		private Dictionary<string, HashSet<string>> types = new Dictionary<string, HashSet<string>> ();
-		private Dictionary<string, HashSet<string>> methods = new Dictionary<string, HashSet<string>> ();
-		private Stack<string> files = new Stack<string> ();
+    private string current_rule;
+    private Dictionary<string, HashSet<string>> assemblies = new Dictionary<string, HashSet<string>> ();
+    private Dictionary<string, HashSet<string>> types = new Dictionary<string, HashSet<string>> ();
+    private Dictionary<string, HashSet<string>> methods = new Dictionary<string, HashSet<string>> ();
+    private Stack<string> files = new Stack<string> ();
 
-		public IgnoreFileList (IRunner runner, string fileName)
-			: base (runner)
-		{
-			Push (fileName);
-			Parse ();
-		}
+    public IgnoreFileList (IRunner runner, string fileName)
+      : base (runner)
+    {
+      Push (fileName);
+      Parse ();
+    }
 
-		private void Push (string fileName)
-		{
-			if (!String.IsNullOrEmpty (fileName) && File.Exists (fileName) && !files.Contains (fileName)) {
-				files.Push (fileName);
-			}
-		}
+    private void Push (string fileName)
+    {
+      if (!String.IsNullOrEmpty (fileName) && File.Exists (fileName) && !files.Contains (fileName)) {
+        files.Push (fileName);
+      }
+    }
 
-		private void Parse ()
-		{
-			char [] buffer = new char [4096];
-			while (files.Count > 0) {
-				string fileName = files.Pop ();
-				using (StreamLineReader sr = new StreamLineReader (fileName)) {
-					while (!sr.EndOfStream) {
-						int length = sr.ReadLine (buffer, 0, buffer.Length);
-						ProcessLine (buffer, length);
-					}
-				}
-			}
-			Resolve ();
-			TearDown ();
-		}
+    private void Parse ()
+    {
+      char [] buffer = new char [4096];
+      while (files.Count > 0) {
+        string fileName = files.Pop ();
+        using (StreamLineReader sr = new StreamLineReader (fileName)) {
+          while (!sr.EndOfStream) {
+            int length = sr.ReadLine (buffer, 0, buffer.Length);
+            ProcessLine (buffer, length);
+          }
+        }
+      }
+      Resolve ();
+      TearDown ();
+    }
 
-		static private void Add (IDictionary<string, HashSet<string>> list, string rule, string target)
-		{
-			HashSet<string> rules;
+    static private void Add (IDictionary<string, HashSet<string>> list, string rule, string target)
+    {
+      HashSet<string> rules;
 
-			if (!list.TryGetValue (target, out rules)) {
-				rules = new HashSet<string> ();
-				list.Add (target, rules);
-			}
+      if (!list.TryGetValue (target, out rules)) {
+        rules = new HashSet<string> ();
+        list.Add (target, rules);
+      }
 
-			rules.Add (rule);
-		}
+      rules.Add (rule);
+    }
 
-		static string GetString (char [] buffer, int length)
-		{
-			// skip the 'type' + ':' characters when looking for whitespace separator(s)
-			int start = 2;
-			while (Char.IsWhiteSpace (buffer [start]) && (start < buffer.Length))
-				start++;
+    static string GetString (char [] buffer, int length)
+    {
+      // skip the 'type' + ':' characters when looking for whitespace separator(s)
+      int start = 2;
+      while (Char.IsWhiteSpace (buffer [start]) && (start < buffer.Length))
+        start++;
 
-			int end = length;
-			while (Char.IsWhiteSpace (buffer [end]) && (end >= start))
-				end--;
+      int end = length;
+      while (Char.IsWhiteSpace (buffer [end]) && (end >= start))
+        end--;
 
-			return new string (buffer, start, end - start);
-		}
+      return new string (buffer, start, end - start);
+    }
 
-		private void ProcessLine (char [] buffer, int length)
-		{
-			if (length < 1)
-				return;
+    private void ProcessLine (char [] buffer, int length)
+    {
+      if (length < 1)
+        return;
 
-			switch (buffer [0]) {
-			case '#': // comment
-				break;
-			case 'R': // rule
-				current_rule = GetString (buffer, length);
-				break;
-			case 'A': // assembly - we support Name, FullName and *
-				string target = GetString (buffer, length);
-				if (target == "*") {
-					foreach (AssemblyDefinition assembly in Runner.Assemblies) {
-						Add (assemblies, current_rule, assembly.Name.FullName);
-					}
-				} else {
-					Add (assemblies, current_rule, target);
-				}
-				break;
-			case 'T': // type (no space allowed)
-				Add (types, current_rule, GetString (buffer, length));
-				break;
-			case 'M': // method
-				Add (methods, current_rule, GetString (buffer, length));
-				break;
-			case 'N': // namespace - special case (no need to resolve)
-				base.Add (current_rule, NamespaceDefinition.GetDefinition (GetString (buffer, length)));
-				break;
-			case '@': // include file
-				files.Push (GetString (buffer, length));
-				break;
-			default:
-				Console.Error.WriteLine ("Bad ignore entry : '{0}'", new string (buffer));
-				break;
-			}
-		}
+      switch (buffer [0]) {
+      case '#': // comment
+        break;
+      case 'R': // rule
+        current_rule = GetString (buffer, length);
+        break;
+      case 'A': // assembly - we support Name, FullName and *
+        string target = GetString (buffer, length);
+        if (target == "*") {
+          foreach (AssemblyDefinition assembly in Runner.Assemblies) {
+            Add (assemblies, current_rule, assembly.Name.FullName);
+          }
+        } else {
+          Add (assemblies, current_rule, target);
+        }
+        break;
+      case 'T': // type (no space allowed)
+        Add (types, current_rule, GetString (buffer, length));
+        break;
+      case 'M': // method
+        Add (methods, current_rule, GetString (buffer, length));
+        break;
+      case 'N': // namespace - special case (no need to resolve)
+        base.Add (current_rule, NamespaceDefinition.GetDefinition (GetString (buffer, length)));
+        break;
+      case '@': // include file
+        files.Push (GetString (buffer, length));
+        break;
+      default:
+        Console.Error.WriteLine ("Bad ignore entry : '{0}'", new string (buffer));
+        break;
+      }
+    }
 
-		private void AddList (IMetadataTokenProvider metadata, IEnumerable<string> rules)
-		{
-			foreach (string rule in rules) {
-				base.Add (rule, metadata);
-			}
-		}
+    private void AddList (IMetadataTokenProvider metadata, IEnumerable<string> rules)
+    {
+      foreach (string rule in rules) {
+        base.Add (rule, metadata);
+      }
+    }
 
-		// scan the analyzed code a single time looking for targets
-		private void Resolve ()
-		{
-			HashSet<string> rules;
+    // scan the analyzed code a single time looking for targets
+    private void Resolve ()
+    {
+      HashSet<string> rules;
 
-			foreach (AssemblyDefinition assembly in Runner.Assemblies) {
-				if (assemblies.TryGetValue (assembly.Name.FullName, out rules)) {
-					AddList (assembly, rules);
-				}
-				if (assemblies.TryGetValue (assembly.Name.Name, out rules)) {
-					AddList (assembly, rules);
-				}
+      foreach (AssemblyDefinition assembly in Runner.Assemblies) {
+        if (assemblies.TryGetValue (assembly.Name.FullName, out rules)) {
+          AddList (assembly, rules);
+        }
+        if (assemblies.TryGetValue (assembly.Name.Name, out rules)) {
+          AddList (assembly, rules);
+        }
 
-				foreach (ModuleDefinition module in assembly.Modules) {
-					foreach (TypeDefinition type in module.GetAllTypes ()) {
-						if (types.TryGetValue (type.GetFullName (), out rules)) {
-							AddList (type, rules);
-						}
+        foreach (ModuleDefinition module in assembly.Modules) {
+          foreach (TypeDefinition type in module.GetAllTypes ()) {
+            if (types.TryGetValue (type.GetFullName (), out rules)) {
+              AddList (type, rules);
+            }
 
-						if (type.HasMethods) {
-							foreach (MethodDefinition method in type.Methods) {
-								if (methods.TryGetValue (method.GetFullName (), out rules)) {
-									AddList (method, rules);
-								}
-							}
-						}
-					}
-				}
-			}
-		}
+            if (type.HasMethods) {
+              foreach (MethodDefinition method in type.Methods) {
+                if (methods.TryGetValue (method.GetFullName (), out rules)) {
+                  AddList (method, rules);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
 
-		private void TearDown ()
-		{
-			assemblies.Clear ();
-			types.Clear ();
-			methods.Clear ();
-		}
-	}
+    private void TearDown ()
+    {
+      assemblies.Clear ();
+      types.Clear ();
+      methods.Clear ();
+    }
+  }
 }

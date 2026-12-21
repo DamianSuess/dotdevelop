@@ -31,55 +31,55 @@ using System.Reflection;
 
 namespace MonoDevelop.Core.Serialization
 {
-	class TypeAttributeProvider: ISerializationAttributeProvider
-	{
-		public static ISerializationAttributeProvider Instance = new TypeAttributeProvider ();
-		
-		public object GetCustomAttribute (object ob, Type type, bool inherit)
-		{
-			if (ob is MemberInfo) {
-				if (type != null && !typeof(Attribute).IsAssignableFrom (type))
-					return Attribute.GetCustomAttributes ((MemberInfo)ob, inherit).FirstOrDefault (type.IsInstanceOfType);
-				else
-					return Attribute.GetCustomAttribute ((MemberInfo)ob, type, inherit);
-			}
-			else
-				return null;
-		}
+  class TypeAttributeProvider: ISerializationAttributeProvider
+  {
+    public static ISerializationAttributeProvider Instance = new TypeAttributeProvider ();
+    
+    public object GetCustomAttribute (object ob, Type type, bool inherit)
+    {
+      if (ob is MemberInfo) {
+        if (type != null && !typeof(Attribute).IsAssignableFrom (type))
+          return Attribute.GetCustomAttributes ((MemberInfo)ob, inherit).FirstOrDefault (type.IsInstanceOfType);
+        else
+          return Attribute.GetCustomAttribute ((MemberInfo)ob, type, inherit);
+      }
+      else
+        return null;
+    }
 
-		public object[] GetCustomAttributes (object ob, Type type, bool inherit)
-		{
-			if (ob is MemberInfo) {
-				if (type != null && !typeof(Attribute).IsAssignableFrom (type))
-					return Attribute.GetCustomAttributes ((MemberInfo)ob, inherit).Where (type.IsInstanceOfType).ToArray ();
-				else
-					return Attribute.GetCustomAttributes ((MemberInfo)ob, type, inherit);
-			}
-			else
-				return null;
-		}
+    public object[] GetCustomAttributes (object ob, Type type, bool inherit)
+    {
+      if (ob is MemberInfo) {
+        if (type != null && !typeof(Attribute).IsAssignableFrom (type))
+          return Attribute.GetCustomAttributes ((MemberInfo)ob, inherit).Where (type.IsInstanceOfType).ToArray ();
+        else
+          return Attribute.GetCustomAttributes ((MemberInfo)ob, type, inherit);
+      }
+      else
+        return null;
+    }
 
-		public bool IsDefined (object ob, Type type, bool inherit)
-		{
-			MemberInfo mi = ob as MemberInfo;
-			if (mi != null) {
-				if (type != null && !typeof(Attribute).IsAssignableFrom (type))
-					return Attribute.GetCustomAttributes (mi, inherit).Any (type.IsInstanceOfType);
-				else
-					return Attribute.IsDefined (mi, type, inherit);
-			}
-			else
-				return false;
-		}
-		
-		public ICustomDataItem GetCustomDataItem (object ob)
-		{
-			return ob as ICustomDataItem;
-		}
+    public bool IsDefined (object ob, Type type, bool inherit)
+    {
+      MemberInfo mi = ob as MemberInfo;
+      if (mi != null) {
+        if (type != null && !typeof(Attribute).IsAssignableFrom (type))
+          return Attribute.GetCustomAttributes (mi, inherit).Any (type.IsInstanceOfType);
+        else
+          return Attribute.IsDefined (mi, type, inherit);
+      }
+      else
+        return false;
+    }
+    
+    public ICustomDataItem GetCustomDataItem (object ob)
+    {
+      return ob as ICustomDataItem;
+    }
 
-		public ItemMember[] GetItemMembers (Type type)
-		{
-			return new ItemMember [0];
-		}
-	}
+    public ItemMember[] GetItemMembers (Type type)
+    {
+      return new ItemMember [0];
+    }
+  }
 }

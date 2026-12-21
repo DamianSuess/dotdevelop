@@ -37,52 +37,52 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public abstract class MemberNodeBuilder : TypeNodeBuilder
-	{
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat);
-		}
+  public abstract class MemberNodeBuilder : TypeNodeBuilder
+  {
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((ISymbol)dataObject).ToDisplayString (Ambience.NameFormat);
+    }
 
-		public override Type CommandHandlerType {
-			get { return typeof (MemberNodeCommandHandler); }
-		}
+    public override Type CommandHandlerType {
+      get { return typeof (MemberNodeCommandHandler); }
+    }
 
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			if (!(otherNode.DataItem is ISymbol)) return 1;
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      if (!(otherNode.DataItem is ISymbol)) return 1;
 
-			if (thisNode.Options ["GroupByType"]) {
-				int v1 = GetTypeSortValue (thisNode.DataItem);
-				int v2 = GetTypeSortValue (otherNode.DataItem);
-				if (v1 < v2) return -1;
-				else if (v1 > v2) return 1;
-			}
-			if (thisNode.Options ["GroupByAccess"]) {
-				int v1 = GetAccessSortValue (((ISymbol)thisNode.DataItem).DeclaredAccessibility);
-				int v2 = GetAccessSortValue (((ISymbol)otherNode.DataItem).DeclaredAccessibility);
-				if (v1 < v2) return -1;
-				else if (v1 > v2) return 1;
-			}
-			return DefaultSort;
-		}
+      if (thisNode.Options ["GroupByType"]) {
+        int v1 = GetTypeSortValue (thisNode.DataItem);
+        int v2 = GetTypeSortValue (otherNode.DataItem);
+        if (v1 < v2) return -1;
+        else if (v1 > v2) return 1;
+      }
+      if (thisNode.Options ["GroupByAccess"]) {
+        int v1 = GetAccessSortValue (((ISymbol)thisNode.DataItem).DeclaredAccessibility);
+        int v2 = GetAccessSortValue (((ISymbol)otherNode.DataItem).DeclaredAccessibility);
+        if (v1 < v2) return -1;
+        else if (v1 > v2) return 1;
+      }
+      return DefaultSort;
+    }
 
-		int GetTypeSortValue (object member)
-		{
-			if (member is IFieldSymbol) return 0;
-			if (member is IEventSymbol) return 1;
-			if (member is IPropertySymbol) return 2;
-			if (member is IMethodSymbol) return 3;
-			return 4;
-		}
+    int GetTypeSortValue (object member)
+    {
+      if (member is IFieldSymbol) return 0;
+      if (member is IEventSymbol) return 1;
+      if (member is IPropertySymbol) return 2;
+      if (member is IMethodSymbol) return 3;
+      return 4;
+    }
 
-		int GetAccessSortValue (Accessibility mods)
-		{
-			if ((mods & Accessibility.Private) != 0) return 0;
-			if ((mods & Accessibility.Internal) != 0) return 1;
-			if ((mods & Accessibility.Protected) != 0) return 2;
-			if ((mods & Accessibility.Public) != 0) return 3;
-			return 4;
-		}
-	}
+    int GetAccessSortValue (Accessibility mods)
+    {
+      if ((mods & Accessibility.Private) != 0) return 0;
+      if ((mods & Accessibility.Internal) != 0) return 1;
+      if ((mods & Accessibility.Protected) != 0) return 2;
+      if ((mods & Accessibility.Public) != 0) return 3;
+      return 4;
+    }
+  }
 }

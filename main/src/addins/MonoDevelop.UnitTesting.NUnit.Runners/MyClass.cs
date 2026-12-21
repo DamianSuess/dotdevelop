@@ -26,11 +26,11 @@
 using System;
 namespace MonoDevelop.UnitTesting.NUnit.Runners
 {
-	public class MyClass
-	{
-		public MyClass ()
-		{
-		}
-	}
+  public class MyClass
+  {
+    public MyClass ()
+    {
+    }
+  }
 }
 

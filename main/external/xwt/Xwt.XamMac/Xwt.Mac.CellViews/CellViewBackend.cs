@@ -28,103 +28,103 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class CellViewBackend: ICellViewBackend, ICanvasCellViewBackend
-	{
-		WidgetEvent enabledEvents;
+  public class CellViewBackend: ICellViewBackend, ICanvasCellViewBackend
+  {
+    WidgetEvent enabledEvents;
 
-		public CellViewBackend (NSTableView table, int column)
-		{
-			Table = table;
-			Column = column;
-		}
+    public CellViewBackend (NSTableView table, int column)
+    {
+      Table = table;
+      Column = column;
+    }
 
-		public virtual void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			Frontend = (ICellViewFrontend)frontend;
-			Context = context;
-		}
+    public virtual void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      Frontend = (ICellViewFrontend)frontend;
+      Context = context;
+    }
 
-		public ICellViewFrontend Frontend { get; private set; }
+    public ICellViewFrontend Frontend { get; private set; }
 
-		public ICellViewEventSink EventSink { get; private set; }
+    public ICellViewEventSink EventSink { get; private set; }
 
-		public ApplicationContext Context { get; private set; }
+    public ApplicationContext Context { get; private set; }
 
-		internal NSView CurrentCellView { get; private set; }
+    internal NSView CurrentCellView { get; private set; }
 
-		public int Column { get; private set; }
+    public int Column { get; private set; }
 
-		public NSTableView Table { get; internal set; }
+    public NSTableView Table { get; internal set; }
 
-		internal ITablePosition CurrentPosition { get; private set; }
+    internal ITablePosition CurrentPosition { get; private set; }
 
-		internal void Load (ICellRenderer cell)
-		{
-			CurrentCellView = (NSView)cell;
-			CurrentPosition = cell.CellContainer.TablePosition;
-			EventSink = Frontend.Load (cell.CellContainer);
-		}
-		
-		public virtual void EnableEvent (object eventId)
-		{
-			if (eventId is WidgetEvent)
-				enabledEvents |= (WidgetEvent)eventId;
-		}
-		
-		public virtual void DisableEvent (object eventId)
-		{
-			if (eventId is WidgetEvent)
-				enabledEvents &= ~(WidgetEvent)eventId;
-		}
+    internal void Load (ICellRenderer cell)
+    {
+      CurrentCellView = (NSView)cell;
+      CurrentPosition = cell.CellContainer.TablePosition;
+      EventSink = Frontend.Load (cell.CellContainer);
+    }
+    
+    public virtual void EnableEvent (object eventId)
+    {
+      if (eventId is WidgetEvent)
+        enabledEvents |= (WidgetEvent)eventId;
+    }
+    
+    public virtual void DisableEvent (object eventId)
+    {
+      if (eventId is WidgetEvent)
+        enabledEvents &= ~(WidgetEvent)eventId;
+    }
 
-		public bool GetIsEventEnabled (WidgetEvent eventId)
-		{
-			return enabledEvents.HasFlag (eventId);
-		}
+    public bool GetIsEventEnabled (WidgetEvent eventId)
+    {
+      return enabledEvents.HasFlag (eventId);
+    }
 
-		public void QueueDraw ()
-		{
-			CurrentCellView.NeedsDisplay = true;
-		}
+    public void QueueDraw ()
+    {
+      CurrentCellView.NeedsDisplay = true;
+    }
 
-		public void QueueResize ()
-		{
-			CurrentCellView.NeedsDisplay = true;
-			((ICellRenderer)CurrentCellView).CellContainer.InvalidateRowHeight ();
-		}
+    public void QueueResize ()
+    {
+      CurrentCellView.NeedsDisplay = true;
+      ((ICellRenderer)CurrentCellView).CellContainer.InvalidateRowHeight ();
+    }
 
-		public Rectangle CellBounds {
-			get {
-				return CurrentCellView.ConvertRectToView (CurrentCellView.Frame, Table).ToXwtRect ();
-			}
-		}
+    public Rectangle CellBounds {
+      get {
+        return CurrentCellView.ConvertRectToView (CurrentCellView.Frame, Table).ToXwtRect ();
+      }
+    }
 
-		public Rectangle BackgroundBounds {
-			get {
-				return CurrentCellView.ConvertRectToView (CurrentCellView.Frame, ((ICellRenderer)CurrentCellView).CellContainer.Superview).ToXwtRect ();
-			}
-		}
+    public Rectangle BackgroundBounds {
+      get {
+        return CurrentCellView.ConvertRectToView (CurrentCellView.Frame, ((ICellRenderer)CurrentCellView).CellContainer.Superview).ToXwtRect ();
+      }
+    }
 
-		public bool Selected {
-			get {
-				if (CurrentPosition is TableRow)
-					return Table.IsRowSelected (((TableRow)CurrentPosition).Row);
-				return Table.IsRowSelected (Table.RowForView (CurrentCellView));
-			}
-		}
+    public bool Selected {
+      get {
+        if (CurrentPosition is TableRow)
+          return Table.IsRowSelected (((TableRow)CurrentPosition).Row);
+        return Table.IsRowSelected (Table.RowForView (CurrentCellView));
+      }
+    }
 
-		public bool HasFocus {
-			get {
-				return CurrentCellView?.Window != null && CurrentCellView.Window.FirstResponder == CurrentCellView;
-			}
-		}
+    public bool HasFocus {
+      get {
+        return CurrentCellView?.Window != null && CurrentCellView.Window.FirstResponder == CurrentCellView;
+      }
+    }
 
-		public bool IsHighlighted {
-			get {
-				// TODO
-				return false;
-			}
-		}
-	}
+    public bool IsHighlighted {
+      get {
+        // TODO
+        return false;
+      }
+    }
+  }
 }
 

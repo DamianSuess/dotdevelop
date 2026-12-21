@@ -32,40 +32,40 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class LocalCopyReferenceMaintainer : IDisposable
-	{
-		readonly IPackageManagementEvents packageManagementEvents;
-		List<ProjectReference> referencesRemovedWithLocalCopyFalse = new List<ProjectReference> ();
+  internal class LocalCopyReferenceMaintainer : IDisposable
+  {
+    readonly IPackageManagementEvents packageManagementEvents;
+    List<ProjectReference> referencesRemovedWithLocalCopyFalse = new List<ProjectReference> ();
 
-		public LocalCopyReferenceMaintainer (IPackageManagementEvents packageManagementEvents)
-		{
-			this.packageManagementEvents = packageManagementEvents;
-			packageManagementEvents.ReferenceRemoving += ProjectReferenceBeingRemoved;
-			packageManagementEvents.ReferenceAdding += ProjectReferenceBeingAdded;
-		}
+    public LocalCopyReferenceMaintainer (IPackageManagementEvents packageManagementEvents)
+    {
+      this.packageManagementEvents = packageManagementEvents;
+      packageManagementEvents.ReferenceRemoving += ProjectReferenceBeingRemoved;
+      packageManagementEvents.ReferenceAdding += ProjectReferenceBeingAdded;
+    }
 
-		void ProjectReferenceBeingRemoved (object sender, DotNetProjectReferenceEventArgs e)
-		{
-			if (!e.Reference.LocalCopy) {
-				referencesRemovedWithLocalCopyFalse.Add (e.Reference);
-			}
-		}
+    void ProjectReferenceBeingRemoved (object sender, DotNetProjectReferenceEventArgs e)
+    {
+      if (!e.Reference.LocalCopy) {
+        referencesRemovedWithLocalCopyFalse.Add (e.Reference);
+      }
+    }
 
-		void ProjectReferenceBeingAdded (object sender, DotNetProjectReferenceEventArgs e)
-		{
-			e.Reference.LocalCopy = referencesRemovedWithLocalCopyFalse.All (reference => !IsMatch (reference, e.Reference));
-		}
+    void ProjectReferenceBeingAdded (object sender, DotNetProjectReferenceEventArgs e)
+    {
+      e.Reference.LocalCopy = referencesRemovedWithLocalCopyFalse.All (reference => !IsMatch (reference, e.Reference));
+    }
 
-		static bool IsMatch (ProjectReference a, ProjectReference b)
-		{
-			return String.Equals (a.Reference, b.Reference, StringComparison.OrdinalIgnoreCase);
-		}
+    static bool IsMatch (ProjectReference a, ProjectReference b)
+    {
+      return String.Equals (a.Reference, b.Reference, StringComparison.OrdinalIgnoreCase);
+    }
 
-		public void Dispose ()
-		{
-			packageManagementEvents.ReferenceRemoving -= ProjectReferenceBeingRemoved;
-			packageManagementEvents.ReferenceAdding -= ProjectReferenceBeingAdded;
-		}
-	}
+    public void Dispose ()
+    {
+      packageManagementEvents.ReferenceRemoving -= ProjectReferenceBeingRemoved;
+      packageManagementEvents.ReferenceAdding -= ProjectReferenceBeingAdded;
+    }
+  }
 }
 

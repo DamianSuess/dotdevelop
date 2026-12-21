@@ -8,24 +8,24 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.Debugger.VSTextView.QuickInfo
 {
-	[Export (typeof (IAsyncQuickInfoSourceProvider))]
-	[Name ("MonodevelopDebugger")]
-	[Order]
-	[ContentType ("any")]
-	class DebuggerQuickInfoSourceProvider : IAsyncQuickInfoSourceProvider
-	{
-		[ImportMany]
-		internal IEnumerable<Lazy<IDebugInfoProvider>> debugInfoProviders = null;
+  [Export (typeof (IAsyncQuickInfoSourceProvider))]
+  [Name ("MonodevelopDebugger")]
+  [Order]
+  [ContentType ("any")]
+  class DebuggerQuickInfoSourceProvider : IAsyncQuickInfoSourceProvider
+  {
+    [ImportMany]
+    internal IEnumerable<Lazy<IDebugInfoProvider>> debugInfoProviders = null;
 
-		[Import]
-		internal ITextDocumentFactoryService textDocumentFactoryService { get; set; }
+    [Import]
+    internal ITextDocumentFactoryService textDocumentFactoryService { get; set; }
 
-		[Import]
-		internal JoinableTaskContext joinableTaskContext;
+    [Import]
+    internal JoinableTaskContext joinableTaskContext;
 
-		public IAsyncQuickInfoSource TryCreateQuickInfoSource (ITextBuffer textBuffer)
-		{
-			return new DebuggerQuickInfoSource (this, textBuffer);
-		}
-	}
+    public IAsyncQuickInfoSource TryCreateQuickInfoSource (ITextBuffer textBuffer)
+    {
+      return new DebuggerQuickInfoSource (this, textBuffer);
+    }
+  }
 }

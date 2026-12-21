@@ -32,20 +32,20 @@ using System.IO;
 
 namespace Mono.Addins
 {
-	public interface IProgressMonitor: IDisposable
-	{
-		void BeginTask (string name, int totalWork);
-		void BeginStepTask (string name, int totalWork, int stepSize);
-		void EndTask ();
-		void Step (int work);
-		
-		TextWriter Log { get; }
-		int LogLevel { get; }
-		
-		void ReportWarning (string message);
-		void ReportError (string message, Exception exception);
-		
-		bool IsCancelRequested { get; }
-		void Cancel ();
-	}
+  public interface IProgressMonitor: IDisposable
+  {
+    void BeginTask (string name, int totalWork);
+    void BeginStepTask (string name, int totalWork, int stepSize);
+    void EndTask ();
+    void Step (int work);
+    
+    TextWriter Log { get; }
+    int LogLevel { get; }
+    
+    void ReportWarning (string message);
+    void ReportError (string message, Exception exception);
+    
+    bool IsCancelRequested { get; }
+    void Cancel ();
+  }
 }

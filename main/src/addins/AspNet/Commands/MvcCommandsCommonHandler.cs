@@ -32,26 +32,26 @@ using MonoDevelop.AspNet.Projects;
 
 namespace MonoDevelop.AspNet.Commands
 {
-	static class MvcCommandsCommonHandler
-	{
-		public static void Update (CommandInfo info)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.Owner == null || doc.DocumentContext.ParsedDocument == null) {
-				info.Enabled = info.Visible = false;
-				return;
-			}
-			var aspFlavor = doc.Owner.GetService<AspNetAppProjectFlavor> ();
-			if (aspFlavor == null || !aspFlavor.IsAspMvcProject) {
-				info.Enabled = info.Visible = false;
-				return;
-			}
+  static class MvcCommandsCommonHandler
+  {
+    public static void Update (CommandInfo info)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.Owner == null || doc.DocumentContext.ParsedDocument == null) {
+        info.Enabled = info.Visible = false;
+        return;
+      }
+      var aspFlavor = doc.Owner.GetService<AspNetAppProjectFlavor> ();
+      if (aspFlavor == null || !aspFlavor.IsAspMvcProject) {
+        info.Enabled = info.Visible = false;
+        return;
+      }
 
-			var method = MethodDeclarationAtCaret.Create (doc);
-			if (method.IsMethodFound && method.IsParentMvcController () && method.IsMvcViewMethod ())
-				return;
+      var method = MethodDeclarationAtCaret.Create (doc);
+      if (method.IsMethodFound && method.IsParentMvcController () && method.IsMvcViewMethod ())
+        return;
 
-			info.Enabled = info.Visible = false;
-		}
-	}
+      info.Enabled = info.Visible = false;
+    }
+  }
 }

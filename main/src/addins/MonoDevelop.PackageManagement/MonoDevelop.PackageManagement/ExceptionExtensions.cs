@@ -29,20 +29,20 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class ExceptionExtensions
-	{
-		public static bool IsOperationCanceledException (this Exception ex)
-		{
-			var baseEx = ex.GetBaseException ();
-			if (baseEx is OperationCanceledException)
-				return true;
+  static class ExceptionExtensions
+  {
+    public static bool IsOperationCanceledException (this Exception ex)
+    {
+      var baseEx = ex.GetBaseException ();
+      if (baseEx is OperationCanceledException)
+        return true;
 
-			if (baseEx is NuGetProtocolException) {
-				// NuGet has the TaskCanceledException as an InnerException.
-				return baseEx.InnerException is OperationCanceledException;
-			}
+      if (baseEx is NuGetProtocolException) {
+        // NuGet has the TaskCanceledException as an InnerException.
+        return baseEx.InnerException is OperationCanceledException;
+      }
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

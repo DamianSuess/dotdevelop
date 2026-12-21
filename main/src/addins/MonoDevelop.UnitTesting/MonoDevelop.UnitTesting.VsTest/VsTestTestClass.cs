@@ -37,78 +37,78 @@ using MonoDevelop.UnitTesting;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class VsTestTestClass : UnitTestGroup, IVsTestTestProvider
-	{
-		public Project Project { get; private set; }
-		IVsTestTestRunner testRunner;
-		SourceCodeLocation sourceCodeLocation;
-		CancellationTokenSource cts;
+  class VsTestTestClass : UnitTestGroup, IVsTestTestProvider
+  {
+    public Project Project { get; private set; }
+    IVsTestTestRunner testRunner;
+    SourceCodeLocation sourceCodeLocation;
+    CancellationTokenSource cts;
 
-		public VsTestTestClass (IVsTestTestRunner testRunner, Project project, VsTestUnitTest vsTestUnit)
-			: base (vsTestUnit.FixtureTypeName)
-		{
-			Project = project;
-			this.testRunner = testRunner;
-			FixtureTypeName = vsTestUnit.FixtureTypeName;
-			TestSourceCodeDocumentId = string.IsNullOrEmpty (vsTestUnit.FixtureTypeNamespace) ? FixtureTypeName : vsTestUnit.FixtureTypeNamespace + "." + FixtureTypeName;
-			cts = new CancellationTokenSource ();
-			var token = cts.Token;
-			IdeApp.TypeSystemService.GetCompilationAsync (Project, token).ContinueWith ((t) => {
-				if (token.IsCancellationRequested)
-					return;
-				var className = TestSourceCodeDocumentId;
-				var compilation = t.Result;
-				if (compilation == null)
-					return;
-				var cls = compilation.GetTypeByMetadataName (className);
-				if (cls == null)
-					return;
-				var source = cls.Locations.FirstOrDefault (l => l.IsInSource);
-				if (source == null)
-					return;
-				var line = source.GetLineSpan ();
-				sourceCodeLocation = new SourceCodeLocation (source.SourceTree.FilePath, line.StartLinePosition.Line, line.StartLinePosition.Character);
-			}, token, TaskContinuationOptions.NotOnFaulted, TaskScheduler.Default).Ignore ();
-		}
+    public VsTestTestClass (IVsTestTestRunner testRunner, Project project, VsTestUnitTest vsTestUnit)
+      : base (vsTestUnit.FixtureTypeName)
+    {
+      Project = project;
+      this.testRunner = testRunner;
+      FixtureTypeName = vsTestUnit.FixtureTypeName;
+      TestSourceCodeDocumentId = string.IsNullOrEmpty (vsTestUnit.FixtureTypeNamespace) ? FixtureTypeName : vsTestUnit.FixtureTypeNamespace + "." + FixtureTypeName;
+      cts = new CancellationTokenSource ();
+      var token = cts.Token;
+      IdeApp.TypeSystemService.GetCompilationAsync (Project, token).ContinueWith ((t) => {
+        if (token.IsCancellationRequested)
+          return;
+        var className = TestSourceCodeDocumentId;
+        var compilation = t.Result;
+        if (compilation == null)
+          return;
+        var cls = compilation.GetTypeByMetadataName (className);
+        if (cls == null)
+          return;
+        var source = cls.Locations.FirstOrDefault (l => l.IsInSource);
+        if (source == null)
+          return;
+        var line = source.GetLineSpan ();
+        sourceCodeLocation = new SourceCodeLocation (source.SourceTree.FilePath, line.StartLinePosition.Line, line.StartLinePosition.Character);
+      }, token, TaskContinuationOptions.NotOnFaulted, TaskScheduler.Default).Ignore ();
+    }
 
-		protected override UnitTestResult OnRun (TestContext testContext)
-		{
-			return testRunner.RunTest (testContext, this).Result;
-		}
+    protected override UnitTestResult OnRun (TestContext testContext)
+    {
+      return testRunner.RunTest (testContext, this).Result;
+    }
 
-		protected override bool OnCanRun (IExecutionHandler executionContext)
-		{
-			return testRunner.CanRunTests (executionContext);
-		}
+    protected override bool OnCanRun (IExecutionHandler executionContext)
+    {
+      return testRunner.CanRunTests (executionContext);
+    }
 
-		public override bool HasTests {
-			get { return true; }
-		}
+    public override bool HasTests {
+      get { return true; }
+    }
 
-		public IEnumerable<TestCase> GetTests ()
-		{
-			foreach (IVsTestTestProvider testProvider in Tests) {
-				foreach (TestCase childTest in testProvider.GetTests ()) {
-					yield return childTest;
-				}
-			}
-		}
+    public IEnumerable<TestCase> GetTests ()
+    {
+      foreach (IVsTestTestProvider testProvider in Tests) {
+        foreach (TestCase childTest in testProvider.GetTests ()) {
+          yield return childTest;
+        }
+      }
+    }
 
-		public override SourceCodeLocation SourceCodeLocation {
-			get {
-				return sourceCodeLocation;
-			}
-		}
+    public override SourceCodeLocation SourceCodeLocation {
+      get {
+        return sourceCodeLocation;
+      }
+    }
 
-		public override void Dispose ()
-		{
-			if (cts != null) {
-				cts.Cancel ();
-				cts.Dispose ();
-				cts = null;
-			}
-			base.Dispose ();
-		}
+    public override void Dispose ()
+    {
+      if (cts != null) {
+        cts.Cancel ();
+        cts.Dispose ();
+        cts = null;
+      }
+      base.Dispose ();
+    }
 
-	}
+  }
 }

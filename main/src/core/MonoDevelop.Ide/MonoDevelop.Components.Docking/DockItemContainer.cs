@@ -37,353 +37,353 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Components.Docking
 {
-	class DockItemContainer: EventBox
-	{
-		DockItem item;
-		Widget widget;
-		Container borderFrame;
-		Box contentBox;
-		VBox mainBox;
+  class DockItemContainer: EventBox
+  {
+    DockItem item;
+    Widget widget;
+    Container borderFrame;
+    Box contentBox;
+    VBox mainBox;
 
-		public DockItemContainer (DockFrame frame, DockItem item)
-		{
-			this.item = item;
-			StyleContext.AddClass ("md-dock");
-			item.LabelChanged += UpdateAccessibilityLabel;
+    public DockItemContainer (DockFrame frame, DockItem item)
+    {
+      this.item = item;
+      StyleContext.AddClass ("md-dock");
+      item.LabelChanged += UpdateAccessibilityLabel;
 
-			mainBox = new VBox ();
-			mainBox.Accessible.SetShouldIgnore (false);
-			UpdateAccessibilityLabel (null, null);
-			Add (mainBox);
+      mainBox = new VBox ();
+      mainBox.Accessible.SetShouldIgnore (false);
+      UpdateAccessibilityLabel (null, null);
+      Add (mainBox);
 
-			mainBox.ResizeMode = Gtk.ResizeMode.Queue;
-			mainBox.Spacing = 0;
-			
-			ShowAll ();
+      mainBox.ResizeMode = Gtk.ResizeMode.Queue;
+      mainBox.Spacing = 0;
+      
+      ShowAll ();
 
-			mainBox.PackStart (item.GetToolbar (DockPositionType.Top).Container, false, false, 0);
-			
-			HBox hbox = new HBox ();
-			hbox.Accessible.SetTitle ("Hbox");
-			hbox.Show ();
-			hbox.PackStart (item.GetToolbar (DockPositionType.Left).Container, false, false, 0);
-			
-			contentBox = new HBox ();
-			hbox.Accessible.SetTitle ("Content");
-			contentBox.Show ();
-			hbox.PackStart (contentBox, true, true, 0);
-			
-			hbox.PackStart (item.GetToolbar (DockPositionType.Right).Container, false, false, 0);
-			
-			mainBox.PackStart (hbox, true, true, 0);
-			
-			mainBox.PackStart (item.GetToolbar (DockPositionType.Bottom).Container, false, false, 0);
-		}
+      mainBox.PackStart (item.GetToolbar (DockPositionType.Top).Container, false, false, 0);
+      
+      HBox hbox = new HBox ();
+      hbox.Accessible.SetTitle ("Hbox");
+      hbox.Show ();
+      hbox.PackStart (item.GetToolbar (DockPositionType.Left).Container, false, false, 0);
+      
+      contentBox = new HBox ();
+      hbox.Accessible.SetTitle ("Content");
+      contentBox.Show ();
+      hbox.PackStart (contentBox, true, true, 0);
+      
+      hbox.PackStart (item.GetToolbar (DockPositionType.Right).Container, false, false, 0);
+      
+      mainBox.PackStart (hbox, true, true, 0);
+      
+      mainBox.PackStart (item.GetToolbar (DockPositionType.Bottom).Container, false, false, 0);
+    }
 
-		void UpdateAccessibilityLabel (object sender, EventArgs args)
-		{
-			mainBox.Accessible.SetTitle (Core.GettextCatalog.GetString ("{0} Pad", item.Label));
-		}
+    void UpdateAccessibilityLabel (object sender, EventArgs args)
+    {
+      mainBox.Accessible.SetTitle (Core.GettextCatalog.GetString ("{0} Pad", item.Label));
+    }
 
-		DockVisualStyle visualStyle;
+    DockVisualStyle visualStyle;
 
-		public DockVisualStyle VisualStyle {
-			get { return visualStyle; }
-			set { visualStyle = value; UpdateVisualStyle (); }
-		}
+    public DockVisualStyle VisualStyle {
+      get { return visualStyle; }
+      set { visualStyle = value; UpdateVisualStyle (); }
+    }
 
-		void OnClickDock (object s, EventArgs a)
-		{
-			if (item.Status == DockItemStatus.AutoHide || item.Status == DockItemStatus.Floating)
-				item.Status = DockItemStatus.Dockable;
-			else
-				item.Status = DockItemStatus.AutoHide;
-		}
+    void OnClickDock (object s, EventArgs a)
+    {
+      if (item.Status == DockItemStatus.AutoHide || item.Status == DockItemStatus.Floating)
+        item.Status = DockItemStatus.Dockable;
+      else
+        item.Status = DockItemStatus.AutoHide;
+    }
 
         protected override void OnDestroyed()
         {
-			item.LabelChanged -= UpdateAccessibilityLabel;
-			base.OnDestroyed();
+      item.LabelChanged -= UpdateAccessibilityLabel;
+      base.OnDestroyed();
         }
 
         public void UpdateContent ()
-		{
-			if (widget != null)
-				((Gtk.Container)widget.Parent).Remove (widget);
-			widget = item.Content;
+    {
+      if (widget != null)
+        ((Gtk.Container)widget.Parent).Remove (widget);
+      widget = item.Content;
 
-			if (item.DrawFrame) {
-				if (borderFrame == null) {
-					borderFrame = new CustomFrame (1, 1, 1, 1);
-					borderFrame.Show ();
-					contentBox.Add (borderFrame);
-				}
-				if (widget != null) {
-					borderFrame.Add (widget);
-					widget.Show ();
-				}
-			}
-			else if (widget != null) {
-				if (borderFrame != null) {
-					contentBox.Remove (borderFrame);
-					borderFrame = null;
-				}
-				contentBox.Add (widget);
-				widget.Show ();
-			}
-			UpdateVisualStyle ();
-		}
+      if (item.DrawFrame) {
+        if (borderFrame == null) {
+          borderFrame = new CustomFrame (1, 1, 1, 1);
+          borderFrame.Show ();
+          contentBox.Add (borderFrame);
+        }
+        if (widget != null) {
+          borderFrame.Add (widget);
+          widget.Show ();
+        }
+      }
+      else if (widget != null) {
+        if (borderFrame != null) {
+          contentBox.Remove (borderFrame);
+          borderFrame = null;
+        }
+        contentBox.Add (widget);
+        widget.Show ();
+      }
+      UpdateVisualStyle ();
+    }
 
-		void UpdateVisualStyle ()
-		{
-			if (VisualStyle != null) {
-				if (VisualStyle.TreeBackgroundColor == MonoDevelop.Ide.Gui.Styles.BrowserPadBackground)
-					StyleContext.AddClass ("md-browser");
-				else
-					StyleContext.RemoveClass ("md-browser");
+    void UpdateVisualStyle ()
+    {
+      if (VisualStyle != null) {
+        if (VisualStyle.TreeBackgroundColor == MonoDevelop.Ide.Gui.Styles.BrowserPadBackground)
+          StyleContext.AddClass ("md-browser");
+        else
+          StyleContext.RemoveClass ("md-browser");
 
-				if (widget != null)
-					SetTreeStyle (widget);
+        if (widget != null)
+          SetTreeStyle (widget);
 
-				item.GetToolbar (DockPositionType.Top).SetStyle (VisualStyle);
-				item.GetToolbar (DockPositionType.Left).SetStyle (VisualStyle);
-				item.GetToolbar (DockPositionType.Right).SetStyle (VisualStyle);
-				item.GetToolbar (DockPositionType.Bottom).SetStyle (VisualStyle);
+        item.GetToolbar (DockPositionType.Top).SetStyle (VisualStyle);
+        item.GetToolbar (DockPositionType.Left).SetStyle (VisualStyle);
+        item.GetToolbar (DockPositionType.Right).SetStyle (VisualStyle);
+        item.GetToolbar (DockPositionType.Bottom).SetStyle (VisualStyle);
 
-				if (VisualStyle.TabStyle == DockTabStyle.Normal)
-					ModifyBg (StateType.Normal, VisualStyle.PadBackgroundColor.Value.ToGdkColor ());
-				//else
-					//ModifyBg (StateType.Normal, Style.Background(StateType.Normal));
-			}
-		}
+        if (VisualStyle.TabStyle == DockTabStyle.Normal)
+          ModifyBg (StateType.Normal, VisualStyle.PadBackgroundColor.Value.ToGdkColor ());
+        //else
+          //ModifyBg (StateType.Normal, Style.Background(StateType.Normal));
+      }
+    }
 
-		void SetTreeStyle (Gtk.Widget w)
-		{
-			if (w is Gtk.ScrolledWindow scroll && MonoDevelop.Core.Platform.IsWindows)
-				scroll.OverlayScrolling = false;
+    void SetTreeStyle (Gtk.Widget w)
+    {
+      if (w is Gtk.ScrolledWindow scroll && MonoDevelop.Core.Platform.IsWindows)
+        scroll.OverlayScrolling = false;
 
-			if (w is Gtk.TreeView) {
-				if (StyleContext.HasClass ("md-browser"))
-					w.StyleContext.AddClass ("md-browser");
-				else
-					w.StyleContext.RemoveClass ("md-browser");
-				if (w.IsRealized)
-					OnTreeRealized (w, null);
-				else
-					w.Realized += OnTreeRealized;
-			}
-			else {
-				var c = w as Gtk.Container;
-				if (c != null) {
-					foreach (var cw in c.Children)
-						SetTreeStyle (cw);
-				}
-			}
-		}
+      if (w is Gtk.TreeView) {
+        if (StyleContext.HasClass ("md-browser"))
+          w.StyleContext.AddClass ("md-browser");
+        else
+          w.StyleContext.RemoveClass ("md-browser");
+        if (w.IsRealized)
+          OnTreeRealized (w, null);
+        else
+          w.Realized += OnTreeRealized;
+      }
+      else {
+        var c = w as Gtk.Container;
+        if (c != null) {
+          foreach (var cw in c.Children)
+            SetTreeStyle (cw);
+        }
+      }
+    }
 
-		void OnTreeRealized (object sender, EventArgs e)
-		{
-			var w = (Gtk.TreeView)sender;
-			if (VisualStyle.TreeBackgroundColor != null) {
-				w.ModifyBase (StateType.Normal, VisualStyle.TreeBackgroundColor.Value.ToGdkColor ());
-				w.ModifyBase (StateType.Insensitive, VisualStyle.TreeBackgroundColor.Value.ToGdkColor ());
-			} else {
-				w.ModifyBase (StateType.Normal, Parent.Style.Base (StateType.Normal));
-				w.ModifyBase (StateType.Insensitive, Parent.Style.Base (StateType.Insensitive));
-			}
-		}
-		
-		protected override bool OnDrawn (Context cr)
-		{
-			if (VisualStyle.TabStyle == DockTabStyle.Normal) {
-				var col = VisualStyle.PadBackgroundColor.Value.ToCairoColor ();
-				cr.Save ();
-				cr.SetSourceColor (col);
-				cr.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
-				cr.Fill ();
-				cr.Restore ();
-			}
+    void OnTreeRealized (object sender, EventArgs e)
+    {
+      var w = (Gtk.TreeView)sender;
+      if (VisualStyle.TreeBackgroundColor != null) {
+        w.ModifyBase (StateType.Normal, VisualStyle.TreeBackgroundColor.Value.ToGdkColor ());
+        w.ModifyBase (StateType.Insensitive, VisualStyle.TreeBackgroundColor.Value.ToGdkColor ());
+      } else {
+        w.ModifyBase (StateType.Normal, Parent.Style.Base (StateType.Normal));
+        w.ModifyBase (StateType.Insensitive, Parent.Style.Base (StateType.Insensitive));
+      }
+    }
+    
+    protected override bool OnDrawn (Context cr)
+    {
+      if (VisualStyle.TabStyle == DockTabStyle.Normal) {
+        var col = VisualStyle.PadBackgroundColor.Value.ToCairoColor ();
+        cr.Save ();
+        cr.SetSourceColor (col);
+        cr.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
+        cr.Fill ();
+        cr.Restore ();
+      }
 
-			return base.OnDrawn (cr);
-		}
-	}
+      return base.OnDrawn (cr);
+    }
+  }
 
-	class CustomFrame: Bin
-	{
-		Gtk.Widget child;
-		int topMargin;
-		int bottomMargin;
-		int leftMargin;
-		int rightMargin;
-		
-		int topPadding;
-		int bottomPadding;
-		int leftPadding;
-		int rightPadding;
+  class CustomFrame: Bin
+  {
+    Gtk.Widget child;
+    int topMargin;
+    int bottomMargin;
+    int leftMargin;
+    int rightMargin;
+    
+    int topPadding;
+    int bottomPadding;
+    int leftPadding;
+    int rightPadding;
 
-		Gdk.Color backgroundColor;
-		Gdk.Color borderColor;
-		bool backgroundColorSet, borderColorSet;
-		
-		public CustomFrame ()
-		{
-		}
-		
-		public CustomFrame (int topMargin, int bottomMargin, int leftMargin, int rightMargin)
-		{
-			SetMargins (topMargin, bottomMargin, leftMargin, rightMargin);
-		}
+    Gdk.Color backgroundColor;
+    Gdk.Color borderColor;
+    bool backgroundColorSet, borderColorSet;
+    
+    public CustomFrame ()
+    {
+    }
+    
+    public CustomFrame (int topMargin, int bottomMargin, int leftMargin, int rightMargin)
+    {
+      SetMargins (topMargin, bottomMargin, leftMargin, rightMargin);
+    }
 
-		protected override void OnStyleSet (Style previous_style)
-		{
-			base.OnStyleSet (previous_style);
-			//if (!borderColorSet)
-				//borderColor = Style.Dark (Gtk.StateType.Normal);
-		}
-		
-		public void SetMargins (int topMargin, int bottomMargin, int leftMargin, int rightMargin)
-		{
-			this.topMargin = topMargin;
-			this.bottomMargin = bottomMargin;
-			this.leftMargin = leftMargin;
-			this.rightMargin = rightMargin;
-		}
-		
-		public void SetPadding (int topPadding, int bottomPadding, int leftPadding, int rightPadding)
-		{
-			this.topPadding = topPadding;
-			this.bottomPadding = bottomPadding;
-			this.leftPadding = leftPadding;
-			this.rightPadding = rightPadding;
-		}
-		
-		public bool GradientBackround { get; set; }
+    protected override void OnStyleSet (Style previous_style)
+    {
+      base.OnStyleSet (previous_style);
+      //if (!borderColorSet)
+        //borderColor = Style.Dark (Gtk.StateType.Normal);
+    }
+    
+    public void SetMargins (int topMargin, int bottomMargin, int leftMargin, int rightMargin)
+    {
+      this.topMargin = topMargin;
+      this.bottomMargin = bottomMargin;
+      this.leftMargin = leftMargin;
+      this.rightMargin = rightMargin;
+    }
+    
+    public void SetPadding (int topPadding, int bottomPadding, int leftPadding, int rightPadding)
+    {
+      this.topPadding = topPadding;
+      this.bottomPadding = bottomPadding;
+      this.leftPadding = leftPadding;
+      this.rightPadding = rightPadding;
+    }
+    
+    public bool GradientBackround { get; set; }
 
-		public Gdk.Color BackgroundColor {
-			get { return backgroundColor; }
-			set { backgroundColor = value; backgroundColorSet = true; }
-		}
+    public Gdk.Color BackgroundColor {
+      get { return backgroundColor; }
+      set { backgroundColor = value; backgroundColorSet = true; }
+    }
 
-		public Gdk.Color BorderColor {
-			get { return borderColor; }
-			set { borderColor = value; borderColorSet = true; }
-		}
+    public Gdk.Color BorderColor {
+      get { return borderColor; }
+      set { borderColor = value; borderColorSet = true; }
+    }
 
-		protected override void OnAdded (Widget widget)
-		{
-			base.OnAdded (widget);
-			child = widget;
-		}
-		
-		protected override void OnRemoved (Widget widget)
-		{
-			base.OnRemoved (widget);
-			child = null;
-		}
+    protected override void OnAdded (Widget widget)
+    {
+      base.OnAdded (widget);
+      child = widget;
+    }
+    
+    protected override void OnRemoved (Widget widget)
+    {
+      base.OnRemoved (widget);
+      child = null;
+    }
 
-		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
-		{
-			if (child != null) {
-				min_width = child.SizeRequest ().Width;
-				min_width += leftMargin + rightMargin + leftPadding + rightPadding;
-			} else {
-				min_width = 0;
-			}
-			natural_width = min_width;
-		}
+    protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
+    {
+      if (child != null) {
+        min_width = child.SizeRequest ().Width;
+        min_width += leftMargin + rightMargin + leftPadding + rightPadding;
+      } else {
+        min_width = 0;
+      }
+      natural_width = min_width;
+    }
 
-		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
-		{
-			if (child != null) {
-				min_height = child.SizeRequest ().Height;
-				min_height += topMargin + bottomMargin + topPadding + bottomPadding;
-			} else {
-				min_height = 0;
-			}
-			natural_height = min_height;
-		}
+    protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+    {
+      if (child != null) {
+        min_height = child.SizeRequest ().Height;
+        min_height += topMargin + bottomMargin + topPadding + bottomPadding;
+      } else {
+        min_height = 0;
+      }
+      natural_height = min_height;
+    }
 
-		protected override void OnSizeAllocated (Gdk.Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			if (allocation.Width > leftMargin + rightMargin + leftPadding + rightPadding) {
-				allocation.X += leftMargin + leftPadding;
-				allocation.Width -= leftMargin + rightMargin + leftPadding + rightPadding;
-			}
-			if (allocation.Height > topMargin + bottomMargin + topPadding + bottomPadding) {
-				allocation.Y += topMargin + topPadding;
-				allocation.Height -= topMargin + bottomMargin + topPadding + bottomPadding;
-			}
-			if (child != null)
-				child.SizeAllocate (allocation);
-		}
+    protected override void OnSizeAllocated (Gdk.Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      if (allocation.Width > leftMargin + rightMargin + leftPadding + rightPadding) {
+        allocation.X += leftMargin + leftPadding;
+        allocation.Width -= leftMargin + rightMargin + leftPadding + rightPadding;
+      }
+      if (allocation.Height > topMargin + bottomMargin + topPadding + bottomPadding) {
+        allocation.Y += topMargin + topPadding;
+        allocation.Height -= topMargin + bottomMargin + topPadding + bottomPadding;
+      }
+      if (child != null)
+        child.SizeAllocate (allocation);
+    }
 
-		protected override bool OnDrawn (Context cr)
-		{
+    protected override bool OnDrawn (Context cr)
+    {
 
-			var rect = new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
-			
-			//Gdk.Rectangle.Right and Bottom are inconsistent
-			int right = rect.X + rect.Width, bottom = rect.Y + rect.Height;
+      var rect = new Gdk.Rectangle (0, 0, AllocatedWidth, AllocatedHeight);
+      
+      //Gdk.Rectangle.Right and Bottom are inconsistent
+      int right = rect.X + rect.Width, bottom = rect.Y + rect.Height;
 
-			var bcolor = backgroundColorSet ? BackgroundColor : MonoDevelop.Ide.Gui.Styles.BackgroundColor.ToGdkColor ();
-			
-			if (GradientBackround) {
-				cr.NewPath ();
-				cr.MoveTo (rect.X, rect.Y);
-				cr.RelLineTo (rect.Width, 0);
-				cr.RelLineTo (0, rect.Height);
-				cr.RelLineTo (-rect.Width, 0);
-				cr.RelLineTo (0, -rect.Height);
-				cr.ClosePath ();
+      var bcolor = backgroundColorSet ? BackgroundColor : MonoDevelop.Ide.Gui.Styles.BackgroundColor.ToGdkColor ();
+      
+      if (GradientBackround) {
+        cr.NewPath ();
+        cr.MoveTo (rect.X, rect.Y);
+        cr.RelLineTo (rect.Width, 0);
+        cr.RelLineTo (0, rect.Height);
+        cr.RelLineTo (-rect.Width, 0);
+        cr.RelLineTo (0, -rect.Height);
+        cr.ClosePath ();
 
-				// FIXME: VV: Remove gradient features
-				using (Cairo.Gradient pat = new Cairo.LinearGradient (rect.X, rect.Y, rect.X, bottom)) {
-					pat.AddColorStop (0, bcolor.ToCairoColor ());
-					Xwt.Drawing.Color gcol = bcolor.ToXwtColor ();
-					gcol.Light -= 0.1;
-					if (gcol.Light < 0)
-						gcol.Light = 0;
-					pat.AddColorStop (1, gcol.ToCairoColor ());
-					cr.SetSource (pat);
-					cr.Fill ();
-				}
-			} else {
-				if (backgroundColorSet) {
-					cr.Save ();
-					cr.Rectangle (rect.X, rect.Y, rect.Width, rect.Height);
-					cr.SetSourceColor (bcolor.ToCairoColor ());
-					cr.Fill ();
-					cr.Restore ();
-				}
-			}
+        // FIXME: VV: Remove gradient features
+        using (Cairo.Gradient pat = new Cairo.LinearGradient (rect.X, rect.Y, rect.X, bottom)) {
+          pat.AddColorStop (0, bcolor.ToCairoColor ());
+          Xwt.Drawing.Color gcol = bcolor.ToXwtColor ();
+          gcol.Light -= 0.1;
+          if (gcol.Light < 0)
+            gcol.Light = 0;
+          pat.AddColorStop (1, gcol.ToCairoColor ());
+          cr.SetSource (pat);
+          cr.Fill ();
+        }
+      } else {
+        if (backgroundColorSet) {
+          cr.Save ();
+          cr.Rectangle (rect.X, rect.Y, rect.Width, rect.Height);
+          cr.SetSourceColor (bcolor.ToCairoColor ());
+          cr.Fill ();
+          cr.Restore ();
+        }
+      }
 
-			base.OnDrawn (cr);
+      base.OnDrawn (cr);
 
-			cr.SetSourceColor (BorderColor.ToCairoColor ());
-				
-			double y = rect.Y + topMargin / 2d;
-			cr.LineWidth = topMargin;
-			cr.Line (rect.X, y, right, y);
-			cr.Stroke ();
-				
-			y = bottom - bottomMargin / 2d;
-			cr.LineWidth = bottomMargin;
-			cr.Line (rect.X, y, right, y);
-			cr.Stroke ();
-				
-			double x = rect.X + leftMargin / 2d;
-			cr.LineWidth = leftMargin;
-			cr.Line (x, rect.Y, x, bottom);
-			cr.Stroke ();
-				
-			x = right - rightMargin / 2d;
-			cr.LineWidth = rightMargin;
-			cr.Line (x, rect.Y, x, bottom);
-			cr.Stroke ();
+      cr.SetSourceColor (BorderColor.ToCairoColor ());
+        
+      double y = rect.Y + topMargin / 2d;
+      cr.LineWidth = topMargin;
+      cr.Line (rect.X, y, right, y);
+      cr.Stroke ();
+        
+      y = bottom - bottomMargin / 2d;
+      cr.LineWidth = bottomMargin;
+      cr.Line (rect.X, y, right, y);
+      cr.Stroke ();
+        
+      double x = rect.X + leftMargin / 2d;
+      cr.LineWidth = leftMargin;
+      cr.Line (x, rect.Y, x, bottom);
+      cr.Stroke ();
+        
+      x = right - rightMargin / 2d;
+      cr.LineWidth = rightMargin;
+      cr.Line (x, rect.Y, x, bottom);
+      cr.Stroke ();
 
-			return false;
+      return false;
 
-		}
-	}
+    }
+  }
 }

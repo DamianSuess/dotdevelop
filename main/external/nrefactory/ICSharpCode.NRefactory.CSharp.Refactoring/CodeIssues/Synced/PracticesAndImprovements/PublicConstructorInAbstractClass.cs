@@ -29,51 +29,51 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Make constructor in abstract class protected",
+  [IssueDescription("Make constructor in abstract class protected",
                       Description = "Constructor in abstract class should not be public",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "PublicConstructorInAbstractClass")]
-	public class PublicConstructorInAbstractClassIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			var unit = context.RootNode as SyntaxTree;
-			if (unit == null)
-				return null;
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<PublicConstructorInAbstractClassIssue>
-		{
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "PublicConstructorInAbstractClass")]
+  public class PublicConstructorInAbstractClassIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      var unit = context.RootNode as SyntaxTree;
+      if (unit == null)
+        return null;
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<PublicConstructorInAbstractClassIssue>
+    {
 
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
-			
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				if (!typeDeclaration.HasModifier(Modifiers.Abstract)) {
-					return;
-				}
-				foreach (var constructor in typeDeclaration.Children.OfType<ConstructorDeclaration>()){
-					VisitConstructorDeclaration(constructor);
-				}
-			}
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
+      
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        if (!typeDeclaration.HasModifier(Modifiers.Abstract)) {
+          return;
+        }
+        foreach (var constructor in typeDeclaration.Children.OfType<ConstructorDeclaration>()){
+          VisitConstructorDeclaration(constructor);
+        }
+      }
 
             public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				if (constructorDeclaration.HasModifier (Modifiers.Public)) {
+      {
+        if (constructorDeclaration.HasModifier (Modifiers.Public)) {
 
                     var makeProtected = new CodeAction(ctx.TranslateString("Make constructor protected"), script => script.Replace(constructorDeclaration.ModifierTokens.First(t => t.Modifier == Modifiers.Public), new CSharpModifierToken(TextLocation.Empty, Modifiers.Protected)), constructorDeclaration.NameToken);
                     var makePrivate = new CodeAction(ctx.TranslateString("Make constructor private"), script => script.Remove(constructorDeclaration.ModifierTokens.First(t => t.Modifier == Modifiers.Public)), constructorDeclaration.NameToken);
 
-					AddIssue(new CodeIssue(constructorDeclaration.NameToken, ctx.TranslateString("Constructor in Abstract Class should not be public"), new[] { makeProtected, makePrivate }));
+          AddIssue(new CodeIssue(constructorDeclaration.NameToken, ctx.TranslateString("Constructor in Abstract Class should not be public"), new[] { makeProtected, makePrivate }));
                 }
-			}
-		}
-	}
+      }
+    }
+  }
 }
 
 

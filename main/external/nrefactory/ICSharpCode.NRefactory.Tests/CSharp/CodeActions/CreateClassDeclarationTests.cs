@@ -30,13 +30,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateClassDeclarationTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestCreateClass ()
-		{
-			Test<CreateClassDeclarationAction> (
+  [TestFixture]
+  public class CreateClassDeclarationTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestCreateClass ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 class TestClass
 {
@@ -61,12 +61,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNestedCreateClass()
-		{
-			Test<CreateClassDeclarationAction>(
+    [Test]
+    public void TestNestedCreateClass()
+    {
+      Test<CreateClassDeclarationAction>(
 @"
 class TestClass
 {
@@ -91,12 +91,12 @@ class TestClass
 	}
 }
 ", 1);
-		}
+    }
 
-		[Test]
-		public void TestEmptyConstructor ()
-		{
-			Test<CreateClassDeclarationAction> (
+    [Test]
+    public void TestEmptyConstructor ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 class TestClass
 {
@@ -117,12 +117,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreatePublicEventArgs ()
-		{
-			Test<CreateClassDeclarationAction> (
+    [Test]
+    public void TestCreatePublicEventArgs ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 class TestClass
 {
@@ -137,12 +137,12 @@ class TestClass
 	public event EventHandler<MyEventArgs> evt;
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreateInternalEventArgs ()
-		{
-			Test<CreateClassDeclarationAction> (
+    [Test]
+    public void TestCreateInternalEventArgs ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 class TestClass
 {
@@ -157,12 +157,12 @@ class TestClass
 	internal event EventHandler<MyEventArgs> evt;
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreateAttribute ()
-		{
-			Test<CreateClassDeclarationAction> (
+    [Test]
+    public void TestCreateAttribute ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 [$MyAttribute]
 class TestClass
@@ -177,12 +177,12 @@ class TestClass
 {
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreateAttributeCase2 ()
-		{
-			Test<CreateClassDeclarationAction> (
+    [Test]
+    public void TestCreateAttributeCase2 ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 [$My]
 class TestClass
@@ -197,12 +197,12 @@ class TestClass
 {
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreateException ()
-		{
-			Test<CreateClassDeclarationAction> (
+    [Test]
+    public void TestCreateException ()
+    {
+      Test<CreateClassDeclarationAction> (
 @"
 class TestClass
 {
@@ -223,24 +223,24 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNotShowInEventTypes()
-		{
-			TestWrongContext<CreateClassDeclarationAction>(
+    [Test]
+    public void TestNotShowInEventTypes()
+    {
+      TestWrongContext<CreateClassDeclarationAction>(
 @"
 class TestClass
 {
 	event $MyEventHandler evt;
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreateClassImplementingInterface()
-		{
-			Test<CreateClassDeclarationAction>(
+    [Test]
+    public void TestCreateClassImplementingInterface()
+    {
+      Test<CreateClassDeclarationAction>(
 @"
 class TestClass
 {
@@ -265,12 +265,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCreateClassExtendingAbstractClass()
-		{
-			Test<CreateClassDeclarationAction>(
+    [Test]
+    public void TestCreateClassExtendingAbstractClass()
+    {
+      Test<CreateClassDeclarationAction>(
 @"
 class TestClass
 {
@@ -301,13 +301,13 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestModifierBug ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    [Test]
+    public void TestModifierBug ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 class TestClass
 {
 	private readonly $Foo _foo;
@@ -321,14 +321,14 @@ class TestClass
 	private readonly Foo _foo;
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestCreateClassFromMemberReferenceExpression ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    [Test]
+    public void TestCreateClassFromMemberReferenceExpression ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 class TestClass
 {
 	void TestMethod ()
@@ -348,16 +348,16 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 10671 - Auto-Fix of Base Class is wrong (generates invalid code) 
-		/// </summary>
-		[Test]
-		public void TestBug10671 ()
-		{
-			var input = @"
+    /// <summary>
+    /// Bug 10671 - Auto-Fix of Base Class is wrong (generates invalid code) 
+    /// </summary>
+    [Test]
+    public void TestBug10671 ()
+    {
+      var input = @"
 namespace TestConsole
 {
     public class Test : $BaseMissing
@@ -365,18 +365,18 @@ namespace TestConsole
     }
 }
 ";
-			// action allowed to create a nested class
-			var context = TestRefactoringContext.Create (input, false);
-			var actions = new CreateClassDeclarationAction().GetActions (context);
-			Assert.AreEqual (1, actions.Count ());
-		}
+      // action allowed to create a nested class
+      var context = TestRefactoringContext.Create (input, false);
+      var actions = new CreateClassDeclarationAction().GetActions (context);
+      Assert.AreEqual (1, actions.Count ());
+    }
 
-		
-		[Test]
-		public void TestCreateInterface ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    
+    [Test]
+    public void TestCreateInterface ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 class TestClass
 {
 	private readonly $IFoo _foo;
@@ -390,16 +390,16 @@ class TestClass
 	private readonly IFoo _foo;
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 10672 - Auto-Fix of Generate Class to fill Generic params does not take in account constraints
-		/// </summary>
-		[Test]
-		public void TestBug10672 ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    /// <summary>
+    /// Bug 10672 - Auto-Fix of Generate Class to fill Generic params does not take in account constraints
+    /// </summary>
+    [Test]
+    public void TestBug10672 ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 namespace TestConsole
 {
     public interface IBase
@@ -450,13 +450,13 @@ namespace TestConsole
     }
 }
 ");
-		}
-		
-		[Test]
-		public void TestStructConstraint ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    }
+    
+    [Test]
+    public void TestStructConstraint ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 public class Test 
 {
 	public void Generate<T> () where T : struct
@@ -484,13 +484,13 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestClassTypeParameter ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    [Test]
+    public void TestClassTypeParameter ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 public class Test 
 {
 	public class Generate<T> where T : struct {}
@@ -514,12 +514,12 @@ public class Test
 	}
 }
 ");
-		}
-		[Test]
-		public void TestClassTypeParameterCase2 ()
-		{
-			Test<CreateClassDeclarationAction> (
-				@"
+    }
+    [Test]
+    public void TestClassTypeParameterCase2 ()
+    {
+      Test<CreateClassDeclarationAction> (
+        @"
 public class Test 
 {
 	public class Generate<T> where T : struct {}
@@ -543,9 +543,9 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
 
 
-	}
+  }
 }

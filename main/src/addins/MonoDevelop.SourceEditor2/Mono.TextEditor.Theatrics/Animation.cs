@@ -28,23 +28,23 @@ using System;
 
 namespace Mono.TextEditor.Theatrics
 {
-	class Animation
-	{
-		public IAnimationDrawer Drawer { get; set; }
-		public Easing Easing { get; set; }
-		public Blocking Blocking  { get; set; }
-		public uint Duration  { get; set; }
-		public AnimationState AnimationState { get; set; }
-		
-		public Animation (IAnimationDrawer drawer, uint duration, Easing easing, Blocking blocking)
-		{
-			this.Drawer = drawer;
-			this.Duration = duration;
-			this.Easing = easing;
-			this.Blocking = blocking;
-			this.AnimationState = AnimationState.Coming;
-		}
-		
-	}
+  class Animation
+  {
+    public IAnimationDrawer Drawer { get; set; }
+    public Easing Easing { get; set; }
+    public Blocking Blocking  { get; set; }
+    public uint Duration  { get; set; }
+    public AnimationState AnimationState { get; set; }
+    
+    public Animation (IAnimationDrawer drawer, uint duration, Easing easing, Blocking blocking)
+    {
+      this.Drawer = drawer;
+      this.Duration = duration;
+      this.Easing = easing;
+      this.Blocking = blocking;
+      this.AnimationState = AnimationState.Coming;
+    }
+    
+  }
 }
 

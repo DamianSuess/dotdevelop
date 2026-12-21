@@ -29,24 +29,24 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class FrameworkReferenceNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(FrameworkReferenceNode); }
-		}
+  class FrameworkReferenceNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(FrameworkReferenceNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var node = (FrameworkReferenceNode)dataObject;
-			return node.Name;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var node = (FrameworkReferenceNode)dataObject;
+      return node.Name;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var node = (FrameworkReferenceNode)dataObject;
-			nodeInfo.Label = node.GetLabel ();
-			nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (node.GetIconId ());
-		}
-	}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var node = (FrameworkReferenceNode)dataObject;
+      nodeInfo.Label = node.GetLabel ();
+      nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (node.GetIconId ());
+    }
+  }
 }

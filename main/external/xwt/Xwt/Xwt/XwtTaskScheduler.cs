@@ -31,60 +31,60 @@ using System.Threading.Tasks;
 
 namespace Xwt
 {
-	/// <summary>
-	/// Marshal every Task to the Xwt UI thread no matter where it's created
-	/// (as opposed to TaskScheduler.FromCurrentSynchronizationContext)
-	/// </summary>
-	class XwtTaskScheduler : TaskScheduler
-	{
-		Toolkit toolkit;
+  /// <summary>
+  /// Marshal every Task to the Xwt UI thread no matter where it's created
+  /// (as opposed to TaskScheduler.FromCurrentSynchronizationContext)
+  /// </summary>
+  class XwtTaskScheduler : TaskScheduler
+  {
+    Toolkit toolkit;
 
-		public XwtTaskScheduler (Toolkit toolkit)
-		{
-			this.toolkit = toolkit;
-		}
+    public XwtTaskScheduler (Toolkit toolkit)
+    {
+      this.toolkit = toolkit;
+    }
 
-		protected override void QueueTask (Task task)
-		{
-			if (Application.UIThread != null)
-				Xwt.Application.Invoke (() => toolkit.Invoke (() => TryExecuteTask (task)));
-			else
-				TryExecuteTask (task);
-		}
+    protected override void QueueTask (Task task)
+    {
+      if (Application.UIThread != null)
+        Xwt.Application.Invoke (() => toolkit.Invoke (() => TryExecuteTask (task)));
+      else
+        TryExecuteTask (task);
+    }
 
-		protected override System.Collections.Generic.IEnumerable<Task> GetScheduledTasks ()
-		{
-			throw new System.NotImplementedException();
-		}
+    protected override System.Collections.Generic.IEnumerable<Task> GetScheduledTasks ()
+    {
+      throw new System.NotImplementedException();
+    }
 
-		protected override bool TryDequeue (Task task)
-		{
-			return false;
-		}
+    protected override bool TryDequeue (Task task)
+    {
+      return false;
+    }
 
-		protected override bool TryExecuteTaskInline (Task task, bool taskWasPreviouslyQueued)
-		{
-			bool success = true;
+    protected override bool TryExecuteTaskInline (Task task, bool taskWasPreviouslyQueued)
+    {
+      bool success = true;
 
-			if (Application.UIThread != null && Application.UIThread.ManagedThreadId != Thread.CurrentThread.ManagedThreadId) {
-				var evt = new ManualResetEvent (false);
-				Xwt.Application.Invoke (() => {
-					success = TryExecuteTask (task);
-					Thread.MemoryBarrier ();
-					evt.Set ();
-				});
-				evt.WaitOne ();
-			} else {
-				success = TryExecuteTask (task);
-			}
+      if (Application.UIThread != null && Application.UIThread.ManagedThreadId != Thread.CurrentThread.ManagedThreadId) {
+        var evt = new ManualResetEvent (false);
+        Xwt.Application.Invoke (() => {
+          success = TryExecuteTask (task);
+          Thread.MemoryBarrier ();
+          evt.Set ();
+        });
+        evt.WaitOne ();
+      } else {
+        success = TryExecuteTask (task);
+      }
 
-			return success;
-		}
+      return success;
+    }
 
-		public override int MaximumConcurrencyLevel {
-			get {
-				return 1;
-			}
-		}
-	}
+    public override int MaximumConcurrencyLevel {
+      get {
+        return 1;
+      }
+    }
+  }
 }

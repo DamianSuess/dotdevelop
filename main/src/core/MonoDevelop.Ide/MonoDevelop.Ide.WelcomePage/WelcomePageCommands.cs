@@ -32,26 +32,26 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	class ShowWelcomePageHandler : CommandHandler
-	{
-		public static void Show ()
-		{
-			WelcomePageService.ShowWelcomePageOrWindow (options: new WelcomeWindowShowOptions (false, true));
-		}
-		
-		protected override void Run()
-		{
-			Show ();
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			if (Platform.IsMac)
-				info.Text = WelcomePageService.HasWindowImplementation ? GettextCatalog.GetString ("Show Start Window") : GettextCatalog.GetString ("Show Welcome Page");
-			else
-				info.Text = WelcomePageService.HasWindowImplementation ? GettextCatalog.GetString ("Start Window") : GettextCatalog.GetString ("Welcome Page");
-			info.Enabled = WelcomePageService.HasWindowImplementation || (!WelcomePageService.HasWindowImplementation && !WelcomePageService.WelcomePageVisible);
-			base.Update (info);
-		}
-	}
+  class ShowWelcomePageHandler : CommandHandler
+  {
+    public static void Show ()
+    {
+      WelcomePageService.ShowWelcomePageOrWindow (options: new WelcomeWindowShowOptions (false, true));
+    }
+    
+    protected override void Run()
+    {
+      Show ();
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      if (Platform.IsMac)
+        info.Text = WelcomePageService.HasWindowImplementation ? GettextCatalog.GetString ("Show Start Window") : GettextCatalog.GetString ("Show Welcome Page");
+      else
+        info.Text = WelcomePageService.HasWindowImplementation ? GettextCatalog.GetString ("Start Window") : GettextCatalog.GetString ("Welcome Page");
+      info.Enabled = WelcomePageService.HasWindowImplementation || (!WelcomePageService.HasWindowImplementation && !WelcomePageService.WelcomePageVisible);
+      base.Update (info);
+    }
+  }
 }

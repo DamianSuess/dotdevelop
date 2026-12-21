@@ -30,22 +30,22 @@ using Mono.Addins;
 
 namespace GuiTester
 {
-	class MainClass
-	{
-		public static void Main (string[] args)
-		{
-			Application.Init ();
-			AddinManager.Initialize();
+  class MainClass
+  {
+    public static void Main (string[] args)
+    {
+      Application.Init ();
+      AddinManager.Initialize();
 
-			AddinManagerWindow.AllowInstall = false;
-			Gtk.Window win = new Gtk.Window (Gtk.WindowType.Toplevel);
-//			win.Show ();
+      AddinManagerWindow.AllowInstall = false;
+      Gtk.Window win = new Gtk.Window (Gtk.WindowType.Toplevel);
+//      win.Show ();
 
-			AddinManagerWindow.Run (win);
+      AddinManagerWindow.Run (win);
 
-			win.DeleteEvent += (o, evArgs) => Application.Quit ();
+      win.DeleteEvent += (o, evArgs) => Application.Quit ();
 
-			Application.Run ();
-		}
-	}
+      Application.Run ();
+    }
+  }
 }

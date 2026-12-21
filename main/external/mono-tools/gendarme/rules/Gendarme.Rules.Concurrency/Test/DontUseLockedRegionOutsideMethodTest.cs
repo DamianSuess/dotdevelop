@@ -2,7 +2,7 @@
 // Unit tests for DontUseLockedRegionOutsideMethodTest
 //
 // Authors:
-//	Andres G. Aragoneses <aaragoneses@novell.com>
+//  Andres G. Aragoneses <aaragoneses@novell.com>
 //
 // Copyright (C) 2008 Andres G. Aragoneses
 //
@@ -34,62 +34,62 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Concurrency {
 
-	[TestFixture]
-	public class DoNotUseLockedRegionOutsideMethodTest : MethodRuleTestFixture<DoNotUseLockedRegionOutsideMethodRule> {
+  [TestFixture]
+  public class DoNotUseLockedRegionOutsideMethodTest : MethodRuleTestFixture<DoNotUseLockedRegionOutsideMethodRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL for p/invokes
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no calls[virt]
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL for p/invokes
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no calls[virt]
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public class Monitors {
+    public class Monitors {
 
-			private Monitors ()
-			{
-			}
+      private Monitors ()
+      {
+      }
 
-			public static void WithLockStatement () {
-				lock ( new object () )
-				{
-					// do something...
-					WithLockStatement ();
-				}
-			}
+      public static void WithLockStatement () {
+        lock ( new object () )
+        {
+          // do something...
+          WithLockStatement ();
+        }
+      }
 
-			public static void WithoutConcurrency () {
-				// do something...
-				WithoutConcurrency ();
-			}
+      public static void WithoutConcurrency () {
+        // do something...
+        WithoutConcurrency ();
+      }
 
-			public static void WithoutThreadExit () {
-				// do something...
-				WithoutThreadExit ();
-				
-				System.Threading.Monitor.Enter ( new object () );
-				
-				// do something...
-				WithoutThreadExit ();
-			}
+      public static void WithoutThreadExit () {
+        // do something...
+        WithoutThreadExit ();
+        
+        System.Threading.Monitor.Enter ( new object () );
+        
+        // do something...
+        WithoutThreadExit ();
+      }
 
-			public static void TwoEnterOneExit ()
-			{
-				lock (new object ()) {
-					System.Threading.Monitor.Enter (new object ());
-				}
-			}
-		}
-	
-		[Test]
-		public void Check ()
-		{
-			AssertRuleSuccess<Monitors> ("WithLockStatement");
-			AssertRuleSuccess<Monitors> ("WithoutConcurrency");
-			AssertRuleFailure<Monitors> ("WithoutThreadExit");
-			AssertRuleFailure<Monitors> ("TwoEnterOneExit");
-		}
-	}
+      public static void TwoEnterOneExit ()
+      {
+        lock (new object ()) {
+          System.Threading.Monitor.Enter (new object ());
+        }
+      }
+    }
+  
+    [Test]
+    public void Check ()
+    {
+      AssertRuleSuccess<Monitors> ("WithLockStatement");
+      AssertRuleSuccess<Monitors> ("WithoutConcurrency");
+      AssertRuleFailure<Monitors> ("WithoutThreadExit");
+      AssertRuleFailure<Monitors> ("TwoEnterOneExit");
+    }
+  }
 }

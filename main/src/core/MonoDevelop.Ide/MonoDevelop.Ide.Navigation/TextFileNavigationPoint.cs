@@ -42,126 +42,126 @@ using Microsoft.VisualStudio.Text.Operations;
 
 namespace MonoDevelop.Ide.Navigation
 {
-	public class TextFileNavigationPoint : DocumentNavigationPoint
-	{
-		int line;
-		int column;
+  public class TextFileNavigationPoint : DocumentNavigationPoint
+  {
+    int line;
+    int column;
 
-		SnapshotPoint? offset;
+    SnapshotPoint? offset;
 
-		public TextFileNavigationPoint (Document doc, ITextView textView)
-			: base (doc)
-		{
-			offset = textView.Caret.Position.BufferPosition;
-			RefreshWithCurrentOffset (textView);
-		}
+    public TextFileNavigationPoint (Document doc, ITextView textView)
+      : base (doc)
+    {
+      offset = textView.Caret.Position.BufferPosition;
+      RefreshWithCurrentOffset (textView);
+    }
 
-		void RefreshWithCurrentOffset (ITextView textView)
-		{
-			if (textView != null && offset is SnapshotPoint sp) {
-				var currentSnapshot = sp.Snapshot.TextBuffer.CurrentSnapshot;
-				var position = sp.TranslateTo (currentSnapshot, PointTrackingMode.Negative).Position;
-				var currentLine = currentSnapshot.GetLineFromPosition (position);
-				line = currentLine.LineNumber;
-				column = position - currentLine.Start.Position;
-			}
-		}
+    void RefreshWithCurrentOffset (ITextView textView)
+    {
+      if (textView != null && offset is SnapshotPoint sp) {
+        var currentSnapshot = sp.Snapshot.TextBuffer.CurrentSnapshot;
+        var position = sp.TranslateTo (currentSnapshot, PointTrackingMode.Negative).Position;
+        var currentLine = currentSnapshot.GetLineFromPosition (position);
+        line = currentLine.LineNumber;
+        column = position - currentLine.Start.Position;
+      }
+    }
 
-		protected override void OnDocumentClosing ()
-		{
-			try {
-				// text source version becomes invalid on document close.
-				if (this.offset is SnapshotPoint point) {
-					var currentSnapshot = point.Snapshot.TextBuffer.CurrentSnapshot;
-					var translatedOffset = point.TranslateTo (currentSnapshot, PointTrackingMode.Positive);
-					var snapshotLine = currentSnapshot.GetLineFromPosition (translatedOffset);
-					line = snapshotLine.LineNumber;
-					column = translatedOffset - snapshotLine.Start.Position;
-					offset = null;
-				}
-			} catch (Exception e) {
-				LoggingService.LogInternalError (e);
-			}
-		}
+    protected override void OnDocumentClosing ()
+    {
+      try {
+        // text source version becomes invalid on document close.
+        if (this.offset is SnapshotPoint point) {
+          var currentSnapshot = point.Snapshot.TextBuffer.CurrentSnapshot;
+          var translatedOffset = point.TranslateTo (currentSnapshot, PointTrackingMode.Positive);
+          var snapshotLine = currentSnapshot.GetLineFromPosition (translatedOffset);
+          line = snapshotLine.LineNumber;
+          column = translatedOffset - snapshotLine.Start.Position;
+          offset = null;
+        }
+      } catch (Exception e) {
+        LoggingService.LogInternalError (e);
+      }
+    }
 
-		public TextFileNavigationPoint (FilePath file, int line, int column)
-			: base (file)
-		{
-			this.line = line;
-			this.column = column;
-		}
+    public TextFileNavigationPoint (FilePath file, int line, int column)
+      : base (file)
+    {
+      this.line = line;
+      this.column = column;
+    }
 
-		public override bool ShouldReplace (NavigationPoint oldPoint)
-		{
-			var tf = oldPoint as TextFileNavigationPoint;
-			if (tf == null)
-				return false;
-			var line1 = this.line;
-			if (this.offset is SnapshotPoint sp1) {
-				var currentSnapshot = sp1.Snapshot.TextBuffer.CurrentSnapshot;
-				var translatedOffset1 = sp1.TranslateTo (currentSnapshot, PointTrackingMode.Positive);
-				line1 = currentSnapshot.GetLineNumberFromPosition (translatedOffset1);
-			}
-			var line2 = tf.line;
-			if (tf.offset is SnapshotPoint sp2) {
-				var currentSnapshot = sp2.Snapshot.TextBuffer.CurrentSnapshot;
-				var translatedOffset2 = sp2.TranslateTo (currentSnapshot, PointTrackingMode.Positive);
-				line2 = currentSnapshot.GetLineNumberFromPosition (translatedOffset2);
-			}
-			return base.Equals (tf) && Math.Abs (line1 - line2) < 5;
-		}
-		
-		
-		public int Line {
-			get { return line; }
-		}
-		
-		public int Column {
-			get { return this.column; }
-		}
-		
-		public override string DisplayName {
-			get {
-				return string.Format ("{0} : {1}", base.DisplayName, Line);
-			}
-		}
-		
-		protected override async Task<Document> DoShow ()
-		{
-			var doc = await base.DoShow ();
-			if (doc != null) {
-				doc.RunWhenContentAdded<ITextView> (textView => {
-					doc.DisableAutoScroll ();
-					JumpToCurrentLocation (textView);
-				});
-			}
-			return doc;
-		}
+    public override bool ShouldReplace (NavigationPoint oldPoint)
+    {
+      var tf = oldPoint as TextFileNavigationPoint;
+      if (tf == null)
+        return false;
+      var line1 = this.line;
+      if (this.offset is SnapshotPoint sp1) {
+        var currentSnapshot = sp1.Snapshot.TextBuffer.CurrentSnapshot;
+        var translatedOffset1 = sp1.TranslateTo (currentSnapshot, PointTrackingMode.Positive);
+        line1 = currentSnapshot.GetLineNumberFromPosition (translatedOffset1);
+      }
+      var line2 = tf.line;
+      if (tf.offset is SnapshotPoint sp2) {
+        var currentSnapshot = sp2.Snapshot.TextBuffer.CurrentSnapshot;
+        var translatedOffset2 = sp2.TranslateTo (currentSnapshot, PointTrackingMode.Positive);
+        line2 = currentSnapshot.GetLineNumberFromPosition (translatedOffset2);
+      }
+      return base.Equals (tf) && Math.Abs (line1 - line2) < 5;
+    }
+    
+    
+    public int Line {
+      get { return line; }
+    }
+    
+    public int Column {
+      get { return this.column; }
+    }
+    
+    public override string DisplayName {
+      get {
+        return string.Format ("{0} : {1}", base.DisplayName, Line);
+      }
+    }
+    
+    protected override async Task<Document> DoShow ()
+    {
+      var doc = await base.DoShow ();
+      if (doc != null) {
+        doc.RunWhenContentAdded<ITextView> (textView => {
+          doc.DisableAutoScroll ();
+          JumpToCurrentLocation (textView);
+        });
+      }
+      return doc;
+    }
 
-		protected void JumpToCurrentLocation (ITextView textView)
-		{
+    protected void JumpToCurrentLocation (ITextView textView)
+    {
 #if !WINDOWS
-			textView.NavigateToLineAndColumn (Math.Max (0, Line), Math.Max (0, Column));
+      textView.NavigateToLineAndColumn (Math.Max (0, Line), Math.Max (0, Column));
 #endif
-		}
+    }
 
-		public override bool Equals (object o)
-		{
-			var other = o as TextFileNavigationPoint;
-			if (other == null)
-				return false;
-			if (this.offset.HasValue != other.offset.HasValue)
-				return false;
-			if (this.offset.HasValue && !other.offset.Value.Equals (offset.Value))
-				return false;
-			return base.Equals (other);
-		}
-		
-		public override int GetHashCode ()
-		{
-			unchecked {
-				return line + base.GetHashCode ();
-			}
-		}
-	}
+    public override bool Equals (object o)
+    {
+      var other = o as TextFileNavigationPoint;
+      if (other == null)
+        return false;
+      if (this.offset.HasValue != other.offset.HasValue)
+        return false;
+      if (this.offset.HasValue && !other.offset.Value.Equals (offset.Value))
+        return false;
+      return base.Equals (other);
+    }
+    
+    public override int GetHashCode ()
+    {
+      unchecked {
+        return line + base.GetHashCode ();
+      }
+    }
+  }
 }

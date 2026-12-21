@@ -29,34 +29,34 @@ using MonoDevelop.Ide.Desktop;
 
 namespace MonoDevelop.Ide
 {
-	public enum PlatformMemoryStatus
-	{
-		Normal,
-		Low,
-		Critical
-	}
+  public enum PlatformMemoryStatus
+  {
+    Normal,
+    Low,
+    Critical
+  }
 
-	public class PlatformMemoryStatusEventArgs : EventArgs
-	{
-		public PlatformMemoryMetadata CounterMetadata { get; }
-		public PlatformMemoryStatus MemoryStatus => CounterMetadata.MemoryStatus;
+  public class PlatformMemoryStatusEventArgs : EventArgs
+  {
+    public PlatformMemoryMetadata CounterMetadata { get; }
+    public PlatformMemoryStatus MemoryStatus => CounterMetadata.MemoryStatus;
 
-		public PlatformMemoryStatusEventArgs (PlatformMemoryMetadata counterMetadata)
-		{
-			CounterMetadata = counterMetadata;
-		}
+    public PlatformMemoryStatusEventArgs (PlatformMemoryMetadata counterMetadata)
+    {
+      CounterMetadata = counterMetadata;
+    }
 
-		[Obsolete ("Use the PlatformMemoryMetadata overload")]
-		public PlatformMemoryStatusEventArgs (PlatformMemoryStatus status) : this (new PlatformMemoryMetadata { MemoryStatus = status })
-		{
-		}
-	}
+    [Obsolete ("Use the PlatformMemoryMetadata overload")]
+    public PlatformMemoryStatusEventArgs (PlatformMemoryStatus status) : this (new PlatformMemoryMetadata { MemoryStatus = status })
+    {
+    }
+  }
 
-	public class PlatformMemoryMetadata : CounterMetadata
-	{
-		public PlatformMemoryStatus MemoryStatus {
-			get => GetProperty<PlatformMemoryStatus> ();
-			set => SetProperty (value);
-		}
-	}
+  public class PlatformMemoryMetadata : CounterMetadata
+  {
+    public PlatformMemoryStatus MemoryStatus {
+      get => GetProperty<PlatformMemoryStatus> ();
+      set => SetProperty (value);
+    }
+  }
 }

@@ -35,77 +35,77 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class AnalyzerPackageMonitor
-	{
-		IPackageManagementEvents packageManagementEvents;
-		List<string> uninstalledFiles = new List<string> ();
+  internal class AnalyzerPackageMonitor
+  {
+    IPackageManagementEvents packageManagementEvents;
+    List<string> uninstalledFiles = new List<string> ();
 
-		public AnalyzerPackageMonitor ()
-		{
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
-			packageManagementEvents.PackageInstalled += PackageInstalled;
-			packageManagementEvents.PackageUninstalling += PackageUninstalling;
-			packageManagementEvents.PackageUninstalled += PackageUninstalled;
-			packageManagementEvents.PackageOperationError += PackageOperationError;
-		}
+    public AnalyzerPackageMonitor ()
+    {
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+      packageManagementEvents.PackageInstalled += PackageInstalled;
+      packageManagementEvents.PackageUninstalling += PackageUninstalling;
+      packageManagementEvents.PackageUninstalled += PackageUninstalled;
+      packageManagementEvents.PackageOperationError += PackageOperationError;
+    }
 
-		void PackageInstalled (object sender, PackageManagementEventArgs e)
-		{
-			try {
-				//var files = GetFiles (e);
-				//Runtime.RunInMainThread (() => {
-				//	AnalyzerPackageService.AddPackageFiles (e.Project.DotNetProject, files);
-				//});
-			} catch (Exception ex) {
-				LoggingService.LogError ("AnalyzerPackageMonitor error.", ex);
-			}
-		}
+    void PackageInstalled (object sender, PackageManagementEventArgs e)
+    {
+      try {
+        //var files = GetFiles (e);
+        //Runtime.RunInMainThread (() => {
+        //  AnalyzerPackageService.AddPackageFiles (e.Project.DotNetProject, files);
+        //});
+      } catch (Exception ex) {
+        LoggingService.LogError ("AnalyzerPackageMonitor error.", ex);
+      }
+    }
 
-		/// <summary>
-		/// TODO: Need to handle when an uninstall fails.
-		/// </summary>
-		void PackageUninstalling (object sender, PackageManagementEventArgs e)
-		{
-			try {
-				uninstalledFiles = GetFiles (e).ToList ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("AnalyzerPackageMonitor error.", ex);
-			}
-		}
+    /// <summary>
+    /// TODO: Need to handle when an uninstall fails.
+    /// </summary>
+    void PackageUninstalling (object sender, PackageManagementEventArgs e)
+    {
+      try {
+        uninstalledFiles = GetFiles (e).ToList ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("AnalyzerPackageMonitor error.", ex);
+      }
+    }
 
-		void PackageUninstalled (object sender, PackageManagementEventArgs e)
-		{
-			try {
-				//Runtime.RunInMainThread (() => {
-				//	AnalyzerPackageService.RemovePackageFiles (e.Project.DotNetProject, uninstalledFiles);
-				//}).Wait ();
-				uninstalledFiles = new List<string> ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("AnalyzerPackageMonitor error.", ex);
-			}
-		}
+    void PackageUninstalled (object sender, PackageManagementEventArgs e)
+    {
+      try {
+        //Runtime.RunInMainThread (() => {
+        //  AnalyzerPackageService.RemovePackageFiles (e.Project.DotNetProject, uninstalledFiles);
+        //}).Wait ();
+        uninstalledFiles = new List<string> ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("AnalyzerPackageMonitor error.", ex);
+      }
+    }
 
-		void PackageOperationError (object sender, EventArgs e)
-		{
-			uninstalledFiles = new List<string> ();
-		}
+    void PackageOperationError (object sender, EventArgs e)
+    {
+      uninstalledFiles = new List<string> ();
+    }
 
-		IEnumerable<string> GetFiles (PackageManagementEventArgs e)
-		{
-			if (String.IsNullOrEmpty (e.PackageFilePath))
-				return new string[0];
+    IEnumerable<string> GetFiles (PackageManagementEventArgs e)
+    {
+      if (String.IsNullOrEmpty (e.PackageFilePath))
+        return new string[0];
 
-			using (var packageStream = File.OpenRead (e.PackageFilePath)) {
-				var zipArchive = new ZipArchive (packageStream); 
+      using (var packageStream = File.OpenRead (e.PackageFilePath)) {
+        var zipArchive = new ZipArchive (packageStream); 
 
-				using (var packageReader = new PackageArchiveReader (zipArchive)) {
-					return packageReader
-						.GetFiles ()
-						.Select (file => Path.GetFullPath (Path.Combine (e.InstallPath, file)))
-						.ToList ();
-				}
-			}
-		}
-	}
+        using (var packageReader = new PackageArchiveReader (zipArchive)) {
+          return packageReader
+            .GetFiles ()
+            .Select (file => Path.GetFullPath (Path.Combine (e.InstallPath, file)))
+            .ToList ();
+        }
+      }
+    }
+  }
 }
 

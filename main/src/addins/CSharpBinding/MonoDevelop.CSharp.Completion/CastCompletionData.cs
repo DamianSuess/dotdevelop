@@ -35,42 +35,42 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.CSharp.Completion
 {
-	class CastCompletionData : RoslynSymbolCompletionData
-	{
-		readonly SemanticModel semanticModel;
-		readonly SyntaxNode nodeToCast;
-		readonly ITypeSymbol targetType;
+  class CastCompletionData : RoslynSymbolCompletionData
+  {
+    readonly SemanticModel semanticModel;
+    readonly SyntaxNode nodeToCast;
+    readonly ITypeSymbol targetType;
 
-		public CastCompletionData (ICompletionDataKeyHandler keyHandler, RoslynCodeCompletionFactory factory, SemanticModel semanticModel, ISymbol symbol, SyntaxNode nodeToCast, ITypeSymbol targetType) : base(keyHandler, factory, symbol)
-		{
-			this.targetType = targetType;
-			this.nodeToCast = nodeToCast;
-			this.semanticModel = semanticModel;
-		}
+    public CastCompletionData (ICompletionDataKeyHandler keyHandler, RoslynCodeCompletionFactory factory, SemanticModel semanticModel, ISymbol symbol, SyntaxNode nodeToCast, ITypeSymbol targetType) : base(keyHandler, factory, symbol)
+    {
+      this.targetType = targetType;
+      this.nodeToCast = nodeToCast;
+      this.semanticModel = semanticModel;
+    }
 
-		public override string GetDisplayDescription (bool isSelected)
-		{
-			var description = "<small>(cast to " + SafeMinimalDisplayString (targetType, semanticModel, nodeToCast.SpanStart, Ambience.LabelFormat) + ")</small>";
-			if (isSelected)
-				return description;
-			return "<span foreground=\"darkgray\">" + description + "</span>";
-		}
+    public override string GetDisplayDescription (bool isSelected)
+    {
+      var description = "<small>(cast to " + SafeMinimalDisplayString (targetType, semanticModel, nodeToCast.SpanStart, Ambience.LabelFormat) + ")</small>";
+      if (isSelected)
+        return description;
+      return "<span foreground=\"darkgray\">" + description + "</span>";
+    }
 
-		public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
-		{
-			var editor = factory.Ext.Editor;
-			var offset = window.CodeCompletionContext.TriggerOffset;
-			using (var undo = editor.OpenUndoGroup ()) {
-				base.InsertCompletionText (window, ref ka, descriptor);
-				var span = nodeToCast.Span;
-				var type = SafeMinimalDisplayString (targetType, semanticModel, nodeToCast.SpanStart, Ambience.LabelFormat);
-				editor.ReplaceText (span.Start, span.Length, "((" + type + ")" + nodeToCast + ")");
-			}
-		}
+    public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
+    {
+      var editor = factory.Ext.Editor;
+      var offset = window.CodeCompletionContext.TriggerOffset;
+      using (var undo = editor.OpenUndoGroup ()) {
+        base.InsertCompletionText (window, ref ka, descriptor);
+        var span = nodeToCast.Span;
+        var type = SafeMinimalDisplayString (targetType, semanticModel, nodeToCast.SpanStart, Ambience.LabelFormat);
+        editor.ReplaceText (span.Start, span.Length, "((" + type + ")" + nodeToCast + ")");
+      }
+    }
 
-		public override bool IsOverload (CompletionData other)
-		{
-			return false;
-		}
-	}
+    public override bool IsOverload (CompletionData other)
+    {
+      return false;
+    }
+  }
 }

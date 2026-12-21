@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing
 {
-	interface IProvidePath
-	{
-		IReadOnlyList<object> GetItemParents (object item);
-	}
+  interface IProvidePath
+  {
+    IReadOnlyList<object> GetItemParents (object item);
+  }
 }

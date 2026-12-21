@@ -30,34 +30,34 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class CommandMethodAttribute: Attribute
-	{
-		object commandId;
-		
-		internal CommandMethodAttribute (object commandId)
-		{
-			this.commandId = commandId;
-		}
-		
-		public object CommandId {
-			get { return commandId; }
-			set { commandId = value; }
-		}
-	}
+  public class CommandMethodAttribute: Attribute
+  {
+    object commandId;
+    
+    internal CommandMethodAttribute (object commandId)
+    {
+      this.commandId = commandId;
+    }
+    
+    public object CommandId {
+      get { return commandId; }
+      set { commandId = value; }
+    }
+  }
 
-	[AttributeUsage (AttributeTargets.Method, AllowMultiple=true)]
-	public class CommandHandlerAttribute: CommandMethodAttribute
-	{
-		public CommandHandlerAttribute (object commandId): base (commandId)
-		{
-		}
-	}
-	
-	[AttributeUsage (AttributeTargets.Method, AllowMultiple=true)]
-	public class CommandUpdateHandlerAttribute: CommandMethodAttribute
-	{
-		public CommandUpdateHandlerAttribute (object commandId): base (commandId)
-		{
-		}
-	}
+  [AttributeUsage (AttributeTargets.Method, AllowMultiple=true)]
+  public class CommandHandlerAttribute: CommandMethodAttribute
+  {
+    public CommandHandlerAttribute (object commandId): base (commandId)
+    {
+    }
+  }
+  
+  [AttributeUsage (AttributeTargets.Method, AllowMultiple=true)]
+  public class CommandUpdateHandlerAttribute: CommandMethodAttribute
+  {
+    public CommandUpdateHandlerAttribute (object commandId): base (commandId)
+    {
+    }
+  }
 }

@@ -33,82 +33,82 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	public class StringTagSelectorButton : MonoDevelop.Components.MenuButton
-	{
-		public StringTagSelectorButton ()
-		{
-			ContextMenuRequested = CreateMenu;
-		}
+  [System.ComponentModel.ToolboxItem(true)]
+  public class StringTagSelectorButton : MonoDevelop.Components.MenuButton
+  {
+    public StringTagSelectorButton ()
+    {
+      ContextMenuRequested = CreateMenu;
+    }
 
-		public StringTagModelDescription TagModel { get; set; }
+    public StringTagModelDescription TagModel { get; set; }
 
-		public Entry TargetEntry { get; set; }
+    public Entry TargetEntry { get; set; }
 
-		void InsertTag (string tag)
-		{
-			if (TargetEntry != null) {
-				int tempInt = TargetEntry.Position;
-				TargetEntry.DeleteSelection();
-				TargetEntry.InsertText ("${" + tag + "}", ref tempInt);
-			}
-		}
+    void InsertTag (string tag)
+    {
+      if (TargetEntry != null) {
+        int tempInt = TargetEntry.Position;
+        TargetEntry.DeleteSelection();
+        TargetEntry.InsertText ("${" + tag + "}", ref tempInt);
+      }
+    }
 
-		ContextMenu CreateMenu(MonoDevelop.Components.MenuButton button)
-		{
-			if (TagModel == null) {
-				return null;
-			}
+    ContextMenu CreateMenu(MonoDevelop.Components.MenuButton button)
+    {
+      if (TagModel == null) {
+        return null;
+      }
 
-			return CreateMenu(true);
-		}
+      return CreateMenu(true);
+    }
 
-		ContextMenu CreateMenu(bool importantOnly)
-		{
-			ContextMenu menu = new ContextMenu();
+    ContextMenu CreateMenu(bool importantOnly)
+    {
+      ContextMenu menu = new ContextMenu();
 
-			bool itemsAdded = false;
-			bool needsSeparator = false;
+      bool itemsAdded = false;
+      bool needsSeparator = false;
 
-			foreach (StringTagDescription[] tags in TagModel.GetTagsGrouped ()) {
-				itemsAdded = false;
+      foreach (StringTagDescription[] tags in TagModel.GetTagsGrouped ()) {
+        itemsAdded = false;
 
 
-				foreach (StringTagDescription tag in tags) {
-					if (tag.Important != importantOnly)
-						continue;
+        foreach (StringTagDescription tag in tags) {
+          if (tag.Important != importantOnly)
+            continue;
 
-					if (itemsAdded && needsSeparator) {
-						var sep = new SeparatorContextMenuItem();
-						needsSeparator = false;
-						menu.Add(sep);
-					}
+          if (itemsAdded && needsSeparator) {
+            var sep = new SeparatorContextMenuItem();
+            needsSeparator = false;
+            menu.Add(sep);
+          }
 
-					var item = new ContextMenuItem(tag.Description);
-					string tagString = tag.Name;
-					item.Clicked += delegate {
-						InsertTag (tagString);
-					};
-					menu.Add (item);
-					itemsAdded = true;
-				}
-				needsSeparator = true;
-			}
+          var item = new ContextMenuItem(tag.Description);
+          string tagString = tag.Name;
+          item.Clicked += delegate {
+            InsertTag (tagString);
+          };
+          menu.Add (item);
+          itemsAdded = true;
+        }
+        needsSeparator = true;
+      }
 
-			if (importantOnly) {
-				var subMenu = CreateMenu (false);
-				if (subMenu.Items.Count > 0) {
-					var sep = new SeparatorContextMenuItem ();
-					menu.Add (sep);
+      if (importantOnly) {
+        var subMenu = CreateMenu (false);
+        if (subMenu.Items.Count > 0) {
+          var sep = new SeparatorContextMenuItem ();
+          menu.Add (sep);
 
-					var item = new ContextMenuItem (GettextCatalog.GetString ("More"));
-					item.SubMenu = subMenu;
-					menu.Add (item);
-				}
-			}
+          var item = new ContextMenuItem (GettextCatalog.GetString ("More"));
+          item.SubMenu = subMenu;
+          menu.Add (item);
+        }
+      }
 
-			return menu;
-		}
-	}
+      return menu;
+    }
+  }
 }
 

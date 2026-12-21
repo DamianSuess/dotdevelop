@@ -28,11 +28,11 @@ using System;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public enum SolutionTemplateVisibility
-	{
-		All,
-		NewSolution,
-		NewProject
-	}
+  public enum SolutionTemplateVisibility
+  {
+    All,
+    NewSolution,
+    NewProject
+  }
 }
 

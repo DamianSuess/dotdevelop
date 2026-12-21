@@ -2,8 +2,8 @@
 // Unit tests for ImplementEqualsAndGetHashCodeInPairRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -35,158 +35,158 @@ using Test.Rules.Definitions;
 using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
-	
-	[TestFixture]
-	public class ImplementEqualsAndGetHashCodeInPairTest : TypeRuleTestFixture<ImplementEqualsAndGetHashCodeInPairRule> {
+  
+  [TestFixture]
+  public class ImplementEqualsAndGetHashCodeInPairTest : TypeRuleTestFixture<ImplementEqualsAndGetHashCodeInPairRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		public class ImplementsEqualsButNotGetHashCode {
-			public override bool Equals (Object obj)
-			{
-				return this == obj;
-			}
-		}
+    public class ImplementsEqualsButNotGetHashCode {
+      public override bool Equals (Object obj)
+      {
+        return this == obj;
+      }
+    }
 
-		[Test]
-		public void EqualsButNotGetHashCodeTest ()
-		{
-			AssertRuleFailure<ImplementsEqualsButNotGetHashCode> (1);
-		}
-			
-		public class ImplementsGetHashCodeButNotEquals {
-			public override int GetHashCode ()
-			{
-				return 2;
-			}
-		}
+    [Test]
+    public void EqualsButNotGetHashCodeTest ()
+    {
+      AssertRuleFailure<ImplementsEqualsButNotGetHashCode> (1);
+    }
+      
+    public class ImplementsGetHashCodeButNotEquals {
+      public override int GetHashCode ()
+      {
+        return 2;
+      }
+    }
 
-		[Test]
-		public void GetHashCodeButNotEqualsTest ()
-		{
-			AssertRuleFailure<ImplementsGetHashCodeButNotEquals> (1);
-		}
-		
-		public class ImplementsNoneOfThem {
-			public void test ()
-			{
-			}
-		}
+    [Test]
+    public void GetHashCodeButNotEqualsTest ()
+    {
+      AssertRuleFailure<ImplementsGetHashCodeButNotEquals> (1);
+    }
+    
+    public class ImplementsNoneOfThem {
+      public void test ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoneOfThemTest ()
-		{
-			AssertRuleSuccess<ImplementsNoneOfThem> ();
-		}
+    [Test]
+    public void NoneOfThemTest ()
+    {
+      AssertRuleSuccess<ImplementsNoneOfThem> ();
+    }
 
-		public class ImplementsBothOfThem {
-			public override int GetHashCode ()
-			{
-				return 2;
-			}
-			public new bool Equals (Object obj)
-			{
-				return this == obj;
-			}
-		}
+    public class ImplementsBothOfThem {
+      public override int GetHashCode ()
+      {
+        return 2;
+      }
+      public new bool Equals (Object obj)
+      {
+        return this == obj;
+      }
+    }
 
-		[Test]
-		public void BothOfThemTest ()
-		{
-			AssertRuleSuccess<ImplementsBothOfThem> ();
-		}
+    [Test]
+    public void BothOfThemTest ()
+    {
+      AssertRuleSuccess<ImplementsBothOfThem> ();
+    }
 
-		public class ImplementsEqualsUsesObjectGetHashCode {
-			public override bool Equals (Object obj)
-			{
-				return this == obj;
-			}
-			public static void Main (string [] args)
-			{
-				int j = 0;
-				ImplementsEqualsUsesObjectGetHashCode i = new ImplementsEqualsUsesObjectGetHashCode ();
-				j = i.GetHashCode ();
-			}
-		}
+    public class ImplementsEqualsUsesObjectGetHashCode {
+      public override bool Equals (Object obj)
+      {
+        return this == obj;
+      }
+      public static void Main (string [] args)
+      {
+        int j = 0;
+        ImplementsEqualsUsesObjectGetHashCode i = new ImplementsEqualsUsesObjectGetHashCode ();
+        j = i.GetHashCode ();
+      }
+    }
 
-		[Test]
-		public void ImplementsEqualsUsesObjectGetHashCodeTest ()
-		{
-			AssertRuleFailure<ImplementsEqualsUsesObjectGetHashCode> (1);
-		}
+    [Test]
+    public void ImplementsEqualsUsesObjectGetHashCodeTest ()
+    {
+      AssertRuleFailure<ImplementsEqualsUsesObjectGetHashCode> (1);
+    }
 
-		public class ImplementsEqualsReuseBaseGetHashCode {
-			public override bool Equals (Object obj)
-			{
-				return this == obj;
-			}
-			public override int  GetHashCode()
-			{
- 				 return base.GetHashCode();
-			}
-			public static void Main (string [] args)
-			{
-				int j = 0;
-				ImplementsEqualsUsesObjectGetHashCode i = new ImplementsEqualsUsesObjectGetHashCode ();
-				j = i.GetHashCode ();
-			}
-		}
+    public class ImplementsEqualsReuseBaseGetHashCode {
+      public override bool Equals (Object obj)
+      {
+        return this == obj;
+      }
+      public override int  GetHashCode()
+      {
+          return base.GetHashCode();
+      }
+      public static void Main (string [] args)
+      {
+        int j = 0;
+        ImplementsEqualsUsesObjectGetHashCode i = new ImplementsEqualsUsesObjectGetHashCode ();
+        j = i.GetHashCode ();
+      }
+    }
 
-		[Test]
-		public void ImplementsEqualsReuseBaseGetHashCodeTest ()
-		{
-			AssertRuleSuccess<ImplementsEqualsReuseBaseGetHashCode> ();
-		}
+    [Test]
+    public void ImplementsEqualsReuseBaseGetHashCodeTest ()
+    {
+      AssertRuleSuccess<ImplementsEqualsReuseBaseGetHashCode> ();
+    }
 
-		public class ImplementsGetHashCodeUsesObjectEquals {
-			public override int GetHashCode ()
-			{
-				return 1;
-			}
-			public static void Main (string [] args)
-			{
-				ImplementsGetHashCodeUsesObjectEquals i = new ImplementsGetHashCodeUsesObjectEquals ();
-				ImplementsGetHashCodeUsesObjectEquals i1 = new ImplementsGetHashCodeUsesObjectEquals ();
-				i.Equals (i1);
-			}
-		}
+    public class ImplementsGetHashCodeUsesObjectEquals {
+      public override int GetHashCode ()
+      {
+        return 1;
+      }
+      public static void Main (string [] args)
+      {
+        ImplementsGetHashCodeUsesObjectEquals i = new ImplementsGetHashCodeUsesObjectEquals ();
+        ImplementsGetHashCodeUsesObjectEquals i1 = new ImplementsGetHashCodeUsesObjectEquals ();
+        i.Equals (i1);
+      }
+    }
 
-		[Test]
-		public void ImplementsGetHashCodeUsesObjectEqualsTest ()
-		{
-			AssertRuleFailure<ImplementsGetHashCodeUsesObjectEquals> (1);
-		}
+    [Test]
+    public void ImplementsGetHashCodeUsesObjectEqualsTest ()
+    {
+      AssertRuleFailure<ImplementsGetHashCodeUsesObjectEquals> (1);
+    }
 
-		public class ImplementingEqualsWithTwoArgs {
-			public bool Equals (Object obj1, Object obj2)
-			{
-				return obj1 == obj2;
-			}
-		}
+    public class ImplementingEqualsWithTwoArgs {
+      public bool Equals (Object obj1, Object obj2)
+      {
+        return obj1 == obj2;
+      }
+    }
 
-		[Test]
-		public void EqualsWithTwoArgsTest ()
-		{
-			AssertRuleSuccess<ImplementingEqualsWithTwoArgs> ();
-		}
+    [Test]
+    public void EqualsWithTwoArgsTest ()
+    {
+      AssertRuleSuccess<ImplementingEqualsWithTwoArgs> ();
+    }
 
-		public class ImplementingGetHashCodeWithOneArg {
-			public int GetHashCode (int j)
-			{
-				return j*2;
-			}
-		}
+    public class ImplementingGetHashCodeWithOneArg {
+      public int GetHashCode (int j)
+      {
+        return j*2;
+      }
+    }
 
-		[Test]
-		public void GetHashCodeWithOneArgTest ()
-		{
-			AssertRuleSuccess<ImplementingGetHashCodeWithOneArg> ();
-		}
-	}
+    [Test]
+    public void GetHashCodeWithOneArgTest ()
+    {
+      AssertRuleSuccess<ImplementingGetHashCodeWithOneArg> ();
+    }
+  }
 }

@@ -29,35 +29,35 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	public class TargetEvaluationResult
-	{
-		readonly BuildResult buildResult;
-		readonly IReadOnlyPropertySet properties;
-		readonly IEnumerable<IMSBuildItemEvaluated> items;
+  public class TargetEvaluationResult
+  {
+    readonly BuildResult buildResult;
+    readonly IReadOnlyPropertySet properties;
+    readonly IEnumerable<IMSBuildItemEvaluated> items;
 
-		public TargetEvaluationResult (BuildResult buildResult)
-		{
-			this.buildResult = buildResult;
-		}
+    public TargetEvaluationResult (BuildResult buildResult)
+    {
+      this.buildResult = buildResult;
+    }
 
-		public TargetEvaluationResult (BuildResult buildResult, IEnumerable<IMSBuildItemEvaluated> items, IReadOnlyPropertySet properties)
-		{
-			this.buildResult = buildResult;
-			this.items = items;
-			this.properties = properties;
-		}
+    public TargetEvaluationResult (BuildResult buildResult, IEnumerable<IMSBuildItemEvaluated> items, IReadOnlyPropertySet properties)
+    {
+      this.buildResult = buildResult;
+      this.items = items;
+      this.properties = properties;
+    }
 
-		public BuildResult BuildResult {
-			get { return buildResult; }
-		}
+    public BuildResult BuildResult {
+      get { return buildResult; }
+    }
 
-		public IEnumerable<IMSBuildItemEvaluated> Items {
-			get { return items; }
-		}
+    public IEnumerable<IMSBuildItemEvaluated> Items {
+      get { return items; }
+    }
 
-		public IReadOnlyPropertySet Properties {
-			get { return properties; }
-		}
-	}
+    public IReadOnlyPropertySet Properties {
+      get { return properties; }
+    }
+  }
 }
 

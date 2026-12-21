@@ -39,223 +39,223 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class ReferenceSegment
-	{
-		public TextSegment Segment {
-			get;
-			set;
-		}
+  class ReferenceSegment
+  {
+    public TextSegment Segment {
+      get;
+      set;
+    }
 
-		public object Reference {
-			get;
-			set;
-		}
-		public bool IsLocal { get; set; }
-		public bool IsLocalTarget { get; set; }
+    public object Reference {
+      get;
+      set;
+    }
+    public bool IsLocal { get; set; }
+    public bool IsLocalTarget { get; set; }
 
-		public ReferenceSegment (int offset, int length, object reference)
-		{
-			this.Reference = reference;
-			this.Segment = new TextSegment (offset, length);
-		}
+    public ReferenceSegment (int offset, int length, object reference)
+    {
+      this.Reference = reference;
+      this.Segment = new TextSegment (offset, length);
+    }
 
-		public int Offset {
-			get {
-				return Segment.Offset;
-			}
-		}
+    public int Offset {
+      get {
+        return Segment.Offset;
+      }
+    }
 
-		public int Length {
-			get {
-				return Segment.Length;
-			}
-		}
+    public int Length {
+      get {
+        return Segment.Length;
+      }
+    }
 
-		public int EndOffset {
-			get {
-				return Segment.EndOffset;
-			}
-		}
+    public int EndOffset {
+      get {
+        return Segment.EndOffset;
+      }
+    }
 
-		public static implicit operator TextSegment (ReferenceSegment referenceSegment)
-		{
-			return referenceSegment.Segment;
-		}
-	}
+    public static implicit operator TextSegment (ReferenceSegment referenceSegment)
+    {
+      return referenceSegment.Segment;
+    }
+  }
 
-	sealed class DefinitionLookup
-	{
-		internal Dictionary<object, int> definitions = new Dictionary<object, int> ();
+  sealed class DefinitionLookup
+  {
+    internal Dictionary<object, int> definitions = new Dictionary<object, int> ();
 
-		public int GetDefinitionPosition (object definition)
-		{
-			if (!definitions.TryGetValue (definition, out int val))
-				val = -1;
+    public int GetDefinitionPosition (object definition)
+    {
+      if (!definitions.TryGetValue (definition, out int val))
+        val = -1;
 
-			return val;
-		}
+      return val;
+    }
 
-		public void AddDefinition (object definition, int offset)
-		{
-			definitions [definition] = offset;
-		}
-	}
+    public void AddDefinition (object definition, int offset)
+    {
+      definitions [definition] = offset;
+    }
+  }
 
 
-	class ColoredCSharpFormatter : ICSharpCode.Decompiler.ITextOutput
-	{
-		public StringBuilder sb = new StringBuilder();
-		TextEditor doc;
-		bool write_indent;
-		int indent;
-		public List<IFoldSegment>     FoldSegments       = new List<IFoldSegment>();
-		public List<ReferenceSegment> ReferencedSegments = new List<ReferenceSegment>();
-		internal readonly DefinitionLookup DefinitionLookup = new DefinitionLookup ();
+  class ColoredCSharpFormatter : ICSharpCode.Decompiler.ITextOutput
+  {
+    public StringBuilder sb = new StringBuilder();
+    TextEditor doc;
+    bool write_indent;
+    int indent;
+    public List<IFoldSegment>     FoldSegments       = new List<IFoldSegment>();
+    public List<ReferenceSegment> ReferencedSegments = new List<ReferenceSegment>();
+    internal readonly DefinitionLookup DefinitionLookup = new DefinitionLookup ();
 
-		public ColoredCSharpFormatter (TextEditor doc)
-		{
-			this.doc = doc;
-		}
-		
-		public void SetDocumentData ()
-		{
-			doc.Text = sb.ToString ();
-			doc.SetFoldings (FoldSegments);
-		}
-		
-		#region ITextOutput implementation
-		int currentLine;
-		public int CurrentLine {
-			get {
-				return currentLine;
-			}
-		}
-		
-		public TextLocation Location {
-			get {
-				return new TextLocation (currentLine, 1);
-			}
-		}
-		
-		public void Indent ()
-		{
-			indent++;
-		}
+    public ColoredCSharpFormatter (TextEditor doc)
+    {
+      this.doc = doc;
+    }
+    
+    public void SetDocumentData ()
+    {
+      doc.Text = sb.ToString ();
+      doc.SetFoldings (FoldSegments);
+    }
+    
+    #region ITextOutput implementation
+    int currentLine;
+    public int CurrentLine {
+      get {
+        return currentLine;
+      }
+    }
+    
+    public TextLocation Location {
+      get {
+        return new TextLocation (currentLine, 1);
+      }
+    }
+    
+    public void Indent ()
+    {
+      indent++;
+    }
 
-		public void Unindent ()
-		{
-			indent--;
-		}
+    public void Unindent ()
+    {
+      indent--;
+    }
 
-		public void Write (char ch)
-		{
-			WriteIndent ();
-			sb.Append (ch);
-		}
+    public void Write (char ch)
+    {
+      WriteIndent ();
+      sb.Append (ch);
+    }
 
-		public void Write (string text)
-		{
-			WriteIndent ();
-			sb.Append (text);
-		}
+    public void Write (string text)
+    {
+      WriteIndent ();
+      sb.Append (text);
+    }
 
-		public void WriteReference (OpCodeInfo opCode)
-		{
-			WriteIndent ();
-			ReferencedSegments.Add (new ReferenceSegment (sb.Length, opCode.Name.Length, opCode));
-			sb.Append (opCode.Name);
-		}
+    public void WriteReference (OpCodeInfo opCode)
+    {
+      WriteIndent ();
+      ReferencedSegments.Add (new ReferenceSegment (sb.Length, opCode.Name.Length, opCode));
+      sb.Append (opCode.Name);
+    }
 
-		public void WriteReference (PEFile module, EntityHandle handle, string text, bool isDefinition = false)
-		{
-			WriteIndent ();
-			if (isDefinition) {
-				this.DefinitionLookup.AddDefinition ((module, handle), sb.Length);
-			}
+    public void WriteReference (PEFile module, EntityHandle handle, string text, bool isDefinition = false)
+    {
+      WriteIndent ();
+      if (isDefinition) {
+        this.DefinitionLookup.AddDefinition ((module, handle), sb.Length);
+      }
 
-			ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, (module, handle)));
-			sb.Append (text);
-		}
+      ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, (module, handle)));
+      sb.Append (text);
+    }
 
-		public void WriteReference (IType type, string text, bool isDefinition = false)
-		{
-			WriteIndent ();
-			if (isDefinition) {
-				this.DefinitionLookup.AddDefinition (type, sb.Length);
-			}
+    public void WriteReference (IType type, string text, bool isDefinition = false)
+    {
+      WriteIndent ();
+      if (isDefinition) {
+        this.DefinitionLookup.AddDefinition (type, sb.Length);
+      }
 
-			ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, type));
-			sb.Append (text);
-		}
+      ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, type));
+      sb.Append (text);
+    }
 
-		public void WriteReference (IMember member, string text, bool isDefinition = false)
-		{
-			WriteIndent ();
-			if (isDefinition) {
-				this.DefinitionLookup.AddDefinition (member, sb.Length);
-			}
-			ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, member));
-			sb.Append (text);
-		}
+    public void WriteReference (IMember member, string text, bool isDefinition = false)
+    {
+      WriteIndent ();
+      if (isDefinition) {
+        this.DefinitionLookup.AddDefinition (member, sb.Length);
+      }
+      ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, member));
+      sb.Append (text);
+    }
 
-		public void WriteLocalReference (string text, object reference, bool isDefinition)
-		{
-			WriteIndent ();
+    public void WriteLocalReference (string text, object reference, bool isDefinition)
+    {
+      WriteIndent ();
 
-			bool isLocalTarget = false;
-			if (isDefinition) {
-				this.DefinitionLookup.AddDefinition (reference, sb.Length);
-				isLocalTarget = true;
-			}
+      bool isLocalTarget = false;
+      if (isDefinition) {
+        this.DefinitionLookup.AddDefinition (reference, sb.Length);
+        isLocalTarget = true;
+      }
 
-			ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, reference) { IsLocal = true, IsLocalTarget = isLocalTarget });
-			sb.Append (text);
-		}
+      ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, reference) { IsLocal = true, IsLocalTarget = isLocalTarget });
+      sb.Append (text);
+    }
 
-		void WriteIndent ()
-		{
-			if (!write_indent)
-				return;
-			write_indent = false;
-			for (int i = 0; i < indent; i++)
-				sb.Append ("\t");
-		}
-		
-		public void WriteLine ()
-		{
-			sb.AppendLine ();
-			write_indent = true;
-			currentLine++;
-		}
+    void WriteIndent ()
+    {
+      if (!write_indent)
+        return;
+      write_indent = false;
+      for (int i = 0; i < indent; i++)
+        sb.Append ("\t");
+    }
+    
+    public void WriteLine ()
+    {
+      sb.AppendLine ();
+      write_indent = true;
+      currentLine++;
+    }
 
-		public void WriteDefinition (string text, object definition, bool isLocal)
-		{
-			WriteIndent ();
-			sb.Append (text);
-		}
+    public void WriteDefinition (string text, object definition, bool isLocal)
+    {
+      WriteIndent ();
+      sb.Append (text);
+    }
 
-		public void WriteReference (string text, object reference, bool isLocal)
-		{
-			WriteIndent ();
-			ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, reference));
-			sb.Append (text);
-		}
-		
-		Stack<Tuple<int, string, bool>> foldSegmentStarts =new Stack<Tuple<int, string, bool>> ();
-		
-		public void MarkFoldStart (string collapsedText, bool defaultCollapsed)
-		{
-			foldSegmentStarts.Push (Tuple.Create (sb.Length, collapsedText, defaultCollapsed));
-		}
+    public void WriteReference (string text, object reference, bool isLocal)
+    {
+      WriteIndent ();
+      ReferencedSegments.Add (new ReferenceSegment (sb.Length, text.Length, reference));
+      sb.Append (text);
+    }
+    
+    Stack<Tuple<int, string, bool>> foldSegmentStarts =new Stack<Tuple<int, string, bool>> ();
+    
+    public void MarkFoldStart (string collapsedText, bool defaultCollapsed)
+    {
+      foldSegmentStarts.Push (Tuple.Create (sb.Length, collapsedText, defaultCollapsed));
+    }
 
-		public void MarkFoldEnd ()
-		{
-			var curFold = foldSegmentStarts.Pop ();
-			var seg = FoldSegmentFactory.CreateFoldSegment (doc, curFold.Item1, sb.Length - curFold.Item1, curFold.Item3, curFold.Item2);
-			FoldSegments.Add (seg);
-		}
-		#endregion
-		
-	}
+    public void MarkFoldEnd ()
+    {
+      var curFold = foldSegmentStarts.Pop ();
+      var seg = FoldSegmentFactory.CreateFoldSegment (doc, curFold.Item1, sb.Length - curFold.Item1, curFold.Item3, curFold.Item2);
+      FoldSegments.Add (seg);
+    }
+    #endregion
+    
+  }
 }
 

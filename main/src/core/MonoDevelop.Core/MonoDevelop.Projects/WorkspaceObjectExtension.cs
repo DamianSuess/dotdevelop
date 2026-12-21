@@ -30,73 +30,73 @@ using MonoDevelop.Projects.Extensions;
 
 namespace MonoDevelop.Projects
 {
-	public class WorkspaceObjectExtension: ChainedExtension
-	{
-		WorkspaceObjectExtension next;
-		internal ProjectModelExtensionNode SourceExtensionNode;
+  public class WorkspaceObjectExtension: ChainedExtension
+  {
+    WorkspaceObjectExtension next;
+    internal ProjectModelExtensionNode SourceExtensionNode;
 
-		internal protected override void InitializeChain (ChainedExtension next)
-		{
-			base.InitializeChain (next);
-			this.next = FindNextImplementation<WorkspaceObjectExtension> (next);
-		}
+    internal protected override void InitializeChain (ChainedExtension next)
+    {
+      base.InitializeChain (next);
+      this.next = FindNextImplementation<WorkspaceObjectExtension> (next);
+    }
 
-		protected WorkspaceObject Owner { get; private set; }
+    protected WorkspaceObject Owner { get; private set; }
 
-		internal protected virtual bool SupportsObject (WorkspaceObject item)
-		{
-			return SourceExtensionNode == null || SourceExtensionNode.CanHandleObject (item);
-		}
+    internal protected virtual bool SupportsObject (WorkspaceObject item)
+    {
+      return SourceExtensionNode == null || SourceExtensionNode.CanHandleObject (item);
+    }
 
-		internal void Init (WorkspaceObject item)
-		{
-			Owner = item;
-			Initialize ();
-		}
+    internal void Init (WorkspaceObject item)
+    {
+      Owner = item;
+      Initialize ();
+    }
 
-		/// <summary>
-		/// Invoked just after creation the extension chain of the object
-		/// </summary>
-		internal protected virtual void Initialize ()
-		{
-		}
+    /// <summary>
+    /// Invoked just after creation the extension chain of the object
+    /// </summary>
+    internal protected virtual void Initialize ()
+    {
+    }
 
-		/// <summary>
-		/// Invoked after all extensions have been initialized
-		/// </summary>
-		internal protected virtual void OnExtensionChainCreated ()
-		{
-		}
+    /// <summary>
+    /// Invoked after all extensions have been initialized
+    /// </summary>
+    internal protected virtual void OnExtensionChainCreated ()
+    {
+    }
 
-		internal protected virtual object GetService (Type t)
-		{
-			return t.IsInstanceOfType (this) ? this : next.GetService (t);
-		}
+    internal protected virtual object GetService (Type t)
+    {
+      return t.IsInstanceOfType (this) ? this : next.GetService (t);
+    }
 
-		internal void NotifyShared ()
-		{
-			OnSetShared ();
-			if (next != null)
-				next.OnSetShared ();
-		}
+    internal void NotifyShared ()
+    {
+      OnSetShared ();
+      if (next != null)
+        next.OnSetShared ();
+    }
 
-		protected virtual void OnSetShared ()
-		{
-		}
+    protected virtual void OnSetShared ()
+    {
+    }
 
-		internal protected virtual StringTagModelDescription OnGetStringTagModelDescription (ConfigurationSelector conf)
-		{
-			var m = next.OnGetStringTagModelDescription (conf);
-			m.Add (GetType ());
-			return m;
-		}
+    internal protected virtual StringTagModelDescription OnGetStringTagModelDescription (ConfigurationSelector conf)
+    {
+      var m = next.OnGetStringTagModelDescription (conf);
+      m.Add (GetType ());
+      return m;
+    }
 
-		internal protected virtual StringTagModel OnGetStringTagModel (ConfigurationSelector conf)
-		{
-			var m = next.OnGetStringTagModel (conf);
-			m.Add (this);
-			return m;
-		}
-	}
+    internal protected virtual StringTagModel OnGetStringTagModel (ConfigurationSelector conf)
+    {
+      var m = next.OnGetStringTagModel (conf);
+      m.Add (this);
+      return m;
+    }
+  }
 }
 

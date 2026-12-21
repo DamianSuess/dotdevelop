@@ -30,12 +30,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	public class ExceptionRethrowTests : InspectionActionTestBase
-	{
-		[Test]
-		public void BasicCase ()
-		{
-			var input = @"
+  public class ExceptionRethrowTests : InspectionActionTestBase
+  {
+    [Test]
+    public void BasicCase ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (int i)
@@ -47,10 +47,10 @@ class Foo
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ExceptionRethrowIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      TestRefactoringContext context;
+      var issues = GetIssues (new ExceptionRethrowIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (int i)
@@ -61,12 +61,12 @@ class Foo
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void HandlesSimpleWriteToVariable ()
-		{
-			var input = @"
+    [Test]
+    public void HandlesSimpleWriteToVariable ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (int i)
@@ -78,11 +78,11 @@ class Foo
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new ExceptionRethrowIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-	}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new ExceptionRethrowIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+  }
 }
 

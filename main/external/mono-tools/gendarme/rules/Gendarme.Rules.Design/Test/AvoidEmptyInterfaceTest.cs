@@ -2,7 +2,7 @@
 // Unit tests for AvoidEmptyInterfaceRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -31,36 +31,36 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class AvoidEmptyInterfaceTest : TypeRuleTestFixture<AvoidEmptyInterfaceRule> {
+  [TestFixture]
+  public class AvoidEmptyInterfaceTest : TypeRuleTestFixture<AvoidEmptyInterfaceRule> {
 
-		interface IAmEmpty {
-		}
+    interface IAmEmpty {
+    }
 
-		interface IAmNotEmpty {
-			int GetMe ();
-		}
+    interface IAmNotEmpty {
+      int GetMe ();
+    }
 
-		interface IImplementSeveralInterfaces : IAmEmpty, IAmNotEmpty {
-		}
+    interface IImplementSeveralInterfaces : IAmEmpty, IAmNotEmpty {
+    }
 
-		[Test]
-		public void NotAnInterface ()
-		{
-			AssertRuleDoesNotApply<AvoidEmptyInterfaceTest> ();
-		}
+    [Test]
+    public void NotAnInterface ()
+    {
+      AssertRuleDoesNotApply<AvoidEmptyInterfaceTest> ();
+    }
 
-		[Test]
-		public void Empty ()
-		{
-			AssertRuleFailure<IAmEmpty> (1);
-		}
+    [Test]
+    public void Empty ()
+    {
+      AssertRuleFailure<IAmEmpty> (1);
+    }
 
-		[Test]
-		public void NotEmpty ()
-		{
-			AssertRuleSuccess<IAmNotEmpty> ();
-			AssertRuleSuccess<IImplementSeveralInterfaces> ();
-		}
-	}
+    [Test]
+    public void NotEmpty ()
+    {
+      AssertRuleSuccess<IAmNotEmpty> ();
+      AssertRuleSuccess<IImplementSeveralInterfaces> ();
+    }
+  }
 }

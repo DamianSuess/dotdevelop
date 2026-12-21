@@ -29,44 +29,44 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'if' statement can be re-written as 'switch' statement",
-	                  Description="Convert 'if' to 'switch'",
-	                  Category = IssueCategories.Opportunities,
-	                  IsEnabledByDefault = false,
-	                  Severity = Severity.Hint)]
-	public class ConvertIfStatementToSwitchStatementIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'if' statement can be re-written as 'switch' statement",
+                    Description="Convert 'if' to 'switch'",
+                    Category = IssueCategories.Opportunities,
+                    IsEnabledByDefault = false,
+                    Severity = Severity.Hint)]
+  public class ConvertIfStatementToSwitchStatementIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertIfStatementToSwitchStatementIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConvertIfStatementToSwitchStatementIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
 
-				if (ifElseStatement.Parent is IfElseStatement)
-					return;
+        if (ifElseStatement.Parent is IfElseStatement)
+          return;
 
-				var switchExpr = ConvertIfStatementToSwitchStatementAction.GetSwitchExpression (ctx, ifElseStatement.Condition);
-				if (switchExpr == null)
-					return;
-				var switchSections = new List<SwitchSection> ();
-				if (!ConvertIfStatementToSwitchStatementAction.CollectSwitchSections(switchSections, ctx, ifElseStatement, switchExpr))
-					return;
-				if (switchSections.Count(s => !s.CaseLabels.Any(l => l.Expression.IsNull)) <= 2)
-					return;
-				AddIssue(new CodeIssue(
-					ifElseStatement.IfToken,
-					ctx.TranslateString("Convert to 'switch' statement")) { IssueMarker = IssueMarker.DottedLine, ActionProvider = { typeof(ConvertIfStatementToSwitchStatementAction) } });
+        var switchExpr = ConvertIfStatementToSwitchStatementAction.GetSwitchExpression (ctx, ifElseStatement.Condition);
+        if (switchExpr == null)
+          return;
+        var switchSections = new List<SwitchSection> ();
+        if (!ConvertIfStatementToSwitchStatementAction.CollectSwitchSections(switchSections, ctx, ifElseStatement, switchExpr))
+          return;
+        if (switchSections.Count(s => !s.CaseLabels.Any(l => l.Expression.IsNull)) <= 2)
+          return;
+        AddIssue(new CodeIssue(
+          ifElseStatement.IfToken,
+          ctx.TranslateString("Convert to 'switch' statement")) { IssueMarker = IssueMarker.DottedLine, ActionProvider = { typeof(ConvertIfStatementToSwitchStatementAction) } });
 
-			}
-		}
-	}
+      }
+    }
+  }
 }

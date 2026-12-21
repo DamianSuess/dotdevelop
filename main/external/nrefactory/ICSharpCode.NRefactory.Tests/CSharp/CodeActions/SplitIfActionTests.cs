@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class SplitIfActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestAndSimple()
-		{
-			Test <SplitIfAction> (@"
+  [TestFixture]
+  public class SplitIfActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestAndSimple()
+    {
+      Test <SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -57,12 +57,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAndIfElse()
-		{
-			Test <SplitIfAction> (@"
+    [Test]
+    public void TestAndIfElse()
+    {
+      Test <SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -91,12 +91,12 @@ class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestOrSimple()
-		{
-			Test <SplitIfAction> (@"
+    }
+  
+    [Test]
+    public void TestOrSimple()
+    {
+      Test <SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -119,12 +119,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestOrIfElse()
-		{
-			Test <SplitIfAction> (@"
+    [Test]
+    public void TestOrIfElse()
+    {
+      Test <SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -151,12 +151,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestComplexAnd()
-		{
-			Test <SplitIfAction> (@"
+    [Test]
+    public void TestComplexAnd()
+    {
+      Test <SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -179,12 +179,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAndOr()
-		{
-			Test <SplitIfAction> (@"
+    [Test]
+    public void TestAndOr()
+    {
+      Test <SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -207,12 +207,12 @@ class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<SplitIfAction> (@"
+    }
+  
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<SplitIfAction> (@"
 class Test
 {
 	void Foo (bool a, bool b)
@@ -223,8 +223,8 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 
 
 }

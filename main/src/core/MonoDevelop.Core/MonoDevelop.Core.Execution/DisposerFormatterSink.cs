@@ -37,119 +37,119 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Core.Execution
 {
-	class DisposerFormatterSink : IClientFormatterSink
-	{
-		IClientChannelSink nextSink;
-		
-		public DisposerFormatterSink (IClientChannelSink nextSink)
-		{
-			this.nextSink = nextSink;
-		}
-		
-		public IMessage SyncProcessMessage (IMessage msg)
-		{
-			IMethodCallMessage mcm = (IMethodCallMessage) msg;
-			int timeout = -1;
-			bool timedOut = false;
-			
-			RemotingService.CallbackData data = RemotingService.GetCallbackData (mcm.Uri, mcm.MethodName);
-			if (data != null) {
-				timeout = data.Timeout;
-				if (data.Calling != null) {
-					IMessage r = data.Calling (data.Target, mcm);
-					if (r != null)
-						return r;
-				}
-			}
-			
-			IMessage res = null;
-			
-			if (timeout != -1) {
-				ManualResetEvent ev = new ManualResetEvent (false);
-				ThreadPool.QueueUserWorkItem (delegate {
-					res = ((IMessageSink)nextSink).SyncProcessMessage (msg);
-					ev.Set ();
-				});
-				if (!ev.WaitOne (timeout, false)) {
-					timedOut = true;
-					res = new ReturnMessage (null, null, 0, mcm.LogicalCallContext, mcm);
-				}
-			}
-			else {
-				res = ((IMessageSink)nextSink).SyncProcessMessage (msg);
-			}
-			
-			if (data != null && data.Called != null) {
-				IMessage cr = data.Called (data.Target, mcm, res as IMethodReturnMessage, timedOut);
-				if (cr != null)
-					res = cr;
-			}
-			
-			return res;
-		}
-		
-		public IMessageCtrl AsyncProcessMessage (IMessage msg, IMessageSink replySink)
-		{
-			return ((IMessageSink)nextSink).AsyncProcessMessage (msg, replySink);
-		}
-		
-		public IMessageSink NextSink {
-			get { return (IMessageSink)nextSink; }
-		}
-		
-		public void AsyncProcessResponse (IClientResponseChannelSinkStack sinkStack, object state, ITransportHeaders headers, Stream stream)
-		{
-			nextSink.AsyncProcessResponse (sinkStack, state, headers, stream);
-		}
-		
-		public Stream GetRequestStream (IMessage msg, ITransportHeaders headers)
-		{
-			// never called
-			throw new NotSupportedException ();
-		}
-		
-		public void ProcessMessage (IMessage msg, ITransportHeaders requestHeaders, Stream requestStream, out ITransportHeaders responseHeaders, out Stream responseStream)
-		{
-			// never called because the formatter sink is
-			// always the first in the chain
-			throw new NotSupportedException ();
-		}
-		
-		public void AsyncProcessRequest (IClientChannelSinkStack sinkStack, IMessage msg, ITransportHeaders headers, Stream stream)
-		{
-			// never called because the formatter sink is
-			// always the first in the chain
-			throw new NotSupportedException ();
-		}
-		
-		public IClientChannelSink NextChannelSink {
-			get { return nextSink; }
-		}
-		
-		public IDictionary Properties {
-			get { return null; }
-		}
-	}
-	
-	class DisposerFormatterSinkProvider: IClientFormatterSinkProvider
-	{
-		IClientChannelSinkProvider next;
-		
-		public IClientChannelSink CreateSink (IChannelSender channel, string url, object remoteChannelData)
-		{
-			IClientChannelSink nextSink = null;
-			if (next != null)
-				nextSink = next.CreateSink (channel, url, remoteChannelData);
-			
-			return new DisposerFormatterSink (nextSink);
-		}
-		
-		public IClientChannelSinkProvider Next {
-			get { return next; }
-			set { next = value; }
-		}
-	}
-	
-	public delegate IMethodReturnMessage CallingMethodCallback (object obj, IMethodCallMessage msg);
-	public delegate IMethodReturnMessage CalledMethodCallback (object obj, IMethodCallMessage msg, IMethodReturnMessage ret, bool timedOut);
+  class DisposerFormatterSink : IClientFormatterSink
+  {
+    IClientChannelSink nextSink;
+    
+    public DisposerFormatterSink (IClientChannelSink nextSink)
+    {
+      this.nextSink = nextSink;
+    }
+    
+    public IMessage SyncProcessMessage (IMessage msg)
+    {
+      IMethodCallMessage mcm = (IMethodCallMessage) msg;
+      int timeout = -1;
+      bool timedOut = false;
+      
+      RemotingService.CallbackData data = RemotingService.GetCallbackData (mcm.Uri, mcm.MethodName);
+      if (data != null) {
+        timeout = data.Timeout;
+        if (data.Calling != null) {
+          IMessage r = data.Calling (data.Target, mcm);
+          if (r != null)
+            return r;
+        }
+      }
+      
+      IMessage res = null;
+      
+      if (timeout != -1) {
+        ManualResetEvent ev = new ManualResetEvent (false);
+        ThreadPool.QueueUserWorkItem (delegate {
+          res = ((IMessageSink)nextSink).SyncProcessMessage (msg);
+          ev.Set ();
+        });
+        if (!ev.WaitOne (timeout, false)) {
+          timedOut = true;
+          res = new ReturnMessage (null, null, 0, mcm.LogicalCallContext, mcm);
+        }
+      }
+      else {
+        res = ((IMessageSink)nextSink).SyncProcessMessage (msg);
+      }
+      
+      if (data != null && data.Called != null) {
+        IMessage cr = data.Called (data.Target, mcm, res as IMethodReturnMessage, timedOut);
+        if (cr != null)
+          res = cr;
+      }
+      
+      return res;
+    }
+    
+    public IMessageCtrl AsyncProcessMessage (IMessage msg, IMessageSink replySink)
+    {
+      return ((IMessageSink)nextSink).AsyncProcessMessage (msg, replySink);
+    }
+    
+    public IMessageSink NextSink {
+      get { return (IMessageSink)nextSink; }
+    }
+    
+    public void AsyncProcessResponse (IClientResponseChannelSinkStack sinkStack, object state, ITransportHeaders headers, Stream stream)
+    {
+      nextSink.AsyncProcessResponse (sinkStack, state, headers, stream);
+    }
+    
+    public Stream GetRequestStream (IMessage msg, ITransportHeaders headers)
+    {
+      // never called
+      throw new NotSupportedException ();
+    }
+    
+    public void ProcessMessage (IMessage msg, ITransportHeaders requestHeaders, Stream requestStream, out ITransportHeaders responseHeaders, out Stream responseStream)
+    {
+      // never called because the formatter sink is
+      // always the first in the chain
+      throw new NotSupportedException ();
+    }
+    
+    public void AsyncProcessRequest (IClientChannelSinkStack sinkStack, IMessage msg, ITransportHeaders headers, Stream stream)
+    {
+      // never called because the formatter sink is
+      // always the first in the chain
+      throw new NotSupportedException ();
+    }
+    
+    public IClientChannelSink NextChannelSink {
+      get { return nextSink; }
+    }
+    
+    public IDictionary Properties {
+      get { return null; }
+    }
+  }
+  
+  class DisposerFormatterSinkProvider: IClientFormatterSinkProvider
+  {
+    IClientChannelSinkProvider next;
+    
+    public IClientChannelSink CreateSink (IChannelSender channel, string url, object remoteChannelData)
+    {
+      IClientChannelSink nextSink = null;
+      if (next != null)
+        nextSink = next.CreateSink (channel, url, remoteChannelData);
+      
+      return new DisposerFormatterSink (nextSink);
+    }
+    
+    public IClientChannelSinkProvider Next {
+      get { return next; }
+      set { next = value; }
+    }
+  }
+  
+  public delegate IMethodReturnMessage CallingMethodCallback (object obj, IMethodCallMessage msg);
+  public delegate IMethodReturnMessage CalledMethodCallback (object obj, IMethodCallMessage msg, IMethodReturnMessage ret, bool timedOut);
 }

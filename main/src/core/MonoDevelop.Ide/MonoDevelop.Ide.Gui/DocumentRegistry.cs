@@ -31,179 +31,179 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	interface IDocumentReloadPresenter
-	{
-		void ShowFileChangedWarning (bool multiple);
-		void RemoveMessageBar ();
-	}
+  interface IDocumentReloadPresenter
+  {
+    void ShowFileChangedWarning (bool multiple);
+    void RemoveMessageBar ();
+  }
 
-	static class DocumentRegistry
-	{
-		readonly static List<DocumentInfo> openFiles = new List<DocumentInfo> ();
+  static class DocumentRegistry
+  {
+    readonly static List<DocumentInfo> openFiles = new List<DocumentInfo> ();
 
-		public static IEnumerable<Document> OpenFiles {
-			get {
-				return openFiles.Select(di => di.Document);
-			}
-		}
+    public static IEnumerable<Document> OpenFiles {
+      get {
+        return openFiles.Select(di => di.Document);
+      }
+    }
 
-		static DocumentRegistry ()
-		{
-			FileService.FileCreated += HandleFileServiceChange;
-			FileService.FileChanged += HandleFileServiceChange;
-		}
+    static DocumentRegistry ()
+    {
+      FileService.FileCreated += HandleFileServiceChange;
+      FileService.FileChanged += HandleFileServiceChange;
+    }
 
-		static void HandleFileServiceChange (object sender, FileEventArgs e)
-		{
-			bool foundOneChange = false;
-			foreach (var file in e) {
-				if (skipFiles.Contains (file.FileName)) {
-					skipFiles.Remove (file.FileName);
-					continue;
-				}
-				foreach (var view in openFiles) {
-					if (SkipView (view.Document) || !string.Equals (view.Document.FileName, file.FileName, FilePath.PathComparison))
-						continue;
-					if (view.LastSaveTimeUtc == File.GetLastWriteTimeUtc (file.FileName))
-						continue;
-					if (!view.Document.IsDirty)
-						view.Document.Reload ();
-					else
-						foundOneChange = true;
-				}
-			}
+    static void HandleFileServiceChange (object sender, FileEventArgs e)
+    {
+      bool foundOneChange = false;
+      foreach (var file in e) {
+        if (skipFiles.Contains (file.FileName)) {
+          skipFiles.Remove (file.FileName);
+          continue;
+        }
+        foreach (var view in openFiles) {
+          if (SkipView (view.Document) || !string.Equals (view.Document.FileName, file.FileName, FilePath.PathComparison))
+            continue;
+          if (view.LastSaveTimeUtc == File.GetLastWriteTimeUtc (file.FileName))
+            continue;
+          if (!view.Document.IsDirty)
+            view.Document.Reload ();
+          else
+            foundOneChange = true;
+        }
+      }
 
-			if (foundOneChange)
-				CommitViewChange (GetAllChangedFiles ());
-		}
+      if (foundOneChange)
+        CommitViewChange (GetAllChangedFiles ());
+    }
 
-		internal static bool SkipView (Document view)
-		{
-			return !view.IsFile || view.IsNewDocument ;
-		}
+    internal static bool SkipView (Document view)
+    {
+      return !view.IsFile || view.IsNewDocument ;
+    }
 
-		static void CommitViewChange (List<DocumentInfo> changedDocuments)
-		{
-			if (changedDocuments.Count == 0)
-				return;
-			if (changedDocuments.Count == 1) {
-				var presenter = changedDocuments [0].Document.GetContent<IDocumentReloadPresenter> ();
-				if (presenter != null) {
-					presenter.ShowFileChangedWarning (false);
-				} else {
-					changedDocuments [0].Document.Reload ();
-				}
-				if (changedDocuments [0].Document != IdeApp.Workbench.ActiveDocument)
-					changedDocuments [0].Document.Select ();
-			} else {
-				foreach (var view in changedDocuments) {
-					var presenter = view.Document.GetContent<IDocumentReloadPresenter> ();
-					if (presenter != null) {
-						presenter.ShowFileChangedWarning (true);
-					} else {
-						view.Document.Reload ();
-					}
-				}
-				if (!changedDocuments.Any (di => di.Document == IdeApp.Workbench.ActiveDocument))
-					changedDocuments [0].Document.Select ();
-			}
-		}
+    static void CommitViewChange (List<DocumentInfo> changedDocuments)
+    {
+      if (changedDocuments.Count == 0)
+        return;
+      if (changedDocuments.Count == 1) {
+        var presenter = changedDocuments [0].Document.GetContent<IDocumentReloadPresenter> ();
+        if (presenter != null) {
+          presenter.ShowFileChangedWarning (false);
+        } else {
+          changedDocuments [0].Document.Reload ();
+        }
+        if (changedDocuments [0].Document != IdeApp.Workbench.ActiveDocument)
+          changedDocuments [0].Document.Select ();
+      } else {
+        foreach (var view in changedDocuments) {
+          var presenter = view.Document.GetContent<IDocumentReloadPresenter> ();
+          if (presenter != null) {
+            presenter.ShowFileChangedWarning (true);
+          } else {
+            view.Document.Reload ();
+          }
+        }
+        if (!changedDocuments.Any (di => di.Document == IdeApp.Workbench.ActiveDocument))
+          changedDocuments [0].Document.Select ();
+      }
+    }
 
-		public static void Add (Document sourceEditorView)
-		{
-			openFiles.Add (new DocumentInfo (sourceEditorView));
-		}
+    public static void Add (Document sourceEditorView)
+    {
+      openFiles.Add (new DocumentInfo (sourceEditorView));
+    }
 
-		public static void Remove (Document sourceEditorView)
-		{
-			for (int i = 0; i < openFiles.Count; i++) {
-				var info = openFiles [i];
-				if (info.Document == sourceEditorView) {
-					openFiles.RemoveAt (i);
-					info.Dispose ();
-					break;
-				}
-			}
-			// UpdateEolMessages ();
-		}
+    public static void Remove (Document sourceEditorView)
+    {
+      for (int i = 0; i < openFiles.Count; i++) {
+        var info = openFiles [i];
+        if (info.Document == sourceEditorView) {
+          openFiles.RemoveAt (i);
+          info.Dispose ();
+          break;
+        }
+      }
+      // UpdateEolMessages ();
+    }
 
-		public static void IgnoreAllChangedFiles ()
-		{
-			foreach (var view in GetAllChangedFiles ()) {
-				view.LastSaveTimeUtc = File.GetLastWriteTimeUtc (view.Document.FileName);
-				view.Document.GetContent<IDocumentReloadPresenter> ()?.RemoveMessageBar ();
-				view.Document.Window.ShowNotification = false;
-			}
-		}
+    public static void IgnoreAllChangedFiles ()
+    {
+      foreach (var view in GetAllChangedFiles ()) {
+        view.LastSaveTimeUtc = File.GetLastWriteTimeUtc (view.Document.FileName);
+        view.Document.GetContent<IDocumentReloadPresenter> ()?.RemoveMessageBar ();
+        view.Document.Window.ShowNotification = false;
+      }
+    }
 
-		public static void ReloadAllChangedFiles ()
-		{
-			foreach (var view in GetAllChangedFiles ()) {
-				view.Document.GetContent<IDocumentReloadPresenter> ()?.RemoveMessageBar ();
-				view.Document.Reload ();
-				view.Document.Window.ShowNotification = false;
-			}
-		}
+    public static void ReloadAllChangedFiles ()
+    {
+      foreach (var view in GetAllChangedFiles ()) {
+        view.Document.GetContent<IDocumentReloadPresenter> ()?.RemoveMessageBar ();
+        view.Document.Reload ();
+        view.Document.Window.ShowNotification = false;
+      }
+    }
 
-		static List<DocumentInfo> GetAllChangedFiles ()
-		{
-			var changedViews = new List<DocumentInfo> ();
-			foreach (var view in openFiles) {
-				if (SkipView (view.Document))
-					continue;
-				if (view.LastSaveTimeUtc == File.GetLastWriteTimeUtc (view.Document.FileName))
-					continue;
-				if (!view.Document.IsDirty)
-					view.Document.Reload ();
-				else
-					changedViews.Add (view);
-			}
-			return changedViews;
-		}
+    static List<DocumentInfo> GetAllChangedFiles ()
+    {
+      var changedViews = new List<DocumentInfo> ();
+      foreach (var view in openFiles) {
+        if (SkipView (view.Document))
+          continue;
+        if (view.LastSaveTimeUtc == File.GetLastWriteTimeUtc (view.Document.FileName))
+          continue;
+        if (!view.Document.IsDirty)
+          view.Document.Reload ();
+        else
+          changedViews.Add (view);
+      }
+      return changedViews;
+    }
 
 
-		class DocumentInfo : IDisposable
-		{
-			public Document Document { get; private set; } 
-			public DateTime LastSaveTimeUtc { get; set; }
+    class DocumentInfo : IDisposable
+    {
+      public Document Document { get; private set; } 
+      public DateTime LastSaveTimeUtc { get; set; }
 
-			public DocumentInfo (Document doc)
-			{
-				this.Document = doc;
-				GetLastWriteTime ();
-				doc.Saved += Doc_Saved;
-				doc.Reloaded += Doc_Saved;
-				doc.FileNameChanged += Doc_Saved;
-			}
+      public DocumentInfo (Document doc)
+      {
+        this.Document = doc;
+        GetLastWriteTime ();
+        doc.Saved += Doc_Saved;
+        doc.Reloaded += Doc_Saved;
+        doc.FileNameChanged += Doc_Saved;
+      }
 
-			void Doc_Saved (object sender, EventArgs e)
-			{
-				GetLastWriteTime ();
-			}
+      void Doc_Saved (object sender, EventArgs e)
+      {
+        GetLastWriteTime ();
+      }
 
-			void GetLastWriteTime ()
-			{
-				try {
-					LastSaveTimeUtc = (Document.IsFile && !Document.IsNewDocument) ? File.GetLastWriteTimeUtc (Document.FileName) : DateTime.MinValue;
-				} catch (Exception ex) {
-					LoggingService.LogError ("Error while getting last write time.", ex);
-					LastSaveTimeUtc = DateTime.UtcNow;
-				}
-			}
+      void GetLastWriteTime ()
+      {
+        try {
+          LastSaveTimeUtc = (Document.IsFile && !Document.IsNewDocument) ? File.GetLastWriteTimeUtc (Document.FileName) : DateTime.MinValue;
+        } catch (Exception ex) {
+          LoggingService.LogError ("Error while getting last write time.", ex);
+          LastSaveTimeUtc = DateTime.UtcNow;
+        }
+      }
 
-			public void Dispose ()
-			{
-				Document.Saved -= Doc_Saved;
-				Document.Reloaded -= Doc_Saved;
-				Document.FileNameChanged -= Doc_Saved;
-			}
-		}
+      public void Dispose ()
+      {
+        Document.Saved -= Doc_Saved;
+        Document.Reloaded -= Doc_Saved;
+        Document.FileNameChanged -= Doc_Saved;
+      }
+    }
 
-		static List<string> skipFiles = new List<string> ();
-		internal static void SkipNextChange (string fileName)
-		{
-			if (!skipFiles.Contains (fileName))
-				skipFiles.Add (fileName);
-		}
-	}
+    static List<string> skipFiles = new List<string> ();
+    internal static void SkipNextChange (string fileName)
+    {
+      if (!skipFiles.Contains (fileName))
+        skipFiles.Add (fileName);
+    }
+  }
 }

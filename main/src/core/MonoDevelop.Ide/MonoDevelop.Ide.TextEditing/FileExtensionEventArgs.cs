@@ -33,9 +33,9 @@ using MonoDevelop.Projects.Text;
 namespace MonoDevelop.Ide.TextEditing
 {
 
-	public class FileExtensionEventArgs: EventArgs
-	{
-		public FileExtension Extension { get; set; }
-	}
-	
+  public class FileExtensionEventArgs: EventArgs
+  {
+    public FileExtension Extension { get; set; }
+  }
+  
 }

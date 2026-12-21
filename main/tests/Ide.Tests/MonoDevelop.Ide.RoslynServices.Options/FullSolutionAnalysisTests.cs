@@ -32,50 +32,50 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	[TestFixture]
-	public class FullSolutionAnalysisTests : IdeTestBase
-	{
-		[TestCase (LanguageNames.CSharp, false)]
-		[TestCase (LanguageNames.VisualBasic, true)]
-		public async Task TestFullSolutionAnalysis (string language, bool enabledByDefault)
-		{
-			var pref = IdeApp.Preferences.Roslyn;
-			var perLanguagePref = pref.For (language);
+  [TestFixture]
+  public class FullSolutionAnalysisTests : IdeTestBase
+  {
+    [TestCase (LanguageNames.CSharp, false)]
+    [TestCase (LanguageNames.VisualBasic, true)]
+    public async Task TestFullSolutionAnalysis (string language, bool enabledByDefault)
+    {
+      var pref = IdeApp.Preferences.Roslyn;
+      var perLanguagePref = pref.For (language);
 
-			using (var mdw = await IdeApp.TypeSystemService.CreateEmptyWorkspace ()) {
-				var key = new OptionKey (ServiceFeatureOnOffOptions.ClosedFileDiagnostic, language);
+      using (var mdw = await IdeApp.TypeSystemService.CreateEmptyWorkspace ()) {
+        var key = new OptionKey (ServiceFeatureOnOffOptions.ClosedFileDiagnostic, language);
 
-				var old = mdw.Options.GetOption (key);
-				try {
-					// Set the closed file diagnostics to default.
-					mdw.Options = mdw.Options.WithChangedOption (key, null);
+        var old = mdw.Options.GetOption (key);
+        try {
+          // Set the closed file diagnostics to default.
+          mdw.Options = mdw.Options.WithChangedOption (key, null);
 
-					Assert.IsTrue (pref.FullSolutionAnalysisRuntimeEnabled);
-					Assert.IsTrue (mdw.Options.GetOption (RuntimeOptions.FullSolutionAnalysis));
-					Assert.AreEqual (enabledByDefault, perLanguagePref.SolutionCrawlerClosedFileDiagnostic.Value);
+          Assert.IsTrue (pref.FullSolutionAnalysisRuntimeEnabled);
+          Assert.IsTrue (mdw.Options.GetOption (RuntimeOptions.FullSolutionAnalysis));
+          Assert.AreEqual (enabledByDefault, perLanguagePref.SolutionCrawlerClosedFileDiagnostic.Value);
 
-					// Set closed file diagnostics to false, this should not impact runtime options
-					mdw.Options = mdw.Options.WithChangedOption (key, false);
+          // Set closed file diagnostics to false, this should not impact runtime options
+          mdw.Options = mdw.Options.WithChangedOption (key, false);
 
-					Assert.IsTrue (pref.FullSolutionAnalysisRuntimeEnabled);
-					Assert.IsTrue (mdw.Options.GetOption (RuntimeOptions.FullSolutionAnalysis));
-					Assert.IsFalse (perLanguagePref.SolutionCrawlerClosedFileDiagnostic.Value);
+          Assert.IsTrue (pref.FullSolutionAnalysisRuntimeEnabled);
+          Assert.IsTrue (mdw.Options.GetOption (RuntimeOptions.FullSolutionAnalysis));
+          Assert.IsFalse (perLanguagePref.SolutionCrawlerClosedFileDiagnostic.Value);
 
-					// Set closed file diagnostics to true, this should turn on everything
-					// Ensure FSA is off at this point.
-					mdw.Options = mdw.Options.WithChangedOption (RuntimeOptions.FullSolutionAnalysis, false);
-					pref.FullSolutionAnalysisRuntimeEnabled = false;
-					mdw.Options = mdw.Options.WithChangedOption (key, true);
+          // Set closed file diagnostics to true, this should turn on everything
+          // Ensure FSA is off at this point.
+          mdw.Options = mdw.Options.WithChangedOption (RuntimeOptions.FullSolutionAnalysis, false);
+          pref.FullSolutionAnalysisRuntimeEnabled = false;
+          mdw.Options = mdw.Options.WithChangedOption (key, true);
 
-					Assert.IsTrue (pref.FullSolutionAnalysisRuntimeEnabled);
-					Assert.IsTrue (mdw.Options.GetOption (RuntimeOptions.FullSolutionAnalysis));
-					Assert.IsTrue (perLanguagePref.SolutionCrawlerClosedFileDiagnostic.Value);
-				} finally {
-					mdw.Options = mdw.Options.WithChangedOption (key, old);
-					pref.FullSolutionAnalysisRuntimeEnabled = true;
-					mdw.Options = mdw.Options.WithChangedOption (RuntimeOptions.FullSolutionAnalysis, true);
-				}
-			}
-		}
-	}
+          Assert.IsTrue (pref.FullSolutionAnalysisRuntimeEnabled);
+          Assert.IsTrue (mdw.Options.GetOption (RuntimeOptions.FullSolutionAnalysis));
+          Assert.IsTrue (perLanguagePref.SolutionCrawlerClosedFileDiagnostic.Value);
+        } finally {
+          mdw.Options = mdw.Options.WithChangedOption (key, old);
+          pref.FullSolutionAnalysisRuntimeEnabled = true;
+          mdw.Options = mdw.Options.WithChangedOption (RuntimeOptions.FullSolutionAnalysis, true);
+        }
+      }
+    }
+  }
 }

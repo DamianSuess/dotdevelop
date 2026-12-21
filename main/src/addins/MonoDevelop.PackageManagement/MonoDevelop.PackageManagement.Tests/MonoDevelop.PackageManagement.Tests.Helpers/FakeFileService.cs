@@ -32,48 +32,48 @@ using MonoDevelop.PackageManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeFileService : IPackageManagementFileService
-	{
-		public string PathPassedToRemoveFile;
-		public string PathPassedToRemoveDirectory;
+  class FakeFileService : IPackageManagementFileService
+  {
+    public string PathPassedToRemoveFile;
+    public string PathPassedToRemoveDirectory;
 
-		IDotNetProject project;
+    IDotNetProject project;
 
-		public FakeFileService (IDotNetProject project)
-		{
-			this.project = project;
-		}
+    public FakeFileService (IDotNetProject project)
+    {
+      this.project = project;
+    }
 
-		public void RemoveFile (string path)
-		{
-			PathPassedToRemoveFile = path;
-		}
+    public void RemoveFile (string path)
+    {
+      PathPassedToRemoveFile = path;
+    }
 
-		public void RemoveDirectory (string path)
-		{
-			PathPassedToRemoveDirectory = path;
-			project.Files.Clear ();
-		}
+    public void RemoveDirectory (string path)
+    {
+      PathPassedToRemoveDirectory = path;
+      project.Files.Clear ();
+    }
 
-		public void OnFileChanged (string path)
-		{
-		}
+    public void OnFileChanged (string path)
+    {
+    }
 
-		public string FileNamePassedToOpenFile;
-		public bool IsOpenFileCalled;
+    public string FileNamePassedToOpenFile;
+    public bool IsOpenFileCalled;
 
-		public void OpenFile (string path)
-		{
-			IsOpenFileCalled = true;
-			FileNamePassedToOpenFile = path;
-		}
+    public void OpenFile (string path)
+    {
+      IsOpenFileCalled = true;
+      FileNamePassedToOpenFile = path;
+    }
 
-		public List<string> ExistingFileNames = new List<string> ();
+    public List<string> ExistingFileNames = new List<string> ();
 
-		public bool FileExists (string path)
-		{
-			return ExistingFileNames.Contains (path);
-		}
-	}
+    public bool FileExists (string path)
+    {
+      return ExistingFileNames.Contains (path);
+    }
+  }
 }
 

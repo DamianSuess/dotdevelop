@@ -33,126 +33,126 @@ using System.Text;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class MSBuildLoggerTests: TestBase
-	{
-		[Test]
-		public async Task BasicEvents ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+  [TestFixture]
+  public class MSBuildLoggerTests: TestBase
+  {
+    [Test]
+    public async Task BasicEvents ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
 
-			var myLogger = new MSBuildLogger ();
-			TargetEvaluationContext ctx = new TargetEvaluationContext ();
-			ctx.Loggers.Add (myLogger);
-			myLogger.EnabledEvents = MSBuildEvent.BuildStarted | MSBuildEvent.BuildFinished | MSBuildEvent.TargetStarted;
+      var myLogger = new MSBuildLogger ();
+      TargetEvaluationContext ctx = new TargetEvaluationContext ();
+      ctx.Loggers.Add (myLogger);
+      myLogger.EnabledEvents = MSBuildEvent.BuildStarted | MSBuildEvent.BuildFinished | MSBuildEvent.TargetStarted;
 
-			int started = 0, finished = 0, targetStarted = 0;
+      int started = 0, finished = 0, targetStarted = 0;
 
-			myLogger.EventRaised += (sender, e) => {
-				switch (e.Event) {
-					case MSBuildEvent.BuildStarted: started++; break;
-					case MSBuildEvent.BuildFinished: finished++; break;
-					case MSBuildEvent.TargetStarted: targetStarted++; break;
-					default: throw new InvalidOperationException ("Unexpected event: " + e.Event);
-				}
-			};
-			await item.Build (Util.GetMonitor (), "Debug", ctx);
-			Assert.AreEqual (1, started);
-			Assert.AreEqual (1, finished);
-			Assert.IsTrue (targetStarted > 0);
+      myLogger.EventRaised += (sender, e) => {
+        switch (e.Event) {
+          case MSBuildEvent.BuildStarted: started++; break;
+          case MSBuildEvent.BuildFinished: finished++; break;
+          case MSBuildEvent.TargetStarted: targetStarted++; break;
+          default: throw new InvalidOperationException ("Unexpected event: " + e.Event);
+        }
+      };
+      await item.Build (Util.GetMonitor (), "Debug", ctx);
+      Assert.AreEqual (1, started);
+      Assert.AreEqual (1, finished);
+      Assert.IsTrue (targetStarted > 0);
 
-			item.Dispose ();
-		}
+      item.Dispose ();
+    }
 
-		[Test]
-		public async Task NoEvents ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+    [Test]
+    public async Task NoEvents ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
 
-			var myLogger = new MSBuildLogger ();
-			TargetEvaluationContext ctx = new TargetEvaluationContext ();
-			ctx.Loggers.Add (myLogger);
-			myLogger.EnabledEvents = MSBuildEvent.None;
+      var myLogger = new MSBuildLogger ();
+      TargetEvaluationContext ctx = new TargetEvaluationContext ();
+      ctx.Loggers.Add (myLogger);
+      myLogger.EnabledEvents = MSBuildEvent.None;
 
-			int events = 0;
+      int events = 0;
 
-			myLogger.EventRaised += (sender, e) => events++;
-			await item.Build (Util.GetMonitor (), "Debug", ctx);
-			Assert.AreEqual (0, events);
+      myLogger.EventRaised += (sender, e) => events++;
+      await item.Build (Util.GetMonitor (), "Debug", ctx);
+      Assert.AreEqual (0, events);
 
-			item.Dispose ();
-		}
+      item.Dispose ();
+    }
 
-		[Test]
-		public async Task AllEvents ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+    [Test]
+    public async Task AllEvents ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
 
-			var myLogger = new MSBuildLogger ();
-			TargetEvaluationContext ctx = new TargetEvaluationContext ();
-			ctx.Loggers.Add (myLogger);
-			myLogger.EnabledEvents = MSBuildEvent.All;
+      var myLogger = new MSBuildLogger ();
+      TargetEvaluationContext ctx = new TargetEvaluationContext ();
+      ctx.Loggers.Add (myLogger);
+      myLogger.EnabledEvents = MSBuildEvent.All;
 
-			int buildStarted = 0, buildFinished = 0, targetStarted = 0, targetFinished = 0, projectStarted = 0,
-			projectFinished = 0, taskStarted = 0, taskFinished = 0;
+      int buildStarted = 0, buildFinished = 0, targetStarted = 0, targetFinished = 0, projectStarted = 0,
+      projectFinished = 0, taskStarted = 0, taskFinished = 0;
 
-			myLogger.EventRaised += (sender, e) => {
-				switch (e.Event) {
-				case MSBuildEvent.BuildStarted: buildStarted++; break;
-				case MSBuildEvent.BuildFinished: buildFinished++; break;
-				case MSBuildEvent.TargetStarted: targetStarted++; break;
-				case MSBuildEvent.TargetFinished: targetFinished++; break;
-				case MSBuildEvent.ProjectStarted: projectStarted++; break;
-				case MSBuildEvent.ProjectFinished: projectFinished++; break;
-				case MSBuildEvent.TaskStarted: taskStarted++; break;
-				case MSBuildEvent.TaskFinished: taskFinished++; break;
-				}
-			};
-			var mon = new StringMonitor ();
-			await item.Build (mon, "Debug", ctx);
+      myLogger.EventRaised += (sender, e) => {
+        switch (e.Event) {
+        case MSBuildEvent.BuildStarted: buildStarted++; break;
+        case MSBuildEvent.BuildFinished: buildFinished++; break;
+        case MSBuildEvent.TargetStarted: targetStarted++; break;
+        case MSBuildEvent.TargetFinished: targetFinished++; break;
+        case MSBuildEvent.ProjectStarted: projectStarted++; break;
+        case MSBuildEvent.ProjectFinished: projectFinished++; break;
+        case MSBuildEvent.TaskStarted: taskStarted++; break;
+        case MSBuildEvent.TaskFinished: taskFinished++; break;
+        }
+      };
+      var mon = new StringMonitor ();
+      await item.Build (mon, "Debug", ctx);
 
-			Assert.AreEqual (1, buildStarted);
-			Assert.AreEqual (1, buildFinished);
-			Assert.AreEqual (1, projectStarted);
-			Assert.AreEqual (1, projectFinished);
-			Assert.AreEqual (taskStarted, taskFinished);
-			Assert.AreEqual (targetStarted, targetFinished);
-			Assert.AreNotEqual (string.Empty, mon.GetLogText ());
+      Assert.AreEqual (1, buildStarted);
+      Assert.AreEqual (1, buildFinished);
+      Assert.AreEqual (1, projectStarted);
+      Assert.AreEqual (1, projectFinished);
+      Assert.AreEqual (taskStarted, taskFinished);
+      Assert.AreEqual (targetStarted, targetFinished);
+      Assert.AreNotEqual (string.Empty, mon.GetLogText ());
 
-			item.Dispose ();
-		}
+      item.Dispose ();
+    }
 
-		[Test]
-		public async Task NoLog ()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+    [Test]
+    public async Task NoLog ()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      Solution item = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
 
-			TargetEvaluationContext ctx = new TargetEvaluationContext ();
-			ctx.LogVerbosity = MSBuildVerbosity.Quiet;
-			var mon = new StringMonitor ();
-			await item.Build (mon, "Debug", ctx);
-			Assert.AreEqual (string.Empty, mon.GetLogText ());
+      TargetEvaluationContext ctx = new TargetEvaluationContext ();
+      ctx.LogVerbosity = MSBuildVerbosity.Quiet;
+      var mon = new StringMonitor ();
+      await item.Build (mon, "Debug", ctx);
+      Assert.AreEqual (string.Empty, mon.GetLogText ());
 
-			item.Dispose ();
-		}
-	}
+      item.Dispose ();
+    }
+  }
 
-	class StringMonitor: ProgressMonitor
-	{
-		StringBuilder sb = new StringBuilder ();
+  class StringMonitor: ProgressMonitor
+  {
+    StringBuilder sb = new StringBuilder ();
 
-		protected override void OnWriteLog (string message)
-		{
-			sb.Append (message);
-		}
+    protected override void OnWriteLog (string message)
+    {
+      sb.Append (message);
+    }
 
-		public string GetLogText ()
-		{
-			return sb.ToString ();
-		}
-	}
+    public string GetLogText ()
+    {
+      return sb.ToString ();
+    }
+  }
 }

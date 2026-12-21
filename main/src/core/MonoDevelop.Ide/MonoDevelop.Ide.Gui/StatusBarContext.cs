@@ -40,20 +40,20 @@ using System.Threading;
 
 namespace MonoDevelop.Ide
 {
-	
-	/// <summary>
-	/// The MonoDevelop status bar.
-	/// </summary>
-	
-	public interface StatusBarContext: StatusBarContextBase
-	{
-		Pad StatusSourcePad { get; set; }
+  
+  /// <summary>
+  /// The MonoDevelop status bar.
+  /// </summary>
+  
+  public interface StatusBarContext: StatusBarContextBase
+  {
+    Pad StatusSourcePad { get; set; }
 
-		/// <summary>
-		/// When set, the status bar can be cancelled via this cancellation source.
-		/// </summary>
-		/// <value>The cancellation token.</value>
-		CancellationTokenSource CancellationTokenSource { get; set; }
-	}
-	
+    /// <summary>
+    /// When set, the status bar can be cancelled via this cancellation source.
+    /// </summary>
+    /// <value>The cancellation token.</value>
+    CancellationTokenSource CancellationTokenSource { get; set; }
+  }
+  
 }

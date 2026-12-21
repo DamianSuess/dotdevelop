@@ -32,69 +32,69 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public static class MSBuildProcessService
-	{
-		public delegate ProcessWrapper StartProcessCallback (string command, string arguments, string workingDirectory, TextWriter outWriter, TextWriter errorWriter, EventHandler exited);
+  public static class MSBuildProcessService
+  {
+    public delegate ProcessWrapper StartProcessCallback (string command, string arguments, string workingDirectory, TextWriter outWriter, TextWriter errorWriter, EventHandler exited);
 
-		/// <summary>
-		/// Allows the MSBuild process start to be intercepted and monitored.
-		/// </summary>
-		public static StartProcessCallback StartProcessHandler { get; set; } = Runtime.ProcessService.StartProcess;
+    /// <summary>
+    /// Allows the MSBuild process start to be intercepted and monitored.
+    /// </summary>
+    public static StartProcessCallback StartProcessHandler { get; set; } = Runtime.ProcessService.StartProcess;
 
-		public static ProcessWrapper StartMSBuild (string arguments, string workingDirectory, TextWriter outWriter, TextWriter errorWriter, EventHandler exited)
-		{
-			FilePath msbuildBinPath = GetMSBuildBinPath ();
-			string command = null;
+    public static ProcessWrapper StartMSBuild (string arguments, string workingDirectory, TextWriter outWriter, TextWriter errorWriter, EventHandler exited)
+    {
+      FilePath msbuildBinPath = GetMSBuildBinPath ();
+      string command = null;
 
-			if (Platform.IsWindows) {
-				command = msbuildBinPath;
-			} else {
-				command = GetMonoPath ();
-				var argumentsBuilder = new ProcessArgumentBuilder ();
-				argumentsBuilder.AddQuoted (msbuildBinPath);
-				argumentsBuilder.Add (arguments);
-				arguments = argumentsBuilder.ToString ();
-			}
+      if (Platform.IsWindows) {
+        command = msbuildBinPath;
+      } else {
+        command = GetMonoPath ();
+        var argumentsBuilder = new ProcessArgumentBuilder ();
+        argumentsBuilder.AddQuoted (msbuildBinPath);
+        argumentsBuilder.Add (arguments);
+        arguments = argumentsBuilder.ToString ();
+      }
 
-			return StartProcessHandler (
-				command,
-				arguments,
-				workingDirectory,
-				outWriter,
-				errorWriter,
-				exited);
-		}
+      return StartProcessHandler (
+        command,
+        arguments,
+        workingDirectory,
+        outWriter,
+        errorWriter,
+        exited);
+    }
 
-		public static FilePath GetMSBuildBinDirectory ()
-		{
-			return MSBuildProjectService.GetMSBuildBinPath (Runtime.SystemAssemblyService.CurrentRuntime);
-		}
+    public static FilePath GetMSBuildBinDirectory ()
+    {
+      return MSBuildProjectService.GetMSBuildBinPath (Runtime.SystemAssemblyService.CurrentRuntime);
+    }
 
-		static FilePath GetMSBuildBinDirectory (TargetRuntime runtime)
-		{
-			return MSBuildProjectService.GetMSBuildBinPath (runtime);
-		}
+    static FilePath GetMSBuildBinDirectory (TargetRuntime runtime)
+    {
+      return MSBuildProjectService.GetMSBuildBinPath (runtime);
+    }
 
-		static FilePath GetMSBuildBinPath ()
-		{
-			return GetMSBuildBinPath (Runtime.SystemAssemblyService.CurrentRuntime);
-		}
+    static FilePath GetMSBuildBinPath ()
+    {
+      return GetMSBuildBinPath (Runtime.SystemAssemblyService.CurrentRuntime);
+    }
 
-		internal static FilePath GetMSBuildBinPath (TargetRuntime runtime)
-		{
-			FilePath binDirectory = GetMSBuildBinDirectory (runtime);
-			FilePath binPath = binDirectory.Combine ("MSBuild.dll");
-			if (File.Exists (binPath)) {
-				return binPath;
-			}
+    internal static FilePath GetMSBuildBinPath (TargetRuntime runtime)
+    {
+      FilePath binDirectory = GetMSBuildBinDirectory (runtime);
+      FilePath binPath = binDirectory.Combine ("MSBuild.dll");
+      if (File.Exists (binPath)) {
+        return binPath;
+      }
 
-			return binDirectory.Combine ("MSBuild.exe");
-		}
+      return binDirectory.Combine ("MSBuild.exe");
+    }
 
-		static string GetMonoPath ()
-		{
-			var monoRuntime = Runtime.SystemAssemblyService.DefaultRuntime as MonoTargetRuntime;
-			return Path.Combine (monoRuntime.MonoRuntimeInfo.Prefix, "bin", "mono64");
-		}
-	}
+    static string GetMonoPath ()
+    {
+      var monoRuntime = Runtime.SystemAssemblyService.DefaultRuntime as MonoTargetRuntime;
+      return Path.Combine (monoRuntime.MonoRuntimeInfo.Prefix, "bin", "mono64");
+    }
+  }
 }

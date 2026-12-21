@@ -30,107 +30,107 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public sealed class TextLink : IListDataProvider<string>
-	{
-		public ISegment PrimaryLink {
-			get {
-				if (links.Count == 0)
-					return TextSegment.Invalid;
-				return links [0];
-			}
-		}
+  public sealed class TextLink : IListDataProvider<string>
+  {
+    public ISegment PrimaryLink {
+      get {
+        if (links.Count == 0)
+          return TextSegment.Invalid;
+        return links [0];
+      }
+    }
 
-		List<ISegment> links = new List<ISegment> ();
+    List<ISegment> links = new List<ISegment> ();
 
-		public List<ISegment> Links {
-			get {
-				return links;
-			}
-			set {
-				links = value;
-			}
-		}
+    public List<ISegment> Links {
+      get {
+        return links;
+      }
+      set {
+        links = value;
+      }
+    }
 
-		public bool IsIdentifier {
-			get;
-			set;
-		}
+    public bool IsIdentifier {
+      get;
+      set;
+    }
 
-		public bool IsEditable {
-			get;
-			set;
-		}
+    public bool IsEditable {
+      get;
+      set;
+    }
 
-		public string Name {
-			get;
-			set;
-		}
+    public string Name {
+      get;
+      set;
+    }
 
-		public string CurrentText {
-			get;
-			set;
-		}
+    public string CurrentText {
+      get;
+      set;
+    }
 
-		public string Tooltip {
-			get;
-			set;
-		}
+    public string Tooltip {
+      get;
+      set;
+    }
 
-		public IListDataProvider<string> Values {
-			get;
-			set;
-		}
+    public IListDataProvider<string> Values {
+      get;
+      set;
+    }
 
-		public Func<Func<string, string>, IListDataProvider<string>> GetStringFunc {
-			get;
-			set;
-		}
+    public Func<Func<string, string>, IListDataProvider<string>> GetStringFunc {
+      get;
+      set;
+    }
 
-		public TextLink (string name)
-		{
-			IsEditable = true;
-			this.Name = name;
-			this.IsIdentifier = false;
-		}
+    public TextLink (string name)
+    {
+      IsEditable = true;
+      this.Name = name;
+      this.IsIdentifier = false;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[TextLink: Name={0}, Links={1}, IsEditable={2}, Tooltip={3}, CurrentText={4}, Values=({5})]", 
-				Name, 
-				Links.Count, 
-				IsEditable, 
-				Tooltip, 
-				CurrentText, 
-				Values.Count);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[TextLink: Name={0}, Links={1}, IsEditable={2}, Tooltip={3}, CurrentText={4}, Values=({5})]", 
+        Name, 
+        Links.Count, 
+        IsEditable, 
+        Tooltip, 
+        CurrentText, 
+        Values.Count);
+    }
 
-		public void AddLink (ISegment segment)
-		{
-			links.Add (segment);
-		}
-		#region IListDataProvider implementation
-		public string GetText (int n)
-		{
-			return Values != null ? Values.GetText (n) : "";
-		}
+    public void AddLink (ISegment segment)
+    {
+      links.Add (segment);
+    }
+    #region IListDataProvider implementation
+    public string GetText (int n)
+    {
+      return Values != null ? Values.GetText (n) : "";
+    }
 
-		public string this [int n] {
-			get {
-				return Values != null ? Values [n] : "";
-			}
-		}
+    public string this [int n] {
+      get {
+        return Values != null ? Values [n] : "";
+      }
+    }
 
-		public Xwt.Drawing.Image GetIcon (int n)
-		{
-			return Values != null ? Values.GetIcon (n) : null;
-		}
+    public Xwt.Drawing.Image GetIcon (int n)
+    {
+      return Values != null ? Values.GetIcon (n) : null;
+    }
 
-		public int Count {
-			get {
-				return Values != null ? Values.Count : 0;
-			}
-		}
-		#endregion
-	}
+    public int Count {
+      get {
+        return Values != null ? Values.Count : 0;
+      }
+    }
+    #endregion
+  }
 }
 

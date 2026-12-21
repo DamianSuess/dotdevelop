@@ -29,26 +29,26 @@ using Xwt.Backends;
 
 namespace Xwt.Formats
 {
-	public class MarkupTextFormat : TextFormat
-	{
-		public override void Parse (Stream input, IRichTextBuffer buffer)
-		{
-			using (var reader = new StreamReader (input))
-				ParseMarkup (reader.ReadToEnd (), buffer);
-		}
+  public class MarkupTextFormat : TextFormat
+  {
+    public override void Parse (Stream input, IRichTextBuffer buffer)
+    {
+      using (var reader = new StreamReader (input))
+        ParseMarkup (reader.ReadToEnd (), buffer);
+    }
 
-		static void ParseMarkup (string markup, IRichTextBuffer buffer)
-		{
-			var paragraphs = markup.Replace ("\r\n", "\n").Split (new [] { "\n\n" }, StringSplitOptions.None);
-			foreach (var p in paragraphs) {
-				buffer.EmitStartParagraph (0);
-				var formatted = FormattedText.FromMarkup (p);
-				if (formatted.Attributes.Count > 0)
-					buffer.EmitText (formatted);
-				else
-					buffer.EmitText (p, RichTextInlineStyle.Normal);
-				buffer.EmitEndParagraph ();
-			}
-		}
-	}
+    static void ParseMarkup (string markup, IRichTextBuffer buffer)
+    {
+      var paragraphs = markup.Replace ("\r\n", "\n").Split (new [] { "\n\n" }, StringSplitOptions.None);
+      foreach (var p in paragraphs) {
+        buffer.EmitStartParagraph (0);
+        var formatted = FormattedText.FromMarkup (p);
+        if (formatted.Attributes.Count > 0)
+          buffer.EmitText (formatted);
+        else
+          buffer.EmitText (p, RichTextInlineStyle.Normal);
+        buffer.EmitEndParagraph ();
+      }
+    }
+  }
 }

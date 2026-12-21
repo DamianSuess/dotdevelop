@@ -2,7 +2,7 @@
 // Gendarme.Rules.Gendarme.MissingEngineDependencyRule
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -37,106 +37,106 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Gendarme {
 
-	/// <summary>
-	/// Rules should not use engines' features without subscribing to them
-	/// using EngineDependency attribute because it will not work unless
-	/// another rule has subscribed to the same engine.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// class BadRule : Rule, IMethodRule {
-	///	public RuleResult CheckMethod (MethodDefinition method) 
-	///	{
-	///		if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-	///			return RuleResult.DoesNotApply;
-	///		// rule code
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [EngineDependency (typeof (OpCodeEngine))]
-	/// class BadRule : Rule, IMethodRule {
-	///	public RuleResult CheckMethod (MethodDefinition method) 
-	///	{
-	///		if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-	///			return RuleResult.DoesNotApply;
-	///		// rule code
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// Rules should not use engines' features without subscribing to them
+  /// using EngineDependency attribute because it will not work unless
+  /// another rule has subscribed to the same engine.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// class BadRule : Rule, IMethodRule {
+  ///  public RuleResult CheckMethod (MethodDefinition method) 
+  ///  {
+  ///    if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+  ///      return RuleResult.DoesNotApply;
+  ///    // rule code
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [EngineDependency (typeof (OpCodeEngine))]
+  /// class BadRule : Rule, IMethodRule {
+  ///  public RuleResult CheckMethod (MethodDefinition method) 
+  ///  {
+  ///    if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+  ///      return RuleResult.DoesNotApply;
+  ///    // rule code
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("Rules uses engines' features without subscribing to it, thus these features will not work correctly.")]
-	[Solution ("Add EngineDependency attribute to the rule.")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class MissingEngineDependencyRule : GendarmeRule, ITypeRule {
+  [Problem ("Rules uses engines' features without subscribing to it, thus these features will not work correctly.")]
+  [Solution ("Add EngineDependency attribute to the rule.")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class MissingEngineDependencyRule : GendarmeRule, ITypeRule {
 
-		HashSet<string> engines = new HashSet<string> {
-			"Gendarme.Framework.Engines.OpCodeEngine",
-			"Gendarme.Framework.Engines.NamespaceEngine"
-		};
+    HashSet<string> engines = new HashSet<string> {
+      "Gendarme.Framework.Engines.OpCodeEngine",
+      "Gendarme.Framework.Engines.NamespaceEngine"
+    };
 
-		private HashSet<string> declaredEngines = new HashSet<string> ();
+    private HashSet<string> declaredEngines = new HashSet<string> ();
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (!type.HasMethods)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (!type.HasMethods)
+        return RuleResult.DoesNotApply;
 
-			GetEngineDependencyValue (type);
+      GetEngineDependencyValue (type);
 
-			foreach (MethodDefinition method in type.Methods) {
-				if (!method.HasBody || !OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-					continue;
+      foreach (MethodDefinition method in type.Methods) {
+        if (!method.HasBody || !OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+          continue;
 
-				foreach (Instruction instruction in method.Body.Instructions) {
-					MethodReference m = (instruction.Operand as MethodReference);
-					if (m == null)
-						continue;
+        foreach (Instruction instruction in method.Body.Instructions) {
+          MethodReference m = (instruction.Operand as MethodReference);
+          if (m == null)
+            continue;
 
-					TypeReference dtype = m.DeclaringType;
-					// short-cut to avoid FullName - will work as long as all Engines comes from the same namespace (otherwise remove it)
-					if (dtype.Namespace != "Gendarme.Framework.Engines")
-						continue;
+          TypeReference dtype = m.DeclaringType;
+          // short-cut to avoid FullName - will work as long as all Engines comes from the same namespace (otherwise remove it)
+          if (dtype.Namespace != "Gendarme.Framework.Engines")
+            continue;
 
-					string declaringType = dtype.GetFullName ();
-					if (!engines.Contains (declaringType) || declaredEngines.Contains (declaringType))
-						continue;
-					Runner.Report (method, instruction, Severity.High, Confidence.High, 
-						"An engine " + declaringType + " is being used without type being subscribed to it with EngineDependency attribute.");
-				}
-				
-			}
+          string declaringType = dtype.GetFullName ();
+          if (!engines.Contains (declaringType) || declaredEngines.Contains (declaringType))
+            continue;
+          Runner.Report (method, instruction, Severity.High, Confidence.High, 
+            "An engine " + declaringType + " is being used without type being subscribed to it with EngineDependency attribute.");
+        }
+        
+      }
 
-			return Runner.CurrentRuleResult;
-		}
+      return Runner.CurrentRuleResult;
+    }
 
-		private void GetEngineDependencyValue (TypeDefinition type)
-		{
-			declaredEngines.Clear ();
-			TypeDefinition td = type;
-			while (declaredEngines.Count < engines.Count) {
-				if (td.HasCustomAttributes)
-					foreach (CustomAttribute attribute in td.CustomAttributes) {
-						if (!attribute.HasConstructorArguments ||
-							!attribute.AttributeType.IsNamed ("Gendarme.Framework", "EngineDependencyAttribute"))
-							continue;
+    private void GetEngineDependencyValue (TypeDefinition type)
+    {
+      declaredEngines.Clear ();
+      TypeDefinition td = type;
+      while (declaredEngines.Count < engines.Count) {
+        if (td.HasCustomAttributes)
+          foreach (CustomAttribute attribute in td.CustomAttributes) {
+            if (!attribute.HasConstructorArguments ||
+              !attribute.AttributeType.IsNamed ("Gendarme.Framework", "EngineDependencyAttribute"))
+              continue;
 
-						object value = attribute.ConstructorArguments [0].Value;
-						MemberReference mr = (value as MemberReference);
-						declaredEngines.Add (mr == null ? value.ToString () : mr.GetFullName ());
-					}
-				if (td.BaseType == null)
-					break;
-				TypeDefinition baseType = td.BaseType.Resolve ();
-				if (baseType == null)
-					break;
-				td = baseType;
-			}
-		}
-	}
+            object value = attribute.ConstructorArguments [0].Value;
+            MemberReference mr = (value as MemberReference);
+            declaredEngines.Add (mr == null ? value.ToString () : mr.GetFullName ());
+          }
+        if (td.BaseType == null)
+          break;
+        TypeDefinition baseType = td.BaseType.Resolve ();
+        if (baseType == null)
+          break;
+        td = baseType;
+      }
+    }
+  }
 }

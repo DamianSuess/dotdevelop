@@ -38,205 +38,205 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide
 {
-	[DefaultServiceImplementation]
-	public class HelpOperations: Service
-	{
-		ProcessWrapper pw;
-		TextWriter outWriter;
-		TextWriter errWriter;
-		bool firstCall = true;
-		bool useExternalMonodoc = false;
+  [DefaultServiceImplementation]
+  public class HelpOperations: Service
+  {
+    ProcessWrapper pw;
+    TextWriter outWriter;
+    TextWriter errWriter;
+    bool firstCall = true;
+    bool useExternalMonodoc = false;
 
-		ProcessStartInfo GetStartPlatformSpecificMonoDoc (string topic, params string[] extraArgs)
-		{
-			var builder = new ProcessArgumentBuilder ();
-			extraArgs = extraArgs ?? new string[0];
+    ProcessStartInfo GetStartPlatformSpecificMonoDoc (string topic, params string[] extraArgs)
+    {
+      var builder = new ProcessArgumentBuilder ();
+      extraArgs = extraArgs ?? new string[0];
 
-			if (Platform.IsMac) {
-				var url = topic != null ? "monodoc://" + System.Web.HttpUtility.UrlEncode (topic) : null;
-				var mdapp = new FilePath (typeof (HelpOperations).Assembly.Location).ParentDirectory.Combine ("..", "..", "..", "..", "MacOS", "MonoDoc.app").FullPath;
-				if (Directory.Exists (mdapp)) {
-					builder.Add ("-a");
-					builder.AddQuoted (mdapp);
-					builder.Add ("--args");
-					builder.AddQuoted (url);
-					AddDirArgs (builder);
-					builder.AddQuoted (extraArgs);
-				} else {
-					LoggingService.LogWarning ("MonoDoc.app folder not found at {0}.", mdapp);
-					builder.AddQuoted (url);
-					builder.AddQuoted (extraArgs);
-				}
-				return new ProcessStartInfo ("open", builder.ToString ());
-			} else if (Platform.IsWindows) {
-				string mdapp = new FilePath (typeof (HelpOperations).Assembly.Location).ParentDirectory.Combine ("windoc", "WinDoc.exe").FullPath;
-				if (topic != null)
-					builder.AddQuoted ("--url", topic);
-				AddDirArgs (builder);
-				builder.AddQuoted (extraArgs);
-				if (File.Exists (mdapp)) {
-					return new System.Diagnostics.ProcessStartInfo {
-						FileName = mdapp,
-						Arguments = builder.ToString (),
-						WorkingDirectory = Path.GetDirectoryName (mdapp),
-					};
-				}
-			}
+      if (Platform.IsMac) {
+        var url = topic != null ? "monodoc://" + System.Web.HttpUtility.UrlEncode (topic) : null;
+        var mdapp = new FilePath (typeof (HelpOperations).Assembly.Location).ParentDirectory.Combine ("..", "..", "..", "..", "MacOS", "MonoDoc.app").FullPath;
+        if (Directory.Exists (mdapp)) {
+          builder.Add ("-a");
+          builder.AddQuoted (mdapp);
+          builder.Add ("--args");
+          builder.AddQuoted (url);
+          AddDirArgs (builder);
+          builder.AddQuoted (extraArgs);
+        } else {
+          LoggingService.LogWarning ("MonoDoc.app folder not found at {0}.", mdapp);
+          builder.AddQuoted (url);
+          builder.AddQuoted (extraArgs);
+        }
+        return new ProcessStartInfo ("open", builder.ToString ());
+      } else if (Platform.IsWindows) {
+        string mdapp = new FilePath (typeof (HelpOperations).Assembly.Location).ParentDirectory.Combine ("windoc", "WinDoc.exe").FullPath;
+        if (topic != null)
+          builder.AddQuoted ("--url", topic);
+        AddDirArgs (builder);
+        builder.AddQuoted (extraArgs);
+        if (File.Exists (mdapp)) {
+          return new System.Diagnostics.ProcessStartInfo {
+            FileName = mdapp,
+            Arguments = builder.ToString (),
+            WorkingDirectory = Path.GetDirectoryName (mdapp),
+          };
+        }
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public void ShowHelp (string topic)
-		{
-			if (topic == null || string.IsNullOrWhiteSpace (topic))
-				return;
+    public void ShowHelp (string topic)
+    {
+      if (topic == null || string.IsNullOrWhiteSpace (topic))
+        return;
 
-			var psi = GetStartPlatformSpecificMonoDoc (topic, null);
-			if (psi != null) {
-				Process.Start (psi);
-				return;
-			}
-	
-			if (firstCall)
-				CheckExternalMonodoc ();
+      var psi = GetStartPlatformSpecificMonoDoc (topic, null);
+      if (psi != null) {
+        Process.Start (psi);
+        return;
+      }
+  
+      if (firstCall)
+        CheckExternalMonodoc ();
 
-			if (useExternalMonodoc) {
-				ShowHelpExternal (topic);
-			} else if (topic == "root:") {
-				try {
-					IdeServices.DesktopService.ShowUrl ("https://learn.microsoft.com/dotnet/api/");
-				} catch (Exception ex) {
-					MessageService.ShowError (GettextCatalog.GetString ("Could not open the .NET API browser."), ex);
-				}
-			} else {
-				MessageService.ShowError (GettextCatalog.GetString ("A local MonoDoc viewer is required to open this help topic."));
-			}
-		}
+      if (useExternalMonodoc) {
+        ShowHelpExternal (topic);
+      } else if (topic == "root:") {
+        try {
+          IdeServices.DesktopService.ShowUrl ("https://learn.microsoft.com/dotnet/api/");
+        } catch (Exception ex) {
+          MessageService.ShowError (GettextCatalog.GetString ("Could not open the .NET API browser."), ex);
+        }
+      } else {
+        MessageService.ShowError (GettextCatalog.GetString ("A local MonoDoc viewer is required to open this help topic."));
+      }
+    }
 
-		public void SearchHelpFor (string searchTerm)
-		{
-			var searchArgs = new string[] { "--search", searchTerm };
-			var psi = GetStartPlatformSpecificMonoDoc (null, searchArgs);
-			if (psi == null) {
-				var pb = new ProcessArgumentBuilder ();
-				pb.AddQuoted (searchArgs);
-				AddDirArgs (pb);
-				psi = new System.Diagnostics.ProcessStartInfo {
-					FileName = "monodoc",
-					UseShellExecute = true,
-					Arguments = pb.ToString (),
-				};
-			}
+    public void SearchHelpFor (string searchTerm)
+    {
+      var searchArgs = new string[] { "--search", searchTerm };
+      var psi = GetStartPlatformSpecificMonoDoc (null, searchArgs);
+      if (psi == null) {
+        var pb = new ProcessArgumentBuilder ();
+        pb.AddQuoted (searchArgs);
+        AddDirArgs (pb);
+        psi = new System.Diagnostics.ProcessStartInfo {
+          FileName = "monodoc",
+          UseShellExecute = true,
+          Arguments = pb.ToString (),
+        };
+      }
 
-			Process.Start (psi);
-		}
+      Process.Start (psi);
+    }
 
-		public bool CanShowHelp (string topic)
-		{
-			return topic != null;
-		}
+    public bool CanShowHelp (string topic)
+    {
+      return topic != null;
+    }
 
-		public void ShowDocs (string path)
-		{
-			ShowDocs (path, null);
-		}
+    public void ShowDocs (string path)
+    {
+      ShowDocs (path, null);
+    }
 
-		public void ShowDocs (string path, string topic)
-		{
-			if (path == null)
-				return;
+    public void ShowDocs (string path, string topic)
+    {
+      if (path == null)
+        return;
 
-			string[] args = null;
-			if (Platform.IsMac) {
-				args = new[] { '+' + path };
-			} else if (Platform.IsWindows) {
-				args = new[] { "--docdir", path };
-			}
+      string[] args = null;
+      if (Platform.IsMac) {
+        args = new[] { '+' + path };
+      } else if (Platform.IsWindows) {
+        args = new[] { "--docdir", path };
+      }
 
-			var psi = GetStartPlatformSpecificMonoDoc (topic, args);
-			if (psi != null)
-				Process.Start (psi);
-		}
+      var psi = GetStartPlatformSpecificMonoDoc (topic, args);
+      if (psi != null)
+        Process.Start (psi);
+    }
 
-		public bool CanShowDocs (string path)
-		{
-			return path != null && path.Length != 0 && Directory.Exists (path);
-		}
+    public bool CanShowDocs (string path)
+    {
+      return path != null && path.Length != 0 && Directory.Exists (path);
+    }
 
-		void CheckExternalMonodoc ()
-		{
-			firstCall = false;
-			try {
-				var startInfo = new ProcessStartInfo ("monodoc", "--help") {
-					UseShellExecute = false,
-					CreateNoWindow = true,
-					RedirectStandardOutput = true
-				};
-				using (var probe = Process.Start (startInfo)) {
-					var output = probe.StandardOutput.ReadToEnd ();
-					probe.WaitForExit ();
-					useExternalMonodoc = probe.ExitCode == 0 && output.Contains ("--about");
-				}
-			} catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 2) {
-				// MonoDoc is optional. Keep the Help menu available without it.
-			} catch (Exception ex) {
-				LoggingService.LogWarning ("Could not check the installed MonoDoc viewer.", ex);
-			}
-		}
+    void CheckExternalMonodoc ()
+    {
+      firstCall = false;
+      try {
+        var startInfo = new ProcessStartInfo ("monodoc", "--help") {
+          UseShellExecute = false,
+          CreateNoWindow = true,
+          RedirectStandardOutput = true
+        };
+        using (var probe = Process.Start (startInfo)) {
+          var output = probe.StandardOutput.ReadToEnd ();
+          probe.WaitForExit ();
+          useExternalMonodoc = probe.ExitCode == 0 && output.Contains ("--about");
+        }
+      } catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 2) {
+        // MonoDoc is optional. Keep the Help menu available without it.
+      } catch (Exception ex) {
+        LoggingService.LogWarning ("Could not check the installed MonoDoc viewer.", ex);
+      }
+    }
 
-		string DirArgs {
-			get {
-				var pb = new ProcessArgumentBuilder ();
-				AddDirArgs (pb);
-				return pb.ToString ();
-			}
-		}
+    string DirArgs {
+      get {
+        var pb = new ProcessArgumentBuilder ();
+        AddDirArgs (pb);
+        return pb.ToString ();
+      }
+    }
 
-		void AddDirArgs (ProcessArgumentBuilder pb)
-		{
-			foreach (var dir in IdeServices.HelpService.Sources)
-				pb.AddQuotedFormat ("--docdir={0}", dir);
-		}
+    void AddDirArgs (ProcessArgumentBuilder pb)
+    {
+      foreach (var dir in IdeServices.HelpService.Sources)
+        pb.AddQuotedFormat ("--docdir={0}", dir);
+    }
 
-		void ShowHelpExternal (string topic)
-		{
-			try {
-				if (pw == null || pw.HasExited == true) {
-					outWriter = new StringWriter ();
-					errWriter = new StringWriter ();
-					
-					pw = Runtime.ProcessService.StartProcess (
-						"monodoc", "--remote-mode" + DirArgs, "", outWriter, errWriter, 
-						delegate { 
-							if (pw.ExitCode == 0)
-								return;
+    void ShowHelpExternal (string topic)
+    {
+      try {
+        if (pw == null || pw.HasExited == true) {
+          outWriter = new StringWriter ();
+          errWriter = new StringWriter ();
+          
+          pw = Runtime.ProcessService.StartProcess (
+            "monodoc", "--remote-mode" + DirArgs, "", outWriter, errWriter, 
+            delegate { 
+              if (pw.ExitCode == 0)
+                return;
 
-							MessageService.ShowError (
-								$"MonoDoc exited with exit code {pw.ExitCode}{Environment.NewLine}{errWriter.ToString()}."
-							);
-							pw = null;
-						}, true);
-				}
+              MessageService.ShowError (
+                $"MonoDoc exited with exit code {pw.ExitCode}{Environment.NewLine}{errWriter.ToString()}."
+              );
+              pw = null;
+            }, true);
+        }
 
-				if (pw != null && !pw.HasExited) {
-					pw.StandardInput.WriteLine (topic);
-					Console.WriteLine (outWriter.ToString ());
-					Console.WriteLine (errWriter.ToString ());
-				}
-			} catch (Exception e) {
-				MessageService.ShowError (GettextCatalog.GetString ("Help Viewer could not be opened"), e);
-				useExternalMonodoc = false;
-			}
-		}
-		
-//		public bool CanShowHelp (ResolveResult result)
-//		{
-//			try {
-//				return CanShowHelp (HelpService.GetMonoDocHelpUrl (result));
-//			} catch (Exception e) {
-//				LoggingService.LogError ("Error while trying to get monodoc help.", e);
-//				return false;
-//			}
-//		}
-	}
+        if (pw != null && !pw.HasExited) {
+          pw.StandardInput.WriteLine (topic);
+          Console.WriteLine (outWriter.ToString ());
+          Console.WriteLine (errWriter.ToString ());
+        }
+      } catch (Exception e) {
+        MessageService.ShowError (GettextCatalog.GetString ("Help Viewer could not be opened"), e);
+        useExternalMonodoc = false;
+      }
+    }
+    
+//    public bool CanShowHelp (ResolveResult result)
+//    {
+//      try {
+//        return CanShowHelp (HelpService.GetMonoDocHelpUrl (result));
+//      } catch (Exception e) {
+//        LoggingService.LogError ("Error while trying to get monodoc help.", e);
+//        return false;
+//      }
+//    }
+  }
 }

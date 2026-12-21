@@ -31,28 +31,28 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeMonoDevelopBuildIntegratedRestorer : IMonoDevelopBuildIntegratedRestorer
-	{
-		public bool LockFileChanged { get; set; }
+  class FakeMonoDevelopBuildIntegratedRestorer : IMonoDevelopBuildIntegratedRestorer
+  {
+    public bool LockFileChanged { get; set; }
 
-		public BuildIntegratedNuGetProject ProjectRestored;
+    public BuildIntegratedNuGetProject ProjectRestored;
 
-		public Task RestorePackages (
-			BuildIntegratedNuGetProject project,
-			CancellationToken cancellationToken)
-		{
-			ProjectRestored = project;
-			return Task.FromResult (0);
-		}
+    public Task RestorePackages (
+      BuildIntegratedNuGetProject project,
+      CancellationToken cancellationToken)
+    {
+      ProjectRestored = project;
+      return Task.FromResult (0);
+    }
 
-		public List<BuildIntegratedNuGetProject> ProjectsRestored = new List<BuildIntegratedNuGetProject> ();
+    public List<BuildIntegratedNuGetProject> ProjectsRestored = new List<BuildIntegratedNuGetProject> ();
 
-		public Task RestorePackages (
-			IEnumerable<BuildIntegratedNuGetProject> projects,
-			CancellationToken cancellationToken)
-		{
-			ProjectsRestored.AddRange (projects);
-			return Task.FromResult (0);
-		}
-	}
+    public Task RestorePackages (
+      IEnumerable<BuildIntegratedNuGetProject> projects,
+      CancellationToken cancellationToken)
+    {
+      ProjectsRestored.AddRange (projects);
+      return Task.FromResult (0);
+    }
+  }
 }

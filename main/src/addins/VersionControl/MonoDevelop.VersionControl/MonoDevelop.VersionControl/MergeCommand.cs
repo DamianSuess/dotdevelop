@@ -32,34 +32,34 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.VersionControl
 {
-	public class MergeCommand
-	{
-		internal static readonly string MergeViewHandlers = "/MonoDevelop/VersionControl/MergeViewHandler";
+  public class MergeCommand
+  {
+    internal static readonly string MergeViewHandlers = "/MonoDevelop/VersionControl/MergeViewHandler";
 
-		static async Task<bool> CanShowAsync (VersionControlItem item)
-		{
-			var controller = IdeApp.Workbench.GetDocument (item.Path)?.DocumentController;
-			return !item.IsDirectory
-				&& (await item.GetVersionInfoAsync()).IsVersioned
-				&& AddinManager.GetExtensionObjects<IVersionControlViewHandler> (MergeViewHandlers).Any (h => h.CanHandle (item, controller));
-		}
+    static async Task<bool> CanShowAsync (VersionControlItem item)
+    {
+      var controller = IdeApp.Workbench.GetDocument (item.Path)?.DocumentController;
+      return !item.IsDirectory
+        && (await item.GetVersionInfoAsync()).IsVersioned
+        && AddinManager.GetExtensionObjects<IVersionControlViewHandler> (MergeViewHandlers).Any (h => h.CanHandle (item, controller));
+    }
 
-		public static async Task<bool> Show (VersionControlItemList items, bool test)
-		{
-			if (test) {
-				foreach (var item in items) {
-					if (!await CanShowAsync (item))
-						return false;
-				}
-				return true;
-			}
+    public static async Task<bool> Show (VersionControlItemList items, bool test)
+    {
+      if (test) {
+        foreach (var item in items) {
+          if (!await CanShowAsync (item))
+            return false;
+        }
+        return true;
+      }
 
-			foreach (var item in items) {
-				var document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
-				document?.GetContent<VersionControlDocumentController> ()?.ShowMergeView ();
-			}
+      foreach (var item in items) {
+        var document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
+        document?.GetContent<VersionControlDocumentController> ()?.ShowMergeView ();
+      }
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

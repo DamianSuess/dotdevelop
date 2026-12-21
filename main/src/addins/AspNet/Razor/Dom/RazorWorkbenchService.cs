@@ -30,19 +30,19 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	internal static class RazorWorkbenchService
-	{
-		public static ITextDocument ActiveDocument {
-			get { 
-				return GetActiveDocument ();
-			}
-		}
+  internal static class RazorWorkbenchService
+  {
+    public static ITextDocument ActiveDocument {
+      get { 
+        return GetActiveDocument ();
+      }
+    }
 
-		internal static Func<ITextDocument> GetActiveDocument = () => {
-			if (IdeApp.Workbench.ActiveDocument != null && IdeApp.Workbench.ActiveDocument.Editor != null)
-				return IdeApp.Workbench.ActiveDocument.Editor;
-			return null;
-		};
-	}
+    internal static Func<ITextDocument> GetActiveDocument = () => {
+      if (IdeApp.Workbench.ActiveDocument != null && IdeApp.Workbench.ActiveDocument.Editor != null)
+        return IdeApp.Workbench.ActiveDocument.Editor;
+      return null;
+    };
+  }
 }
 

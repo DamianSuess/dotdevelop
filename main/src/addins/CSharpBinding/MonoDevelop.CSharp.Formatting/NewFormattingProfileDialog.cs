@@ -28,38 +28,38 @@ using System.Linq;
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	partial class NewFormattingProfileDialog  : Gtk.Dialog
-	{
-		public string NewProfileName {
-			get;
-			private set;
-		}
-		
-		
-		internal CSharpFormattingPolicy InitializeFrom {
-			get {
-				return policies[comboboxInitFrom.Active];
-			}
-		}
-		
-		readonly List<CSharpFormattingPolicy> policies;
-		internal NewFormattingProfileDialog (List<CSharpFormattingPolicy> policies)
-		{
-			// ReSharper disable once DoNotCallOverridableMethodsInConstructor
-			this.Build ();
-			this.policies = policies;
-			this.entryProfileName.Changed += delegate {
-				NewProfileName = entryProfileName.Text;
-				buttonOk.Sensitive = !string.IsNullOrEmpty (NewProfileName) && !this.policies.Any (p => p.Name == NewProfileName);
-			};
-			
-			var model = new Gtk.ListStore (typeof(string));
-			foreach (var p in policies) {
-				model.AppendValues (p.Name);
-			}
-			comboboxInitFrom.Model = model;
-			comboboxInitFrom.Active = 0;
-		}
-	}
+  partial class NewFormattingProfileDialog  : Gtk.Dialog
+  {
+    public string NewProfileName {
+      get;
+      private set;
+    }
+    
+    
+    internal CSharpFormattingPolicy InitializeFrom {
+      get {
+        return policies[comboboxInitFrom.Active];
+      }
+    }
+    
+    readonly List<CSharpFormattingPolicy> policies;
+    internal NewFormattingProfileDialog (List<CSharpFormattingPolicy> policies)
+    {
+      // ReSharper disable once DoNotCallOverridableMethodsInConstructor
+      this.Build ();
+      this.policies = policies;
+      this.entryProfileName.Changed += delegate {
+        NewProfileName = entryProfileName.Text;
+        buttonOk.Sensitive = !string.IsNullOrEmpty (NewProfileName) && !this.policies.Any (p => p.Name == NewProfileName);
+      };
+      
+      var model = new Gtk.ListStore (typeof(string));
+      foreach (var p in policies) {
+        model.AppendValues (p.Name);
+      }
+      comboboxInitFrom.Model = model;
+      comboboxInitFrom.Active = 0;
+    }
+  }
 }
 

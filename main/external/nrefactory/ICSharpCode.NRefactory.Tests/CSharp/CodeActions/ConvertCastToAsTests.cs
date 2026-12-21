@@ -29,12 +29,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertCastToAsTests : ContextActionTestBase
-	{
-		void TestType (string type)
-		{
-			string input = @"
+  [TestFixture]
+  public class ConvertCastToAsTests : ContextActionTestBase
+  {
+    void TestType (string type)
+    {
+      string input = @"
 using System;
 class TestClass
 {
@@ -43,7 +43,7 @@ class TestClass
 		var b = ($" + type + @")a;
 	}
 }";
-			string output = @"
+      string output = @"
 using System;
 class TestClass
 {
@@ -52,25 +52,25 @@ class TestClass
 		var b = a as " + type + @";
 	}
 }";
-			Test<ConvertCastToAsAction> (input, output);
-		}
+      Test<ConvertCastToAsAction> (input, output);
+    }
 
-		[Test]
-		public void Test ()
-		{
-			TestType ("Exception");
-		}
+    [Test]
+    public void Test ()
+    {
+      TestType ("Exception");
+    }
 
-		[Test]
-		public void TestNullable ()
-		{
-			TestType ("int?");	
-		}
+    [Test]
+    public void TestNullable ()
+    {
+      TestType ("int?");  
+    }
 
-		[Test]
-		public void TestNonReferenceType ()
-		{
-			TestWrongContext<ConvertCastToAsAction> (@"
+    [Test]
+    public void TestNonReferenceType ()
+    {
+      TestWrongContext<ConvertCastToAsAction> (@"
 using System;
 class TestClass
 {
@@ -79,26 +79,26 @@ class TestClass
 		var b = ($int)a;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInsertParentheses ()
-		{
-			string input = @"
+    [Test]
+    public void TestInsertParentheses ()
+    {
+      string input = @"
 class TestClass {
 	void TestMethod (object o)
 	{
 		var b = 1 + ($TestClass)o;
 	}
 }";
-			string output = @"
+      string output = @"
 class TestClass {
 	void TestMethod (object o)
 	{
 		var b = 1 + (o as TestClass);
 	}
 }";
-			Test<ConvertCastToAsAction> (input, output);
-		}
-	}
+      Test<ConvertCastToAsAction> (input, output);
+    }
+  }
 }

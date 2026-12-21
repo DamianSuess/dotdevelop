@@ -2,7 +2,7 @@
 // Gendarme.Rules.Ui.SystemWindowsFormsExecutableTargetRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2006-2008 Novell, Inc (http://www.novell.com)
 //
@@ -32,32 +32,32 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.UI {
 
-	/// <summary>
-	/// An executable assembly, i.e. an .exe, refers to the System.Windows.Forms assembly 
-	/// but isn't compiled using <c>-target:winexe</c>. A console window will be created 
-	/// and shown under Windows (MS runtime) when the application is executed which is
-	/// probably not desirable for a winforms application.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <c>gmcs swf.cs -pkg:dotnet</c>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <c>gmcs swf.cs -pkg:dotnet -target:winexe</c>
-	/// </example>
+  /// <summary>
+  /// An executable assembly, i.e. an .exe, refers to the System.Windows.Forms assembly 
+  /// but isn't compiled using <c>-target:winexe</c>. A console window will be created 
+  /// and shown under Windows (MS runtime) when the application is executed which is
+  /// probably not desirable for a winforms application.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <c>gmcs swf.cs -pkg:dotnet</c>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <c>gmcs swf.cs -pkg:dotnet -target:winexe</c>
+  /// </example>
 
-	[Problem ("The assembly refers to the 'System.Windows.Forms.dll' assembly but isn't compiled using /target:winexe. A console window will be shown under Windows.")]
-	// The base class has the solution text.
-	public class SystemWindowsFormsExecutableTargetRule : ExecutableTargetRule {
+  [Problem ("The assembly refers to the 'System.Windows.Forms.dll' assembly but isn't compiled using /target:winexe. A console window will be shown under Windows.")]
+  // The base class has the solution text.
+  public class SystemWindowsFormsExecutableTargetRule : ExecutableTargetRule {
 
-		protected override string AssemblyName {
-			get { return "System.Windows.Forms"; }
-		}
+    protected override string AssemblyName {
+      get { return "System.Windows.Forms"; }
+    }
 
-		protected override byte[] GetAssemblyPublicKeyToken ()
-		{
-			return new byte[] { 0xb7, 0x7a, 0x5c, 0x56, 0x19, 0x34, 0xe0, 0x89 };
-		}
-	}
+    protected override byte[] GetAssemblyPublicKeyToken ()
+    {
+      return new byte[] { 0xb7, 0x7a, 0x5c, 0x56, 0x19, 0x34, 0xe0, 0x89 };
+    }
+  }
 }

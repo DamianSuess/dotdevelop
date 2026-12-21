@@ -30,34 +30,34 @@ using System.Windows.Media;
 
 namespace Xwt.WPFBackend
 {
-	public class WpfImagePatternBackendHandler
-		: ImagePatternBackendHandler
-	{
-		public override object Create (ImageDescription img)
-		{
-			return new ImagePattern (ApplicationContext, img);
-		}
+  public class WpfImagePatternBackendHandler
+    : ImagePatternBackendHandler
+  {
+    public override object Create (ImageDescription img)
+    {
+      return new ImagePattern (ApplicationContext, img);
+    }
 
-		public override void Dispose (object img)
-		{
-		}
-	}
+    public override void Dispose (object img)
+    {
+    }
+  }
 
-	class ImagePattern
-	{
-		ApplicationContext actx;
-		ImageDescription image;
-		double scaleFactor;
-		ImageBrush brush;
+  class ImagePattern
+  {
+    ApplicationContext actx;
+    ImageDescription image;
+    double scaleFactor;
+    ImageBrush brush;
 
-		public ImagePattern (ApplicationContext actx, ImageDescription im)
-		{
-			this.actx = actx;
-			this.image = im;
-		}
+    public ImagePattern (ApplicationContext actx, ImageDescription im)
+    {
+      this.actx = actx;
+      this.image = im;
+    }
 
-		public ImageBrush GetBrush (double scaleFactor)
-		{
+    public ImageBrush GetBrush (double scaleFactor)
+    {
             if (brush == null || scaleFactor != this.scaleFactor)
             {
                 this.scaleFactor = scaleFactor;
@@ -70,12 +70,12 @@ namespace Xwt.WPFBackend
                     AlignmentY = System.Windows.Media.AlignmentY.Top,
                     AlignmentX = System.Windows.Media.AlignmentX.Left,
                     Stretch = System.Windows.Media.Stretch.None,
-					Viewport = new System.Windows.Rect(0, 0, bmp.Width, bmp.Height),
+          Viewport = new System.Windows.Rect(0, 0, bmp.Width, bmp.Height),
                     Opacity = image.Alpha
                 };
-				brush.RelativeTransform = new ScaleTransform(image.Size.Width / bmp.Width, image.Size.Height / bmp.Height);
+        brush.RelativeTransform = new ScaleTransform(image.Size.Width / bmp.Width, image.Size.Height / bmp.Height);
             }
-			return brush;
-		}
-	}
+      return brush;
+    }
+  }
 }

@@ -32,225 +32,225 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreVersion : IEquatable<DotNetCoreVersion>, IComparable, IComparable<DotNetCoreVersion>
-	{
-		internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion = new DotNetCoreVersion (2, 1, 30);
-		internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion22 = new DotNetCoreVersion (2, 2, 202);
-		internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion30 = new DotNetCoreVersion (3, 0, 100) {
-			ReleaseLabel = "preview3-010431",
-			IsPrerelease = true
-		};
-		internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion50 = new DotNetCoreVersion (5, 0, 400);
-		internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion60 = new DotNetCoreVersion (6, 0, 6);
+  class DotNetCoreVersion : IEquatable<DotNetCoreVersion>, IComparable, IComparable<DotNetCoreVersion>
+  {
+    internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion = new DotNetCoreVersion (2, 1, 30);
+    internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion22 = new DotNetCoreVersion (2, 2, 202);
+    internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion30 = new DotNetCoreVersion (3, 0, 100) {
+      ReleaseLabel = "preview3-010431",
+      IsPrerelease = true
+    };
+    internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion50 = new DotNetCoreVersion (5, 0, 400);
+    internal static readonly DotNetCoreVersion MinimumSupportedSdkVersion60 = new DotNetCoreVersion (6, 0, 6);
 
-		internal DotNetCoreVersion (int major, int minor, int patch)
-			: this (new Version (major, minor, patch))
-		{
-		}
+    internal DotNetCoreVersion (int major, int minor, int patch)
+      : this (new Version (major, minor, patch))
+    {
+    }
 
-		DotNetCoreVersion (Version version)
-		{
-			Version = version;
-		}
+    DotNetCoreVersion (Version version)
+    {
+      Version = version;
+    }
 
-		public Version Version { get; private set; }
+    public Version Version { get; private set; }
 
-		public int Major => Version.Major;
+    public int Major => Version.Major;
 
-		public int Minor => Version.Minor;
+    public int Minor => Version.Minor;
 
-		public int Patch => Version.Build;
+    public int Patch => Version.Build;
 
-		// Used by UpdaterService to generate VersionId
-		public int Revision { get; private set; }
+    // Used by UpdaterService to generate VersionId
+    public int Revision { get; private set; }
 
-		public string OriginalString { get; private set; }
+    public string OriginalString { get; private set; }
 
-		public bool IsPrerelease { get; private set; }
+    public bool IsPrerelease { get; private set; }
 
-		public string ReleaseLabel { get; private set; }
+    public string ReleaseLabel { get; private set; }
 
-		public override string ToString ()
-		{
-			if (!string.IsNullOrEmpty (OriginalString))
-				return OriginalString;
+    public override string ToString ()
+    {
+      if (!string.IsNullOrEmpty (OriginalString))
+        return OriginalString;
 
-			return Version.ToString ();
-		}
+      return Version.ToString ();
+    }
 
-		/// <summary>
-		/// Stable runtime version: 1.0.3
-		/// Pre-release runtime version: 2.0.0-preview2-002093-00
-		/// </summary>
-		public static DotNetCoreVersion Parse (string input)
-		{
-			if (string.IsNullOrEmpty (input))
-				throw new ArgumentException (".NET Core version cannot be null or an empty string.", nameof (input));
+    /// <summary>
+    /// Stable runtime version: 1.0.3
+    /// Pre-release runtime version: 2.0.0-preview2-002093-00
+    /// </summary>
+    public static DotNetCoreVersion Parse (string input)
+    {
+      if (string.IsNullOrEmpty (input))
+        throw new ArgumentException (".NET Core version cannot be null or an empty string.", nameof (input));
 
-			if (TryParse (input, out var version))
-				return version;
+      if (TryParse (input, out var version))
+        return version;
 
-			throw new FormatException (string.Format ("Invalid .NET Core version: '{0}'", input));
-		}
+      throw new FormatException (string.Format ("Invalid .NET Core version: '{0}'", input));
+    }
 
-		public static bool TryParse (string input, out DotNetCoreVersion result)
-		{
-			result = null;
+    public static bool TryParse (string input, out DotNetCoreVersion result)
+    {
+      result = null;
 
-			if (string.IsNullOrEmpty (input))
-				return false;
+      if (string.IsNullOrEmpty (input))
+        return false;
 
-			string versionString = input;
-			string releaseLabel = string.Empty;
-			int revision = 0;
-			int prereleaseLabelStart = input.IndexOf ('-');
-			if (prereleaseLabelStart >= 0) {
-				versionString = input.Substring (0, prereleaseLabelStart);
-				releaseLabel = input.Substring (prereleaseLabelStart + 1);
-				int revisionLabelStart = input.IndexOf ('-', prereleaseLabelStart + 1) + 1;
-				if (revisionLabelStart > 0) {
-					int revisionLabelEnd = input.IndexOf ('-', revisionLabelStart);
-					string revisionString;
-					if (revisionLabelEnd < 0) {
-						revisionString = input.Substring (revisionLabelStart);
-					} else {
-						revisionString = input.Substring (revisionLabelStart, revisionLabelEnd - revisionLabelStart);
-					}
-					if (!int.TryParse (revisionString , out revision)) {
-						return false;
-					}
-				}
-			}
+      string versionString = input;
+      string releaseLabel = string.Empty;
+      int revision = 0;
+      int prereleaseLabelStart = input.IndexOf ('-');
+      if (prereleaseLabelStart >= 0) {
+        versionString = input.Substring (0, prereleaseLabelStart);
+        releaseLabel = input.Substring (prereleaseLabelStart + 1);
+        int revisionLabelStart = input.IndexOf ('-', prereleaseLabelStart + 1) + 1;
+        if (revisionLabelStart > 0) {
+          int revisionLabelEnd = input.IndexOf ('-', revisionLabelStart);
+          string revisionString;
+          if (revisionLabelEnd < 0) {
+            revisionString = input.Substring (revisionLabelStart);
+          } else {
+            revisionString = input.Substring (revisionLabelStart, revisionLabelEnd - revisionLabelStart);
+          }
+          if (!int.TryParse (revisionString , out revision)) {
+            return false;
+          }
+        }
+      }
 
-			if (!Version.TryParse (versionString, out var version))
-				return false;
+      if (!Version.TryParse (versionString, out var version))
+        return false;
 
-			result = new DotNetCoreVersion (version) {
-				OriginalString = input,
-				IsPrerelease = prereleaseLabelStart >= 0,
-				Revision = revision,
-				ReleaseLabel = releaseLabel
-			};
+      result = new DotNetCoreVersion (version) {
+        OriginalString = input,
+        IsPrerelease = prereleaseLabelStart >= 0,
+        Revision = revision,
+        ReleaseLabel = releaseLabel
+      };
 
-			return true;
-		}
+      return true;
+    }
 
-		public override int GetHashCode ()
-		{
-			return OriginalString.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      return OriginalString.GetHashCode ();
+    }
 
-		public override bool Equals (object obj)
-		{
-			return Equals (obj as DotNetCoreVersion);
-		}
+    public override bool Equals (object obj)
+    {
+      return Equals (obj as DotNetCoreVersion);
+    }
 
-		public bool Equals (DotNetCoreVersion other)
-		{
-			return CompareTo (other) == 0;
-		}
+    public bool Equals (DotNetCoreVersion other)
+    {
+      return CompareTo (other) == 0;
+    }
 
-		public int CompareTo (DotNetCoreVersion other)
-		{
-			return Compare (this, other);
-		}
+    public int CompareTo (DotNetCoreVersion other)
+    {
+      return Compare (this, other);
+    }
 
-		public int CompareTo (object obj)
-		{
-			return CompareTo (obj as DotNetCoreVersion);
-		}
+    public int CompareTo (object obj)
+    {
+      return CompareTo (obj as DotNetCoreVersion);
+    }
 
-		public static int Compare (DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			if (ReferenceEquals (x, y))
-				return 0;
+    public static int Compare (DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      if (ReferenceEquals (x, y))
+        return 0;
 
-			if (ReferenceEquals (y, null))
-				return 1;
+      if (ReferenceEquals (y, null))
+        return 1;
 
-			if (ReferenceEquals (x, null))
-				return -1;
+      if (ReferenceEquals (x, null))
+        return -1;
 
-			int result = x.Version.CompareTo (y.Version);
-			if (result != 0)
-				return result;
+      int result = x.Version.CompareTo (y.Version);
+      if (result != 0)
+        return result;
 
-			if (!x.IsPrerelease && !y.IsPrerelease)
-				return result;
+      if (!x.IsPrerelease && !y.IsPrerelease)
+        return result;
 
-			// Pre-release versions are lower than stable versions.
-			if (x.IsPrerelease && !y.IsPrerelease)
-				return -1;
+      // Pre-release versions are lower than stable versions.
+      if (x.IsPrerelease && !y.IsPrerelease)
+        return -1;
 
-			if (!x.IsPrerelease && y.IsPrerelease)
-				return 1;
+      if (!x.IsPrerelease && y.IsPrerelease)
+        return 1;
 
-			return StringComparer.OrdinalIgnoreCase.Compare (x.ReleaseLabel, y.ReleaseLabel);
-		}
+      return StringComparer.OrdinalIgnoreCase.Compare (x.ReleaseLabel, y.ReleaseLabel);
+    }
 
-		public static bool operator ==(DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			return Compare (x, y) == 0;
-		}
+    public static bool operator ==(DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      return Compare (x, y) == 0;
+    }
 
-		public static bool operator !=(DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			return Compare (x, y) != 0;
-		}
+    public static bool operator !=(DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      return Compare (x, y) != 0;
+    }
 
-		public static bool operator < (DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			return Compare (x, y) < 0;
-		}
+    public static bool operator < (DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      return Compare (x, y) < 0;
+    }
 
-		public static bool operator <= (DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			return Compare (x, y) <= 0;
-		}
+    public static bool operator <= (DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      return Compare (x, y) <= 0;
+    }
 
-		public static bool operator > (DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			return Compare (x, y) > 0;
-		}
+    public static bool operator > (DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      return Compare (x, y) > 0;
+    }
 
-		public static bool operator >= (DotNetCoreVersion x, DotNetCoreVersion y)
-		{
-			return Compare (x, y) >= 0;
-		}
+    public static bool operator >= (DotNetCoreVersion x, DotNetCoreVersion y)
+    {
+      return Compare (x, y) >= 0;
+    }
 
-		public static DotNetCoreVersion GetDotNetCoreVersionFromDirectory (string directory)
-		{
-			string directoryName = Path.GetFileName (directory);
-			if (TryParse (directoryName, out var version))
-				return version;
+    public static DotNetCoreVersion GetDotNetCoreVersionFromDirectory (string directory)
+    {
+      string directoryName = Path.GetFileName (directory);
+      if (TryParse (directoryName, out var version))
+        return version;
 
-			LoggingService.LogInfo ("Unable to parse version from directory. '{0}'", directory);
-			return null;
-		}
+      LoggingService.LogInfo ("Unable to parse version from directory. '{0}'", directory);
+      return null;
+    }
 
-		// from 8.1 on, we are only supporting .NET Core SDK based on Nuget 5.0
-		// Minimum SDKs:
-		//			- 2.1.6XX
-		//			- 2.2.2XX
-		//			- 3.0 Preview 3
-		public static bool IsSdkSupported (DotNetCoreVersion version)
-		{
-			if (version.Major == 2) {
-				if (version.Minor == 1)
-					return version >= MinimumSupportedSdkVersion;
+    // from 8.1 on, we are only supporting .NET Core SDK based on Nuget 5.0
+    // Minimum SDKs:
+    //      - 2.1.6XX
+    //      - 2.2.2XX
+    //      - 3.0 Preview 3
+    public static bool IsSdkSupported (DotNetCoreVersion version)
+    {
+      if (version.Major == 2) {
+        if (version.Minor == 1)
+          return version >= MinimumSupportedSdkVersion;
 
-				return version >= MinimumSupportedSdkVersion22;
-			}
+        return version >= MinimumSupportedSdkVersion22;
+      }
 
-			if (version.Major == 3) {
-				return version >= MinimumSupportedSdkVersion30;
-			}
+      if (version.Major == 3) {
+        return version >= MinimumSupportedSdkVersion30;
+      }
 
-			if (version.Major == 5) {
-				return version >= MinimumSupportedSdkVersion50;
-			}
-		
-			return version >= MinimumSupportedSdkVersion60;
-		}
-	}
+      if (version.Major == 5) {
+        return version >= MinimumSupportedSdkVersion50;
+      }
+    
+      return version >= MinimumSupportedSdkVersion60;
+    }
+  }
 }

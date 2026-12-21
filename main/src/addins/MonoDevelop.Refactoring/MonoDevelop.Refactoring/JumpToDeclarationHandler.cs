@@ -29,17 +29,17 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Refactoring
 {
-	abstract class JumpToDeclarationHandler
-	{
-		public abstract Task<bool> TryJumpToDeclarationAsync (string documentIdString, Projects.Project hintProject, CancellationToken token = default(CancellationToken));
-	}
+  abstract class JumpToDeclarationHandler
+  {
+    public abstract Task<bool> TryJumpToDeclarationAsync (string documentIdString, Projects.Project hintProject, CancellationToken token = default(CancellationToken));
+  }
 
-	class DummyJumpToDeclarationHandler : JumpToDeclarationHandler
-	{
-		public override Task<bool> TryJumpToDeclarationAsync (string documentIdString, Projects.Project hintProject, CancellationToken token = default (CancellationToken))
-		{
-			return Task.FromResult (false);
-		}
-	}
+  class DummyJumpToDeclarationHandler : JumpToDeclarationHandler
+  {
+    public override Task<bool> TryJumpToDeclarationAsync (string documentIdString, Projects.Project hintProject, CancellationToken token = default (CancellationToken))
+    {
+      return Task.FromResult (false);
+    }
+  }
 }
 

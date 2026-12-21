@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	public class VariableDeclarationStatementTests : TestBase
-	{
-		[Test()]
-		public void TestDefaultBehavior ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
+  public class VariableDeclarationStatementTests : TestBase
+  {
+    [Test()]
+    public void TestDefaultBehavior ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
 @"
 class MyTest
 {
@@ -43,13 +43,13 @@ class MyTest
 	}
 }
 ");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test()]
-		public void TestDefaultBehaviorInForeach ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test()]
+    public void TestDefaultBehaviorInForeach ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
 @"
 class MyTest
 {
@@ -59,13 +59,13 @@ class MyTest
 	}
 }
 ");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-		
-		[Test()]
-		public void TestIntNameProposal ()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+    
+    [Test()]
+    public void TestIntNameProposal ()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 class MyTest
 {
@@ -75,15 +75,15 @@ class MyTest
 	}
 }
 ");
-			Assert.IsNotNull (provider.Find ("i"), "name proposal 'i' not found.");
-			Assert.IsNotNull (provider.Find ("j"), "name proposal 'j' not found.");
-			Assert.IsNotNull (provider.Find ("k"), "name proposal 'k' not found.");
-		}
-		
-		[Test]
-		public void TestNameProposal ()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider.Find ("i"), "name proposal 'i' not found.");
+      Assert.IsNotNull (provider.Find ("j"), "name proposal 'j' not found.");
+      Assert.IsNotNull (provider.Find ("k"), "name proposal 'k' not found.");
+    }
+    
+    [Test]
+    public void TestNameProposal ()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 class MyTest
 {
@@ -93,15 +93,15 @@ class MyTest
 	}
 }
 ");
-			Assert.IsNotNull (provider.Find ("myTest"), "name proposal 'myTest' not found.");
-			Assert.IsNotNull (provider.Find ("test"), "name proposal 'test' not found.");
-			Assert.IsNull (provider.Find ("System"), "'System' found.");
-		}
-		
-		[Test]
-		public void TestNameProposalForeach ()
-		{
-			var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
+      Assert.IsNotNull (provider.Find ("myTest"), "name proposal 'myTest' not found.");
+      Assert.IsNotNull (provider.Find ("test"), "name proposal 'test' not found.");
+      Assert.IsNull (provider.Find ("System"), "'System' found.");
+    }
+    
+    [Test]
+    public void TestNameProposalForeach ()
+    {
+      var provider = CodeCompletionBugTests.CreateCtrlSpaceProvider (
 @"
 class MyTest
 {
@@ -111,18 +111,18 @@ class MyTest
 	}
 }
 ");
-			Assert.IsNotNull (provider.Find ("myTest"), "name proposal 'myTest' not found.");
-			Assert.IsNotNull (provider.Find ("test"), "name proposal 'test' not found.");
-			Assert.IsNull (provider.Find ("System"), "'System' found.");
-		}
-		
-		/// <summary>
-		/// Bug 1799 - [New Resolver] Invalid code completion when typing name of variable
-		/// </summary>
-		[Test()]
-		public void TestBug1799 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider.Find ("myTest"), "name proposal 'myTest' not found.");
+      Assert.IsNotNull (provider.Find ("test"), "name proposal 'test' not found.");
+      Assert.IsNull (provider.Find ("System"), "'System' found.");
+    }
+    
+    /// <summary>
+    /// Bug 1799 - [New Resolver] Invalid code completion when typing name of variable
+    /// </summary>
+    [Test()]
+    public void TestBug1799 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
 @"
 class MyTest
 {
@@ -134,8 +134,8 @@ class MyTest
 	}
 }
 ");
-			Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
-		}
-	}
+      Assert.IsTrue (provider == null || provider.Count == 0, "provider should be empty.");
+    }
+  }
 }
 

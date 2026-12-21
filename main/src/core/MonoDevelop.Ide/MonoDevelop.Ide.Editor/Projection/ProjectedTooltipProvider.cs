@@ -30,66 +30,66 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Editor.Projection
 {
-	[Obsolete]
-	sealed class ProjectedTooltipProvider  : TooltipProvider
-	{
-		readonly Projection projection;
-		readonly TooltipProvider projectedTooltipProvider;
+  [Obsolete]
+  sealed class ProjectedTooltipProvider  : TooltipProvider
+  {
+    readonly Projection projection;
+    readonly TooltipProvider projectedTooltipProvider;
 
-		public ProjectedTooltipProvider (Projection projection, TooltipProvider projectedTooltipProvider)
-		{
-			if (projection == null)
-				throw new ArgumentNullException ("projection");
-			if (projectedTooltipProvider == null)
-				throw new ArgumentNullException ("projectedTooltipProvider");
-			this.projectedTooltipProvider = projectedTooltipProvider;
-			this.projection = projection;
-		}
+    public ProjectedTooltipProvider (Projection projection, TooltipProvider projectedTooltipProvider)
+    {
+      if (projection == null)
+        throw new ArgumentNullException ("projection");
+      if (projectedTooltipProvider == null)
+        throw new ArgumentNullException ("projectedTooltipProvider");
+      this.projectedTooltipProvider = projectedTooltipProvider;
+      this.projection = projection;
+    }
 
-		public override async Task<TooltipItem> GetItem (TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default(CancellationToken))
-		{
-			foreach (var pseg in projection.ProjectedSegments) {
-				if (pseg.ContainsOriginal (offset)) {
-					var result = await projectedTooltipProvider.GetItem (projection.ProjectedEditor, projection.ProjectedContext, pseg.FromOriginalToProjected (offset));
-					if (result == null)
-						return null;
-					result.Offset = pseg.FromProjectedToOriginal (result.Offset);
-					return result;
-				}
-			}
-			return null;
-		}
+    public override async Task<TooltipItem> GetItem (TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default(CancellationToken))
+    {
+      foreach (var pseg in projection.ProjectedSegments) {
+        if (pseg.ContainsOriginal (offset)) {
+          var result = await projectedTooltipProvider.GetItem (projection.ProjectedEditor, projection.ProjectedContext, pseg.FromOriginalToProjected (offset));
+          if (result == null)
+            return null;
+          result.Offset = pseg.FromProjectedToOriginal (result.Offset);
+          return result;
+        }
+      }
+      return null;
+    }
 
-		public override bool IsInteractive (TextEditor editor, Window tipWindow)
-		{
-			return projectedTooltipProvider.IsInteractive (editor, tipWindow);
-		}
+    public override bool IsInteractive (TextEditor editor, Window tipWindow)
+    {
+      return projectedTooltipProvider.IsInteractive (editor, tipWindow);
+    }
 
-		public override void ShowTooltipWindow (TextEditor editor, Window tipWindow, TooltipItem item, Xwt.ModifierKeys modifierState, int mouseX, int mouseY)
-		{
-			projectedTooltipProvider.ShowTooltipWindow (editor, tipWindow, item, modifierState, mouseX, mouseY);
-		}
+    public override void ShowTooltipWindow (TextEditor editor, Window tipWindow, TooltipItem item, Xwt.ModifierKeys modifierState, int mouseX, int mouseY)
+    {
+      projectedTooltipProvider.ShowTooltipWindow (editor, tipWindow, item, modifierState, mouseX, mouseY);
+    }
 
-		public override void GetRequiredPosition (TextEditor editor, Window tipWindow, out int requiredWidth, out double xalign)
-		{
-			projectedTooltipProvider.GetRequiredPosition (editor, tipWindow, out requiredWidth, out xalign);
-		}
+    public override void GetRequiredPosition (TextEditor editor, Window tipWindow, out int requiredWidth, out double xalign)
+    {
+      projectedTooltipProvider.GetRequiredPosition (editor, tipWindow, out requiredWidth, out xalign);
+    }
 
-		public override Window CreateTooltipWindow (TextEditor editor, DocumentContext ctx, TooltipItem item, int offset, Xwt.ModifierKeys modifierState)
-		{
-			foreach (var pseg in projection.ProjectedSegments) {
-				if (pseg.ContainsOriginal (offset)) {
-					return projectedTooltipProvider.CreateTooltipWindow (projection.ProjectedEditor, projection.ProjectedContext, item, pseg.FromOriginalToProjected (offset), modifierState);
-				}
-			}
-			return null;
-		}
+    public override Window CreateTooltipWindow (TextEditor editor, DocumentContext ctx, TooltipItem item, int offset, Xwt.ModifierKeys modifierState)
+    {
+      foreach (var pseg in projection.ProjectedSegments) {
+        if (pseg.ContainsOriginal (offset)) {
+          return projectedTooltipProvider.CreateTooltipWindow (projection.ProjectedEditor, projection.ProjectedContext, item, pseg.FromOriginalToProjected (offset), modifierState);
+        }
+      }
+      return null;
+    }
 
-		public override void Dispose ()
-		{
-			projectedTooltipProvider.Dispose ();
-			base.Dispose ();
-		}
-	}
+    public override void Dispose ()
+    {
+      projectedTooltipProvider.Dispose ();
+      base.Dispose ();
+    }
+  }
 }
 

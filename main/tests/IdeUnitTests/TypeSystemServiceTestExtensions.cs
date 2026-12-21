@@ -33,20 +33,20 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide
 {
-	public static class TypeSystemServiceTestExtensions
-	{
-		public static async Task<MonoDevelopWorkspace> LoadSolution (Solution solution)
-		{
-			using (var monitor = new ProgressMonitor ()) {
-				var res = await IdeApp.TypeSystemService.Load (solution, monitor);
-				return res.Single ();
-			}
-		}
+  public static class TypeSystemServiceTestExtensions
+  {
+    public static async Task<MonoDevelopWorkspace> LoadSolution (Solution solution)
+    {
+      using (var monitor = new ProgressMonitor ()) {
+        var res = await IdeApp.TypeSystemService.Load (solution, monitor);
+        return res.Single ();
+      }
+    }
 
-		public static void UnloadSolution (Solution solution)
-		{
-			IdeApp.TypeSystemService.Unload (solution);
-		}
-	}
+    public static void UnloadSolution (Solution solution)
+    {
+      IdeApp.TypeSystemService.Unload (solution);
+    }
+  }
 }
 

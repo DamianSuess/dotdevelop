@@ -42,125 +42,125 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class MicrosoftTemplateEngineItemTemplatingProvider
-	{
-		public IEnumerable<ItemTemplate> GetTemplates ()
-		{
-			return MicrosoftTemplateEngine.GetItemTemplates ();
-		}
+  class MicrosoftTemplateEngineItemTemplatingProvider
+  {
+    public IEnumerable<ItemTemplate> GetTemplates ()
+    {
+      return MicrosoftTemplateEngine.GetItemTemplates ();
+    }
 
-		public async Task ProcessTemplate (ItemTemplate template, Project project, NewItemConfiguration config)
-		{
-			var itemTemplate = (MicrosoftTemplateEngineItemTemplate)template;
-			var parameters = GetParameters (project, itemTemplate, config);
-			var result = await MicrosoftTemplateEngine.InstantiateAsync (itemTemplate.TemplateInfo, config, parameters);
+    public async Task ProcessTemplate (ItemTemplate template, Project project, NewItemConfiguration config)
+    {
+      var itemTemplate = (MicrosoftTemplateEngineItemTemplate)template;
+      var parameters = GetParameters (project, itemTemplate, config);
+      var result = await MicrosoftTemplateEngine.InstantiateAsync (itemTemplate.TemplateInfo, config, parameters);
 
-			if (result.Status != CreationResultStatus.Success) {
-				string message = string.Format ("Could not create template. Id='{0}' {1} {2}", template.Id, result.Status, result.Message);
-				throw new InvalidOperationException (message);
-			}
+      if (result.Status != CreationResultStatus.Success) {
+        string message = string.Format ("Could not create template. Id='{0}' {1} {2}", template.Id, result.Status, result.Message);
+        throw new InvalidOperationException (message);
+      }
 
-			foreach (var path in result.ResultInfo.PrimaryOutputs) {
-				string fullPath = Path.Combine (config.Directory, GetPath (path));
+      foreach (var path in result.ResultInfo.PrimaryOutputs) {
+        string fullPath = Path.Combine (config.Directory, GetPath (path));
 
-				await MicrosoftTemplateEngine.FormatFile (project?.Policies, fullPath);
+        await MicrosoftTemplateEngine.FormatFile (project?.Policies, fullPath);
 
-				if (project != null) {
-					AddFileToProject (project, fullPath);
-				}
+        if (project != null) {
+          AddFileToProject (project, fullPath);
+        }
 
-				IdeApp.Workbench.OpenDocument (fullPath, project).Ignore ();
+        IdeApp.Workbench.OpenDocument (fullPath, project).Ignore ();
 
-				if (project != null) {
-					await InstallNuGetPackages (project, result.ResultInfo);
-				}
-			}
-		}
+        if (project != null) {
+          await InstallNuGetPackages (project, result.ResultInfo);
+        }
+      }
+    }
 
-		static Dictionary<string, string> GetParameters (Project project, MicrosoftTemplateEngineItemTemplate template, NewItemConfiguration config)
-		{
-			var parameters = new Dictionary<string, string> ();
+    static Dictionary<string, string> GetParameters (Project project, MicrosoftTemplateEngineItemTemplate template, NewItemConfiguration config)
+    {
+      var parameters = new Dictionary<string, string> ();
 
-			var model = (IStringTagModel)config;
-			foreach (ITemplateParameter parameter in template.TemplateInfo.Parameters) {
-				string parameterValue = (string)model.GetValue (parameter.Name);
-				if (parameterValue != null)
-					parameters [parameter.Name] = parameterValue;
-			}
+      var model = (IStringTagModel)config;
+      foreach (ITemplateParameter parameter in template.TemplateInfo.Parameters) {
+        string parameterValue = (string)model.GetValue (parameter.Name);
+        if (parameterValue != null)
+          parameters [parameter.Name] = parameterValue;
+      }
 
-			var dotNetProject = project as DotNetProject;
-			if (dotNetProject != null) {
-				string fileName = GetFullPathIncludingFileExtension (template, config);
-				parameters ["namespace"] = dotNetProject.GetDefaultNamespace (fileName);
-			}
+      var dotNetProject = project as DotNetProject;
+      if (dotNetProject != null) {
+        string fileName = GetFullPathIncludingFileExtension (template, config);
+        parameters ["namespace"] = dotNetProject.GetDefaultNamespace (fileName);
+      }
 
-			return parameters;
-		}
+      return parameters;
+    }
 
-		static string GetFullPathIncludingFileExtension (MicrosoftTemplateEngineItemTemplate template, NewItemConfiguration config)
-		{
-			string fileName = config.Name;
-			if (StringComparer.OrdinalIgnoreCase.Equals (template.Language, "C#")) {
-				fileName = Path.ChangeExtension (config.Name, ".cs");
-			}
-			return Path.Combine (config.Directory, fileName);
-		}
+    static string GetFullPathIncludingFileExtension (MicrosoftTemplateEngineItemTemplate template, NewItemConfiguration config)
+    {
+      string fileName = config.Name;
+      if (StringComparer.OrdinalIgnoreCase.Equals (template.Language, "C#")) {
+        fileName = Path.ChangeExtension (config.Name, ".cs");
+      }
+      return Path.Combine (config.Directory, fileName);
+    }
 
-		void AddFileToProject (Project project, string fileName)
-		{
-			string buildAction = project.GetDefaultBuildAction (fileName);
-			ProjectFile projectFile = project.AddFile (fileName, buildAction);
-		}
+    void AddFileToProject (Project project, string fileName)
+    {
+      string buildAction = project.GetDefaultBuildAction (fileName);
+      ProjectFile projectFile = project.AddFile (fileName, buildAction);
+    }
 
-		static string GetPath (ICreationPath path)
-		{
-			return MicrosoftTemplateEngine.GetPath (path);
-		}
+    static string GetPath (ICreationPath path)
+    {
+      return MicrosoftTemplateEngine.GetPath (path);
+    }
 
-		async Task InstallNuGetPackages (Project project, ICreationResult result)
-		{
-			var packageReferences = GetPackageReferences (result).ToList ();
+    async Task InstallNuGetPackages (Project project, ICreationResult result)
+    {
+      var packageReferences = GetPackageReferences (result).ToList ();
 
-			if (!packageReferences.Any ())
-				return;
+      if (!packageReferences.Any ())
+        return;
 
-			foreach (ItemTemplatePackageInstaller installer in AddinManager.GetExtensionObjects ("/MonoDevelop/Ide/ItemTemplatePackageInstallers")) {
-				await installer.Run (project, packageReferences);
-			}
-		}
+      foreach (ItemTemplatePackageInstaller installer in AddinManager.GetExtensionObjects ("/MonoDevelop/Ide/ItemTemplatePackageInstallers")) {
+        await installer.Run (project, packageReferences);
+      }
+    }
 
-		IEnumerable<TemplatePackageReference> GetPackageReferences (ICreationResult result)
-		{
-			foreach (var postAction in result.PostActions) {
-				var packageReference = CreatePackageReference (postAction);
-				if (packageReference != null) {
-					yield return packageReference;
-				}
-			}
-		}
+    IEnumerable<TemplatePackageReference> GetPackageReferences (ICreationResult result)
+    {
+      foreach (var postAction in result.PostActions) {
+        var packageReference = CreatePackageReference (postAction);
+        if (packageReference != null) {
+          yield return packageReference;
+        }
+      }
+    }
 
-		TemplatePackageReference CreatePackageReference (IPostAction action)
-		{
-			if (!IsInstallPackagePostAction (action))
-				return null;
+    TemplatePackageReference CreatePackageReference (IPostAction action)
+    {
+      if (!IsInstallPackagePostAction (action))
+        return null;
 
-			if (!action.Args.TryGetValue ("reference", out string packageId))
-				return null;
+      if (!action.Args.TryGetValue ("reference", out string packageId))
+        return null;
 
-			if (!action.Args.TryGetValue ("version", out string packageVersion))
-				return null;
+      if (!action.Args.TryGetValue ("version", out string packageVersion))
+        return null;
 
-			return new TemplatePackageReference (packageId, packageVersion);
-		}
+      return new TemplatePackageReference (packageId, packageVersion);
+    }
 
-		static readonly Guid addReferencePostActionId = new Guid ("B17581D1-C5C9-4489-8F0A-004BE667B814");
+    static readonly Guid addReferencePostActionId = new Guid ("B17581D1-C5C9-4489-8F0A-004BE667B814");
 
-		static bool IsInstallPackagePostAction (IPostAction action)
-		{
-			return action.ActionId == addReferencePostActionId &&
-				action.Args != null &&
-				action.Args.TryGetValue ("referenceType", out string referenceType) &&
-				StringComparer.OrdinalIgnoreCase.Equals (referenceType, "package");
-		}
-	}
+    static bool IsInstallPackagePostAction (IPostAction action)
+    {
+      return action.ActionId == addReferencePostActionId &&
+        action.Args != null &&
+        action.Args.TryGetValue ("referenceType", out string referenceType) &&
+        StringComparer.OrdinalIgnoreCase.Equals (referenceType, "package");
+    }
+  }
 }

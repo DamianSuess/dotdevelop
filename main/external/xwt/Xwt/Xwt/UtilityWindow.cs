@@ -27,25 +27,25 @@
 using Xwt.Backends;
 namespace Xwt
 {
-	[BackendType (typeof (IUtilityWindowBackend))]
-	public class UtilityWindow : Window
-	{
-		public UtilityWindow () : base (0)
-		{
-		}
+  [BackendType (typeof (IUtilityWindowBackend))]
+  public class UtilityWindow : Window
+  {
+    public UtilityWindow () : base (0)
+    {
+    }
 
-		protected new class WindowBackendHost : Window.WindowBackendHost
-		{
-			new UtilityWindow Parent { get { return (UtilityWindow)base.Parent; } }
-		}
+    protected new class WindowBackendHost : Window.WindowBackendHost
+    {
+      new UtilityWindow Parent { get { return (UtilityWindow)base.Parent; } }
+    }
 
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WindowBackendHost ();
-		}
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WindowBackendHost ();
+    }
 
-		IUtilityWindowBackend Backend {
-			get { return (IUtilityWindowBackend)BackendHost.Backend; }
-		}
-	}
+    IUtilityWindowBackend Backend {
+      get { return (IUtilityWindowBackend)BackendHost.Backend; }
+    }
+  }
 }

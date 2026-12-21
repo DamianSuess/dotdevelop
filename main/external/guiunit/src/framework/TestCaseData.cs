@@ -75,9 +75,9 @@ namespace NUnit.Framework
         /// <param name="args">The arguments.</param>
         public TestCaseData(params object[] args)
         {
-			this.RunState = RunState.Runnable;
+      this.RunState = RunState.Runnable;
 
-			if (args == null)
+      if (args == null)
                 this.arguments = new object[] { null };
             else
                 this.arguments = args;
@@ -89,7 +89,7 @@ namespace NUnit.Framework
         /// <param name="arg">The argument.</param>
         public TestCaseData(object arg)
         {
-			this.RunState = RunState.Runnable;
+      this.RunState = RunState.Runnable;
             this.arguments = new object[] { arg };
         }
 
@@ -100,7 +100,7 @@ namespace NUnit.Framework
         /// <param name="arg2">The second argument.</param>
         public TestCaseData(object arg1, object arg2)
         {
-			this.RunState = RunState.Runnable;
+      this.RunState = RunState.Runnable;
             this.arguments = new object[] { arg1, arg2 };
         }
 
@@ -112,7 +112,7 @@ namespace NUnit.Framework
         /// <param name="arg3">The third argument.</param>
         public TestCaseData(object arg1, object arg2, object arg3)
         {
-			this.RunState = RunState.Runnable;
+      this.RunState = RunState.Runnable;
             this.arguments = new object[] { arg1, arg2, arg3 };
         }
 
@@ -134,11 +134,11 @@ namespace NUnit.Framework
         public object ExpectedResult
         {
             get { return expectedResult; }
-			set
-			{
-				expectedResult = value;
-				HasExpectedResult = true;
-			}
+      set
+      {
+        expectedResult = value;
+        HasExpectedResult = true;
+      }
         }
 
         private bool hasExpectedResult;
@@ -171,9 +171,9 @@ namespace NUnit.Framework
 
         private RunState runState;
         /// <summary>
-		/// Gets the RunState for this test case.
-		/// </summary>
-		public RunState RunState 
+    /// Gets the RunState for this test case.
+    /// </summary>
+    public RunState RunState 
         {
             get { return runState; }
             set { runState = value; }
@@ -353,24 +353,24 @@ namespace NUnit.Framework
             this.RunState = RunState.Ignored;
             return this;
         }
-		
-		/// <summary>
-		/// Marks the test case as explicit.
-		/// </summary>
-		public TestCaseData Explicit()	{
-			this.RunState = RunState.Explicit;
-			return this;
-		}
+    
+    /// <summary>
+    /// Marks the test case as explicit.
+    /// </summary>
+    public TestCaseData Explicit()  {
+      this.RunState = RunState.Explicit;
+      return this;
+    }
 
-		/// <summary>
-		/// Marks the test case as explicit, specifying the reason.
-		/// </summary>
-		public TestCaseData Explicit(string reason)
-		{
-			this.RunState = RunState.Explicit;
+    /// <summary>
+    /// Marks the test case as explicit, specifying the reason.
+    /// </summary>
+    public TestCaseData Explicit(string reason)
+    {
+      this.RunState = RunState.Explicit;
             this.Properties.Set(PropertyNames.SkipReason, reason);
-			return this;
-		}
+      return this;
+    }
 
         /// <summary>
         /// Ignores this TestCase, specifying the reason.

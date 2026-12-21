@@ -31,36 +31,36 @@ using System.Text.RegularExpressions;
 
 namespace MonoDevelop.Gettext.ExtensionNodes
 {
-	[ExtensionNode ("RegexScanner", Description="Specifies a file scanner which can extract strings to be translated using regular expressions.")]
-	[ExtensionNodeChild (typeof(IncludeExtensionNode))]
-	[ExtensionNodeChild (typeof(TransformExtensionNode))]
-	[ExtensionNodeChild (typeof(ExcludeExtensionNode))]
-	class RegexScannerExtensionNode: InstanceExtensionNode
-	{
-		[NodeAttribute ("extension", Description="Extensions of the files supported by this scanner (use comma to separate multiple extensions)")]
-		protected string[] extensions = null;
-		
-		[NodeAttribute ("mimeType", Description="Mime types of the files supported by this scanner (use comma to separate multiple mime types)")]
-		protected string[] mimeTypes = null;
-		
-		public override object CreateInstance ()
-		{
-			RegexFileScanner rs = new RegexFileScanner (extensions, mimeTypes);
-			foreach (ExtensionNode node in ChildNodes) {
-				if (node is IncludeExtensionNode) {
-					IncludeExtensionNode rn = (IncludeExtensionNode) node;
-					rs.AddIncludeRegex (rn.RegexValue, rn.Group, rn.PluralGroup, rn.RegexOptions, rn.EscapeMode);
-				}
-				else if (node is ExcludeExtensionNode) {
-					ExcludeExtensionNode rn = (ExcludeExtensionNode) node;
-					rs.AddExcludeRegex (rn.RegexValue, rn.RegexOptions);
-				}
-				else if (node is TransformExtensionNode) {
-					TransformExtensionNode rn = (TransformExtensionNode) node;
-					rs.AddTransformRegex (rn.RegexValue, rn.ReplaceValue, rn.RegexOptions);
-				}
-			}
-			return rs;
-		}
-	}
+  [ExtensionNode ("RegexScanner", Description="Specifies a file scanner which can extract strings to be translated using regular expressions.")]
+  [ExtensionNodeChild (typeof(IncludeExtensionNode))]
+  [ExtensionNodeChild (typeof(TransformExtensionNode))]
+  [ExtensionNodeChild (typeof(ExcludeExtensionNode))]
+  class RegexScannerExtensionNode: InstanceExtensionNode
+  {
+    [NodeAttribute ("extension", Description="Extensions of the files supported by this scanner (use comma to separate multiple extensions)")]
+    protected string[] extensions = null;
+    
+    [NodeAttribute ("mimeType", Description="Mime types of the files supported by this scanner (use comma to separate multiple mime types)")]
+    protected string[] mimeTypes = null;
+    
+    public override object CreateInstance ()
+    {
+      RegexFileScanner rs = new RegexFileScanner (extensions, mimeTypes);
+      foreach (ExtensionNode node in ChildNodes) {
+        if (node is IncludeExtensionNode) {
+          IncludeExtensionNode rn = (IncludeExtensionNode) node;
+          rs.AddIncludeRegex (rn.RegexValue, rn.Group, rn.PluralGroup, rn.RegexOptions, rn.EscapeMode);
+        }
+        else if (node is ExcludeExtensionNode) {
+          ExcludeExtensionNode rn = (ExcludeExtensionNode) node;
+          rs.AddExcludeRegex (rn.RegexValue, rn.RegexOptions);
+        }
+        else if (node is TransformExtensionNode) {
+          TransformExtensionNode rn = (TransformExtensionNode) node;
+          rs.AddTransformRegex (rn.RegexValue, rn.ReplaceValue, rn.RegexOptions);
+        }
+      }
+      return rs;
+    }
+  }
 }

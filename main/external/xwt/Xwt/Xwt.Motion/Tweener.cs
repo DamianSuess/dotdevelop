@@ -32,179 +32,179 @@ using System.Threading;
 
 namespace Xwt.Motion
 {
-	internal class Ticker
-	{
-		static Ticker ticker;
-		public static Ticker Default {
-			internal set { ticker = value; }
-			get { return ticker ?? (ticker = new Ticker ()); }
-		}
+  internal class Ticker
+  {
+    static Ticker ticker;
+    public static Ticker Default {
+      internal set { ticker = value; }
+      get { return ticker ?? (ticker = new Ticker ()); }
+    }
 
-		readonly List<Tuple<int, Func<long, bool>>> timeouts;
-		int count;
-		bool enabled;
-		readonly Stopwatch stopwatch;
-		IDisposable timer;
+    readonly List<Tuple<int, Func<long, bool>>> timeouts;
+    int count;
+    bool enabled;
+    readonly Stopwatch stopwatch;
+    IDisposable timer;
 
-		internal Ticker ()
-		{
-			count = 0;
-			timeouts = new List<Tuple<int, Func<long, bool>>> ();
-			stopwatch = new Stopwatch ();
-		}
+    internal Ticker ()
+    {
+      count = 0;
+      timeouts = new List<Tuple<int, Func<long, bool>>> ();
+      stopwatch = new Stopwatch ();
+    }
 
-		bool HandleElapsed ()
-		{	
-			if (timeouts.Count > 0) {
-				SendSignals ();
-				stopwatch.Reset ();
-				stopwatch.Start ();
-			}
-			return enabled;
-		}
+    bool HandleElapsed ()
+    {  
+      if (timeouts.Count > 0) {
+        SendSignals ();
+        stopwatch.Reset ();
+        stopwatch.Start ();
+      }
+      return enabled;
+    }
 
-		protected void SendSignals (int timestep = -1)
-		{
-			long step = (timestep >= 0) ? timestep : stopwatch.ElapsedMilliseconds;
-			stopwatch.Reset ();
-			stopwatch.Start ();
+    protected void SendSignals (int timestep = -1)
+    {
+      long step = (timestep >= 0) ? timestep : stopwatch.ElapsedMilliseconds;
+      stopwatch.Reset ();
+      stopwatch.Start ();
 
-			var localCopy = new List<Tuple<int, Func<long, bool>>> (timeouts);
-			foreach (var timeout in localCopy) {
-				bool remove = !timeout.Item2 (step);
-				if (remove)
-					timeouts.RemoveAll (t => t.Item1 == timeout.Item1);
-			}
+      var localCopy = new List<Tuple<int, Func<long, bool>>> (timeouts);
+      foreach (var timeout in localCopy) {
+        bool remove = !timeout.Item2 (step);
+        if (remove)
+          timeouts.RemoveAll (t => t.Item1 == timeout.Item1);
+      }
 
-			if (enabled && !timeouts.Any ()) {
-				enabled = false;
-				Disable ();
-			}
-		}
+      if (enabled && !timeouts.Any ()) {
+        enabled = false;
+        Disable ();
+      }
+    }
 
-		void Enable ()
-		{
-			stopwatch.Reset ();
-			stopwatch.Start ();
-			EnableTimer ();
-		}
+    void Enable ()
+    {
+      stopwatch.Reset ();
+      stopwatch.Start ();
+      EnableTimer ();
+    }
 
-		void Disable ()
-		{
-			stopwatch.Reset ();
-			DisableTimer ();
-		}
+    void Disable ()
+    {
+      stopwatch.Reset ();
+      DisableTimer ();
+    }
 
-		protected virtual void EnableTimer ()
-		{
-			timer = Xwt.Application.TimeoutInvoke (16, HandleElapsed);
-		}
+    protected virtual void EnableTimer ()
+    {
+      timer = Xwt.Application.TimeoutInvoke (16, HandleElapsed);
+    }
 
-		protected virtual void DisableTimer ()
-		{
-			timer.Dispose ();
-			timer = null;
-		}
+    protected virtual void DisableTimer ()
+    {
+      timer.Dispose ();
+      timer = null;
+    }
 
-		public virtual int Insert (Func<long, bool> timeout)
-		{
-			count++;
-			timeouts.Add (new Tuple<int,Func<long, bool>> (count, timeout));
+    public virtual int Insert (Func<long, bool> timeout)
+    {
+      count++;
+      timeouts.Add (new Tuple<int,Func<long, bool>> (count, timeout));
 
-			if (!enabled) {
-				enabled = true;
-				Enable ();
-			}
+      if (!enabled) {
+        enabled = true;
+        Enable ();
+      }
 
-			return count;
-		}
+      return count;
+    }
 
-		public virtual void Remove (int handle)
-		{
-			timeouts.RemoveAll (t => t.Item1 == handle);
+    public virtual void Remove (int handle)
+    {
+      timeouts.RemoveAll (t => t.Item1 == handle);
 
-			if (enabled && !timeouts.Any ()) {
-				enabled = false;
-				Disable ();
-			}
-		}
-	}
+      if (enabled && !timeouts.Any ()) {
+        enabled = false;
+        Disable ();
+      }
+    }
+  }
 
-	public class Tweener
-	{
-		public uint Length { get; private set; }
-		public uint Rate { get; private set; }
-		public double Value { get; private set; }
-		public Easing Easing { get; set; }
-		public bool Loop { get; set; }
-		public string Handle { get; set; }
-		
-		public event EventHandler ValueUpdated;
-		public event EventHandler Finished;
+  public class Tweener
+  {
+    public uint Length { get; private set; }
+    public uint Rate { get; private set; }
+    public double Value { get; private set; }
+    public Easing Easing { get; set; }
+    public bool Loop { get; set; }
+    public string Handle { get; set; }
+    
+    public event EventHandler ValueUpdated;
+    public event EventHandler Finished;
 
-		int timer;
-		long lastMilliseconds;
-		
-		public Tweener (uint length, uint rate)
-		{
-			Value = 0.0f;
-			Length = length;
-			Loop = false;
-			Rate = rate;
-			Easing = Easing.Linear;
-		}
-		
-		// The ticker holds a strong reference to the callback until completion or
-		// Pause. A finalizer must never remove a GUI timer during runtime shutdown.
-		public void Start ()
-		{
-			Pause ();
+    int timer;
+    long lastMilliseconds;
+    
+    public Tweener (uint length, uint rate)
+    {
+      Value = 0.0f;
+      Length = length;
+      Loop = false;
+      Rate = rate;
+      Easing = Easing.Linear;
+    }
+    
+    // The ticker holds a strong reference to the callback until completion or
+    // Pause. A finalizer must never remove a GUI timer during runtime shutdown.
+    public void Start ()
+    {
+      Pause ();
 
-			lastMilliseconds = 0;
-			timer = Ticker.Default.Insert (step => {
-				var ms = step + lastMilliseconds;
+      lastMilliseconds = 0;
+      timer = Ticker.Default.Insert (step => {
+        var ms = step + lastMilliseconds;
 
-				double rawValue = Math.Min (1.0f, ms / (double) Length);
-				Value = Easing.Func (rawValue);
+        double rawValue = Math.Min (1.0f, ms / (double) Length);
+        Value = Easing.Func (rawValue);
 
-				lastMilliseconds = ms;
+        lastMilliseconds = ms;
 
-				if (ValueUpdated != null)
-					ValueUpdated (this, EventArgs.Empty);
-				
-				if (rawValue >= 1.0f)
-				{
-					if (Loop) {
-						lastMilliseconds = 0;
-						Value = 0.0f;
-						return true;
-					}
-					
-					if (Finished != null)
-						Finished (this, EventArgs.Empty);
-					Value = 0.0f;
-					timer = 0;
-					return false;
-				}
-				return true;
-			});
-		}
-		
-		public void Stop ()
-		{
-			Pause ();
-			Value = 1.0f;
-			if (Finished != null)
-				Finished (this, EventArgs.Empty);
-			Value = 0.0f;
-		}
-		
-		public void Pause ()
-		{	
-			if (timer != 0) {
-				Ticker.Default.Remove (timer);
-				timer = 0;
-			}
-		}
-	}
+        if (ValueUpdated != null)
+          ValueUpdated (this, EventArgs.Empty);
+        
+        if (rawValue >= 1.0f)
+        {
+          if (Loop) {
+            lastMilliseconds = 0;
+            Value = 0.0f;
+            return true;
+          }
+          
+          if (Finished != null)
+            Finished (this, EventArgs.Empty);
+          Value = 0.0f;
+          timer = 0;
+          return false;
+        }
+        return true;
+      });
+    }
+    
+    public void Stop ()
+    {
+      Pause ();
+      Value = 1.0f;
+      if (Finished != null)
+        Finished (this, EventArgs.Empty);
+      Value = 0.0f;
+    }
+    
+    public void Pause ()
+    {  
+      if (timer != 0) {
+        Ticker.Default.Remove (timer);
+        timer = 0;
+      }
+    }
+  }
 }

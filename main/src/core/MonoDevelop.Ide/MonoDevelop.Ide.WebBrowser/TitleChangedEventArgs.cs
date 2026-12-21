@@ -30,19 +30,19 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	
-	public class TitleChangedEventArgs : EventArgs
-	{
-		string title;
-		
-		public TitleChangedEventArgs (string title)
-		{
-			this.title = title;
-		}
-		
-		public string Title {
-			get { return title; }
-		}
-	}
+  
+  
+  public class TitleChangedEventArgs : EventArgs
+  {
+    string title;
+    
+    public TitleChangedEventArgs (string title)
+    {
+      this.title = title;
+    }
+    
+    public string Title {
+      get { return title; }
+    }
+  }
 }

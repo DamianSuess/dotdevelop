@@ -33,58 +33,58 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	internal class ItemPropertyCodon: ExtensionNode
-	{
-		[NodeAttribute ("class", true)]
-		string typeName = null;
-		
-		[NodeAttribute("name", true, Description="Name of the property")]
-		string propName = null;
-		
-		[NodeAttribute("type", true, Description="Full name of the property type")]
-		string propType = null;
-		
-		[NodeAttribute("external", false, Description="Set to true if the property is an extension")]
-		bool external = true;
-		
-		[NodeAttribute("skipEmpty", false, Description="Set to true if empty elements don't have to be serialized")]
-		bool skipEmpty = false;
-		
-		Type type;
+  internal class ItemPropertyCodon: ExtensionNode
+  {
+    [NodeAttribute ("class", true)]
+    string typeName = null;
+    
+    [NodeAttribute("name", true, Description="Name of the property")]
+    string propName = null;
+    
+    [NodeAttribute("type", true, Description="Full name of the property type")]
+    string propType = null;
+    
+    [NodeAttribute("external", false, Description="Set to true if the property is an extension")]
+    bool external = true;
+    
+    [NodeAttribute("skipEmpty", false, Description="Set to true if empty elements don't have to be serialized")]
+    bool skipEmpty = false;
+    
+    Type type;
 
-		public string TypeName {
-			get {
-				return typeName;
-			}
-		}
-		
-		public Type PropertyType {
-			get {
-				if (type == null)
-					type = Addin.GetType (propType);
-				return type; 
-			}
-		}
-		
-		public string PropertyTypeName {
-			get { return propType; }
-		}
-		
-		public string PropertyName {
-			get { return propName; }
-		}
+    public string TypeName {
+      get {
+        return typeName;
+      }
+    }
+    
+    public Type PropertyType {
+      get {
+        if (type == null)
+          type = Addin.GetType (propType);
+        return type; 
+      }
+    }
+    
+    public string PropertyTypeName {
+      get { return propType; }
+    }
+    
+    public string PropertyName {
+      get { return propName; }
+    }
 
-		public bool External {
-			get {
-				return external;
-			}
-		}
+    public bool External {
+      get {
+        return external;
+      }
+    }
 
-		public bool SkipEmpty {
-			get {
-				return skipEmpty;
-			}
-		}
-	}
-	
+    public bool SkipEmpty {
+      get {
+        return skipEmpty;
+      }
+    }
+  }
+  
 }

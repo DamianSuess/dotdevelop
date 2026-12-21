@@ -36,134 +36,134 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Components
 {
-	public abstract class BaseFileEntry : Gtk.HBox
-	{
-		readonly Entry pathEntry;
-		readonly Button browseButton;
-		bool loading, displayAsRelativePath;
-		readonly FileFilterSet filterSet = new FileFilterSet ();
-		
-		public event EventHandler PathChanged;
-		
-		protected BaseFileEntry (string name) : base (false, 6)
-		{
-			this.BrowserTitle = name;
-			pathEntry = new Entry ();
-			browseButton = Button.NewWithMnemonic (GettextCatalog.GetString ("_Browse..."));
-			browseButton.SetCommonAccessibilityAttributes ("FileEntry.Browse",
-			                                               GettextCatalog.GetString ("Browse"),
-			                                               GettextCatalog.GetString ("Select a folder for the entry"));
-			
-			pathEntry.Changed += OnTextChanged;
-			browseButton.Clicked += OnButtonClicked;
-			
-			PackStart (pathEntry, true, true, 0);
-			PackEnd (browseButton, false, false, 0);
-		}
-		
-		protected abstract string ShowBrowseDialog (string name, string startIn);
-		
-		public string BrowserTitle { get; set; }
-		
-		public string DefaultPath { get; set; }
+  public abstract class BaseFileEntry : Gtk.HBox
+  {
+    readonly Entry pathEntry;
+    readonly Button browseButton;
+    bool loading, displayAsRelativePath;
+    readonly FileFilterSet filterSet = new FileFilterSet ();
+    
+    public event EventHandler PathChanged;
+    
+    protected BaseFileEntry (string name) : base (false, 6)
+    {
+      this.BrowserTitle = name;
+      pathEntry = new Entry ();
+      browseButton = Button.NewWithMnemonic (GettextCatalog.GetString ("_Browse..."));
+      browseButton.SetCommonAccessibilityAttributes ("FileEntry.Browse",
+                                                     GettextCatalog.GetString ("Browse"),
+                                                     GettextCatalog.GetString ("Select a folder for the entry"));
+      
+      pathEntry.Changed += OnTextChanged;
+      browseButton.Clicked += OnButtonClicked;
+      
+      PackStart (pathEntry, true, true, 0);
+      PackEnd (browseButton, false, false, 0);
+    }
+    
+    protected abstract string ShowBrowseDialog (string name, string startIn);
+    
+    public string BrowserTitle { get; set; }
+    
+    public string DefaultPath { get; set; }
 
-		public bool DisplayAsRelativePath {
-			get {
-				return displayAsRelativePath;
-			}
-			set {
-				if (value == displayAsRelativePath)
-					return;
-				displayAsRelativePath = value;
-				//if there's a value, use setter to make it relative/absolute
-				var p = Path;
-				if (!string.IsNullOrEmpty (p))
-					Path = p;
-			}
-		}
-		
-		public virtual Gtk.Window TransientFor {
-			get;
-			set;
-		}
-		
-		protected Gtk.Window GetTransientFor ()
-		{
-			return TransientFor ?? Toplevel as Gtk.Window;
-		}
+    public bool DisplayAsRelativePath {
+      get {
+        return displayAsRelativePath;
+      }
+      set {
+        if (value == displayAsRelativePath)
+          return;
+        displayAsRelativePath = value;
+        //if there's a value, use setter to make it relative/absolute
+        var p = Path;
+        if (!string.IsNullOrEmpty (p))
+          Path = p;
+      }
+    }
+    
+    public virtual Gtk.Window TransientFor {
+      get;
+      set;
+    }
+    
+    protected Gtk.Window GetTransientFor ()
+    {
+      return TransientFor ?? Toplevel as Gtk.Window;
+    }
 
-		public new string Path {
-			get {
-				try {
-					FilePath path = pathEntry.Text;
-					if (path.IsAbsolute || path.IsNullOrEmpty || string.IsNullOrEmpty (DefaultPath))
-						return path;
-					return path.ToAbsolute (DefaultPath);
-				} catch {
-					// If path conversion fails for some reason, return the plain text
-					return pathEntry.Text;
-				}
-			}
-			set {
-				loading = true;
-				if (!string.IsNullOrEmpty (value) && displayAsRelativePath)
-					value = ((FilePath)value).ToRelative (DefaultPath);
-				pathEntry.Text = value ?? "";
-				loading = false;
-			}
-		}
-		
-		public FileFilterSet FileFilters {
-			get { return filterSet; }
-		}
-		
-		void OnButtonClicked (object o, EventArgs args)
-		{
-			FilePath startIn = Path;
+    public new string Path {
+      get {
+        try {
+          FilePath path = pathEntry.Text;
+          if (path.IsAbsolute || path.IsNullOrEmpty || string.IsNullOrEmpty (DefaultPath))
+            return path;
+          return path.ToAbsolute (DefaultPath);
+        } catch {
+          // If path conversion fails for some reason, return the plain text
+          return pathEntry.Text;
+        }
+      }
+      set {
+        loading = true;
+        if (!string.IsNullOrEmpty (value) && displayAsRelativePath)
+          value = ((FilePath)value).ToRelative (DefaultPath);
+        pathEntry.Text = value ?? "";
+        loading = false;
+      }
+    }
+    
+    public FileFilterSet FileFilters {
+      get { return filterSet; }
+    }
+    
+    void OnButtonClicked (object o, EventArgs args)
+    {
+      FilePath startIn = Path;
 
-			try {
-				if (!startIn.IsNullOrEmpty && !startIn.IsDirectory) {
-					startIn = startIn.ParentDirectory;
-					if (!startIn.IsNullOrEmpty && !startIn.IsDirectory)
-						startIn = FilePath.Null;
-				}
-			} catch (FileNotFoundException) {
-				startIn = FilePath.Null;
-			}
+      try {
+        if (!startIn.IsNullOrEmpty && !startIn.IsDirectory) {
+          startIn = startIn.ParentDirectory;
+          if (!startIn.IsNullOrEmpty && !startIn.IsDirectory)
+            startIn = FilePath.Null;
+        }
+      } catch (FileNotFoundException) {
+        startIn = FilePath.Null;
+      }
 
-			if (startIn.IsNull && !string.IsNullOrEmpty (DefaultPath) && Directory.Exists (DefaultPath))
-				startIn = DefaultPath;
+      if (startIn.IsNull && !string.IsNullOrEmpty (DefaultPath) && Directory.Exists (DefaultPath))
+        startIn = DefaultPath;
 
-			string path = ShowBrowseDialog (BrowserTitle, startIn);
-			if (path != null) {
-				Path = path;
-				// Path setter suppresses change events so fire the event ourselves
-				OnTextChanged (null, null);
-			}
-		}
-		
-		void OnTextChanged (object o, EventArgs args)
-		{
-			if (!loading && PathChanged != null)
-				PathChanged (this, EventArgs.Empty);
-		}
+      string path = ShowBrowseDialog (BrowserTitle, startIn);
+      if (path != null) {
+        Path = path;
+        // Path setter suppresses change events so fire the event ourselves
+        OnTextChanged (null, null);
+      }
+    }
+    
+    void OnTextChanged (object o, EventArgs args)
+    {
+      if (!loading && PathChanged != null)
+        PathChanged (this, EventArgs.Empty);
+    }
 
-		// Accessibility
-		public void SetEntryAccessibilityAttributes (string name, string label, string help)
-		{
-			pathEntry.SetCommonAccessibilityAttributes (name, label, help);
-		}
+    // Accessibility
+    public void SetEntryAccessibilityAttributes (string name, string label, string help)
+    {
+      pathEntry.SetCommonAccessibilityAttributes (name, label, help);
+    }
 
 
-		public void SetEntryAccessibleTitleUIElement (Atk.Object accessible)
-		{
-			pathEntry.Accessible.SetTitleUIElement (accessible);
-		}
+    public void SetEntryAccessibleTitleUIElement (Atk.Object accessible)
+    {
+      pathEntry.Accessible.SetTitleUIElement (accessible);
+    }
 
-		public Atk.Object EntryAccessible {
-			get {
-				return pathEntry.Accessible;
-			}
-		}
-	}
+    public Atk.Object EntryAccessible {
+      get {
+        return pathEntry.Accessible;
+      }
+    }
+  }
 }

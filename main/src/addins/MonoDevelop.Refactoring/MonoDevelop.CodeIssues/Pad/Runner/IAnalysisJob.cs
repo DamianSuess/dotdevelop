@@ -29,65 +29,65 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	/// <summary>
-	/// Represents an analysis job. Implementations must be thread safe.
-	/// </summary>
-	public interface IAnalysisJob
-	{
-		/// <summary>
-		/// Gets the file names affected by this job.
-		/// </summary>
-		/// <remarks>
-		/// The return value of this method may not change after the initial invocation.
-		/// </remarks>
-		/// <returns>The file names.</returns>
-		IEnumerable<ProjectFile> GetFiles ();
+  /// <summary>
+  /// Represents an analysis job. Implementations must be thread safe.
+  /// </summary>
+  public interface IAnalysisJob
+  {
+    /// <summary>
+    /// Gets the file names affected by this job.
+    /// </summary>
+    /// <remarks>
+    /// The return value of this method may not change after the initial invocation.
+    /// </remarks>
+    /// <returns>The file names.</returns>
+    IEnumerable<ProjectFile> GetFiles ();
 
-		/// <summary>
-		/// Gets the issue providers for the file specified in <paramref name="file"/>.
-		/// </summary>
-		/// <returns>The issue providers to run on the specified file.</returns>
-		/// <param name="file">The file.</param>
-		IEnumerable<BaseCodeIssueProvider> GetIssueProviders (ProjectFile file);
+    /// <summary>
+    /// Gets the issue providers for the file specified in <paramref name="file"/>.
+    /// </summary>
+    /// <returns>The issue providers to run on the specified file.</returns>
+    /// <param name="file">The file.</param>
+    IEnumerable<BaseCodeIssueProvider> GetIssueProviders (ProjectFile file);
 
-		/// <summary>
-		/// Adds the results to this job.
-		/// </summary>
-		/// <param name="file">The file that the results apply to.</param>
-		/// <param name="provider">The provider that provided the issues.</param>
-		/// <param name="issues">The issues detected in the specified file.</param>
-		void AddResult (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> issues);
+    /// <summary>
+    /// Adds the results to this job.
+    /// </summary>
+    /// <param name="file">The file that the results apply to.</param>
+    /// <param name="provider">The provider that provided the issues.</param>
+    /// <param name="issues">The issues detected in the specified file.</param>
+    void AddResult (ProjectFile file, BaseCodeIssueProvider provider, IEnumerable<CodeIssue> issues);
 
-		/// <summary>
-		/// Notifies the job that there was an error running the specified provider on the specified file.
-		/// </summary>
-		/// <param name="file">The file.</param>
-		/// <param name="provider">The provider.</param>
-		void AddError (ProjectFile file, BaseCodeIssueProvider provider);
+    /// <summary>
+    /// Notifies the job that there was an error running the specified provider on the specified file.
+    /// </summary>
+    /// <param name="file">The file.</param>
+    /// <param name="provider">The provider.</param>
+    void AddError (ProjectFile file, BaseCodeIssueProvider provider);
 
-		/// <summary>
-		/// Occurs when new code issues are added.
-		/// </summary>
-		event EventHandler<CodeIssueEventArgs> CodeIssueAdded;
+    /// <summary>
+    /// Occurs when new code issues are added.
+    /// </summary>
+    event EventHandler<CodeIssueEventArgs> CodeIssueAdded;
 
-		/// <summary>
-		/// Called when this job is cancelled to notify the instance about that change.
-		/// </summary>
-		/// <remarks>
-		/// The caller does NOT have to ensure that this is the last method called.
-		/// Specifically, <see cref="AddResult"/> can be called after this method has been invoked.
-		/// </remarks>
-		void NotifyCancelled ();
+    /// <summary>
+    /// Called when this job is cancelled to notify the instance about that change.
+    /// </summary>
+    /// <remarks>
+    /// The caller does NOT have to ensure that this is the last method called.
+    /// Specifically, <see cref="AddResult"/> can be called after this method has been invoked.
+    /// </remarks>
+    void NotifyCancelled ();
 
-		/// <summary>
-		/// Notifies the job that all files have been processed.
-		/// </summary>
-		void SetCompleted ();
+    /// <summary>
+    /// Notifies the job that all files have been processed.
+    /// </summary>
+    void SetCompleted ();
 
-		/// <summary>
-		/// Occurs when the job is completed.
-		/// </summary>
-		event EventHandler<EventArgs> Completed;
-	}
+    /// <summary>
+    /// Occurs when the job is completed.
+    /// </summary>
+    event EventHandler<EventArgs> Completed;
+  }
 }
 

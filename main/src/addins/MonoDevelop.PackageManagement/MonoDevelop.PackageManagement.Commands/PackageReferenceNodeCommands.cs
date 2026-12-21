@@ -28,10 +28,10 @@ using System;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal enum PackageReferenceNodeCommands
-	{
-		UpdatePackage,
-		ReinstallPackage
-	}
+  internal enum PackageReferenceNodeCommands
+  {
+    UpdatePackage,
+    ReinstallPackage
+  }
 }
 

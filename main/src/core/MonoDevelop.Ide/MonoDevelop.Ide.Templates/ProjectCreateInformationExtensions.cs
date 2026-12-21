@@ -29,12 +29,12 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	static class ProjectCreateInformationExtensions
-	{
-		public static bool ShouldCreate (this ProjectCreateInformation projectCreateInformation, string condition)
-		{
-			return TemplateConditionEvaluator.EvaluateCondition (projectCreateInformation.Parameters, condition);
-		}
-	}
+  static class ProjectCreateInformationExtensions
+  {
+    public static bool ShouldCreate (this ProjectCreateInformation projectCreateInformation, string condition)
+    {
+      return TemplateConditionEvaluator.EvaluateCondition (projectCreateInformation.Parameters, condition);
+    }
+  }
 }
 

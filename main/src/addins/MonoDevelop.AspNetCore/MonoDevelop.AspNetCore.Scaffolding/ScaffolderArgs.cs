@@ -29,17 +29,17 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class ScaffolderArgs
-	{
-		public ScaffolderBase Scaffolder { get; set; }
+  class ScaffolderArgs
+  {
+    public ScaffolderBase Scaffolder { get; set; }
 
-		public override int GetHashCode ()
-		{
-			return Scaffolder.Name.GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      return Scaffolder.Name.GetHashCode ();
+    }
 
-		public DotNetProject Project { get; internal set; }
-		public FilePath ParentFolder { get; internal set; }
-		public CancellationToken CancellationToken { get; internal set; }
-	}
+    public DotNetProject Project { get; internal set; }
+    public FilePath ParentFolder { get; internal set; }
+    public CancellationToken CancellationToken { get; internal set; }
+  }
 }

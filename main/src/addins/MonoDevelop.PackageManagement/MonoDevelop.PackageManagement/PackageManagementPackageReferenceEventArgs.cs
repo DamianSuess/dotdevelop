@@ -29,16 +29,16 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	public class PackageManagementPackageReferenceEventArgs : EventArgs
-	{
-		public PackageManagementPackageReferenceEventArgs (Project project, string id, string version)
-		{
-			Project = project;
-			PackageReference = new PackageManagementPackageReference (id, version);
-		}
+  public class PackageManagementPackageReferenceEventArgs : EventArgs
+  {
+    public PackageManagementPackageReferenceEventArgs (Project project, string id, string version)
+    {
+      Project = project;
+      PackageReference = new PackageManagementPackageReference (id, version);
+    }
 
-		public Project Project { get; private set; }
-		public PackageManagementPackageReference PackageReference { get; private set; }
-	}
+    public Project Project { get; private set; }
+    public PackageManagementPackageReference PackageReference { get; private set; }
+  }
 }
 

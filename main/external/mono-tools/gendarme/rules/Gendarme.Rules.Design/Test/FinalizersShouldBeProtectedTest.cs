@@ -2,7 +2,7 @@
 // Unit tests for FinalizersShouldBeProtectedRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) Daniel Abramov
 //
@@ -35,56 +35,56 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	internal class NoFinalizerClass {
-	}
+  internal class NoFinalizerClass {
+  }
 
-	internal class ProtectedFinalizerClass {
-		~ProtectedFinalizerClass () { }
-	}
+  internal class ProtectedFinalizerClass {
+    ~ProtectedFinalizerClass () { }
+  }
 
-	[TestFixture]
-	public class FinalizersShouldBeProtectedTest : TypeRuleTestFixture<FinalizersShouldBeProtectedRule> {
+  [TestFixture]
+  public class FinalizersShouldBeProtectedTest : TypeRuleTestFixture<FinalizersShouldBeProtectedRule> {
 
-		private TypeDefinition non_protected_finalizer_class;
+    private TypeDefinition non_protected_finalizer_class;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = System.Reflection.Assembly.GetExecutingAssembly ().Location;
-			AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (unit);
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = System.Reflection.Assembly.GetExecutingAssembly ().Location;
+      AssemblyDefinition assembly = AssemblyDefinition.ReadAssembly (unit);
 
-			non_protected_finalizer_class = new TypeDefinition (
-				"Test.Rules.Design",
-				"PublicFinalizerClass",
-				TypeAttributes.Public,
-				assembly.MainModule.TypeSystem.Object);
+      non_protected_finalizer_class = new TypeDefinition (
+        "Test.Rules.Design",
+        "PublicFinalizerClass",
+        TypeAttributes.Public,
+        assembly.MainModule.TypeSystem.Object);
 
-			assembly.MainModule.Types.Add (non_protected_finalizer_class);
+      assembly.MainModule.Types.Add (non_protected_finalizer_class);
 
-			var finalizer = new MethodDefinition (
-				"Finalize",
-				MethodAttributes.Public | MethodAttributes.Virtual,
-				assembly.MainModule.TypeSystem.Void);
+      var finalizer = new MethodDefinition (
+        "Finalize",
+        MethodAttributes.Public | MethodAttributes.Virtual,
+        assembly.MainModule.TypeSystem.Void);
 
-			non_protected_finalizer_class.Methods.Add (finalizer);
-		}
+      non_protected_finalizer_class.Methods.Add (finalizer);
+    }
 
-		[Test]
-		public void TestNoFinalizerClass ()
-		{
-			AssertRuleDoesNotApply<NoFinalizerClass>();
-		}
+    [Test]
+    public void TestNoFinalizerClass ()
+    {
+      AssertRuleDoesNotApply<NoFinalizerClass>();
+    }
 
-		[Test]
-		public void TestProtectedFinalizerClass ()
-		{
-			AssertRuleSuccess<ProtectedFinalizerClass> ();
-		}
+    [Test]
+    public void TestProtectedFinalizerClass ()
+    {
+      AssertRuleSuccess<ProtectedFinalizerClass> ();
+    }
 
-		[Test]
-		public void TestNonProtectedFinalizerDefinedClass ()
-		{
-			AssertRuleFailure (non_protected_finalizer_class, 1);
-		}
-	}
+    [Test]
+    public void TestNonProtectedFinalizerDefinedClass ()
+    {
+      AssertRuleFailure (non_protected_finalizer_class, 1);
+    }
+  }
 }

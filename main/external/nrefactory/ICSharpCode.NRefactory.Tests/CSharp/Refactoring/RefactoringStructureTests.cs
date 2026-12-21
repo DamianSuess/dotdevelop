@@ -22,30 +22,30 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[TestFixture]
-	public class RefactoringStructureTests
-	{
-		[Test]
-		public void GatherVisitorBaseClass()
-		{
-			Assembly NR_CSharp = typeof(InconsistentNamingIssue).Assembly;
-			bool foundGatherVisitor = false;
-			foreach (var topLevelType in NR_CSharp.GetTypes()) {
-				foreach (var nestedType in topLevelType.GetNestedTypes(BindingFlags.NonPublic | BindingFlags.Public)) {
-					if (nestedType.Name != "GatherVisitor")
-						continue;
-					foundGatherVisitor = true;
-					bool foundGatherVisitorBase = false;
-					for (Type baseType = nestedType.BaseType; baseType != null; baseType = baseType.BaseType) {
-						if (baseType.Name == "GatherVisitorBase`1") {
-							foundGatherVisitorBase = true;
-							Assert.AreEqual(new[] { topLevelType }, baseType.GetGenericArguments(), "Invalid base type of " + nestedType.FullName);
-						}
-					}
-					Assert.IsTrue(foundGatherVisitorBase, nestedType.FullName + " should derive from GatherVisitorBase");
-				}
-			}
-			Assert.IsTrue(foundGatherVisitor, "where are the gather visitors?");
-		}
-	}
+  [TestFixture]
+  public class RefactoringStructureTests
+  {
+    [Test]
+    public void GatherVisitorBaseClass()
+    {
+      Assembly NR_CSharp = typeof(InconsistentNamingIssue).Assembly;
+      bool foundGatherVisitor = false;
+      foreach (var topLevelType in NR_CSharp.GetTypes()) {
+        foreach (var nestedType in topLevelType.GetNestedTypes(BindingFlags.NonPublic | BindingFlags.Public)) {
+          if (nestedType.Name != "GatherVisitor")
+            continue;
+          foundGatherVisitor = true;
+          bool foundGatherVisitorBase = false;
+          for (Type baseType = nestedType.BaseType; baseType != null; baseType = baseType.BaseType) {
+            if (baseType.Name == "GatherVisitorBase`1") {
+              foundGatherVisitorBase = true;
+              Assert.AreEqual(new[] { topLevelType }, baseType.GetGenericArguments(), "Invalid base type of " + nestedType.FullName);
+            }
+          }
+          Assert.IsTrue(foundGatherVisitorBase, nestedType.FullName + " should derive from GatherVisitorBase");
+        }
+      }
+      Assert.IsTrue(foundGatherVisitor, "where are the gather visitors?");
+    }
+  }
 }

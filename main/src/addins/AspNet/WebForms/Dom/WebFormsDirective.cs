@@ -31,78 +31,78 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	public class WebFormsDirective : XNode, IAttributedXObject
-	{
-		XName name;
-		XAttributeCollection attributes;
+  public class WebFormsDirective : XNode, IAttributedXObject
+  {
+    XName name;
+    XAttributeCollection attributes;
 
-		public WebFormsDirective (DocumentLocation start) : base (start)
-		{
-			attributes = new XAttributeCollection (this);
-		}
+    public WebFormsDirective (DocumentLocation start) : base (start)
+    {
+      attributes = new XAttributeCollection (this);
+    }
 
-		public WebFormsDirective (DocumentLocation start, XName name) : this (start)
-		{
-			this.name = name;
-		}
+    public WebFormsDirective (DocumentLocation start, XName name) : this (start)
+    {
+      this.name = name;
+    }
 
-		protected WebFormsDirective ()
-		{
-			attributes = new XAttributeCollection (this);
-		}
+    protected WebFormsDirective ()
+    {
+      attributes = new XAttributeCollection (this);
+    }
 
-		public XAttributeCollection Attributes {
-			get { return attributes; }
-		}
+    public XAttributeCollection Attributes {
+      get { return attributes; }
+    }
 
-		public XName Name {
-			get { return name; }
-			set {
-				Debug.Assert (!IsNamed, "Should not name node more than once.");
-				name = value;
-			}
-		}
+    public XName Name {
+      get { return name; }
+      set {
+        Debug.Assert (!IsNamed, "Should not name node more than once.");
+        name = value;
+      }
+    }
 
-		public override bool IsComplete { get { return base.IsComplete && IsNamed; } }
+    public override bool IsComplete { get { return base.IsComplete && IsNamed; } }
 
-		public bool IsNamed { get { return name.IsValid; } }
+    public bool IsNamed { get { return name.IsValid; } }
 
-		protected override XObject NewInstance ()
-		{
-			return new WebFormsDirective ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new WebFormsDirective ();
+    }
 
-		protected override void ShallowCopyFrom (XObject copyFrom)
-		{
-			base.ShallowCopyFrom (copyFrom);
-			WebFormsDirective copyFromEl = (WebFormsDirective)copyFrom;
-			name = copyFromEl.name; //XName is immutable value type
-		}
+    protected override void ShallowCopyFrom (XObject copyFrom)
+    {
+      base.ShallowCopyFrom (copyFrom);
+      WebFormsDirective copyFromEl = (WebFormsDirective)copyFrom;
+      name = copyFromEl.name; //XName is immutable value type
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[WebFormsDirective Name='{0}' Location='{1}'", name.FullName, Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[WebFormsDirective Name='{0}' Location='{1}'", name.FullName, Region);
+    }
 
-		public override void BuildTreeString (StringBuilder builder, int indentLevel)
-		{
-			builder.Append (' ', indentLevel * 2);
-			builder.AppendFormat ("[WebFormsDirective Name='{0}' Location='{1}' Children=", name.FullName, Region);
-			builder.AppendLine ();
-			
-			builder.Append (' ', indentLevel * 2);
-			builder.Append ("Attributes=");
-			builder.AppendLine ();
-			
-			foreach (XAttribute att in Attributes)
-				att.BuildTreeString (builder, indentLevel + 1);
-			
-			builder.Append (' ', indentLevel * 2);
-			builder.AppendLine ("]");
-		}
+    public override void BuildTreeString (StringBuilder builder, int indentLevel)
+    {
+      builder.Append (' ', indentLevel * 2);
+      builder.AppendFormat ("[WebFormsDirective Name='{0}' Location='{1}' Children=", name.FullName, Region);
+      builder.AppendLine ();
+      
+      builder.Append (' ', indentLevel * 2);
+      builder.Append ("Attributes=");
+      builder.AppendLine ();
+      
+      foreach (XAttribute att in Attributes)
+        att.BuildTreeString (builder, indentLevel + 1);
+      
+      builder.Append (' ', indentLevel * 2);
+      builder.AppendLine ("]");
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<%@ " + name.FullName + " %>"; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "<%@ " + name.FullName + " %>"; }
+    }
+  }
 }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class BitwiseOperatorOnEnumWithoutFlagsIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestUnary ()
-		{
-			var input = @"
+  [TestFixture]
+  public class BitwiseOperatorOnEnumWithoutFlagsIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestUnary ()
+    {
+      var input = @"
 enum TestEnum
 {
 	Item1, Item2
@@ -47,12 +47,12 @@ class TestClass
 		var x = ~TestEnum.Item1;
 	}
 }";
-			Test<BitwiseOperatorOnEnumWithoutFlagsIssue> (input, 1);
-		}
+      Test<BitwiseOperatorOnEnumWithoutFlagsIssue> (input, 1);
+    }
 
-		public void TestAssignment (string op, bool bitwise = true)
-		{
-			var input = @"
+    public void TestAssignment (string op, bool bitwise = true)
+    {
+      var input = @"
 enum TestEnum
 {
 	Item1, Item2
@@ -65,21 +65,21 @@ class TestClass
 		x " + op + @"= TestEnum.Item2;
 	}
 }";
-			Test<BitwiseOperatorOnEnumWithoutFlagsIssue> (input, bitwise ? 1: 0);
-		}
-		[Test]
-		public void TestAssignment ()
-		{
-			TestAssignment ("|");
-			TestAssignment ("&");
-			TestAssignment ("^");
-			TestAssignment ("+", false);
-		}
+      Test<BitwiseOperatorOnEnumWithoutFlagsIssue> (input, bitwise ? 1: 0);
+    }
+    [Test]
+    public void TestAssignment ()
+    {
+      TestAssignment ("|");
+      TestAssignment ("&");
+      TestAssignment ("^");
+      TestAssignment ("+", false);
+    }
 
-		public void TestBinary (string op, bool bitwise = true)
-		{
+    public void TestBinary (string op, bool bitwise = true)
+    {
 
-			var input = @"
+      var input = @"
 enum TestEnum
 {
 	Item1, Item2
@@ -91,13 +91,13 @@ class TestClass
 		var x =  TestEnum.Item1 " + op + @" TestEnum.Item2;
 	}
 }";
-			Test<BitwiseOperatorOnEnumWithoutFlagsIssue> (input, bitwise ? 1 : 0);
-		}
+      Test<BitwiseOperatorOnEnumWithoutFlagsIssue> (input, bitwise ? 1 : 0);
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<BitwiseOperatorOnEnumWithoutFlagsIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<BitwiseOperatorOnEnumWithoutFlagsIssue>(@"
 enum TestEnum
 {
     Item1, Item2
@@ -112,15 +112,15 @@ class TestClass
     }
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestBinary()
-		{
-			TestBinary ("&");
-			TestBinary ("|");
-			TestBinary ("^");
-			TestBinary ("+", false);
-		}
-	}
+    [Test]
+    public void TestBinary()
+    {
+      TestBinary ("&");
+      TestBinary ("|");
+      TestBinary ("^");
+      TestBinary ("+", false);
+    }
+  }
 }

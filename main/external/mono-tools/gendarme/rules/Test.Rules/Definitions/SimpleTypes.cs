@@ -2,7 +2,7 @@
 // Test.Rules.Definitions.SimpleTypes
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) 2008 Daniel Abramov
 //
@@ -34,106 +34,106 @@ using Test.Rules.Helpers;
 using Mono.Cecil;
 
 namespace Test.Rules.Definitions {
-	
-	/// <summary>
-	/// Class that holds references to some widely-used types while testing.
-	/// </summary>
-	public static class SimpleTypes {
-		
-		/// <summary>
-		/// A class to be used as the common one.
-		/// </summary>
-		class DeepThought {
-			public DeepThought ()
-			{
-			}
-			
-			public int Answer {
-				get { return 42; }
-			}
-		}
-		
-		/// <summary>
-		/// A structure to be used as the common one.
-		/// </summary>
-		struct Album {
-			public string Name;
-			public int Year;
-			public int TrackCount;
-		}
-	
-		/// <summary>
-		/// An enum to be used as the common one.
-		/// </summary>
-		enum Songs {
-			IAmTheWalrus,
-			AllYouNeedIsLove,
-			AcrossTheUniverse
-		}
-	
-		/// <summary>
-		/// An interface to be used as the common one.
-		/// </summary>
-		interface ILoveBeatles {
-			void Listen (string songName);
-		}
+  
+  /// <summary>
+  /// Class that holds references to some widely-used types while testing.
+  /// </summary>
+  public static class SimpleTypes {
+    
+    /// <summary>
+    /// A class to be used as the common one.
+    /// </summary>
+    class DeepThought {
+      public DeepThought ()
+      {
+      }
+      
+      public int Answer {
+        get { return 42; }
+      }
+    }
+    
+    /// <summary>
+    /// A structure to be used as the common one.
+    /// </summary>
+    struct Album {
+      public string Name;
+      public int Year;
+      public int TrackCount;
+    }
+  
+    /// <summary>
+    /// An enum to be used as the common one.
+    /// </summary>
+    enum Songs {
+      IAmTheWalrus,
+      AllYouNeedIsLove,
+      AcrossTheUniverse
+    }
+  
+    /// <summary>
+    /// An interface to be used as the common one.
+    /// </summary>
+    interface ILoveBeatles {
+      void Listen (string songName);
+    }
 
-		/// <summary>
-		/// A delegate to be used as the common one.
-		/// </summary>
-		delegate bool Filter (string s);
+    /// <summary>
+    /// A delegate to be used as the common one.
+    /// </summary>
+    delegate bool Filter (string s);
 
-		/// <summary>
-		/// A method decorated with the [GeneratedCode] attribute
-		/// </summary>
-		[GeneratedCode ("Gendarme", "2.2")]
-		class Generated {
-			public string GetIt ()
-			{
-				return String.Empty;
-			}
-		}
+    /// <summary>
+    /// A method decorated with the [GeneratedCode] attribute
+    /// </summary>
+    [GeneratedCode ("Gendarme", "2.2")]
+    class Generated {
+      public string GetIt ()
+      {
+        return String.Empty;
+      }
+    }
 
-		/// <value>
-		/// A simple class definition.
-		/// </value>
-		public static TypeDefinition Class {
-			get { return DefinitionLoader.GetTypeDefinition<DeepThought> (); }
-		}
-		
-		/// <value>
-		/// A simple interface definition.
-		/// </value>
-		public static TypeDefinition Interface {
-			get { return DefinitionLoader.GetTypeDefinition<ILoveBeatles> (); }
-		}
-		
-		/// <value>
-		/// A simple enumeration definition.
-		/// </value>
-		public static TypeDefinition Enum {
-			get { return DefinitionLoader.GetTypeDefinition<Songs> (); }
-		}
-		
-		/// <value>
-		/// A simple structure definition.
-		/// </value>
-		public static TypeDefinition Structure {
-			get { return DefinitionLoader.GetTypeDefinition<Album> (); }
-		}
+    /// <value>
+    /// A simple class definition.
+    /// </value>
+    public static TypeDefinition Class {
+      get { return DefinitionLoader.GetTypeDefinition<DeepThought> (); }
+    }
+    
+    /// <value>
+    /// A simple interface definition.
+    /// </value>
+    public static TypeDefinition Interface {
+      get { return DefinitionLoader.GetTypeDefinition<ILoveBeatles> (); }
+    }
+    
+    /// <value>
+    /// A simple enumeration definition.
+    /// </value>
+    public static TypeDefinition Enum {
+      get { return DefinitionLoader.GetTypeDefinition<Songs> (); }
+    }
+    
+    /// <value>
+    /// A simple structure definition.
+    /// </value>
+    public static TypeDefinition Structure {
+      get { return DefinitionLoader.GetTypeDefinition<Album> (); }
+    }
 
-		/// <value>
-		/// A simple deletage definition.
-		/// </value>
-		public static TypeDefinition Delegate {
-			get { return DefinitionLoader.GetTypeDefinition<Filter> (); }
-		}
+    /// <value>
+    /// A simple deletage definition.
+    /// </value>
+    public static TypeDefinition Delegate {
+      get { return DefinitionLoader.GetTypeDefinition<Filter> (); }
+    }
 
-		/// <value>
-		/// A simple generated type.
-		/// </value>
-		public static TypeDefinition GeneratedType {
-			get { return DefinitionLoader.GetTypeDefinition<Generated> (); }
-		}
-	}
+    /// <value>
+    /// A simple generated type.
+    /// </value>
+    public static TypeDefinition GeneratedType {
+      get { return DefinitionLoader.GetTypeDefinition<Generated> (); }
+    }
+  }
 }

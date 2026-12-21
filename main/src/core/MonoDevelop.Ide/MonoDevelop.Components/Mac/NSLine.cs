@@ -30,18 +30,18 @@ using AppKit;
 
 namespace MonoDevelop.Components.Mac
 {
-	public class NSLine : NSBox
-	{
-		public NSLine (NSUserInterfaceLayoutOrientation orientation, int lineWidth = 1)
-		{
-			BoxType = NSBoxType.NSBoxSeparator;
-			if (orientation == NSUserInterfaceLayoutOrientation.Horizontal) {
-				HeightAnchor.ConstraintEqualToConstant (lineWidth).Active = true;
-			} else if (orientation == NSUserInterfaceLayoutOrientation.Vertical) {
-				WidthAnchor.ConstraintEqualToConstant (lineWidth).Active = true;
-			}
-		}
-	}
+  public class NSLine : NSBox
+  {
+    public NSLine (NSUserInterfaceLayoutOrientation orientation, int lineWidth = 1)
+    {
+      BoxType = NSBoxType.NSBoxSeparator;
+      if (orientation == NSUserInterfaceLayoutOrientation.Horizontal) {
+        HeightAnchor.ConstraintEqualToConstant (lineWidth).Active = true;
+      } else if (orientation == NSUserInterfaceLayoutOrientation.Vertical) {
+        WidthAnchor.ConstraintEqualToConstant (lineWidth).Active = true;
+      }
+    }
+  }
 }
 
 #endif

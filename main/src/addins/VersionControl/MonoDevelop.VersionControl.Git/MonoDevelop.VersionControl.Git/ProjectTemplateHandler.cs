@@ -32,39 +32,39 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	public class ProjectTemplateHandler : IVersionControlProjectTemplateHandler
-	{
-		public void Run (NewProjectConfiguration config)
-		{
-			if (config.UseGit) {
-				if (config.CreateGitIgnoreFile) {
-					CreateGitIgnoreFile (config.SolutionLocation);
-				}
+  public class ProjectTemplateHandler : IVersionControlProjectTemplateHandler
+  {
+    public void Run (NewProjectConfiguration config)
+    {
+      if (config.UseGit) {
+        if (config.CreateGitIgnoreFile) {
+          CreateGitIgnoreFile (config.SolutionLocation);
+        }
 
-				CreateGitRepository (config.SolutionLocation);
-			}
-		}
+        CreateGitRepository (config.SolutionLocation);
+      }
+    }
 
-		void CreateGitIgnoreFile (FilePath solutionPath)
-		{
-			FilePath gitIgnoreFilePath = solutionPath.Combine (".gitignore");
-			if (!File.Exists (gitIgnoreFilePath)) {
-				FilePath sourceGitIgnoreFilePath = GetSourceGitIgnoreFilePath ();
-				File.Copy (sourceGitIgnoreFilePath, gitIgnoreFilePath);
-			}
-		}
+    void CreateGitIgnoreFile (FilePath solutionPath)
+    {
+      FilePath gitIgnoreFilePath = solutionPath.Combine (".gitignore");
+      if (!File.Exists (gitIgnoreFilePath)) {
+        FilePath sourceGitIgnoreFilePath = GetSourceGitIgnoreFilePath ();
+        File.Copy (sourceGitIgnoreFilePath, gitIgnoreFilePath);
+      }
+    }
 
-		FilePath GetSourceGitIgnoreFilePath ()
-		{
-			string directory = Path.GetDirectoryName (typeof(ProjectTemplateHandler).Assembly.Location);
-			return FilePath.Build (directory, "GitIgnore.txt");
-		}
+    FilePath GetSourceGitIgnoreFilePath ()
+    {
+      string directory = Path.GetDirectoryName (typeof(ProjectTemplateHandler).Assembly.Location);
+      return FilePath.Build (directory, "GitIgnore.txt");
+    }
 
-		void CreateGitRepository (FilePath solutionPath)
-		{
-			using (var repo = GitUtil.Init (solutionPath, null))
-				LibGit2Sharp.Commands.Stage (repo ,"*");
-		}
-	}
+    void CreateGitRepository (FilePath solutionPath)
+    {
+      using (var repo = GitUtil.Init (solutionPath, null))
+        LibGit2Sharp.Commands.Stage (repo ,"*");
+    }
+  }
 }
 

@@ -36,74 +36,74 @@ using NuGet.Protocol.Plugins;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementCredentialService
-	{
-		public void Initialize ()
-		{
-			try {
-				InitializeDefaultCredentialProvider ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("Failed to initialize PackageManagementCredentialService.", ex);
-			}
-		}
+  internal class PackageManagementCredentialService
+  {
+    public void Initialize ()
+    {
+      try {
+        InitializeDefaultCredentialProvider ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("Failed to initialize PackageManagementCredentialService.", ex);
+      }
+    }
 
-		void InitializeDefaultCredentialProvider ()
-		{
-			var credentialService = new CustomCredentialService (
-				GetCredentialProviders (),
-				nonInteractive: false);
+    void InitializeDefaultCredentialProvider ()
+    {
+      var credentialService = new CustomCredentialService (
+        GetCredentialProviders (),
+        nonInteractive: false);
 
-			HttpHandlerResourceV3Extensions.InitializeHttpHandlerResourceV3 (credentialService);
-		}
+      HttpHandlerResourceV3Extensions.InitializeHttpHandlerResourceV3 (credentialService);
+    }
 
-		IEnumerable<ICredentialProvider> GetCredentialProviders ()
-		{
-			var credentialProviders = new List<ICredentialProvider>();
+    IEnumerable<ICredentialProvider> GetCredentialProviders ()
+    {
+      var credentialProviders = new List<ICredentialProvider>();
 
-			credentialProviders.Add (CreateSettingsCredentialProvider ());
-			credentialProviders.AddRange (GetPluginsCredentialProviders ());
-			credentialProviders.Add (new MonoDevelopCredentialProvider ());
+      credentialProviders.Add (CreateSettingsCredentialProvider ());
+      credentialProviders.AddRange (GetPluginsCredentialProviders ());
+      credentialProviders.Add (new MonoDevelopCredentialProvider ());
 
-			return credentialProviders;
-		}
+      return credentialProviders;
+    }
 
-		static SettingsCredentialProvider CreateSettingsCredentialProvider ()
-		{
-			var settings = SettingsLoader.LoadDefaultSettings ();
-			var packageSourceProvider = new MonoDevelopPackageSourceProvider (settings);
-			return new SettingsCredentialProvider (packageSourceProvider);
-		}
+    static SettingsCredentialProvider CreateSettingsCredentialProvider ()
+    {
+      var settings = SettingsLoader.LoadDefaultSettings ();
+      var packageSourceProvider = new MonoDevelopPackageSourceProvider (settings);
+      return new SettingsCredentialProvider (packageSourceProvider);
+    }
 
-		static IEnumerable<ICredentialProvider> GetPluginsCredentialProviders ()
-		{
-			var builder = new SecurePluginCredentialProviderBuilder (
-				PackageManagementServices.PluginManager,
-				canShowDialog: false,
-				logger: NuGet.Common.NullLogger.Instance
-			);
-			var providers = builder.BuildAllAsync ().Result;
-			return providers;
-		}
+    static IEnumerable<ICredentialProvider> GetPluginsCredentialProviders ()
+    {
+      var builder = new SecurePluginCredentialProviderBuilder (
+        PackageManagementServices.PluginManager,
+        canShowDialog: false,
+        logger: NuGet.Common.NullLogger.Instance
+      );
+      var providers = builder.BuildAllAsync ().Result;
+      return providers;
+    }
 
-		/// <summary>
-		/// The credential service puts itself in a retry mode if a credential provider
-		/// is checked. This results in credentials stored in the key chain being ignored
-		/// and a dialog asking for credentials will be shown. This method will clear
-		/// the retry cache so credentials stored in the key chain will be re-used and a
-		/// dialog prompt will not be displayed unless the credentials are invalid. This
-		/// should be called before a user triggered action such as opening the Add
-		/// Packages dialog, restoring a project's packages, or updating a package.
-		/// </summary>
-		public static void Reset ()
-		{
-			try {
-				var credentialService = HttpHandlerResourceV3Extensions.GetCustomCredentialService ();
-				if (credentialService != null)
-					credentialService.Reset ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("Failed to reset PackageManagementCredentialService.", ex);
-			}
-		}
-	}
+    /// <summary>
+    /// The credential service puts itself in a retry mode if a credential provider
+    /// is checked. This results in credentials stored in the key chain being ignored
+    /// and a dialog asking for credentials will be shown. This method will clear
+    /// the retry cache so credentials stored in the key chain will be re-used and a
+    /// dialog prompt will not be displayed unless the credentials are invalid. This
+    /// should be called before a user triggered action such as opening the Add
+    /// Packages dialog, restoring a project's packages, or updating a package.
+    /// </summary>
+    public static void Reset ()
+    {
+      try {
+        var credentialService = HttpHandlerResourceV3Extensions.GetCustomCredentialService ();
+        if (credentialService != null)
+          credentialService.Reset ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("Failed to reset PackageManagementCredentialService.", ex);
+      }
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // DoNotRecurseInEqualityRule: flag recursive operator== and !=.
 //
 // Authors:
-//	Jesse Jones <jesjones@mindspring.com>
+//  Jesse Jones <jesjones@mindspring.com>
 //
 // Copyright (C) 2008 Jesse Jones
 //
@@ -38,86 +38,86 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Correctness {
 
-	/// <summary>
-	/// An operator== or operator!= method is calling itself recursively. This is
-	/// usually caused by neglecting to cast an argument to System.Object before 
-	/// comparing it to null.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	///	public static bool operator== (Customer lhs, Customer rhs)
-	///	{
-	///		if (object.ReferenceEquals (lhs, rhs)) {
-	///			return true;
-	///		}
-	///		if (lhs == null || rhs == null) {
-	///			return false;
-	///		}
-	///		return lhs.name == rhs.name &amp;&amp; lhs.address == rhs.address;
-	///	}
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	///	public static bool operator== (Customer lhs, Customer rhs)
-	///	{
-	///		if (object.ReferenceEquals (lhs, rhs)) {
-	///			return true;
-	///		}
-	///		if ((object) lhs == null || (object) rhs == null) {
-	///			return false;
-	///		}
-	///		return lhs.name == rhs.name &amp;&amp; lhs.address == rhs.address;
-	///	}
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.4</remarks>
+  /// <summary>
+  /// An operator== or operator!= method is calling itself recursively. This is
+  /// usually caused by neglecting to cast an argument to System.Object before 
+  /// comparing it to null.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  ///  public static bool operator== (Customer lhs, Customer rhs)
+  ///  {
+  ///    if (object.ReferenceEquals (lhs, rhs)) {
+  ///      return true;
+  ///    }
+  ///    if (lhs == null || rhs == null) {
+  ///      return false;
+  ///    }
+  ///    return lhs.name == rhs.name &amp;&amp; lhs.address == rhs.address;
+  ///  }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  ///  public static bool operator== (Customer lhs, Customer rhs)
+  ///  {
+  ///    if (object.ReferenceEquals (lhs, rhs)) {
+  ///      return true;
+  ///    }
+  ///    if ((object) lhs == null || (object) rhs == null) {
+  ///      return false;
+  ///    }
+  ///    return lhs.name == rhs.name &amp;&amp; lhs.address == rhs.address;
+  ///  }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.4</remarks>
 
-	[Problem ("An operator== or operator!= method is calling itself recursively.")]
-	[Solution ("Fix null argument checks so that they first cast the argument to System.Object.")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public sealed class DoNotRecurseInEqualityRule : Rule, IMethodRule {
+  [Problem ("An operator== or operator!= method is calling itself recursively.")]
+  [Solution ("Fix null argument checks so that they first cast the argument to System.Object.")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public sealed class DoNotRecurseInEqualityRule : Rule, IMethodRule {
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			// rule applies only if the method has a body
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
-				
-			// ignore everything but operator== and operator!=
-			string name = method.Name;
-			if (!method.IsSpecialName || (name != "op_Equality" && name != "op_Inequality"))
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      // rule applies only if the method has a body
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
+        
+      // ignore everything but operator== and operator!=
+      string name = method.Name;
+      if (!method.IsSpecialName || (name != "op_Equality" && name != "op_Inequality"))
+        return RuleResult.DoesNotApply;
 
-			// avoid looping if we're sure there's no Call[virt] in the method
-			if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
-				return RuleResult.DoesNotApply;
-				
-			Log.WriteLine (this);
-			Log.WriteLine (this, "---------------------------------------");
-			Log.WriteLine (this, method);
+      // avoid looping if we're sure there's no Call[virt] in the method
+      if (!OpCodeBitmask.Calls.Intersect (OpCodeEngine.GetBitmask (method)))
+        return RuleResult.DoesNotApply;
+        
+      Log.WriteLine (this);
+      Log.WriteLine (this, "---------------------------------------");
+      Log.WriteLine (this, method);
 
-			foreach (Instruction ins in method.Body.Instructions) {
-				switch (ins.OpCode.Code) {
-				case Code.Call:
-				case Code.Callvirt:
-					MethodReference callee = (ins.Operand as MethodReference).Resolve();	// need the resolve for generics
-					if (callee != null) {
-						if (callee.MetadataToken == method.MetadataToken) {
-							// MethodReference.ToString is very costly but, in this case, won't be called often
-							if (callee.ToString () == method.ToString ()) {
-								Log.WriteLine (this, "recursive call at {0:X4}", ins.Offset);
-								Runner.Report (method, ins, Severity.Critical, Confidence.Normal);
-							}
-						}
-					}
-					break;
-				}
-			}
+      foreach (Instruction ins in method.Body.Instructions) {
+        switch (ins.OpCode.Code) {
+        case Code.Call:
+        case Code.Callvirt:
+          MethodReference callee = (ins.Operand as MethodReference).Resolve();  // need the resolve for generics
+          if (callee != null) {
+            if (callee.MetadataToken == method.MetadataToken) {
+              // MethodReference.ToString is very costly but, in this case, won't be called often
+              if (callee.ToString () == method.ToString ()) {
+                Log.WriteLine (this, "recursive call at {0:X4}", ins.Offset);
+                Runner.Report (method, ins, Severity.Critical, Confidence.Normal);
+              }
+            }
+          }
+          break;
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

@@ -4,9 +4,9 @@ using Mono.Addins;
 
 namespace SimpleApp
 {
-	[TypeExtensionPoint]
-	public interface ISampleExtender
-	{
-		string Text { get; }
-	}
+  [TypeExtensionPoint]
+  public interface ISampleExtender
+  {
+    string Text { get; }
+  }
 }

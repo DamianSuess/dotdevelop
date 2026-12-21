@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[Ignore]
-	[TestFixture]
-	public class RedundantTypeArgumentsOfMethodIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<RedundantTypeArgumentsOfMethodIssue>(@"
+  [Ignore]
+  [TestFixture]
+  public class RedundantTypeArgumentsOfMethodIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<RedundantTypeArgumentsOfMethodIssue>(@"
 using System;
 
 public class Bar
@@ -68,12 +68,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantTypeArgumentsOfMethodIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantTypeArgumentsOfMethodIssue>(@"
 using System;
 
 public class Bar
@@ -90,7 +90,7 @@ public class Bar
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

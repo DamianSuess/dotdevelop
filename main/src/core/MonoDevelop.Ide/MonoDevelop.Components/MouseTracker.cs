@@ -28,61 +28,61 @@ using Gtk;
 
 namespace MonoDevelop.Components
 {
-	public class MouseTracker
-	{
-		public bool Hovered { get; private set; }
-		public Gdk.Point MousePosition { get; private set; }
-		public bool TrackMotion { 
-			get { return trackMotion; }
-			set { 
-				if (value == trackMotion)
-					return;
-				trackMotion = value; 
-				OnTrackMotionChanged (); 
-			} 
-		}
+  public class MouseTracker
+  {
+    public bool Hovered { get; private set; }
+    public Gdk.Point MousePosition { get; private set; }
+    public bool TrackMotion { 
+      get { return trackMotion; }
+      set { 
+        if (value == trackMotion)
+          return;
+        trackMotion = value; 
+        OnTrackMotionChanged (); 
+      } 
+    }
 
-		public event EventHandler MouseMoved;
-		public event EventHandler HoveredChanged;
+    public event EventHandler MouseMoved;
+    public event EventHandler HoveredChanged;
 
-		bool trackMotion;
-		Gtk.Widget owner;
+    bool trackMotion;
+    Gtk.Widget owner;
 
-		public MouseTracker (Gtk.Widget owner)
-		{
-			this.owner = owner;
-			Hovered = false;
-			MousePosition = new Gdk.Point(0, 0);
+    public MouseTracker (Gtk.Widget owner)
+    {
+      this.owner = owner;
+      Hovered = false;
+      MousePosition = new Gdk.Point(0, 0);
 
-			owner.Events = owner.Events | Gdk.EventMask.PointerMotionMask;
+      owner.Events = owner.Events | Gdk.EventMask.PointerMotionMask;
 
-			owner.MotionNotifyEvent += (object o, MotionNotifyEventArgs args) => {
-				MousePosition = new Gdk.Point ((int)args.Event.X, (int)args.Event.Y);
-				if (MouseMoved != null)
-					MouseMoved (this, EventArgs.Empty);
-			};
+      owner.MotionNotifyEvent += (object o, MotionNotifyEventArgs args) => {
+        MousePosition = new Gdk.Point ((int)args.Event.X, (int)args.Event.Y);
+        if (MouseMoved != null)
+          MouseMoved (this, EventArgs.Empty);
+      };
 
-			owner.EnterNotifyEvent += (o, args) => {
-				Hovered = true;
-				if (HoveredChanged != null)
-					HoveredChanged (this, EventArgs.Empty);
-			};
+      owner.EnterNotifyEvent += (o, args) => {
+        Hovered = true;
+        if (HoveredChanged != null)
+          HoveredChanged (this, EventArgs.Empty);
+      };
 
-			owner.LeaveNotifyEvent += (o, args) => {
-				Hovered = false;
-				if (HoveredChanged != null)
-					HoveredChanged (this, EventArgs.Empty);
-			};
-		}
+      owner.LeaveNotifyEvent += (o, args) => {
+        Hovered = false;
+        if (HoveredChanged != null)
+          HoveredChanged (this, EventArgs.Empty);
+      };
+    }
 
-		void OnTrackMotionChanged ()
-		{
-			if (TrackMotion)
-				owner.Events = owner.Events | Gdk.EventMask.PointerMotionMask;
-			else
-				owner.Events = owner.Events & ~Gdk.EventMask.PointerMotionMask;
+    void OnTrackMotionChanged ()
+    {
+      if (TrackMotion)
+        owner.Events = owner.Events | Gdk.EventMask.PointerMotionMask;
+      else
+        owner.Events = owner.Events & ~Gdk.EventMask.PointerMotionMask;
 
-		}
-	}
+    }
+  }
 }
 

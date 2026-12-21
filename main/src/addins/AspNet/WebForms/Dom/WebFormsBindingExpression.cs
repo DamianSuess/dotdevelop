@@ -29,33 +29,33 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	public class WebFormsBindingExpression : WebFormsExpression
-	{
-		public WebFormsBindingExpression (DocumentRegion region) : base (region)
-		{
-		}
+  public class WebFormsBindingExpression : WebFormsExpression
+  {
+    public WebFormsBindingExpression (DocumentRegion region) : base (region)
+    {
+    }
 
-		public WebFormsBindingExpression (DocumentLocation start) : base (start)
-		{
-		}
+    public WebFormsBindingExpression (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected WebFormsBindingExpression ()
-		{
-		}
+    protected WebFormsBindingExpression ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new WebFormsBindingExpression ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new WebFormsBindingExpression ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[WebFormsBindingExpression Location='{0}'", Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[WebFormsBindingExpression Location='{0}'", Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<%# %>"; }
-		}
-	}
-	
+    public override string FriendlyPathRepresentation {
+      get { return "<%# %>"; }
+    }
+  }
+  
 }

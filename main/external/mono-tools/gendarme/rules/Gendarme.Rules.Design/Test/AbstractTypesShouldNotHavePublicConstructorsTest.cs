@@ -2,7 +2,7 @@
 // Unit tests for AbstractTypesShouldNotHavePublicConstructorsRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -31,79 +31,79 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	public abstract class PublicAbstractClass {
-		public abstract int X { get; }
-	}
+  public abstract class PublicAbstractClass {
+    public abstract int X { get; }
+  }
 
-	public abstract class PublicAbstractClassWithPublicCtor {
+  public abstract class PublicAbstractClassWithPublicCtor {
 
-		public PublicAbstractClassWithPublicCtor ()
-		{
-		}
-	}
+    public PublicAbstractClassWithPublicCtor ()
+    {
+    }
+  }
 
-	public abstract class PublicAbstractClassWithProtectedCtor {
+  public abstract class PublicAbstractClassWithProtectedCtor {
 
-		protected PublicAbstractClassWithProtectedCtor ()
-		{
-		}
-	}
+    protected PublicAbstractClassWithProtectedCtor ()
+    {
+    }
+  }
 
-	[TestFixture]
-	public class AbstractTypesShouldNotHavePublicConstructorsTest : TypeRuleTestFixture<AbstractTypesShouldNotHavePublicConstructorsRule> {
+  [TestFixture]
+  public class AbstractTypesShouldNotHavePublicConstructorsTest : TypeRuleTestFixture<AbstractTypesShouldNotHavePublicConstructorsRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// non-abstract class
-			AssertRuleDoesNotApply<AbstractTypesShouldNotHavePublicConstructorsTest> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // non-abstract class
+      AssertRuleDoesNotApply<AbstractTypesShouldNotHavePublicConstructorsTest> ();
+    }
 
-		public abstract class NestedPublicAbstractClass {
-			public abstract int X { get; }
-		}
+    public abstract class NestedPublicAbstractClass {
+      public abstract int X { get; }
+    }
 
-		public abstract class NestedPublicAbstractClassWithPublicCtors {
+    public abstract class NestedPublicAbstractClassWithPublicCtors {
 
-			public NestedPublicAbstractClassWithPublicCtors ()
-			{
-			}
+      public NestedPublicAbstractClassWithPublicCtors ()
+      {
+      }
 
-			public NestedPublicAbstractClassWithPublicCtors (int x)
-			{
-			}
-		}
+      public NestedPublicAbstractClassWithPublicCtors (int x)
+      {
+      }
+    }
 
-		public abstract class NestedPublicAbstractClassWithProtectedCtors {
+    public abstract class NestedPublicAbstractClassWithProtectedCtors {
 
-			protected NestedPublicAbstractClassWithProtectedCtors ()
-			{
-			}
+      protected NestedPublicAbstractClassWithProtectedCtors ()
+      {
+      }
 
-			protected NestedPublicAbstractClassWithProtectedCtors (int x)
-			{
-			}
-		}
+      protected NestedPublicAbstractClassWithProtectedCtors (int x)
+      {
+      }
+    }
 
-		[Test]
-		public void WithNoConstructors ()
-		{
-			AssertRuleSuccess<PublicAbstractClass> ();
-			AssertRuleSuccess<AbstractTypesShouldNotHavePublicConstructorsTest.NestedPublicAbstractClass> ();
-		}
+    [Test]
+    public void WithNoConstructors ()
+    {
+      AssertRuleSuccess<PublicAbstractClass> ();
+      AssertRuleSuccess<AbstractTypesShouldNotHavePublicConstructorsTest.NestedPublicAbstractClass> ();
+    }
 
-		[Test]
-		public void WithPublicConstructors ()
-		{
-			AssertRuleFailure<PublicAbstractClassWithPublicCtor> (1);
-			AssertRuleFailure<AbstractTypesShouldNotHavePublicConstructorsTest.NestedPublicAbstractClassWithPublicCtors> (2);
-		}
+    [Test]
+    public void WithPublicConstructors ()
+    {
+      AssertRuleFailure<PublicAbstractClassWithPublicCtor> (1);
+      AssertRuleFailure<AbstractTypesShouldNotHavePublicConstructorsTest.NestedPublicAbstractClassWithPublicCtors> (2);
+    }
 
-		[Test]
-		public void WithProtectedConstructors ()
-		{
-			AssertRuleSuccess<PublicAbstractClassWithProtectedCtor> ();
-			AssertRuleSuccess<AbstractTypesShouldNotHavePublicConstructorsTest.NestedPublicAbstractClassWithProtectedCtors> ();
-		}
-	}
+    [Test]
+    public void WithProtectedConstructors ()
+    {
+      AssertRuleSuccess<PublicAbstractClassWithProtectedCtor> ();
+      AssertRuleSuccess<AbstractTypesShouldNotHavePublicConstructorsTest.NestedPublicAbstractClassWithProtectedCtors> ();
+    }
+  }
 }

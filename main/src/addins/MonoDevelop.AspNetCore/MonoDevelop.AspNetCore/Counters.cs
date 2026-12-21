@@ -29,12 +29,12 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.AspNetCore
 {
-	static class Counters
-	{
-		public static TimerCounter<AspNetCoreCounterMetadata> PublishToFolder = InstrumentationService.CreateTimerCounter<AspNetCoreCounterMetadata> ("ASP.NET Core Publish to folder", "ASP.NET Core", id: "AspNetCore.PublishToFolder");
-	}
+  static class Counters
+  {
+    public static TimerCounter<AspNetCoreCounterMetadata> PublishToFolder = InstrumentationService.CreateTimerCounter<AspNetCoreCounterMetadata> ("ASP.NET Core Publish to folder", "ASP.NET Core", id: "AspNetCore.PublishToFolder");
+  }
 
-	internal class AspNetCoreCounterMetadata : CounterMetadata
-	{
-	}
+  internal class AspNetCoreCounterMetadata : CounterMetadata
+  {
+  }
 }

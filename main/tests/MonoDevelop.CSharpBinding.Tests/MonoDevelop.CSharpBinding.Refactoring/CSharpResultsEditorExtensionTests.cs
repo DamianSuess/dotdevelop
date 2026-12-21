@@ -32,12 +32,12 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Refactoring
 {
-	[TestFixture]
-	public class CSharpResultsEditorExtensionTests : ResultsEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class CSharpResultsEditorExtensionTests : ResultsEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		const string OneFromEach = @"
+    const string OneFromEach = @"
 // Roslyn will say accesibility modifiers are required here.
 class MyClass
 {
@@ -50,56 +50,56 @@ class MyClass
 		cls
 	}
 ";
-		static readonly ExpectedDiagnostic [] OneFromEachDiagnostics = {
-			// Compiler diagnostics
-			new ExpectedDiagnostic (251, DiagnosticSeverity.Error, "; expected"),
-			new ExpectedDiagnostic (254, DiagnosticSeverity.Error, "} expected"),
+    static readonly ExpectedDiagnostic [] OneFromEachDiagnostics = {
+      // Compiler diagnostics
+      new ExpectedDiagnostic (251, DiagnosticSeverity.Error, "; expected"),
+      new ExpectedDiagnostic (254, DiagnosticSeverity.Error, "} expected"),
 
-			new ExpectedDiagnostic (78, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (143, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (162, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (165, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (191, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (195, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (198, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (246, DiagnosticSeverity.Hidden, "Fix formatting"),
-			new ExpectedDiagnostic (252, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (78, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (143, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (162, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (165, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (191, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (195, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (198, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (246, DiagnosticSeverity.Hidden, "Fix formatting"),
+      new ExpectedDiagnostic (252, DiagnosticSeverity.Hidden, "Fix formatting"),
 
-			new ExpectedDiagnostic (68, DiagnosticSeverity.Hidden, "Accessibility modifiers required"),
-			new ExpectedDiagnostic (248, DiagnosticSeverity.Error, "The name 'cls' does not exist in the current context"),
-		};
+      new ExpectedDiagnostic (68, DiagnosticSeverity.Hidden, "Accessibility modifiers required"),
+      new ExpectedDiagnostic (248, DiagnosticSeverity.Error, "The name 'cls' does not exist in the current context"),
+    };
 
-		// These tests can hang if we don't get enough updates (i.e. code changes)
-		// So to not break CI, add a timeout to the test. These tests should take around 20s.
-		[Test]
-		public async Task DiagnosticsAreReportedByExtension ()
-		{
-			await RunTest (4, OneFromEach, (remainingUpdates, doc) => {
-				if (remainingUpdates == 0) {
-					AssertExpectedDiagnostics (OneFromEachDiagnostics, doc);
-				}
-				return Task.CompletedTask;
-			});
-		}
+    // These tests can hang if we don't get enough updates (i.e. code changes)
+    // So to not break CI, add a timeout to the test. These tests should take around 20s.
+    [Test]
+    public async Task DiagnosticsAreReportedByExtension ()
+    {
+      await RunTest (4, OneFromEach, (remainingUpdates, doc) => {
+        if (remainingUpdates == 0) {
+          AssertExpectedDiagnostics (OneFromEachDiagnostics, doc);
+        }
+        return Task.CompletedTask;
+      });
+    }
 
-		[Test]
-		public async Task DiagnosticEnableSourceAnalysisChanged ()
-		{
-			await RunTest (5, OneFromEach, (remainingUpdates, doc) => {
-				if (remainingUpdates == 5) {
-					AssertExpectedDiagnostics (OneFromEachDiagnostics.Take (2), doc);
-				}
+    [Test]
+    public async Task DiagnosticEnableSourceAnalysisChanged ()
+    {
+      await RunTest (5, OneFromEach, (remainingUpdates, doc) => {
+        if (remainingUpdates == 5) {
+          AssertExpectedDiagnostics (OneFromEachDiagnostics.Take (2), doc);
+        }
 
-				if (remainingUpdates == 1) {
-					AssertExpectedDiagnostics (OneFromEachDiagnostics, doc);
-					IdeApp.Preferences.EnableSourceAnalysis.Value = false;
-				}
+        if (remainingUpdates == 1) {
+          AssertExpectedDiagnostics (OneFromEachDiagnostics, doc);
+          IdeApp.Preferences.EnableSourceAnalysis.Value = false;
+        }
 
-				if (remainingUpdates == 0) {
-					AssertExpectedDiagnostics (new ExpectedDiagnostic [0], doc);
-				}
-				return Task.CompletedTask;
-			});
-		}
-	}
+        if (remainingUpdates == 0) {
+          AssertExpectedDiagnostics (new ExpectedDiagnostic [0], doc);
+        }
+        return Task.CompletedTask;
+      });
+    }
+  }
 }

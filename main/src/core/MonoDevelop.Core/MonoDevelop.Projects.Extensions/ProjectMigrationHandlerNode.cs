@@ -28,18 +28,18 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	public class ProjectMigrationHandlerNode: TypeExtensionNode
-	{
-		[NodeAttribute]
-		bool migrationRequired = true;
+  public class ProjectMigrationHandlerNode: TypeExtensionNode
+  {
+    [NodeAttribute]
+    bool migrationRequired = true;
 
-		public bool IsMigrationRequired {
-			get { return migrationRequired; }
-		}
+    public bool IsMigrationRequired {
+      get { return migrationRequired; }
+    }
 
-		public ProjectMigrationHandler MigrationHandler {
-			get { return (ProjectMigrationHandler) CreateInstance (typeof(ProjectMigrationHandler)); }
-		}
-	}
+    public ProjectMigrationHandler MigrationHandler {
+      get { return (ProjectMigrationHandler) CreateInstance (typeof(ProjectMigrationHandler)); }
+    }
+  }
 }
 

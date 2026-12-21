@@ -30,39 +30,39 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class StatusIconBackend : IStatusIconBackend
-	{
-		// https://developer.apple.com/library/mac/documentation/Cocoa/Reference/ApplicationKit/Classes/NSStatusBar_Class/Reference/Reference.html#//apple_ref/doc/constant_group/Status_Bar_Item_Length
-		static int NSVariableStatusItemLength = -1;
-		
-		NSStatusItem statusItem;
-		
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			statusItem = NSStatusBar.SystemStatusBar.CreateStatusItem (NSVariableStatusItemLength);
-		}
-		
-		public void SetMenu (object menuBackend) {
-			if (menuBackend == null) {
-				throw new ArgumentNullException ("menuBackend");
-			}
-			
-			statusItem.Menu = (NSMenu)menuBackend;
-		}
-		
-		public void SetImage (ImageDescription image)
-		{
-			statusItem.Image = image.ToNSImage ();
-		}
-		
-		public void EnableEvent (object eventId) { throw new NotImplementedException (); }
-		public void DisableEvent (object eventId) { throw new NotImplementedException (); }
+  public class StatusIconBackend : IStatusIconBackend
+  {
+    // https://developer.apple.com/library/mac/documentation/Cocoa/Reference/ApplicationKit/Classes/NSStatusBar_Class/Reference/Reference.html#//apple_ref/doc/constant_group/Status_Bar_Item_Length
+    static int NSVariableStatusItemLength = -1;
+    
+    NSStatusItem statusItem;
+    
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      statusItem = NSStatusBar.SystemStatusBar.CreateStatusItem (NSVariableStatusItemLength);
+    }
+    
+    public void SetMenu (object menuBackend) {
+      if (menuBackend == null) {
+        throw new ArgumentNullException ("menuBackend");
+      }
+      
+      statusItem.Menu = (NSMenu)menuBackend;
+    }
+    
+    public void SetImage (ImageDescription image)
+    {
+      statusItem.Image = image.ToNSImage ();
+    }
+    
+    public void EnableEvent (object eventId) { throw new NotImplementedException (); }
+    public void DisableEvent (object eventId) { throw new NotImplementedException (); }
 
-		public void Dispose ()
-		{
-			statusItem.Dispose ();
-			statusItem = null;
-		}
-	}
+    public void Dispose ()
+    {
+      statusItem.Dispose ();
+      statusItem = null;
+    }
+  }
 }
 

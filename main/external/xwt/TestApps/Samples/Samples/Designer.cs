@@ -29,28 +29,28 @@ using Xwt.Design;
 
 namespace Samples
 {
-	public class Designer: VBox
-	{
-		public Designer ()
-		{
-			VBox box = new VBox ();
-			Button b = new Button ("Hi there");
-			box.PackStart (b);
-			Label la = new Label ("Some label");
-			box.PackStart (la);
-			HBox hb = new HBox ();
-			hb.PackStart (new Label ("Text"));
-			var cb = new ComboBox ();
-			cb.Items.Add ("One");
-			cb.Items.Add ("Two");
-			cb.SelectedIndex = 0;
-			hb.PackStart (cb);
-			box.PackStart (hb);
-			
-			DesignerSurface ds = new DesignerSurface ();
-			ds.Load (box);
-			PackStart (ds, true);
-		}
-	}
+  public class Designer: VBox
+  {
+    public Designer ()
+    {
+      VBox box = new VBox ();
+      Button b = new Button ("Hi there");
+      box.PackStart (b);
+      Label la = new Label ("Some label");
+      box.PackStart (la);
+      HBox hb = new HBox ();
+      hb.PackStart (new Label ("Text"));
+      var cb = new ComboBox ();
+      cb.Items.Add ("One");
+      cb.Items.Add ("Two");
+      cb.SelectedIndex = 0;
+      hb.PackStart (cb);
+      box.PackStart (hb);
+      
+      DesignerSurface ds = new DesignerSurface ();
+      ds.Load (box);
+      PackStart (ds, true);
+    }
+  }
 }
 

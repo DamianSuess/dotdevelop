@@ -30,18 +30,18 @@ using System.Linq;
 
 namespace MonoDevelop.Core
 {
-	public class LaneStringMatcherTests
-	{
-		/// <summary>
-		/// Bug 7659 - Terrible quick search matching 
-		/// </summary>
-		[Test()]
-		public void TestBug7659 ()
-		{
-			var matcher = StringMatcher.GetMatcher ("MoDr.add", false);
-			int rank;
-			Assert.IsTrue (matcher.CalcMatchRank("MonoDevelop.MonoDroid.addin.xml", out rank));
-		}
-	}
+  public class LaneStringMatcherTests
+  {
+    /// <summary>
+    /// Bug 7659 - Terrible quick search matching 
+    /// </summary>
+    [Test()]
+    public void TestBug7659 ()
+    {
+      var matcher = StringMatcher.GetMatcher ("MoDr.add", false);
+      int rank;
+      Assert.IsTrue (matcher.CalcMatchRank("MonoDevelop.MonoDroid.addin.xml", out rank));
+    }
+  }
 }
 

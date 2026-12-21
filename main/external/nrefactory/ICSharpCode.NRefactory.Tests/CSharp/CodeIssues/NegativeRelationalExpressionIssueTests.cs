@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class NegativeRelationalExpressionIssueTests : InspectionActionTestBase
-	{
+  [TestFixture]
+  public class NegativeRelationalExpressionIssueTests : InspectionActionTestBase
+  {
 
-		public void Test (string op, string negatedOp)
-		{
-			var input = @"
+    public void Test (string op, string negatedOp)
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -43,7 +43,7 @@ class TestClass
 		var x = !(1 " + op + @" 2);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -51,49 +51,49 @@ class TestClass
 		var x = 1 " + negatedOp + @" 2;
 	}
 }";
-			Test<NegativeRelationalExpressionIssue> (input, 1, output);
-		}
+      Test<NegativeRelationalExpressionIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestEquality ()
-		{
-			Test ("==", "!=");
-		}
+    [Test]
+    public void TestEquality ()
+    {
+      Test ("==", "!=");
+    }
 
-		[Test]
-		public void TestInEquality ()
-		{
-			Test ("!=", "==");
-		}
+    [Test]
+    public void TestInEquality ()
+    {
+      Test ("!=", "==");
+    }
 
-		[Test]
-		public void TestGreaterThan ()
-		{
-			Test (">", "<=");
-		}
+    [Test]
+    public void TestGreaterThan ()
+    {
+      Test (">", "<=");
+    }
 
-		[Test]
-		public void TestGreaterThanOrEqual ()
-		{
-			Test (">=", "<");
-		}
+    [Test]
+    public void TestGreaterThanOrEqual ()
+    {
+      Test (">=", "<");
+    }
 
-		[Test]
-		public void TestLessThan ()
-		{
-			Test ("<", ">=");
-		}
+    [Test]
+    public void TestLessThan ()
+    {
+      Test ("<", ">=");
+    }
 
-		[Test]
-		public void TestLessThanOrEqual ()
-		{
-			Test ("<=", ">");
-		}
+    [Test]
+    public void TestLessThanOrEqual ()
+    {
+      Test ("<=", ">");
+    }
 
-		[Test]
-		public void TestFloatingPoint ()
-		{
-			var input = @"
+    [Test]
+    public void TestFloatingPoint ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (double d)
@@ -101,13 +101,13 @@ class TestClass
 		var x = !(d > 0.1);
 	}
 }";
-			Test<NegativeRelationalExpressionIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestFloatingPointEquality ()
-		{
-			var input = @"
+      Test<NegativeRelationalExpressionIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestFloatingPointEquality ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (double d)
@@ -115,13 +115,13 @@ class TestClass
 		var x = !(d == 0.1);
 	}
 }";
-			Test<NegativeRelationalExpressionIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestUserDefinedOperator ()
-		{
-			var input = @"
+      Test<NegativeRelationalExpressionIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestUserDefinedOperator ()
+    {
+      var input = @"
 struct LineChangeInfo
 {
 	public static bool operator ==(LineChangeInfo lhs, LineChangeInfo rhs)
@@ -134,13 +134,13 @@ struct LineChangeInfo
 		return !(lhs == rhs);
 	}
 }";
-			Test<NegativeRelationalExpressionIssue> (input, 0);
-		}
+      Test<NegativeRelationalExpressionIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestBug ()
-		{
-			var input = @"
+    [Test]
+    public void TestBug ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (bool a, bool b)
@@ -148,8 +148,8 @@ class TestClass
 		var x = !(a || b);
 	}
 }";
-			TestWrongContext<NegativeRelationalExpressionIssue> (input);
-		}
+      TestWrongContext<NegativeRelationalExpressionIssue> (input);
+    }
 
-	}
+  }
 }

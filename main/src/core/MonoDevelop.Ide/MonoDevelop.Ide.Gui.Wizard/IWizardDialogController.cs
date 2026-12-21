@@ -38,26 +38,26 @@ using Xwt.Drawing;
 namespace MonoDevelop.Ide.Gui.Wizard
 {
 
-	public interface IWizardDialogController : INotifyPropertyChanged, IDisposable
-	{
-		string Title { get; }
+  public interface IWizardDialogController : INotifyPropertyChanged, IDisposable
+  {
+    string Title { get; }
 
-		Image Icon { get; }
+    Image Icon { get; }
 
-		Control RightSideWidget { get; }
+    Control RightSideWidget { get; }
 
-		bool CanGoBack { get; }
+    bool CanGoBack { get; }
 
-		IWizardDialogPage CurrentPage { get; }
+    IWizardDialogPage CurrentPage { get; }
 
-		bool CurrentPageIsLast { get; }
+    bool CurrentPageIsLast { get; }
 
-		Task GoNext (CancellationToken token);
+    Task GoNext (CancellationToken token);
 
-		Task GoBack (CancellationToken token);
+    Task GoBack (CancellationToken token);
 
-		Size DefaultPageSize { get; }
+    Size DefaultPageSize { get; }
 
-		event EventHandler Completed;
-	}
+    event EventHandler Completed;
+  }
 }

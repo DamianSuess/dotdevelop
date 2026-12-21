@@ -39,13 +39,13 @@ using Gtk;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 {
-	[PropertyEditorType (typeof (Delegate), true)]
-	public class EventEditorCell : PropertyEditorCell
-	{
-		IEventBindingService evtBind;
+  [PropertyEditorType (typeof (Delegate), true)]
+  public class EventEditorCell : PropertyEditorCell
+  {
+    IEventBindingService evtBind;
 
-		protected override void Initialize ()
-		{
+    protected override void Initialize ()
+    {
             IComponent comp = Instance as IComponent;
             if (comp != null)
             {
@@ -53,89 +53,89 @@ namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
                 base.Initialize();
             }
         }
-		
-		protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, Gtk.StateType state)
-		{
+    
+    protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, Gtk.StateType state)
+    {
             if (evtBind == null)
             {
                 return null;
             }
             //get existing method names
             ICollection IColl = evtBind.GetCompatibleMethods (evtBind.GetEvent (Property)) ;
-			string[] methods = new string [IColl.Count + 1];
-			IColl.CopyTo (methods, 1);
-			
-			//add a suggestion
-			methods [0] = evtBind.CreateUniqueMethodName ((IComponent) Instance, evtBind.GetEvent (Property));
-			EventEditor combo = new EventEditor (evtBind, methods);
+      string[] methods = new string [IColl.Count + 1];
+      IColl.CopyTo (methods, 1);
+      
+      //add a suggestion
+      methods [0] = evtBind.CreateUniqueMethodName ((IComponent) Instance, evtBind.GetEvent (Property));
+      EventEditor combo = new EventEditor (evtBind, methods);
 
-			if (Value != null)
-				combo.Entry.Text = (string) Value;
-			
-			combo.WidthRequest = 30; //Don't artificially inflate the width. It expands anyway.
+      if (Value != null)
+        combo.Entry.Text = (string) Value;
+      
+      combo.WidthRequest = 30; //Don't artificially inflate the width. It expands anyway.
 
-			return combo;
-		}
-		
-	}
-	
-	class EventEditor: ComboBox, IPropertyEditor
-	{
-		bool isNull;
-		PropertyDescriptor prop;
-		IEventBindingService evtBind;
-		object component;
-		
-		public EventEditor (IEventBindingService evtBind, string[] ops): base (ops)
-		{
-			this.evtBind = evtBind;
-		}
-		
-		public void Initialize (EditSession session)
-		{
-			this.prop = session.Property;
-			component = session.Instance;
-			Entry.Destroyed += new EventHandler (entry_Changed);
-			Entry.Activated += new EventHandler (entry_Activated);
-		}
+      return combo;
+    }
+    
+  }
+  
+  class EventEditor: ComboBox, IPropertyEditor
+  {
+    bool isNull;
+    PropertyDescriptor prop;
+    IEventBindingService evtBind;
+    object component;
+    
+    public EventEditor (IEventBindingService evtBind, string[] ops): base (ops)
+    {
+      this.evtBind = evtBind;
+    }
+    
+    public void Initialize (EditSession session)
+    {
+      this.prop = session.Property;
+      component = session.Instance;
+      Entry.Destroyed += new EventHandler (entry_Changed);
+      Entry.Activated += new EventHandler (entry_Activated);
+    }
 
-		public object Value {
-			get {
-				//if value was null and new value is empty, leave as null
-				if (Entry.Text.Length == 0 && isNull)
-					return null;
-				else
-					return Entry.Text;
-			}
-			set {
-				isNull = value == null;
-				if (isNull)
-					Entry.Text = "";
-				else
-					Entry.Text = (string) value;
-			}
-		}
+    public object Value {
+      get {
+        //if value was null and new value is empty, leave as null
+        if (Entry.Text.Length == 0 && isNull)
+          return null;
+        else
+          return Entry.Text;
+      }
+      set {
+        isNull = value == null;
+        if (isNull)
+          Entry.Text = "";
+        else
+          Entry.Text = (string) value;
+      }
+    }
 
-		protected override void OnChanged ()
-		{
-			if (component == null)
-				return;
-			entry_Changed (this, null);
-			evtBind.ShowCode ((IComponent) component, evtBind.GetEvent (prop));
-		}
+    protected override void OnChanged ()
+    {
+      if (component == null)
+        return;
+      entry_Changed (this, null);
+      evtBind.ShowCode ((IComponent) component, evtBind.GetEvent (prop));
+    }
 
-		void entry_Activated (object sender, EventArgs e)
-		{
-			entry_Changed (sender, e);
-			evtBind.ShowCode ((IComponent) component, evtBind.GetEvent (prop));
-		}
-		
-		void entry_Changed (object sender, EventArgs e)
-		{
-			if (ValueChanged != null)
-				ValueChanged (this, EventArgs.Empty);
-		}
-		
-		public event EventHandler ValueChanged;
-	}
+    void entry_Activated (object sender, EventArgs e)
+    {
+      entry_Changed (sender, e);
+      evtBind.ShowCode ((IComponent) component, evtBind.GetEvent (prop));
+    }
+    
+    void entry_Changed (object sender, EventArgs e)
+    {
+      if (ValueChanged != null)
+        ValueChanged (this, EventArgs.Empty);
+    }
+    
+    public event EventHandler ValueChanged;
+  }
 }

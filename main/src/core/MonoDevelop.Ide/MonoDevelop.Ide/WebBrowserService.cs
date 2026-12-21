@@ -34,39 +34,39 @@ using MonoDevelop.Ide.WebBrowser;
 
 namespace MonoDevelop.Ide
 {
-	public static class WebBrowserService
-	{
-		readonly static string browserPath = "/MonoDevelop/Core/WebBrowsers";
-		static List<IWebBrowserLoader> loaders = new List<IWebBrowserLoader> ();
-		
-		static WebBrowserService ()
-		{
-			AddinManager.AddExtensionNodeHandler (browserPath, new ExtensionNodeEventHandler (extensionHandler));
-		}
-		
-		static void extensionHandler (object s, ExtensionNodeEventArgs args)
-		{
-			if (args.Change == ExtensionChange.Add)
-				loaders.Add ((IWebBrowserLoader) args.ExtensionObject);
-			else if (args.Change == ExtensionChange.Remove)
-				loaders.Remove ((IWebBrowserLoader) args.ExtensionObject);
-		}
-		
-		public static IWebBrowser GetWebBrowser ()
-		{
-			foreach (IWebBrowserLoader loader in loaders)
-				if (loader.CanCreateBrowser)
-					return loader.GetBrowser ();
-			throw new InvalidOperationException ("Was not able to create web browser; either the consumer did not check for browser availability, or the extension tree has changed since this check.");
-		}
-		
-		public static bool CanGetWebBrowser {
-			get {
-				foreach (IWebBrowserLoader loader in loaders)
-					if (loader.CanCreateBrowser)
-						return true;
-				return false;
-			}
-		}
-	}
+  public static class WebBrowserService
+  {
+    readonly static string browserPath = "/MonoDevelop/Core/WebBrowsers";
+    static List<IWebBrowserLoader> loaders = new List<IWebBrowserLoader> ();
+    
+    static WebBrowserService ()
+    {
+      AddinManager.AddExtensionNodeHandler (browserPath, new ExtensionNodeEventHandler (extensionHandler));
+    }
+    
+    static void extensionHandler (object s, ExtensionNodeEventArgs args)
+    {
+      if (args.Change == ExtensionChange.Add)
+        loaders.Add ((IWebBrowserLoader) args.ExtensionObject);
+      else if (args.Change == ExtensionChange.Remove)
+        loaders.Remove ((IWebBrowserLoader) args.ExtensionObject);
+    }
+    
+    public static IWebBrowser GetWebBrowser ()
+    {
+      foreach (IWebBrowserLoader loader in loaders)
+        if (loader.CanCreateBrowser)
+          return loader.GetBrowser ();
+      throw new InvalidOperationException ("Was not able to create web browser; either the consumer did not check for browser availability, or the extension tree has changed since this check.");
+    }
+    
+    public static bool CanGetWebBrowser {
+      get {
+        foreach (IWebBrowserLoader loader in loaders)
+          if (loader.CanCreateBrowser)
+            return true;
+        return false;
+      }
+    }
+  }
 }

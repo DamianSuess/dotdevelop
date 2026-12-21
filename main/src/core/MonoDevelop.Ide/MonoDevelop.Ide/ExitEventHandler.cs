@@ -30,15 +30,15 @@ using System;
 
 namespace MonoDevelop.Ide
 {
-	public delegate void ExitEventHandler (object sender, ExitEventArgs args);
-	
-	public class ExitEventArgs: EventArgs
-	{
-		bool cancel;
-		
-		public bool Cancel {
-			get { return cancel; }
-			set { cancel = value; }
-		}
-	}
+  public delegate void ExitEventHandler (object sender, ExitEventArgs args);
+  
+  public class ExitEventArgs: EventArgs
+  {
+    bool cancel;
+    
+    public bool Cancel {
+      get { return cancel; }
+      set { cancel = value; }
+    }
+  }
 }

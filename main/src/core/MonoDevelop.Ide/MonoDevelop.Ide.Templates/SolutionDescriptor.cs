@@ -47,12 +47,12 @@ using MonoDevelop.Projects.MSBuild;
 namespace MonoDevelop.Ide.Templates
 {
     internal class SolutionDescriptor
-	{
+  {
         string startupProject;
         string directory;
         string name;
         string type;
-		RuntimeAddin addin;
+    RuntimeAddin addin;
 
         private List<ISolutionItemDescriptor> entryDescriptors = new List<ISolutionItemDescriptor> ();
         public ISolutionItemDescriptor[] EntryDescriptors
@@ -61,10 +61,10 @@ namespace MonoDevelop.Ide.Templates
         }
 
         public static SolutionDescriptor CreateSolutionDescriptor (RuntimeAddin addin, XmlElement xmlElement,
-			FilePath baseDirectory)
+      FilePath baseDirectory)
         {
             SolutionDescriptor solutionDescriptor = new SolutionDescriptor ();
-			solutionDescriptor.addin = addin;
+      solutionDescriptor.addin = addin;
 
             if (xmlElement.Attributes["name"] != null)
                 solutionDescriptor.name = xmlElement.Attributes["name"].Value;
@@ -87,12 +87,12 @@ namespace MonoDevelop.Ide.Templates
                     switch (xmlNodeElement.Name) {
                     case "Project":
                         solutionDescriptor.entryDescriptors.Add (
-							ProjectDescriptor.CreateProjectDescriptor (xmlNodeElement, baseDirectory));
+              ProjectDescriptor.CreateProjectDescriptor (xmlNodeElement, baseDirectory));
                         break;
                     case "CombineEntry":
                     case "SolutionItem":
                         solutionDescriptor.entryDescriptors.Add (
-							SolutionItemDescriptor.CreateDescriptor (addin, xmlNodeElement));
+              SolutionItemDescriptor.CreateDescriptor (addin, xmlNodeElement));
                         break;
                     }
                 }
@@ -101,7 +101,7 @@ namespace MonoDevelop.Ide.Templates
             return solutionDescriptor;
         }
 
-		public async Task<WorkspaceItemCreatedInformation> CreateEntry (ProjectCreateInformation projectCreateInformation, string defaultLanguage)
+    public async Task<WorkspaceItemCreatedInformation> CreateEntry (ProjectCreateInformation projectCreateInformation, string defaultLanguage)
         {
             WorkspaceItem workspaceItem = null;
 
@@ -114,16 +114,16 @@ namespace MonoDevelop.Ide.Templates
 
                 if (workspaceItem == null) {
                     MessageService.ShowError (GettextCatalog.GetString ("Can't create solution with type: {0}", type));
-					return null;
-				}
+          return null;
+        }
             }
 
-			var substitution = new string[,] { { "ProjectName", projectCreateInformation.SolutionName } };
+      var substitution = new string[,] { { "ProjectName", projectCreateInformation.SolutionName } };
             workspaceItem.Name = StringParserService.Parse (name, substitution);
-			string newStartupProjectName = startupProject;
-			if (newStartupProjectName != null) {
-				newStartupProjectName = StringParserService.Parse (startupProject, substitution);
-			}
+      string newStartupProjectName = startupProject;
+      if (newStartupProjectName != null) {
+        newStartupProjectName = StringParserService.Parse (startupProject, substitution);
+      }
 
             workspaceItem.SetLocation (projectCreateInformation.SolutionPath, workspaceItem.Name);
 
@@ -143,26 +143,26 @@ namespace MonoDevelop.Ide.Templates
             else
                 localProjectCI = projectCreateInformation;
 
-			var workspaceItemCreatedInfo = new WorkspaceItemCreatedInformation (workspaceItem);
+      var workspaceItemCreatedInfo = new WorkspaceItemCreatedInformation (workspaceItem);
 
             Solution solution = workspaceItem as Solution;
             if (solution != null) {
                 for ( int i = 0; i < entryDescriptors.Count; i++ ) {
                     ProjectCreateInformation entryProjectCI;
                     var entry = entryDescriptors[i] as ICustomProjectCIEntry;
-					if (entry != null) {
-						entryProjectCI = entry.CreateProjectCI (localProjectCI);
-						entryProjectCI = new ProjectTemplateCreateInformation (entryProjectCI, localProjectCI.ProjectName);
-					} else
-	                    entryProjectCI = localProjectCI;
+          if (entry != null) {
+            entryProjectCI = entry.CreateProjectCI (localProjectCI);
+            entryProjectCI = new ProjectTemplateCreateInformation (entryProjectCI, localProjectCI.ProjectName);
+          } else
+                      entryProjectCI = localProjectCI;
 
-					var solutionItemDesc = entryDescriptors[i];
+          var solutionItemDesc = entryDescriptors[i];
 
-					SolutionItem info = solutionItemDesc.CreateItem (entryProjectCI, defaultLanguage);
-					if (info == null)
-						continue;
+          SolutionItem info = solutionItemDesc.CreateItem (entryProjectCI, defaultLanguage);
+          if (info == null)
+            continue;
 
-					await solutionItemDesc.InitializeItem (solution.RootFolder, entryProjectCI, defaultLanguage, info);
+          await solutionItemDesc.InitializeItem (solution.RootFolder, entryProjectCI, defaultLanguage, info);
 
                     IConfigurationTarget configurationTarget = info as IConfigurationTarget;
                     if (configurationTarget != null) {
@@ -177,29 +177,29 @@ namespace MonoDevelop.Ide.Templates
                         }
                     }
 
-					if ((info is Project) && (solutionItemDesc is ProjectDescriptor)) {
-						workspaceItemCreatedInfo.AddPackageReferenceForCreatedProject ((Project)info, (ProjectDescriptor)solutionItemDesc, projectCreateInformation);
-					}
+          if ((info is Project) && (solutionItemDesc is ProjectDescriptor)) {
+            workspaceItemCreatedInfo.AddPackageReferenceForCreatedProject ((Project)info, (ProjectDescriptor)solutionItemDesc, projectCreateInformation);
+          }
                     solution.RootFolder.Items.Add (info);
-					if (newStartupProjectName == info.Name)
-						solution.StartupItem = info;
+          if (newStartupProjectName == info.Name)
+            solution.StartupItem = info;
                 }
             }
 
-			var sol = workspaceItem as Solution;
+      var sol = workspaceItem as Solution;
 
-			if (sol != null && !sol.SupportsFormat (sol.FileFormat)) {
-				// The default format can't write solutions of this type. Find a compatible format.
-				var f = MSBuildFileFormat.GetSupportedFormats ().First (ff => ff.CanWriteFile (sol));
-				sol.ConvertToFormat (f);
-			}
-			
-			return workspaceItemCreatedInfo;
+      if (sol != null && !sol.SupportsFormat (sol.FileFormat)) {
+        // The default format can't write solutions of this type. Find a compatible format.
+        var f = MSBuildFileFormat.GetSupportedFormats ().First (ff => ff.CanWriteFile (sol));
+        sol.ConvertToFormat (f);
+      }
+      
+      return workspaceItemCreatedInfo;
         }
 
-		public bool HasPackages ()
-		{
-			return entryDescriptors.OfType<ProjectDescriptor> ().Any (descriptor => descriptor.HasPackages ());
-		}
-	}
+    public bool HasPackages ()
+    {
+      return entryDescriptors.OfType<ProjectDescriptor> ().Any (descriptor => descriptor.HasPackages ());
+    }
+  }
 }

@@ -35,66 +35,66 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	[Serializable]
-	[DataInclude (typeof(TypeReference))]
-	public class TypeToolboxNode : ItemToolboxNode
-	{
-		//the serialiseable type reference field
-		[ItemProperty ("type")]
-		TypeReference type;
-		
-		public TypeReference Type {
-			get { return type; }
-			set { type = value; }
-		}
-		
-		//blank constructor for deserialisation
-		public TypeToolboxNode ()
-		{
-		}
-		
-		#region convenience constructors
-		
-		public TypeToolboxNode (TypeReference typeRef)
-		{
-			this.type = typeRef;
-		}
-		
-		public TypeToolboxNode (string typeName, string assemblyName)
-		  : this (typeName, assemblyName, string.Empty)
-		{
-		}
-		
-		public TypeToolboxNode (string typeName, string assemblyName, string assemblyLocation)
-		{
-			this.type = new TypeReference (typeName, assemblyName, assemblyLocation);
-		}
-		
-		public TypeToolboxNode (Type type)
-		{
-			this.type = new TypeReference (type);
-		}
-		
-		#endregion
-		
-		#region comparison overrides taking account of private field
-		
-		public override bool Equals (object o)
-		{
-			TypeToolboxNode node = o as TypeToolboxNode;
-			return (node != null)
-			    && (this.type == null? node.type == null : this.type.Equals (node.type))
-			    && base.Equals (node);
-		}
-		
-		public override int GetHashCode ()
-		{
-			int code = base.GetHashCode ();
-			if (type != null)
-				code ^= type.GetHashCode ();
-			return code;
-		}
-		
-		#endregion
-	}
+  [Serializable]
+  [DataInclude (typeof(TypeReference))]
+  public class TypeToolboxNode : ItemToolboxNode
+  {
+    //the serialiseable type reference field
+    [ItemProperty ("type")]
+    TypeReference type;
+    
+    public TypeReference Type {
+      get { return type; }
+      set { type = value; }
+    }
+    
+    //blank constructor for deserialisation
+    public TypeToolboxNode ()
+    {
+    }
+    
+    #region convenience constructors
+    
+    public TypeToolboxNode (TypeReference typeRef)
+    {
+      this.type = typeRef;
+    }
+    
+    public TypeToolboxNode (string typeName, string assemblyName)
+      : this (typeName, assemblyName, string.Empty)
+    {
+    }
+    
+    public TypeToolboxNode (string typeName, string assemblyName, string assemblyLocation)
+    {
+      this.type = new TypeReference (typeName, assemblyName, assemblyLocation);
+    }
+    
+    public TypeToolboxNode (Type type)
+    {
+      this.type = new TypeReference (type);
+    }
+    
+    #endregion
+    
+    #region comparison overrides taking account of private field
+    
+    public override bool Equals (object o)
+    {
+      TypeToolboxNode node = o as TypeToolboxNode;
+      return (node != null)
+          && (this.type == null? node.type == null : this.type.Equals (node.type))
+          && base.Equals (node);
+    }
+    
+    public override int GetHashCode ()
+    {
+      int code = base.GetHashCode ();
+      if (type != null)
+        code ^= type.GetHashCode ();
+      return code;
+    }
+    
+    #endregion
+  }
 }

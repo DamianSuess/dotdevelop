@@ -29,25 +29,25 @@ using MonoDevelop.DesignerSupport;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class PackageDependencyNodeDescriptor : CustomDescriptor
-	{
-		readonly PackageDependencyNode dependencyNode;
+  class PackageDependencyNodeDescriptor : CustomDescriptor
+  {
+    readonly PackageDependencyNode dependencyNode;
 
-		public PackageDependencyNodeDescriptor (PackageDependencyNode dependencyNode)
-		{
-			this.dependencyNode = dependencyNode;
-		}
+    public PackageDependencyNodeDescriptor (PackageDependencyNode dependencyNode)
+    {
+      this.dependencyNode = dependencyNode;
+    }
 
-		[LocalizedCategory ("Dependency")]
-		[LocalizedDisplayName ("Name")]
-		public string Name {
-			get { return dependencyNode.Name; }
-		}
+    [LocalizedCategory ("Dependency")]
+    [LocalizedDisplayName ("Name")]
+    public string Name {
+      get { return dependencyNode.Name; }
+    }
 
-		[LocalizedCategory ("Dependency")]
-		[LocalizedDisplayName ("Version")]
-		public string Version {
-			get { return dependencyNode.Version; }
-		}
-	}
+    [LocalizedCategory ("Dependency")]
+    [LocalizedDisplayName ("Version")]
+    public string Version {
+      get { return dependencyNode.Version; }
+    }
+  }
 }

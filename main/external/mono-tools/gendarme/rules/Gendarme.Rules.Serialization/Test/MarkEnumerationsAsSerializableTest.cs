@@ -2,7 +2,7 @@
 // Unit tests for MarkEnumerationsAsSerializableRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -38,57 +38,57 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Serialization {
 
-	[TestFixture]
-	public class MarkEnumerationsAsSerializableTest : TypeRuleTestFixture<MarkEnumerationsAsSerializableRule> {
+  [TestFixture]
+  public class MarkEnumerationsAsSerializableTest : TypeRuleTestFixture<MarkEnumerationsAsSerializableRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		enum NonSerializableEnum {
-			One,
-			Two
-		}
+    enum NonSerializableEnum {
+      One,
+      Two
+    }
 
-		[Serializable]
-		enum SerializableEnum {
-			One,
-			Two
-		}
+    [Serializable]
+    enum SerializableEnum {
+      One,
+      Two
+    }
 
-		[Test]
-		public void Reflection ()
-		{
-			// always report true since enums are ALWAYS serializable
-			Assert.IsTrue (typeof (NonSerializableEnum).IsSerializable, "NonSerializableEnum");
-			Assert.IsTrue (typeof (SerializableEnum).IsSerializable, "SerializableEnum");
-		}
+    [Test]
+    public void Reflection ()
+    {
+      // always report true since enums are ALWAYS serializable
+      Assert.IsTrue (typeof (NonSerializableEnum).IsSerializable, "NonSerializableEnum");
+      Assert.IsTrue (typeof (SerializableEnum).IsSerializable, "SerializableEnum");
+    }
 
-		[Test]
-		public void Cecil ()
-		{
-			// Cecil reports what being set on the type, not how the runtime treats it
-			TypeDefinition nse = DefinitionLoader.GetTypeDefinition<NonSerializableEnum> ();
-			Assert.IsFalse (nse.IsSerializable, "NonSerializableEnum");
-			TypeDefinition se = DefinitionLoader.GetTypeDefinition<SerializableEnum> ();
-			Assert.IsTrue (se.IsSerializable, "SerializableEnum");
-		}
+    [Test]
+    public void Cecil ()
+    {
+      // Cecil reports what being set on the type, not how the runtime treats it
+      TypeDefinition nse = DefinitionLoader.GetTypeDefinition<NonSerializableEnum> ();
+      Assert.IsFalse (nse.IsSerializable, "NonSerializableEnum");
+      TypeDefinition se = DefinitionLoader.GetTypeDefinition<SerializableEnum> ();
+      Assert.IsTrue (se.IsSerializable, "SerializableEnum");
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<SerializableEnum> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<SerializableEnum> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<NonSerializableEnum> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<NonSerializableEnum> (1);
+    }
+  }
 }

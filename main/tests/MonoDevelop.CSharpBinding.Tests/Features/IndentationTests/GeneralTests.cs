@@ -27,34 +27,34 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory6.IndentationTests
 {
-	[TestFixture]
-	class GeneralTests
-	{
-		[Test]
-		public void UsingDeclarationTests()
-		{
-			var indent = Helper.CreateEngine("using NUnit.Framework;\n$");
-			Assert.AreEqual("", indent.ThisLineIndent);
-			Assert.AreEqual("", indent.NextLineIndent);
-		}
+  [TestFixture]
+  class GeneralTests
+  {
+    [Test]
+    public void UsingDeclarationTests()
+    {
+      var indent = Helper.CreateEngine("using NUnit.Framework;\n$");
+      Assert.AreEqual("", indent.ThisLineIndent);
+      Assert.AreEqual("", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void NestedUsingDeclarationTest()
-		{
-			var indent = Helper.CreateEngine(@"
+    [Test]
+    public void NestedUsingDeclarationTest()
+    {
+      var indent = Helper.CreateEngine(@"
 namespace Foo {
 	namespace Bar {
 		using NUnit.Framework;$");
-			Assert.AreEqual("\t\t", indent.ThisLineIndent);
-			Assert.AreEqual("\t\t", indent.NextLineIndent);
-		}
+      Assert.AreEqual("\t\t", indent.ThisLineIndent);
+      Assert.AreEqual("\t\t", indent.NextLineIndent);
+    }
 
-		[Test]
-		public void TestMixedLineEndingPosition()
-		{
-			var indent = Helper.CreateEngine("\n\r\n$");
-			Assert.AreEqual(3, indent.Offset);
-		}
-	}
+    [Test]
+    public void TestMixedLineEndingPosition()
+    {
+      var indent = Helper.CreateEngine("\n\r\n$");
+      Assert.AreEqual(3, indent.Offset);
+    }
+  }
 }
 

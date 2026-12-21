@@ -34,104 +34,104 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.AspNet.Html
 {
-	public static class HtmlPathCompletion
-	{
+  public static class HtmlPathCompletion
+  {
 
-		public static CompletionDataList GetPathCompletion (Project proj, string pattern,
-		                                                    FilePath fromFile,
-		                                                    Func<ProjectFile,string> pathFunc)
-		{
-			var list = new CompletionDataList ();
-			
-			var regex = new Regex ("^" + 
-				Regex.Escape (pattern).Replace ("\\*",".*").Replace ("\\?",".").Replace ("\\|","$|^") + "$",
-				RegexOptions.Compiled);
-			
-			var dir = fromFile.ParentDirectory.ToString ();
-			foreach (var pf in proj.Files) {
-				string pathStr = pf.FilePath.ToString ();
-				if (pf.Subtype == Subtype.Directory || !pathStr.StartsWith (dir, StringComparison.Ordinal))
-					continue;
-				
-				int split = pathStr.LastIndexOf (System.IO.Path.DirectorySeparatorChar);
-				if (split != dir.Length)
-					continue;
-				
-				if (regex.IsMatch (pf.FilePath.FileName))
-					list.Add (new FileCompletionData (pf, pathFunc));
-			}
-			
-			list.Sort ();
-			list.IsSorted = true;
-			list.Add (new FilePickerCompletionData (proj, pattern, pathFunc));
-			return list;
-		}
-		
-		class FileCompletionData : CompletionData, IComparable<CompletionData>
-		{
-			ProjectFile file;
-			Func<ProjectFile,string> pathFunc;
-			
-			public FileCompletionData (ProjectFile file, Func<ProjectFile, string> pathFunc)
-			{
-				this.file = file;
-				this.pathFunc = pathFunc;
-			}
-			
-			public override string DisplayText {
-				get { return file.FilePath.FileName; }
-			}
-			
-			public override string CompletionText {
-				get { return pathFunc (file); }
-			}
-			
-			public int CompareTo (CompletionData other)
-			{
-				return string.Compare (DisplayText, other.DisplayText, StringComparison.Ordinal);
-			}
-		}
-		
-		class FilePickerCompletionData : CompletionData
-		{
-			readonly Project proj;
-			readonly string pattern;
-			readonly Func<ProjectFile,string> pathFunc;
-			
-			public FilePickerCompletionData (Project proj, string pattern, Func<ProjectFile,string> pathFunc)
-			{
-				this.proj = proj;
-				this.pattern = pattern;
-				this.pathFunc = pathFunc;
-			}
-			
-			public override string DisplayText {
-				get { return GettextCatalog.GetString ("Choose file..."); }
-			}
-			
-			public override string Description {
-				get { return GettextCatalog.GetString ("Choose a file from the project."); }
-			}
-			
-			public override string CompletionText {
-				get { throw new InvalidOperationException (); }
-			}
-			
-			public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
-			{
-				string text;
-				var dialog = new MonoDevelop.Ide.Projects.ProjectFileSelectorDialog (proj, "", pattern);
-				try {
-					if (MessageService.RunCustomDialog (dialog) != (int)Gtk.ResponseType.Ok || dialog.SelectedFile == null)
-						return;
-					text = pathFunc (dialog.SelectedFile);
-				}
-				finally {
-					dialog.Destroy ();
-					dialog.Dispose ();
-				}
-				window.CompletionWidget.SetCompletionText (window.CodeCompletionContext, "", text);
-			}
-		}
-	}
+    public static CompletionDataList GetPathCompletion (Project proj, string pattern,
+                                                        FilePath fromFile,
+                                                        Func<ProjectFile,string> pathFunc)
+    {
+      var list = new CompletionDataList ();
+      
+      var regex = new Regex ("^" + 
+        Regex.Escape (pattern).Replace ("\\*",".*").Replace ("\\?",".").Replace ("\\|","$|^") + "$",
+        RegexOptions.Compiled);
+      
+      var dir = fromFile.ParentDirectory.ToString ();
+      foreach (var pf in proj.Files) {
+        string pathStr = pf.FilePath.ToString ();
+        if (pf.Subtype == Subtype.Directory || !pathStr.StartsWith (dir, StringComparison.Ordinal))
+          continue;
+        
+        int split = pathStr.LastIndexOf (System.IO.Path.DirectorySeparatorChar);
+        if (split != dir.Length)
+          continue;
+        
+        if (regex.IsMatch (pf.FilePath.FileName))
+          list.Add (new FileCompletionData (pf, pathFunc));
+      }
+      
+      list.Sort ();
+      list.IsSorted = true;
+      list.Add (new FilePickerCompletionData (proj, pattern, pathFunc));
+      return list;
+    }
+    
+    class FileCompletionData : CompletionData, IComparable<CompletionData>
+    {
+      ProjectFile file;
+      Func<ProjectFile,string> pathFunc;
+      
+      public FileCompletionData (ProjectFile file, Func<ProjectFile, string> pathFunc)
+      {
+        this.file = file;
+        this.pathFunc = pathFunc;
+      }
+      
+      public override string DisplayText {
+        get { return file.FilePath.FileName; }
+      }
+      
+      public override string CompletionText {
+        get { return pathFunc (file); }
+      }
+      
+      public int CompareTo (CompletionData other)
+      {
+        return string.Compare (DisplayText, other.DisplayText, StringComparison.Ordinal);
+      }
+    }
+    
+    class FilePickerCompletionData : CompletionData
+    {
+      readonly Project proj;
+      readonly string pattern;
+      readonly Func<ProjectFile,string> pathFunc;
+      
+      public FilePickerCompletionData (Project proj, string pattern, Func<ProjectFile,string> pathFunc)
+      {
+        this.proj = proj;
+        this.pattern = pattern;
+        this.pathFunc = pathFunc;
+      }
+      
+      public override string DisplayText {
+        get { return GettextCatalog.GetString ("Choose file..."); }
+      }
+      
+      public override string Description {
+        get { return GettextCatalog.GetString ("Choose a file from the project."); }
+      }
+      
+      public override string CompletionText {
+        get { throw new InvalidOperationException (); }
+      }
+      
+      public override void InsertCompletionText (CompletionListWindow window, ref KeyActions ka, KeyDescriptor descriptor)
+      {
+        string text;
+        var dialog = new MonoDevelop.Ide.Projects.ProjectFileSelectorDialog (proj, "", pattern);
+        try {
+          if (MessageService.RunCustomDialog (dialog) != (int)Gtk.ResponseType.Ok || dialog.SelectedFile == null)
+            return;
+          text = pathFunc (dialog.SelectedFile);
+        }
+        finally {
+          dialog.Destroy ();
+          dialog.Dispose ();
+        }
+        window.CompletionWidget.SetCompletionText (window.CodeCompletionContext, "", text);
+      }
+    }
+  }
 }

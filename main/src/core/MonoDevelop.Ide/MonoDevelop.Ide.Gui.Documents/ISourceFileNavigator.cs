@@ -26,10 +26,10 @@
 using System;
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	public class ISourceFileNavigator
-	{
-		public ISourceFileNavigator ()
-		{
-		}
-	}
+  public class ISourceFileNavigator
+  {
+    public ISourceFileNavigator ()
+    {
+    }
+  }
 }

@@ -31,18 +31,18 @@ using MonoDevelop.Core.Logging;
 
 namespace UnitTests
 {
-	public class CapturingLogger : ILogger
-	{
-		public List<(LogLevel Level, string Message)> LogMessages { get; } = new List<(LogLevel, string)> ();
+  public class CapturingLogger : ILogger
+  {
+    public List<(LogLevel Level, string Message)> LogMessages { get; } = new List<(LogLevel, string)> ();
 
-		public CapturingLogger ([CallerMemberName] string caller = null, int count = 0)
-		{
-			Name = "CapturingLogger_" + count.ToString () + caller;
-		}
+    public CapturingLogger ([CallerMemberName] string caller = null, int count = 0)
+    {
+      Name = "CapturingLogger_" + count.ToString () + caller;
+    }
 
-		public string Name { get; }
-		public EnabledLoggingLevel EnabledLevel { get; set; } = EnabledLoggingLevel.All;
+    public string Name { get; }
+    public EnabledLoggingLevel EnabledLevel { get; set; } = EnabledLoggingLevel.All;
 
-		public void Log (LogLevel level, string message) => LogMessages.Add ((level, message));
-	}
+    public void Log (LogLevel level, string message) => LogMessages.Add ((level, message));
+  }
 }

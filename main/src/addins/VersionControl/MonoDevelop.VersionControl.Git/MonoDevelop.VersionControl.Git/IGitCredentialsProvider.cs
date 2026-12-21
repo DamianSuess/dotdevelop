@@ -29,29 +29,29 @@ using Mono.Addins;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	[TypeExtensionPoint]
-	public interface IGitCredentialsProvider
-	{
-		bool SupportsUrl (string url);
-		Task<(GitCredentialsProviderResult result, GitCredential credentials)> TryGetCredentialsAsync (string url);
-	}
+  [TypeExtensionPoint]
+  public interface IGitCredentialsProvider
+  {
+    bool SupportsUrl (string url);
+    Task<(GitCredentialsProviderResult result, GitCredential credentials)> TryGetCredentialsAsync (string url);
+  }
 
-	public enum GitCredentialsProviderResult
-	{
-		Found,
-		NotFound,
-		Cancelled,
-	}
+  public enum GitCredentialsProviderResult
+  {
+    Found,
+    NotFound,
+    Cancelled,
+  }
 
-	public class GitCredential
-	{
-		public GitCredential (string username, string password)
-		{
-			Username = username;
-			Password = password;
-		}
+  public class GitCredential
+  {
+    public GitCredential (string username, string password)
+    {
+      Username = username;
+      Password = password;
+    }
 
-		public string Username { get; }
-		public string Password { get; }
-	}
+    public string Username { get; }
+    public string Password { get; }
+  }
 }

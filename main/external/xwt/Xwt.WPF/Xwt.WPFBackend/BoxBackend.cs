@@ -37,127 +37,127 @@ using System.Windows.Automation.Peers;
 
 namespace Xwt.WPFBackend
 {
-	public class BoxBackend : WidgetBackend, IBoxBackend
-	{
-		public BoxBackend ()
-		{
-			Widget = new CustomPanel ();
-		}
+  public class BoxBackend : WidgetBackend, IBoxBackend
+  {
+    public BoxBackend ()
+    {
+      Widget = new CustomPanel ();
+    }
 
-		new CustomPanel Widget {
-			get { return (CustomPanel)base.Widget; }
-			set { base.Widget = value; }
-		}
+    new CustomPanel Widget {
+      get { return (CustomPanel)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		public void Add (IWidgetBackend widget)
-		{
-			Widget.Children.Add (GetFrameworkElement (widget));
-		}
+    public void Add (IWidgetBackend widget)
+    {
+      Widget.Children.Add (GetFrameworkElement (widget));
+    }
 
-		public void Remove (IWidgetBackend widget)
-		{
-			Widget.Children.Remove (GetFrameworkElement (widget));
-		}
+    public void Remove (IWidgetBackend widget)
+    {
+      Widget.Children.Remove (GetFrameworkElement (widget));
+    }
 
-		public void SetAllocation (IWidgetBackend [] widget, Rectangle [] rect)
-		{
-			Widget.SetAllocation (widget, rect);
-		}
-	}
+    public void SetAllocation (IWidgetBackend [] widget, Rectangle [] rect)
+    {
+      Widget.SetAllocation (widget, rect);
+    }
+  }
 
-	// A Canvas cannot be used, as manually setting Width/Height disables the
-	// expected behavior of DesiredSize (used in the GetPreferredSize* methods).
-	public class CustomPanel : SWC.Panel, IWpfWidget
-	{
-		IWidgetBackend [] widgets;
-		Rectangle [] rects;
+  // A Canvas cannot be used, as manually setting Width/Height disables the
+  // expected behavior of DesiredSize (used in the GetPreferredSize* methods).
+  public class CustomPanel : SWC.Panel, IWpfWidget
+  {
+    IWidgetBackend [] widgets;
+    Rectangle [] rects;
 
-		public WidgetBackend Backend { get; set; }
+    public WidgetBackend Backend { get; set; }
 
-		public CustomPanel()
-		{
-			Background = System.Windows.Media.Brushes.Transparent;
-		}
+    public CustomPanel()
+    {
+      Background = System.Windows.Media.Brushes.Transparent;
+    }
 
-		public Action<System.Windows.Media.DrawingContext> RenderAction;
+    public Action<System.Windows.Media.DrawingContext> RenderAction;
 
-		protected override void OnRender (System.Windows.Media.DrawingContext dc)
-		{
-			var render = RenderAction;
-			if (render != null)
-				render (dc);
-			base.OnRender (dc);
-		}
+    protected override void OnRender (System.Windows.Media.DrawingContext dc)
+    {
+      var render = RenderAction;
+      if (render != null)
+        render (dc);
+      base.OnRender (dc);
+    }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
-			return Backend.MeasureOverride (constraint, s);
-		}
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
+      return Backend.MeasureOverride (constraint, s);
+    }
 
-		public void SetAllocation (IWidgetBackend[] widgets, Rectangle[] rects)
-		{
-			this.widgets = widgets;
-			this.rects = rects;
+    public void SetAllocation (IWidgetBackend[] widgets, Rectangle[] rects)
+    {
+      this.widgets = widgets;
+      this.rects = rects;
 
-			ArrangeChildren (true);
-		}
+      ArrangeChildren (true);
+    }
 
-		// Whenever a control gets a change affecting its size/appearance,
-		// it keep literaly *waiting* for a call to Arrange(), sometimes even if not truly needed.
-		// In this cases ArrangeOverride is called, and we 'refresh' the controls that require it
-		// (this is done by all the containers inheriting from Panel).
-		protected override SW.Size ArrangeOverride (SW.Size finalSize)
-		{
-			ArrangeChildren (false);
-			return base.ArrangeOverride (finalSize);
-		}
+    // Whenever a control gets a change affecting its size/appearance,
+    // it keep literaly *waiting* for a call to Arrange(), sometimes even if not truly needed.
+    // In this cases ArrangeOverride is called, and we 'refresh' the controls that require it
+    // (this is done by all the containers inheriting from Panel).
+    protected override SW.Size ArrangeOverride (SW.Size finalSize)
+    {
+      ArrangeChildren (false);
+      return base.ArrangeOverride (finalSize);
+    }
 
-		void ArrangeChildren (bool force)
-		{
-			if (widgets == null || rects == null)
-				return;
+    void ArrangeChildren (bool force)
+    {
+      if (widgets == null || rects == null)
+        return;
 
-			// Use the 'widgets' field so we can easily map a control position by looking at 'rects'.
-			for (int i = 0; i < widgets.Length; i++) {
-				var element = WidgetBackend.GetFrameworkElement (widgets [i]);
-				if (!element.IsArrangeValid || !element.IsMeasureValid || force) {
-					// Measure the widget again using the allocation constraints. This is necessary
-					// because WPF widgets my cache some measurement information based on the
-					// constraints provided in the last Measure call (which when calculating the
-					// preferred size is normally set to infinite.
-					var r = rects[i].WithPositiveSize ();
-					if (force) {
-						// Don't recalculate the size unless a relayout is being forced
-						element.InvalidateMeasure ();
-						element.Measure (new SW.Size (r.Width, r.Height));
-					}
-					
-					element.Arrange (r.ToWpfRect ());
-				//	element.UpdateLayout ();
-				}
-			}
-		}
+      // Use the 'widgets' field so we can easily map a control position by looking at 'rects'.
+      for (int i = 0; i < widgets.Length; i++) {
+        var element = WidgetBackend.GetFrameworkElement (widgets [i]);
+        if (!element.IsArrangeValid || !element.IsMeasureValid || force) {
+          // Measure the widget again using the allocation constraints. This is necessary
+          // because WPF widgets my cache some measurement information based on the
+          // constraints provided in the last Measure call (which when calculating the
+          // preferred size is normally set to infinite.
+          var r = rects[i].WithPositiveSize ();
+          if (force) {
+            // Don't recalculate the size unless a relayout is being forced
+            element.InvalidateMeasure ();
+            element.Measure (new SW.Size (r.Width, r.Height));
+          }
+          
+          element.Arrange (r.ToWpfRect ());
+        //  element.UpdateLayout ();
+        }
+      }
+    }
 
-		public AutomationPeer AutomationPeerOverride { get; set; }
+    public AutomationPeer AutomationPeerOverride { get; set; }
 
-		protected override AutomationPeer OnCreateAutomationPeer ()
-		{
-			if (AutomationPeerOverride != null)
-				return AutomationPeerOverride;
-			else return new CustomPanelAutomationPeer (this);
-		}
+    protected override AutomationPeer OnCreateAutomationPeer ()
+    {
+      if (AutomationPeerOverride != null)
+        return AutomationPeerOverride;
+      else return new CustomPanelAutomationPeer (this);
+    }
 
-		class CustomPanelAutomationPeer : FrameworkElementAutomationPeer
-		{
-			public CustomPanelAutomationPeer (CustomPanel panel) : base (panel)
-			{
-			}
+    class CustomPanelAutomationPeer : FrameworkElementAutomationPeer
+    {
+      public CustomPanelAutomationPeer (CustomPanel panel) : base (panel)
+      {
+      }
 
-			protected override AutomationControlType GetAutomationControlTypeCore ()
-			{
-				return AutomationControlType.Pane;
-			}
-		}
-	}
+      protected override AutomationControlType GetAutomationControlTypeCore ()
+      {
+        return AutomationControlType.Pane;
+      }
+    }
+  }
 }

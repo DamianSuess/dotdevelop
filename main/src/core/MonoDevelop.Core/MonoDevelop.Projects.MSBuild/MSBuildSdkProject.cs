@@ -31,216 +31,216 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	class MSBuildSdkProject
-	{
-		List<string> targetFrameworks;
-		bool hasRootNamespace;
-		bool hasAssemblyName;
-		bool hasDescription;
-		CompileTarget defaultCompileTarget = CompileTarget.Library;
-		TargetFrameworkMoniker targetFrameworkMoniker;
+  class MSBuildSdkProject
+  {
+    List<string> targetFrameworks;
+    bool hasRootNamespace;
+    bool hasAssemblyName;
+    bool hasDescription;
+    CompileTarget defaultCompileTarget = CompileTarget.Library;
+    TargetFrameworkMoniker targetFrameworkMoniker;
 
-		public string ToolsVersion { get; private set; }
-		public bool IsOutputTypeDefined { get; private set; }
+    public string ToolsVersion { get; private set; }
+    public bool IsOutputTypeDefined { get; private set; }
 
-		public IEnumerable<string> TargetFrameworks => targetFrameworks;
+    public IEnumerable<string> TargetFrameworks => targetFrameworks;
 
-		public bool HasSdk { get; set; }
+    public bool HasSdk { get; set; }
 
-		public bool HasToolsVersion () => !string.IsNullOrEmpty (ToolsVersion);
+    public bool HasToolsVersion () => !string.IsNullOrEmpty (ToolsVersion);
 
-		public bool DefaultTargetsSpecified { get; set; } = false;
+    public bool DefaultTargetsSpecified { get; set; } = false;
 
-		public CompileTarget DefaultCompileTarget => defaultCompileTarget;
+    public CompileTarget DefaultCompileTarget => defaultCompileTarget;
 
-		/// <summary>
-		/// Ensure MSBuildProject has ToolsVersion set to 15.0 so the correct
-		/// MSBuild targets are imported.
-		/// </summary>
-		public void ReadProjectHeader (MSBuildProject project)
-		{
-			ToolsVersion = project.ToolsVersion;
-			if (!HasToolsVersion ())
-				project.ToolsVersion = "15.0";
+    /// <summary>
+    /// Ensure MSBuildProject has ToolsVersion set to 15.0 so the correct
+    /// MSBuild targets are imported.
+    /// </summary>
+    public void ReadProjectHeader (MSBuildProject project)
+    {
+      ToolsVersion = project.ToolsVersion;
+      if (!HasToolsVersion ())
+        project.ToolsVersion = "15.0";
 
-			if (!string.IsNullOrEmpty (project.DefaultTargets))
-				DefaultTargetsSpecified = true;
-		}
+      if (!string.IsNullOrEmpty (project.DefaultTargets))
+        DefaultTargetsSpecified = true;
+    }
 
-		public void ReadProject (MSBuildProject project, TargetFrameworkMoniker framework)
-		{
-			IsOutputTypeDefined = HasOutputType (project);
-			targetFrameworks = GetTargetFrameworks (project).ToList ();
-			hasRootNamespace = HasGlobalProperty (project, "RootNamespace");
-			hasAssemblyName = HasGlobalProperty (project, "AssemblyName");
-			hasDescription = HasGlobalProperty (project, "Description");
+    public void ReadProject (MSBuildProject project, TargetFrameworkMoniker framework)
+    {
+      IsOutputTypeDefined = HasOutputType (project);
+      targetFrameworks = GetTargetFrameworks (project).ToList ();
+      hasRootNamespace = HasGlobalProperty (project, "RootNamespace");
+      hasAssemblyName = HasGlobalProperty (project, "AssemblyName");
+      hasDescription = HasGlobalProperty (project, "Description");
 
-			targetFrameworkMoniker = framework;
+      targetFrameworkMoniker = framework;
 
-			ReadDefaultCompileTarget (project);
-		}
+      ReadDefaultCompileTarget (project);
+    }
 
-		public void WriteProject (MSBuildProject project, TargetFrameworkMoniker framework)
-		{
-			var globalPropertyGroup = project.GetGlobalPropertyGroup ();
-			globalPropertyGroup.RemoveProperty ("ProjectGuid");
-			globalPropertyGroup.RemoveProperty ("TargetFrameworkIdentifier");
-			globalPropertyGroup.RemoveProperty ("TargetFrameworkVersion");
+    public void WriteProject (MSBuildProject project, TargetFrameworkMoniker framework)
+    {
+      var globalPropertyGroup = project.GetGlobalPropertyGroup ();
+      globalPropertyGroup.RemoveProperty ("ProjectGuid");
+      globalPropertyGroup.RemoveProperty ("TargetFrameworkIdentifier");
+      globalPropertyGroup.RemoveProperty ("TargetFrameworkVersion");
 
-			if (!IsOutputTypeDefined)
-				RemoveOutputTypeIfHasDefaultValue (project, globalPropertyGroup);
+      if (!IsOutputTypeDefined)
+        RemoveOutputTypeIfHasDefaultValue (project, globalPropertyGroup);
 
-			RemoveMSBuildProjectNameDerivedProperties (globalPropertyGroup);
+      RemoveMSBuildProjectNameDerivedProperties (globalPropertyGroup);
 
-			if (!hasDescription)
-				RemovePropertyIfHasDefaultValue (globalPropertyGroup, "Description", "Package Description");
+      if (!hasDescription)
+        RemovePropertyIfHasDefaultValue (globalPropertyGroup, "Description", "Package Description");
 
-			if (!DefaultTargetsSpecified)
-				project.DefaultTargets = null;
+      if (!DefaultTargetsSpecified)
+        project.DefaultTargets = null;
 
-			RemoveExtraProjectReferenceMetadata (project);
+      RemoveExtraProjectReferenceMetadata (project);
 
-			UpdateTargetFramework (project, framework);
+      UpdateTargetFramework (project, framework);
 
-			if (HasToolsVersion ())
-				project.ToolsVersion = ToolsVersion;
+      if (HasToolsVersion ())
+        project.ToolsVersion = ToolsVersion;
 
-			if (HasSdk) {
-				project.ToolsVersion = ToolsVersion;
-			}
-		}
+      if (HasSdk) {
+        project.ToolsVersion = ToolsVersion;
+      }
+    }
 
-		static void RemoveOutputTypeIfHasDefaultValue (MSBuildProject project, MSBuildPropertyGroup globalPropertyGroup)
-		{
-			string outputType = project.EvaluatedProperties.GetValue ("OutputType");
-			if (string.IsNullOrEmpty (outputType)) {
-				globalPropertyGroup.RemoveProperty ("OutputType");
-			} else {
-				RemovePropertyIfHasDefaultValue (globalPropertyGroup, "OutputType", outputType);
-			}
-		}
+    static void RemoveOutputTypeIfHasDefaultValue (MSBuildProject project, MSBuildPropertyGroup globalPropertyGroup)
+    {
+      string outputType = project.EvaluatedProperties.GetValue ("OutputType");
+      if (string.IsNullOrEmpty (outputType)) {
+        globalPropertyGroup.RemoveProperty ("OutputType");
+      } else {
+        RemovePropertyIfHasDefaultValue (globalPropertyGroup, "OutputType", outputType);
+      }
+    }
 
-		void RemoveMSBuildProjectNameDerivedProperties (MSBuildPropertyGroup globalPropertyGroup)
-		{
-			string msbuildProjectName = globalPropertyGroup.ParentProject.FileName.FileNameWithoutExtension;
+    void RemoveMSBuildProjectNameDerivedProperties (MSBuildPropertyGroup globalPropertyGroup)
+    {
+      string msbuildProjectName = globalPropertyGroup.ParentProject.FileName.FileNameWithoutExtension;
 
-			if (!hasAssemblyName)
-				RemovePropertyIfHasDefaultValue (globalPropertyGroup, "AssemblyName", msbuildProjectName);
+      if (!hasAssemblyName)
+        RemovePropertyIfHasDefaultValue (globalPropertyGroup, "AssemblyName", msbuildProjectName);
 
-			if (!hasRootNamespace)
-				RemovePropertyIfHasDefaultValue (globalPropertyGroup, "RootNamespace", msbuildProjectName);
-		}
+      if (!hasRootNamespace)
+        RemovePropertyIfHasDefaultValue (globalPropertyGroup, "RootNamespace", msbuildProjectName);
+    }
 
-		void UpdateTargetFramework (MSBuildProject project, TargetFrameworkMoniker framework)
-		{
-			if (targetFrameworkMoniker == framework)
-				return;
+    void UpdateTargetFramework (MSBuildProject project, TargetFrameworkMoniker framework)
+    {
+      if (targetFrameworkMoniker == framework)
+        return;
 
-			string shortFrameworkName = null;
-			SdkProjectShortTargetFramework shortFramework = null;
+      string shortFrameworkName = null;
+      SdkProjectShortTargetFramework shortFramework = null;
 
-			string existingFramework = targetFrameworks.FirstOrDefault ();
-			bool identifiersMatch = targetFrameworkMoniker.Identifier == framework.Identifier;
+      string existingFramework = targetFrameworks.FirstOrDefault ();
+      bool identifiersMatch = targetFrameworkMoniker.Identifier == framework.Identifier;
 
-			if (identifiersMatch && SdkProjectShortTargetFramework.TryParse (existingFramework, out shortFramework)) {
-				shortFramework.Update (framework);
-				shortFrameworkName = shortFramework.ToString ();
-			} else {
-				shortFrameworkName = framework.ShortName;
-			}
+      if (identifiersMatch && SdkProjectShortTargetFramework.TryParse (existingFramework, out shortFramework)) {
+        shortFramework.Update (framework);
+        shortFrameworkName = shortFramework.ToString ();
+      } else {
+        shortFrameworkName = framework.ShortName;
+      }
 
-			if (existingFramework == shortFrameworkName)
-				return;
+      if (existingFramework == shortFrameworkName)
+        return;
 
-			if (targetFrameworks.Count == 0)
-				targetFrameworks.Add (shortFrameworkName);
-			else
-				targetFrameworks [0] = shortFrameworkName;
+      if (targetFrameworks.Count == 0)
+        targetFrameworks.Add (shortFrameworkName);
+      else
+        targetFrameworks [0] = shortFrameworkName;
 
-			targetFrameworkMoniker = framework;
-			UpdateTargetFrameworks (project, targetFrameworks);
-		}
+      targetFrameworkMoniker = framework;
+      UpdateTargetFrameworks (project, targetFrameworks);
+    }
 
-		public void AddKnownItemAttributes (MSBuildProject project)
-		{
-			if (HasSdk)
-				project.AddKnownItemAttribute ("PackageReference", "Version");
-		}
+    public void AddKnownItemAttributes (MSBuildProject project)
+    {
+      if (HasSdk)
+        project.AddKnownItemAttribute ("PackageReference", "Version");
+    }
 
-		public void ReadDefaultCompileTarget (MSBuildProject project)
-		{
-			string outputType = project.EvaluatedProperties.GetValue ("OutputType");
-			if (!string.IsNullOrEmpty (outputType)) {
-				if (!Enum.TryParse (outputType, out defaultCompileTarget)) {
-					defaultCompileTarget = CompileTarget.Library;
-				}
-			}
-		}
+    public void ReadDefaultCompileTarget (MSBuildProject project)
+    {
+      string outputType = project.EvaluatedProperties.GetValue ("OutputType");
+      if (!string.IsNullOrEmpty (outputType)) {
+        if (!Enum.TryParse (outputType, out defaultCompileTarget)) {
+          defaultCompileTarget = CompileTarget.Library;
+        }
+      }
+    }
 
-		static bool HasOutputType (MSBuildProject project)
-		{
-			return HasGlobalProperty (project, "OutputType");
-		}
+    static bool HasOutputType (MSBuildProject project)
+    {
+      return HasGlobalProperty (project, "OutputType");
+    }
 
-		static bool HasGlobalProperty (MSBuildProject project, string name)
-		{
-			var globalPropertyGroup = project.GetGlobalPropertyGroup ();
-			if (globalPropertyGroup != null)
-				return globalPropertyGroup.HasProperty (name);
+    static bool HasGlobalProperty (MSBuildProject project, string name)
+    {
+      var globalPropertyGroup = project.GetGlobalPropertyGroup ();
+      if (globalPropertyGroup != null)
+        return globalPropertyGroup.HasProperty (name);
 
-			return false;
-		}
+      return false;
+    }
 
-		static void RemovePropertyIfHasDefaultValue (
-			MSBuildPropertyGroup propertyGroup,
-			string propertyName,
-			string defaultPropertyValue)
-		{
-			if (!propertyGroup.HasProperty (propertyName))
-				return;
+    static void RemovePropertyIfHasDefaultValue (
+      MSBuildPropertyGroup propertyGroup,
+      string propertyName,
+      string defaultPropertyValue)
+    {
+      if (!propertyGroup.HasProperty (propertyName))
+        return;
 
-			if (propertyGroup.GetValue (propertyName) == defaultPropertyValue) {
-				propertyGroup.RemoveProperty (propertyName);
-			}
-		}
+      if (propertyGroup.GetValue (propertyName) == defaultPropertyValue) {
+        propertyGroup.RemoveProperty (propertyName);
+      }
+    }
 
-		static void RemoveExtraProjectReferenceMetadata (MSBuildProject project)
-		{
-			foreach (MSBuildItem item in project.GetAllItems ()) {
-				if (item.Name == "ProjectReference") {
-					item.Metadata.RemoveProperty ("Name");
-					item.Metadata.RemoveProperty ("Project");
-				}
-			}
-		}
+    static void RemoveExtraProjectReferenceMetadata (MSBuildProject project)
+    {
+      foreach (MSBuildItem item in project.GetAllItems ()) {
+        if (item.Name == "ProjectReference") {
+          item.Metadata.RemoveProperty ("Name");
+          item.Metadata.RemoveProperty ("Project");
+        }
+      }
+    }
 
-		static IEnumerable<string> GetTargetFrameworks (MSBuildProject project)
-		{
-			var properties = project.EvaluatedProperties;
-			if (properties != null) {
-				string targetFramework = properties.GetValue ("TargetFramework");
-				if (targetFramework != null) {
-					return new [] { targetFramework };
-				}
+    static IEnumerable<string> GetTargetFrameworks (MSBuildProject project)
+    {
+      var properties = project.EvaluatedProperties;
+      if (properties != null) {
+        string targetFramework = properties.GetValue ("TargetFramework");
+        if (targetFramework != null) {
+          return new [] { targetFramework };
+        }
 
-				string targetFrameworks = properties.GetValue ("TargetFrameworks");
-				if (targetFrameworks != null) {
-					return targetFrameworks.Split (';');
-				}
-			}
+        string targetFrameworks = properties.GetValue ("TargetFrameworks");
+        if (targetFrameworks != null) {
+          return targetFrameworks.Split (';');
+        }
+      }
 
-			return new string [0];
-		}
+      return new string [0];
+    }
 
-		static void UpdateTargetFrameworks (MSBuildProject project, IEnumerable<string> targetFrameworks)
-		{
-			var globalPropertyGroup = project.GetGlobalPropertyGroup ();
-			if (targetFrameworks.Count () > 1) {
-				string value = string.Join (";", targetFrameworks);
-				globalPropertyGroup.SetValue ("TargetFrameworks", value);
-			} else {
-				globalPropertyGroup.SetValue ("TargetFramework", targetFrameworks.FirstOrDefault ());
-			}
-		}
-	}
+    static void UpdateTargetFrameworks (MSBuildProject project, IEnumerable<string> targetFrameworks)
+    {
+      var globalPropertyGroup = project.GetGlobalPropertyGroup ();
+      if (targetFrameworks.Count () > 1) {
+        string value = string.Join (";", targetFrameworks);
+        globalPropertyGroup.SetValue ("TargetFrameworks", value);
+      } else {
+        globalPropertyGroup.SetValue ("TargetFramework", targetFrameworks.FirstOrDefault ());
+      }
+    }
+  }
 }

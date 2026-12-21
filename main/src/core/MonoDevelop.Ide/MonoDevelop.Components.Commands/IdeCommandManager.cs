@@ -32,49 +32,49 @@ using MonoDevelop.Ide.Gui.Shell;
 
 namespace MonoDevelop.Components.Commands
 {
-	class IdeCommandManager : CommandManager
-	{
-		public IdeCommandManager ()
-		{
-		}
+  class IdeCommandManager : CommandManager
+  {
+    public IdeCommandManager ()
+    {
+    }
 
-		protected override async Task OnInitialize (ServiceProvider serviceProvider)
-		{
-			CommandTargetScanStarted += CommandServiceCommandTargetScanStarted;
-			CommandTargetScanFinished += CommandServiceCommandTargetScanFinished;
-			KeyBindingFailed += OnKeyBindingFailed;
+    protected override async Task OnInitialize (ServiceProvider serviceProvider)
+    {
+      CommandTargetScanStarted += CommandServiceCommandTargetScanStarted;
+      CommandTargetScanFinished += CommandServiceCommandTargetScanFinished;
+      KeyBindingFailed += OnKeyBindingFailed;
 
-			KeyBindingService.LoadBindingsFromExtensionPath ("/MonoDevelop/Ide/KeyBindingSchemes");
-			KeyBindingService.LoadCurrentBindings ("MD2");
+      KeyBindingService.LoadBindingsFromExtensionPath ("/MonoDevelop/Ide/KeyBindingSchemes");
+      KeyBindingService.LoadCurrentBindings ("MD2");
 
-			CommandError += delegate (object sender, CommandErrorArgs args) {
-				LoggingService.LogInternalError (args.ErrorMessage, args.Exception);
-			};
+      CommandError += delegate (object sender, CommandErrorArgs args) {
+        LoggingService.LogInternalError (args.ErrorMessage, args.Exception);
+      };
 
-			Counters.InitializationTracker.Trace ("Loading Commands");
-			LoadCommands ("/MonoDevelop/Ide/Commands");
+      Counters.InitializationTracker.Trace ("Loading Commands");
+      LoadCommands ("/MonoDevelop/Ide/Commands");
 
-			IsEnabled = false;
-			Runtime.ServiceProvider.WhenServiceInitialized<IShell> ((_) => { IsEnabled = true; });
+      IsEnabled = false;
+      Runtime.ServiceProvider.WhenServiceInitialized<IShell> ((_) => { IsEnabled = true; });
 
-			await base.OnInitialize (serviceProvider);
-		}
+      await base.OnInitialize (serviceProvider);
+    }
 
-		static void OnKeyBindingFailed (object sender, KeyBindingFailedEventArgs e)
-		{
-			IdeApp.Workbench.StatusBar.ShowWarning (e.Message);
-		}
+    static void OnKeyBindingFailed (object sender, KeyBindingFailedEventArgs e)
+    {
+      IdeApp.Workbench.StatusBar.ShowWarning (e.Message);
+    }
 
-		static ITimeTracker commandTimeCounter;
+    static ITimeTracker commandTimeCounter;
 
-		static void CommandServiceCommandTargetScanStarted (object sender, EventArgs e)
-		{
-			commandTimeCounter = Counters.CommandTargetScanTime.BeginTiming ();
-		}
+    static void CommandServiceCommandTargetScanStarted (object sender, EventArgs e)
+    {
+      commandTimeCounter = Counters.CommandTargetScanTime.BeginTiming ();
+    }
 
-		static void CommandServiceCommandTargetScanFinished (object sender, EventArgs e)
-		{
-			commandTimeCounter?.End ();
-		}
-	}
+    static void CommandServiceCommandTargetScanFinished (object sender, EventArgs e)
+    {
+      commandTimeCounter?.End ();
+    }
+  }
 }

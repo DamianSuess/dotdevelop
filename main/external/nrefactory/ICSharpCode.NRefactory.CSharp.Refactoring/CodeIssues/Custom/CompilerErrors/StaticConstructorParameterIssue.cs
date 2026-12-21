@@ -32,39 +32,39 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Static constructor should be parameterless",
-		Description = "Static constructor should be parameterless",
-		Category = IssueCategories.CompilerErrors,
-		Severity = Severity.Error)]
-	public class StaticConstructorParameterIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Static constructor should be parameterless",
+    Description = "Static constructor should be parameterless",
+    Category = IssueCategories.CompilerErrors,
+    Severity = Severity.Error)]
+  public class StaticConstructorParameterIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<StaticConstructorParameterIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<StaticConstructorParameterIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base(ctx)
+      {
+      }
 
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				if (!constructorDeclaration.HasModifier(Modifiers.Static) || !constructorDeclaration.Parameters.Any())
-					return;
-				AddIssue(new CodeIssue(
-					constructorDeclaration.Parameters.First().StartLocation,
-					constructorDeclaration.Parameters.Last().EndLocation,
-					ctx.TranslateString("Static constructor cannot take parameters"),
-					ctx.TranslateString("Remove parameters"),
-					s => {
-						int o1 = ctx.GetOffset(constructorDeclaration.LParToken.EndLocation);
-						int o2 = ctx.GetOffset(constructorDeclaration.RParToken.StartLocation);
-						s.RemoveText(o1, o2 - o1);
-					}
-				));
-			}
-		}
-	}
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        if (!constructorDeclaration.HasModifier(Modifiers.Static) || !constructorDeclaration.Parameters.Any())
+          return;
+        AddIssue(new CodeIssue(
+          constructorDeclaration.Parameters.First().StartLocation,
+          constructorDeclaration.Parameters.Last().EndLocation,
+          ctx.TranslateString("Static constructor cannot take parameters"),
+          ctx.TranslateString("Remove parameters"),
+          s => {
+            int o1 = ctx.GetOffset(constructorDeclaration.LParToken.EndLocation);
+            int o2 = ctx.GetOffset(constructorDeclaration.RParToken.StartLocation);
+            s.RemoveText(o1, o2 - o1);
+          }
+        ));
+      }
+    }
+  }
 }

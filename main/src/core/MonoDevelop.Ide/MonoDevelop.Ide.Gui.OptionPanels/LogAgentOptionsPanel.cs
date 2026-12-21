@@ -33,60 +33,60 @@ using MonoDevelop.Core.LogReporting;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	public class LogAgentOptionsPanel : OptionsPanel
-	{
-		LogAgentPanelWidget widget;
+  public class LogAgentOptionsPanel : OptionsPanel
+  {
+    LogAgentPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new  LogAgentPanelWidget ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new  LogAgentPanelWidget ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
-	
-	public class LogAgentPanelWidget : Gtk.Bin 
-	{	
-		bool? reportUsage;
-		CheckButton chkUsage;
-		VBox container;
-		
-		public LogAgentPanelWidget ()
-		{
-			BinContainer.Attach (this);
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
+  
+  public class LogAgentPanelWidget : Gtk.Bin 
+  {  
+    bool? reportUsage;
+    CheckButton chkUsage;
+    VBox container;
+    
+    public LogAgentPanelWidget ()
+    {
+      BinContainer.Attach (this);
 
-			var reportingLabel = GettextCatalog.GetString ("Report errors and usage information to help {0} improve my experience.", BrandingService.SuiteName);
+      var reportingLabel = GettextCatalog.GetString ("Report errors and usage information to help {0} improve my experience.", BrandingService.SuiteName);
 
-			var value = LoggingService.ReportUsage;
-			chkUsage = new CheckButton (reportingLabel);
-			if (value.HasValue)
-				chkUsage.Active = value.Value;
-			chkUsage.Toggled += (sender, e) => reportUsage = chkUsage.Active;
-			
-			container = new Gtk.VBox ();
-			container.PackStart (chkUsage, false, false, 0);
+      var value = LoggingService.ReportUsage;
+      chkUsage = new CheckButton (reportingLabel);
+      if (value.HasValue)
+        chkUsage.Active = value.Value;
+      chkUsage.Toggled += (sender, e) => reportUsage = chkUsage.Active;
+      
+      container = new Gtk.VBox ();
+      container.PackStart (chkUsage, false, false, 0);
 
-			var privacyStatement = BrandingService.PrivacyStatement;
-			if (!string.IsNullOrEmpty (privacyStatement)) {
-				var privacyLabel = new Xwt.Label { Markup = privacyStatement, Wrap = Xwt.WrapMode.Word };
-				container.Add (new HBox ());
-				container.PackEnd (privacyLabel.ToGtkWidget (), false, false, 30);
-			}
-			
-			Add (container);
-			ShowAll ();
-		}
-		
-		public void Store ()
-		{
-			if (reportUsage.HasValue) {
-				LoggingService.ReportCrashes = reportUsage.Value;
-				LoggingService.ReportUsage = reportUsage.Value;
-			}
-		}
-	}
+      var privacyStatement = BrandingService.PrivacyStatement;
+      if (!string.IsNullOrEmpty (privacyStatement)) {
+        var privacyLabel = new Xwt.Label { Markup = privacyStatement, Wrap = Xwt.WrapMode.Word };
+        container.Add (new HBox ());
+        container.PackEnd (privacyLabel.ToGtkWidget (), false, false, 30);
+      }
+      
+      Add (container);
+      ShowAll ();
+    }
+    
+    public void Store ()
+    {
+      if (reportUsage.HasValue) {
+        LoggingService.ReportCrashes = reportUsage.Value;
+        LoggingService.ReportUsage = reportUsage.Value;
+      }
+    }
+  }
 }
 

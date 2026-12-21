@@ -29,12 +29,12 @@ using MonoDevelop.Components.AutoTest;
 
 namespace MonoDevelop.UserInterfaceTesting
 {
-	public class UITestDebug : MarshalByRefObject, IAutoTestSessionDebug<MarshalByRefObject>
-	{
-		public void Debug (string message)
-		{
-			Console.WriteLine ("{0}: {1}", DateTime.Now, message);
-		}
-	}
+  public class UITestDebug : MarshalByRefObject, IAutoTestSessionDebug<MarshalByRefObject>
+  {
+    public void Debug (string message)
+    {
+      Console.WriteLine ("{0}: {1}", DateTime.Now, message);
+    }
+  }
 }
 

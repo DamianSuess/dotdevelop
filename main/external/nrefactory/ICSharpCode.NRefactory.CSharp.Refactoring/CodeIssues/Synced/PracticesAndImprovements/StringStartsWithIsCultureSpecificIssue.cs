@@ -27,17 +27,17 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'string.StartsWith' is culture-aware",
-	                  Description = "Warns when a culture-aware 'StartsWith' call is used by default.",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Warning,
-	                  IsEnabledByDefault = false,
-	                  AnalysisDisableKeyword = "StringStartsWithIsCultureSpecific")]
-	public class StringStartsWithIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new StringIndexOfIsCultureSpecificIssue.GatherVisitor<StringStartsWithIsCultureSpecificIssue>(context, "StartsWith");
-		}
-	}
+  [IssueDescription("'string.StartsWith' is culture-aware",
+                    Description = "Warns when a culture-aware 'StartsWith' call is used by default.",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Warning,
+                    IsEnabledByDefault = false,
+                    AnalysisDisableKeyword = "StringStartsWithIsCultureSpecific")]
+  public class StringStartsWithIsCultureSpecificIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new StringIndexOfIsCultureSpecificIssue.GatherVisitor<StringStartsWithIsCultureSpecificIssue>(context, "StartsWith");
+    }
+  }
 }

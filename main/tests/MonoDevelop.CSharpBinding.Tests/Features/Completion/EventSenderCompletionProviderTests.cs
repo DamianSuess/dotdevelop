@@ -32,19 +32,19 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Tests.Features.Completion
 {
-	[TestFixture]
-	class EventSenderCompletionProviderTests : AbstractCSharpCompletionProviderTests
-	{
-		protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
-		{
-			yield return new EventSenderCompletionProvider ();
-		}
+  [TestFixture]
+  class EventSenderCompletionProviderTests : AbstractCSharpCompletionProviderTests
+  {
+    protected override IEnumerable<CompletionProvider> CreateCompletionProvider ()
+    {
+      yield return new EventSenderCompletionProvider ();
+    }
 
 
-		[Test]
-		public void TestSimple ()
-		{
-			VerifyItemExists (@"
+    [Test]
+    public void TestSimple ()
+    {
+      VerifyItemExists (@"
 using System;
 
 class FooBar
@@ -59,6 +59,6 @@ class FooBar
 	}
 }
 ", "Bar");
-		}
-	}
+    }
+  }
 }

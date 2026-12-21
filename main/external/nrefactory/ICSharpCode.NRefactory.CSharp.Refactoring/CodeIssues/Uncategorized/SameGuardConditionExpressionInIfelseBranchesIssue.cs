@@ -30,72 +30,72 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Same guard condition expression in different if else branch",
-//	                  Description = "A warning should be given for the case: if (condition) {…} else if (condition) {…}.",
-//	                  Category = IssueCategories.Notifications,
-//	                  Severity = Severity.Warning)]
-	public class SameGuardConditionExpressionInIfelseBranchesIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<SameGuardConditionExpressionInIfelseBranchesIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+//  [IssueDescription("Same guard condition expression in different if else branch",
+//                    Description = "A warning should be given for the case: if (condition) {…} else if (condition) {…}.",
+//                    Category = IssueCategories.Notifications,
+//                    Severity = Severity.Warning)]
+  public class SameGuardConditionExpressionInIfelseBranchesIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<SameGuardConditionExpressionInIfelseBranchesIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			bool IsSafeExpression(Expression expression, BaseRefactoringContext context)
-			{
-				var components = expression.DescendantsAndSelf;
-				foreach (var c in components) {
-					if (c is AssignmentExpression)
-						return false;
-					else if (c is UnaryOperatorExpression) {
-						var ope = ((UnaryOperatorExpression)c).Operator;
-						if (ope == UnaryOperatorType.Decrement || ope == UnaryOperatorType.Increment 
-							|| ope == UnaryOperatorType.PostDecrement || ope == UnaryOperatorType.PostIncrement)
-							return false;
-					} else if (c is IdentifierExpression) {
-						var result = context.Resolve(c);
-						if (result.IsError)
-							return false;
-						if (!(result is LocalResolveResult))
-							return false;
-						if ((((LocalResolveResult)result).IsParameter))
-							return false;
-					}
-				}
-				return true;
-			}
+      bool IsSafeExpression(Expression expression, BaseRefactoringContext context)
+      {
+        var components = expression.DescendantsAndSelf;
+        foreach (var c in components) {
+          if (c is AssignmentExpression)
+            return false;
+          else if (c is UnaryOperatorExpression) {
+            var ope = ((UnaryOperatorExpression)c).Operator;
+            if (ope == UnaryOperatorType.Decrement || ope == UnaryOperatorType.Increment 
+              || ope == UnaryOperatorType.PostDecrement || ope == UnaryOperatorType.PostIncrement)
+              return false;
+          } else if (c is IdentifierExpression) {
+            var result = context.Resolve(c);
+            if (result.IsError)
+              return false;
+            if (!(result is LocalResolveResult))
+              return false;
+            if ((((LocalResolveResult)result).IsParameter))
+              return false;
+          }
+        }
+        return true;
+      }
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
-				
-				HashSet<string> conditions = new HashSet<string>();
-				conditions.Add(ifElseStatement.Condition.ToString());
-				var temp = ifElseStatement.FalseStatement;
-				AstNode redundantCondition = null;
-				while (temp is IfElseStatement) {
-					var tempCondition = ((IfElseStatement)temp).Condition;
-					if (conditions.Contains(tempCondition.ToString())) {
-						if (IsSafeExpression(tempCondition, ctx)) {
-							redundantCondition = tempCondition;
-							break;
-						}
-					}
-					conditions.Add(tempCondition.ToString());
-					temp = ((IfElseStatement)temp).FalseStatement;
-				}
-				
-				if (redundantCondition == null)
-					return;
-				
-				AddIssue(new CodeIssue(redundantCondition, ctx.TranslateString("Found duplicate condition")));
-			}
-		}
-	}
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
+        
+        HashSet<string> conditions = new HashSet<string>();
+        conditions.Add(ifElseStatement.Condition.ToString());
+        var temp = ifElseStatement.FalseStatement;
+        AstNode redundantCondition = null;
+        while (temp is IfElseStatement) {
+          var tempCondition = ((IfElseStatement)temp).Condition;
+          if (conditions.Contains(tempCondition.ToString())) {
+            if (IsSafeExpression(tempCondition, ctx)) {
+              redundantCondition = tempCondition;
+              break;
+            }
+          }
+          conditions.Add(tempCondition.ToString());
+          temp = ((IfElseStatement)temp).FalseStatement;
+        }
+        
+        if (redundantCondition == null)
+          return;
+        
+        AddIssue(new CodeIssue(redundantCondition, ctx.TranslateString("Found duplicate condition")));
+      }
+    }
+  }
 }

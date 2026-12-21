@@ -30,8 +30,8 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public abstract class NodeBuilderExtension: NodeBuilder
-	{
-		public abstract bool CanBuildNode (Type dataType);
-	}
+  public abstract class NodeBuilderExtension: NodeBuilder
+  {
+    public abstract bool CanBuildNode (Type dataType);
+  }
 }

@@ -30,34 +30,34 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	public class NuGetProjectReferencePropertyDescriptor : CustomDescriptor
-	{
-		ProjectReference projectReference;
+  public class NuGetProjectReferencePropertyDescriptor : CustomDescriptor
+  {
+    ProjectReference projectReference;
 
-		public NuGetProjectReferencePropertyDescriptor (ProjectReference projectReference)
-		{
-			this.projectReference = projectReference;
-		}
+    public NuGetProjectReferencePropertyDescriptor (ProjectReference projectReference)
+    {
+      this.projectReference = projectReference;
+    }
 
-		[LocalizedCategory ("NuGet")]
-		[LocalizedDescription ("Specifies whether the referenced project will be included in the package.")]
-		[LocalizedDisplayName ("Include in Package")]
-		public bool IncludeInPackage {
-			get {
-				return projectReference.Metadata.GetValue<bool> (nameof (IncludeInPackage), true);
-			}
-			set {
-				if (value) {
-					projectReference.Metadata.SetValue (nameof (IncludeInPackage), value, false);
-				} else {
-					// HACK: Removing the property does not seem to work. Nor does setting the
-					// value back to its default value of false work which also removes the
-					// property. The saved project file still has the property. For now
-					// working around this by setting it to false but changing the default value to
-					// true so the property is not removed.
-					projectReference.Metadata.SetValue (nameof (IncludeInPackage), value, true);
-				}
-			}
-		}
-	}
+    [LocalizedCategory ("NuGet")]
+    [LocalizedDescription ("Specifies whether the referenced project will be included in the package.")]
+    [LocalizedDisplayName ("Include in Package")]
+    public bool IncludeInPackage {
+      get {
+        return projectReference.Metadata.GetValue<bool> (nameof (IncludeInPackage), true);
+      }
+      set {
+        if (value) {
+          projectReference.Metadata.SetValue (nameof (IncludeInPackage), value, false);
+        } else {
+          // HACK: Removing the property does not seem to work. Nor does setting the
+          // value back to its default value of false work which also removes the
+          // property. The saved project file still has the property. For now
+          // working around this by setting it to false but changing the default value to
+          // true so the property is not removed.
+          projectReference.Metadata.SetValue (nameof (IncludeInPackage), value, true);
+        }
+      }
+    }
+  }
 }

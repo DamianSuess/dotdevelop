@@ -30,12 +30,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantNotNullAttributeTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestValidReturn() {
-			TestWrongContext<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+  [TestFixture]
+  public class RedundantNotNullAttributeTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestValidReturn() {
+      TestWrongContext<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Method)]
 	class NotNullAttribute : System.Attribute
@@ -49,11 +49,11 @@ class TestClass
 		return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantReturn() {
-			Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestRedundantReturn() {
+      Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Method)]
 	class NotNullAttribute : System.Attribute
@@ -79,11 +79,11 @@ class TestClass
 		return 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValidField() {
-			TestWrongContext<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestValidField() {
+      TestWrongContext<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Field)]
 	class NotNullAttribute : System.Attribute
@@ -95,11 +95,11 @@ class TestClass
 	[JetBrains.Annotations.NotNull]
 	object NotNullField;
 }");
-		}
+    }
 
-		[Test]
-		public void TestValidNullable() {
-			TestWrongContext<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestValidNullable() {
+      TestWrongContext<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Field)]
 	class NotNullAttribute : System.Attribute
@@ -111,11 +111,11 @@ class TestClass
 	[JetBrains.Annotations.NotNull]
 	int? NotNullField;
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantField() {
-			Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestRedundantField() {
+      Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Field)]
 	class NotNullAttribute : System.Attribute
@@ -137,11 +137,11 @@ class TestClass
 {
 	int NotNullField;
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantFixedField() {
-			Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestRedundantFixedField() {
+      Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Field)]
 	class NotNullAttribute : System.Attribute
@@ -163,11 +163,11 @@ unsafe struct TestClass
 {
 	fixed object NotNullField[1024];
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantProperty() {
-			Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestRedundantProperty() {
+      Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Property)]
 	class NotNullAttribute : System.Attribute
@@ -189,11 +189,11 @@ class TestClass
 {
 	int NotNullField { get; set; }
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantParameter() {
-			Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
+    [Test]
+    public void TestRedundantParameter() {
+      Test<RedundantNotNullAttributeInNonNullableTypeIssue>(@"namespace JetBrains.Annotations
 {
 	[System.AttributeUsage(System.AttributeTargets.Parameter)]
 	class NotNullAttribute : System.Attribute
@@ -214,7 +214,7 @@ class TestClass
 {
 	void Foo(int x) {}
 }");
-		}
-	}
+    }
+  }
 }
 

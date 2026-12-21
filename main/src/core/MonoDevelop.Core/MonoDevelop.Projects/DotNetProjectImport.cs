@@ -28,35 +28,35 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	internal class DotNetProjectImport
-	{
-		internal DotNetProjectImport (string name, string condition = null)
-		{
-			Name = name;
-			Condition = condition;
-		}
+  internal class DotNetProjectImport
+  {
+    internal DotNetProjectImport (string name, string condition = null)
+    {
+      Name = name;
+      Condition = condition;
+    }
 
-		public string Name { get; set; }
-		public string Condition { get; set; }
+    public string Name { get; set; }
+    public string Condition { get; set; }
 
-		public bool HasCondition ()
-		{
-			return !String.IsNullOrEmpty (Condition);
-		}
+    public bool HasCondition ()
+    {
+      return !String.IsNullOrEmpty (Condition);
+    }
 
-		public override bool Equals (object obj)
-		{
-			var other = obj as DotNetProjectImport;
-			if (other == null)
-				return false;
+    public override bool Equals (object obj)
+    {
+      var other = obj as DotNetProjectImport;
+      if (other == null)
+        return false;
 
-			return other.Name == Name;
-		}
+      return other.Name == Name;
+    }
 
-		public override int GetHashCode ()
-		{
-			return Name.GetHashCode ();
-		}
-	}
+    public override int GetHashCode ()
+    {
+      return Name.GetHashCode ();
+    }
+  }
 }
 

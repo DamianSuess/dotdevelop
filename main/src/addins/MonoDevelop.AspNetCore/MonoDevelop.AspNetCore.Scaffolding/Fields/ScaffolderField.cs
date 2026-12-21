@@ -26,16 +26,16 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	abstract class ScaffolderField
-	{
-		public string CommandLineName { get; }
-		public string DisplayName { get; }
-		public virtual string SelectedValue { get; set; }
+  abstract class ScaffolderField
+  {
+    public string CommandLineName { get; }
+    public string DisplayName { get; }
+    public virtual string SelectedValue { get; set; }
 
-		public ScaffolderField (string commandLineName, string displayName)
-		{
-			CommandLineName = commandLineName;
-			DisplayName = displayName;
-		}
-	}
+    public ScaffolderField (string commandLineName, string displayName)
+    {
+      CommandLineName = commandLineName;
+      DisplayName = displayName;
+    }
+  }
 }

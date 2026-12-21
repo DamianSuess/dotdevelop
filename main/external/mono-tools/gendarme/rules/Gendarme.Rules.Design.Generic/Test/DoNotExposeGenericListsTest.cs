@@ -2,7 +2,7 @@
 // Test.Rules.Design.Generic.DoNotExposeGenericListsTest
 //
 // Authors:
-//	Nicholas Rioux
+//  Nicholas Rioux
 //
 // Copyright (C) 2010 Nicholas Rioux
 //
@@ -37,49 +37,49 @@ using Test.Rules.Definitions;
 
 
 namespace Test.Rules.Design.Generic {
-	public class BadField {
-		public List<string> field;
-	}
-	public class BadProperty {
-		public List<string> property
-		{
-			get;
-			set;
-		}
-	}
-	public class BadMethods {
-		public List<string> method ()
-		{
-			return null;
-		}
-		public void method (List<string> a, List<int> b)
-		{
-		}
-	}
+  public class BadField {
+    public List<string> field;
+  }
+  public class BadProperty {
+    public List<string> property
+    {
+      get;
+      set;
+    }
+  }
+  public class BadMethods {
+    public List<string> method ()
+    {
+      return null;
+    }
+    public void method (List<string> a, List<int> b)
+    {
+    }
+  }
 
-	[TestFixture]
-	public class DoNotExposeGenericListsTest : TypeRuleTestFixture<DoNotExposeGenericListsRule> {
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+  [TestFixture]
+  public class DoNotExposeGenericListsTest : TypeRuleTestFixture<DoNotExposeGenericListsRule> {
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess (SimpleTypes.Class);
-			AssertRuleSuccess (SimpleTypes.Structure);
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess (SimpleTypes.Class);
+      AssertRuleSuccess (SimpleTypes.Structure);
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadField> (1);
-			AssertRuleFailure<BadMethods> (3);
-			AssertRuleFailure<BadProperty> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadField> (1);
+      AssertRuleFailure<BadMethods> (3);
+      AssertRuleFailure<BadProperty> (1);
+    }
+  }
 }

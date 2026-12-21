@@ -28,14 +28,14 @@ using NUnit.Framework;
 
 namespace MonoDevelop.AspNetCore.Tests
 {
-	[TestFixture]
-	public class AspNetCoreExecutionCommandTests
-	{
-		[TestCase ("http://localhost:5000;https://localhost:5001", "http://localhost:5000")]
-		[TestCase ("https://localhost:5001", "https://localhost:5001")]
-		public void GetFirstApplicationURL_returns_first_url (string appUrl, string expectedUrl)
-		{
-			Assert.That (appUrl.GetFirstApplicationUrl (), Is.EqualTo (expectedUrl));
-		}
-	}
+  [TestFixture]
+  public class AspNetCoreExecutionCommandTests
+  {
+    [TestCase ("http://localhost:5000;https://localhost:5001", "http://localhost:5000")]
+    [TestCase ("https://localhost:5001", "https://localhost:5001")]
+    public void GetFirstApplicationURL_returns_first_url (string appUrl, string expectedUrl)
+    {
+      Assert.That (appUrl.GetFirstApplicationUrl (), Is.EqualTo (expectedUrl));
+    }
+  }
 }

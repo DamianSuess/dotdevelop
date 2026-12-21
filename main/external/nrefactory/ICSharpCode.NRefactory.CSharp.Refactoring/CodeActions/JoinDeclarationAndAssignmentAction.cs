@@ -29,36 +29,36 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Join local variable declaration and assignment",
-					Description = "Join local variable declaration and assignment.")]
-	public class JoinDeclarationAndAssignmentAction : SpecializedCodeAction<VariableInitializer>
-	{
-		protected override CodeAction GetAction (RefactoringContext context, VariableInitializer node)
-		{
-			var variableDecl = node.Parent as VariableDeclarationStatement;
-			if (variableDecl == null || !node.Initializer.IsNull)
-				return null;
+  [ContextAction ("Join local variable declaration and assignment",
+          Description = "Join local variable declaration and assignment.")]
+  public class JoinDeclarationAndAssignmentAction : SpecializedCodeAction<VariableInitializer>
+  {
+    protected override CodeAction GetAction (RefactoringContext context, VariableInitializer node)
+    {
+      var variableDecl = node.Parent as VariableDeclarationStatement;
+      if (variableDecl == null || !node.Initializer.IsNull)
+        return null;
 
-			var assignmentPattern = new ExpressionStatement(
-				new AssignmentExpression (new IdentifierExpression (node.Name), new AnyNode ("value")));
-			var nextSibling = variableDecl.GetNextSibling(n => n is Statement);
-			var match = assignmentPattern.Match(nextSibling);
-			if (!match.Success)
-				return null;
+      var assignmentPattern = new ExpressionStatement(
+        new AssignmentExpression (new IdentifierExpression (node.Name), new AnyNode ("value")));
+      var nextSibling = variableDecl.GetNextSibling(n => n is Statement);
+      var match = assignmentPattern.Match(nextSibling);
+      if (!match.Success)
+        return null;
 
-			return new CodeAction (context.TranslateString ("Join local variable declaration and assignment"), script => {
-				var jointVariableDecl = new VariableDeclarationStatement (variableDecl.Type.Clone (),
-					node.Name, match.Get<Expression> ("value").First ().Clone ());
-				script.Replace (nextSibling, jointVariableDecl);
-				if (variableDecl.Variables.Count == 1) {
-					script.Remove (variableDecl);
-				} else {
-					var newVariableDecl = new VariableDeclarationStatement { Type = variableDecl.Type.Clone () };
-					foreach (var variable in variableDecl.Variables.Where (variable => variable != node))
-						newVariableDecl.Variables.Add ((VariableInitializer) variable.Clone ());
-					script.Replace (variableDecl, newVariableDecl);
-				}
-			}, node.NameToken);
-		}
-	}
+      return new CodeAction (context.TranslateString ("Join local variable declaration and assignment"), script => {
+        var jointVariableDecl = new VariableDeclarationStatement (variableDecl.Type.Clone (),
+          node.Name, match.Get<Expression> ("value").First ().Clone ());
+        script.Replace (nextSibling, jointVariableDecl);
+        if (variableDecl.Variables.Count == 1) {
+          script.Remove (variableDecl);
+        } else {
+          var newVariableDecl = new VariableDeclarationStatement { Type = variableDecl.Type.Clone () };
+          foreach (var variable in variableDecl.Variables.Where (variable => variable != node))
+            newVariableDecl.Variables.Add ((VariableInitializer) variable.Clone ());
+          script.Replace (variableDecl, newVariableDecl);
+        }
+      }, node.NameToken);
+    }
+  }
 }

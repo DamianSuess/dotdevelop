@@ -29,77 +29,77 @@ using System.Runtime.InteropServices;
 
 namespace MonoDevelop.MacInterop
 {
-	// http://developer.apple.com/mac/library/documentation/Carbon/Reference/Component_Manager/Reference/reference.html
-	
-	internal class ComponentManager
-	{
-		[DllImport (Carbon.CarbonLib)]
-		public static extern ComponentInstance OpenDefaultComponent (OSType componentType, OSType componentSubType);
-		
-		[DllImport (Carbon.CarbonLib)]
-		public static extern ComponentErr CloseComponent (ComponentInstance componentInstance);
-		
-		[DllImport (Carbon.CarbonLib)]
-		public static extern int GetComponentInstanceError (ComponentInstance componentInstance); //returns an oserr
-	}
-	
-	[StructLayout (LayoutKind.Sequential, Pack=2)]
-	internal struct ComponentInstance
-	{
-		IntPtr handle;
-		
-		public IntPtr Handle { get { return handle; } }
-		
-		public bool IsNull {
-			get { return Handle == IntPtr.Zero; }
-		}
-	}
-	
-	internal enum ComponentResult : long
-	{
-		InvalidComponentId = -3000,
-		ValidInstancesExist = -3001,
-		ComponentNotCaptured = -3002,
-		ComponentDontRegister = -3003,
-		UnresolvedComponentDll = -3004,
-		RetryComponentRegistration =-3005,
-		BadComponentSelector	 = 0x80008002,
-		BadComponentInstance	 = 0x80008001
-	}
-	
-	internal enum ComponentErr : int //this is an OSErr
-	{
-		InvalidComponentId = -3000,
-		ValidInstancesExist = -3001,
-		ComponentNotCaptured = -3002,
-		ComponentDontRegister = -3003,
-		UnresolvedComponentDll = -3004,
-		RetryComponentRegistration =-3005,
-		BadComponentSelector	 = -32766, // 0x80008002,
-		BadComponentInstance	 = -32767, //0x80008001
-	}
-	
-	[Flags]
-	internal enum DefaultComponent {
-		Identical = 0,
-		AnyFlags = 1,
-		AnyManufacturer = 2,
-		AnySubType = 4,
-		AnyFlagsAnyManufacturer = (AnyFlags & AnyManufacturer),
-		AnyFlagsAnyManufacturerAnySubType =  (AnyFlags & AnyManufacturer & AnySubType)
-	}
-	
-	internal enum ComponentRequest {
-		OpenSelect = -1,
-		CloseSelect = -2,
-		CanDoSelect = -3,
-		VersionSelect = -4,
-		RegisterSelect = -5,
-		TargetSelect = -6,
-		UnregisterSelect = -7,
-		GetMPWorkFunctionSelect = -8,
-		ExecuteWiredActionSelect = -9,
-		GetPublicResourceSelect = -10
-	}
+  // http://developer.apple.com/mac/library/documentation/Carbon/Reference/Component_Manager/Reference/reference.html
+  
+  internal class ComponentManager
+  {
+    [DllImport (Carbon.CarbonLib)]
+    public static extern ComponentInstance OpenDefaultComponent (OSType componentType, OSType componentSubType);
+    
+    [DllImport (Carbon.CarbonLib)]
+    public static extern ComponentErr CloseComponent (ComponentInstance componentInstance);
+    
+    [DllImport (Carbon.CarbonLib)]
+    public static extern int GetComponentInstanceError (ComponentInstance componentInstance); //returns an oserr
+  }
+  
+  [StructLayout (LayoutKind.Sequential, Pack=2)]
+  internal struct ComponentInstance
+  {
+    IntPtr handle;
+    
+    public IntPtr Handle { get { return handle; } }
+    
+    public bool IsNull {
+      get { return Handle == IntPtr.Zero; }
+    }
+  }
+  
+  internal enum ComponentResult : long
+  {
+    InvalidComponentId = -3000,
+    ValidInstancesExist = -3001,
+    ComponentNotCaptured = -3002,
+    ComponentDontRegister = -3003,
+    UnresolvedComponentDll = -3004,
+    RetryComponentRegistration =-3005,
+    BadComponentSelector   = 0x80008002,
+    BadComponentInstance   = 0x80008001
+  }
+  
+  internal enum ComponentErr : int //this is an OSErr
+  {
+    InvalidComponentId = -3000,
+    ValidInstancesExist = -3001,
+    ComponentNotCaptured = -3002,
+    ComponentDontRegister = -3003,
+    UnresolvedComponentDll = -3004,
+    RetryComponentRegistration =-3005,
+    BadComponentSelector   = -32766, // 0x80008002,
+    BadComponentInstance   = -32767, //0x80008001
+  }
+  
+  [Flags]
+  internal enum DefaultComponent {
+    Identical = 0,
+    AnyFlags = 1,
+    AnyManufacturer = 2,
+    AnySubType = 4,
+    AnyFlagsAnyManufacturer = (AnyFlags & AnyManufacturer),
+    AnyFlagsAnyManufacturerAnySubType =  (AnyFlags & AnyManufacturer & AnySubType)
+  }
+  
+  internal enum ComponentRequest {
+    OpenSelect = -1,
+    CloseSelect = -2,
+    CanDoSelect = -3,
+    VersionSelect = -4,
+    RegisterSelect = -5,
+    TargetSelect = -6,
+    UnregisterSelect = -7,
+    GetMPWorkFunctionSelect = -8,
+    ExecuteWiredActionSelect = -9,
+    GetPublicResourceSelect = -10
+  }
 }
 

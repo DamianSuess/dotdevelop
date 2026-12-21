@@ -35,171 +35,171 @@ using System.Threading;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	partial class ProjectBuilder
-	{
-		ILogWriter currentLogWriter;
-		StringBuilder log = new StringBuilder ();
-		bool flushingLog;
-		Timer flushTimer;
-		object flushLogLock = new object ();
-		const int LogFlushTimeout = 100;
+  partial class ProjectBuilder
+  {
+    ILogWriter currentLogWriter;
+    StringBuilder log = new StringBuilder ();
+    bool flushingLog;
+    Timer flushTimer;
+    object flushLogLock = new object ();
+    const int LogFlushTimeout = 100;
 
-		public void Dispose ()
-		{
-			buildEngine.UnloadProject (file);
-		}
+    public void Dispose ()
+    {
+      buildEngine.UnloadProject (file);
+    }
 
-		public void Refresh ()
-		{
-			buildEngine.UnloadProject (file);
-		}
+    public void Refresh ()
+    {
+      buildEngine.UnloadProject (file);
+    }
 
-		public void RefreshWithContent (string projectContent)
-		{
-			buildEngine.UnloadProject (file);
-			buildEngine.SetUnsavedProjectContent (file, projectContent);
-		}
+    public void RefreshWithContent (string projectContent)
+    {
+      buildEngine.UnloadProject (file);
+      buildEngine.SetUnsavedProjectContent (file, projectContent);
+    }
 
-		/// <summary>
-		/// Prepares the logging infrastructure
-		/// </summary>
-		void InitLogger (ILogWriter logWriter)
-		{
-			currentLogWriter = logWriter;
-			if (currentLogWriter != null) {
-				log.Clear ();
-				flushingLog = false;
-				flushTimer = new Timer (o => FlushLog ());
-			}
-		}
+    /// <summary>
+    /// Prepares the logging infrastructure
+    /// </summary>
+    void InitLogger (ILogWriter logWriter)
+    {
+      currentLogWriter = logWriter;
+      if (currentLogWriter != null) {
+        log.Clear ();
+        flushingLog = false;
+        flushTimer = new Timer (o => FlushLog ());
+      }
+    }
 
-		/// <summary>
-		/// Flushes the log that has not yet been sent and disposes the logging infrastructure
-		/// </summary>
-		void DisposeLogger ()
-		{
-			lock (flushLogLock)
-				lock (log) {
-					if (currentLogWriter != null) {
-						try {
-							flushTimer.Dispose ();
-							FlushLog ();
-						} catch {
-							// Ignoree
-						} finally {
-							// This needs to be done inside the finally, to make sure it is called even in
-							// the case the thread is being aborted.
-							flushTimer = null;
-							currentLogWriter = null;
-						}
-					}
-			}
-		}
+    /// <summary>
+    /// Flushes the log that has not yet been sent and disposes the logging infrastructure
+    /// </summary>
+    void DisposeLogger ()
+    {
+      lock (flushLogLock)
+        lock (log) {
+          if (currentLogWriter != null) {
+            try {
+              flushTimer.Dispose ();
+              FlushLog ();
+            } catch {
+              // Ignoree
+            } finally {
+              // This needs to be done inside the finally, to make sure it is called even in
+              // the case the thread is being aborted.
+              flushTimer = null;
+              currentLogWriter = null;
+            }
+          }
+      }
+    }
 
-		void LogWriteLine (string txt)
-		{
-			LogWrite (txt + Environment.NewLine);
-		}
+    void LogWriteLine (string txt)
+    {
+      LogWrite (txt + Environment.NewLine);
+    }
 
-		void LogWrite (string txt)
-		{
-			lock (log) {
-				if (currentLogWriter != null) {
-					// Append the line to the log, and schedule the flush of the log, unless it has already been done
-					log.Append (txt);
-					if (!flushingLog) {
-						// Flush the log after 100ms
-						flushingLog = true;
-						flushTimer.Change (LogFlushTimeout, Timeout.Infinite);
-					}
-				}
-			}
-		}
+    void LogWrite (string txt)
+    {
+      lock (log) {
+        if (currentLogWriter != null) {
+          // Append the line to the log, and schedule the flush of the log, unless it has already been done
+          log.Append (txt);
+          if (!flushingLog) {
+            // Flush the log after 100ms
+            flushingLog = true;
+            flushTimer.Change (LogFlushTimeout, Timeout.Infinite);
+          }
+        }
+      }
+    }
 
-		void FlushLog ()
-		{
-			// We need a lock for the whole method here because it is called from the timer
-			// and from DisposeLogger, and we want to make sure a flush is complete before
-			// trying another one
+    void FlushLog ()
+    {
+      // We need a lock for the whole method here because it is called from the timer
+      // and from DisposeLogger, and we want to make sure a flush is complete before
+      // trying another one
 
-			lock (flushLogLock) {
-				string txt;
-				lock (log) {
-					// Don't flush the log inside the lock since that would prevent LogWriteLine from writing
-					// more log while the current log is being flushed (that would slow down the whole build)
-					txt = log.ToString ();
-					log.Clear ();
-					flushingLog = false;
-				}
-				if (txt.Length > 0 && currentLogWriter != null)
-					currentLogWriter.Write (txt);
-			}
-		}
+      lock (flushLogLock) {
+        string txt;
+        lock (log) {
+          // Don't flush the log inside the lock since that would prevent LogWriteLine from writing
+          // more log while the current log is being flushed (that would slow down the whole build)
+          txt = log.ToString ();
+          log.Clear ();
+          flushingLog = false;
+        }
+        if (txt.Length > 0 && currentLogWriter != null)
+          currentLogWriter.Write (txt);
+      }
+    }
 
-		LoggerVerbosity GetVerbosity (MSBuildVerbosity verbosity)
-		{
-			switch (verbosity) {
-			case MSBuildVerbosity.Quiet:
-				return LoggerVerbosity.Quiet;
-			case MSBuildVerbosity.Minimal:
-				return LoggerVerbosity.Minimal;
-			default:
-				return LoggerVerbosity.Normal;
-			case MSBuildVerbosity.Detailed:
-				return LoggerVerbosity.Detailed;
-			case MSBuildVerbosity.Diagnostic:
-				return LoggerVerbosity.Diagnostic;
-			}
-		}
+    LoggerVerbosity GetVerbosity (MSBuildVerbosity verbosity)
+    {
+      switch (verbosity) {
+      case MSBuildVerbosity.Quiet:
+        return LoggerVerbosity.Quiet;
+      case MSBuildVerbosity.Minimal:
+        return LoggerVerbosity.Minimal;
+      default:
+        return LoggerVerbosity.Normal;
+      case MSBuildVerbosity.Detailed:
+        return LoggerVerbosity.Detailed;
+      case MSBuildVerbosity.Diagnostic:
+        return LoggerVerbosity.Diagnostic;
+      }
+    }
 
-		public override object InitializeLifetimeService ()
-		{
-			return null;
-		}
+    public override object InitializeLifetimeService ()
+    {
+      return null;
+    }
 
-		//from MSBuildProjectService
-		static string UnescapeString (string str)
-		{
-			int i = str.IndexOf ('%');
-			while (i != -1 && i < str.Length - 2) {
-				int c;
-				if (int.TryParse (str.Substring (i+1, 2), System.Globalization.NumberStyles.HexNumber, null, out c))
-					str = str.Substring (0, i) + (char) c + str.Substring (i + 3);
-				i = str.IndexOf ('%', i + 1);
-			}
-			return str;
-		}
+    //from MSBuildProjectService
+    static string UnescapeString (string str)
+    {
+      int i = str.IndexOf ('%');
+      while (i != -1 && i < str.Length - 2) {
+        int c;
+        if (int.TryParse (str.Substring (i+1, 2), System.Globalization.NumberStyles.HexNumber, null, out c))
+          str = str.Substring (0, i) + (char) c + str.Substring (i + 3);
+        i = str.IndexOf ('%', i + 1);
+      }
+      return str;
+    }
 
-		string GenerateSolutionConfigurationContents (ProjectConfigurationInfo[] configurations)
-		{
-			// can't use XDocument because of the 2.0 builder
-			// and don't just build a string because things may need escaping
+    string GenerateSolutionConfigurationContents (ProjectConfigurationInfo[] configurations)
+    {
+      // can't use XDocument because of the 2.0 builder
+      // and don't just build a string because things may need escaping
 
-			var doc = new XmlDocument ();
-			var root = doc.CreateElement ("SolutionConfiguration");
-			doc.AppendChild (root);
-			foreach (var config in configurations) {
-				var el = doc.CreateElement ("ProjectConfiguration");
-				root.AppendChild (el);
-				el.SetAttribute ("Project", config.ProjectGuid);
-				el.SetAttribute ("AbsolutePath", config.ProjectFile);
-				el.SetAttribute ("BuildProjectInSolution", config.Enabled ? "True" : "False");
-				el.InnerText = string.Format (config.Configuration + "|" + config.Platform);
-			}
+      var doc = new XmlDocument ();
+      var root = doc.CreateElement ("SolutionConfiguration");
+      doc.AppendChild (root);
+      foreach (var config in configurations) {
+        var el = doc.CreateElement ("ProjectConfiguration");
+        root.AppendChild (el);
+        el.SetAttribute ("Project", config.ProjectGuid);
+        el.SetAttribute ("AbsolutePath", config.ProjectFile);
+        el.SetAttribute ("BuildProjectInSolution", config.Enabled ? "True" : "False");
+        el.InnerText = string.Format (config.Configuration + "|" + config.Platform);
+      }
 
-			//match MSBuild formatting
-			var options = new XmlWriterSettings {
-				Indent = true,
-				IndentChars = "",
-				OmitXmlDeclaration = true,
-			};
-			using (var sw = new StringWriter ())
-			using (var xw = XmlWriter.Create (sw, options)) {
-				doc.WriteTo (xw);
-				xw.Flush ();
-				return sw.ToString ();
-			}
-		}
-	}
+      //match MSBuild formatting
+      var options = new XmlWriterSettings {
+        Indent = true,
+        IndentChars = "",
+        OmitXmlDeclaration = true,
+      };
+      using (var sw = new StringWriter ())
+      using (var xw = XmlWriter.Create (sw, options)) {
+        doc.WriteTo (xw);
+        xw.Flush ();
+        return sw.ToString ();
+      }
+    }
+  }
 }
 

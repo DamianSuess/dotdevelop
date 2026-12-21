@@ -37,102 +37,102 @@ using Gtk;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	class AboutMonoDevelopTabPage: VBox
-	{
-		Xwt.Drawing.Image imageSep;
+  class AboutMonoDevelopTabPage: VBox
+  {
+    Xwt.Drawing.Image imageSep;
 
-		public AboutMonoDevelopTabPage ()
-		{
-			BorderWidth = 0;
+    public AboutMonoDevelopTabPage ()
+    {
+      BorderWidth = 0;
 
-			var aboutFile = BrandingService.GetFile (AboutDialogImage.Name);
-			if (aboutFile != null)
-				imageSep = Xwt.Drawing.Image.FromFile (aboutFile);
-			else
-				imageSep = Xwt.Drawing.Image.FromResource (AboutDialogImage.Name);
+      var aboutFile = BrandingService.GetFile (AboutDialogImage.Name);
+      if (aboutFile != null)
+        imageSep = Xwt.Drawing.Image.FromFile (aboutFile);
+      else
+        imageSep = Xwt.Drawing.Image.FromResource (AboutDialogImage.Name);
 
-			var iv = new ImageView (imageSep);
-			iv.SetCommonAccessibilityAttributes ("AboutImage", BrandingService.ApplicationLongName, "");
-			PackStart (iv, false, false, 0);
+      var iv = new ImageView (imageSep);
+      iv.SetCommonAccessibilityAttributes ("AboutImage", BrandingService.ApplicationLongName, "");
+      PackStart (iv, false, false, 0);
 
-			var infoBox = new Xwt.VBox {
-				CanGetFocus = false,
-				Spacing = 6
-			};
+      var infoBox = new Xwt.VBox {
+        CanGetFocus = false,
+        Spacing = 6
+      };
 
-			infoBox.PackStart (new Xwt.Label () {
-				Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("Version")),
-				MarginTop = 6,
-			});
-			infoBox.PackStart (new Xwt.Label () {
-				Text = IdeVersionInfo.MonoDevelopVersion,
-				MarginLeft = 12
-			});
+      infoBox.PackStart (new Xwt.Label () {
+        Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("Version")),
+        MarginTop = 6,
+      });
+      infoBox.PackStart (new Xwt.Label () {
+        Text = IdeVersionInfo.MonoDevelopVersion,
+        MarginLeft = 12
+      });
 
-			if (BrandingService.LicenseTermsUrl != null) {
-				infoBox.PackStart (new Xwt.Label () {
-					Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("License")),
-					MarginTop = 6,
-				});
-		       
-				var linkLabel = new Xwt.LinkLabel {
-					Markup = "<span underline='true'>License Terms</span>",
-					Cursor = Xwt.CursorType.Hand,
-					MarginLeft = 12,
-					CanGetFocus = true,
-					Uri = new Uri(BrandingService.LicenseTermsUrl),
-				};
-				if (IdeTheme.UserInterfaceTheme == Theme.Light)
-					linkLabel.Markup = string.Format ("<span color='#5C2D91'>{0}</span>", linkLabel.Markup);
-				
-				infoBox.PackStart (linkLabel);
+      if (BrandingService.LicenseTermsUrl != null) {
+        infoBox.PackStart (new Xwt.Label () {
+          Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("License")),
+          MarginTop = 6,
+        });
+           
+        var linkLabel = new Xwt.LinkLabel {
+          Markup = "<span underline='true'>License Terms</span>",
+          Cursor = Xwt.CursorType.Hand,
+          MarginLeft = 12,
+          CanGetFocus = true,
+          Uri = new Uri(BrandingService.LicenseTermsUrl),
+        };
+        if (IdeTheme.UserInterfaceTheme == Theme.Light)
+          linkLabel.Markup = string.Format ("<span color='#5C2D91'>{0}</span>", linkLabel.Markup);
+        
+        infoBox.PackStart (linkLabel);
 
-				if (BrandingService.PrivacyStatementUrl != null) {
-					linkLabel = new Xwt.LinkLabel {
-						Markup = string.Format ("<span underline='true'>{0}</span>", GettextCatalog.GetString ("Privacy Statement")),
-						Cursor = Xwt.CursorType.Hand,
-						MarginLeft = 12,
-						CanGetFocus = true,
-						Uri = new Uri(BrandingService.PrivacyStatementUrl),
-					};
+        if (BrandingService.PrivacyStatementUrl != null) {
+          linkLabel = new Xwt.LinkLabel {
+            Markup = string.Format ("<span underline='true'>{0}</span>", GettextCatalog.GetString ("Privacy Statement")),
+            Cursor = Xwt.CursorType.Hand,
+            MarginLeft = 12,
+            CanGetFocus = true,
+            Uri = new Uri(BrandingService.PrivacyStatementUrl),
+          };
 
-					if (IdeTheme.UserInterfaceTheme == Theme.Light)
-						linkLabel.Markup = string.Format ("<span color='#5C2D91'>{0}</span>", linkLabel.Markup);
+          if (IdeTheme.UserInterfaceTheme == Theme.Light)
+            linkLabel.Markup = string.Format ("<span color='#5C2D91'>{0}</span>", linkLabel.Markup);
 
-					infoBox.PackStart (linkLabel);
-				}
-			}
+          infoBox.PackStart (linkLabel);
+        }
+      }
 
-			infoBox.PackStart (new Xwt.Label () {
-				Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("Copyright")),
-				MarginTop = 6,
-			});
+      infoBox.PackStart (new Xwt.Label () {
+        Markup = string.Format ("<b>{0}</b>", GettextCatalog.GetString ("Copyright")),
+        MarginTop = 6,
+      });
 
-			infoBox.PackStart (new Xwt.Label () {
-				Text = "© 2022–" + DateTime.Now.Year + " Xeno Innovations, Inc.",
-				MarginLeft = 12
-			});
+      infoBox.PackStart (new Xwt.Label () {
+        Text = "© 2022–" + DateTime.Now.Year + " Xeno Innovations, Inc.",
+        MarginLeft = 12
+      });
 
-			infoBox.PackStart (new Xwt.Label () {
-				Text = (DateTime.Now.Year == 2016 ? "© 2016" : "© 2016–2021") + " Microsoft Corp.",
-				MarginLeft = 12
-			});
+      infoBox.PackStart (new Xwt.Label () {
+        Text = (DateTime.Now.Year == 2016 ? "© 2016" : "© 2016–2021") + " Microsoft Corp.",
+        MarginLeft = 12
+      });
 
-			infoBox.PackStart (new Xwt.Label () {
-				Text = "© 2004–2016 Xamarin Inc.",
-				MarginLeft = 12
-			});
+      infoBox.PackStart (new Xwt.Label () {
+        Text = "© 2004–2016 Xamarin Inc.",
+        MarginLeft = 12
+      });
 
-			infoBox.PackStart (new Xwt.Label () {
-				Text = "© 2004–2023 MonoDevelop contributors",
-				MarginLeft = 12
-			});
+      infoBox.PackStart (new Xwt.Label () {
+        Text = "© 2004–2023 MonoDevelop contributors",
+        MarginLeft = 12
+      });
 
-			// Let GTK measure the populated box directly, without an Xwt canvas.
-			var content = new VBox { BorderWidth = 12 };
-			content.PackStart (infoBox.ToGtkWidget (), false, false, 0);
-			PackStart (content, false, false, 0);
-			ShowAll ();
-		}
-	}
+      // Let GTK measure the populated box directly, without an Xwt canvas.
+      var content = new VBox { BorderWidth = 12 };
+      content.PackStart (infoBox.ToGtkWidget (), false, false, 0);
+      PackStart (content, false, false, 0);
+      ShowAll ();
+    }
+  }
 }

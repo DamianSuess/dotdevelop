@@ -30,59 +30,59 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Projects
 {
-	public class ProcessRunConfiguration: ProjectRunConfiguration
-	{
-		public ProcessRunConfiguration (string name): base (name)
-		{
-		}
+  public class ProcessRunConfiguration: ProjectRunConfiguration
+  {
+    public ProcessRunConfiguration (string name): base (name)
+    {
+    }
 
-		[ItemProperty (DefaultValue = "")]
-		public string StartArguments { get; set; } = "";
+    [ItemProperty (DefaultValue = "")]
+    public string StartArguments { get; set; } = "";
 
-		[ItemProperty (DefaultValue = "")]
-		public FilePath StartWorkingDirectory { get; set; } = "";
+    [ItemProperty (DefaultValue = "")]
+    public FilePath StartWorkingDirectory { get; set; } = "";
 
-		[ItemProperty ("ConsolePause", DefaultValue = true)]
-		public bool PauseConsoleOutput { get; set; } = true;
+    [ItemProperty ("ConsolePause", DefaultValue = true)]
+    public bool PauseConsoleOutput { get; set; } = true;
 
-		[ItemProperty (DefaultValue = false)]
-		public bool ExternalConsole { get; set; } = false;
+    [ItemProperty (DefaultValue = false)]
+    public bool ExternalConsole { get; set; } = false;
 
-		[ItemProperty (SkipEmpty = true, WrapObject = false)]
-		public EnvironmentVariableCollection EnvironmentVariables { get; private set; } = new EnvironmentVariableCollection ();
+    [ItemProperty (SkipEmpty = true, WrapObject = false)]
+    public EnvironmentVariableCollection EnvironmentVariables { get; private set; } = new EnvironmentVariableCollection ();
 
-		public override string Summary {
-			get {
-				string envVars = null;
-				if (EnvironmentVariables.Count > 0) {
-					var v = EnvironmentVariables.First ();
-					envVars = v.Key + "=" + v.Value;
-					if (EnvironmentVariables.Count > 1)
-						envVars += "...";
-				}
-				if (!string.IsNullOrEmpty (StartArguments) && envVars != null)
-					return GettextCatalog.GetString ("Run with arguments '{0}' and environment variables '{1}'", StartArguments, envVars);
-				else if (!string.IsNullOrEmpty (StartArguments))
-					return GettextCatalog.GetString ("Run with arguments '{0}'", StartArguments);
-				else if (envVars != null)
-					return GettextCatalog.GetString ("Run with environment variables '{0}''", envVars);
-				else
-					return GettextCatalog.GetString ("Run with no additional arguments");
-			}
-		}
+    public override string Summary {
+      get {
+        string envVars = null;
+        if (EnvironmentVariables.Count > 0) {
+          var v = EnvironmentVariables.First ();
+          envVars = v.Key + "=" + v.Value;
+          if (EnvironmentVariables.Count > 1)
+            envVars += "...";
+        }
+        if (!string.IsNullOrEmpty (StartArguments) && envVars != null)
+          return GettextCatalog.GetString ("Run with arguments '{0}' and environment variables '{1}'", StartArguments, envVars);
+        else if (!string.IsNullOrEmpty (StartArguments))
+          return GettextCatalog.GetString ("Run with arguments '{0}'", StartArguments);
+        else if (envVars != null)
+          return GettextCatalog.GetString ("Run with environment variables '{0}''", envVars);
+        else
+          return GettextCatalog.GetString ("Run with no additional arguments");
+      }
+    }
 
-		protected override void OnCopyFrom (ProjectRunConfiguration config, bool isRename)
-		{
-			base.OnCopyFrom (config, isRename);
+    protected override void OnCopyFrom (ProjectRunConfiguration config, bool isRename)
+    {
+      base.OnCopyFrom (config, isRename);
 
-			var other = (ProcessRunConfiguration)config;
+      var other = (ProcessRunConfiguration)config;
 
-			StartArguments = other.StartArguments;
-			StartWorkingDirectory = other.StartWorkingDirectory;
-			EnvironmentVariables = new EnvironmentVariableCollection (other.EnvironmentVariables);
-			ExternalConsole = other.ExternalConsole;
-			PauseConsoleOutput = other.PauseConsoleOutput;
-		}
-	}
+      StartArguments = other.StartArguments;
+      StartWorkingDirectory = other.StartWorkingDirectory;
+      EnvironmentVariables = new EnvironmentVariableCollection (other.EnvironmentVariables);
+      ExternalConsole = other.ExternalConsole;
+      PauseConsoleOutput = other.PauseConsoleOutput;
+    }
+  }
 }
 

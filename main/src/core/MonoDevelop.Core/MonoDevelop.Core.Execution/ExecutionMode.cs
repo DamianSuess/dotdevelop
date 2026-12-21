@@ -28,21 +28,21 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	public class ExecutionMode: IExecutionMode
-	{
-		public ExecutionMode ()
-		{
-		}
-		
-		public ExecutionMode (string id, string name, IExecutionHandler handler)
-		{
-			Id = id;
-			Name = name;
-			ExecutionHandler = handler;
-		}
-		
-		public string Name { get; set; }
-		public string Id { get; set; }
-		public IExecutionHandler ExecutionHandler { get; set; }
-	}
+  public class ExecutionMode: IExecutionMode
+  {
+    public ExecutionMode ()
+    {
+    }
+    
+    public ExecutionMode (string id, string name, IExecutionHandler handler)
+    {
+      Id = id;
+      Name = name;
+      ExecutionHandler = handler;
+    }
+    
+    public string Name { get; set; }
+    public string Id { get; set; }
+    public IExecutionHandler ExecutionHandler { get; set; }
+  }
 }

@@ -5,29 +5,29 @@
 
 namespace MonoDevelop.Core.Web
 {
-	/// <summary>
-	/// Represents source authentication status per active operation
-	/// </summary>
-	class AmbientAuthenticationState
-	{
-		internal const int MaxAuthRetries = 4;
+  /// <summary>
+  /// Represents source authentication status per active operation
+  /// </summary>
+  class AmbientAuthenticationState
+  {
+    internal const int MaxAuthRetries = 4;
 
-		public bool IsBlocked { get; private set; } = false;
-		public int AuthenticationRetriesCount { get; private set; } = 0;
+    public bool IsBlocked { get; private set; } = false;
+    public int AuthenticationRetriesCount { get; private set; } = 0;
 
-		public void Block ()
-		{
-			IsBlocked = true;
-		}
+    public void Block ()
+    {
+      IsBlocked = true;
+    }
 
-		public void Increment ()
-		{
-			AuthenticationRetriesCount++;
+    public void Increment ()
+    {
+      AuthenticationRetriesCount++;
 
-			if (AuthenticationRetriesCount >= MaxAuthRetries) {
-				// Block future attempts.
-				Block ();
-			}
-		}
-	}
+      if (AuthenticationRetriesCount >= MaxAuthRetries) {
+        // Block future attempts.
+        Block ();
+      }
+    }
+  }
 }

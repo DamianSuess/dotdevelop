@@ -1,27 +1,27 @@
 <?xml version="1.0"?>
 <Template
-	Originator="Michael Hutchinson"
-	Created="2007/09/10"
-	LastModified="2007/09/10">
+  Originator="Michael Hutchinson"
+  Created="2007/09/10"
+  LastModified="2007/09/10">
 
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>Web Application Configuration</_Name>
-		<_Category>ASP.NET</_Category>
-		<Icon>md-html-file-icon</Icon>
-		<LanguageName>C#</LanguageName>
-		<ProjectType>AspNetApp</ProjectType>
-		<DefaultFilename IsFixed="True">Web.config</DefaultFilename>
-		<_Description>Creates an ASP.NET Web.config file for an application.</_Description>
-	</TemplateConfiguration>
-	
-	<Conditions>
-		<ParentProject PermittedCreationPaths="" ExcludedFiles="Web.config" RequireProject="True"/>
-	</Conditions>
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>Web Application Configuration</_Name>
+    <_Category>ASP.NET</_Category>
+    <Icon>md-html-file-icon</Icon>
+    <LanguageName>C#</LanguageName>
+    <ProjectType>AspNetApp</ProjectType>
+    <DefaultFilename IsFixed="True">Web.config</DefaultFilename>
+    <_Description>Creates an ASP.NET Web.config file for an application.</_Description>
+  </TemplateConfiguration>
+  
+  <Conditions>
+    <ParentProject PermittedCreationPaths="" ExcludedFiles="Web.config" RequireProject="True"/>
+  </Conditions>
 
-	<!-- Template Content -->
-	<TemplateFiles>
-		<File name="Web.config">
+  <!-- Template Content -->
+  <TemplateFiles>
+    <File name="Web.config">
 <![CDATA[<?xml version="1.0" ?>
 <!--
 Web.config file for ${ProjectName}.
@@ -37,6 +37,6 @@ http://msdn2.microsoft.com/en-us/library/b5ysx397.aspx
 	</system.web>
 </configuration>
 ]]>
-		</File>
-	</TemplateFiles>
+    </File>
+  </TemplateFiles>
 </Template>

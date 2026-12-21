@@ -49,168 +49,168 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	sealed partial class RoslynSearchCategory : SearchCategory
-	{
-		public RoslynSearchCategory () : base (GettextCatalog.GetString ("Solution"))
-		{
-			sortOrder = FirstCategoryOrder;
-		}
+  sealed partial class RoslynSearchCategory : SearchCategory
+  {
+    public RoslynSearchCategory () : base (GettextCatalog.GetString ("Solution"))
+    {
+      sortOrder = FirstCategoryOrder;
+    }
 
-		public override string [] Tags { get; } = new [] {
-				// Types
-				"type", "t", "class", "struct", "interface", "enum", "delegate",
-				// Members
-				"member", "m", "method", "property", "field", "event"
-		};
+    public override string [] Tags { get; } = new [] {
+        // Types
+        "type", "t", "class", "struct", "interface", "enum", "delegate",
+        // Members
+        "member", "m", "method", "property", "field", "event"
+    };
 
-		public override bool IsValidTag (string tag) => Array.IndexOf (Tags, tag) >= 0;
+    public override bool IsValidTag (string tag) => Array.IndexOf (Tags, tag) >= 0;
 
-		static readonly IImmutableSet<string> typeKinds = ImmutableHashSet.Create (
-			NavigateToItemKind.Class,
-			NavigateToItemKind.Delegate,
-			NavigateToItemKind.Enum,
-			NavigateToItemKind.Interface,
-			NavigateToItemKind.Structure
-		);
+    static readonly IImmutableSet<string> typeKinds = ImmutableHashSet.Create (
+      NavigateToItemKind.Class,
+      NavigateToItemKind.Delegate,
+      NavigateToItemKind.Enum,
+      NavigateToItemKind.Interface,
+      NavigateToItemKind.Structure
+    );
 
-		static readonly IImmutableSet<string> memberKinds = ImmutableHashSet.Create (
-			NavigateToItemKind.Constant,
-			NavigateToItemKind.EnumItem,
-			NavigateToItemKind.Event,
-			NavigateToItemKind.Field,
-			NavigateToItemKind.Method,
-			NavigateToItemKind.Property
-		);
+    static readonly IImmutableSet<string> memberKinds = ImmutableHashSet.Create (
+      NavigateToItemKind.Constant,
+      NavigateToItemKind.EnumItem,
+      NavigateToItemKind.Event,
+      NavigateToItemKind.Field,
+      NavigateToItemKind.Method,
+      NavigateToItemKind.Property
+    );
 
-		static readonly IImmutableSet<string> classKinds = ImmutableHashSet.Create (NavigateToItemKind.Class);
-		static readonly IImmutableSet<string> delegateKinds = ImmutableHashSet.Create (NavigateToItemKind.Delegate);
-		static readonly IImmutableSet<string> eventKinds = ImmutableHashSet.Create (NavigateToItemKind.Event);
-		static readonly IImmutableSet<string> fieldKinds = ImmutableHashSet.Create (NavigateToItemKind.Field, NavigateToItemKind.Constant);
-		static readonly IImmutableSet<string> interfaceKinds = ImmutableHashSet.Create (NavigateToItemKind.Interface);
-		static readonly IImmutableSet<string> methodKinds = ImmutableHashSet.Create (NavigateToItemKind.Method);
-		static readonly IImmutableSet<string> propertyKinds = ImmutableHashSet.Create (NavigateToItemKind.Property);
-		static readonly IImmutableSet<string> structKinds = ImmutableHashSet.Create (NavigateToItemKind.Structure);
+    static readonly IImmutableSet<string> classKinds = ImmutableHashSet.Create (NavigateToItemKind.Class);
+    static readonly IImmutableSet<string> delegateKinds = ImmutableHashSet.Create (NavigateToItemKind.Delegate);
+    static readonly IImmutableSet<string> eventKinds = ImmutableHashSet.Create (NavigateToItemKind.Event);
+    static readonly IImmutableSet<string> fieldKinds = ImmutableHashSet.Create (NavigateToItemKind.Field, NavigateToItemKind.Constant);
+    static readonly IImmutableSet<string> interfaceKinds = ImmutableHashSet.Create (NavigateToItemKind.Interface);
+    static readonly IImmutableSet<string> methodKinds = ImmutableHashSet.Create (NavigateToItemKind.Method);
+    static readonly IImmutableSet<string> propertyKinds = ImmutableHashSet.Create (NavigateToItemKind.Property);
+    static readonly IImmutableSet<string> structKinds = ImmutableHashSet.Create (NavigateToItemKind.Structure);
 
-		static IImmutableSet<string> GetTagKinds (string tag)
-		{
-			switch (tag) {
-			case "type":
-			case "t":
-				return typeKinds;
-			case "class":
-				return classKinds;
-			case "struct":
-				return structKinds;
-			case "interface":
-				return interfaceKinds;
-			case "delegate":
-				return delegateKinds;
-			case "member":
-			case "m":
-				return memberKinds;
-			case "method":
-				return methodKinds;
-			case "property":
-				return propertyKinds;
-			case "field":
-				return fieldKinds;
-			case "event":
-				return eventKinds;
-			}
+    static IImmutableSet<string> GetTagKinds (string tag)
+    {
+      switch (tag) {
+      case "type":
+      case "t":
+        return typeKinds;
+      case "class":
+        return classKinds;
+      case "struct":
+        return structKinds;
+      case "interface":
+        return interfaceKinds;
+      case "delegate":
+        return delegateKinds;
+      case "member":
+      case "m":
+        return memberKinds;
+      case "method":
+        return methodKinds;
+      case "property":
+        return propertyKinds;
+      case "field":
+        return fieldKinds;
+      case "event":
+        return eventKinds;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		static INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate TryGetNavigateToSearchService (Project project)
-		{
-			var languageServices = project.LanguageServices;
-			// TODO: remove this once INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate is removed and just use INavigateToSearchService
-			var searchService = languageServices.GetService<INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate> ();
-			if (searchService != null)
-				return searchService;
+    static INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate TryGetNavigateToSearchService (Project project)
+    {
+      var languageServices = project.LanguageServices;
+      // TODO: remove this once INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate is removed and just use INavigateToSearchService
+      var searchService = languageServices.GetService<INavigateToSearchService_RemoveInterfaceAboveAndRenameThisAfterInternalsVisibleToUsersUpdate> ();
+      if (searchService != null)
+        return searchService;
 
 #pragma warning disable CS0618 // Type or member is obsolete
 #pragma warning disable CS0612 // Type or member is obsolete
-			var legacyService = languageServices.GetService<INavigateToSearchService> ();
-			if (legacyService != null)
-				return new ShimNavigateToSearchService (legacyService);
+      var legacyService = languageServices.GetService<INavigateToSearchService> ();
+      if (legacyService != null)
+        return new ShimNavigateToSearchService (legacyService);
 #pragma warning restore CS0612 // Type or member is obsolete
 #pragma warning restore CS0618 // Type or member is obsolete
 
-			return null;
-		}
+      return null;
+    }
 
-		public override Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern searchPattern, CancellationToken token)
-		{
-			if (string.IsNullOrEmpty (searchPattern.Pattern))
-				return Task.CompletedTask;
+    public override Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern searchPattern, CancellationToken token)
+    {
+      if (string.IsNullOrEmpty (searchPattern.Pattern))
+        return Task.CompletedTask;
 
-			if (searchPattern.Tag != null && Array.IndexOf (Tags, searchPattern.Tag) < 0 || searchPattern.HasLineNumber)
-				return Task.CompletedTask;
-			
-			return Task.Run (async delegate {
-				try {
-					var kinds = GetTagKinds (searchPattern.Tag);
+      if (searchPattern.Tag != null && Array.IndexOf (Tags, searchPattern.Tag) < 0 || searchPattern.HasLineNumber)
+        return Task.CompletedTask;
+      
+      return Task.Run (async delegate {
+        try {
+          var kinds = GetTagKinds (searchPattern.Tag);
 
-					// TODO: Fill this right.
-					var priorityDocuments = ImmutableArray.Create<Document> ();
-					// Maybe use language services instead of AbstractNavigateToSearchService
-					var aggregatedResults = await Task.WhenAll (IdeApp.TypeSystemService.AllWorkspaces
-										.Select (ws => ws.CurrentSolution)
-										.SelectMany (sol => sol.Projects)
-										.Select (async proj => {
-											using (proj.Solution.Services.CacheService?.EnableCaching (proj.Id)) {
-												var searchService = TryGetNavigateToSearchService (proj);
-												if (searchService == null)
-													return ImmutableArray<INavigateToSearchResult>.Empty;
-												return await searchService.SearchProjectAsync (proj, priorityDocuments, searchPattern.Pattern, kinds ?? searchService.KindsProvided, token).ConfigureAwait (false);
-											}
-										})
-					).ConfigureAwait (false);
+          // TODO: Fill this right.
+          var priorityDocuments = ImmutableArray.Create<Document> ();
+          // Maybe use language services instead of AbstractNavigateToSearchService
+          var aggregatedResults = await Task.WhenAll (IdeApp.TypeSystemService.AllWorkspaces
+                    .Select (ws => ws.CurrentSolution)
+                    .SelectMany (sol => sol.Projects)
+                    .Select (async proj => {
+                      using (proj.Solution.Services.CacheService?.EnableCaching (proj.Id)) {
+                        var searchService = TryGetNavigateToSearchService (proj);
+                        if (searchService == null)
+                          return ImmutableArray<INavigateToSearchResult>.Empty;
+                        return await searchService.SearchProjectAsync (proj, priorityDocuments, searchPattern.Pattern, kinds ?? searchService.KindsProvided, token).ConfigureAwait (false);
+                      }
+                    })
+          ).ConfigureAwait (false);
 
-					foreach (var results in aggregatedResults) {
-						foreach (var result in results) {
-							int laneLength = result.NameMatchSpans.Length;
-							int index = laneLength > 0 ? result.NameMatchSpans [0].Start : -1;
+          foreach (var results in aggregatedResults) {
+            foreach (var result in results) {
+              int laneLength = result.NameMatchSpans.Length;
+              int index = laneLength > 0 ? result.NameMatchSpans [0].Start : -1;
 
-							int rank = 0;
-							if (result.MatchKind == NavigateToMatchKind.Exact) {
-								rank = int.MaxValue;
-							} else {
-								int patternLength = searchPattern.Pattern.Length;
-								rank = searchPattern.Pattern.Length - result.Name.Length;
-								rank -= index;
+              int rank = 0;
+              if (result.MatchKind == NavigateToMatchKind.Exact) {
+                rank = int.MaxValue;
+              } else {
+                int patternLength = searchPattern.Pattern.Length;
+                rank = searchPattern.Pattern.Length - result.Name.Length;
+                rank -= index;
 
-								rank -= laneLength * 100;
+                rank -= laneLength * 100;
 
-								// Favor matches with less splits. That is, 'abc def' is better than 'ab c def'.
-								int baseRank = (patternLength - laneLength - 1) * 5000;
+                // Favor matches with less splits. That is, 'abc def' is better than 'ab c def'.
+                int baseRank = (patternLength - laneLength - 1) * 5000;
 
-								// First matching letter close to the begining is better
-								// The more matched letters the better
-								rank = baseRank - (index + (laneLength - patternLength));
+                // First matching letter close to the begining is better
+                // The more matched letters the better
+                rank = baseRank - (index + (laneLength - patternLength));
 
-								// rank up matches which start with a filter substring
-								if (index == 0)
-									rank += result.NameMatchSpans [0].Length * 50;
-							}
+                // rank up matches which start with a filter substring
+                if (index == 0)
+                  rank += result.NameMatchSpans [0].Length * 50;
+              }
 
-							if (!result.IsCaseSensitive)
-								rank /= 2;
+              if (!result.IsCaseSensitive)
+                rank /= 2;
 
-							searchResultCallback.ReportResult (new DeclaredSymbolInfoResult (
-								searchPattern.Pattern,
-								result.Name,
-								rank,
-								result
-							));
-						}
-					}
-				} catch {
-					token.ThrowIfCancellationRequested ();
-					throw;
-				}
-			}, token);
-		}
-	}
+              searchResultCallback.ReportResult (new DeclaredSymbolInfoResult (
+                searchPattern.Pattern,
+                result.Name,
+                rank,
+                result
+              ));
+            }
+          }
+        } catch {
+          token.ThrowIfCancellationRequested ();
+          throw;
+        }
+      }, token);
+    }
+  }
 }

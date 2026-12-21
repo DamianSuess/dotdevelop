@@ -29,73 +29,73 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	public class StringTagModelDescription
-	{
-		List<List<StringTagDescription>> tags = new List<List<StringTagDescription>> ();
-		HashSet<string> tagNames = new HashSet<string> (StringComparer.InvariantCultureIgnoreCase);
-		List<Type> types = new List<Type> ();
-		List<StringTagModelDescription> models = new List<StringTagModelDescription> ();
-		bool initialized;
-		
-		public void Add (Type type)
-		{
-			types.Add (type);
-			initialized = false;
-		}
-		
-		public void Add (StringTagModelDescription model)
-		{
-			models.Add (model);
-			initialized = false;
-		}
-		
-		void Initialize ()
-		{
-			initialized = true;
-			tags.Clear ();
-			foreach (Type type in types) {
-				var localTags = new List<StringTagDescription> ();
-				foreach (IStringTagProvider provider in StringParserService.GetProviders ()) {
-					foreach (StringTagDescription tag in provider.GetTags (type)) {
-						if (tagNames.Add (tag.Name))
-							localTags.Add (tag);
-					}
-					foreach (StringTagDescription tag in provider.GetTags (null)) {
-						if (tagNames.Add (tag.Name))
-							localTags.Add (tag);
-					}
-				}
-				tags.Add (localTags);
-			}
-			
-			foreach (StringTagModelDescription model in models) {
-				foreach (var modelTags in model.GetTagsGrouped ()) {
-					var localTags = new List<StringTagDescription> ();
-					foreach (var tag in modelTags) {
-						if (tagNames.Add (tag.Name))
-							localTags.Add (tag);
-					}
-					tags.Add (localTags);
-				}
-			}
-		}
-		
-		public IEnumerable<StringTagDescription> GetTags ()
-		{
-			if (!initialized)
-				Initialize ();
-			foreach (var list in tags) {
-				foreach (var tag in list)
-					yield return tag;
-			}
-		}
-		
-		public IEnumerable<StringTagDescription[]> GetTagsGrouped ()
-		{
-			if (!initialized)
-				Initialize ();
-			foreach (var list in tags)
-				yield return list.ToArray ();
-		}
-	}
+  public class StringTagModelDescription
+  {
+    List<List<StringTagDescription>> tags = new List<List<StringTagDescription>> ();
+    HashSet<string> tagNames = new HashSet<string> (StringComparer.InvariantCultureIgnoreCase);
+    List<Type> types = new List<Type> ();
+    List<StringTagModelDescription> models = new List<StringTagModelDescription> ();
+    bool initialized;
+    
+    public void Add (Type type)
+    {
+      types.Add (type);
+      initialized = false;
+    }
+    
+    public void Add (StringTagModelDescription model)
+    {
+      models.Add (model);
+      initialized = false;
+    }
+    
+    void Initialize ()
+    {
+      initialized = true;
+      tags.Clear ();
+      foreach (Type type in types) {
+        var localTags = new List<StringTagDescription> ();
+        foreach (IStringTagProvider provider in StringParserService.GetProviders ()) {
+          foreach (StringTagDescription tag in provider.GetTags (type)) {
+            if (tagNames.Add (tag.Name))
+              localTags.Add (tag);
+          }
+          foreach (StringTagDescription tag in provider.GetTags (null)) {
+            if (tagNames.Add (tag.Name))
+              localTags.Add (tag);
+          }
+        }
+        tags.Add (localTags);
+      }
+      
+      foreach (StringTagModelDescription model in models) {
+        foreach (var modelTags in model.GetTagsGrouped ()) {
+          var localTags = new List<StringTagDescription> ();
+          foreach (var tag in modelTags) {
+            if (tagNames.Add (tag.Name))
+              localTags.Add (tag);
+          }
+          tags.Add (localTags);
+        }
+      }
+    }
+    
+    public IEnumerable<StringTagDescription> GetTags ()
+    {
+      if (!initialized)
+        Initialize ();
+      foreach (var list in tags) {
+        foreach (var tag in list)
+          yield return tag;
+      }
+    }
+    
+    public IEnumerable<StringTagDescription[]> GetTagsGrouped ()
+    {
+      if (!initialized)
+        Initialize ();
+      foreach (var list in tags)
+        yield return list.ToArray ();
+    }
+  }
 }

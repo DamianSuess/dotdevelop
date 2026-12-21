@@ -2,7 +2,7 @@
 // Gendarme.cs: A SWF-based Wizard Runner for Gendarme
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -31,18 +31,18 @@ using System.Windows.Forms;
 
 namespace Gendarme {
 
-	static class WizardRunner {
+  static class WizardRunner {
 
-		/// <summary>
-		/// The main entry point for the application.
-		/// </summary>
-		[STAThread]
-		static void Main ()
-		{
-			Application.EnableVisualStyles ();
-			Application.SetCompatibleTextRenderingDefault (false);
-			using (Wizard wizard = new Wizard ())
-				Application.Run (wizard);
-		}
-	}
+    /// <summary>
+    /// The main entry point for the application.
+    /// </summary>
+    [STAThread]
+    static void Main ()
+    {
+      Application.EnableVisualStyles ();
+      Application.SetCompatibleTextRenderingDefault (false);
+      using (Wizard wizard = new Wizard ())
+        Application.Run (wizard);
+    }
+  }
 }

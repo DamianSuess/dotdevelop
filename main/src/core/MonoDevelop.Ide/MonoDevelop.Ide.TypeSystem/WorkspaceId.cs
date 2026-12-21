@@ -28,43 +28,43 @@ using System;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	readonly struct WorkspaceId : IEquatable<WorkspaceId>
-	{
-		static uint n = 0;
+  readonly struct WorkspaceId : IEquatable<WorkspaceId>
+  {
+    static uint n = 0;
 
-		public readonly uint     Number;
-		public readonly DateTime DateTime;
+    public readonly uint     Number;
+    public readonly DateTime DateTime;
 
-		public static WorkspaceId Empty = new WorkspaceId (0, default(DateTime));
+    public static WorkspaceId Empty = new WorkspaceId (0, default(DateTime));
 
-		WorkspaceId (uint number, DateTime dateTime) : this()
-		{
-			this.Number = number;
-			this.DateTime = dateTime;
-		}
+    WorkspaceId (uint number, DateTime dateTime) : this()
+    {
+      this.Number = number;
+      this.DateTime = dateTime;
+    }
 
-		public static WorkspaceId Next()
-		{
-			return new WorkspaceId (n++, DateTime.UtcNow);
-		}
+    public static WorkspaceId Next()
+    {
+      return new WorkspaceId (n++, DateTime.UtcNow);
+    }
 
-		public override bool Equals (object obj)
-		{
-			if (!(obj is WorkspaceId))
-				return false;
-			return Equals ((WorkspaceId)obj);
-		}
+    public override bool Equals (object obj)
+    {
+      if (!(obj is WorkspaceId))
+        return false;
+      return Equals ((WorkspaceId)obj);
+    }
 
-		public override int GetHashCode ()
-		{
-			unchecked {
-				return Number.GetHashCode () ^ DateTime.GetHashCode ();
-			}
-		}
+    public override int GetHashCode ()
+    {
+      unchecked {
+        return Number.GetHashCode () ^ DateTime.GetHashCode ();
+      }
+    }
 
-		public bool Equals (WorkspaceId other)
-		{
-			return Number == other.Number && DateTime == other.DateTime;
-		}
-	}
+    public bool Equals (WorkspaceId other)
+    {
+      return Number == other.Number && DateTime == other.DateTime;
+    }
+  }
 }

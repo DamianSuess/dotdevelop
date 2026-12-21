@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.MarkAssemblyWithAssemblyVersionRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,35 +36,35 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule fires if an assembly does not contain a <c>[AssemblyVersion]</c>
-	/// attribute. Early and correct versioning of assemblies is easy and crucial for consumers
-	/// of your assemblies. Note that the <c>[AssemblyVersion]</c> should
-	/// match the <c>[AssemblyFileVersion]</c> attribute (if it exists).
-	/// </summary>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [assembly: AssemblyVersion ("1.0.0.0")]
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.2</remarks>
+  /// <summary>
+  /// This rule fires if an assembly does not contain a <c>[AssemblyVersion]</c>
+  /// attribute. Early and correct versioning of assemblies is easy and crucial for consumers
+  /// of your assemblies. Note that the <c>[AssemblyVersion]</c> should
+  /// match the <c>[AssemblyFileVersion]</c> attribute (if it exists).
+  /// </summary>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [assembly: AssemblyVersion ("1.0.0.0")]
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.2</remarks>
 
-	[Problem ("This assembly is not decorated with the [AssemblyVersion] attribute.")]
-	[Solution ("Add the missing [AssemblyVersion] attribute with a valid version number.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1016:MarkAssembliesWithAssemblyVersion")]
-	public class MarkAssemblyWithAssemblyVersionRule : Rule, IAssemblyRule {
+  [Problem ("This assembly is not decorated with the [AssemblyVersion] attribute.")]
+  [Solution ("Add the missing [AssemblyVersion] attribute with a valid version number.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1016:MarkAssembliesWithAssemblyVersion")]
+  public class MarkAssemblyWithAssemblyVersionRule : Rule, IAssemblyRule {
 
-		// [AssemblyVersion] is not compiled into a "real" custom attribute so
-		// we're not inheriting from MarkAssemblyWithAttributeRule for this rule
+    // [AssemblyVersion] is not compiled into a "real" custom attribute so
+    // we're not inheriting from MarkAssemblyWithAttributeRule for this rule
 
-		public RuleResult CheckAssembly (AssemblyDefinition assembly)
-		{
-			if (!assembly.Name.Version.IsEmpty ())
-				return RuleResult.Success;
+    public RuleResult CheckAssembly (AssemblyDefinition assembly)
+    {
+      if (!assembly.Name.Version.IsEmpty ())
+        return RuleResult.Success;
 
-			Runner.Report (assembly, Severity.Critical, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (assembly, Severity.Critical, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

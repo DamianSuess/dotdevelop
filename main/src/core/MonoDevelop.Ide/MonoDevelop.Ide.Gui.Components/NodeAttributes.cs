@@ -30,11 +30,11 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	[Flags]
-	public enum NodeAttributes
-	{
-		None = 0,
-		Hidden = 1,
-		AllowRename = 2
-	}
+  [Flags]
+  public enum NodeAttributes
+  {
+    None = 0,
+    Hidden = 1,
+    AllowRename = 2
+  }
 }

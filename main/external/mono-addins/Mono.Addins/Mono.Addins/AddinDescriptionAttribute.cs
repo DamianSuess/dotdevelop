@@ -27,47 +27,47 @@ using System;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Describes the purpose of an add-in or add-in root
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple = true)]
-	public class AddinDescriptionAttribute: Attribute
-	{
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Mono.Addins.AddinDescriptionAttribute"/> class.
-		/// </summary>
-		/// <param name='description'>
-		/// Description of the add-in
-		/// </param>
-		public AddinDescriptionAttribute (string description)
-		{
-			Description = description;
-		}
-		
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Mono.Addins.AddinDescriptionAttribute"/> class.
-		/// </summary>
-		/// <param name='description'>
-		/// Description of the add-in
-		/// </param>
-		/// <param name='locale'>
-		/// Locale of the description (for example, 'en-US', or 'en')
-		/// </param>
-		public AddinDescriptionAttribute (string description, string locale)
-		{
-			Description = description;
-			Locale = locale;
-		}
-		
-		/// <value>
-		/// Description of the add-in
-		/// </value>
-		public string Description { get; set; }
+  /// <summary>
+  /// Describes the purpose of an add-in or add-in root
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple = true)]
+  public class AddinDescriptionAttribute: Attribute
+  {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Mono.Addins.AddinDescriptionAttribute"/> class.
+    /// </summary>
+    /// <param name='description'>
+    /// Description of the add-in
+    /// </param>
+    public AddinDescriptionAttribute (string description)
+    {
+      Description = description;
+    }
+    
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Mono.Addins.AddinDescriptionAttribute"/> class.
+    /// </summary>
+    /// <param name='description'>
+    /// Description of the add-in
+    /// </param>
+    /// <param name='locale'>
+    /// Locale of the description (for example, 'en-US', or 'en')
+    /// </param>
+    public AddinDescriptionAttribute (string description, string locale)
+    {
+      Description = description;
+      Locale = locale;
+    }
+    
+    /// <value>
+    /// Description of the add-in
+    /// </value>
+    public string Description { get; set; }
 
-		/// <summary>
-		/// Locale of the description (for example, 'en-US', or 'en')
-		/// </summary>
-		public string Locale { get; set; }
-	}
+    /// <summary>
+    /// Locale of the description (for example, 'en-US', or 'en')
+    /// </summary>
+    public string Locale { get; set; }
+  }
 }
 

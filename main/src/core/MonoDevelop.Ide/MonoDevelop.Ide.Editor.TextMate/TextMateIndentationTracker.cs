@@ -31,25 +31,25 @@ using MonoDevelop.Ide.Editor.Highlighting.RegexEngine;
 
 namespace MonoDevelop.Ide.Editor.TextMate
 {
-	[Obsolete]
-	class TextMateIndentationTracker : IndentationTracker
-	{
-		readonly TextEditor editor;
-		readonly CacheIndentEngine engine;
+  [Obsolete]
+  class TextMateIndentationTracker : IndentationTracker
+  {
+    readonly TextEditor editor;
+    readonly CacheIndentEngine engine;
 
-		public TextMateDocumentIndentEngine DocumentIndentEngine { get; private set; }
+    public TextMateDocumentIndentEngine DocumentIndentEngine { get; private set; }
 
-		public TextMateIndentationTracker (TextEditor editor)
-		{
-			this.editor = editor;
-			DocumentIndentEngine = new TextMateDocumentIndentEngine (editor);
-			engine = new CacheIndentEngine (DocumentIndentEngine);
+    public TextMateIndentationTracker (TextEditor editor)
+    {
+      this.editor = editor;
+      DocumentIndentEngine = new TextMateDocumentIndentEngine (editor);
+      engine = new CacheIndentEngine (DocumentIndentEngine);
         }
 
-		public override string GetIndentationString (int lineNumber)
-		{
-			engine.Update (editor, lineNumber);
-			return engine.ThisLineIndent;
-		}
-	}
+    public override string GetIndentationString (int lineNumber)
+    {
+      engine.Update (editor, lineNumber);
+      return engine.ThisLineIndent;
+    }
+  }
 }

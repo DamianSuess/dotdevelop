@@ -29,30 +29,30 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	partial class UserGitConfigDialog : Gtk.Dialog
-	{
-		public UserGitConfigDialog ()
-		{
-			this.Build ();
-			this.UseNativeContextMenus ();
-			SetResponseSensitive (Gtk.ResponseType.Ok, false);
-		}
+  partial class UserGitConfigDialog : Gtk.Dialog
+  {
+    public UserGitConfigDialog ()
+    {
+      this.Build ();
+      this.UseNativeContextMenus ();
+      SetResponseSensitive (Gtk.ResponseType.Ok, false);
+    }
 
-		protected void OnChanged (object sender, EventArgs e)
-		{
-			bool allowedOk = !String.IsNullOrWhiteSpace (usernameEntry.Text) &&
-							 !String.IsNullOrWhiteSpace (emailEntry.Text);
+    protected void OnChanged (object sender, EventArgs e)
+    {
+      bool allowedOk = !String.IsNullOrWhiteSpace (usernameEntry.Text) &&
+               !String.IsNullOrWhiteSpace (emailEntry.Text);
 
-			SetResponseSensitive (Gtk.ResponseType.Ok, allowedOk);
-		}
+      SetResponseSensitive (Gtk.ResponseType.Ok, allowedOk);
+    }
 
-		public string UserText {
-			get { return usernameEntry.Text; }
-		}
+    public string UserText {
+      get { return usernameEntry.Text; }
+    }
 
-		public string EmailText {
-			get { return emailEntry.Text; }
-		}
-	}
+    public string EmailText {
+      get { return emailEntry.Text; }
+    }
+  }
 }
 

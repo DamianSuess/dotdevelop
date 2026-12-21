@@ -31,32 +31,32 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide
 {
-	public delegate void AddEntryEventHandler (object s, AddEntryEventArgs args);
-	
-	public class AddEntryEventArgs
-	{
-		string fileName;
-		bool cancel;
-		SolutionFolder combine;
-		
-		public AddEntryEventArgs (SolutionFolder combine, string fileName)
-		{
-			this.combine = combine;
-			this.fileName = fileName;
-		}
-		
-		public SolutionFolder Combine {
-			get { return combine; }
-		}
-		
-		public string FileName {
-			get { return fileName; }
-			set { fileName = value; }
-		}
-		
-		public bool Cancel {
-			get { return cancel; }
-			set { cancel = value; }
-		}
-	}
+  public delegate void AddEntryEventHandler (object s, AddEntryEventArgs args);
+  
+  public class AddEntryEventArgs
+  {
+    string fileName;
+    bool cancel;
+    SolutionFolder combine;
+    
+    public AddEntryEventArgs (SolutionFolder combine, string fileName)
+    {
+      this.combine = combine;
+      this.fileName = fileName;
+    }
+    
+    public SolutionFolder Combine {
+      get { return combine; }
+    }
+    
+    public string FileName {
+      get { return fileName; }
+      set { fileName = value; }
+    }
+    
+    public bool Cancel {
+      get { return cancel; }
+      set { cancel = value; }
+    }
+  }
 }

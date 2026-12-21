@@ -23,43 +23,43 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ExplicitConversionInForEachIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void NoWarningOnNonGenericCollection ()
-		{
-			var input = @"class Foo {
+  [TestFixture]
+  public class ExplicitConversionInForEachIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void NoWarningOnNonGenericCollection ()
+    {
+      var input = @"class Foo {
 	void Bar (System.Collections.ArrayList c)
 	{
 		foreach (string element in c) { }
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ExplicitConversionInForEachIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void NoWarningOnImplicitConversion ()
-		{
-			var input = @"class Foo {
+      TestRefactoringContext context;
+      var issues = GetIssues (new ExplicitConversionInForEachIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void NoWarningOnImplicitConversion ()
+    {
+      var input = @"class Foo {
 	void Bar (System.Collections.Generic.List<int> c)
 	{
 		foreach (double element in c) { }
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ExplicitConversionInForEachIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void WarningOnExplicitConversionBetweenInterfaces ()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues (new ExplicitConversionInForEachIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void WarningOnExplicitConversionBetweenInterfaces ()
+    {
+      var input = @"using System;
 using System.Collections.Generic;
 class Foo {
 	void Bar (IList<IList<IDisposable>> c)
@@ -67,7 +67,7 @@ class Foo {
 		foreach (IDisposable element in c) { }
 	}
 }";
-			string output = @"using System;
+      string output = @"using System;
 using System.Collections.Generic;
 class Foo {
 	void Bar (IList<IList<IDisposable>> c)
@@ -75,24 +75,24 @@ class Foo {
 		foreach (IList<IDisposable> element in c) { }
 	}
 }";
-			
-			Test<ExplicitConversionInForEachIssue>(input, output);
-		}
-		
-		[Test]
-		public void NoWarningOnMissingUsing ()
-		{
-			var input = @"class Foo {
+      
+      Test<ExplicitConversionInForEachIssue>(input, output);
+    }
+    
+    [Test]
+    public void NoWarningOnMissingUsing ()
+    {
+      var input = @"class Foo {
 	void Bar (System.Collections.Generic.List<System.Text.StringBuilder> c)
 	{
 		foreach (StringBuilder b in c) { }
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues (new ExplicitConversionInForEachIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues (new ExplicitConversionInForEachIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+  }
 }

@@ -28,42 +28,42 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Redundant empty 'default' switch branch",
-	                   Description = "Redundant empty 'default' switch branch",
-	                   Category = IssueCategories.RedundanciesInCode,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "RedundantEmptyDefaultSwitchBranch")]
-	public class RedundantEmptyDefaultSwitchBranchIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Redundant empty 'default' switch branch",
+                     Description = "Redundant empty 'default' switch branch",
+                     Category = IssueCategories.RedundanciesInCode,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "RedundantEmptyDefaultSwitchBranch")]
+  public class RedundantEmptyDefaultSwitchBranchIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantEmptyDefaultSwitchBranchIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantEmptyDefaultSwitchBranchIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			static readonly AstNode pattern = new SwitchSection {
-				CaseLabels = { new CaseLabel () },
-				Statements = { new BreakStatement() }
-			};
+      static readonly AstNode pattern = new SwitchSection {
+        CaseLabels = { new CaseLabel () },
+        Statements = { new BreakStatement() }
+      };
 
-			public override void VisitSwitchSection(SwitchSection switchSection)
-			{
-				base.VisitSwitchSection(switchSection);
-				if (!pattern.IsMatch(switchSection))
-					return;
-				AddIssue(new CodeIssue(
-					switchSection,
-					ctx.TranslateString("Redundant empty 'default' switch branch"),
-					ctx.TranslateString("Remove redundant 'default' branch"),
-					script => script.Remove(switchSection)
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+      public override void VisitSwitchSection(SwitchSection switchSection)
+      {
+        base.VisitSwitchSection(switchSection);
+        if (!pattern.IsMatch(switchSection))
+          return;
+        AddIssue(new CodeIssue(
+          switchSection,
+          ctx.TranslateString("Redundant empty 'default' switch branch"),
+          ctx.TranslateString("Remove redundant 'default' branch"),
+          script => script.Remove(switchSection)
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

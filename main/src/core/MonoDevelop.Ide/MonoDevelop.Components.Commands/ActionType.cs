@@ -30,10 +30,10 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public enum ActionType
-	{
-		Normal,
-		Check,
-		Radio 
-	}
+  public enum ActionType
+  {
+    Normal,
+    Check,
+    Radio 
+  }
 }

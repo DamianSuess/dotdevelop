@@ -33,40 +33,40 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class AddPlatformImplementationHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
-			info.Visible = project?.IsPortableLibrary == true;
-		}
+  class AddPlatformImplementationHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
+      info.Visible = project?.IsPortableLibrary == true;
+    }
 
-		protected override async void Run ()
-		{
-			var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
-			if (project == null || !project.IsPortableLibrary)
-				return;
+    protected override async void Run ()
+    {
+      var project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
+      if (project == null || !project.IsPortableLibrary)
+        return;
 
-			var viewModel = new AddPlatformImplementationViewModel (project);
-			using (var dialog = new AddPlatformImplementationDialog (viewModel)) {
-				if (dialog.ShowWithParent () == Xwt.Command.Ok) {
-					using (ProgressMonitor monitor = CreateProgressMonitor ()) {
-						await viewModel.CreateProjects (monitor);
-					}
-				}
-			}
-		}
+      var viewModel = new AddPlatformImplementationViewModel (project);
+      using (var dialog = new AddPlatformImplementationDialog (viewModel)) {
+        if (dialog.ShowWithParent () == Xwt.Command.Ok) {
+          using (ProgressMonitor monitor = CreateProgressMonitor ()) {
+            await viewModel.CreateProjects (monitor);
+          }
+        }
+      }
+    }
 
-		ProgressMonitor CreateProgressMonitor ()
-		{
-			return IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (
-				GettextCatalog.GetString ("Adding platform implementation..."),
-				Stock.StatusSolutionOperation,
-				false,
-				false,
-				false,
-				null,
-				false);
-		}
-	}
+    ProgressMonitor CreateProgressMonitor ()
+    {
+      return IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (
+        GettextCatalog.GetString ("Adding platform implementation..."),
+        Stock.StatusSolutionOperation,
+        false,
+        false,
+        false,
+        null,
+        false);
+    }
+  }
 }

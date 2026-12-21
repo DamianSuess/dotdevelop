@@ -30,82 +30,82 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class FilePathExtensionsTests
-	{
-		FilePath CreateFilePath (string fileName)
-		{
-			return new FilePath (fileName.ToNativePath ());
-		}
+  [TestFixture]
+  public class FilePathExtensionsTests
+  {
+    FilePath CreateFilePath (string fileName)
+    {
+      return new FilePath (fileName.ToNativePath ());
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_Null_ReturnsFalse ()
-		{
-			FilePath nullPath = null;
-			bool result = nullPath.IsPackagesConfigFileName ();
+    [Test]
+    public void IsPackagesConfigFileName_Null_ReturnsFalse ()
+    {
+      FilePath nullPath = null;
+      bool result = nullPath.IsPackagesConfigFileName ();
 
-			Assert.IsFalse (result);
-		}
+      Assert.IsFalse (result);
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_TextFile_ReturnsFalse ()
-		{
-			FilePath filePath = CreateFilePath (@"d:\projects\foo.txt");
+    [Test]
+    public void IsPackagesConfigFileName_TextFile_ReturnsFalse ()
+    {
+      FilePath filePath = CreateFilePath (@"d:\projects\foo.txt");
 
-			bool result = filePath.IsPackagesConfigFileName ();
+      bool result = filePath.IsPackagesConfigFileName ();
 
-			Assert.IsFalse (result);
-		}
+      Assert.IsFalse (result);
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_PackagesConfigFile_ReturnsTrue ()
-		{
-			FilePath filePath = CreateFilePath (@"d:\projects\packages.config");
+    [Test]
+    public void IsPackagesConfigFileName_PackagesConfigFile_ReturnsTrue ()
+    {
+      FilePath filePath = CreateFilePath (@"d:\projects\packages.config");
 
-			bool result = filePath.IsPackagesConfigFileName ();
+      bool result = filePath.IsPackagesConfigFileName ();
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_PackagesConfigFileInUpperCase_ReturnsTrue ()
-		{
-			FilePath filePath = CreateFilePath (@"d:\projects\PACKAGES.CONFIG");
+    [Test]
+    public void IsPackagesConfigFileName_PackagesConfigFileInUpperCase_ReturnsTrue ()
+    {
+      FilePath filePath = CreateFilePath (@"d:\projects\PACKAGES.CONFIG");
 
-			bool result = filePath.IsPackagesConfigFileName ();
+      bool result = filePath.IsPackagesConfigFileName ();
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_PackagesConfigFileNamedAfterProject_ReturnsTrue ()
-		{
-			FilePath filePath = CreateFilePath (@"d:\projects\packages.MyProject.config");
+    [Test]
+    public void IsPackagesConfigFileName_PackagesConfigFileNamedAfterProject_ReturnsTrue ()
+    {
+      FilePath filePath = CreateFilePath (@"d:\projects\packages.MyProject.config");
 
-			bool result = filePath.IsPackagesConfigFileName ();
+      bool result = filePath.IsPackagesConfigFileName ();
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_PackagesConfigFileNamedAfterProjectInDifferentCase_ReturnsTrue ()
-		{
-			FilePath filePath = CreateFilePath (@"d:\projects\PACKAGES.MyProject.CONFIG");
+    [Test]
+    public void IsPackagesConfigFileName_PackagesConfigFileNamedAfterProjectInDifferentCase_ReturnsTrue ()
+    {
+      FilePath filePath = CreateFilePath (@"d:\projects\PACKAGES.MyProject.CONFIG");
 
-			bool result = filePath.IsPackagesConfigFileName ();
+      bool result = filePath.IsPackagesConfigFileName ();
 
-			Assert.IsTrue (result);
-		}
+      Assert.IsTrue (result);
+    }
 
-		[Test]
-		public void IsPackagesConfigFileName_PackagesConfigFileNamedAfterProjectButStartsWithProjectName_ReturnsFalse ()
-		{
-			FilePath filePath = CreateFilePath (@"d:\projects\MyProject.packages.config");
+    [Test]
+    public void IsPackagesConfigFileName_PackagesConfigFileNamedAfterProjectButStartsWithProjectName_ReturnsFalse ()
+    {
+      FilePath filePath = CreateFilePath (@"d:\projects\MyProject.packages.config");
 
-			bool result = filePath.IsPackagesConfigFileName ();
+      bool result = filePath.IsPackagesConfigFileName ();
 
-			Assert.IsFalse (result);
-		}
-	}
+      Assert.IsFalse (result);
+    }
+  }
 }
 

@@ -26,7 +26,7 @@
 using System;
 namespace Xwt.Backends
 {
-	public interface IUtilityWindowBackend : IWindowBackend
-	{
-	}
+  public interface IUtilityWindowBackend : IWindowBackend
+  {
+  }
 }

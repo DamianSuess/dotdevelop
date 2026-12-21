@@ -2,7 +2,7 @@
 
 namespace sdk_library
 {
-	public class Class1
-	{
-	}
+  public class Class1
+  {
+  }
 }

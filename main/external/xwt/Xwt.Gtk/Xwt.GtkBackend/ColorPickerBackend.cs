@@ -29,95 +29,95 @@ using Cairo;
 
 namespace Xwt.GtkBackend
 {
-	public class ColorPickerBackend: WidgetBackend, IColorPickerBackend
-	{
-		public ColorPickerBackend ()
-		{
-		}
+  public class ColorPickerBackend: WidgetBackend, IColorPickerBackend
+  {
+    public ColorPickerBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			Widget = new Gtk.ColorButton ();
-			base.Widget.Show ();
-		}
+    public override void Initialize ()
+    {
+      Widget = new Gtk.ColorButton ();
+      base.Widget.Show ();
+    }
 
-		protected new Gtk.ColorButton Widget {
-			get { return (Gtk.ColorButton)base.Widget; }
-			set { base.Widget = value; }
-		}
+    protected new Gtk.ColorButton Widget {
+      get { return (Gtk.ColorButton)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		protected new IColorPickerEventSink EventSink {
-			get { return (IColorPickerEventSink)base.EventSink; }
-		}
+    protected new IColorPickerEventSink EventSink {
+      get { return (IColorPickerEventSink)base.EventSink; }
+    }
 
-		public Xwt.Drawing.Color Color {
-			get {
-				var xwtColor = Widget.Color.ToXwtValue ();
-				return xwtColor.WithAlpha ((double)Widget.Alpha / (double)ushort.MaxValue);
-			}
-			set {
-				Widget.Color = value.ToGtkValue ();
-				Widget.Alpha = (ushort)((int)(value.Alpha * 255) << 8 | (int)(value.Alpha * 255));
-			}
-		}
+    public Xwt.Drawing.Color Color {
+      get {
+        var xwtColor = Widget.Color.ToXwtValue ();
+        return xwtColor.WithAlpha ((double)Widget.Alpha / (double)ushort.MaxValue);
+      }
+      set {
+        Widget.Color = value.ToGtkValue ();
+        Widget.Alpha = (ushort)((int)(value.Alpha * 255) << 8 | (int)(value.Alpha * 255));
+      }
+    }
 
-		public bool SupportsAlpha {
-			get {
-				return Widget.UseAlpha;
-			}
-			set {
-				Widget.UseAlpha = value;
-			}
-		}
+    public bool SupportsAlpha {
+      get {
+        return Widget.UseAlpha;
+      }
+      set {
+        Widget.UseAlpha = value;
+      }
+    }
 
-		public string Title {
-			get {
-				return Widget.Title;
-			}
-			set {
-				Widget.Title = value;
-			}
-		}
+    public string Title {
+      get {
+        return Widget.Title;
+      }
+      set {
+        Widget.Title = value;
+      }
+    }
 
-		public void SetButtonStyle (ButtonStyle style)
-		{
-			switch (style) {
-				case ButtonStyle.Normal:
-					Widget.Relief = Gtk.ReliefStyle.Normal;
-					break;
-				case ButtonStyle.Flat:
-					Widget.Relief = Gtk.ReliefStyle.None;
-					break;
-				case ButtonStyle.Borderless:
-					Widget.Relief = Gtk.ReliefStyle.None;
-					break;
-			}
-		}
+    public void SetButtonStyle (ButtonStyle style)
+    {
+      switch (style) {
+        case ButtonStyle.Normal:
+          Widget.Relief = Gtk.ReliefStyle.Normal;
+          break;
+        case ButtonStyle.Flat:
+          Widget.Relief = Gtk.ReliefStyle.None;
+          break;
+        case ButtonStyle.Borderless:
+          Widget.Relief = Gtk.ReliefStyle.None;
+          break;
+      }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is ColorPickerEvent) {
-				switch ((ColorPickerEvent)eventId) {
-					case ColorPickerEvent.ColorChanged: Widget.ColorSet += HandleColorSet; break;
-				}
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is ColorPickerEvent) {
+        switch ((ColorPickerEvent)eventId) {
+          case ColorPickerEvent.ColorChanged: Widget.ColorSet += HandleColorSet; break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is ColorPickerEvent) {
-				switch ((ColorPickerEvent)eventId) {
-					case ColorPickerEvent.ColorChanged: Widget.ColorSet -= HandleColorSet; break;
-				}
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is ColorPickerEvent) {
+        switch ((ColorPickerEvent)eventId) {
+          case ColorPickerEvent.ColorChanged: Widget.ColorSet -= HandleColorSet; break;
+        }
+      }
+    }
 
-		void HandleColorSet (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnColorChanged);
-		}
-	}
+    void HandleColorSet (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnColorChanged);
+    }
+  }
 }
 

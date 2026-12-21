@@ -28,23 +28,23 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	class DiffTests : IdeTestBase
-	{
-		[Test]
-		public void EmptyTreeList ()
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
-			editor.Text = "1\n2\n3\n4\n5\n";
+  [TestFixture]
+  class DiffTests : IdeTestBase
+  {
+    [Test]
+    public void EmptyTreeList ()
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
+      editor.Text = "1\n2\n3\n4\n5\n";
 
-			var editor2 = TextEditorFactory.CreateNewEditor ();
-			editor2.Text = "4\n1\n5\n2\n3\n";
+      var editor2 = TextEditorFactory.CreateNewEditor ();
+      editor2.Text = "4\n1\n5\n2\n3\n";
 
-			var diff = editor.GetDiffAsString (editor2);
+      var diff = editor.GetDiffAsString (editor2);
 
-			Assert.AreEqual ("--- \n+++ \n@@ -1,5 +1,5 @@\n+4\n 1\n+5\n 2\n 3\n-4\n-5\n", diff.Replace ("\r", ""));
+      Assert.AreEqual ("--- \n+++ \n@@ -1,5 +1,5 @@\n+4\n 1\n+5\n 2\n 3\n-4\n-5\n", diff.Replace ("\r", ""));
 
-		}
+    }
 
-	}
+  }
 }

@@ -30,42 +30,42 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Create delegate", Description = "Creates a delegate declaration out of an event declaration.")]
-	public class CreateDelegateAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var simpleType = context.GetNode<SimpleType>();
-			if (simpleType != null && (simpleType.Parent is EventDeclaration || simpleType.Parent is CustomEventDeclaration)) 
-				return GetActions(context, simpleType);
+  [ContextAction("Create delegate", Description = "Creates a delegate declaration out of an event declaration.")]
+  public class CreateDelegateAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var simpleType = context.GetNode<SimpleType>();
+      if (simpleType != null && (simpleType.Parent is EventDeclaration || simpleType.Parent is CustomEventDeclaration)) 
+        return GetActions(context, simpleType);
 
-			return Enumerable.Empty<CodeAction>();
-		}
+      return Enumerable.Empty<CodeAction>();
+    }
 
-		static IEnumerable<CodeAction> GetActions(RefactoringContext context, SimpleType node)
-		{
-			var resolveResult = context.Resolve(node) as UnknownIdentifierResolveResult;
-			if (resolveResult == null)
-				yield break;
+    static IEnumerable<CodeAction> GetActions(RefactoringContext context, SimpleType node)
+    {
+      var resolveResult = context.Resolve(node) as UnknownIdentifierResolveResult;
+      if (resolveResult == null)
+        yield break;
 
-			yield return new CodeAction(context.TranslateString("Create delegate"), script => {
-				script.CreateNewType(CreateType(context,  node));
-			}, node);
+      yield return new CodeAction(context.TranslateString("Create delegate"), script => {
+        script.CreateNewType(CreateType(context,  node));
+      }, node);
 
-		}
+    }
 
-		static DelegateDeclaration CreateType(RefactoringContext context, SimpleType simpleType)
-		{
-			var result = new DelegateDeclaration() {
-				Name = simpleType.Identifier,
-				Modifiers = ((EntityDeclaration)simpleType.Parent).Modifiers,
-				ReturnType = new PrimitiveType("void"),
-				Parameters = {
-					new ParameterDeclaration(new PrimitiveType("object"), "sender"),
-					new ParameterDeclaration(context.CreateShortType("System", "EventArgs"), "e")
-				}
-			};
-			return result;
-		}
-	}
+    static DelegateDeclaration CreateType(RefactoringContext context, SimpleType simpleType)
+    {
+      var result = new DelegateDeclaration() {
+        Name = simpleType.Identifier,
+        Modifiers = ((EntityDeclaration)simpleType.Parent).Modifiers,
+        ReturnType = new PrimitiveType("void"),
+        Parameters = {
+          new ParameterDeclaration(new PrimitiveType("object"), "sender"),
+          new ParameterDeclaration(context.CreateShortType("System", "EventArgs"), "e")
+        }
+      };
+      return result;
+    }
+  }
 }

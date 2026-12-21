@@ -30,10 +30,10 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface ITaskFactory
-	{
-		ITask<TResult> CreateTask<TResult>(
-			Func<TResult> function,
-			Action<ITask<TResult>> continueWith);
-	}
+  internal interface ITaskFactory
+  {
+    ITask<TResult> CreateTask<TResult>(
+      Func<TResult> function,
+      Action<ITask<TResult>> continueWith);
+  }
 }

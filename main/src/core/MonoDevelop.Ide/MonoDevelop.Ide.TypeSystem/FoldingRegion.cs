@@ -28,65 +28,65 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[Serializable]
-	[Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
-	public class FoldingRegion
-	{
-		static string defaultName = "...";
-		
-		public string Name { get; set; }
-		
-		//NOTE: thsi is only respected if the FoldType is set to "Undefined"
-		public bool IsFoldedByDefault { get; set; }
-		
-		public DocumentRegion Region { get; set; }
-		
-		public FoldType Type { get; set; }
-		
-		public FoldingRegion (DocumentRegion region) : this (null, region)
-		{
-		}
-		
-		public FoldingRegion (string name, DocumentRegion region)
-		{
-			this.Name = name ?? defaultName;
-			this.Region = region;
-		}
-		
-		public FoldingRegion (string name, DocumentRegion region, bool isFoldedByDefault) : this (name, region)
-		{
-			this.IsFoldedByDefault = isFoldedByDefault;
-		}
-		
-		public FoldingRegion (string name, DocumentRegion region, FoldType type) : this (name, region)
-		{
-			this.Type = type;
-		}
-		
-		public FoldingRegion (string name, DocumentRegion region, FoldType type, bool isFoldedByDefault) : this (name, region)
-		{
-			this.Type = type;
-			this.IsFoldedByDefault = isFoldedByDefault;
-		}
-		
-		public FoldingRegion (DocumentRegion region, FoldType type) : this (null, region, type)
-		{
-		}
+  [Serializable]
+  [Obsolete ("Use the Microsoft.VisualStudio.Text APIs")]
+  public class FoldingRegion
+  {
+    static string defaultName = "...";
+    
+    public string Name { get; set; }
+    
+    //NOTE: thsi is only respected if the FoldType is set to "Undefined"
+    public bool IsFoldedByDefault { get; set; }
+    
+    public DocumentRegion Region { get; set; }
+    
+    public FoldType Type { get; set; }
+    
+    public FoldingRegion (DocumentRegion region) : this (null, region)
+    {
+    }
+    
+    public FoldingRegion (string name, DocumentRegion region)
+    {
+      this.Name = name ?? defaultName;
+      this.Region = region;
+    }
+    
+    public FoldingRegion (string name, DocumentRegion region, bool isFoldedByDefault) : this (name, region)
+    {
+      this.IsFoldedByDefault = isFoldedByDefault;
+    }
+    
+    public FoldingRegion (string name, DocumentRegion region, FoldType type) : this (name, region)
+    {
+      this.Type = type;
+    }
+    
+    public FoldingRegion (string name, DocumentRegion region, FoldType type, bool isFoldedByDefault) : this (name, region)
+    {
+      this.Type = type;
+      this.IsFoldedByDefault = isFoldedByDefault;
+    }
+    
+    public FoldingRegion (DocumentRegion region, FoldType type) : this (null, region, type)
+    {
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[FoldingRegion: Name={0}, IsFoldedByDefault={1}, Region={2}, Type={3}]", Name, IsFoldedByDefault, Region, Type);
-		}
-	}
-	
-	public enum FoldType
-	{
-		Undefined = 0,
-		ConditionalDefine,
-		Comment,
-		CommentInsideMember,
-		UserRegion,
-		Type,
-		Member
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[FoldingRegion: Name={0}, IsFoldedByDefault={1}, Region={2}, Type={3}]", Name, IsFoldedByDefault, Region, Type);
+    }
+  }
+  
+  public enum FoldType
+  {
+    Undefined = 0,
+    ConditionalDefine,
+    Comment,
+    CommentInsideMember,
+    UserRegion,
+    Type,
+    Member
+  }
 }

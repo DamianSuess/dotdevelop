@@ -20,7 +20,7 @@
 //Copyright (c) 2008 Novell, Inc.
 //
 //Authors:
-//	Andreia Gaita (avidigal@novell.com)
+//  Andreia Gaita (avidigal@novell.com)
 //
 
 using System;
@@ -33,78 +33,78 @@ using Gnome;
 
 namespace Monodoc
 {
-	public class BrowserWidget : Gtk.Bin
-	{
-		public IWebBrowser browser;
-		int width, height;
-	
-		public BrowserWidget() : base()
-		{
-			width = height = 200;
-			browser = Manager.GetNewInstance (Platform.Gtk);
-		}
-		
-		
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
+  public class BrowserWidget : Gtk.Bin
+  {
+    public IWebBrowser browser;
+    int width, height;
+  
+    public BrowserWidget() : base()
+    {
+      width = height = 200;
+      browser = Manager.GetNewInstance (Platform.Gtk);
+    }
+    
+    
+    protected override void OnRealized ()
+    {
+      base.OnRealized ();
 
-			WindowAttr attributes = new WindowAttr ();
-			attributes.WindowType = Gdk.WindowType.Child;
-			attributes.X = Allocation.X;
-			attributes.Y = Allocation.Y;
-			attributes.Width = Allocation.Width;
-			attributes.Height = Allocation.Height;
-			attributes.Wclass = WindowClass.InputOutput;
-			attributes.Visual = Visual;
-			attributes.Colormap = Colormap;
-			attributes.EventMask = (int) Events;
-			attributes.EventMask = attributes.EventMask | ((int) Gdk.EventMask.ExposureMask |
-						(int) Gdk.EventMask.KeyPressMask |
-						(int) Gdk.EventMask.KeyReleaseMask |
-						(int) Gdk.EventMask.EnterNotifyMask |
-						(int) Gdk.EventMask.LeaveNotifyMask |
-						(int) Gdk.EventMask.StructureMask |
-						(int) Gdk.EventMask.FocusChangeMask);
+      WindowAttr attributes = new WindowAttr ();
+      attributes.WindowType = Gdk.WindowType.Child;
+      attributes.X = Allocation.X;
+      attributes.Y = Allocation.Y;
+      attributes.Width = Allocation.Width;
+      attributes.Height = Allocation.Height;
+      attributes.Wclass = WindowClass.InputOutput;
+      attributes.Visual = Visual;
+      attributes.Colormap = Colormap;
+      attributes.EventMask = (int) Events;
+      attributes.EventMask = attributes.EventMask | ((int) Gdk.EventMask.ExposureMask |
+            (int) Gdk.EventMask.KeyPressMask |
+            (int) Gdk.EventMask.KeyReleaseMask |
+            (int) Gdk.EventMask.EnterNotifyMask |
+            (int) Gdk.EventMask.LeaveNotifyMask |
+            (int) Gdk.EventMask.StructureMask |
+            (int) Gdk.EventMask.FocusChangeMask);
 
-			GdkWindow = new Gdk.Window (ParentWindow, attributes, Gdk.WindowAttributesType.X | Gdk.WindowAttributesType.Y | 
-			                            Gdk.WindowAttributesType.Colormap | Gdk.WindowAttributesType.Visual);
-			GdkWindow.UserData = this.Handle;
+      GdkWindow = new Gdk.Window (ParentWindow, attributes, Gdk.WindowAttributesType.X | Gdk.WindowAttributesType.Y | 
+                                  Gdk.WindowAttributesType.Colormap | Gdk.WindowAttributesType.Visual);
+      GdkWindow.UserData = this.Handle;
 
-			Style = Style.Attach (GdkWindow);
-			Style.Background (StateType.Normal);
-			
-			browser.Load (this.Handle, width, height);		
-		}
-		
-		protected override void OnMapped ()
-		{
-			base.OnMapped ();
-			GdkWindow.Show ();
-		}
+      Style = Style.Attach (GdkWindow);
+      Style.Background (StateType.Normal);
+      
+      browser.Load (this.Handle, width, height);    
+    }
+    
+    protected override void OnMapped ()
+    {
+      base.OnMapped ();
+      GdkWindow.Show ();
+    }
 
-		protected override void OnUnmapped ()
-		{
-			base.OnUnmapped ();
-			GdkWindow.Hide ();
-		}		
-		
-		protected override void OnSizeAllocated (Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			if ((WidgetFlags & WidgetFlags.Realized) != 0) {
-				GdkWindow.MoveResize (allocation);
-				if (browser != null)
-					browser.Resize (allocation.Width, allocation.Height);
-			}
-		}
-			
-		protected override void OnSizeRequested (ref Requisition requisition)
-		{
-			SetSizeRequest (width, height);
-			
-		}
+    protected override void OnUnmapped ()
+    {
+      base.OnUnmapped ();
+      GdkWindow.Hide ();
+    }    
+    
+    protected override void OnSizeAllocated (Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      if ((WidgetFlags & WidgetFlags.Realized) != 0) {
+        GdkWindow.MoveResize (allocation);
+        if (browser != null)
+          browser.Resize (allocation.Width, allocation.Height);
+      }
+    }
+      
+    protected override void OnSizeRequested (ref Requisition requisition)
+    {
+      SetSizeRequest (width, height);
+      
+    }
 
 
-	}
+  }
 }

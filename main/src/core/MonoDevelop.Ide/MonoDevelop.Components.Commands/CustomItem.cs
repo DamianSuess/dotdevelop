@@ -30,14 +30,14 @@ using Gtk;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class CustomItem: HBox
-	{
-		public virtual void SetToolbarStyle (Gtk.Toolbar toolbar)
-		{
-		}
-		
-		public virtual void SetMenuStyle (Gtk.MenuShell menu)
-		{
-		}
-	}
+  public class CustomItem: HBox
+  {
+    public virtual void SetToolbarStyle (Gtk.Toolbar toolbar)
+    {
+    }
+    
+    public virtual void SetMenuStyle (Gtk.MenuShell menu)
+    {
+    }
+  }
 }

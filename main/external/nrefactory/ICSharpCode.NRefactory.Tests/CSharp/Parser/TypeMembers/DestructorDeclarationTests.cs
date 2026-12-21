@@ -21,27 +21,27 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.TypeMembers
 {
-	[TestFixture]
-	public class DestructorDeclarationTests
-	{
-		[Test]
-		public void DestructorDeclarationTest()
-		{
-			ParseUtilCSharp.ParseTypeMember<DestructorDeclaration>("~MyClass() {}");
-		}
-		
-		[Test]
-		public void ExternDestructorDeclarationTest()
-		{
-			DestructorDeclaration dd = ParseUtilCSharp.ParseTypeMember<DestructorDeclaration>("extern ~MyClass();");
-			Assert.AreEqual(Modifiers.Extern, dd.Modifiers);
-		}
-		
-		[Test]
-		public void UnsafeDestructorDeclarationTest()
-		{
-			DestructorDeclaration dd = ParseUtilCSharp.ParseTypeMember<DestructorDeclaration>("unsafe ~MyClass() {}");
-			Assert.AreEqual(Modifiers.Unsafe, dd.Modifiers);
-		}
-	}
+  [TestFixture]
+  public class DestructorDeclarationTests
+  {
+    [Test]
+    public void DestructorDeclarationTest()
+    {
+      ParseUtilCSharp.ParseTypeMember<DestructorDeclaration>("~MyClass() {}");
+    }
+    
+    [Test]
+    public void ExternDestructorDeclarationTest()
+    {
+      DestructorDeclaration dd = ParseUtilCSharp.ParseTypeMember<DestructorDeclaration>("extern ~MyClass();");
+      Assert.AreEqual(Modifiers.Extern, dd.Modifiers);
+    }
+    
+    [Test]
+    public void UnsafeDestructorDeclarationTest()
+    {
+      DestructorDeclaration dd = ParseUtilCSharp.ParseTypeMember<DestructorDeclaration>("unsafe ~MyClass() {}");
+      Assert.AreEqual(Modifiers.Unsafe, dd.Modifiers);
+    }
+  }
 }

@@ -43,7 +43,7 @@
         <Output TaskParameter="Value" PropertyName="GenProp" />
     </CreateProperty>
     <CreateItem Include="bar" AdditionalMetadata="MyMetadata=Hello">
-    	<Output TaskParameter="Include" ItemName="GenItem"/>
+      <Output TaskParameter="Include" ItemName="GenItem"/>
     </CreateItem>
     <Error Text="Something failed: $(TestProp) $(GenProp) @(GenItem)" />
   </Target>

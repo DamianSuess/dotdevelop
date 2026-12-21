@@ -31,19 +31,19 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface ISolution
-	{
-		Solution Solution { get; }
+  internal interface ISolution
+  {
+    Solution Solution { get; }
 
-		FilePath BaseDirectory { get; }
-		FilePath FileName { get; }
+    FilePath BaseDirectory { get; }
+    FilePath FileName { get; }
 
-		IEnumerable<IDotNetProject> GetAllProjects ();
-		bool Equals (ISolution solution);
-		IDotNetProject ResolveProject (ProjectReference projectReference);
+    IEnumerable<IDotNetProject> GetAllProjects ();
+    bool Equals (ISolution solution);
+    IDotNetProject ResolveProject (ProjectReference projectReference);
 
-		event EventHandler<DotNetProjectEventArgs> ProjectAdded;
-		event EventHandler<DotNetProjectEventArgs> ProjectRemoved;
-	}
+    event EventHandler<DotNetProjectEventArgs> ProjectAdded;
+    event EventHandler<DotNetProjectEventArgs> ProjectRemoved;
+  }
 }
 

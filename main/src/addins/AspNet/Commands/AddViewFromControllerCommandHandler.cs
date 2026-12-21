@@ -33,101 +33,101 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.Commands
 {
-	class AddViewFromControllerCommandHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			MvcCommandsCommonHandler.Update (info);
-		}
+  class AddViewFromControllerCommandHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      MvcCommandsCommonHandler.Update (info);
+    }
 
-		protected override void Run ()
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			var project = (DotNetProject)doc.Owner;
+    protected override void Run ()
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      var project = (DotNetProject)doc.Owner;
 
-			var method = MethodDeclarationAtCaret.Create (doc);
-			string controllerName = method.GetParentMvcControllerName ();
-			string path = doc.FileName.ParentDirectory.ParentDirectory.Combine ("Views", controllerName);
+      var method = MethodDeclarationAtCaret.Create (doc);
+      string controllerName = method.GetParentMvcControllerName ();
+      string path = doc.FileName.ParentDirectory.ParentDirectory.Combine ("Views", controllerName);
 
-			AddView (project, path, method.Name);
-		}
+      AddView (project, path, method.Name);
+    }
 
-		public static void AddView (DotNetProject project, string path, string name)
-		{
-			var provider = project.LanguageBinding.GetCodeDomProvider ();
-			if (provider == null)
-				throw new InvalidOperationException ("Project language has null CodeDOM provider");
+    public static void AddView (DotNetProject project, string path, string name)
+    {
+      var provider = project.LanguageBinding.GetCodeDomProvider ();
+      if (provider == null)
+        throw new InvalidOperationException ("Project language has null CodeDOM provider");
 
-			string outputFile = null;
-			MvcTextTemplateHost host = null;
-			AddViewDialog dialog = null;
+      string outputFile = null;
+      MvcTextTemplateHost host = null;
+      AddViewDialog dialog = null;
 
-			try {
-				dialog = new AddViewDialog (project);
-				dialog.ViewName = name;
+      try {
+        dialog = new AddViewDialog (project);
+        dialog.ViewName = name;
 
-				bool fileGood = false;
-				while (!fileGood) {
-					var resp = (Gtk.ResponseType) MessageService.RunCustomDialog (dialog);
-					dialog.Hide ();
-					if (resp != Gtk.ResponseType.Ok || ! dialog.IsValid ())
-						return;
+        bool fileGood = false;
+        while (!fileGood) {
+          var resp = (Gtk.ResponseType) MessageService.RunCustomDialog (dialog);
+          dialog.Hide ();
+          if (resp != Gtk.ResponseType.Ok || ! dialog.IsValid ())
+            return;
 
-					string ext = ".cshtml";
-					//if (dialog.ActiveViewEngine == "Aspx")
-						//ext = dialog.IsPartialView ? ".ascx" : ".aspx";
+          string ext = ".cshtml";
+          //if (dialog.ActiveViewEngine == "Aspx")
+            //ext = dialog.IsPartialView ? ".ascx" : ".aspx";
 
-					if (!System.IO.Directory.Exists (path))
-						System.IO.Directory.CreateDirectory (path);
+          if (!System.IO.Directory.Exists (path))
+            System.IO.Directory.CreateDirectory (path);
 
-					outputFile = System.IO.Path.Combine (path, dialog.ViewName) + ext;
+          outputFile = System.IO.Path.Combine (path, dialog.ViewName) + ext;
 
-					if (System.IO.File.Exists (outputFile)) {
-						fileGood = MessageService.AskQuestion (GettextCatalog.GetString ("Overwrite file?"),
-							GettextCatalog.GetString ("The file '{0}' already exists.\n", dialog.ViewName) +
-							GettextCatalog.GetString ("Would you like to overwrite it?"), AlertButton.OverwriteFile, AlertButton.Cancel)
-							!= AlertButton.Cancel;
-					} else
-						break;
-				}
+          if (System.IO.File.Exists (outputFile)) {
+            fileGood = MessageService.AskQuestion (GettextCatalog.GetString ("Overwrite file?"),
+              GettextCatalog.GetString ("The file '{0}' already exists.\n", dialog.ViewName) +
+              GettextCatalog.GetString ("Would you like to overwrite it?"), AlertButton.OverwriteFile, AlertButton.Cancel)
+              != AlertButton.Cancel;
+          } else
+            break;
+        }
 
-				host = new MvcTextTemplateHost {
-					LanguageExtension = provider.FileExtension,
-					ItemName = dialog.ViewName,
-					ViewDataTypeString = ""
-				};
+        host = new MvcTextTemplateHost {
+          LanguageExtension = provider.FileExtension,
+          ItemName = dialog.ViewName,
+          ViewDataTypeString = ""
+        };
 
-				if (dialog.HasMaster) {
-					host.IsViewContentPage = true;
-					//host.ContentPlaceholder = dialog.PrimaryPlaceHolder;
-					host.MasterPage = dialog.MasterFile;
-					host.ContentPlaceHolders = dialog.ContentPlaceHolders;
-				}
-				else if (dialog.IsPartialView)
-					host.IsViewUserControl = true;
-				else
-					host.IsViewPage = true;
+        if (dialog.HasMaster) {
+          host.IsViewContentPage = true;
+          //host.ContentPlaceholder = dialog.PrimaryPlaceHolder;
+          host.MasterPage = dialog.MasterFile;
+          host.ContentPlaceHolders = dialog.ContentPlaceHolders;
+        }
+        else if (dialog.IsPartialView)
+          host.IsViewUserControl = true;
+        else
+          host.IsViewPage = true;
 
-				//if (dialog.IsStronglyTyped)
-				//	host.ViewDataTypeString = dialog.ViewDataTypeString;
+        //if (dialog.IsStronglyTyped)
+        //  host.ViewDataTypeString = dialog.ViewDataTypeString;
 
-				//host.ProcessTemplate (dialog.TemplateFile, outputFile);
-				MonoDevelop.TextTemplating.TextTemplatingService.ShowTemplateHostErrors (host.Errors);
+        //host.ProcessTemplate (dialog.TemplateFile, outputFile);
+        MonoDevelop.TextTemplating.TextTemplatingService.ShowTemplateHostErrors (host.Errors);
 
-			} finally {
-				if (host != null)
-					host.Dispose ();
-				if (dialog != null) {
-					dialog.Destroy ();
-					dialog.Dispose ();
-				}
-			}
+      } finally {
+        if (host != null)
+          host.Dispose ();
+        if (dialog != null) {
+          dialog.Destroy ();
+          dialog.Dispose ();
+        }
+      }
 
-			if (System.IO.File.Exists (outputFile)) {
-				project.AddFile (outputFile);
-				IdeApp.ProjectOperations.SaveAsync (project);
-			}
-		}
-	}
-	
+      if (System.IO.File.Exists (outputFile)) {
+        project.AddFile (outputFile);
+        IdeApp.ProjectOperations.SaveAsync (project);
+      }
+    }
+  }
+  
 }

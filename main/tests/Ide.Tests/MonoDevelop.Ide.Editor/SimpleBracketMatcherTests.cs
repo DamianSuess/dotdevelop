@@ -30,20 +30,20 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public class SimpleBracketMatcherTests : IdeTestBase
-	{
-		[TestCase ("{}", 0, 1)]
-		[TestCase ("{}", 1, 0)]
-		public void MatchingBracketTests (string text, int offset, int expectedOffsetMatch)
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
-			editor.MimeType = "text/x-csharp";
-			editor.Text = text;
+  [TestFixture]
+  public class SimpleBracketMatcherTests : IdeTestBase
+  {
+    [TestCase ("{}", 0, 1)]
+    [TestCase ("{}", 1, 0)]
+    public void MatchingBracketTests (string text, int offset, int expectedOffsetMatch)
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
+      editor.MimeType = "text/x-csharp";
+      editor.Text = text;
 
-			int actualOffset = SimpleBracketMatcher.GetMatchingBracketOffset (editor, offset);
-			Assert.AreEqual (expectedOffsetMatch, actualOffset);
-		}
-	}
+      int actualOffset = SimpleBracketMatcher.GetMatchingBracketOffset (editor, offset);
+      Assert.AreEqual (expectedOffsetMatch, actualOffset);
+    }
+  }
 }
 

@@ -38,13 +38,13 @@ using Mono.Addins;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	[ExtensionNode (Description="Allows the definition of a complete command item inside a menu or toolbar description")]
-	internal class LocalCommandItemCodon : CommandCodon
-	{
-		public override object CreateInstance ()
-		{
-			Command cmd = (Command) base.CreateInstance ();
-			return new CommandEntry (cmd);
-		}
-	}
+  [ExtensionNode (Description="Allows the definition of a complete command item inside a menu or toolbar description")]
+  internal class LocalCommandItemCodon : CommandCodon
+  {
+    public override object CreateInstance ()
+    {
+      Command cmd = (Command) base.CreateInstance ();
+      return new CommandEntry (cmd);
+    }
+  }
 }

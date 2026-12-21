@@ -35,52 +35,52 @@ using System.Linq;
 
 namespace MonoDevelop.Refactoring
 {
-	public class QuickFixHandler : AbstractRefactoringCommandHandler
-	{
-		
-		protected override void Run (RefactoringOptions options)
-		{
-			Gtk.Menu menu = new Gtk.Menu ();
-			
-			bool resolveDirect;
-			List<string> namespaces = GetResolveableNamespaces (options, out resolveDirect);
-			
-			foreach (string ns in namespaces) {
-				// remove used namespaces for conflict resolving.
-				if (options.Document.CompilationUnit.IsNamespaceUsedAt (ns, options.ResolveResult.ResolvedExpression.Region.Start))
-					continue;
-				Gtk.MenuItem menuItem = new Gtk.MenuItem (string.Format (GettextCatalog.GetString ("Add using '{0}'"), ns));
-				CurrentRefactoryOperationsHandler.ResolveNameOperation resolveNameOperation = new CurrentRefactoryOperationsHandler.ResolveNameOperation (options.Dom, options.Document, options.ResolveResult, ns);
-				menuItem.Activated += delegate {
-					resolveNameOperation.AddImport ();
-				};
-				menu.Add (menuItem);
-			}
-			if (resolveDirect) {
-				foreach (string ns in namespaces) {
-					Gtk.MenuItem menuItem = new Gtk.MenuItem (string.Format (GettextCatalog.GetString ("Add '{0}'"), ns));
-					CurrentRefactoryOperationsHandler.ResolveNameOperation resolveNameOperation = new CurrentRefactoryOperationsHandler.ResolveNameOperation (options.Dom, options.Document, options.ResolveResult, ns);
-					menuItem.Activated += delegate {
-						resolveNameOperation.ResolveName ();
-					};
-					menu.Add (menuItem);
-				}
-			}
-			
-			if (menu.Children != null && menu.Children.Length > 0) {
-				menu.ShowAll ();
-				
-				ICompletionWidget widget = options.Document.GetContent<ICompletionWidget> ();
-				CodeCompletionContext codeCompletionContext = widget.CreateCodeCompletionContext (options.GetTextEditorData ().Caret.Offset);
+  public class QuickFixHandler : AbstractRefactoringCommandHandler
+  {
+    
+    protected override void Run (RefactoringOptions options)
+    {
+      Gtk.Menu menu = new Gtk.Menu ();
+      
+      bool resolveDirect;
+      List<string> namespaces = GetResolveableNamespaces (options, out resolveDirect);
+      
+      foreach (string ns in namespaces) {
+        // remove used namespaces for conflict resolving.
+        if (options.Document.CompilationUnit.IsNamespaceUsedAt (ns, options.ResolveResult.ResolvedExpression.Region.Start))
+          continue;
+        Gtk.MenuItem menuItem = new Gtk.MenuItem (string.Format (GettextCatalog.GetString ("Add using '{0}'"), ns));
+        CurrentRefactoryOperationsHandler.ResolveNameOperation resolveNameOperation = new CurrentRefactoryOperationsHandler.ResolveNameOperation (options.Dom, options.Document, options.ResolveResult, ns);
+        menuItem.Activated += delegate {
+          resolveNameOperation.AddImport ();
+        };
+        menu.Add (menuItem);
+      }
+      if (resolveDirect) {
+        foreach (string ns in namespaces) {
+          Gtk.MenuItem menuItem = new Gtk.MenuItem (string.Format (GettextCatalog.GetString ("Add '{0}'"), ns));
+          CurrentRefactoryOperationsHandler.ResolveNameOperation resolveNameOperation = new CurrentRefactoryOperationsHandler.ResolveNameOperation (options.Dom, options.Document, options.ResolveResult, ns);
+          menuItem.Activated += delegate {
+            resolveNameOperation.ResolveName ();
+          };
+          menu.Add (menuItem);
+        }
+      }
+      
+      if (menu.Children != null && menu.Children.Length > 0) {
+        menu.ShowAll ();
+        
+        ICompletionWidget widget = options.Document.GetContent<ICompletionWidget> ();
+        CodeCompletionContext codeCompletionContext = widget.CreateCodeCompletionContext (options.GetTextEditorData ().Caret.Offset);
 
-				menu.Popup (null, null, delegate (Gtk.Menu menu2, out int x, out int y, out bool pushIn) {
-					x = codeCompletionContext.TriggerXCoord; 
-					y = codeCompletionContext.TriggerYCoord; 
-					pushIn = false;
-				}, 0, Gtk.Global.CurrentEventTime);
-				menu.SelectFirst (true);
-			}
-		}
-	}
+        menu.Popup (null, null, delegate (Gtk.Menu menu2, out int x, out int y, out bool pushIn) {
+          x = codeCompletionContext.TriggerXCoord; 
+          y = codeCompletionContext.TriggerYCoord; 
+          pushIn = false;
+        }, 0, Gtk.Global.CurrentEventTime);
+        menu.SelectFirst (true);
+      }
+    }
+  }
 }
 

@@ -2,7 +2,7 @@
 // Unit tests for MissingSerializableAttributeOnISerializableTypeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,58 +35,58 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Serialization {
 
-	[Serializable]
-	public class ClassWithAttributeOnly {
-	}
+  [Serializable]
+  public class ClassWithAttributeOnly {
+  }
 
-	public class ClassWithoutAttribute : ISerializable {
+  public class ClassWithoutAttribute : ISerializable {
 
-		public void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	[Serializable]
-	public class ClassWithAttribute : ISerializable {
+  [Serializable]
+  public class ClassWithAttribute : ISerializable {
 
-		public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	// this class is not [Serializable]
-	public class InheritFromISerializableClass : ClassWithAttribute {
-	}
+  // this class is not [Serializable]
+  public class InheritFromISerializableClass : ClassWithAttribute {
+  }
 
-	[Serializable]
-	public class SerializableInheritFromISerializableClass : ClassWithAttribute {
-	}
+  [Serializable]
+  public class SerializableInheritFromISerializableClass : ClassWithAttribute {
+  }
 
-	[TestFixture]
-	public class MissingSerializableAttributeOnISerializableTypeTest : TypeRuleTestFixture<MissingSerializableAttributeOnISerializableTypeRule> {
+  [TestFixture]
+  public class MissingSerializableAttributeOnISerializableTypeTest : TypeRuleTestFixture<MissingSerializableAttributeOnISerializableTypeRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
 
-			AssertRuleDoesNotApply<MissingSerializableAttributeOnISerializableTypeTest> ();
-			AssertRuleDoesNotApply<ClassWithAttributeOnly> ();
-		}
+      AssertRuleDoesNotApply<MissingSerializableAttributeOnISerializableTypeTest> ();
+      AssertRuleDoesNotApply<ClassWithAttributeOnly> ();
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<ClassWithAttribute> ();
-			AssertRuleSuccess<SerializableInheritFromISerializableClass> ();
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<ClassWithAttribute> ();
+      AssertRuleSuccess<SerializableInheritFromISerializableClass> ();
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<ClassWithoutAttribute> (1);
-			AssertRuleFailure<InheritFromISerializableClass> (1);
-		}
-	}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<ClassWithoutAttribute> (1);
+      AssertRuleFailure<InheritFromISerializableClass> (1);
+    }
+  }
 }

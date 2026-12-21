@@ -36,38 +36,38 @@ using MonoDevelop.Core.Instrumentation;
 
 namespace MonoDevelop.Ide.PerfTests
 {
-	[TestFixture]
-	[BenchmarkCategory]
-	public class TestStartup : UITestBase
-	{
-		// Override the setup so it only sets up the environment for running
-		// because we want to time the start up
-		public override void SetUp ()
-		{
-			InstrumentationService.Enabled = true;
-			PreStart ();
-		}
+  [TestFixture]
+  [BenchmarkCategory]
+  public class TestStartup : UITestBase
+  {
+    // Override the setup so it only sets up the environment for running
+    // because we want to time the start up
+    public override void SetUp ()
+    {
+      InstrumentationService.Enabled = true;
+      PreStart ();
+    }
 
-		[Test]
-		[Benchmark(Tolerance = 0.10)]
-		public void TestStartupTime ()
-		{
-			OpenApplicationAndWait ();
+    [Test]
+    [Benchmark(Tolerance = 0.10)]
+    public void TestStartupTime ()
+    {
+      OpenApplicationAndWait ();
 
-			var t = Session.GetCounterMetadataValue<long> ("Ide.Startup", "CorrectedStartupTime");
-			Benchmark.SetTime (t);
-		}
+      var t = Session.GetCounterMetadataValue<long> ("Ide.Startup", "CorrectedStartupTime");
+      Benchmark.SetTime (t);
+    }
 
-		[Test]
-		[Benchmark(Tolerance = 0.10)]
-		public void TestTimeToCode ()
-		{
-			OpenApplicationAndWait ();
+    [Test]
+    [Benchmark(Tolerance = 0.10)]
+    public void TestTimeToCode ()
+    {
+      OpenApplicationAndWait ();
 
-			OpenExampleSolutionAndWait (out _);
+      OpenExampleSolutionAndWait (out _);
 
-			var t = Session.GetCounterMetadataValue<long>("Ide.TimeToCode", "CorrectedDuration");
-			Benchmark.SetTime (t);
-		}
-	}
+      var t = Session.GetCounterMetadataValue<long>("Ide.TimeToCode", "CorrectedDuration");
+      Benchmark.SetTime (t);
+    }
+  }
 }

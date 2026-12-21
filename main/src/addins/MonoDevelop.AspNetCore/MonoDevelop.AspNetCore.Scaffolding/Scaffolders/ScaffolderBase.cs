@@ -35,56 +35,56 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	abstract class ScaffolderBase
-	{
-		const string DbContextTypeName = "System.Data.Entity.DbContext";
-		const string EF7DbContextTypeName = "Microsoft.Data.Entity.DbContext";
-		const string EFCDbContextTypeName = "Microsoft.EntityFrameworkCore.DbContext";
+  abstract class ScaffolderBase
+  {
+    const string DbContextTypeName = "System.Data.Entity.DbContext";
+    const string EF7DbContextTypeName = "Microsoft.Data.Entity.DbContext";
+    const string EFCDbContextTypeName = "Microsoft.EntityFrameworkCore.DbContext";
 
-		public virtual string Name { get; }
-		public virtual string CommandLineName { get; }
+    public virtual string Name { get; }
+    public virtual string CommandLineName { get; }
 
         public List<CommandLineArg> DefaultArgs { get; protected set; } = new List<CommandLineArg>();
 
-		public virtual IEnumerable<ScaffolderField> Fields { get; }
+    public virtual IEnumerable<ScaffolderField> Fields { get; }
 
-		protected ComboField GetDbContextField (ScaffolderArgs args)
-		{
-			return new ComboField ("--dataContext", GettextCatalog.GetString("DbContext class to use:"), GetDbContextClassesAsync(args.Project, args.CancellationToken), isEditable: true, placeholderText: "Select or type DbContext class name");
-		}
+    protected ComboField GetDbContextField (ScaffolderArgs args)
+    {
+      return new ComboField ("--dataContext", GettextCatalog.GetString("DbContext class to use:"), GetDbContextClassesAsync(args.Project, args.CancellationToken), isEditable: true, placeholderText: "Select or type DbContext class name");
+    }
 
-		protected ComboField GetModelField (ScaffolderArgs args)
-		{
-			return new ComboField ("--model", GettextCatalog.GetString("Model class to use:"), GetModelClassesAsync(args.Project, args.CancellationToken), isEditable: true);
-		}
+    protected ComboField GetModelField (ScaffolderArgs args)
+    {
+      return new ComboField ("--model", GettextCatalog.GetString("Model class to use:"), GetModelClassesAsync(args.Project, args.CancellationToken), isEditable: true);
+    }
 
-		async Task<IEnumerable<string>> GetDbContextClassesAsync (DotNetProject project, CancellationToken token)
-		{
-			var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (project, token);
-			if (compilation != null) {
-				var dbContext = compilation.GetTypeByMetadataName (EFCDbContextTypeName)
-							 ?? compilation.GetTypeByMetadataName (DbContextTypeName)
-							 ?? compilation.GetTypeByMetadataName (EF7DbContextTypeName);
+    async Task<IEnumerable<string>> GetDbContextClassesAsync (DotNetProject project, CancellationToken token)
+    {
+      var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (project, token);
+      if (compilation != null) {
+        var dbContext = compilation.GetTypeByMetadataName (EFCDbContextTypeName)
+               ?? compilation.GetTypeByMetadataName (DbContextTypeName)
+               ?? compilation.GetTypeByMetadataName (EF7DbContextTypeName);
 
-				if (dbContext != null) {
-					var result = await SymbolFinder.FindDerivedClassesAsync (dbContext, IdeApp.TypeSystemService.Workspace.CurrentSolution);
+        if (dbContext != null) {
+          var result = await SymbolFinder.FindDerivedClassesAsync (dbContext, IdeApp.TypeSystemService.Workspace.CurrentSolution);
 
-					return result.Where (ModelVisitor.IncludeTypeInAddViewModelClassDropdown).Select (c => c.MetadataName).Distinct().OrderBy (x => x);
-				}
-			}
+          return result.Where (ModelVisitor.IncludeTypeInAddViewModelClassDropdown).Select (c => c.MetadataName).Distinct().OrderBy (x => x);
+        }
+      }
 
-			return Enumerable.Empty<string> ();
-		}
+      return Enumerable.Empty<string> ();
+    }
 
-		async Task<IEnumerable<string>> GetModelClassesAsync (DotNetProject project, CancellationToken token)
-		{
-			var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (project, token);
-			if (compilation != null) {
-				var modelTypes = ModelVisitor.FindModelTypes (compilation.Assembly);
-				var dbContextTypes = await GetDbContextClassesAsync (project, token);
-				return modelTypes.Select (t => t.MetadataName).Except(dbContextTypes).Distinct().OrderBy (x => x);
-			}
-			return Enumerable.Empty<string> ();
-		}
-	}
+    async Task<IEnumerable<string>> GetModelClassesAsync (DotNetProject project, CancellationToken token)
+    {
+      var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (project, token);
+      if (compilation != null) {
+        var modelTypes = ModelVisitor.FindModelTypes (compilation.Assembly);
+        var dbContextTypes = await GetDbContextClassesAsync (project, token);
+        return modelTypes.Select (t => t.MetadataName).Except(dbContextTypes).Distinct().OrderBy (x => x);
+      }
+      return Enumerable.Empty<string> ();
+    }
+  }
 }

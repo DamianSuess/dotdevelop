@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class InlineLocalVariableTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleInline ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+  [TestFixture]
+  public class InlineLocalVariableTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleInline ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -50,12 +50,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine (5 + 6);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddNoParensForSimpleReplacement ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddNoParensForSimpleReplacement ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test (int foo)
 	{
@@ -69,12 +69,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine (foo.ToString ());
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddNoParensForMemberReferenceReplacement ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddNoParensForMemberReferenceReplacement ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	static int Foo;
 	void Test ()
@@ -90,12 +90,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine (TestClass.Foo.ToString ());
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddParens ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddParens ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -111,12 +111,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine ((5 + 6) * 3);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddParensConditionalOperatorCase ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddParensConditionalOperatorCase ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -130,12 +130,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine ((3 == 5) ? 3 == 5 : 2);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddParensAsOperatorCase ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddParensAsOperatorCase ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -149,13 +149,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine ((3 == 5) as bool);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestAddParensIsOperatorCase ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddParensIsOperatorCase ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -169,12 +169,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine ((3 == 5) is bool);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestAddParensCastOperatorCase ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestAddParensCastOperatorCase ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -188,14 +188,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine ((bool)(3 == 5));
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestPointerReferenceExpression ()
-		{
-			Test<InlineLocalVariableAction> (@"unsafe class TestClass
+    [Test]
+    public void TestPointerReferenceExpression ()
+    {
+      Test<InlineLocalVariableAction> (@"unsafe class TestClass
 {
 	public void Test (int* foo)
 	{
@@ -209,13 +209,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine ((foo + 5)->ToString ());
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestUnaryOperatorCase ()
-		{
-			Test<InlineLocalVariableAction> (@"class TestClass
+    [Test]
+    public void TestUnaryOperatorCase ()
+    {
+      Test<InlineLocalVariableAction> (@"class TestClass
 {
 	void Test ()
 	{
@@ -229,8 +229,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		Console.WriteLine (!(3 == 5));
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }

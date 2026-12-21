@@ -31,18 +31,18 @@ using Microsoft.VisualStudio.Text;
 
 namespace MonoDevelop.Debugger
 {
-	/// <summary>
-	/// An interface for resolving the span of a breakpoint.
-	/// </summary>
-	public interface IBreakpointSpanResolver
-	{
-		/// <summary>
-		/// Resolve the span of a breakpoint.
-		/// </summary>
-		/// <param name="buffer">The text buffer.</param>
-		/// <param name="position">The cursor position.</param>
-		/// <param name="cancellationToken">The cancellation token.</param>
-		/// <returns>The span of the breakpoint.</returns>
-		Task<Span> GetBreakpointSpanAsync (ITextBuffer buffer, int position, CancellationToken cancellationToken);
-	}
+  /// <summary>
+  /// An interface for resolving the span of a breakpoint.
+  /// </summary>
+  public interface IBreakpointSpanResolver
+  {
+    /// <summary>
+    /// Resolve the span of a breakpoint.
+    /// </summary>
+    /// <param name="buffer">The text buffer.</param>
+    /// <param name="position">The cursor position.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The span of the breakpoint.</returns>
+    Task<Span> GetBreakpointSpanAsync (ITextBuffer buffer, int position, CancellationToken cancellationToken);
+  }
 }

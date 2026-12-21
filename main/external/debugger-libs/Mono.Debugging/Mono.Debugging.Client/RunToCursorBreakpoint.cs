@@ -25,10 +25,10 @@
 
 namespace Mono.Debugging.Client
 {
-	public sealed class RunToCursorBreakpoint : Breakpoint
-	{
-		public RunToCursorBreakpoint (string fileName, int line, int column) : base (fileName, line, column)
-		{
-		}
-	}
+  public sealed class RunToCursorBreakpoint : Breakpoint
+  {
+    public RunToCursorBreakpoint (string fileName, int line, int column) : base (fileName, line, column)
+    {
+    }
+  }
 }

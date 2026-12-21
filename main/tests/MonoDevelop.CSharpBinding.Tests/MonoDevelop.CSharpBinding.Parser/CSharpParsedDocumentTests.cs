@@ -30,60 +30,60 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Parser
 {
-	[TestFixture]
-	public class CSharpParsedDocumentTests
-	{
-		static int finalized;
+  [TestFixture]
+  public class CSharpParsedDocumentTests
+  {
+    static int finalized;
 
-		[TestFixtureSetUp]
-		public void SetUp ()
-		{
-			finalized = 0;
-		}
+    [TestFixtureSetUp]
+    public void SetUp ()
+    {
+      finalized = 0;
+    }
 
-		[Test]
-		public void DoesNotLeakPreviousDocument ()
-		{
-			const int DocumentCount = 100;
+    [Test]
+    public void DoesNotLeakPreviousDocument ()
+    {
+      const int DocumentCount = 100;
 
-			// Force only the last doc to be alive at this point.
-			var doc = GetParsedDocumentStress (DocumentCount);
+      // Force only the last doc to be alive at this point.
+      var doc = GetParsedDocumentStress (DocumentCount);
 
-			GC.Collect ();
-			GC.WaitForPendingFinalizers ();
+      GC.Collect ();
+      GC.WaitForPendingFinalizers ();
 
-			GC.KeepAlive (doc);
+      GC.KeepAlive (doc);
 
-			// GC can  be lazy, seen this value reach both 98 and 99.
-			Assert.That (finalized, Is.GreaterThanOrEqualTo (98));
-		}
+      // GC can  be lazy, seen this value reach both 98 and 99.
+      Assert.That (finalized, Is.GreaterThanOrEqualTo (98));
+    }
 
-		class LeakTrackingCSharpParsedDocument : CSharpParsedDocument
-		{
-			public LeakTrackingCSharpParsedDocument (ParseOptions options) : base (options, "mock")
-			{
-			}
+    class LeakTrackingCSharpParsedDocument : CSharpParsedDocument
+    {
+      public LeakTrackingCSharpParsedDocument (ParseOptions options) : base (options, "mock")
+      {
+      }
 
-			~LeakTrackingCSharpParsedDocument ()
-			{
-				System.Threading.Interlocked.Increment (ref finalized);
-			}
-		}
+      ~LeakTrackingCSharpParsedDocument ()
+      {
+        System.Threading.Interlocked.Increment (ref finalized);
+      }
+    }
 
-		CSharpParsedDocument GetParsedDocumentStress (int count)
-		{
-			CSharpParsedDocument old = null, doc = null;
+    CSharpParsedDocument GetParsedDocumentStress (int count)
+    {
+      CSharpParsedDocument old = null, doc = null;
 
-			for (int i = 0; i < count; ++i) {
-				old = doc;
+      for (int i = 0; i < count; ++i) {
+        old = doc;
 
-				var options = new ParseOptions {
-					OldParsedDocument = old,
-				};
+        var options = new ParseOptions {
+          OldParsedDocument = old,
+        };
 
-				doc = new LeakTrackingCSharpParsedDocument (options);
-			}
-			return doc;
-		}
-	}
+        doc = new LeakTrackingCSharpParsedDocument (options);
+      }
+      return doc;
+    }
+  }
 }

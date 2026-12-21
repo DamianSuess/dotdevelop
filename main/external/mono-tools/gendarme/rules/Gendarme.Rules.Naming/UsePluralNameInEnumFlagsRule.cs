@@ -2,9 +2,9 @@
 // Gendarme.Rules.Naming.UsePluralNameInEnumFlagsRule class
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2007 Néstor Salceda
+//   (C) 2007 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -36,57 +36,57 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Naming {
 
-	/// <summary>
-	/// This rule ensures that the name of enumerations decorated with FlagsAttribute are
-	/// in plural form.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [Flags]
-	/// public enum MyCustomValue {
-	///	Foo,
-	///	Bar,
-	///	AllValues = Foo | Bar
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [Flags]
-	/// public enum MyCustomValues {
-	///	Foo,
-	///	Bar,
-	///	AllValues = Foo | Bar
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule ensures that the name of enumerations decorated with FlagsAttribute are
+  /// in plural form.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [Flags]
+  /// public enum MyCustomValue {
+  ///  Foo,
+  ///  Bar,
+  ///  AllValues = Foo | Bar
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [Flags]
+  /// public enum MyCustomValues {
+  ///  Foo,
+  ///  Bar,
+  ///  AllValues = Foo | Bar
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This type is a flags enumeration and, by convention, should have a plural name.")]
-	[Solution ("Convert this enumeration type name from singular to plural.")]
-	[FxCopCompatibility ("Microsoft.Naming", "CA1714:FlagsEnumsShouldHavePluralNames")]
-	public class UsePluralNameInEnumFlagsRule : Rule, ITypeRule {
+  [Problem ("This type is a flags enumeration and, by convention, should have a plural name.")]
+  [Solution ("Convert this enumeration type name from singular to plural.")]
+  [FxCopCompatibility ("Microsoft.Naming", "CA1714:FlagsEnumsShouldHavePluralNames")]
+  public class UsePluralNameInEnumFlagsRule : Rule, ITypeRule {
 
-		private static bool IsPlural (string typeName)
-		{
-			return String.Compare (typeName, typeName.Length - 1, "s", 0, 1, true, CultureInfo.CurrentCulture) == 0;
-		}
+    private static bool IsPlural (string typeName)
+    {
+      return String.Compare (typeName, typeName.Length - 1, "s", 0, 1, true, CultureInfo.CurrentCulture) == 0;
+    }
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule applies only to enums with [Flags] attribute
-			if (!type.IsFlags ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule applies only to enums with [Flags] attribute
+      if (!type.IsFlags ())
+        return RuleResult.DoesNotApply;
 
-			// rule applies
+      // rule applies
 
-			if (IsPlural (type.Name))
-				return RuleResult.Success;
+      if (IsPlural (type.Name))
+        return RuleResult.Success;
 
-			// Confidence == Normal because valid names may end with 's'
-			Runner.Report (type, Severity.Low, Confidence.Normal);
-			return RuleResult.Failure;
-		}
-	}
+      // Confidence == Normal because valid names may end with 's'
+      Runner.Report (type, Severity.Low, Confidence.Normal);
+      return RuleResult.Failure;
+    }
+  }
 }

@@ -29,68 +29,68 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	class StatusBarContextHandler
-	{
-		readonly MainStatusBarContextImpl mainContext;
-		readonly List<StatusBarContextImpl> contexts = new List<StatusBarContextImpl> ();
-		StatusBarContextImpl activeContext;
+  class StatusBarContextHandler
+  {
+    readonly MainStatusBarContextImpl mainContext;
+    readonly List<StatusBarContextImpl> contexts = new List<StatusBarContextImpl> ();
+    StatusBarContextImpl activeContext;
 
-		internal StatusBar StatusBar {
-			get;
-			private set;
-		}
+    internal StatusBar StatusBar {
+      get;
+      private set;
+    }
 
-		public StatusBarContextHandler (StatusBar statusBar)
-		{
-			StatusBar = statusBar;
-			mainContext = new MainStatusBarContextImpl (this);
-			activeContext = mainContext;
-			contexts.Add (mainContext);
-		}
+    public StatusBarContextHandler (StatusBar statusBar)
+    {
+      StatusBar = statusBar;
+      mainContext = new MainStatusBarContextImpl (this);
+      activeContext = mainContext;
+      contexts.Add (mainContext);
+    }
 
-		internal StatusBar MainContext {
-			get { return mainContext; }
-		}
+    internal StatusBar MainContext {
+      get { return mainContext; }
+    }
 
-		public StatusBarContext CreateContext ()
-		{
-			var ctx = new StatusBarContextImpl (this);
-			contexts.Add (ctx);
-			return ctx;
-		}
+    public StatusBarContext CreateContext ()
+    {
+      var ctx = new StatusBarContextImpl (this);
+      contexts.Add (ctx);
+      return ctx;
+    }
 
-		public bool IsCurrentContext (StatusBarContextImpl ctx)
-		{
-			return ctx == activeContext;
-		}
+    public bool IsCurrentContext (StatusBarContextImpl ctx)
+    {
+      return ctx == activeContext;
+    }
 
-		public void Remove (StatusBarContextImpl ctx)
-		{
-			if (ctx == mainContext)
-				return;
+    public void Remove (StatusBarContextImpl ctx)
+    {
+      if (ctx == mainContext)
+        return;
 
-			StatusBarContextImpl oldActive = activeContext;
-			contexts.Remove (ctx);
-			UpdateActiveContext ();
-			if (oldActive != activeContext) {
-				// Removed the active context. Update the status bar.
-				activeContext.Update ();
-			}
-		}
+      StatusBarContextImpl oldActive = activeContext;
+      contexts.Remove (ctx);
+      UpdateActiveContext ();
+      if (oldActive != activeContext) {
+        // Removed the active context. Update the status bar.
+        activeContext.Update ();
+      }
+    }
 
-		public void UpdateActiveContext ()
-		{
-			for (int n = contexts.Count - 1; n >= 0; n--) {
-				StatusBarContextImpl ctx = contexts [n];
-				if (ctx.StatusChanged) {
-					if (ctx != activeContext) {
-						activeContext = ctx;
-						activeContext.Update ();
-					}
-					return;
-				}
-			}
-			throw new InvalidOperationException (); // There must be at least the main context
-		}
-	}
+    public void UpdateActiveContext ()
+    {
+      for (int n = contexts.Count - 1; n >= 0; n--) {
+        StatusBarContextImpl ctx = contexts [n];
+        if (ctx.StatusChanged) {
+          if (ctx != activeContext) {
+            activeContext = ctx;
+            activeContext.Update ();
+          }
+          return;
+        }
+      }
+      throw new InvalidOperationException (); // There must be at least the main context
+    }
+  }
 }

@@ -30,13 +30,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class FunctionNeverReturnsIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestEnd ()
-		{
-			var input = @"
+  [TestFixture]
+  public class FunctionNeverReturnsIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestEnd ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod () 
@@ -44,13 +44,13 @@ class TestClass
 		int i = 1;
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestReturn ()
-		{
-			var input = @"
+    [Test]
+    public void TestReturn ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -58,13 +58,13 @@ class TestClass
 		return;
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestThrow ()
-		{
-			var input = @"
+    [Test]
+    public void TestThrow ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -72,13 +72,13 @@ class TestClass
 		throw new System.NotImplementedException();	
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestNeverReturns ()
-		{
-			var input = @"
+    [Test]
+    public void TestNeverReturns ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -86,13 +86,13 @@ class TestClass
 		while (true) ;
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestIfWithoutElse ()
-		{
-			var input = @"
+    [Test]
+    public void TestIfWithoutElse ()
+    {
+      var input = @"
 class TestClass
 {
 	string TestMethod (int x)
@@ -101,13 +101,13 @@ class TestClass
 		return ""_"" + TestMethod(x - 1);
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestRecursive ()
-		{
-			var input = @"
+    [Test]
+    public void TestRecursive ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -115,13 +115,13 @@ class TestClass
 		TestMethod ();
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestNonRecursive ()
-		{
-			var input = @"
+    [Test]
+    public void TestNonRecursive ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -132,13 +132,13 @@ class TestClass
 	{
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestVirtualNonRecursive ()
-		{
-			var input = @"
+    [Test]
+    public void TestVirtualNonRecursive ()
+    {
+      var input = @"
 class Base
 {
 	public Base parent;
@@ -146,13 +146,13 @@ class Base
 		get { return parent.Result; }
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestNonRecursiveProperty ()
-		{
-			var input = @"
+    [Test]
+    public void TestNonRecursiveProperty ()
+    {
+      var input = @"
 class TestClass
 {
 	int foo;
@@ -166,14 +166,14 @@ class TestClass
 		}
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
 
-		[Test]
-		public void TestGetterNeverReturns ()
-		{
-			var input = @"
+    [Test]
+    public void TestGetterNeverReturns ()
+    {
+      var input = @"
 class TestClass
 {
 	int TestProperty
@@ -183,13 +183,13 @@ class TestClass
 		}
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestRecursiveGetter ()
-		{
-			var input = @"
+    [Test]
+    public void TestRecursiveGetter ()
+    {
+      var input = @"
 class TestClass
 {
 	int TestProperty
@@ -199,13 +199,13 @@ class TestClass
 		}
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestRecursiveSetter ()
-		{
-			var input = @"
+    [Test]
+    public void TestRecursiveSetter ()
+    {
+      var input = @"
 class TestClass
 {
 	int TestProperty
@@ -215,13 +215,13 @@ class TestClass
 		}
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestAutoProperty ()
-		{
-			var input = @"
+    [Test]
+    public void TestAutoProperty ()
+    {
+      var input = @"
 class TestClass
 {
 	int TestProperty
@@ -230,13 +230,13 @@ class TestClass
 		set;
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestMethodGroupNeverReturns ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethodGroupNeverReturns ()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod()
@@ -248,13 +248,13 @@ class TestClass
 		return TestMethod();
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestIncrementProperty()
-		{
-			var input = @"
+    [Test]
+    public void TestIncrementProperty()
+    {
+      var input = @"
 class TestClass
 {
 	int TestProperty
@@ -263,13 +263,13 @@ class TestClass
 		set { TestProperty++; }
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 2);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestLambdaNeverReturns ()
-		{
-			var input = @"
+    [Test]
+    public void TestLambdaNeverReturns ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod()
@@ -277,13 +277,13 @@ class TestClass
 		System.Action action = () => { while (true) ; };
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestDelegateNeverReturns ()
-		{
-			var input = @"
+    [Test]
+    public void TestDelegateNeverReturns ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod()
@@ -292,12 +292,12 @@ class TestClass
 	}
 }";
 
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
-		[Test]
-		public void YieldBreak ()
-		{
-			var input = @"
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
+    [Test]
+    public void YieldBreak ()
+    {
+      var input = @"
 class TestClass
 {
 	System.Collections.Generic.IEnumerable<string> TestMethod ()
@@ -305,13 +305,13 @@ class TestClass
 		yield break;
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 0);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable ()
+    {
+      var input = @"
 class TestClass
 {
 	// ReSharper disable once FunctionNeverReturns
@@ -320,14 +320,14 @@ class TestClass
 		while (true) ;
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestBug254 ()
-		{
-			//https://github.com/icsharpcode/NRefactory/issues/254
-			var input = @"
+    [Test]
+    public void TestBug254 ()
+    {
+      //https://github.com/icsharpcode/NRefactory/issues/254
+      var input = @"
 class TestClass
 {
 	int state = 0;
@@ -345,14 +345,14 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestSwitch ()
-		{
-			//https://github.com/icsharpcode/NRefactory/issues/254
-			var input = @"
+    [Test]
+    public void TestSwitch ()
+    {
+      //https://github.com/icsharpcode/NRefactory/issues/254
+      var input = @"
 class TestClass
 {
 	int foo;
@@ -363,14 +363,14 @@ class TestClass
 		}
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestSwitchWithDefault ()
-		{
-			//https://github.com/icsharpcode/NRefactory/issues/254
-			var input = @"
+    [Test]
+    public void TestSwitchWithDefault ()
+    {
+      //https://github.com/icsharpcode/NRefactory/issues/254
+      var input = @"
 class TestClass
 {
 	int foo;
@@ -382,14 +382,14 @@ class TestClass
 		}
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestSwitchValue ()
-		{
-			//https://github.com/icsharpcode/NRefactory/issues/254
-			var input = @"
+    [Test]
+    public void TestSwitchValue ()
+    {
+      //https://github.com/icsharpcode/NRefactory/issues/254
+      var input = @"
 class TestClass
 {
 	int foo;
@@ -401,14 +401,14 @@ class TestClass
 		return 1;
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestLinqFrom ()
-		{
-			//https://github.com/icsharpcode/NRefactory/issues/254
-			var input = @"
+    [Test]
+    public void TestLinqFrom ()
+    {
+      //https://github.com/icsharpcode/NRefactory/issues/254
+      var input = @"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -418,14 +418,14 @@ class TestClass
 		return from y in TestMethod() select y;
 	}
 }";
-			Test<FunctionNeverReturnsIssue> (input, 1);
-		}
+      Test<FunctionNeverReturnsIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestWrongLinqContexts ()
-		{
-			//https://github.com/icsharpcode/NRefactory/issues/254
-			var input = @"
+    [Test]
+    public void TestWrongLinqContexts ()
+    {
+      //https://github.com/icsharpcode/NRefactory/issues/254
+      var input = @"
 using System.Linq;
 using System.Collections.Generic;
 class TestClass
@@ -437,14 +437,14 @@ class TestClass
 		       select y;
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestForeach ()
-		{
-			//https://bugzilla.xamarin.com/show_bug.cgi?id=14732
-			var input = @"
+    [Test]
+    public void TestForeach ()
+    {
+      //https://bugzilla.xamarin.com/show_bug.cgi?id=14732
+      var input = @"
 using System.Linq;
 class TestClass
 {
@@ -454,13 +454,13 @@ class TestClass
 			TestMethod();
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestNoExecutionFor ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoExecutionFor ()
+    {
+      var input = @"
 using System.Linq;
 class TestClass
 {
@@ -470,14 +470,14 @@ class TestClass
 			TestMethod ();
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestNullCoalescing ()
-		{
-			//https://bugzilla.xamarin.com/show_bug.cgi?id=14732
-			var input = @"
+    [Test]
+    public void TestNullCoalescing ()
+    {
+      //https://bugzilla.xamarin.com/show_bug.cgi?id=14732
+      var input = @"
 using System.Linq;
 class TestClass
 {
@@ -488,13 +488,13 @@ class TestClass
 		return value ?? parent.TestMethod();
 	}
 }";
-			TestWrongContext<FunctionNeverReturnsIssue> (input);
-		}
+      TestWrongContext<FunctionNeverReturnsIssue> (input);
+    }
 
-		[Test]
-		public void TestPropertyGetterInSetter ()
-		{
-			TestWrongContext<FunctionNeverReturnsIssue> (@"using System;
+    [Test]
+    public void TestPropertyGetterInSetter ()
+    {
+      TestWrongContext<FunctionNeverReturnsIssue> (@"using System;
 class TestClass
 {
 	int a;
@@ -503,12 +503,12 @@ class TestClass
 		set { a = Foo; }
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRecursiveFunctionBug ()
-		{
-			TestWrongContext<FunctionNeverReturnsIssue> (@"using System;
+    [Test]
+    public void TestRecursiveFunctionBug ()
+    {
+      TestWrongContext<FunctionNeverReturnsIssue> (@"using System;
 class TestClass
 {
 	bool Foo (int i)
@@ -516,15 +516,15 @@ class TestClass
 		return i < 0 || Foo (i - 1);
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 17769 - Incorrect "method never returns" warning
-		/// </summary>
-		[Test]
-		public void TestBug17769 ()
-		{
-			TestWrongContext<FunctionNeverReturnsIssue> (@"
+    /// <summary>
+    /// Bug 17769 - Incorrect "method never returns" warning
+    /// </summary>
+    [Test]
+    public void TestBug17769 ()
+    {
+      TestWrongContext<FunctionNeverReturnsIssue> (@"
 using System.Linq;
 class A
 {
@@ -536,6 +536,6 @@ class A
     }
 }
 ");
-		}
-	}
+    }
+  }
 }

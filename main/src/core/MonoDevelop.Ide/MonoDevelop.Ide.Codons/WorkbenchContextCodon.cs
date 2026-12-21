@@ -36,24 +36,24 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="A workbench context.")]
-	internal class WorkbenchContextCodon : ExtensionNode
-	{
-		ContextPadCodon[] pads;
-		
-		public ContextPadCodon[] Pads {
-			get {
-				if (pads == null) {
-					var bs = new List<ContextPadCodon> ();
-					foreach (ExtensionNode ob in ChildNodes) {
-						ContextPadCodon spad = ob as ContextPadCodon;
-						if (spad != null)
-							bs.Add (spad);
-					}
-					pads = bs.ToArray ();
-				}
-				return pads;
-			}
-		}
-	}
+  [ExtensionNode (Description="A workbench context.")]
+  internal class WorkbenchContextCodon : ExtensionNode
+  {
+    ContextPadCodon[] pads;
+    
+    public ContextPadCodon[] Pads {
+      get {
+        if (pads == null) {
+          var bs = new List<ContextPadCodon> ();
+          foreach (ExtensionNode ob in ChildNodes) {
+            ContextPadCodon spad = ob as ContextPadCodon;
+            if (spad != null)
+              bs.Add (spad);
+          }
+          pads = bs.ToArray ();
+        }
+        return pads;
+      }
+    }
+  }
 }

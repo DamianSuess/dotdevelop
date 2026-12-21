@@ -31,93 +31,93 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class MenuBackend: NSMenu, IMenuBackend
-	{
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			AutoEnablesItems = false;
-		}
+  public class MenuBackend: NSMenu, IMenuBackend
+  {
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      AutoEnablesItems = false;
+    }
 
-		public void InsertItem (int index, IMenuItemBackend menuItem)
-		{
-			base.InsertItem (((MenuItemBackend)menuItem).Item, index);
-		}
+    public void InsertItem (int index, IMenuItemBackend menuItem)
+    {
+      base.InsertItem (((MenuItemBackend)menuItem).Item, index);
+    }
 
-		public void RemoveItem (IMenuItemBackend menuItem)
-		{
-			RemoveItem (((MenuItemBackend)menuItem).Item);
-		}
-		
-		public void SetMainMenuMode ()
-		{
-			for (int n=0; n<Count; n++) {
-				var it = ItemAt (n);
-				if (it.Menu != null)
-					it.Submenu.Title = it.Title;
-			}
-		}
+    public void RemoveItem (IMenuItemBackend menuItem)
+    {
+      RemoveItem (((MenuItemBackend)menuItem).Item);
+    }
+    
+    public void SetMainMenuMode ()
+    {
+      for (int n=0; n<Count; n++) {
+        var it = ItemAt (n);
+        if (it.Menu != null)
+          it.Submenu.Title = it.Title;
+      }
+    }
 
-		public void EnableEvent (object eventId)
-		{
-		}
+    public void EnableEvent (object eventId)
+    {
+    }
 
-		public void DisableEvent (object eventId)
-		{
-		}
-		
-		public void Popup ()
-		{
-			var evt = NSApplication.SharedApplication.CurrentEvent;
-			if (evt != null)
-				NSMenu.PopUpContextMenu (this, evt, evt.Window.ContentView);
-			else if (MainWindow?.ContentView != null)
-				Popup (MainWindow.ContentView, MainWindow.MouseLocationOutsideOfEventStream);
+    public void DisableEvent (object eventId)
+    {
+    }
+    
+    public void Popup ()
+    {
+      var evt = NSApplication.SharedApplication.CurrentEvent;
+      if (evt != null)
+        NSMenu.PopUpContextMenu (this, evt, evt.Window.ContentView);
+      else if (MainWindow?.ContentView != null)
+        Popup (MainWindow.ContentView, MainWindow.MouseLocationOutsideOfEventStream);
 
-		}
-		
-		public void Popup (IWidgetBackend widget, double x, double y)
-		{
-			var refView = (widget as EmbedNativeWidgetBackend)?.EmbeddedView;
+    }
+    
+    public void Popup (IWidgetBackend widget, double x, double y)
+    {
+      var refView = (widget as EmbedNativeWidgetBackend)?.EmbeddedView;
 
-			if (refView == null)
-				refView = (widget as ViewBackend)?.Widget;
+      if (refView == null)
+        refView = (widget as ViewBackend)?.Widget;
 
-			if (refView == null) {
-				try {
-					refView = GtkQuartz.GetView (widget.NativeWidget);
-					// GtkNSView is not necessarily exclusive, translate coords to the ContentView of the window
-					refView = refView.Window.ContentView;
-					var location = widget.ConvertToWindowCoordinates (new Point (x, y)).ToCGPoint ();
-					location = refView.ConvertPointToView (location, null);
-					if (refView.IsFlipped)
-						location.Y = refView.Frame.Height - location.Y;
-					Popup (refView, location);
-				} catch (Exception ex) {
-					throw new ArgumentException ("Widget belongs to an unsupported Toolkit", nameof (widget), ex);
-				}
-			} else
-				Popup (refView, new CGPoint (x, y));
-		}
+      if (refView == null) {
+        try {
+          refView = GtkQuartz.GetView (widget.NativeWidget);
+          // GtkNSView is not necessarily exclusive, translate coords to the ContentView of the window
+          refView = refView.Window.ContentView;
+          var location = widget.ConvertToWindowCoordinates (new Point (x, y)).ToCGPoint ();
+          location = refView.ConvertPointToView (location, null);
+          if (refView.IsFlipped)
+            location.Y = refView.Frame.Height - location.Y;
+          Popup (refView, location);
+        } catch (Exception ex) {
+          throw new ArgumentException ("Widget belongs to an unsupported Toolkit", nameof (widget), ex);
+        }
+      } else
+        Popup (refView, new CGPoint (x, y));
+    }
 
-		void Popup (NSView view, CGPoint point)
-		{
-			this.PopUpMenu (null, point, view);
-		}
+    void Popup (NSView view, CGPoint point)
+    {
+      this.PopUpMenu (null, point, view);
+    }
 
-		NSWindow MainWindow {
-			get {
-				return NSApplication.SharedApplication.MainWindow;
-			}
-		}
+    NSWindow MainWindow {
+      get {
+        return NSApplication.SharedApplication.MainWindow;
+      }
+    }
 
-		object IMenuBackend.Font {
-			get {
-				return FontData.FromFont (Font);
-			}
-			set {
-				Font = ((FontData)value).Font;
-			}
-		}
-	}
+    object IMenuBackend.Font {
+      get {
+        return FontData.FromFont (Font);
+      }
+      set {
+        Font = ((FontData)value).Font;
+      }
+    }
+  }
 }
 

@@ -32,51 +32,51 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.SourceEditor
 {
-	class ErrorMarker : UnderlineTextSegmentMarker, IErrorMarker
-	{
-		readonly static Cairo.Color defaultColor = new Cairo.Color(0, 0, 0);
+  class ErrorMarker : UnderlineTextSegmentMarker, IErrorMarker
+  {
+    readonly static Cairo.Color defaultColor = new Cairo.Color(0, 0, 0);
 
-		readonly Error info;
+    readonly Error info;
 
-		public ErrorMarker (Error info, int offset, int length) : base (defaultColor, new TextSegment (offset, length), TextSegmentMarkerEffect.WavedLine)
-		{
-			this.info = info;
-		}
+    public ErrorMarker (Error info, int offset, int length) : base (defaultColor, new TextSegment (offset, length), TextSegmentMarkerEffect.WavedLine)
+    {
+      this.info = info;
+    }
 
-		public override void Draw (Mono.TextEditor.MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
-		{
-			Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, info.ErrorType == ErrorType.Warning ? EditorThemeColors.UnderlineWarning : EditorThemeColors.UnderlineError);
-			base.Draw (editor, cr, metrics, startOffset, endOffset);
-		}
+    public override void Draw (Mono.TextEditor.MonoTextEditor editor, Cairo.Context cr, LineMetrics metrics, int startOffset, int endOffset)
+    {
+      Color = SyntaxHighlightingService.GetColor (editor.EditorTheme, info.ErrorType == ErrorType.Warning ? EditorThemeColors.UnderlineWarning : EditorThemeColors.UnderlineError);
+      base.Draw (editor, cr, metrics, startOffset, endOffset);
+    }
 
-		event EventHandler<TextMarkerMouseEventArgs> ITextSegmentMarker.MousePressed {
-			add {
-				throw new NotImplementedException ();
-			}
-			remove {
-				throw new NotImplementedException ();
-			}
-		}
+    event EventHandler<TextMarkerMouseEventArgs> ITextSegmentMarker.MousePressed {
+      add {
+        throw new NotImplementedException ();
+      }
+      remove {
+        throw new NotImplementedException ();
+      }
+    }
 
-		event EventHandler<TextMarkerMouseEventArgs> ITextSegmentMarker.MouseHover {
-			add {
-				throw new NotImplementedException ();
-			}
-			remove {
-				throw new NotImplementedException ();
-			}
-		}
+    event EventHandler<TextMarkerMouseEventArgs> ITextSegmentMarker.MouseHover {
+      add {
+        throw new NotImplementedException ();
+      }
+      remove {
+        throw new NotImplementedException ();
+      }
+    }
 
-		object ITextSegmentMarker.Tag {
-			get;
-			set;
-		}
+    object ITextSegmentMarker.Tag {
+      get;
+      set;
+    }
 
-		public Error Error {
-			get {
-				return info;
-			}
-		}
-	}
+    public Error Error {
+      get {
+        return info;
+      }
+    }
+  }
 }
 

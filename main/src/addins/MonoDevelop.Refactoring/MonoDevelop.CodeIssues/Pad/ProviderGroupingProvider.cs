@@ -26,20 +26,20 @@
 
 namespace MonoDevelop.CodeIssues
 {
-	[GroupingDescription("CodeIssue")]
-	public class ProviderGroupingProvider: AbstractGroupingProvider<string>
-	{
-		#region implemented abstract members of AbstractGroupingProvider
-		protected override string GetGroupingKey (IssueSummary issue)
-		{
-			return issue.ProviderTitle;
-		}
+  [GroupingDescription("CodeIssue")]
+  public class ProviderGroupingProvider: AbstractGroupingProvider<string>
+  {
+    #region implemented abstract members of AbstractGroupingProvider
+    protected override string GetGroupingKey (IssueSummary issue)
+    {
+      return issue.ProviderTitle;
+    }
 
-		protected override string GetGroupName (IssueSummary issue)
-		{
-			return issue.ProviderTitle;
-		}
-		#endregion	
-	}
+    protected override string GetGroupName (IssueSummary issue)
+    {
+      return issue.ProviderTitle;
+    }
+    #endregion  
+  }
 }
 

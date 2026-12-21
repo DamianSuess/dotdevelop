@@ -31,27 +31,27 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	class PackageLoadContextTests
-	{
-		/// <summary>
-		/// Manage NuGet Packages has problems with packages that have no version in the Updates tab
-		/// so the PackageCollection has been modified to ignore these packages.
-		/// </summary>
-		[Test]
-		public async Task GetInstalledPackages_PackageHasNoVersion_PackageIsNotIncluded ()
-		{
-			var project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
-			var nugetProject = new FakeNuGetProject (project);
-			nugetProject.AddPackageReference ("One", "1.2");
-			nugetProject.AddPackageReference ("Two", version: null);
-			var projects = new [] { nugetProject };
-			var context = new PackageLoadContext (null, false, projects);
+  [TestFixture]
+  class PackageLoadContextTests
+  {
+    /// <summary>
+    /// Manage NuGet Packages has problems with packages that have no version in the Updates tab
+    /// so the PackageCollection has been modified to ignore these packages.
+    /// </summary>
+    [Test]
+    public async Task GetInstalledPackages_PackageHasNoVersion_PackageIsNotIncluded ()
+    {
+      var project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
+      var nugetProject = new FakeNuGetProject (project);
+      nugetProject.AddPackageReference ("One", "1.2");
+      nugetProject.AddPackageReference ("Two", version: null);
+      var projects = new [] { nugetProject };
+      var context = new PackageLoadContext (null, false, projects);
 
-			var packages = await context.GetInstalledPackagesAsync ();
+      var packages = await context.GetInstalledPackagesAsync ();
 
-			Assert.IsTrue (packages.ContainsId ("One"));
-			Assert.IsFalse (packages.ContainsId ("Two"));
-		}
-	}
+      Assert.IsTrue (packages.ContainsId ("One"));
+      Assert.IsFalse (packages.ContainsId ("Two"));
+    }
+  }
 }

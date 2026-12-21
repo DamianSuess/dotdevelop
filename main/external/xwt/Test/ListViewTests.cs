@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class ListViewTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new ListView ();
-		}
-	}
+  public class ListViewTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new ListView ();
+    }
+  }
 }
 

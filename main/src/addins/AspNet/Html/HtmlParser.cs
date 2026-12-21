@@ -39,37 +39,37 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNet.Html
 {
-	public class HtmlParser : TypeSystemParser
-	{
-		public override System.Threading.Tasks.Task<ParsedDocument> Parse (ParseOptions parseOptions, System.Threading.CancellationToken cancellationToken)
-		{
-			var doc = new MonoDevelop.Xml.Editor.XmlParsedDocument (parseOptions.FileName);
-			doc.Flags = ParsedDocumentFlags.NonSerializable;
-			
-			try {
-				var xmlParser = new XmlParser (
-					new XmlRootState (new HtmlTagState (), new HtmlClosingTagState (true)),
-					true);
-				
-				xmlParser.Parse (parseOptions.Content.CreateReader ());
-				doc.XDocument = xmlParser.Nodes.GetRoot ();
-				doc.AddRange (xmlParser.Errors);
-				if (doc.XDocument != null)
-					doc.AddRange (Validate (doc.XDocument));
-			}
-			catch (Exception ex) {
-				MonoDevelop.Core.LoggingService.LogError ("Unhandled error parsing HTML document", ex);
-			}
-			return System.Threading.Tasks.Task.FromResult((ParsedDocument)doc);
-		}
-		
-		IEnumerable<Error> Validate (XDocument doc)
-		{
-			foreach (XNode node in doc.Nodes) {
-				if (node is XElement && !Object.ReferenceEquals (node, doc.RootElement)) {
-					yield return new Error (ErrorType.Warning, GettextCatalog.GetString ("More than one root element"), node.Region);
-				}
-			}
-		}
-	}
+  public class HtmlParser : TypeSystemParser
+  {
+    public override System.Threading.Tasks.Task<ParsedDocument> Parse (ParseOptions parseOptions, System.Threading.CancellationToken cancellationToken)
+    {
+      var doc = new MonoDevelop.Xml.Editor.XmlParsedDocument (parseOptions.FileName);
+      doc.Flags = ParsedDocumentFlags.NonSerializable;
+      
+      try {
+        var xmlParser = new XmlParser (
+          new XmlRootState (new HtmlTagState (), new HtmlClosingTagState (true)),
+          true);
+        
+        xmlParser.Parse (parseOptions.Content.CreateReader ());
+        doc.XDocument = xmlParser.Nodes.GetRoot ();
+        doc.AddRange (xmlParser.Errors);
+        if (doc.XDocument != null)
+          doc.AddRange (Validate (doc.XDocument));
+      }
+      catch (Exception ex) {
+        MonoDevelop.Core.LoggingService.LogError ("Unhandled error parsing HTML document", ex);
+      }
+      return System.Threading.Tasks.Task.FromResult((ParsedDocument)doc);
+    }
+    
+    IEnumerable<Error> Validate (XDocument doc)
+    {
+      foreach (XNode node in doc.Nodes) {
+        if (node is XElement && !Object.ReferenceEquals (node, doc.RootElement)) {
+          yield return new Error (ErrorType.Warning, GettextCatalog.GetString ("More than one root element"), node.Region);
+        }
+      }
+    }
+  }
 }

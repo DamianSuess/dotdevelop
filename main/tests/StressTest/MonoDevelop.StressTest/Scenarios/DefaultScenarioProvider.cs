@@ -30,26 +30,26 @@ using System.Diagnostics;
 
 namespace MonoDevelop.StressTest
 {
-	public class DefaultScenarioProvider : ITestScenarioProvider
-	{
-		public ITestScenario GetTestScenario ()
-		{
+  public class DefaultScenarioProvider : ITestScenarioProvider
+  {
+    public ITestScenario GetTestScenario ()
+    {
             string testProjectPath = Path.Combine(Path.GetDirectoryName(typeof(DefaultScenarioProvider).Assembly.Location), "TestProject");
             var monoAddinsPath = Path.Combine(testProjectPath, "mono-addins", "Mono.Addins");
 
-			var scenario = new DefaultScenario (
+      var scenario = new DefaultScenario (
                 Path.Combine (testProjectPath, "TestProject.sln"),
-				new [] {
-					Path.Combine (monoAddinsPath, "Mono.Addins/Addin.cs"),
-					Path.Combine (monoAddinsPath, "Mono.Addins.Localization/StringResourceLocalizer.cs"),
-					Path.Combine (monoAddinsPath, "Mono.Addins.Description/AddinDescription.cs"),
-					"Program.cs"
-				}
-			);
+        new [] {
+          Path.Combine (monoAddinsPath, "Mono.Addins/Addin.cs"),
+          Path.Combine (monoAddinsPath, "Mono.Addins.Localization/StringResourceLocalizer.cs"),
+          Path.Combine (monoAddinsPath, "Mono.Addins.Description/AddinDescription.cs"),
+          "Program.cs"
+        }
+      );
 
-			scenario.TextToEnter = new [] { "using S", "yst", "em;" };
+      scenario.TextToEnter = new [] { "using S", "yst", "em;" };
 
-			return scenario;
-		}
-	}
+      return scenario;
+    }
+  }
 }

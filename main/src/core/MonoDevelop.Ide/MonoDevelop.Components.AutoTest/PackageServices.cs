@@ -26,10 +26,10 @@
 using System;
 namespace MonoDevelop.Components.AutoTest
 {
-	public class PackageServices
-	{
-		public PackageServices ()
-		{
-		}
-	}
+  public class PackageServices
+  {
+    public PackageServices ()
+    {
+    }
+  }
 }

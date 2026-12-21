@@ -29,48 +29,48 @@ using System;
 
 namespace Mono.TextEditor
 {
-	static class ScrollActions
-	{
-		public static void Up (TextEditorData data)
-		{
-			var newValue = System.Math.Max (data.VAdjustment.Lower, data.VAdjustment.Value - data.VAdjustment.StepIncrement); 
-			if (data.Parent != null)
-				data.Parent.SmoothScrollTo (newValue);
-		}
-		
-		public static void Down (TextEditorData data)
-		{
-			var newValue = System.Math.Min (data.VAdjustment.Upper - data.VAdjustment.PageSize, data.VAdjustment.Value + data.VAdjustment.StepIncrement); 
-			if (data.Parent != null)
-				data.Parent.SmoothScrollTo (newValue);
-		}
-		
-		public static void PageUp (TextEditorData data)
-		{
-			var newValue = System.Math.Max (data.VAdjustment.Lower, data.VAdjustment.Value - data.VAdjustment.PageSize); 
-			if (data.Parent != null)
-				data.Parent.SmoothScrollTo (newValue);
-		}
-		
-		public static void PageDown (TextEditorData data)
-		{
-			var newValue = System.Math.Min (data.VAdjustment.Upper - data.VAdjustment.PageSize, data.VAdjustment.Value + data.VAdjustment.PageSize); 
-			if (data.Parent != null)
-				data.Parent.SmoothScrollTo (newValue);
-		}
+  static class ScrollActions
+  {
+    public static void Up (TextEditorData data)
+    {
+      var newValue = System.Math.Max (data.VAdjustment.Lower, data.VAdjustment.Value - data.VAdjustment.StepIncrement); 
+      if (data.Parent != null)
+        data.Parent.SmoothScrollTo (newValue);
+    }
+    
+    public static void Down (TextEditorData data)
+    {
+      var newValue = System.Math.Min (data.VAdjustment.Upper - data.VAdjustment.PageSize, data.VAdjustment.Value + data.VAdjustment.StepIncrement); 
+      if (data.Parent != null)
+        data.Parent.SmoothScrollTo (newValue);
+    }
+    
+    public static void PageUp (TextEditorData data)
+    {
+      var newValue = System.Math.Max (data.VAdjustment.Lower, data.VAdjustment.Value - data.VAdjustment.PageSize); 
+      if (data.Parent != null)
+        data.Parent.SmoothScrollTo (newValue);
+    }
+    
+    public static void PageDown (TextEditorData data)
+    {
+      var newValue = System.Math.Min (data.VAdjustment.Upper - data.VAdjustment.PageSize, data.VAdjustment.Value + data.VAdjustment.PageSize); 
+      if (data.Parent != null)
+        data.Parent.SmoothScrollTo (newValue);
+    }
 
-		public static void Top (TextEditorData data)
-		{
-			if (data.Parent != null)
-				data.Parent.SmoothScrollTo (data.VAdjustment.Lower);
-		}
+    public static void Top (TextEditorData data)
+    {
+      if (data.Parent != null)
+        data.Parent.SmoothScrollTo (data.VAdjustment.Lower);
+    }
 
-		public static void Bottom (TextEditorData data)
-		{
-			var newValue = System.Math.Max (data.VAdjustment.Lower, data.VAdjustment.Upper - data.VAdjustment.PageSize);
-			if (data.Parent != null)
-				data.Parent.SmoothScrollTo (newValue);
-		}
-	}
-	
+    public static void Bottom (TextEditorData data)
+    {
+      var newValue = System.Math.Max (data.VAdjustment.Lower, data.VAdjustment.Upper - data.VAdjustment.PageSize);
+      if (data.Parent != null)
+        data.Parent.SmoothScrollTo (newValue);
+    }
+  }
+  
 }

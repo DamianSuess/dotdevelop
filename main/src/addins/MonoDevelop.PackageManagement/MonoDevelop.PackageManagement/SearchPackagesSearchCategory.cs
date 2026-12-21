@@ -37,67 +37,67 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class SearchPackagesSearchCategory : SearchCategory
-	{
-		public SearchPackagesSearchCategory ()
-			: base (GettextCatalog.GetString("Search"))
-		{
-			this.sortOrder = SearchPackagesOrder;
-		}
-		public override Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern pattern, CancellationToken token)
-		{
-			if (IsProjectSelected ()) {
-				searchResultCallback.ReportResult (new SearchPackageSearchResult (pattern));
-			}
-			return Task.CompletedTask;
-		}
+  internal class SearchPackagesSearchCategory : SearchCategory
+  {
+    public SearchPackagesSearchCategory ()
+      : base (GettextCatalog.GetString("Search"))
+    {
+      this.sortOrder = SearchPackagesOrder;
+    }
+    public override Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern pattern, CancellationToken token)
+    {
+      if (IsProjectSelected ()) {
+        searchResultCallback.ReportResult (new SearchPackageSearchResult (pattern));
+      }
+      return Task.CompletedTask;
+    }
 
-		class SearchPackageSearchResult : SearchResult
-		{
-			SearchPopupSearchPattern pattern;
+    class SearchPackageSearchResult : SearchResult
+    {
+      SearchPopupSearchPattern pattern;
 
-			public override bool CanActivate {
-				get {
-					return IsProjectSelected ();
-				}
-			}
+      public override bool CanActivate {
+        get {
+          return IsProjectSelected ();
+        }
+      }
 
-			public override string AccessibilityMessage => GettextCatalog.GetString ("Search for {0} in packages", pattern.Pattern);
+      public override string AccessibilityMessage => GettextCatalog.GetString ("Search for {0} in packages", pattern.Pattern);
 
-			public SearchPackageSearchResult (SearchPopupSearchPattern pattern) : base ("", "", 0)
-			{
-				this.pattern = pattern;
-			}
+      public SearchPackageSearchResult (SearchPopupSearchPattern pattern) : base ("", "", 0)
+      {
+        this.pattern = pattern;
+      }
 
-			public override void Activate ()
-			{
-				var runner = new ManagePackagesDialogRunner ();
-				runner.Run (IdeApp.ProjectOperations.CurrentSelectedProject, pattern.UnparsedPattern);
-			}
+      public override void Activate ()
+      {
+        var runner = new ManagePackagesDialogRunner ();
+        runner.Run (IdeApp.ProjectOperations.CurrentSelectedProject, pattern.UnparsedPattern);
+      }
 
-			public override string GetMarkupText (bool selected)
-			{
-				return GettextCatalog.GetString ("Search Packages…");
-			}
-		}
+      public override string GetMarkupText (bool selected)
+      {
+        return GettextCatalog.GetString ("Search Packages…");
+      }
+    }
 
-		static bool IsProjectSelected ()
-		{
-			return PackageManagementServices.ProjectService.CurrentProject != null;
-		}
+    static bool IsProjectSelected ()
+    {
+      return PackageManagementServices.ProjectService.CurrentProject != null;
+    }
 
-		static readonly string [] tags = { "search" };
+    static readonly string [] tags = { "search" };
 
-		public override string [] Tags {
-			get {
-				return tags;
-			}
-		}
+    public override string [] Tags {
+      get {
+        return tags;
+      }
+    }
 
-		public override bool IsValidTag (string tag)
-		{
-			return tag == "search";
-		}
-	}
+    public override bool IsValidTag (string tag)
+    {
+      return tag == "search";
+    }
+  }
 }
 

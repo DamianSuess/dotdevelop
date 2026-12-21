@@ -30,52 +30,52 @@ using System.Text;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	// based on base implementation
-	// Copyright (c) Microsoft Open Technologies, Inc.
-	// Licensed under the Apache License, Version 2.0
-	class PreprocessedAttributeBlockCodeGenerator : AttributeBlockCodeGenerator
-	{
-		public PreprocessedAttributeBlockCodeGenerator (AttributeBlockCodeGenerator old)
-				: base (old.Name, old.Prefix, old.Suffix)
-		{
-		}
+  // based on base implementation
+  // Copyright (c) Microsoft Open Technologies, Inc.
+  // Licensed under the Apache License, Version 2.0
+  class PreprocessedAttributeBlockCodeGenerator : AttributeBlockCodeGenerator
+  {
+    public PreprocessedAttributeBlockCodeGenerator (AttributeBlockCodeGenerator old)
+        : base (old.Name, old.Prefix, old.Suffix)
+    {
+    }
 
-		public override void GenerateStartBlockCode (Block target, CodeGeneratorContext context)
-		{
-			if (context.Host.DesignTimeMode)
-				return;
+    public override void GenerateStartBlockCode (Block target, CodeGeneratorContext context)
+    {
+      if (context.Host.DesignTimeMode)
+        return;
 
-			context.FlushBufferedStatement();
+      context.FlushBufferedStatement();
 
-			var sb = new StringBuilder ();
-			if (!string.IsNullOrEmpty (context.TargetWriterName)) {
-				sb.AppendFormat (
-					"{0} ({1}, ",
-					context.Host.GeneratedClassContext.WriteAttributeToMethodName,
-					context.TargetWriterName
-				);
-			} else {
-				sb.AppendFormat (
-					"{0} (",
-					context.Host.GeneratedClassContext.WriteAttributeMethodName
-				);
-			}
-			sb.WriteCStyleStringLiteral (Name);
-			sb.Append (", ");
-			sb.WriteCStyleStringLiteral (Prefix);
-			sb.Append (", ");
-			sb.WriteCStyleStringLiteral (Suffix);
+      var sb = new StringBuilder ();
+      if (!string.IsNullOrEmpty (context.TargetWriterName)) {
+        sb.AppendFormat (
+          "{0} ({1}, ",
+          context.Host.GeneratedClassContext.WriteAttributeToMethodName,
+          context.TargetWriterName
+        );
+      } else {
+        sb.AppendFormat (
+          "{0} (",
+          context.Host.GeneratedClassContext.WriteAttributeMethodName
+        );
+      }
+      sb.WriteCStyleStringLiteral (Name);
+      sb.Append (", ");
+      sb.WriteCStyleStringLiteral (Prefix);
+      sb.Append (", ");
+      sb.WriteCStyleStringLiteral (Suffix);
 
-			context.AddStatement (sb.ToString ());
-		}
+      context.AddStatement (sb.ToString ());
+    }
 
-		public override void GenerateEndBlockCode (Block target, CodeGeneratorContext context)
-		{
-			if (context.Host.DesignTimeMode)
-				return;
+    public override void GenerateEndBlockCode (Block target, CodeGeneratorContext context)
+    {
+      if (context.Host.DesignTimeMode)
+        return;
 
-			context.FlushBufferedStatement ();
-			context.AddStatement (");");
-		}
-	}
+      context.FlushBufferedStatement ();
+      context.AddStatement (");");
+    }
+  }
 }

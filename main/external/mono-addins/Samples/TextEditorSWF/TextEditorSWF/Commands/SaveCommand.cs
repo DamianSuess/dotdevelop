@@ -6,15 +6,15 @@ using TextEditorSWF.ExtensionModel;
 
 namespace TextEditorSWF.Commands
 {
-	/// <summary>
-	/// The Save command.
-	/// </summary>
-	[Command ("Save", IconResource = "TextEditorSWF.Icons.save.png", Id = "Save")]
-	class SaveCommand : ICommand
-	{
-		public void Run ()
-		{
-			Program.MainWindow.SaveFile ();
-		}
-	}
+  /// <summary>
+  /// The Save command.
+  /// </summary>
+  [Command ("Save", IconResource = "TextEditorSWF.Icons.save.png", Id = "Save")]
+  class SaveCommand : ICommand
+  {
+    public void Run ()
+    {
+      Program.MainWindow.SaveFile ();
+    }
+  }
 }

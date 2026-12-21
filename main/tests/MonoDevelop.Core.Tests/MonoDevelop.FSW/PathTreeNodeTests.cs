@@ -30,74 +30,74 @@ using NUnit.Framework;
 
 namespace MonoDevelop.FSW
 {
-	[TestFixture]
-	public class PathTreeNodeTests
-	{
-		string [] seps = {
-			"",
-			Path.DirectorySeparatorChar.ToString(),
-		};
+  [TestFixture]
+  public class PathTreeNodeTests
+  {
+    string [] seps = {
+      "",
+      Path.DirectorySeparatorChar.ToString(),
+    };
 
-		static readonly string prefix = Platform.IsWindows ? "C:\\" : "/";
-		static string MakePath (params string [] segments) => Path.Combine (prefix, Path.Combine (segments));
+    static readonly string prefix = Platform.IsWindows ? "C:\\" : "/";
+    static string MakePath (params string [] segments) => Path.Combine (prefix, Path.Combine (segments));
 
-		[TestCaseSource (nameof (seps))]
-		public void CreateSubTree (string sep)
-		{
-			var path = MakePath ("a", "b", "c") + sep;
+    [TestCaseSource (nameof (seps))]
+    public void CreateSubTree (string sep)
+    {
+      var path = MakePath ("a", "b", "c") + sep;
 
-			var (first, leaf) = PathTreeNode.CreateSubTree (path, 0);
+      var (first, leaf) = PathTreeNode.CreateSubTree (path, 0);
 
-			PathTreeNode a;
-			if (Platform.IsWindows) {
-				AssertPathTreeSubtree (first, "C:");
-				Assert.AreEqual (1, first.ChildrenCount);
+      PathTreeNode a;
+      if (Platform.IsWindows) {
+        AssertPathTreeSubtree (first, "C:");
+        Assert.AreEqual (1, first.ChildrenCount);
 
-				a = first.FirstChild;
-				Assert.AreSame (first, a.Parent);
-			} else {
-				a = first;
-			}
+        a = first.FirstChild;
+        Assert.AreSame (first, a.Parent);
+      } else {
+        a = first;
+      }
 
-			AssertPathTreeSubtree (a, "a");
-			Assert.AreEqual (1, a.ChildrenCount);
+      AssertPathTreeSubtree (a, "a");
+      Assert.AreEqual (1, a.ChildrenCount);
 
-			var b = a.FirstChild;
-			Assert.AreSame (a, b.Parent);
-			AssertPathTreeSubtree (b, "b");
-			Assert.AreEqual (1, b.ChildrenCount);
+      var b = a.FirstChild;
+      Assert.AreSame (a, b.Parent);
+      AssertPathTreeSubtree (b, "b");
+      Assert.AreEqual (1, b.ChildrenCount);
 
-			var c = b.FirstChild;
-			Assert.AreSame (b, c.Parent);
-			AssertPathTreeSubtree (c, "c");
-			Assert.AreEqual (0, c.ChildrenCount);
-			Assert.AreSame (c, leaf);
+      var c = b.FirstChild;
+      Assert.AreSame (b, c.Parent);
+      AssertPathTreeSubtree (c, "c");
+      Assert.AreEqual (0, c.ChildrenCount);
+      Assert.AreSame (c, leaf);
 
-			Assert.IsNull (c.FirstChild);
+      Assert.IsNull (c.FirstChild);
 
-			void AssertPathTreeSubtree (PathTreeNode node, string segment)
-			{
-				Assert.AreEqual (segment, node.Segment);
-				Assert.IsNull (node.Next);
-				Assert.AreSame (node.FirstChild, node.LastChild);
-			}
-		}
+      void AssertPathTreeSubtree (PathTreeNode node, string segment)
+      {
+        Assert.AreEqual (segment, node.Segment);
+        Assert.IsNull (node.Next);
+        Assert.AreSame (node.FirstChild, node.LastChild);
+      }
+    }
 
-		[TestCase (0)]
-		[TestCase (1)] // Should not crash
-		public void EmptySubTrie (int startIndex)
-		{
-			var (node, leaf) = PathTreeNode.CreateSubTree (string.Empty, startIndex);
-			Assert.IsNull (node);
-			Assert.IsNull (leaf);
-		}
+    [TestCase (0)]
+    [TestCase (1)] // Should not crash
+    public void EmptySubTrie (int startIndex)
+    {
+      var (node, leaf) = PathTreeNode.CreateSubTree (string.Empty, startIndex);
+      Assert.IsNull (node);
+      Assert.IsNull (leaf);
+    }
 
-		[Test]
-		public void JustSlash ()
-		{
-			var (node, leaf) = PathTreeNode.CreateSubTree (Path.DirectorySeparatorChar.ToString (), 0);
-			Assert.IsNull (node);
-			Assert.IsNull (leaf);
-		}
-	}
+    [Test]
+    public void JustSlash ()
+    {
+      var (node, leaf) = PathTreeNode.CreateSubTree (Path.DirectorySeparatorChar.ToString (), 0);
+      Assert.IsNull (node);
+      Assert.IsNull (leaf);
+    }
+  }
 }

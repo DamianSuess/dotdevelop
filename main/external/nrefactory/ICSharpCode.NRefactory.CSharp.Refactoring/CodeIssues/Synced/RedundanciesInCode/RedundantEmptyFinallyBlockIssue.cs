@@ -31,60 +31,60 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Redundant empty finally block",
-		Description = "Redundant empty finally block",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantEmptyFinallyBlock")]
-	public class RedundantEmptyFinallyBlockIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Redundant empty finally block",
+    Description = "Redundant empty finally block",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantEmptyFinallyBlock")]
+  public class RedundantEmptyFinallyBlockIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantEmptyFinallyBlockIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantEmptyFinallyBlockIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			static bool IsEmpty (BlockStatement blockStatement)
-			{
-				return !blockStatement.Descendants.Any(s => s is Statement && !(s is EmptyStatement || s is BlockStatement));
-			}
+      static bool IsEmpty (BlockStatement blockStatement)
+      {
+        return !blockStatement.Descendants.Any(s => s is Statement && !(s is EmptyStatement || s is BlockStatement));
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				base.VisitBlockStatement(blockStatement);
-				if (blockStatement.Role != TryCatchStatement.FinallyBlockRole || !IsEmpty (blockStatement))
-					return;
-				var tryCatch = blockStatement.Parent as TryCatchStatement;
-				if (tryCatch == null)
-					return;
-				AddIssue(new CodeIssue(
-					tryCatch.FinallyToken.StartLocation,
-					blockStatement.EndLocation,
-					ctx.TranslateString("Redundant empty finally block"),
-					ctx.TranslateString("Remove 'finally'"),
-					s => {
-						if (tryCatch.CatchClauses.Any()) {
-							s.Remove(tryCatch.FinallyToken);
-							s.Remove(blockStatement); 
-							s.FormatText(tryCatch);
-							return;
-						}
-						s.Remove(tryCatch.TryToken);
-						s.Remove(tryCatch.TryBlock.LBraceToken);
-						s.Remove(tryCatch.TryBlock.RBraceToken);
-						s.Remove(tryCatch.FinallyToken);
-						s.Remove(tryCatch.FinallyBlock); 
-						s.FormatText(tryCatch.Parent);
-					}
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        base.VisitBlockStatement(blockStatement);
+        if (blockStatement.Role != TryCatchStatement.FinallyBlockRole || !IsEmpty (blockStatement))
+          return;
+        var tryCatch = blockStatement.Parent as TryCatchStatement;
+        if (tryCatch == null)
+          return;
+        AddIssue(new CodeIssue(
+          tryCatch.FinallyToken.StartLocation,
+          blockStatement.EndLocation,
+          ctx.TranslateString("Redundant empty finally block"),
+          ctx.TranslateString("Remove 'finally'"),
+          s => {
+            if (tryCatch.CatchClauses.Any()) {
+              s.Remove(tryCatch.FinallyToken);
+              s.Remove(blockStatement); 
+              s.FormatText(tryCatch);
+              return;
+            }
+            s.Remove(tryCatch.TryToken);
+            s.Remove(tryCatch.TryBlock.LBraceToken);
+            s.Remove(tryCatch.TryBlock.RBraceToken);
+            s.Remove(tryCatch.FinallyToken);
+            s.Remove(tryCatch.FinallyBlock); 
+            s.FormatText(tryCatch.Parent);
+          }
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

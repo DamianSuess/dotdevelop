@@ -30,57 +30,57 @@ using MonoDevelop.Ide;
 
 namespace MacPlatform
 {
-	sealed class MacIdeAppleEvents : NSObject
-	{
-		// From AE.framework AppleEvents.h
-		const uint keyDirectObject = 757935405; // '----'
-		const uint keyErrorNumber = 1701999214; // 'errn'
-		const uint keyErrorString = 1701999219; // 'errs'
+  sealed class MacIdeAppleEvents : NSObject
+  {
+    // From AE.framework AppleEvents.h
+    const uint keyDirectObject = 757935405; // '----'
+    const uint keyErrorNumber = 1701999214; // 'errn'
+    const uint keyErrorString = 1701999219; // 'errs'
 
-		// Our own private event FourCCs; note that all-lowercase FourCCs are reserved by Apple;
-		// any FourCC that has at least one capital letter is considered private to the application.
-		const AEEventClass WorkspaceEventClass = (AEEventClass)1448302419; // 'VSWS' FourCC
-		const AEEventID CurrentSelectedSolutionPathEventID = (AEEventID)1129534288; // 'CSSP' FourCC
+    // Our own private event FourCCs; note that all-lowercase FourCCs are reserved by Apple;
+    // any FourCC that has at least one capital letter is considered private to the application.
+    const AEEventClass WorkspaceEventClass = (AEEventClass)1448302419; // 'VSWS' FourCC
+    const AEEventID CurrentSelectedSolutionPathEventID = (AEEventID)1129534288; // 'CSSP' FourCC
 
-		public MacIdeAppleEvents ()
-		{
-			NSAppleEventManager.SharedAppleEventManager.SetEventHandler (
-				this,
-				sel_getCurrentSelectedSolutionPath_withReply_,
-				WorkspaceEventClass,
-				CurrentSelectedSolutionPathEventID);
-		}
+    public MacIdeAppleEvents ()
+    {
+      NSAppleEventManager.SharedAppleEventManager.SetEventHandler (
+        this,
+        sel_getCurrentSelectedSolutionPath_withReply_,
+        WorkspaceEventClass,
+        CurrentSelectedSolutionPathEventID);
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing) {
-				NSAppleEventManager.SharedAppleEventManager.RemoveEventHandler (
-					WorkspaceEventClass,
-					CurrentSelectedSolutionPathEventID);
-			}
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing) {
+        NSAppleEventManager.SharedAppleEventManager.RemoveEventHandler (
+          WorkspaceEventClass,
+          CurrentSelectedSolutionPathEventID);
+      }
 
-			base.Dispose (disposing);
-		}
+      base.Dispose (disposing);
+    }
 
-		const string getCurrentSelectedSolutionPath_withReply_
-			= "getCurrentSelectedSolutionPath:withReply:";
+    const string getCurrentSelectedSolutionPath_withReply_
+      = "getCurrentSelectedSolutionPath:withReply:";
 
-		static readonly Selector sel_getCurrentSelectedSolutionPath_withReply_
-			= new Selector (getCurrentSelectedSolutionPath_withReply_);
+    static readonly Selector sel_getCurrentSelectedSolutionPath_withReply_
+      = new Selector (getCurrentSelectedSolutionPath_withReply_);
 
-		[Export (getCurrentSelectedSolutionPath_withReply_)]
-		void GetCurrentSelectedSolutionPath (NSAppleEventDescriptor @event, NSAppleEventDescriptor reply)
-		{
-			LoggingService.LogInfo ($"{nameof (GetCurrentSelectedSolutionPath)}: received AppleEvent {@event}");
+    [Export (getCurrentSelectedSolutionPath_withReply_)]
+    void GetCurrentSelectedSolutionPath (NSAppleEventDescriptor @event, NSAppleEventDescriptor reply)
+    {
+      LoggingService.LogInfo ($"{nameof (GetCurrentSelectedSolutionPath)}: received AppleEvent {@event}");
 
-			var solutionPath = IdeApp.Workspace.CurrentSelectedSolution?.FileName.FullPath.ToString ();
-			if (!string.IsNullOrEmpty (solutionPath)) {
-				reply.SetParamDescriptorforKeyword (
-					NSAppleEventDescriptor.DescriptorWithString (solutionPath),
-					keyDirectObject);
+      var solutionPath = IdeApp.Workspace.CurrentSelectedSolution?.FileName.FullPath.ToString ();
+      if (!string.IsNullOrEmpty (solutionPath)) {
+        reply.SetParamDescriptorforKeyword (
+          NSAppleEventDescriptor.DescriptorWithString (solutionPath),
+          keyDirectObject);
 
-				LoggingService.LogInfo ($"{nameof (GetCurrentSelectedSolutionPath)}: replying to AppleEvent {@event} with {solutionPath}");
-			}
-		}
-	}
+        LoggingService.LogInfo ($"{nameof (GetCurrentSelectedSolutionPath)}: replying to AppleEvent {@event} with {solutionPath}");
+      }
+    }
+  }
 }

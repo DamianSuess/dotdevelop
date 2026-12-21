@@ -31,47 +31,47 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	/// <summary>
-	/// Helpers for working with toolbox interfaces
-	/// </summary>
-	public static class ToolboxExtensions
-	{
-		/// <summary>
-		/// If the consumer is a ViewContent, get content from it by type
-		/// </summary>
-		public static T GetContent<T> (this IToolboxConsumer consumer) where T : class
-		{
-			return (consumer as DocumentController)?.GetContent<T> ();
-		}
+  /// <summary>
+  /// Helpers for working with toolbox interfaces
+  /// </summary>
+  public static class ToolboxExtensions
+  {
+    /// <summary>
+    /// If the consumer is a ViewContent, get content from it by type
+    /// </summary>
+    public static T GetContent<T> (this IToolboxConsumer consumer) where T : class
+    {
+      return (consumer as DocumentController)?.GetContent<T> ();
+    }
 
-		/// <summary>
-		/// If the consumer is a ViewContent, returns its parent Document
-		/// </summary>
-		public static Document GetDocument (this IToolboxConsumer consumer)
-		{
-			return (consumer as DocumentController)?.Document;
-		}
+    /// <summary>
+    /// If the consumer is a ViewContent, returns its parent Document
+    /// </summary>
+    public static Document GetDocument (this IToolboxConsumer consumer)
+    {
+      return (consumer as DocumentController)?.Document;
+    }
 
-		/// <summary>
-		/// Returns true if the consumer is a text editor and can handle text toolbox nodes
-		/// </summary>
-		[Obsolete("Use IsTextView")]
-		public static bool IsTextEditor (this IToolboxConsumer consumer, out TextEditor editor)
-		{
-			editor = consumer.DefaultItemDomain == "Text" ? GetDocument (consumer)?.Editor : null;
-			return editor != null;
-		}
+    /// <summary>
+    /// Returns true if the consumer is a text editor and can handle text toolbox nodes
+    /// </summary>
+    [Obsolete("Use IsTextView")]
+    public static bool IsTextEditor (this IToolboxConsumer consumer, out TextEditor editor)
+    {
+      editor = consumer.DefaultItemDomain == "Text" ? GetDocument (consumer)?.Editor : null;
+      return editor != null;
+    }
 
-		public static bool IsTextView (this IToolboxConsumer consumer, out ITextView view)
-		{
-			if (consumer.DefaultItemDomain != "Text") {
-				view = null;
-				return false;
-			}
-			view = GetDocument (consumer)?.GetContent<ITextView> (true);
-			return view != null;
-		}
+    public static bool IsTextView (this IToolboxConsumer consumer, out ITextView view)
+    {
+      if (consumer.DefaultItemDomain != "Text") {
+        view = null;
+        return false;
+      }
+      view = GetDocument (consumer)?.GetContent<ITextView> (true);
+      return view != null;
+    }
 
-		public static bool IsTextView (this IToolboxConsumer consumer) => IsTextView (consumer, out _);
-	}
+    public static bool IsTextView (this IToolboxConsumer consumer) => IsTextView (consumer, out _);
+  }
 }

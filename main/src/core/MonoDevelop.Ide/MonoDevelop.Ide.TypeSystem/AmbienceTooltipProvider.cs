@@ -31,12 +31,12 @@ using System.Threading;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	/// <summary>
-	/// Provides tooltips for a roslyn symbol.
-	/// Note: Intentionally part of internal extension API. 
-	/// </summary>
-	abstract class AmbienceTooltipProvider
-	{
-		public abstract Task<TooltipInformation> GetTooltip (CancellationToken token, ISymbol symbol);
-	}
+  /// <summary>
+  /// Provides tooltips for a roslyn symbol.
+  /// Note: Intentionally part of internal extension API. 
+  /// </summary>
+  abstract class AmbienceTooltipProvider
+  {
+    public abstract Task<TooltipInformation> GetTooltip (CancellationToken token, ISymbol symbol);
+  }
 }

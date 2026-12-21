@@ -2,7 +2,7 @@
 // Gendarme.Framework.Engine
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -27,34 +27,34 @@
 
 namespace Gendarme.Framework {
 
-	// FIXME: do a IEngine interface once this is stable
-	abstract public class Engine {
+  // FIXME: do a IEngine interface once this is stable
+  abstract public class Engine {
 
-		protected Engine ()
-		{
-		}
+    protected Engine ()
+    {
+    }
 
-		protected EngineController Controller {
-			get;
-			private set;
-		}
+    protected EngineController Controller {
+      get;
+      private set;
+    }
 
-		/// <summary>
-		/// Override to attach to some of the controller events
-		/// </summary>
-		/// <param name="controller"></param>
-		public virtual void Initialize (EngineController controller)
-		{
-			Controller = controller;
-		}
+    /// <summary>
+    /// Override to attach to some of the controller events
+    /// </summary>
+    /// <param name="controller"></param>
+    public virtual void Initialize (EngineController controller)
+    {
+      Controller = controller;
+    }
 
-		/// <summary>
-		/// Note: TearDown can be called without a call to Engine.Register or 
-		/// Engine.Initialize
-		/// </summary>
-		public virtual void TearDown ()
-		{
-			Controller = null;
-		}
-	}
+    /// <summary>
+    /// Note: TearDown can be called without a call to Engine.Register or 
+    /// Engine.Initialize
+    /// </summary>
+    public virtual void TearDown ()
+    {
+      Controller = null;
+    }
+  }
 }

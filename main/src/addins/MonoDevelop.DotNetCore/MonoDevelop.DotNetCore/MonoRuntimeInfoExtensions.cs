@@ -29,29 +29,29 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.DotNetCore
 {
-	static class MonoRuntimeInfoExtensions
-	{
-		static readonly Version MonoVersion5_4 = new Version (5, 4, 0);
-		static readonly Version MonoVersion6_4 = new Version (6, 4, 0);
-		static readonly Version DotNetCore2_1 = new Version (2, 1);
+  static class MonoRuntimeInfoExtensions
+  {
+    static readonly Version MonoVersion5_4 = new Version (5, 4, 0);
+    static readonly Version MonoVersion6_4 = new Version (6, 4, 0);
+    static readonly Version DotNetCore2_1 = new Version (2, 1);
 
 
-		internal static Version CurrentRuntimeVersion { get; set; } = MonoRuntimeInfo.FromCurrentRuntime ()?.RuntimeVersion ?? new Version ();
+    internal static Version CurrentRuntimeVersion { get; set; } = MonoRuntimeInfo.FromCurrentRuntime ()?.RuntimeVersion ?? new Version ();
 
-		public static bool SupportsNetStandard20 (this Version monoVersion)
-		{
-			return monoVersion >= MonoVersion5_4;
-		}
+    public static bool SupportsNetStandard20 (this Version monoVersion)
+    {
+      return monoVersion >= MonoVersion5_4;
+    }
 
-		public static bool SupportsNetStandard21 (this Version monoVersion)
-		{
-			// ref https://www.mono-project.com/docs/about-mono/releases/6.4.0/
-			return monoVersion >= MonoVersion6_4; ;
-		}
+    public static bool SupportsNetStandard21 (this Version monoVersion)
+    {
+      // ref https://www.mono-project.com/docs/about-mono/releases/6.4.0/
+      return monoVersion >= MonoVersion6_4; ;
+    }
 
-		public static bool SupportsNetCore (this Version monoVersion, string netCoreVersion)
-		{
-			return monoVersion >= MonoVersion5_4 && Version.Parse (netCoreVersion) <= DotNetCore2_1;
-		}
-	}
+    public static bool SupportsNetCore (this Version monoVersion, string netCoreVersion)
+    {
+      return monoVersion >= MonoVersion5_4 && Version.Parse (netCoreVersion) <= DotNetCore2_1;
+    }
+  }
 }

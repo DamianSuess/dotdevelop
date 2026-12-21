@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ProhibitedModifiersIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestNonStaticMembersInStaticClass ()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+  [TestFixture]
+  public class ProhibitedModifiersIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestNonStaticMembersInStaticClass ()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 static class Foo
 {
 	public void Bar () 
@@ -49,12 +49,12 @@ static class Foo
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestValidStaticClass ()
-		{
-			TestWrongContext<ProhibitedModifiersIssue>(@"
+    }
+  
+    [Test]
+    public void TestValidStaticClass ()
+    {
+      TestWrongContext<ProhibitedModifiersIssue>(@"
 static class Foo
 {
 	public const int f = 1;
@@ -65,13 +65,13 @@ static class Foo
 	}
 }
 ");
-		}
-	
+    }
+  
 
-		[Test]
-		public void TestNonStaticFieldsInStaticClass ()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+    [Test]
+    public void TestNonStaticFieldsInStaticClass ()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 static class Foo
 {
 	int a, b, c;
@@ -82,13 +82,13 @@ static class Foo
 	static int a, b, c;
 }
 ", 1);
-		}
+    }
 
-		[Ignore("Code issues don't run with errors atm.")]
-		[Test]
-		public void TestStaticConstructorWithPublicModifier()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+    [Ignore("Code issues don't run with errors atm.")]
+    [Test]
+    public void TestStaticConstructorWithPublicModifier()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 class Test
 {
 	static int a;
@@ -107,12 +107,12 @@ class Test
 		a = 100;
 	}
 }");
-		}
-	
-		[Test]
-		public void TestVirtualMemberInSealedClass ()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+    }
+  
+    [Test]
+    public void TestVirtualMemberInSealedClass ()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 sealed class Test
 {
 	public virtual void FooBar ()
@@ -125,13 +125,13 @@ sealed class Test
 	{
 	}
 }");
-		}
-	
+    }
+  
 
-		[Test]
-		public void TestPrivateVirtualMembers ()
-		{
-			TestIssue<ProhibitedModifiersIssue>(@"
+    [Test]
+    public void TestPrivateVirtualMembers ()
+    {
+      TestIssue<ProhibitedModifiersIssue>(@"
 class Foo
 {
 	virtual void Bar () 
@@ -139,13 +139,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestSealed ()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+    [Test]
+    public void TestSealed ()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 class Foo
 {
 	public sealed void Bar () 
@@ -160,12 +160,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestValidSealed ()
-		{
-			TestWrongContext<ProhibitedModifiersIssue>(@"
+    [Test]
+    public void TestValidSealed ()
+    {
+      TestWrongContext<ProhibitedModifiersIssue>(@"
 class Foo
 {
 	public override sealed void Bar () 
@@ -173,13 +173,13 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestExtensionMethodInNonStaticClass ()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+    [Test]
+    public void TestExtensionMethodInNonStaticClass ()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 class Foo
 {
 	public static void Bar (this int i) 
@@ -194,12 +194,12 @@ static class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestExtensionMethodInNonStaticClassFix2 ()
-		{
-			Test<ProhibitedModifiersIssue>(@"
+    [Test]
+    public void TestExtensionMethodInNonStaticClassFix2 ()
+    {
+      Test<ProhibitedModifiersIssue>(@"
 class Foo
 {
 	public static void Bar (this int i) 
@@ -214,8 +214,8 @@ class Foo
 	}
 }
 ", 1);
-		}
+    }
 
-	}
+  }
 }
 

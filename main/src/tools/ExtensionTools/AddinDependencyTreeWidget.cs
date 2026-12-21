@@ -30,115 +30,115 @@ using Mono.Addins.Description;
 using Xwt;
 namespace MonoDevelop.ExtensionTools
 {
-	class AddinDependencyTreeWidget : Widget
-	{
-		readonly TreeStore treeStore;
-		readonly TreeView treeView;
-		readonly DataField<string> labelField = new DataField<string> ();
-		readonly Label summary = new Label ();
+  class AddinDependencyTreeWidget : Widget
+  {
+    readonly TreeStore treeStore;
+    readonly TreeView treeView;
+    readonly DataField<string> labelField = new DataField<string> ();
+    readonly Label summary = new Label ();
 
-		public AddinDependencyTreeWidget (Addin[] addins = null)
-		{
-			addins = addins ?? AddinManager.Registry.GetAllAddins ();
+    public AddinDependencyTreeWidget (Addin[] addins = null)
+    {
+      addins = addins ?? AddinManager.Registry.GetAllAddins ();
 
-			treeStore = new TreeStore (labelField);
-			treeView = new TreeView (treeStore);
+      treeStore = new TreeStore (labelField);
+      treeView = new TreeView (treeStore);
 
-			var col = treeView.Columns.Add ("Name", labelField);
-			col.Expands = true;
+      var col = treeView.Columns.Add ("Name", labelField);
+      col.Expands = true;
 
-			FillData (addins);
-			treeView.ExpandAll ();
+      FillData (addins);
+      treeView.ExpandAll ();
 
-			var vbox = new VBox ();
-			vbox.PackStart (summary);
-			vbox.PackStart (treeView, true);
-			Content = vbox;
-		}
+      var vbox = new VBox ();
+      vbox.PackStart (summary);
+      vbox.PackStart (treeView, true);
+      Content = vbox;
+    }
 
-		void FillData(Addin[] addins)
-		{
-			var roots = MakeDependencyTree (addins);
-			var node = treeStore.AddNode ();
+    void FillData(Addin[] addins)
+    {
+      var roots = MakeDependencyTree (addins);
+      var node = treeStore.AddNode ();
 
-			node.SetValue (labelField, "Root");
-			int depth = BuildTree (node, roots, new HashSet<AddinNode> (), 1);
+      node.SetValue (labelField, "Root");
+      int depth = BuildTree (node, roots, new HashSet<AddinNode> (), 1);
 
-			summary.Text = $"Depth: {depth}";
-		}
+      summary.Text = $"Depth: {depth}";
+    }
 
-		int BuildTree (TreeNavigator currentPosition, IEnumerable<AddinNode> addins, HashSet<AddinNode> visited, int currentDepth)
-		{
-			int maxDepth = currentDepth;
+    int BuildTree (TreeNavigator currentPosition, IEnumerable<AddinNode> addins, HashSet<AddinNode> visited, int currentDepth)
+    {
+      int maxDepth = currentDepth;
 
-			foreach (var addinNode in addins) {
-				if (!visited.Add (addinNode))
-					continue;
+      foreach (var addinNode in addins) {
+        if (!visited.Add (addinNode))
+          continue;
 
-				var node = currentPosition.Clone ().AddChild ();
-				node.SetValue (labelField, addinNode.Label);
+        var node = currentPosition.Clone ().AddChild ();
+        node.SetValue (labelField, addinNode.Label);
 
-				var childDepth = BuildTree (node, addinNode.Children, visited, currentDepth + 1);
-				maxDepth = Math.Max (maxDepth, childDepth);
-			}
+        var childDepth = BuildTree (node, addinNode.Children, visited, currentDepth + 1);
+        maxDepth = Math.Max (maxDepth, childDepth);
+      }
 
-			return maxDepth;
-		}
+      return maxDepth;
+    }
 
-		List<AddinNode> MakeDependencyTree (Addin[] addins)
-		{
-			var cache = new Dictionary<Addin, AddinNode> ();
-			var roots = new List<AddinNode> ();
+    List<AddinNode> MakeDependencyTree (Addin[] addins)
+    {
+      var cache = new Dictionary<Addin, AddinNode> ();
+      var roots = new List<AddinNode> ();
 
-			foreach (var addin in addins) {
-				var addinNode = GetOrCreateNode (addin);
+      foreach (var addin in addins) {
+        var addinNode = GetOrCreateNode (addin);
 
-				if (addin.Description.IsRoot)
-					roots.Add (addinNode);
-			}
+        if (addin.Description.IsRoot)
+          roots.Add (addinNode);
+      }
 
-			foreach (var kvp in cache) {
-				var addin = kvp.Key;
-				var addinNode = kvp.Value;
+      foreach (var kvp in cache) {
+        var addin = kvp.Key;
+        var addinNode = kvp.Value;
 
-				// TODO: handle optional dependencies and other modules
-				foreach (Dependency dep in addin.Description.MainModule.Dependencies) {
-					if (dep is AddinDependency adep) {
-						string adepid = Addin.GetFullId (addin.Namespace, adep.AddinId, adep.Version);
+        // TODO: handle optional dependencies and other modules
+        foreach (Dependency dep in addin.Description.MainModule.Dependencies) {
+          if (dep is AddinDependency adep) {
+            string adepid = Addin.GetFullId (addin.Namespace, adep.AddinId, adep.Version);
 
-						var addinDep = AddinManager.Registry.GetAddin (adepid);
+            var addinDep = AddinManager.Registry.GetAddin (adepid);
 
-						cache [addinDep].Children.Add (addinNode);
-					}
-				}
-			}
+            cache [addinDep].Children.Add (addinNode);
+          }
+        }
+      }
 
-			return roots;
+      return roots;
 
-			AddinNode GetOrCreateNode (Addin addin)
-			{
-				if (!cache.TryGetValue (addin, out var addinNode)) {
-					var addinLabel = Addin.GetIdName (addin.Id);
-					cache [addin] = addinNode = new AddinNode (addinLabel);
-				}
-				return addinNode;
-			}
-		}
+      AddinNode GetOrCreateNode (Addin addin)
+      {
+        if (!cache.TryGetValue (addin, out var addinNode)) {
+          var addinLabel = Addin.GetIdName (addin.Id);
+          cache [addin] = addinNode = new AddinNode (addinLabel);
+        }
+        return addinNode;
+      }
+    }
 
-		class AddinNode : IEquatable<AddinNode>
-		{
-			public HashSet<AddinNode> Children { get; } = new HashSet<AddinNode> ();
-			public string Label { get; }
+    class AddinNode : IEquatable<AddinNode>
+    {
+      public HashSet<AddinNode> Children { get; } = new HashSet<AddinNode> ();
+      public string Label { get; }
 
-			public AddinNode (string label)
-			{
-				Label = label;
-			}
+      public AddinNode (string label)
+      {
+        Label = label;
+      }
 
-			public bool Equals (AddinNode other)
-			{
-				return Label == other.Label;
-			}
-		}
-	}
+      public bool Equals (AddinNode other)
+      {
+        return Label == other.Label;
+      }
+    }
+  }
 }

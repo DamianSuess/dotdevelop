@@ -30,22 +30,22 @@ using Xwt.Drawing;
 
 namespace Xwt.Backends
 {
-	public interface IPopoverBackend : IBackend, IDisposable
-	{
-		Color BackgroundColor { get; set; }
-		void Initialize (IPopoverEventSink sink);
-		void Show (Popover.Position arrowPosition, Widget referenceWidget, Xwt.Rectangle positionRect, Xwt.Widget child);
-		void Hide ();
-	}
+  public interface IPopoverBackend : IBackend, IDisposable
+  {
+    Color BackgroundColor { get; set; }
+    void Initialize (IPopoverEventSink sink);
+    void Show (Popover.Position arrowPosition, Widget referenceWidget, Xwt.Rectangle positionRect, Xwt.Widget child);
+    void Hide ();
+  }
 
-	public interface IPopoverEventSink
-	{
-		void OnClosed ();
-	}
+  public interface IPopoverEventSink
+  {
+    void OnClosed ();
+  }
 
-	public enum PopoverEvent
-	{
-		Closed
-	}
+  public enum PopoverEvent
+  {
+    Closed
+  }
 }
 

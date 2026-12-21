@@ -31,113 +31,113 @@ using MonoDevelop.Components.AutoTest.Results;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	partial class AppQueryRunner
-	{
-		readonly string sourceQuery;
-		readonly bool includeHidden;
-		readonly CompositeFilter preFilter;
+  partial class AppQueryRunner
+  {
+    readonly string sourceQuery;
+    readonly bool includeHidden;
+    readonly CompositeFilter preFilter;
 
-		readonly List<Operation> remainingOperations = new List<Operation> ();
-		readonly List<AppResult> fullResultSet = new List<AppResult> ();
+    readonly List<Operation> remainingOperations = new List<Operation> ();
+    readonly List<AppResult> fullResultSet = new List<AppResult> ();
 
-		public AppQueryRunner (List<Operation> operations)
-		{
-			includeHidden = operations.Any (x => {
-				return x is IndexOperation || // this is to preserve backwards compat on Index operations
-					x is PropertyOperation propertyOperation && propertyOperation.PropertyName == "Visible";
-			});
+    public AppQueryRunner (List<Operation> operations)
+    {
+      includeHidden = operations.Any (x => {
+        return x is IndexOperation || // this is to preserve backwards compat on Index operations
+          x is PropertyOperation propertyOperation && propertyOperation.PropertyName == "Visible";
+      });
 
-			sourceQuery = GetQueryString (operations);
+      sourceQuery = GetQueryString (operations);
 
-			var initialFilterOperations = operations.TakeWhile (x => x is IFilterOperation).Cast<IFilterOperation> ().ToArray ();
-			preFilter = new CompositeFilter (initialFilterOperations);
+      var initialFilterOperations = operations.TakeWhile (x => x is IFilterOperation).Cast<IFilterOperation> ().ToArray ();
+      preFilter = new CompositeFilter (initialFilterOperations);
 
-			for (int i = initialFilterOperations.Length; i < operations.Count; ++i)
-				remainingOperations.Add (operations [i]);
-		}
+      for (int i = initialFilterOperations.Length; i < operations.Count; ++i)
+        remainingOperations.Add (operations [i]);
+    }
 
-		public (AppResult RootNode, AppResult[] AllResults) Execute ()
-		{
-			var rootNode = ResultSetFromWindows ();
+    public (AppResult RootNode, AppResult[] AllResults) Execute ()
+    {
+      var rootNode = ResultSetFromWindows ();
 
-			var resultSet = fullResultSet;
+      var resultSet = fullResultSet;
 
-			for (int i = 0; i < remainingOperations.Count; ++i) {
-				var subquery = remainingOperations [i];
-				// Some subqueries can select different results
-				resultSet = subquery.Execute (resultSet);
+      for (int i = 0; i < remainingOperations.Count; ++i) {
+        var subquery = remainingOperations [i];
+        // Some subqueries can select different results
+        resultSet = subquery.Execute (resultSet);
 
-				if (resultSet == null || resultSet.Count == 0) {
-					return (rootNode, Array.Empty<AppResult> ());
-				}
-			}
+        if (resultSet == null || resultSet.Count == 0) {
+          return (rootNode, Array.Empty<AppResult> ());
+        }
+      }
 
-			return (rootNode, resultSet.ToArray ());
-		}
+      return (rootNode, resultSet.ToArray ());
+    }
 
-		AppResult ResultSetFromWindows ()
-		{
-			// null for AppResult signifies root node
-			var rootNode = new GtkWidgetResult (null) { SourceQuery = sourceQuery };
+    AppResult ResultSetFromWindows ()
+    {
+      // null for AppResult signifies root node
+      var rootNode = new GtkWidgetResult (null) { SourceQuery = sourceQuery };
 
-			// Build the tree and full result set recursively
-			AppResult lastChild = null;
-			ProcessGtkWindows (rootNode, ref lastChild);
+      // Build the tree and full result set recursively
+      AppResult lastChild = null;
+      ProcessGtkWindows (rootNode, ref lastChild);
 
 #if MAC
-			ProcessNSWindows (rootNode, ref lastChild);
+      ProcessNSWindows (rootNode, ref lastChild);
 #endif
 
-			return rootNode;
-		}
+      return rootNode;
+    }
 
-		void AddChild (AppResult parent, AppResult node, ref AppResult lastChild)
-		{
-			if (parent.FirstChild == null) {
-				parent.FirstChild = node;
-			} else {
-				// Add the new node into the chain
-				lastChild.NextSibling = node;
-				node.PreviousSibling = lastChild;
-			}
-			lastChild = node;
-		}
+    void AddChild (AppResult parent, AppResult node, ref AppResult lastChild)
+    {
+      if (parent.FirstChild == null) {
+        parent.FirstChild = node;
+      } else {
+        // Add the new node into the chain
+        lastChild.NextSibling = node;
+        node.PreviousSibling = lastChild;
+      }
+      lastChild = node;
+    }
 
-		AppResult AddToResultSet (AppResult result)
-		{
-			// filtered is the same as result.
-			var filtered = preFilter.Filter (result);
-			if (filtered != null)
-				fullResultSet.Add (filtered);
-			return result;
-		}
+    AppResult AddToResultSet (AppResult result)
+    {
+      // filtered is the same as result.
+      var filtered = preFilter.Filter (result);
+      if (filtered != null)
+        fullResultSet.Add (filtered);
+      return result;
+    }
 
-		public static string GetQueryString (List<Operation> operations)
-		{
-			var strings = operations.Select (x => x.ToString ()).ToArray ();
-			var operationChain = string.Join (".", strings);
+    public static string GetQueryString (List<Operation> operations)
+    {
+      var strings = operations.Select (x => x.ToString ()).ToArray ();
+      var operationChain = string.Join (".", strings);
 
-			return string.Format ("c => c.{0};", operationChain);
-		}
+      return string.Format ("c => c.{0};", operationChain);
+    }
 
-		class CompositeFilter : IFilterOperation
-		{
-			readonly IFilterOperation [] filters;
-			public CompositeFilter (IFilterOperation[] filters)
-			{
-				this.filters = filters;
-			}
+    class CompositeFilter : IFilterOperation
+    {
+      readonly IFilterOperation [] filters;
+      public CompositeFilter (IFilterOperation[] filters)
+      {
+        this.filters = filters;
+      }
 
-			public AppResult Filter (AppResult result)
-			{
-				foreach (var subFilter in filters) {
-					if (subFilter.Filter (result) == null) {
-						result = null;
-						break;
-					}
-				}
-				return result;
-			}
-		}
-	}
+      public AppResult Filter (AppResult result)
+      {
+        foreach (var subFilter in filters) {
+          if (subFilter.Filter (result) == null) {
+            result = null;
+            break;
+          }
+        }
+        return result;
+      }
+    }
+  }
 }

@@ -30,27 +30,27 @@ using MonoDevelop.Core;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	public interface IMetadataProperty
-	{
-		string Name { get; }
+  public interface IMetadataProperty
+  {
+    string Name { get; }
 
-		string Value { get; }
+    string Value { get; }
 
-		string UnevaluatedValue { get; }
+    string UnevaluatedValue { get; }
 
-		T GetValue<T> ();
+    T GetValue<T> ();
 
-		object GetValue (Type t);
+    object GetValue (Type t);
 
-		FilePath GetPathValue (bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
+    FilePath GetPathValue (bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
 
-		bool TryGetPathValue (out FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
+    bool TryGetPathValue (out FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath));
 
-		void SetValue (string value, bool preserveCase = false, bool mergeToMainGroup = false, MSBuildValueType valueType = null);
+    void SetValue (string value, bool preserveCase = false, bool mergeToMainGroup = false, MSBuildValueType valueType = null);
 
-		void SetValue (FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath), bool mergeToMainGroup = false);
+    void SetValue (FilePath value, bool relativeToProject = true, FilePath relativeToPath = default(FilePath), bool mergeToMainGroup = false);
 
-		void SetValue (object value, bool mergeToMainGroup = false);
-	}
-	
+    void SetValue (object value, bool mergeToMainGroup = false);
+  }
+  
 }

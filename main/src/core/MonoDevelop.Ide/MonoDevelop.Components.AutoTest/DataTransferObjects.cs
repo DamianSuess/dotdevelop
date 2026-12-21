@@ -28,33 +28,33 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	[Serializable]
-	public class TaskListEntryDTO
-	{
-		public string Description {
-			get;
-			set;
-		}
+  [Serializable]
+  public class TaskListEntryDTO
+  {
+    public string Description {
+      get;
+      set;
+    }
 
-		public string File {
-			get;
-			set;
-		}
+    public string File {
+      get;
+      set;
+    }
 
-		public string Path {
-			get;
-			set;
-		}
+    public string Path {
+      get;
+      set;
+    }
 
-		public int Line {
-			get;
-			set;
-		}
+    public int Line {
+      get;
+      set;
+    }
 
-		public string Project {
-			get;
-			set;
-		}
-	}
+    public string Project {
+      get;
+      set;
+    }
+  }
 }
 

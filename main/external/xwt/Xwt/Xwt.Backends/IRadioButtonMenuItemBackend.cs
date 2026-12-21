@@ -27,9 +27,9 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IRadioButtonMenuItemBackend: IMenuItemBackend
-	{
-		bool Checked { get; set; }
-	}
+  public interface IRadioButtonMenuItemBackend: IMenuItemBackend
+  {
+    bool Checked { get; set; }
+  }
 }
 

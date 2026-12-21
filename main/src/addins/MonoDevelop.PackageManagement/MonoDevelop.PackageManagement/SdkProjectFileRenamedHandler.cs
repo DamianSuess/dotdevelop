@@ -29,14 +29,14 @@ using MonoDevelop.PackageManagement.Commands;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class SdkProjectFileRenamedHandler
-	{
-		public static void OnProjectFileRenamed (DotNetProject project)
-		{
-			if (!PackageManagementServices.Options.IsAutomaticPackageRestoreOnOpeningSolutionEnabled)
-				return;
+  static class SdkProjectFileRenamedHandler
+  {
+    public static void OnProjectFileRenamed (DotNetProject project)
+    {
+      if (!PackageManagementServices.Options.IsAutomaticPackageRestoreOnOpeningSolutionEnabled)
+        return;
 
-			RestorePackagesHandler.RestoreBuildIntegratedNuGetProjects (project.ParentSolution);
-		}
-	}
+      RestorePackagesHandler.RestoreBuildIntegratedNuGetProjects (project.ParentSolution);
+    }
+  }
 }

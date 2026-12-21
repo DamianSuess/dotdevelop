@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantBlockInDifferentBranchesTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestConditionalExpression1()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantBlockInDifferentBranchesTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestConditionalExpression1()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -52,13 +52,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
-		}
-		
-		[Test]
-		public void TestConditionalExpression2()
-		{
-			var input = @"
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
+    }
+    
+    [Test]
+    public void TestConditionalExpression2()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -70,13 +70,13 @@ class TestClass
 			foo = foo + 1;
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
-		}
-		
-		[Test]
-		public void TestConditionalExpression3()
-		{
-			var input = @"
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
+    }
+    
+    [Test]
+    public void TestConditionalExpression3()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -90,13 +90,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
-		}
-		
-		[Test]
-		public void TestConditionalExpression4()
-		{
-			var input = @"
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
+    }
+    
+    [Test]
+    public void TestConditionalExpression4()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -109,13 +109,13 @@ class TestClass
 		{}
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
-		}
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 1);
+    }
 
-		[Test]
-		public void TestNoProblem1()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem1()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int foo)
@@ -132,13 +132,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 0);
-		}
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNoProblem2()
-		{
-			var input = @"
+    [Test]
+    public void TestNoProblem2()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int foo)
@@ -152,13 +152,13 @@ class TestClass
 			return 5;
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 0);
-		}
-		
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 0);
+    }
+    
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int foo)
@@ -171,7 +171,7 @@ class TestClass
 //Resharper restore RedundantBlockInDifferentBranches
 	}
 }";
-			Test<RedundantBlockInDifferentBranchesIssue>(input, 0);
-		}
-	}
+      Test<RedundantBlockInDifferentBranchesIssue>(input, 0);
+    }
+  }
 }

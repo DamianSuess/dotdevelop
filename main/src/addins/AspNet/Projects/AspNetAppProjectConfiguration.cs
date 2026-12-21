@@ -35,10 +35,10 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	public class AspNetAppProjectConfiguration : DotNetProjectConfiguration 
-	{
-		public AspNetAppProjectConfiguration (string id) : base (id)
-		{
-		}
-	}
+  public class AspNetAppProjectConfiguration : DotNetProjectConfiguration 
+  {
+    public AspNetAppProjectConfiguration (string id) : base (id)
+    {
+    }
+  }
 }

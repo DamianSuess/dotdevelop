@@ -28,61 +28,61 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	/// <summary>
-	/// Abstract implementation of a service
-	/// </summary>
-	public abstract class Service: IService
-	{
-		ServiceProvider serviceProvider;
+  /// <summary>
+  /// Abstract implementation of a service
+  /// </summary>
+  public abstract class Service: IService
+  {
+    ServiceProvider serviceProvider;
 
-		/// <summary>
-		/// Gets the service provider used to initialize this service
-		/// </summary>
-		/// <value>The service provider.</value>
-		public ServiceProvider ServiceProvider => serviceProvider;
+    /// <summary>
+    /// Gets the service provider used to initialize this service
+    /// </summary>
+    /// <value>The service provider.</value>
+    public ServiceProvider ServiceProvider => serviceProvider;
 
-		/// <summary>
-		/// Initializes the service
-		/// </summary>
-		/// <returns>The initialize.</returns>
-		/// <param name="serviceProvider">Service provider that can be used to initialize other services</param>
-		protected virtual Task OnInitialize (ServiceProvider serviceProvider)
-		{
-			return Task.CompletedTask;
-		}
+    /// <summary>
+    /// Initializes the service
+    /// </summary>
+    /// <returns>The initialize.</returns>
+    /// <param name="serviceProvider">Service provider that can be used to initialize other services</param>
+    protected virtual Task OnInitialize (ServiceProvider serviceProvider)
+    {
+      return Task.CompletedTask;
+    }
 
-		/// <summary>
-		/// Disposes the service
-		/// </summary>
-		protected virtual Task OnDispose ()
-		{
-			return Task.CompletedTask;
-		}
+    /// <summary>
+    /// Disposes the service
+    /// </summary>
+    protected virtual Task OnDispose ()
+    {
+      return Task.CompletedTask;
+    }
 
-		Task IService.Initialize (ServiceProvider serviceProvider)
-		{
-			this.serviceProvider = serviceProvider;
-			return OnInitialize (serviceProvider);
-		}
+    Task IService.Initialize (ServiceProvider serviceProvider)
+    {
+      this.serviceProvider = serviceProvider;
+      return OnInitialize (serviceProvider);
+    }
 
-		Task IService.Dispose ()
-		{
-			return OnDispose ();
-		}
-	}
+    Task IService.Dispose ()
+    {
+      return OnDispose ();
+    }
+  }
 
-	[AttributeUsage (AttributeTargets.Class | AttributeTargets.Interface)]
-	public class DefaultServiceImplementationAttribute : Attribute
-	{
-		public DefaultServiceImplementationAttribute ()
-		{
-		}
+  [AttributeUsage (AttributeTargets.Class | AttributeTargets.Interface)]
+  public class DefaultServiceImplementationAttribute : Attribute
+  {
+    public DefaultServiceImplementationAttribute ()
+    {
+    }
 
-		public DefaultServiceImplementationAttribute (Type implementationType)
-		{
-			ImplementationType = implementationType;
-		}
+    public DefaultServiceImplementationAttribute (Type implementationType)
+    {
+      ImplementationType = implementationType;
+    }
 
-		public Type ImplementationType { get; set; }
-	}
+    public Type ImplementationType { get; set; }
+  }
 }

@@ -29,16 +29,16 @@ using MonoDevelop.Platform;
 
 namespace MonoDevelop.Platform
 {
-	public class CustomCommonSaveFileDialog : CommonSaveFileDialog
-	{
-		public override void ApplyControlPropertyChange (string propertyName, DialogControl control)
-		{
-			base.ApplyControlPropertyChange (propertyName, control);
+  public class CustomCommonSaveFileDialog : CommonSaveFileDialog
+  {
+    public override void ApplyControlPropertyChange (string propertyName, DialogControl control)
+    {
+      base.ApplyControlPropertyChange (propertyName, control);
 
-			var combo = control as CustomCommonFileDialogComboBox;
-			if (combo != null && propertyName == "Items")
-				combo.Update (customize);
-		}
-	}
+      var combo = control as CustomCommonFileDialogComboBox;
+      if (combo != null && propertyName == "Items")
+        combo.Update (customize);
+    }
+  }
 }
 

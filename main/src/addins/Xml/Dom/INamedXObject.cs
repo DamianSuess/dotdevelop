@@ -26,9 +26,9 @@
 
 namespace MonoDevelop.Xml.Dom
 {
-	public interface INamedXObject
-	{
-		XName Name { get; set; }
-		bool IsNamed { get; }
-	}
+  public interface INamedXObject
+  {
+    XName Name { get; set; }
+    bool IsNamed { get; }
+  }
 }

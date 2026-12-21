@@ -31,88 +31,88 @@ using System.Reflection;
 
 namespace MonoDevelop.Core.Serialization
 {
-	internal class ArrayHandler: ICollectionHandler
-	{
-		Type _elementType;
-		
-		public ArrayHandler (Type type)
-		{
-			_elementType = type.GetElementType (); 
-		}
-		
-		public Type GetItemType ()
-		{
-			return _elementType;
-		}
-		
-		public bool CanCreateInstance {
-			get { return true; }
-		}
-		
-		public object CreateCollection (out object position, int size)
-		{
-			position = 0;
-			return Array.CreateInstance (_elementType, size != -1 ? size : 5);
-		}
-		
-		public void ResetCollection (object collection, out object position, int size)
-		{
-			throw new InvalidOperationException ("Array instance could not be reused.");
-		}
-		
-		public void AddItem (ref object collection, ref object position, object item)
-		{
-			int i = (int)position;
-			Array ar = (Array) collection;
-			if (i >= ar.Length) {
-				Array newArray = Array.CreateInstance (_elementType, ar.Length + 5);
-				Array.Copy (ar, newArray, ar.Length);
-				collection = newArray;
-				newArray.SetValue (item, i);
-			}
-			else
-				ar.SetValue (item, i);
-			position = i + 1;
-		}
-		
-		public void SetItem (object collection, object position, object item)
-		{
-			int i = (int)position;
-			((Array) collection).SetValue (item, i);
-		}
-		
-		public void FinishCreation (ref object collection, object position)
-		{
-			int i = (int)position;
-			Array ar = (Array) collection;
-			if (i < ar.Length) {
-				Array newArray = Array.CreateInstance (_elementType, i);
-				Array.Copy (ar, newArray, i);
-				collection = newArray;
-			}
-		}
-		
-		public bool IsEmpty (object collection)
-		{
-			return collection == null || ((Array)collection).Length == 0;
-		}
-		
-		public object GetInitialPosition (object collection)
-		{
-			return -1;
-		}
-		
-		public bool MoveNextItem (object collection, ref object position)
-		{
-			int i = (int) position;
-			position = ++i;
-			Array ar = (Array) collection;
-			return i < ar.Length; 
-		}
-		
-		public object GetCurrentItem (object collection, object position)
-		{
-			return ((Array)collection).GetValue ((int)position);
-		}
-	}
+  internal class ArrayHandler: ICollectionHandler
+  {
+    Type _elementType;
+    
+    public ArrayHandler (Type type)
+    {
+      _elementType = type.GetElementType (); 
+    }
+    
+    public Type GetItemType ()
+    {
+      return _elementType;
+    }
+    
+    public bool CanCreateInstance {
+      get { return true; }
+    }
+    
+    public object CreateCollection (out object position, int size)
+    {
+      position = 0;
+      return Array.CreateInstance (_elementType, size != -1 ? size : 5);
+    }
+    
+    public void ResetCollection (object collection, out object position, int size)
+    {
+      throw new InvalidOperationException ("Array instance could not be reused.");
+    }
+    
+    public void AddItem (ref object collection, ref object position, object item)
+    {
+      int i = (int)position;
+      Array ar = (Array) collection;
+      if (i >= ar.Length) {
+        Array newArray = Array.CreateInstance (_elementType, ar.Length + 5);
+        Array.Copy (ar, newArray, ar.Length);
+        collection = newArray;
+        newArray.SetValue (item, i);
+      }
+      else
+        ar.SetValue (item, i);
+      position = i + 1;
+    }
+    
+    public void SetItem (object collection, object position, object item)
+    {
+      int i = (int)position;
+      ((Array) collection).SetValue (item, i);
+    }
+    
+    public void FinishCreation (ref object collection, object position)
+    {
+      int i = (int)position;
+      Array ar = (Array) collection;
+      if (i < ar.Length) {
+        Array newArray = Array.CreateInstance (_elementType, i);
+        Array.Copy (ar, newArray, i);
+        collection = newArray;
+      }
+    }
+    
+    public bool IsEmpty (object collection)
+    {
+      return collection == null || ((Array)collection).Length == 0;
+    }
+    
+    public object GetInitialPosition (object collection)
+    {
+      return -1;
+    }
+    
+    public bool MoveNextItem (object collection, ref object position)
+    {
+      int i = (int) position;
+      position = ++i;
+      Array ar = (Array) collection;
+      return i < ar.Length; 
+    }
+    
+    public object GetCurrentItem (object collection, object position)
+    {
+      return ((Array)collection).GetValue ((int)position);
+    }
+  }
 }

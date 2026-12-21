@@ -29,31 +29,31 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectReloadedEventArgs : EventArgs
-	{
-		public static ProjectReloadedEventArgs Create (SolutionItemChangeEventArgs eventArgs)
-		{
-			DotNetProject newProject = eventArgs.SolutionItem as DotNetProject;
-			DotNetProject oldProject = eventArgs.ReplacedItem as DotNetProject;
-			if (eventArgs.Reloading && (newProject != null) && (oldProject != null)) {
-				return new ProjectReloadedEventArgs (oldProject, newProject);
-			}
-			return null;
-		}
+  internal class ProjectReloadedEventArgs : EventArgs
+  {
+    public static ProjectReloadedEventArgs Create (SolutionItemChangeEventArgs eventArgs)
+    {
+      DotNetProject newProject = eventArgs.SolutionItem as DotNetProject;
+      DotNetProject oldProject = eventArgs.ReplacedItem as DotNetProject;
+      if (eventArgs.Reloading && (newProject != null) && (oldProject != null)) {
+        return new ProjectReloadedEventArgs (oldProject, newProject);
+      }
+      return null;
+    }
 
-		public ProjectReloadedEventArgs (DotNetProject oldProject, DotNetProject newProject)
-			: this (new DotNetProjectProxy (oldProject), new DotNetProjectProxy (newProject))
-		{
-		}
+    public ProjectReloadedEventArgs (DotNetProject oldProject, DotNetProject newProject)
+      : this (new DotNetProjectProxy (oldProject), new DotNetProjectProxy (newProject))
+    {
+    }
 
-		public ProjectReloadedEventArgs (IDotNetProject oldProject, IDotNetProject newProject)
-		{
-			OldProject = oldProject;
-			NewProject = newProject;
-		}
+    public ProjectReloadedEventArgs (IDotNetProject oldProject, IDotNetProject newProject)
+    {
+      OldProject = oldProject;
+      NewProject = newProject;
+    }
 
-		public IDotNetProject OldProject { get; private set; }
-		public IDotNetProject NewProject { get; private set; }
-	}
+    public IDotNetProject OldProject { get; private set; }
+    public IDotNetProject NewProject { get; private set; }
+  }
 }
 

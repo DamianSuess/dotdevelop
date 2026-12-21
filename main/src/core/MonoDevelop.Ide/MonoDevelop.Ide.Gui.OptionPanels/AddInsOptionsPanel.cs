@@ -41,84 +41,84 @@ using MonoDevelop.Ide.Updater;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	internal class AddInsOptionsPanel : OptionsPanel
-	{
-		AddInsPanelWidget widget;
-		
-		public override bool IsVisible ()
-		{
-			return !AddinManager.IsAddinLoaded ("MonoDevelop.Xamarin.Ide");
-		}
+  internal class AddInsOptionsPanel : OptionsPanel
+  {
+    AddInsPanelWidget widget;
+    
+    public override bool IsVisible ()
+    {
+      return !AddinManager.IsAddinLoaded ("MonoDevelop.Xamarin.Ide");
+    }
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new  AddInsPanelWidget ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new  AddInsPanelWidget ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
-		
-	internal partial class AddInsPanelWidget :  Gtk.Bin 
-	{
-		public AddInsPanelWidget ()
-		{
-			Build ();
-		
-			if (!UpdateService.AutoCheckForUpdates)
-				radioNever.Active = true;
-			else if (UpdateService.UpdateSpanUnit == UpdateSpanUnit.Hour)
-				radioHour.Active = true;
-			else if (UpdateService.UpdateSpanUnit == UpdateSpanUnit.Day)
-				radioDay.Active = true;
-			else if (UpdateService.UpdateSpanUnit == UpdateSpanUnit.Month)
-				radioMonth.Active = true;
-			
-			switch (UpdateService.UpdateLevel) {
-			case UpdateLevel.Beta: radioBeta.Active = true; checkUnstable.Active = true; break;
-			case UpdateLevel.Alpha: radioAlpha.Active = true; checkUnstable.Active = true; break;
-			case UpdateLevel.Test: radioTest.Visible = true; radioTest.Active = true; checkUnstable.Active = true; break;
-			default: checkUnstable.Active = false; break;
-			}
-			
-			if (UpdateService.TestModeEnabled)
-				radioTest.Visible = true;
-		}
-		
-		public void Store ()
-		{
-			UpdateService.AutoCheckForUpdates = !radioNever.Active;
-			UpdateService.UpdateSpanValue = 1;
-			
-			if (radioHour.Active)
-				UpdateService.UpdateSpanUnit = UpdateSpanUnit.Hour;
-			else if (radioDay.Active)
-				UpdateService.UpdateSpanUnit = UpdateSpanUnit.Day;
-			else if (radioMonth.Active)
-				UpdateService.UpdateSpanUnit = UpdateSpanUnit.Month;
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
+    
+  internal partial class AddInsPanelWidget :  Gtk.Bin 
+  {
+    public AddInsPanelWidget ()
+    {
+      Build ();
+    
+      if (!UpdateService.AutoCheckForUpdates)
+        radioNever.Active = true;
+      else if (UpdateService.UpdateSpanUnit == UpdateSpanUnit.Hour)
+        radioHour.Active = true;
+      else if (UpdateService.UpdateSpanUnit == UpdateSpanUnit.Day)
+        radioDay.Active = true;
+      else if (UpdateService.UpdateSpanUnit == UpdateSpanUnit.Month)
+        radioMonth.Active = true;
+      
+      switch (UpdateService.UpdateLevel) {
+      case UpdateLevel.Beta: radioBeta.Active = true; checkUnstable.Active = true; break;
+      case UpdateLevel.Alpha: radioAlpha.Active = true; checkUnstable.Active = true; break;
+      case UpdateLevel.Test: radioTest.Visible = true; radioTest.Active = true; checkUnstable.Active = true; break;
+      default: checkUnstable.Active = false; break;
+      }
+      
+      if (UpdateService.TestModeEnabled)
+        radioTest.Visible = true;
+    }
+    
+    public void Store ()
+    {
+      UpdateService.AutoCheckForUpdates = !radioNever.Active;
+      UpdateService.UpdateSpanValue = 1;
+      
+      if (radioHour.Active)
+        UpdateService.UpdateSpanUnit = UpdateSpanUnit.Hour;
+      else if (radioDay.Active)
+        UpdateService.UpdateSpanUnit = UpdateSpanUnit.Day;
+      else if (radioMonth.Active)
+        UpdateService.UpdateSpanUnit = UpdateSpanUnit.Month;
 
-			if (checkUnstable.Active) {		
- 				if (radioBeta.Active)		
-					UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Beta);		
- 				else if (radioAlpha.Active)		
-					UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Alpha);		
- 				else if (radioTest.Active)		
-					UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Test);		
- 			} else		
-				UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Stable);
-		}
-		
-		protected void OnCheckUnstableToggled (object sender, System.EventArgs e)
-		{
-			boxUnstable.Visible = checkUnstable.Active;
-		}
+      if (checkUnstable.Active) {    
+         if (radioBeta.Active)    
+          UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Beta);    
+         else if (radioAlpha.Active)    
+          UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Alpha);    
+         else if (radioTest.Active)    
+          UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Test);    
+       } else    
+        UpdateService.UpdateChannel = UpdateChannel.FromUpdateLevel (UpdateLevel.Stable);
+    }
+    
+    protected void OnCheckUnstableToggled (object sender, System.EventArgs e)
+    {
+      boxUnstable.Visible = checkUnstable.Active;
+    }
 
-		protected void OnButtonUpdateNowClicked (object sender, System.EventArgs e)
-		{
-			Store ();
-			UpdateService.CheckForUpdates ();
-		}
-	}
+    protected void OnButtonUpdateNowClicked (object sender, System.EventArgs e)
+    {
+      Store ();
+      UpdateService.CheckForUpdates ();
+    }
+  }
 }

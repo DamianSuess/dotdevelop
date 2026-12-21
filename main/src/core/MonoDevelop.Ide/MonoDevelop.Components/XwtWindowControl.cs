@@ -27,28 +27,28 @@ using System;
 namespace MonoDevelop.Components
 {
 
-	public class XwtWindowControl : Window
-	{
-		readonly Xwt.WindowFrame window;
-		public Xwt.WindowFrame Window {
-			get { return window; }
-		}
+  public class XwtWindowControl : Window
+  {
+    readonly Xwt.WindowFrame window;
+    public Xwt.WindowFrame Window {
+      get { return window; }
+    }
 
-		internal protected XwtWindowControl (Xwt.WindowFrame window) : base (window)
-		{
-			this.window = window;
-		}
+    internal protected XwtWindowControl (Xwt.WindowFrame window) : base (window)
+    {
+      this.window = window;
+    }
 
 #if MAC
-		public static implicit operator AppKit.NSWindow (XwtWindowControl d)
-		{
-			return Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac).GetNativeWindow (d.Window) as AppKit.NSWindow;
-		}
+    public static implicit operator AppKit.NSWindow (XwtWindowControl d)
+    {
+      return Xwt.Toolkit.Load (Xwt.ToolkitType.XamMac).GetNativeWindow (d.Window) as AppKit.NSWindow;
+    }
 #endif
 
-		public static implicit operator Gtk.Window (XwtWindowControl d)
-		{
-			return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeWindow (d.Window) as Gtk.Window;
-		}
-	}
+    public static implicit operator Gtk.Window (XwtWindowControl d)
+    {
+      return Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeWindow (d.Window) as Gtk.Window;
+    }
+  }
 }

@@ -38,56 +38,56 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Framework {
 
-	public class AssemblyResolver : BaseAssemblyResolver {
+  public class AssemblyResolver : BaseAssemblyResolver {
 
-		Dictionary<string, AssemblyDefinition> assemblies;
+    Dictionary<string, AssemblyDefinition> assemblies;
 
-		private AssemblyResolver ()
-		{
-			assemblies = new Dictionary<string, AssemblyDefinition> ();
-		}
+    private AssemblyResolver ()
+    {
+      assemblies = new Dictionary<string, AssemblyDefinition> ();
+    }
 
-		public IDictionary<string,AssemblyDefinition> AssemblyCache {
-			get { return assemblies; }
-		}
+    public IDictionary<string,AssemblyDefinition> AssemblyCache {
+      get { return assemblies; }
+    }
 
-		public override AssemblyDefinition Resolve (AssemblyNameReference name)
-		{
-			if (name == null)
-				throw new ArgumentNullException ("name");
+    public override AssemblyDefinition Resolve (AssemblyNameReference name)
+    {
+      if (name == null)
+        throw new ArgumentNullException ("name");
 
-			string aname = name.Name;
-			AssemblyDefinition asm = null;
-			if (!assemblies.TryGetValue (aname, out asm)) {
-				try {
-					asm = base.Resolve (name);
-				}
-				catch (FileNotFoundException) {
-					// note: analysis will be incomplete
-				}
-				assemblies.Add (aname, asm);
-			}
-			return asm;
-		}
+      string aname = name.Name;
+      AssemblyDefinition asm = null;
+      if (!assemblies.TryGetValue (aname, out asm)) {
+        try {
+          asm = base.Resolve (name);
+        }
+        catch (FileNotFoundException) {
+          // note: analysis will be incomplete
+        }
+        assemblies.Add (aname, asm);
+      }
+      return asm;
+    }
 
-		public void CacheAssembly (AssemblyDefinition assembly)
-		{
-			if (assembly == null)
-				throw new ArgumentNullException ("assembly");
+    public void CacheAssembly (AssemblyDefinition assembly)
+    {
+      if (assembly == null)
+        throw new ArgumentNullException ("assembly");
 
-			assemblies.Add (assembly.Name.Name, assembly);
-			string location = Path.GetDirectoryName (assembly.MainModule.FullyQualifiedName);
-			AddSearchDirectory (location);
-		}
+      assemblies.Add (assembly.Name.Name, assembly);
+      string location = Path.GetDirectoryName (assembly.MainModule.FullyQualifiedName);
+      AddSearchDirectory (location);
+    }
 
-		static private AssemblyResolver resolver;
+    static private AssemblyResolver resolver;
 
-		static public AssemblyResolver Resolver {
-			get {
-				if (resolver == null)
-					resolver = new AssemblyResolver ();
-				return resolver;
-			}
-		}
-	}
+    static public AssemblyResolver Resolver {
+      get {
+        if (resolver == null)
+          resolver = new AssemblyResolver ();
+        return resolver;
+      }
+    }
+  }
 }

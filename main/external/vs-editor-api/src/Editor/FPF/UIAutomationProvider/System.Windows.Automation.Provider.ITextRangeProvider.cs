@@ -1,6 +1,6 @@
 namespace System.Windows.Automation.Provider
 {
-	public  interface ITextRangeProvider 
-	{
-	}
+  public  interface ITextRangeProvider 
+  {
+  }
 }

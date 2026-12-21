@@ -28,8 +28,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class PackagingCompilerParameters : DotNetCompilerParameters
-	{
-	}
+  class PackagingCompilerParameters : DotNetCompilerParameters
+  {
+  }
 }
 

@@ -30,39 +30,39 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageManagementSolutionProjectService : IPackageManagementProjectService
-	{
-		SolutionProxy solution;
+  class PackageManagementSolutionProjectService : IPackageManagementProjectService
+  {
+    SolutionProxy solution;
 
-		public PackageManagementSolutionProjectService (Solution solution)
-		{
-			this.solution = new SolutionProxy (solution);
-		}
+    public PackageManagementSolutionProjectService (Solution solution)
+    {
+      this.solution = new SolutionProxy (solution);
+    }
 
-		public IProject CurrentProject {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+    public IProject CurrentProject {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public ISolution OpenSolution {
-			get { return solution; }
-		}
+    public ISolution OpenSolution {
+      get { return solution; }
+    }
 
-		public IEnumerable<IDotNetProject> GetOpenProjects ()
-		{
-			return solution.GetAllProjects ();
-		}
-		#pragma warning disable 67
-		public event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
-		public event EventHandler SolutionLoaded;
-		public event EventHandler SolutionUnloaded;
-		#pragma warning restore 67
+    public IEnumerable<IDotNetProject> GetOpenProjects ()
+    {
+      return solution.GetAllProjects ();
+    }
+    #pragma warning disable 67
+    public event EventHandler<ProjectReloadedEventArgs> ProjectReloaded;
+    public event EventHandler SolutionLoaded;
+    public event EventHandler SolutionUnloaded;
+    #pragma warning restore 67
 
-		public string GetDefaultCustomToolForFileName (ProjectFile projectItem)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public string GetDefaultCustomToolForFileName (ProjectFile projectItem)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }
 

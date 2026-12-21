@@ -28,11 +28,11 @@ using System.Xml.Serialization;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	public class ExtensionFile
-	{
-		[XmlAttribute]
-		public string FileName { get; set; }
-		[XmlAttribute]
-		public string Name { get; set; }
-	}
+  public class ExtensionFile
+  {
+    [XmlAttribute]
+    public string FileName { get; set; }
+    [XmlAttribute]
+    public string Name { get; set; }
+  }
 }

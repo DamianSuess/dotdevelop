@@ -35,30 +35,30 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Deployment
 {
-	public class UnknownPackageBuilder: PackageBuilder, IExtendedDataItem
-	{
-		Hashtable properties;
-		
-		public UnknownPackageBuilder()
-		{
-		}
-		
-		public override string Description {
-			get { return GettextCatalog.GetString ("Unknown package type"); }
-		}
-		
-		public IDictionary ExtendedProperties {
-			get {
-				if (properties == null) properties = new Hashtable ();
-				return properties;
-			}
-		}
-		
-		protected override bool OnBuild (ProgressMonitor monitor, DeployContext ctx)
-		{
-			monitor.ReportError ("Unknown package type. The package can't be generated.", null);
-			return false;
-		}
+  public class UnknownPackageBuilder: PackageBuilder, IExtendedDataItem
+  {
+    Hashtable properties;
+    
+    public UnknownPackageBuilder()
+    {
+    }
+    
+    public override string Description {
+      get { return GettextCatalog.GetString ("Unknown package type"); }
+    }
+    
+    public IDictionary ExtendedProperties {
+      get {
+        if (properties == null) properties = new Hashtable ();
+        return properties;
+      }
+    }
+    
+    protected override bool OnBuild (ProgressMonitor monitor, DeployContext ctx)
+    {
+      monitor.ReportError ("Unknown package type. The package can't be generated.", null);
+      return false;
+    }
 
-	}
+  }
 }

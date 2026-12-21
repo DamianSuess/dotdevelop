@@ -2,10 +2,10 @@
 // Unit tests for ImplementISerializableCorrectlyRule
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
-// 	(C) 2008 Néstor Salceda
+//   (C) 2008 Néstor Salceda
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
 // Permission is hereby granted, free of charge, to any person obtaining
@@ -36,318 +36,318 @@ using Test.Rules.Fixtures;
 using Test.Rules.Definitions;
 
 namespace Test.Rules.Serialization {
-	[TestFixture]
-	public class ImplementISerializableCorrectlyTest : TypeRuleTestFixture<ImplementISerializableCorrectlyRule> {
+  [TestFixture]
+  public class ImplementISerializableCorrectlyTest : TypeRuleTestFixture<ImplementISerializableCorrectlyRule> {
 
-		[Serializable]
-		class AutomaticSerialization {
-		}
+    [Serializable]
+    class AutomaticSerialization {
+    }
 
-		[Serializable]
-		class ImplementationWithNonSerialized : ISerializable {
-			int foo;
-			[NonSerialized]
-			string bar;
+    [Serializable]
+    class ImplementationWithNonSerialized : ISerializable {
+      int foo;
+      [NonSerialized]
+      string bar;
 
-			protected ImplementationWithNonSerialized (SerializationInfo info, StreamingContext context)
-			{
-				foo = info.GetInt32 ("foo");
-			}
+      protected ImplementationWithNonSerialized (SerializationInfo info, StreamingContext context)
+      {
+        foo = info.GetInt32 ("foo");
+      }
 
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", foo);
-			}
-		}
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", foo);
+      }
+    }
 
-		[Serializable]
-		class ImplementationWithoutNonSerialized : ISerializable {
-			int foo;
-			string bar;
+    [Serializable]
+    class ImplementationWithoutNonSerialized : ISerializable {
+      int foo;
+      string bar;
 
-			protected ImplementationWithoutNonSerialized (SerializationInfo info, StreamingContext context)
-			{
-				foo = info.GetInt32 ("foo");
-			}
+      protected ImplementationWithoutNonSerialized (SerializationInfo info, StreamingContext context)
+      {
+        foo = info.GetInt32 ("foo");
+      }
 
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", foo);
-			}
-		}
-
-
-		[Serializable]
-		class TrickyImplementationWithoutNonSerialized : ISerializable {
-			int foo;
-			string bar;
-
-			protected TrickyImplementationWithoutNonSerialized (SerializationInfo info, StreamingContext context)
-			{
-				foo = info.GetInt32 ("foo");
-			}
-
-			private void AddValue (string name, object value)
-			{
-			}
-
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", foo);
-				AddValue ("bar", bar);
-			}
-		}
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", foo);
+      }
+    }
 
 
-		[Serializable]
-		class ImplementationWithout2NonSerializedFields : ISerializable {
-			int foo;
-			string bar;
-			object myObject;
+    [Serializable]
+    class TrickyImplementationWithoutNonSerialized : ISerializable {
+      int foo;
+      string bar;
 
-			protected ImplementationWithout2NonSerializedFields (SerializationInfo info, StreamingContext context)
-			{
-				foo = info.GetInt32 ("foo");
-			}
+      protected TrickyImplementationWithoutNonSerialized (SerializationInfo info, StreamingContext context)
+      {
+        foo = info.GetInt32 ("foo");
+      }
 
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", foo);
-			}
-		}
+      private void AddValue (string name, object value)
+      {
+      }
 
-		[Test]
-		public void SkipOnCanonicalScenariosTest ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-		}
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", foo);
+        AddValue ("bar", bar);
+      }
+    }
 
-		[Test]
-		public void SkipOnAutomaticSerializationTest ()
-		{
-			AssertRuleDoesNotApply<AutomaticSerialization> ();
-		}
 
-		[Test]
-		public void SuccessOnImplementationWithNonSerializedTest ()
-		{
-			AssertRuleSuccess<ImplementationWithNonSerialized> ();
-		}
+    [Serializable]
+    class ImplementationWithout2NonSerializedFields : ISerializable {
+      int foo;
+      string bar;
+      object myObject;
 
-		[Test]
-		public void FailOnImplementationWithoutNonSerializedTest ()
-		{
-			AssertRuleFailure<ImplementationWithoutNonSerialized> (1);
-		}
+      protected ImplementationWithout2NonSerializedFields (SerializationInfo info, StreamingContext context)
+      {
+        foo = info.GetInt32 ("foo");
+      }
 
-		[Test]
-		public void FailOnTrickyImplementationWithoutNonSerializedTest () 
-		{
-			AssertRuleFailure<TrickyImplementationWithoutNonSerialized> ();
-		}
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", foo);
+      }
+    }
 
-		[Test]
-		public void FailOnImplementationWithout2NonSerializedFieldsTest ()
-		{
-			AssertRuleFailure<ImplementationWithout2NonSerializedFields> (2);
-		}
+    [Test]
+    public void SkipOnCanonicalScenariosTest ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+    }
 
-		[Serializable]
-		class SerializableWithoutVirtualMethod : ISerializable {
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    [Test]
+    public void SkipOnAutomaticSerializationTest ()
+    {
+      AssertRuleDoesNotApply<AutomaticSerialization> ();
+    }
 
-		[Serializable]
-		sealed class SealedSerializableWithoutVirtualMethod : ISerializable {
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    [Test]
+    public void SuccessOnImplementationWithNonSerializedTest ()
+    {
+      AssertRuleSuccess<ImplementationWithNonSerialized> ();
+    }
 
-		[Serializable]
-		class SerializableWithVirtualMethod : ISerializable {
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    [Test]
+    public void FailOnImplementationWithoutNonSerializedTest ()
+    {
+      AssertRuleFailure<ImplementationWithoutNonSerialized> (1);
+    }
 
-		[Serializable]
-		class SerializableWithOverridenMethod : SerializableWithVirtualMethod {
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    [Test]
+    public void FailOnTrickyImplementationWithoutNonSerializedTest () 
+    {
+      AssertRuleFailure<TrickyImplementationWithoutNonSerialized> ();
+    }
 
-		[Test]
-		public void FailOnSerializableWithoutVirtualMethodTest ()
-		{
-			AssertRuleFailure<SerializableWithoutVirtualMethod> (1);
-		}
+    [Test]
+    public void FailOnImplementationWithout2NonSerializedFieldsTest ()
+    {
+      AssertRuleFailure<ImplementationWithout2NonSerializedFields> (2);
+    }
 
-		[Test]
-		public void SuccessOnSealedSerializableWithoutVirtualMethodTest ()
-		{
-			AssertRuleSuccess<SealedSerializableWithoutVirtualMethod> ();
-		}
+    [Serializable]
+    class SerializableWithoutVirtualMethod : ISerializable {
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		[Test]
-		public void SuccessOnSerializableWithVirtualMethodTest ()
-		{
-			AssertRuleSuccess<SerializableWithVirtualMethod> ();
-		}
+    [Serializable]
+    sealed class SealedSerializableWithoutVirtualMethod : ISerializable {
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		[Test]
-		public void SuccessOnSerializableWithOverridenMethodTest ()
-		{
-			AssertRuleSuccess<SerializableWithOverridenMethod> ();
-		}	
+    [Serializable]
+    class SerializableWithVirtualMethod : ISerializable {
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		[Serializable]
-		class SerializableWithConstsAndStatic : ISerializable {
-			const int Result = 42;
-			static int Foo = 50;
+    [Serializable]
+    class SerializableWithOverridenMethod : SerializableWithVirtualMethod {
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-			protected SerializableWithConstsAndStatic (SerializationInfo info, StreamingContext context)
-			{
-			}
+    [Test]
+    public void FailOnSerializableWithoutVirtualMethodTest ()
+    {
+      AssertRuleFailure<SerializableWithoutVirtualMethod> (1);
+    }
 
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+    [Test]
+    public void SuccessOnSealedSerializableWithoutVirtualMethodTest ()
+    {
+      AssertRuleSuccess<SealedSerializableWithoutVirtualMethod> ();
+    }
 
-		[Test]
-		public void SuccessOnSerializableWithConstsAndStaticTest ()
-		{
-			AssertRuleSuccess<SerializableWithConstsAndStatic> ();
-		}
+    [Test]
+    public void SuccessOnSerializableWithVirtualMethodTest ()
+    {
+      AssertRuleSuccess<SerializableWithVirtualMethod> ();
+    }
 
-		[Serializable]
-		class SerializableThroughProperties : ISerializable {
-			int foo;
+    [Test]
+    public void SuccessOnSerializableWithOverridenMethodTest ()
+    {
+      AssertRuleSuccess<SerializableWithOverridenMethod> ();
+    }  
 
-			public SerializableThroughProperties ()
-			{
-			}
+    [Serializable]
+    class SerializableWithConstsAndStatic : ISerializable {
+      const int Result = 42;
+      static int Foo = 50;
 
-			protected SerializableThroughProperties (SerializationInfo info, StreamingContext context)
-			{
-				if (info.GetBoolean ("special"))
-					foo = info.GetInt32 ("foo");
-				else
-					foo = 0;
-			}
-			
-			int Foo {
-				get {
-					return foo;
-				}
-			}
+      protected SerializableWithConstsAndStatic (SerializationInfo info, StreamingContext context)
+      {
+      }
 
-			bool Special {
-				get { return true; }
-			}
-			
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", Foo);
-				info.AddValue ("special", Special);
-			}
-		}
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		[Test]
-		public void SuccessOnSerializableThroughPropertiesTest ()
-		{
-			AssertRuleSuccess<SerializableThroughProperties> ();
-		}
+    [Test]
+    public void SuccessOnSerializableWithConstsAndStaticTest ()
+    {
+      AssertRuleSuccess<SerializableWithConstsAndStatic> ();
+    }
 
-		[Serializable]
-		class SerializableThroughPropertiesAndOneNonSerialized : ISerializable {
-			int foo;
-			int bar;
+    [Serializable]
+    class SerializableThroughProperties : ISerializable {
+      int foo;
 
-			protected SerializableThroughPropertiesAndOneNonSerialized (SerializationInfo info, StreamingContext context)
-			{
-				foo = info.GetInt32 ("foo");
-			}
-			
-			int Foo {
-				get {
-					return foo;
-				}
-			}
-			
-			public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", Foo);
-			}
-		}
+      public SerializableThroughProperties ()
+      {
+      }
 
-		[Test]
-		public void FailOnSerializableThroughPropertiesAndOneNonSerializedTest ()
-		{
-			AssertRuleFailure<SerializableThroughPropertiesAndOneNonSerialized> (1);
-		}
+      protected SerializableThroughProperties (SerializationInfo info, StreamingContext context)
+      {
+        if (info.GetBoolean ("special"))
+          foo = info.GetInt32 ("foo");
+        else
+          foo = 0;
+      }
+      
+      int Foo {
+        get {
+          return foo;
+        }
+      }
 
-		[Serializable]
-		sealed class OperatingSystem : ISerializable {
-			private System.PlatformID _platform;
-			private Version _version;
-			private string _servicePack = String.Empty;
-			
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("_platform", _platform);
-				info.AddValue ("_version", _version);
-				info.AddValue ("_servicePack", _servicePack);
-			}
-		}
-		
-		[Test]
-		public void SuccessOnOperatingSystemTest ()
-		{
-			AssertRuleSuccess<OperatingSystem> ();
-		}
+      bool Special {
+        get { return true; }
+      }
+      
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", Foo);
+        info.AddValue ("special", Special);
+      }
+    }
 
-		[Serializable]
-		sealed class AddValueWithMoreParameters : ISerializable {
-			int foo;
+    [Test]
+    public void SuccessOnSerializableThroughPropertiesTest ()
+    {
+      AssertRuleSuccess<SerializableThroughProperties> ();
+    }
 
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-				info.AddValue ("foo", foo, typeof (int));
-			}
-		}
+    [Serializable]
+    class SerializableThroughPropertiesAndOneNonSerialized : ISerializable {
+      int foo;
+      int bar;
 
-		[Test]
-		public void SuccessOnAddValueWithMoreParametersTest ()
-		{
-			AssertRuleSuccess<AddValueWithMoreParameters> ();
-		}
+      protected SerializableThroughPropertiesAndOneNonSerialized (SerializationInfo info, StreamingContext context)
+      {
+        foo = info.GetInt32 ("foo");
+      }
+      
+      int Foo {
+        get {
+          return foo;
+        }
+      }
+      
+      public virtual void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", Foo);
+      }
+    }
 
-		[Serializable]
-		class InheritWithNewInstanceFields : SerializableThroughProperties {
-			object field_to_be_serialized;
-			int more_field_to_be_serialized;
-		}
+    [Test]
+    public void FailOnSerializableThroughPropertiesAndOneNonSerializedTest ()
+    {
+      AssertRuleFailure<SerializableThroughPropertiesAndOneNonSerialized> (1);
+    }
 
-		[Serializable]
-		class InheritWithNewStaticFields : SerializableThroughProperties {
-			static InheritWithNewStaticFields Empty;
-		}
+    [Serializable]
+    sealed class OperatingSystem : ISerializable {
+      private System.PlatformID _platform;
+      private Version _version;
+      private string _servicePack = String.Empty;
+      
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("_platform", _platform);
+        info.AddValue ("_version", _version);
+        info.AddValue ("_servicePack", _servicePack);
+      }
+    }
+    
+    [Test]
+    public void SuccessOnOperatingSystemTest ()
+    {
+      AssertRuleSuccess<OperatingSystem> ();
+    }
 
-		[Serializable]
-		class InheritWithoutNewFields : SerializableThroughProperties {
-		}
+    [Serializable]
+    sealed class AddValueWithMoreParameters : ISerializable {
+      int foo;
 
-		[Test]
-		public void InheritFromISerializableType ()
-		{
-			AssertRuleFailure<InheritWithNewInstanceFields> (2);
-			AssertRuleSuccess<InheritWithNewStaticFields> ();
-			AssertRuleSuccess<InheritWithoutNewFields> ();
-		}
-	}
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+        info.AddValue ("foo", foo, typeof (int));
+      }
+    }
+
+    [Test]
+    public void SuccessOnAddValueWithMoreParametersTest ()
+    {
+      AssertRuleSuccess<AddValueWithMoreParameters> ();
+    }
+
+    [Serializable]
+    class InheritWithNewInstanceFields : SerializableThroughProperties {
+      object field_to_be_serialized;
+      int more_field_to_be_serialized;
+    }
+
+    [Serializable]
+    class InheritWithNewStaticFields : SerializableThroughProperties {
+      static InheritWithNewStaticFields Empty;
+    }
+
+    [Serializable]
+    class InheritWithoutNewFields : SerializableThroughProperties {
+    }
+
+    [Test]
+    public void InheritFromISerializableType ()
+    {
+      AssertRuleFailure<InheritWithNewInstanceFields> (2);
+      AssertRuleSuccess<InheritWithNewStaticFields> ();
+      AssertRuleSuccess<InheritWithoutNewFields> ();
+    }
+  }
 }

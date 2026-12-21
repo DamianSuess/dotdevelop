@@ -35,60 +35,60 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace MonoDevelop.CodeActions
 {
-	class CodeActionContainer
-	{
-		public static readonly CodeActionContainer Empty = new CodeActionContainer(ImmutableArray<CodeFixCollection>.Empty, ImmutableArray<CodeRefactoring>.Empty);
+  class CodeActionContainer
+  {
+    public static readonly CodeActionContainer Empty = new CodeActionContainer(ImmutableArray<CodeFixCollection>.Empty, ImmutableArray<CodeRefactoring>.Empty);
 
-		public bool IsEmpty {
-			get {
-				return CodeFixActions.Length + CodeRefactoringActions.Length == 0;
-			}
-		}
+    public bool IsEmpty {
+      get {
+        return CodeFixActions.Length + CodeRefactoringActions.Length == 0;
+      }
+    }
 
-		ImmutableArray<CodeFixCollection> codeFixActions;
-		public ImmutableArray<CodeFixCollection> CodeFixActions {
-			get {
-				return codeFixActions;
-			}
-			private set {
-				codeFixActions = value;
-			}
-		}
+    ImmutableArray<CodeFixCollection> codeFixActions;
+    public ImmutableArray<CodeFixCollection> CodeFixActions {
+      get {
+        return codeFixActions;
+      }
+      private set {
+        codeFixActions = value;
+      }
+    }
 
-		ImmutableArray<CodeRefactoring> codeRefactoringActions;
-		public ImmutableArray<CodeRefactoring> CodeRefactoringActions {
-			get {
-				return codeRefactoringActions;
-			}
-			private set {
-				codeRefactoringActions = value;
-			}
-		}
+    ImmutableArray<CodeRefactoring> codeRefactoringActions;
+    public ImmutableArray<CodeRefactoring> CodeRefactoringActions {
+      get {
+        return codeRefactoringActions;
+      }
+      private set {
+        codeRefactoringActions = value;
+      }
+    }
 
-		public TextSpan Span { get; internal set; }
+    public TextSpan Span { get; internal set; }
 
-		public bool FloatingWidgetShown { get; internal set; }
+    public bool FloatingWidgetShown { get; internal set; }
 
-		internal SourceEditor.SmartTagSeverity GetSmartTagSeverity ()
-		{
-			var result = SourceEditor.SmartTagSeverity.OnlyActions;
-			foreach (var fix in CodeFixActions) {
-				foreach (var codeFix in fix.Fixes) {
-					var severity = codeFix.PrimaryDiagnostic.Severity;
-					if (severity == DiagnosticSeverity.Error) {
-						return SourceEditor.SmartTagSeverity.ErrorFixes;
-					}
-					result = SourceEditor.SmartTagSeverity.Fixes;
-				}
-			}
+    internal SourceEditor.SmartTagSeverity GetSmartTagSeverity ()
+    {
+      var result = SourceEditor.SmartTagSeverity.OnlyActions;
+      foreach (var fix in CodeFixActions) {
+        foreach (var codeFix in fix.Fixes) {
+          var severity = codeFix.PrimaryDiagnostic.Severity;
+          if (severity == DiagnosticSeverity.Error) {
+            return SourceEditor.SmartTagSeverity.ErrorFixes;
+          }
+          result = SourceEditor.SmartTagSeverity.Fixes;
+        }
+      }
 
-			return result;
-		}
+      return result;
+    }
 
-		internal CodeActionContainer (ImmutableArray<CodeFixCollection> codeDiagnosticActions, ImmutableArray<CodeRefactoring> codeRefactoringActions)
-		{
-			CodeFixActions = codeDiagnosticActions;
-			CodeRefactoringActions = codeRefactoringActions;
-		}
-	}
+    internal CodeActionContainer (ImmutableArray<CodeFixCollection> codeDiagnosticActions, ImmutableArray<CodeRefactoring> codeRefactoringActions)
+    {
+      CodeFixActions = codeDiagnosticActions;
+      CodeRefactoringActions = codeRefactoringActions;
+    }
+  }
 }

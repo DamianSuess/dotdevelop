@@ -7,7 +7,7 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
     using Microsoft.VisualStudio.Text.Classification;
     using Microsoft.VisualStudio.Text.Editor;
     using Microsoft.VisualStudio.Utilities;
-	using UIElement = Xwt.Widget;
+  using UIElement = Xwt.Widget;
 
     //[Export(typeof(IViewElementFactory))]
     [Name("default ClassifiedTextElement to UIElement")]
@@ -36,14 +36,14 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
             {
                 throw new ArgumentException($"Invalid type conversion. Unsupported {nameof(model)} or {nameof(TView)} type");
             }
-			
+      
 
             var textBlock = new Xwt.Label();
-			StringBuilder markup = new StringBuilder ();
-			foreach (var run in element.Runs)
+      StringBuilder markup = new StringBuilder ();
+      foreach (var run in element.Runs)
             {
                 var textRunClassification = this.classificationTypeRegistryService.GetClassificationType(run.ClassificationTypeName);
-				
+        
                 //var wpfRun = new Run()
                 //{
                 //    // Set colors from the specific classification type's text run properties.
@@ -61,14 +61,14 @@ namespace Microsoft.VisualStudio.Text.AdornmentLibrary.ToolTip.Implementation
                 //    FontStyle = tooltipTextRunProperties.Typeface.Style,
                 //    FontWeight = tooltipTextRunProperties.Typeface.Weight
                 //};
-				var classy = textRunClassification.Classification;
-				var color = classy.GetHashCode ().ToString ("X");
-				color = color.Substring (2);
-				markup.Append ($"<span foreground=\"#{color}\">{run.Text}</span>");
-			}
-			textBlock.Markup = markup.ToString ();
+        var classy = textRunClassification.Classification;
+        var color = classy.GetHashCode ().ToString ("X");
+        color = color.Substring (2);
+        markup.Append ($"<span foreground=\"#{color}\">{run.Text}</span>");
+      }
+      textBlock.Markup = markup.ToString ();
 
-			return textBlock as TView;
+      return textBlock as TView;
         }
     }
 }

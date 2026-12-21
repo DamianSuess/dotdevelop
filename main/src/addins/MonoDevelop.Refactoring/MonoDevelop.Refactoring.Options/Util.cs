@@ -30,30 +30,30 @@ using MonoDevelop.Components.Theming;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	static class Util
-	{
-		public static void MarkupSearchResult (string filter, ref string title)
-		{
-			if (!string.IsNullOrEmpty (filter)) {
-				var idx = title.IndexOf (filter, StringComparison.OrdinalIgnoreCase);
-				if (idx >= 0) {
-					string color;
-					if (IdeTheme.UserInterfaceTheme == MonoDevelop.Ide.Theme.Light) {
-						color = "yellow";
-					} else {
-						color = "#666600";
-					}
+  static class Util
+  {
+    public static void MarkupSearchResult (string filter, ref string title)
+    {
+      if (!string.IsNullOrEmpty (filter)) {
+        var idx = title.IndexOf (filter, StringComparison.OrdinalIgnoreCase);
+        if (idx >= 0) {
+          string color;
+          if (IdeTheme.UserInterfaceTheme == MonoDevelop.Ide.Theme.Light) {
+            color = "yellow";
+          } else {
+            color = "#666600";
+          }
 
-					title =
-						Markup.EscapeText (title.Substring (0, idx)) +
-						"<span bgcolor=\"" + color + "\">" +
-						Markup.EscapeText (title.Substring (idx, filter.Length)) +
-						"</span>" +
-						Markup.EscapeText (title.Substring (idx + filter.Length));
-					return;
-				}
-			}
-			title = Markup.EscapeText (title);
-		}
-	} 
+          title =
+            Markup.EscapeText (title.Substring (0, idx)) +
+            "<span bgcolor=\"" + color + "\">" +
+            Markup.EscapeText (title.Substring (idx, filter.Length)) +
+            "</span>" +
+            Markup.EscapeText (title.Substring (idx + filter.Length));
+          return;
+        }
+      }
+      title = Markup.EscapeText (title);
+    }
+  } 
 }

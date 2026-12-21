@@ -36,65 +36,65 @@ using NuGet.Protocol.Plugins;
 
 namespace MonoDevelop.PackageManagement
 {
-	sealed class MonoDevelopPluginFactory : IPluginFactory
-	{
-		readonly PluginFactory pluginFactory;
+  sealed class MonoDevelopPluginFactory : IPluginFactory
+  {
+    readonly PluginFactory pluginFactory;
 
-		public MonoDevelopPluginFactory (TimeSpan idleTimeout)
-		{
-			pluginFactory = new PluginFactory (idleTimeout);
-		}
+    public MonoDevelopPluginFactory (TimeSpan idleTimeout)
+    {
+      pluginFactory = new PluginFactory (idleTimeout);
+    }
 
-		public void Dispose ()
-		{
-			pluginFactory.Dispose ();
-		}
+    public void Dispose ()
+    {
+      pluginFactory.Dispose ();
+    }
 
-		public Task<IPlugin> GetOrCreateAsync (
-			string filePath,
-			IEnumerable<string> arguments,
-			IRequestHandlers requestHandlers,
-			ConnectionOptions options,
-			CancellationToken sessionCancellationToken)
-		{
-			if (!Platform.IsWindows) {
-				var modifiedCommandLine = GetModifiedCommandLine (filePath, arguments);
-				if (modifiedCommandLine != null) {
-					filePath = modifiedCommandLine.FilePath;
-					arguments = modifiedCommandLine.Arguments;
-				}
-			}
+    public Task<IPlugin> GetOrCreateAsync (
+      string filePath,
+      IEnumerable<string> arguments,
+      IRequestHandlers requestHandlers,
+      ConnectionOptions options,
+      CancellationToken sessionCancellationToken)
+    {
+      if (!Platform.IsWindows) {
+        var modifiedCommandLine = GetModifiedCommandLine (filePath, arguments);
+        if (modifiedCommandLine != null) {
+          filePath = modifiedCommandLine.FilePath;
+          arguments = modifiedCommandLine.Arguments;
+        }
+      }
 
-			return pluginFactory.GetOrCreateAsync (filePath, arguments, requestHandlers, options, sessionCancellationToken);
-		}
+      return pluginFactory.GetOrCreateAsync (filePath, arguments, requestHandlers, options, sessionCancellationToken);
+    }
 
-		ModifiedCommandLineArguments GetModifiedCommandLine (string filePath, IEnumerable<string> arguments)
-		{
-			string extension = Path.GetExtension (filePath);
-			if (!StringComparer.OrdinalIgnoreCase.Equals (".exe", extension)) {
-				return null;
-			}
+    ModifiedCommandLineArguments GetModifiedCommandLine (string filePath, IEnumerable<string> arguments)
+    {
+      string extension = Path.GetExtension (filePath);
+      if (!StringComparer.OrdinalIgnoreCase.Equals (".exe", extension)) {
+        return null;
+      }
 
-			var runtime = MonoRuntimeInfo.FromCurrentRuntime ();
-			if (runtime == null) {
-				return null;
-			}
+      var runtime = MonoRuntimeInfo.FromCurrentRuntime ();
+      if (runtime == null) {
+        return null;
+      }
 
-			string monoPath = Path.Combine (runtime.Prefix, "bin", "mono");
+      string monoPath = Path.Combine (runtime.Prefix, "bin", "mono");
 
-			List<string> updatedArguments = arguments.ToList ();
-			updatedArguments.Insert (0, "\"" + filePath + "\"");
+      List<string> updatedArguments = arguments.ToList ();
+      updatedArguments.Insert (0, "\"" + filePath + "\"");
 
-			return new ModifiedCommandLineArguments {
-				FilePath = monoPath,
-				Arguments = updatedArguments
-			};
-		}
+      return new ModifiedCommandLineArguments {
+        FilePath = monoPath,
+        Arguments = updatedArguments
+      };
+    }
 
-		sealed class ModifiedCommandLineArguments
-		{
-			public string FilePath { get; set; }
-			public List<string> Arguments { get; set; }
-		}
-	}
+    sealed class ModifiedCommandLineArguments
+    {
+      public string FilePath { get; set; }
+      public List<string> Arguments { get; set; }
+    }
+  }
 }

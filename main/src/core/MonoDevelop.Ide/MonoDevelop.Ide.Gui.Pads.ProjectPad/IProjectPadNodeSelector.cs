@@ -27,8 +27,8 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	public interface IProjectPadNodeSelector
-	{
-		object GetNodeObjext ();
-	}
+  public interface IProjectPadNodeSelector
+  {
+    object GetNodeObjext ();
+  }
 }

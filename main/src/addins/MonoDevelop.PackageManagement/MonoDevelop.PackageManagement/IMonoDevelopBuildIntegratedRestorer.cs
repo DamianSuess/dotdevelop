@@ -31,16 +31,16 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	interface IMonoDevelopBuildIntegratedRestorer
-	{
-		Task RestorePackages (
-			BuildIntegratedNuGetProject project,
-			CancellationToken cancellationToken);
+  interface IMonoDevelopBuildIntegratedRestorer
+  {
+    Task RestorePackages (
+      BuildIntegratedNuGetProject project,
+      CancellationToken cancellationToken);
 
-		Task RestorePackages (
-			IEnumerable<BuildIntegratedNuGetProject> projects,
-			CancellationToken cancellationToken);
+    Task RestorePackages (
+      IEnumerable<BuildIntegratedNuGetProject> projects,
+      CancellationToken cancellationToken);
 
-		bool LockFileChanged { get; }
-	}
+    bool LockFileChanged { get; }
+  }
 }

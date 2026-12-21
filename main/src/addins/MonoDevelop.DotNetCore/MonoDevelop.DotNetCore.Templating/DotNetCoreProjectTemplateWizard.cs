@@ -31,193 +31,193 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.DotNetCore.Templating
 {
-	class DotNetCoreProjectTemplateWizard : TemplateWizard
-	{
-		const string defaultParameterNetCore60 = "UseNetCore60";
-		const string defaultParameterNetCore50 = "UseNetCore50";
-		const string defaultParameterNetCore30 = "UseNetCore30";
-		const string defaultParameterNetCore20 = "UseNetCore20";
-		const string defaultParameterNetCore1x = "UseNetCore1x";
+  class DotNetCoreProjectTemplateWizard : TemplateWizard
+  {
+    const string defaultParameterNetCore60 = "UseNetCore60";
+    const string defaultParameterNetCore50 = "UseNetCore50";
+    const string defaultParameterNetCore30 = "UseNetCore30";
+    const string defaultParameterNetCore20 = "UseNetCore20";
+    const string defaultParameterNetCore1x = "UseNetCore1x";
 
-		List<TargetFramework> targetFrameworks;
+    List<TargetFramework> targetFrameworks;
 
-		public override WizardPage GetPage (int pageNumber)
-		{
-			var page = new DotNetCoreProjectTemplateWizardPage (this, targetFrameworks, SupportedAuthentications);
-			targetFrameworks = null;
-			return page;
-		}
+    public override WizardPage GetPage (int pageNumber)
+    {
+      var page = new DotNetCoreProjectTemplateWizardPage (this, targetFrameworks, SupportedAuthentications);
+      targetFrameworks = null;
+      return page;
+    }
 
-		public override int TotalPages => GetTotalPages ();
+    public override int TotalPages => GetTotalPages ();
 
-		public override string Id => "MonoDevelop.DotNetCore.ProjectTemplateWizard";
+    public override string Id => "MonoDevelop.DotNetCore.ProjectTemplateWizard";
 
-		internal IList<TargetFramework> TargetFrameworks => targetFrameworks;
+    internal IList<TargetFramework> TargetFrameworks => targetFrameworks;
 
-		internal IReadOnlyList<AuthenticationParameter> SupportedAuthentications { get; private set; }
+    internal IReadOnlyList<AuthenticationParameter> SupportedAuthentications { get; private set; }
 
-		/// <summary>
-		/// When only .NET Core 2.0 is installed there is only one option in the drop down
-		/// list for the target framework for .NET Core projects so there is no point in displaying
-		/// the wizard since nothing can be changed. If .NET Core 1.0 is installed then there is at
-		/// least two options available. If the .NET Standard project template is selected then there
-		/// are multiple options available. So here a check is made to see if more than one target
-		/// framework is available. If not then the wizard will not be displayed.
-		/// </summary>
-		int GetTotalPages ()
-		{
-			GetSupportedAuthentications ();
-			GetTargetFrameworks ();
-			if (targetFrameworks.Count > 1 || SupportedAuthentications.Any ())
-				return 1;
+    /// <summary>
+    /// When only .NET Core 2.0 is installed there is only one option in the drop down
+    /// list for the target framework for .NET Core projects so there is no point in displaying
+    /// the wizard since nothing can be changed. If .NET Core 1.0 is installed then there is at
+    /// least two options available. If the .NET Standard project template is selected then there
+    /// are multiple options available. So here a check is made to see if more than one target
+    /// framework is available. If not then the wizard will not be displayed.
+    /// </summary>
+    int GetTotalPages ()
+    {
+      GetSupportedAuthentications ();
+      GetTargetFrameworks ();
+      if (targetFrameworks.Count > 1 || SupportedAuthentications.Any ())
+        return 1;
 
-			ConfigureDefaultParameters ();
+      ConfigureDefaultParameters ();
 
-			return 0;
-		}
+      return 0;
+    }
 
-		void GetSupportedAuthentications ()
-		{
-			var templateId = Parameters ["TemplateId"];
-			SupportedAuthentications = DotNetCoreProjectTemplateParameters.GetAuthenticationParameters (templateId);
-		}
+    void GetSupportedAuthentications ()
+    {
+      var templateId = Parameters ["TemplateId"];
+      SupportedAuthentications = DotNetCoreProjectTemplateParameters.GetAuthenticationParameters (templateId);
+    }
 
-		void GetTargetFrameworks ()
-		{
-			if (IsSupportedParameter ("NetStandard")) {
-				targetFrameworks = DotNetCoreProjectSupportedTargetFrameworks.GetNetStandardTargetFrameworks ().ToList ();
+    void GetTargetFrameworks ()
+    {
+      if (IsSupportedParameter ("NetStandard")) {
+        targetFrameworks = DotNetCoreProjectSupportedTargetFrameworks.GetNetStandardTargetFrameworks ().ToList ();
 
-				// Use 1.x target frameworks by default if none are available from the .NET Core sdk.
-				if (!targetFrameworks.Any ())
-					targetFrameworks = DotNetCoreProjectSupportedTargetFrameworks.GetDefaultNetStandard1xTargetFrameworks ().ToList ();
+        // Use 1.x target frameworks by default if none are available from the .NET Core sdk.
+        if (!targetFrameworks.Any ())
+          targetFrameworks = DotNetCoreProjectSupportedTargetFrameworks.GetDefaultNetStandard1xTargetFrameworks ().ToList ();
 
-				if (IsSupportedParameter ("FSharpNetStandard")) {
-					RemoveUnsupportedNetStandardTargetFrameworksForFSharp (targetFrameworks);
-				}
-			} else {
-				targetFrameworks = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().ToList ();
+        if (IsSupportedParameter ("FSharpNetStandard")) {
+          RemoveUnsupportedNetStandardTargetFrameworksForFSharp (targetFrameworks);
+        }
+      } else {
+        targetFrameworks = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().ToList ();
 
-				RemoveUnsupportedNetCoreAppTargetFrameworks (targetFrameworks);
+        RemoveUnsupportedNetCoreAppTargetFrameworks (targetFrameworks);
 
-				if (!SupportsNetCore2x ()) {
-					RemoveUnsupportedNetCoreApp2xTargetFrameworks (targetFrameworks);
-				}
-				if (!SupportsNetCore1x ()) {
-					RemoveUnsupportedNetCoreApp1xTargetFrameworks (targetFrameworks);
-				}
-			}
-		}
+        if (!SupportsNetCore2x ()) {
+          RemoveUnsupportedNetCoreApp2xTargetFrameworks (targetFrameworks);
+        }
+        if (!SupportsNetCore1x ()) {
+          RemoveUnsupportedNetCoreApp1xTargetFrameworks (targetFrameworks);
+        }
+      }
+    }
 
-		/// <summary>
-		/// The F# project templates do not support .NET Standard below 1.6 so do not allow them to
-		/// be selected.
-		/// </summary>
-		static void RemoveUnsupportedNetStandardTargetFrameworksForFSharp (List<TargetFramework> targetFrameworks)
-		{
-			targetFrameworks.RemoveAll (framework => framework.IsLowerThanNetStandard16 ());
-		}
+    /// <summary>
+    /// The F# project templates do not support .NET Standard below 1.6 so do not allow them to
+    /// be selected.
+    /// </summary>
+    static void RemoveUnsupportedNetStandardTargetFrameworksForFSharp (List<TargetFramework> targetFrameworks)
+    {
+      targetFrameworks.RemoveAll (framework => framework.IsLowerThanNetStandard16 ());
+    }
 
-		static void RemoveUnsupportedNetCoreAppTargetFrameworks (List<TargetFramework> targetFrameworks)
-		{
-			targetFrameworks.RemoveAll (framework => framework.IsNetCoreAppOrHigher (DotNetCoreSdk.DotNetCoreUnsupportedTargetFrameworkVersion));
-		}
+    static void RemoveUnsupportedNetCoreAppTargetFrameworks (List<TargetFramework> targetFrameworks)
+    {
+      targetFrameworks.RemoveAll (framework => framework.IsNetCoreAppOrHigher (DotNetCoreSdk.DotNetCoreUnsupportedTargetFrameworkVersion));
+    }
 
-		/// <summary>
-		/// FSharp class library project template and the Razor Pages project template do not support
-		/// targeting 1.x versions so remove these frameworks.
-		/// </summary>
-		static void RemoveUnsupportedNetCoreApp1xTargetFrameworks (List<TargetFramework> targetFrameworks)
-		{
-			targetFrameworks.RemoveAll (framework => framework.IsNetCoreApp1x ());
-		}
+    /// <summary>
+    /// FSharp class library project template and the Razor Pages project template do not support
+    /// targeting 1.x versions so remove these frameworks.
+    /// </summary>
+    static void RemoveUnsupportedNetCoreApp1xTargetFrameworks (List<TargetFramework> targetFrameworks)
+    {
+      targetFrameworks.RemoveAll (framework => framework.IsNetCoreApp1x ());
+    }
 
-		/// <summary>
-		/// Some templates (Blazor, Worker) are only available on 3.0.
-		/// </summary>
-		/// <param name="targetFrameworks"></param>
-		static void RemoveUnsupportedNetCoreApp2xTargetFrameworks (List<TargetFramework> targetFrameworks)
-		{
-			targetFrameworks.RemoveAll (framework => !framework.IsNetCoreAppOrHigher (DotNetCoreVersion.Parse ("3.0")));
-		}
+    /// <summary>
+    /// Some templates (Blazor, Worker) are only available on 3.0.
+    /// </summary>
+    /// <param name="targetFrameworks"></param>
+    static void RemoveUnsupportedNetCoreApp2xTargetFrameworks (List<TargetFramework> targetFrameworks)
+    {
+      targetFrameworks.RemoveAll (framework => !framework.IsNetCoreAppOrHigher (DotNetCoreVersion.Parse ("3.0")));
+    }
 
-		/// <summary>
-		/// Set default parameter values if no wizard will be displayed.
-		/// </summary>
-		void ConfigureDefaultParameters ()
-		{
-			if (IsSupportedParameter ("NetStandard")) {
-				var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetStandardTargetFrameworks ().FirstOrDefault ();
+    /// <summary>
+    /// Set default parameter values if no wizard will be displayed.
+    /// </summary>
+    void ConfigureDefaultParameters ()
+    {
+      if (IsSupportedParameter ("NetStandard")) {
+        var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetStandardTargetFrameworks ().FirstOrDefault ();
 
-				var parameter = highestFramework.GetParameterName ();
-				if (!string.IsNullOrEmpty (parameter))
-					Parameters [parameter] = "true";
-			} else {
-				if (!SupportsNetCore1x ()) {
-					var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
-					if (highestFramework != null && highestFramework.IsNetCoreAppOrHigher (DotNetCoreVersion.Parse ("2.0"))) {
-						var parameter = highestFramework.GetParameterName ();
-						if (!string.IsNullOrEmpty (parameter))
-							Parameters [parameter] = "true";
-					} else {
-						Parameters [defaultParameterNetCore20] = "true";
-					}
-				} else if (!SupportsNetCore2x ()) {
-					var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
-					if (highestFramework != null && highestFramework.IsNetCoreAppOrHigher (DotNetCoreVersion.Parse ("3.0"))) {
-						var parameter = highestFramework.GetParameterName ();
-						if (!string.IsNullOrEmpty (parameter))
-							Parameters [parameter] = "true";
-					} else {
-						Parameters [defaultParameterNetCore30] = "true";
-					}
-				} else {
-					var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
-					if (highestFramework != null) {
-						var parameter = highestFramework.GetParameterName ();
-						if (!string.IsNullOrEmpty (parameter))
-							Parameters [parameter] = "true";
-					} else {
-						Parameters [defaultParameterNetCore1x] = "true";
-					}
-				}
-				ConfigureDefaultNetCoreAppFramework ();
-			}
-		}
+        var parameter = highestFramework.GetParameterName ();
+        if (!string.IsNullOrEmpty (parameter))
+          Parameters [parameter] = "true";
+      } else {
+        if (!SupportsNetCore1x ()) {
+          var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
+          if (highestFramework != null && highestFramework.IsNetCoreAppOrHigher (DotNetCoreVersion.Parse ("2.0"))) {
+            var parameter = highestFramework.GetParameterName ();
+            if (!string.IsNullOrEmpty (parameter))
+              Parameters [parameter] = "true";
+          } else {
+            Parameters [defaultParameterNetCore20] = "true";
+          }
+        } else if (!SupportsNetCore2x ()) {
+          var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
+          if (highestFramework != null && highestFramework.IsNetCoreAppOrHigher (DotNetCoreVersion.Parse ("3.0"))) {
+            var parameter = highestFramework.GetParameterName ();
+            if (!string.IsNullOrEmpty (parameter))
+              Parameters [parameter] = "true";
+          } else {
+            Parameters [defaultParameterNetCore30] = "true";
+          }
+        } else {
+          var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
+          if (highestFramework != null) {
+            var parameter = highestFramework.GetParameterName ();
+            if (!string.IsNullOrEmpty (parameter))
+              Parameters [parameter] = "true";
+          } else {
+            Parameters [defaultParameterNetCore1x] = "true";
+          }
+        }
+        ConfigureDefaultNetCoreAppFramework ();
+      }
+    }
 
-		/// <summary>
-		/// Framework needs to be specified for .NET Core library projects if only one runtime/sdk
-		/// is available. Otherwise .NETStandard will be used for the target framework of the project.
-		/// </summary>
-		void ConfigureDefaultNetCoreAppFramework ()
-		{
-			if (!IsSupportedParameter ("NetCoreLibrary"))
-				return;
+    /// <summary>
+    /// Framework needs to be specified for .NET Core library projects if only one runtime/sdk
+    /// is available. Otherwise .NETStandard will be used for the target framework of the project.
+    /// </summary>
+    void ConfigureDefaultNetCoreAppFramework ()
+    {
+      if (!IsSupportedParameter ("NetCoreLibrary"))
+        return;
 
-			var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
-			if (highestFramework != null) {
-				Parameters ["framework"] = highestFramework.Id.ShortName;
-			} else {
-				Parameters ["framework"] = "netcoreapp1.1";
-			}
-		}
+      var highestFramework = DotNetCoreProjectSupportedTargetFrameworks.GetNetCoreAppTargetFrameworksWithSdkSupport ().FirstOrDefault ();
+      if (highestFramework != null) {
+        Parameters ["framework"] = highestFramework.Id.ShortName;
+      } else {
+        Parameters ["framework"] = "netcoreapp1.1";
+      }
+    }
 
-		bool SupportsNetCore2x ()
-		{
-			bool supportsNetCore30Only = IsSupportedParameter ("AspNetCoreBlazor") ||
-				IsSupportedParameter ("AspNetCoreWorker");
+    bool SupportsNetCore2x ()
+    {
+      bool supportsNetCore30Only = IsSupportedParameter ("AspNetCoreBlazor") ||
+        IsSupportedParameter ("AspNetCoreWorker");
 
-			return !supportsNetCore30Only;
-		}
+      return !supportsNetCore30Only;
+    }
 
-		bool SupportsNetCore1x ()
-		{
-			bool supportsNetCore20Only = IsSupportedParameter ("FSharpNetCoreLibrary") ||
-				IsSupportedParameter ("RazorPages") ||
-				IsSupportedParameter ("FSharpWebApi") ||
-				IsSupportedParameter ("AspNetCoreBlazor") ||
-				IsSupportedParameter ("AspNetCoreWorker");
+    bool SupportsNetCore1x ()
+    {
+      bool supportsNetCore20Only = IsSupportedParameter ("FSharpNetCoreLibrary") ||
+        IsSupportedParameter ("RazorPages") ||
+        IsSupportedParameter ("FSharpWebApi") ||
+        IsSupportedParameter ("AspNetCoreBlazor") ||
+        IsSupportedParameter ("AspNetCoreWorker");
 
-			return !supportsNetCore20Only;
-		}
-	}
+      return !supportsNetCore20Only;
+    }
+  }
 }

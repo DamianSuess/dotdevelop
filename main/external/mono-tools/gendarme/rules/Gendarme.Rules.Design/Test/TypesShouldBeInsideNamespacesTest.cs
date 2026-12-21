@@ -2,7 +2,7 @@
 // Unit tests for TypesShouldBeInsideNamespacesRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,17 +34,17 @@ using NUnit.Framework;
 using Test.Rules.Fixtures;
 
 public class PublicTypeOutsideNamescape {
-	public class NestedPublicTypeOutsideNamescape {
-	}
+  public class NestedPublicTypeOutsideNamescape {
+  }
 
-	protected class NestedProtectedTypeOutsideNamespace {
-	}
+  protected class NestedProtectedTypeOutsideNamespace {
+  }
 
-	internal class NestedInternalTypeOutsideNamespace {
-	}
+  internal class NestedInternalTypeOutsideNamespace {
+  }
 
-	private class NestedPrivateClassOutsideNamespace {
-	}
+  private class NestedPrivateClassOutsideNamespace {
+  }
 }
 
 internal class InternalTypeOutsideNamespace {
@@ -55,81 +55,81 @@ class PrivateClassOutsideNamespace {
 
 namespace Test.Rules.Design {
 
-	public class PublicTypeInsideNamescape {
-		public class NestedPublicTypeInsideNamescape {
-		}
+  public class PublicTypeInsideNamescape {
+    public class NestedPublicTypeInsideNamescape {
+    }
 
-		protected class NestedProtectedTypeInsideNamespace {
-		}
+    protected class NestedProtectedTypeInsideNamespace {
+    }
 
-		internal class NestedInternalTypeInsideNamespace {
-		}
+    internal class NestedInternalTypeInsideNamespace {
+    }
 
-		private class NestedPrivateTypeInsideNamespace {
-		}
-	}
+    private class NestedPrivateTypeInsideNamespace {
+    }
+  }
 
-	internal class InternalTypeInsideNamespace {
-	}
+  internal class InternalTypeInsideNamespace {
+  }
 
-	class PrivateClassInsideNamespace {
-	}
+  class PrivateClassInsideNamespace {
+  }
 
-	[TestFixture]
-	public class TypesShouldBeInsideNamespacesTest : TypeRuleTestFixture<TypesShouldBeInsideNamespacesRule> {
+  [TestFixture]
+  public class TypesShouldBeInsideNamespacesTest : TypeRuleTestFixture<TypesShouldBeInsideNamespacesRule> {
 
-		private AssemblyDefinition assembly;
+    private AssemblyDefinition assembly;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+    }
 
-		private TypeDefinition GetType (string name)
-		{
-			return assembly.MainModule.GetType (name);
-		}
+    private TypeDefinition GetType (string name)
+    {
+      return assembly.MainModule.GetType (name);
+    }
 
-		[Test]
-		public void OutsideNamespace ()
-		{
-			AssertRuleFailure<PublicTypeOutsideNamescape> (1);
-			AssertRuleDoesNotApply<InternalTypeOutsideNamespace> ();
-			AssertRuleDoesNotApply<PrivateClassOutsideNamespace> ();
-		}
+    [Test]
+    public void OutsideNamespace ()
+    {
+      AssertRuleFailure<PublicTypeOutsideNamescape> (1);
+      AssertRuleDoesNotApply<InternalTypeOutsideNamespace> ();
+      AssertRuleDoesNotApply<PrivateClassOutsideNamespace> ();
+    }
 
-		[Test]
-		public void NestedOutsideNamespace ()
-		{
-			AssertRuleDoesNotApply<PublicTypeOutsideNamescape.NestedPublicTypeOutsideNamescape> ();
+    [Test]
+    public void NestedOutsideNamespace ()
+    {
+      AssertRuleDoesNotApply<PublicTypeOutsideNamescape.NestedPublicTypeOutsideNamescape> ();
 
-			AssertRuleDoesNotApply<PublicTypeOutsideNamescape.NestedInternalTypeOutsideNamespace> ();
+      AssertRuleDoesNotApply<PublicTypeOutsideNamescape.NestedInternalTypeOutsideNamespace> ();
 
-			AssertRuleDoesNotApply (GetType ("PublicTypeOutsideNamescape/NestedProtectedTypeOutsideNamespace"));
+      AssertRuleDoesNotApply (GetType ("PublicTypeOutsideNamescape/NestedProtectedTypeOutsideNamespace"));
 
-			AssertRuleDoesNotApply (GetType ("PublicTypeOutsideNamescape/NestedPrivateClassOutsideNamespace"));
-		}
+      AssertRuleDoesNotApply (GetType ("PublicTypeOutsideNamescape/NestedPrivateClassOutsideNamespace"));
+    }
 
-		[Test]
-		public void InsideNamespace ()
-		{
-			AssertRuleSuccess<PublicTypeInsideNamescape> ();
-			AssertRuleDoesNotApply<InternalTypeInsideNamespace> ();
-			AssertRuleDoesNotApply<PrivateClassInsideNamespace> ();
-		}
+    [Test]
+    public void InsideNamespace ()
+    {
+      AssertRuleSuccess<PublicTypeInsideNamescape> ();
+      AssertRuleDoesNotApply<InternalTypeInsideNamespace> ();
+      AssertRuleDoesNotApply<PrivateClassInsideNamespace> ();
+    }
 
-		[Test]
-		public void NestedInsideNamespace ()
-		{
-			AssertRuleDoesNotApply<PublicTypeInsideNamescape.NestedPublicTypeInsideNamescape> ();
+    [Test]
+    public void NestedInsideNamespace ()
+    {
+      AssertRuleDoesNotApply<PublicTypeInsideNamescape.NestedPublicTypeInsideNamescape> ();
 
-			AssertRuleDoesNotApply<PublicTypeInsideNamescape.NestedInternalTypeInsideNamespace> ();
+      AssertRuleDoesNotApply<PublicTypeInsideNamescape.NestedInternalTypeInsideNamespace> ();
 
-			AssertRuleDoesNotApply (GetType ("Test.Rules.Design.PublicTypeInsideNamescape/NestedProtectedTypeInsideNamespace"));
+      AssertRuleDoesNotApply (GetType ("Test.Rules.Design.PublicTypeInsideNamescape/NestedProtectedTypeInsideNamespace"));
 
-			AssertRuleDoesNotApply (GetType ("Test.Rules.Design.PublicTypeInsideNamescape/NestedPrivateTypeInsideNamespace"));
-		}
-	}
+      AssertRuleDoesNotApply (GetType ("Test.Rules.Design.PublicTypeInsideNamescape/NestedPrivateTypeInsideNamespace"));
+    }
+  }
 }

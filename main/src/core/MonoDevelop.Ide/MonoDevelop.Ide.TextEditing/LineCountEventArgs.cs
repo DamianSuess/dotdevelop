@@ -32,40 +32,40 @@ using MonoDevelop.Projects.Text;
 
 namespace MonoDevelop.Ide.TextEditing
 {
-	
-	public class LineCountEventArgs : TextFileEventArgs
-	{
-		int lineNumber;
-		int lineCount;
-		int column;
-		
-		public int LineNumber {
-			get {
-				return lineNumber;
-			}
-		}
-		
-		public int LineCount {
-			get {
-				return lineCount;
-			}
-		}
-		
-		public int Column {
-			get {
-				return column;
-			}
-		}
-		
-		public LineCountEventArgs (ITextFile textFile, int lineNumber, int lineCount, int column) : base (textFile)
-		{
-			this.lineNumber = lineNumber;
-			this.lineCount  = lineCount;
-			this.column     = column;
-		}
-		
-		public override string ToString ()
-		{
-			return String.Format ("[LineCountEventArgs: LineNumber={0}, LineCount={1}, Column={2}]", lineNumber, lineCount, column);
-		}
-	}}
+  
+  public class LineCountEventArgs : TextFileEventArgs
+  {
+    int lineNumber;
+    int lineCount;
+    int column;
+    
+    public int LineNumber {
+      get {
+        return lineNumber;
+      }
+    }
+    
+    public int LineCount {
+      get {
+        return lineCount;
+      }
+    }
+    
+    public int Column {
+      get {
+        return column;
+      }
+    }
+    
+    public LineCountEventArgs (ITextFile textFile, int lineNumber, int lineCount, int column) : base (textFile)
+    {
+      this.lineNumber = lineNumber;
+      this.lineCount  = lineCount;
+      this.column     = column;
+    }
+    
+    public override string ToString ()
+    {
+      return String.Format ("[LineCountEventArgs: LineNumber={0}, LineCount={1}, Column={2}]", lineNumber, lineCount, column);
+    }
+  }}

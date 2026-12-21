@@ -39,572 +39,572 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class ViewCommandHandlers
-	{
-		IWorkbenchWindow window;
-		Document doc;
+  public class ViewCommandHandlers
+  {
+    IWorkbenchWindow window;
+    Document doc;
 
-		public void Initialize (Document doc)
-		{
-			window = doc.Window;
-			this.doc = doc;
-		}
+    public void Initialize (Document doc)
+    {
+      window = doc.Window;
+      this.doc = doc;
+    }
 
-		public T GetContent <T>() where T : class
-		{
-			return doc.GetContent<T> (true);
-		}
+    public T GetContent <T>() where T : class
+    {
+      return doc.GetContent<T> (true);
+    }
 
-		[CommandHandler (FileCommands.Save)]
-		protected void OnSaveFile ()
-		{
-			doc.Save ();
-		}
+    [CommandHandler (FileCommands.Save)]
+    protected void OnSaveFile ()
+    {
+      doc.Save ();
+    }
 
-		[CommandUpdateHandler (FileCommands.Save)]
-		protected void OnUpdateSaveFile (CommandInfo info)
-		{
-			info.Enabled = doc.IsDirty;
-		}
+    [CommandUpdateHandler (FileCommands.Save)]
+    protected void OnUpdateSaveFile (CommandInfo info)
+    {
+      info.Enabled = doc.IsDirty;
+    }
 
-		[CommandHandler (FileCommands.SaveAs)]
-		protected void OnSaveFileAs ()
-		{
-			doc.SaveAs ();
-		}
+    [CommandHandler (FileCommands.SaveAs)]
+    protected void OnSaveFileAs ()
+    {
+      doc.SaveAs ();
+    }
 
-		[CommandUpdateHandler (FileCommands.SaveAs)]
-		protected void OnUpdateSaveFileAs (CommandInfo info)
-		{
-			info.Enabled = doc.IsFile && !doc.IsViewOnly;
-		}
+    [CommandUpdateHandler (FileCommands.SaveAs)]
+    protected void OnUpdateSaveFileAs (CommandInfo info)
+    {
+      info.Enabled = doc.IsFile && !doc.IsViewOnly;
+    }
 
-		[CommandHandler (FileCommands.ReloadFile)]
-		protected void OnReloadFile ()
-		{
-			if (MessageService.GenericAlert (MonoDevelop.Ide.Gui.Stock.Warning,
-			                                GettextCatalog.GetString ("Revert unsaved changes to document '{0}'?", Path.GetFileName (doc.Name)),
-			                                GettextCatalog.GetString ("All changes made to the document will be permanently lost."), 0, AlertButton.Cancel, AlertButton.Revert) == AlertButton.Revert)
-				doc.Reload ();
-		}
+    [CommandHandler (FileCommands.ReloadFile)]
+    protected void OnReloadFile ()
+    {
+      if (MessageService.GenericAlert (MonoDevelop.Ide.Gui.Stock.Warning,
+                                      GettextCatalog.GetString ("Revert unsaved changes to document '{0}'?", Path.GetFileName (doc.Name)),
+                                      GettextCatalog.GetString ("All changes made to the document will be permanently lost."), 0, AlertButton.Cancel, AlertButton.Revert) == AlertButton.Revert)
+        doc.Reload ();
+    }
 
-		[CommandUpdateHandler (FileCommands.ReloadFile)]
-		protected void OnUpdateReloadFile (CommandInfo info)
-		{
-			info.Enabled = !doc.IsNewDocument && !doc.IsViewOnly && !doc.IsDirty;
-		}
+    [CommandUpdateHandler (FileCommands.ReloadFile)]
+    protected void OnUpdateReloadFile (CommandInfo info)
+    {
+      info.Enabled = !doc.IsNewDocument && !doc.IsViewOnly && !doc.IsDirty;
+    }
 
-		[CommandHandler (FileCommands.OpenContainingFolder)]
-		protected void OnOpenFolder ()
-		{
-			// A tab will always hold a file, never a folder.
-			FilePath path = Path.GetDirectoryName (doc.FileName);
-			IdeServices.DesktopService.OpenFolder (path, doc.FileName);
-		}
+    [CommandHandler (FileCommands.OpenContainingFolder)]
+    protected void OnOpenFolder ()
+    {
+      // A tab will always hold a file, never a folder.
+      FilePath path = Path.GetDirectoryName (doc.FileName);
+      IdeServices.DesktopService.OpenFolder (path, doc.FileName);
+    }
 
-		[CommandUpdateHandler (FileCommands.OpenContainingFolder)]
-		protected void OnUpdateOpenFolder (CommandInfo info)
-		{
-			info.Visible = doc != null && !doc.FileName.IsNullOrEmpty;
-			info.Enabled = info.Visible;
-		}
-
-
-		/*** Edit commands ***/
-
-		[CommandHandler (EditCommands.Undo)]
-		protected void OnUndo ()
-		{
-			IUndoHandler editable = GetContent <IUndoHandler> ();
-			if (editable != null)
-				editable.Undo();
-		}
-
-		[CommandUpdateHandler (EditCommands.Undo)]
-		protected void OnUpdateUndo (CommandInfo info)
-		{
-			IUndoHandler textBuffer = GetContent <IUndoHandler> ();
-			info.Enabled = textBuffer != null && textBuffer.EnableUndo;
-		}
-
-		[CommandHandler (EditCommands.Redo)]
-		protected void OnRedo ()
-		{
-			IUndoHandler editable = GetContent <IUndoHandler> ();
-			if (editable != null) {
-				editable.Redo();
-			}
-		}
-
-		[CommandUpdateHandler (EditCommands.Redo)]
-		protected void OnUpdateRedo (CommandInfo info)
-		{
-			IUndoHandler textBuffer = GetContent <IUndoHandler> ();
-			info.Enabled = textBuffer != null && textBuffer.EnableRedo;
-		}
-
-		[CommandHandler (EditCommands.Cut)]
-		protected void OnCut ()
-		{
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (handler != null)
-				handler.Cut ();
-		}
-
-		[CommandUpdateHandler (EditCommands.Cut)]
-		protected void OnUpdateCut (CommandInfo info)
-		{
-			bool inWpf = false;
-			#if WIN32
-			if (System.Windows.Input.Keyboard.FocusedElement != null)
-				inWpf = true;
-			#endif
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (!inWpf && handler != null && handler.EnableCut)
-				info.Enabled = true;
-			else
-				info.Bypass = true;
-		}
-
-		[CommandHandler (EditCommands.Copy)]
-		protected void OnCopy ()
-		{
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (handler != null)
-				handler.Copy ();
-		}
-
-		[CommandUpdateHandler (EditCommands.Copy)]
-		protected void OnUpdateCopy (CommandInfo info)
-		{
-			bool inWpf = false;
-			#if WIN32
-			if (System.Windows.Input.Keyboard.FocusedElement != null)
-				inWpf = true;
-			#endif
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (!inWpf && handler != null && handler.EnableCopy)
-				info.Enabled = true;
-			else
-				info.Bypass = true;
-		}
-
-		[CommandHandler (EditCommands.Paste)]
-		protected void OnPaste ()
-		{
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (handler != null)
-				handler.Paste ();
-		}
-
-		[CommandUpdateHandler (EditCommands.Paste)]
-		protected void OnUpdatePaste (CommandInfo info)
-		{
-			bool inWpf = false;
-			#if WIN32
-			if (System.Windows.Input.Keyboard.FocusedElement != null)
-				inWpf = true;
-			#endif
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (!inWpf && handler != null && handler.EnablePaste)
-				info.Enabled = true;
-			else
-				info.Bypass = true;
-		}
-
-		[CommandHandler (EditCommands.Delete)]
-		protected void OnDelete ()
-		{
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (handler != null)
-				handler.Delete ();
-		}
-
-		[CommandUpdateHandler (EditCommands.Delete)]
-		protected void OnUpdateDelete (CommandInfo info)
-		{
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (handler != null)
-				info.Enabled = handler.EnableDelete;
-			else
-				info.Bypass = true;
-		}
-
-		[CommandHandler (EditCommands.SelectAll)]
-		protected void OnSelectAll ()
-		{
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (handler != null)
-				handler.SelectAll ();
-		}
-
-		[CommandUpdateHandler (EditCommands.SelectAll)]
-		protected void OnUpdateSelectAll (CommandInfo info)
-		{
-			bool inWpf = false;
-			#if WIN32
-			if (System.Windows.Input.Keyboard.FocusedElement != null)
-				inWpf = true;
-			#endif
-			IClipboardHandler handler = GetContent <IClipboardHandler> ();
-			if (!inWpf && handler != null)
-				info.Enabled = handler.EnableSelectAll;
-			else
-				info.Bypass = true;
-		}
-
-		[CommandHandler (EditCommands.UppercaseSelection)]
-		public void OnUppercaseSelection ()
-		{
-			var buffer = GetContent <TextEditor> ();
-			if (buffer == null)
-				return;
-
-			string selectedText = buffer.SelectedText;
-			if (string.IsNullOrEmpty (selectedText)) {
-				int pos = buffer.CaretOffset;
-				string ch = buffer.GetTextAt (pos, 1);
-				string upper = ch.ToUpper ();
-				if (upper == ch) {
-					buffer.CaretOffset = pos + 1;
-					return;
-				}
-				using (var undo = buffer.OpenUndoGroup ()) {
-					buffer.RemoveText (pos, 1);
-					buffer.InsertText (pos, upper);
-					buffer.CaretOffset = pos + 1;
-				}
-			} else {
-				string newText = selectedText.ToUpper ();
-				if (newText == selectedText)
-					return;
-				int startPos = buffer.SelectionRange.Offset;
-				using (var undo = buffer.OpenUndoGroup ()) {
-					buffer.RemoveText (startPos, selectedText.Length);
-					buffer.InsertText (startPos, newText);
-					buffer.SetSelection (startPos, startPos + newText.Length);
-				}
-			}
-		}
-
-		[CommandUpdateHandler (EditCommands.UppercaseSelection)]
-		protected void OnUppercaseSelection (CommandInfo info)
-		{
-			var buffer = GetContent <TextEditor> ();
-			info.Enabled = buffer != null;
-		}
-
-		[CommandHandler (EditCommands.LowercaseSelection)]
-		public void OnLowercaseSelection ()
-		{
-			var buffer = GetContent <TextEditor> ();
-			if (buffer == null)
-				return;
-
-			string selectedText = buffer.SelectedText;
-			if (string.IsNullOrEmpty (selectedText)) {
-				int pos = buffer.CaretOffset;
-				string ch = buffer.GetTextAt (pos, 1);
-				string lower = ch.ToLower ();
-				if (lower == ch) {
-					buffer.CaretOffset = pos + 1;
-					return;
-				};
-				using (var undo = buffer.OpenUndoGroup ()) {
-					buffer.RemoveText (pos, 1);
-					buffer.InsertText (pos, lower);
-					buffer.CaretOffset = pos + 1;
-				}
-			} else {
-				string newText = selectedText.ToLower ();
-				if (newText == selectedText)
-					return;
-				int startPos = buffer.SelectionRange.Offset;
-				using (var undo = buffer.OpenUndoGroup ()) {
-					buffer.RemoveText (startPos, selectedText.Length);
-					buffer.InsertText (startPos, newText);
-					buffer.SetSelection (startPos, startPos + newText.Length);
-				}
-			}
-		}
-
-		[CommandUpdateHandler (EditCommands.LowercaseSelection)]
-		protected void OnLowercaseSelection (CommandInfo info)
-		{
-			var buffer = GetContent <TextEditor> ();
-			info.Enabled = buffer != null;
-		}
+    [CommandUpdateHandler (FileCommands.OpenContainingFolder)]
+    protected void OnUpdateOpenFolder (CommandInfo info)
+    {
+      info.Visible = doc != null && !doc.FileName.IsNullOrEmpty;
+      info.Enabled = info.Visible;
+    }
 
 
-		// Text editor commands
+    /*** Edit commands ***/
 
-		[CommandUpdateHandler (TextEditorCommands.CharLeft)]
-		[CommandUpdateHandler (TextEditorCommands.CharRight)]
-		[CommandUpdateHandler (TextEditorCommands.DeleteLeftChar)]
-		[CommandUpdateHandler (TextEditorCommands.DeleteLine)]
-		[CommandUpdateHandler (TextEditorCommands.DeleteRightChar)]
-		[CommandUpdateHandler (TextEditorCommands.DocumentEnd)]
-		[CommandUpdateHandler (TextEditorCommands.DocumentStart)]
-		[CommandUpdateHandler (TextEditorCommands.LineDown)]
-		[CommandUpdateHandler (TextEditorCommands.LineEnd)]
-		[CommandUpdateHandler (TextEditorCommands.LineStart)]
-		[CommandUpdateHandler (TextEditorCommands.LineUp)]
-		protected void OnUpdateLineEnd (CommandInfo info)
-		{
-			// If the current document is not an editor, just ignore the text
-			// editor commands.
-			info.Bypass = doc.Editor?.HasFocus == false;
-		}
+    [CommandHandler (EditCommands.Undo)]
+    protected void OnUndo ()
+    {
+      IUndoHandler editable = GetContent <IUndoHandler> ();
+      if (editable != null)
+        editable.Undo();
+    }
 
-		[CommandHandler (TextEditorCommands.LineEnd)]
-		protected void OnLineEnd ()
-		{
-			doc.Editor.EditorOperations.MoveToEndOfLine (false);
-		}
+    [CommandUpdateHandler (EditCommands.Undo)]
+    protected void OnUpdateUndo (CommandInfo info)
+    {
+      IUndoHandler textBuffer = GetContent <IUndoHandler> ();
+      info.Enabled = textBuffer != null && textBuffer.EnableUndo;
+    }
 
-		[CommandHandler (TextEditorCommands.LineStart)]
-		protected void OnLineStart ()
-		{
-			doc.Editor.EditorOperations.MoveToStartOfLine (false);
-		}
+    [CommandHandler (EditCommands.Redo)]
+    protected void OnRedo ()
+    {
+      IUndoHandler editable = GetContent <IUndoHandler> ();
+      if (editable != null) {
+        editable.Redo();
+      }
+    }
 
-		[CommandHandler (TextEditorCommands.DeleteLeftChar)]
-		protected void OnDeleteLeftChar ()
-		{
-			doc.Editor.EditorOperations.Backspace ();
-		}
+    [CommandUpdateHandler (EditCommands.Redo)]
+    protected void OnUpdateRedo (CommandInfo info)
+    {
+      IUndoHandler textBuffer = GetContent <IUndoHandler> ();
+      info.Enabled = textBuffer != null && textBuffer.EnableRedo;
+    }
 
-		[CommandHandler (TextEditorCommands.DeleteRightChar)]
-		protected void OnDeleteRightChar ()
-		{
-			doc.Editor.EditorOperations.Delete ();
-		}
+    [CommandHandler (EditCommands.Cut)]
+    protected void OnCut ()
+    {
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (handler != null)
+        handler.Cut ();
+    }
 
-		[CommandHandler (TextEditorCommands.CharLeft)]
-		protected void OnCharLeft ()
-		{
-			doc.Editor.EditorOperations.MoveToPreviousCharacter (false);
-		}
+    [CommandUpdateHandler (EditCommands.Cut)]
+    protected void OnUpdateCut (CommandInfo info)
+    {
+      bool inWpf = false;
+      #if WIN32
+      if (System.Windows.Input.Keyboard.FocusedElement != null)
+        inWpf = true;
+      #endif
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (!inWpf && handler != null && handler.EnableCut)
+        info.Enabled = true;
+      else
+        info.Bypass = true;
+    }
 
-		[CommandHandler (TextEditorCommands.CharRight)]
-		protected void OnCharRight ()
-		{
-			doc.Editor.EditorOperations.MoveToNextCharacter (false);
-		}
+    [CommandHandler (EditCommands.Copy)]
+    protected void OnCopy ()
+    {
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (handler != null)
+        handler.Copy ();
+    }
 
-		[CommandHandler (TextEditorCommands.LineUp)]
-		protected void OnLineUp ()
-		{
-			doc.Editor.EditorOperations.MoveLineUp (false);
-		}
+    [CommandUpdateHandler (EditCommands.Copy)]
+    protected void OnUpdateCopy (CommandInfo info)
+    {
+      bool inWpf = false;
+      #if WIN32
+      if (System.Windows.Input.Keyboard.FocusedElement != null)
+        inWpf = true;
+      #endif
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (!inWpf && handler != null && handler.EnableCopy)
+        info.Enabled = true;
+      else
+        info.Bypass = true;
+    }
 
-		[CommandHandler (TextEditorCommands.LineDown)]
-		protected void OnLineDown ()
-		{
-			doc.Editor.EditorOperations.MoveLineDown (false);
-		}
+    [CommandHandler (EditCommands.Paste)]
+    protected void OnPaste ()
+    {
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (handler != null)
+        handler.Paste ();
+    }
 
-		[CommandHandler (TextEditorCommands.DocumentStart)]
-		protected void OnDocumentStart ()
-		{
-			doc.Editor.EditorOperations.MoveToStartOfDocument (false);
-		}
+    [CommandUpdateHandler (EditCommands.Paste)]
+    protected void OnUpdatePaste (CommandInfo info)
+    {
+      bool inWpf = false;
+      #if WIN32
+      if (System.Windows.Input.Keyboard.FocusedElement != null)
+        inWpf = true;
+      #endif
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (!inWpf && handler != null && handler.EnablePaste)
+        info.Enabled = true;
+      else
+        info.Bypass = true;
+    }
 
-		[CommandHandler (TextEditorCommands.DocumentEnd)]
-		protected void OnDocumentEnd ()
-		{
-			doc.Editor.EditorOperations.MoveToEndOfDocument (false);
-		}
+    [CommandHandler (EditCommands.Delete)]
+    protected void OnDelete ()
+    {
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (handler != null)
+        handler.Delete ();
+    }
 
-		[CommandHandler (TextEditorCommands.DeleteLine)]
-		protected void OnDeleteLine ()
-		{
-			var line = doc.Editor.GetLine (doc.Editor.CaretLocation.Line);
-			doc.Editor.RemoveText (line.Offset, line.LengthIncludingDelimiter);
-		}
+    [CommandUpdateHandler (EditCommands.Delete)]
+    protected void OnUpdateDelete (CommandInfo info)
+    {
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (handler != null)
+        info.Enabled = handler.EnableDelete;
+      else
+        info.Bypass = true;
+    }
 
-		struct RemoveInfo
-		{
-			public int Position { get; set; }
-			public int Length { get; set; }
+    [CommandHandler (EditCommands.SelectAll)]
+    protected void OnSelectAll ()
+    {
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (handler != null)
+        handler.SelectAll ();
+    }
 
-			public static readonly RemoveInfo Empty = new RemoveInfo (-1, -1);
+    [CommandUpdateHandler (EditCommands.SelectAll)]
+    protected void OnUpdateSelectAll (CommandInfo info)
+    {
+      bool inWpf = false;
+      #if WIN32
+      if (System.Windows.Input.Keyboard.FocusedElement != null)
+        inWpf = true;
+      #endif
+      IClipboardHandler handler = GetContent <IClipboardHandler> ();
+      if (!inWpf && handler != null)
+        info.Enabled = handler.EnableSelectAll;
+      else
+        info.Bypass = true;
+    }
 
-			public bool IsEmpty {
-				get {
-					return Length <= 0;
-				}
-			}
+    [CommandHandler (EditCommands.UppercaseSelection)]
+    public void OnUppercaseSelection ()
+    {
+      var buffer = GetContent <TextEditor> ();
+      if (buffer == null)
+        return;
 
-			RemoveInfo (int position, int length): this ()
-			{
-				Position = position;
-				Length = length;
-			}
+      string selectedText = buffer.SelectedText;
+      if (string.IsNullOrEmpty (selectedText)) {
+        int pos = buffer.CaretOffset;
+        string ch = buffer.GetTextAt (pos, 1);
+        string upper = ch.ToUpper ();
+        if (upper == ch) {
+          buffer.CaretOffset = pos + 1;
+          return;
+        }
+        using (var undo = buffer.OpenUndoGroup ()) {
+          buffer.RemoveText (pos, 1);
+          buffer.InsertText (pos, upper);
+          buffer.CaretOffset = pos + 1;
+        }
+      } else {
+        string newText = selectedText.ToUpper ();
+        if (newText == selectedText)
+          return;
+        int startPos = buffer.SelectionRange.Offset;
+        using (var undo = buffer.OpenUndoGroup ()) {
+          buffer.RemoveText (startPos, selectedText.Length);
+          buffer.InsertText (startPos, newText);
+          buffer.SetSelection (startPos, startPos + newText.Length);
+        }
+      }
+    }
 
-			public static bool IsWhiteSpace (char ch)
-			{
-				return ch == ' ' || ch == '\t' || ch == '\v';
-			}
+    [CommandUpdateHandler (EditCommands.UppercaseSelection)]
+    protected void OnUppercaseSelection (CommandInfo info)
+    {
+      var buffer = GetContent <TextEditor> ();
+      info.Enabled = buffer != null;
+    }
 
-			public static RemoveInfo GetRemoveInfo (TextEditor document, ref int pos)
-			{
-				int len = 0;
-				while (pos > 0 && IsWhiteSpace (document.GetCharAt (pos))) {
-					--pos;
-					++len;
-				}
-				if (len > 0) {
-					pos++;
-					return new RemoveInfo (pos, len);
-				}
-				return Empty;
-			}
+    [CommandHandler (EditCommands.LowercaseSelection)]
+    public void OnLowercaseSelection ()
+    {
+      var buffer = GetContent <TextEditor> ();
+      if (buffer == null)
+        return;
 
-			public override string ToString ()
-			{
-				return string.Format ("[RemoveInfo: Position={0}, Length={1}]", Position, Length);
-			}
-		}
+      string selectedText = buffer.SelectedText;
+      if (string.IsNullOrEmpty (selectedText)) {
+        int pos = buffer.CaretOffset;
+        string ch = buffer.GetTextAt (pos, 1);
+        string lower = ch.ToLower ();
+        if (lower == ch) {
+          buffer.CaretOffset = pos + 1;
+          return;
+        };
+        using (var undo = buffer.OpenUndoGroup ()) {
+          buffer.RemoveText (pos, 1);
+          buffer.InsertText (pos, lower);
+          buffer.CaretOffset = pos + 1;
+        }
+      } else {
+        string newText = selectedText.ToLower ();
+        if (newText == selectedText)
+          return;
+        int startPos = buffer.SelectionRange.Offset;
+        using (var undo = buffer.OpenUndoGroup ()) {
+          buffer.RemoveText (startPos, selectedText.Length);
+          buffer.InsertText (startPos, newText);
+          buffer.SetSelection (startPos, startPos + newText.Length);
+        }
+      }
+    }
 
-		[CommandHandler (EditCommands.RemoveTrailingWhiteSpaces)]
-		public void OnRemoveTrailingWhiteSpaces ()
-		{
-			var data = doc.Editor;
-			if (data == null)
-				return;
+    [CommandUpdateHandler (EditCommands.LowercaseSelection)]
+    protected void OnLowercaseSelection (CommandInfo info)
+    {
+      var buffer = GetContent <TextEditor> ();
+      info.Enabled = buffer != null;
+    }
 
-			System.Collections.Generic.List<RemoveInfo> removeList = new System.Collections.Generic.List<RemoveInfo> ();
-			int pos = data.Length - 1;
-			RemoveInfo removeInfo = RemoveInfo.GetRemoveInfo (data, ref pos);
-			if (!removeInfo.IsEmpty)
-				removeList.Add (removeInfo);
 
-			while (pos >= 0) {
-				char ch = data.GetCharAt (pos);
-				if (ch == '\n' || ch == '\r') {
-					if (RemoveInfo.IsWhiteSpace (data.GetCharAt (pos - 1))) {
-						--pos;
-						removeInfo = RemoveInfo.GetRemoveInfo (data, ref pos);
-						if (!removeInfo.IsEmpty)
-							removeList.Add (removeInfo);
-					}
-				}
-				--pos;
-			}
-			using (var undo = data.OpenUndoGroup ()) {
-				foreach (var info in removeList) {
-					data.RemoveText (info.Position, info.Length);
-				}
-			}
-		}
+    // Text editor commands
 
-		[CommandUpdateHandler (EditCommands.RemoveTrailingWhiteSpaces)]
-		protected void OnRemoveTrailingWhiteSpaces (CommandInfo info)
-		{
-			info.Enabled = GetContent <TextEditor> () != null;
-		}
+    [CommandUpdateHandler (TextEditorCommands.CharLeft)]
+    [CommandUpdateHandler (TextEditorCommands.CharRight)]
+    [CommandUpdateHandler (TextEditorCommands.DeleteLeftChar)]
+    [CommandUpdateHandler (TextEditorCommands.DeleteLine)]
+    [CommandUpdateHandler (TextEditorCommands.DeleteRightChar)]
+    [CommandUpdateHandler (TextEditorCommands.DocumentEnd)]
+    [CommandUpdateHandler (TextEditorCommands.DocumentStart)]
+    [CommandUpdateHandler (TextEditorCommands.LineDown)]
+    [CommandUpdateHandler (TextEditorCommands.LineEnd)]
+    [CommandUpdateHandler (TextEditorCommands.LineStart)]
+    [CommandUpdateHandler (TextEditorCommands.LineUp)]
+    protected void OnUpdateLineEnd (CommandInfo info)
+    {
+      // If the current document is not an editor, just ignore the text
+      // editor commands.
+      info.Bypass = doc.Editor?.HasFocus == false;
+    }
 
-		#region Folding
-		bool IsFoldMarkerMarginEnabled {
-			get {
-				return DefaultSourceEditorOptions.Instance.ShowFoldMargin;
-			}
-		}
+    [CommandHandler (TextEditorCommands.LineEnd)]
+    protected void OnLineEnd ()
+    {
+      doc.Editor.EditorOperations.MoveToEndOfLine (false);
+    }
 
-		[CommandHandler (EditCommands.EnableDisableFolding)]
-		protected void EnableDisableFolding ()
-		{
-			DefaultSourceEditorOptions.Instance.ShowFoldMargin = !DefaultSourceEditorOptions.Instance.ShowFoldMargin;
-		}
+    [CommandHandler (TextEditorCommands.LineStart)]
+    protected void OnLineStart ()
+    {
+      doc.Editor.EditorOperations.MoveToStartOfLine (false);
+    }
 
-		[CommandUpdateHandler (EditCommands.EnableDisableFolding)]
-		protected void UpdateEnableDisableFolding (CommandInfo info)
-		{
+    [CommandHandler (TextEditorCommands.DeleteLeftChar)]
+    protected void OnDeleteLeftChar ()
+    {
+      doc.Editor.EditorOperations.Backspace ();
+    }
+
+    [CommandHandler (TextEditorCommands.DeleteRightChar)]
+    protected void OnDeleteRightChar ()
+    {
+      doc.Editor.EditorOperations.Delete ();
+    }
+
+    [CommandHandler (TextEditorCommands.CharLeft)]
+    protected void OnCharLeft ()
+    {
+      doc.Editor.EditorOperations.MoveToPreviousCharacter (false);
+    }
+
+    [CommandHandler (TextEditorCommands.CharRight)]
+    protected void OnCharRight ()
+    {
+      doc.Editor.EditorOperations.MoveToNextCharacter (false);
+    }
+
+    [CommandHandler (TextEditorCommands.LineUp)]
+    protected void OnLineUp ()
+    {
+      doc.Editor.EditorOperations.MoveLineUp (false);
+    }
+
+    [CommandHandler (TextEditorCommands.LineDown)]
+    protected void OnLineDown ()
+    {
+      doc.Editor.EditorOperations.MoveLineDown (false);
+    }
+
+    [CommandHandler (TextEditorCommands.DocumentStart)]
+    protected void OnDocumentStart ()
+    {
+      doc.Editor.EditorOperations.MoveToStartOfDocument (false);
+    }
+
+    [CommandHandler (TextEditorCommands.DocumentEnd)]
+    protected void OnDocumentEnd ()
+    {
+      doc.Editor.EditorOperations.MoveToEndOfDocument (false);
+    }
+
+    [CommandHandler (TextEditorCommands.DeleteLine)]
+    protected void OnDeleteLine ()
+    {
+      var line = doc.Editor.GetLine (doc.Editor.CaretLocation.Line);
+      doc.Editor.RemoveText (line.Offset, line.LengthIncludingDelimiter);
+    }
+
+    struct RemoveInfo
+    {
+      public int Position { get; set; }
+      public int Length { get; set; }
+
+      public static readonly RemoveInfo Empty = new RemoveInfo (-1, -1);
+
+      public bool IsEmpty {
+        get {
+          return Length <= 0;
+        }
+      }
+
+      RemoveInfo (int position, int length): this ()
+      {
+        Position = position;
+        Length = length;
+      }
+
+      public static bool IsWhiteSpace (char ch)
+      {
+        return ch == ' ' || ch == '\t' || ch == '\v';
+      }
+
+      public static RemoveInfo GetRemoveInfo (TextEditor document, ref int pos)
+      {
+        int len = 0;
+        while (pos > 0 && IsWhiteSpace (document.GetCharAt (pos))) {
+          --pos;
+          ++len;
+        }
+        if (len > 0) {
+          pos++;
+          return new RemoveInfo (pos, len);
+        }
+        return Empty;
+      }
+
+      public override string ToString ()
+      {
+        return string.Format ("[RemoveInfo: Position={0}, Length={1}]", Position, Length);
+      }
+    }
+
+    [CommandHandler (EditCommands.RemoveTrailingWhiteSpaces)]
+    public void OnRemoveTrailingWhiteSpaces ()
+    {
+      var data = doc.Editor;
+      if (data == null)
+        return;
+
+      System.Collections.Generic.List<RemoveInfo> removeList = new System.Collections.Generic.List<RemoveInfo> ();
+      int pos = data.Length - 1;
+      RemoveInfo removeInfo = RemoveInfo.GetRemoveInfo (data, ref pos);
+      if (!removeInfo.IsEmpty)
+        removeList.Add (removeInfo);
+
+      while (pos >= 0) {
+        char ch = data.GetCharAt (pos);
+        if (ch == '\n' || ch == '\r') {
+          if (RemoveInfo.IsWhiteSpace (data.GetCharAt (pos - 1))) {
+            --pos;
+            removeInfo = RemoveInfo.GetRemoveInfo (data, ref pos);
+            if (!removeInfo.IsEmpty)
+              removeList.Add (removeInfo);
+          }
+        }
+        --pos;
+      }
+      using (var undo = data.OpenUndoGroup ()) {
+        foreach (var info in removeList) {
+          data.RemoveText (info.Position, info.Length);
+        }
+      }
+    }
+
+    [CommandUpdateHandler (EditCommands.RemoveTrailingWhiteSpaces)]
+    protected void OnRemoveTrailingWhiteSpaces (CommandInfo info)
+    {
+      info.Enabled = GetContent <TextEditor> () != null;
+    }
+
+    #region Folding
+    bool IsFoldMarkerMarginEnabled {
+      get {
+        return DefaultSourceEditorOptions.Instance.ShowFoldMargin;
+      }
+    }
+
+    [CommandHandler (EditCommands.EnableDisableFolding)]
+    protected void EnableDisableFolding ()
+    {
+      DefaultSourceEditorOptions.Instance.ShowFoldMargin = !DefaultSourceEditorOptions.Instance.ShowFoldMargin;
+    }
+
+    [CommandUpdateHandler (EditCommands.EnableDisableFolding)]
+    protected void UpdateEnableDisableFolding (CommandInfo info)
+    {
 #if WINDOWS
-			info.Enabled = info.Visible = false;
+      info.Enabled = info.Visible = false;
 #else
-			info.Text = IsFoldMarkerMarginEnabled ? GettextCatalog.GetString ("Disable _Folding") : GettextCatalog.GetString ("Enable _Folding");
-		//oe	info.Enabled = GetContent<IFoldable> () != null ||
-		//oe		GetContent<Microsoft.VisualStudio.Text.Editor.ITextView3> () != null;
-		//oe	// As we need to support both the new and the legacy editor, we need to check if perhaps
-		//oe	// we are running in the new one. The legacy editor already implements <see cref="ITextView"/>
-		//oe	// so we can't simply look for that and we do not want to import anything related to Cocoa.
-			info.Enabled = GetContent<IFoldable> () != null;
+      info.Text = IsFoldMarkerMarginEnabled ? GettextCatalog.GetString ("Disable _Folding") : GettextCatalog.GetString ("Enable _Folding");
+    //oe  info.Enabled = GetContent<IFoldable> () != null ||
+    //oe    GetContent<Microsoft.VisualStudio.Text.Editor.ITextView3> () != null;
+    //oe  // As we need to support both the new and the legacy editor, we need to check if perhaps
+    //oe  // we are running in the new one. The legacy editor already implements <see cref="ITextView"/>
+    //oe  // so we can't simply look for that and we do not want to import anything related to Cocoa.
+      info.Enabled = GetContent<IFoldable> () != null;
 #endif
-		}
+    }
 
-		[CommandUpdateHandler (EditCommands.ToggleAllFoldings)]
-		[CommandUpdateHandler (EditCommands.FoldDefinitions)]
-		[CommandUpdateHandler (EditCommands.ToggleFolding)]
-		protected void UpdateFoldCommands (CommandInfo info)
-		{
-			info.Enabled = GetContent <IFoldable> () != null && IsFoldMarkerMarginEnabled;
-		}
+    [CommandUpdateHandler (EditCommands.ToggleAllFoldings)]
+    [CommandUpdateHandler (EditCommands.FoldDefinitions)]
+    [CommandUpdateHandler (EditCommands.ToggleFolding)]
+    protected void UpdateFoldCommands (CommandInfo info)
+    {
+      info.Enabled = GetContent <IFoldable> () != null && IsFoldMarkerMarginEnabled;
+    }
 
-		[CommandHandler (EditCommands.ToggleAllFoldings)]
-		protected void ToggleAllFoldings ()
-		{
-			GetContent <IFoldable> ().ToggleAllFoldings ();
-		}
+    [CommandHandler (EditCommands.ToggleAllFoldings)]
+    protected void ToggleAllFoldings ()
+    {
+      GetContent <IFoldable> ().ToggleAllFoldings ();
+    }
 
-		[CommandHandler (EditCommands.FoldDefinitions)]
-		protected void FoldDefinitions ()
-		{
-			GetContent <IFoldable> ().FoldDefinitions ();
-		}
+    [CommandHandler (EditCommands.FoldDefinitions)]
+    protected void FoldDefinitions ()
+    {
+      GetContent <IFoldable> ().FoldDefinitions ();
+    }
 
-		[CommandHandler (EditCommands.ToggleFolding)]
-		protected void ToggleFolding ()
-		{
-			GetContent <IFoldable> ().ToggleFolding ();
-		}
+    [CommandHandler (EditCommands.ToggleFolding)]
+    protected void ToggleFolding ()
+    {
+      GetContent <IFoldable> ().ToggleFolding ();
+    }
 
-		#endregion
+    #endregion
 
-		#region Bookmarks
-		[CommandUpdateHandler (SearchCommands.ToggleBookmark)]
-		[CommandUpdateHandler (SearchCommands.PrevBookmark)]
-		[CommandUpdateHandler (SearchCommands.NextBookmark)]
-		[CommandUpdateHandler (SearchCommands.ClearBookmarks)]
-		protected void UpdateBookmarkCommands (CommandInfo info)
-		{
-			info.Enabled = GetContent <IBookmarkBuffer> () != null;
-		}
+    #region Bookmarks
+    [CommandUpdateHandler (SearchCommands.ToggleBookmark)]
+    [CommandUpdateHandler (SearchCommands.PrevBookmark)]
+    [CommandUpdateHandler (SearchCommands.NextBookmark)]
+    [CommandUpdateHandler (SearchCommands.ClearBookmarks)]
+    protected void UpdateBookmarkCommands (CommandInfo info)
+    {
+      info.Enabled = GetContent <IBookmarkBuffer> () != null;
+    }
 
-		[CommandHandler (SearchCommands.ToggleBookmark)]
-		public void ToggleBookmark ()
-		{
-			IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
-			Debug.Assert (markBuffer != null);
-			int position = markBuffer.CursorPosition;
-			markBuffer.SetBookmarked (position, !markBuffer.IsBookmarked (position));
-		}
+    [CommandHandler (SearchCommands.ToggleBookmark)]
+    public void ToggleBookmark ()
+    {
+      IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
+      Debug.Assert (markBuffer != null);
+      int position = markBuffer.CursorPosition;
+      markBuffer.SetBookmarked (position, !markBuffer.IsBookmarked (position));
+    }
 
-		[CommandHandler (SearchCommands.PrevBookmark)]
-		public void PrevBookmark ()
-		{
-			IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
-			Debug.Assert (markBuffer != null);
-			markBuffer.PrevBookmark ();
-		}
+    [CommandHandler (SearchCommands.PrevBookmark)]
+    public void PrevBookmark ()
+    {
+      IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
+      Debug.Assert (markBuffer != null);
+      markBuffer.PrevBookmark ();
+    }
 
-		[CommandHandler (SearchCommands.NextBookmark)]
-		public void NextBookmark ()
-		{
-			IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
-			Debug.Assert (markBuffer != null);
-			markBuffer.NextBookmark ();
-		}
+    [CommandHandler (SearchCommands.NextBookmark)]
+    public void NextBookmark ()
+    {
+      IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
+      Debug.Assert (markBuffer != null);
+      markBuffer.NextBookmark ();
+    }
 
-		[CommandHandler (SearchCommands.ClearBookmarks)]
-		public void ClearBookmarks ()
-		{
-			IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
-			Debug.Assert (markBuffer != null);
-			markBuffer.ClearBookmarks ();
-		}
-		#endregion
+    [CommandHandler (SearchCommands.ClearBookmarks)]
+    public void ClearBookmarks ()
+    {
+      IBookmarkBuffer markBuffer = GetContent <IBookmarkBuffer> ();
+      Debug.Assert (markBuffer != null);
+      markBuffer.ClearBookmarks ();
+    }
+    #endregion
 
-	}
+  }
 }

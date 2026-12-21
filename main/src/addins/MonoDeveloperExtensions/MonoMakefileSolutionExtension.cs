@@ -29,13 +29,13 @@ using System.Threading.Tasks;
 
 namespace MonoDeveloper
 {
-	public class MonoMakefileSolutionExtension: SolutionExtension
-	{
-		protected override Task Save (MonoDevelop.Core.ProgressMonitor monitor)
-		{
-			// Saving is not supported, don't do anything.
-			return Task.FromResult (0);
-		}
-	}
+  public class MonoMakefileSolutionExtension: SolutionExtension
+  {
+    protected override Task Save (MonoDevelop.Core.ProgressMonitor monitor)
+    {
+      // Saving is not supported, don't do anything.
+      return Task.FromResult (0);
+    }
+  }
 }
 

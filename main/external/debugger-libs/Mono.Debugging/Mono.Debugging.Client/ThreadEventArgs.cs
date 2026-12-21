@@ -29,15 +29,15 @@ using System;
 
 namespace Mono.Debugging.Client
 {
-	public class ThreadEventArgs : EventArgs
-	{
-		public ThreadEventArgs (int threadId)
-		{
-			ThreadId = threadId;
-		}
+  public class ThreadEventArgs : EventArgs
+  {
+    public ThreadEventArgs (int threadId)
+    {
+      ThreadId = threadId;
+    }
 
-		public int ThreadId {
-			get; private set;
-		}
-	}
+    public int ThreadId {
+      get; private set;
+    }
+  }
 }

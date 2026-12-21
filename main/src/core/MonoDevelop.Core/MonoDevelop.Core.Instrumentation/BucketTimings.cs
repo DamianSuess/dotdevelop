@@ -31,48 +31,48 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.Core.Instrumentation
 {
-	public class BucketTimings
-	{
-		readonly int [] buckets;
-		readonly ImmutableArray<int> bucketUpperLimit;
+  public class BucketTimings
+  {
+    readonly int [] buckets;
+    readonly ImmutableArray<int> bucketUpperLimit;
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="T:MonoDevelop.Core.Instrumentation.BucketTimings"/> class,
-		/// taking into account the upper limit bucket counts given.
-		/// </summary>
-		/// <param name="bucketUpperLimit">A sorted array of values to use when trying to bucket.</param>
-		public BucketTimings (ImmutableArray<int> bucketUpperLimit)
-		{
-			this.bucketUpperLimit = bucketUpperLimit;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="T:MonoDevelop.Core.Instrumentation.BucketTimings"/> class,
+    /// taking into account the upper limit bucket counts given.
+    /// </summary>
+    /// <param name="bucketUpperLimit">A sorted array of values to use when trying to bucket.</param>
+    public BucketTimings (ImmutableArray<int> bucketUpperLimit)
+    {
+      this.bucketUpperLimit = bucketUpperLimit;
 
-			// One more than bucketUpperLimit because the last bucket is everything else.
-			// This number is the max time a keystroke can take to be placed into this bucket
-			buckets = new int [bucketUpperLimit.Length + 1];
-		}
+      // One more than bucketUpperLimit because the last bucket is everything else.
+      // This number is the max time a keystroke can take to be placed into this bucket
+      buckets = new int [bucketUpperLimit.Length + 1];
+    }
 
-		int CalculateBucket (TimeSpan duration)
-		{
-			long ms = (long)duration.TotalMilliseconds;
-			for (var bucket = 0; bucket < bucketUpperLimit.Length; bucket++) {
-				if (ms <= bucketUpperLimit [bucket]) {
-					return bucket;
-				}
-			}
+    int CalculateBucket (TimeSpan duration)
+    {
+      long ms = (long)duration.TotalMilliseconds;
+      for (var bucket = 0; bucket < bucketUpperLimit.Length; bucket++) {
+        if (ms <= bucketUpperLimit [bucket]) {
+          return bucket;
+        }
+      }
 
-			return buckets.Length - 1;
-		}
+      return buckets.Length - 1;
+    }
 
-		public void Add (TimeSpan duration)
-		{
-			var bucketNumber = CalculateBucket (duration);
-			buckets [bucketNumber]++;
-		}
+    public void Add (TimeSpan duration)
+    {
+      var bucketNumber = CalculateBucket (duration);
+      buckets [bucketNumber]++;
+    }
 
-		public void AddTo (CounterMetadata metadata)
-		{
-			for (var bucket = 0; bucket < buckets.Length; bucket++) {
-				metadata.Properties [$"Bucket{bucket}"] = buckets [bucket];
-			}
-		}
-	}
+    public void AddTo (CounterMetadata metadata)
+    {
+      for (var bucket = 0; bucket < buckets.Length; bucket++) {
+        metadata.Properties [$"Bucket{bucket}"] = buckets [bucket];
+      }
+    }
+  }
 }

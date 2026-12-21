@@ -37,80 +37,80 @@ using NuGet.Credentials;
 
 namespace MonoDevelop.PackageManagement
 {
-	class MonoDevelopCredentialProvider : NuGet.Credentials.ICredentialProvider
-	{
-		public string Id {
-			get { return "MonoDevelop.PackageManagement.CredentialProvider"; }
-		}
+  class MonoDevelopCredentialProvider : NuGet.Credentials.ICredentialProvider
+  {
+    public string Id {
+      get { return "MonoDevelop.PackageManagement.CredentialProvider"; }
+    }
 
-		public Task<CredentialResponse> GetAsync (Uri uri, IWebProxy proxy, CredentialRequestType type, string message, bool isRetry, bool nonInteractive, CancellationToken cancellationToken)
-		{
-			if (nonInteractive) {
-				return Task.FromResult (GetExistingCredential (uri, proxy, type));
-			}
+    public Task<CredentialResponse> GetAsync (Uri uri, IWebProxy proxy, CredentialRequestType type, string message, bool isRetry, bool nonInteractive, CancellationToken cancellationToken)
+    {
+      if (nonInteractive) {
+        return Task.FromResult (GetExistingCredential (uri, proxy, type));
+      }
 
-			var cp = WebRequestHelper.CredentialProvider;
-			if (cp == null)
-				return null;
+      var cp = WebRequestHelper.CredentialProvider;
+      if (cp == null)
+        return null;
 
-			CredentialType credentialType = GetCredentialType (type);
+      CredentialType credentialType = GetCredentialType (type);
 
-			return Task.Run (() => {
-				ICredentials credentials = cp.GetCredentials (uri, proxy, credentialType, isRetry);
-				if (credentials != null) {
-					return new CredentialResponse (credentials);
-				}
-				return new CredentialResponse (CredentialStatus.UserCanceled);
-			});
-		}
+      return Task.Run (() => {
+        ICredentials credentials = cp.GetCredentials (uri, proxy, credentialType, isRetry);
+        if (credentials != null) {
+          return new CredentialResponse (credentials);
+        }
+        return new CredentialResponse (CredentialStatus.UserCanceled);
+      });
+    }
 
-		CredentialType GetCredentialType (CredentialRequestType type)
-		{
-			switch (type) {
-				case CredentialRequestType.Proxy:
-					return CredentialType.ProxyCredentials;
+    CredentialType GetCredentialType (CredentialRequestType type)
+    {
+      switch (type) {
+        case CredentialRequestType.Proxy:
+          return CredentialType.ProxyCredentials;
 
-				default:
-					return CredentialType.RequestCredentials;
-			}
-		}
+        default:
+          return CredentialType.RequestCredentials;
+      }
+    }
 
-		/// <summary>
-		/// Gets an existing credential without prompting the user.
-		/// </summary>
-		CredentialResponse GetExistingCredential (Uri uri, IWebProxy proxy, CredentialRequestType type)
-		{
-			CredentialType credentialType = GetCredentialType (type);
+    /// <summary>
+    /// Gets an existing credential without prompting the user.
+    /// </summary>
+    CredentialResponse GetExistingCredential (Uri uri, IWebProxy proxy, CredentialRequestType type)
+    {
+      CredentialType credentialType = GetCredentialType (type);
 
-			Tuple<string, string> existing = null;
+      Tuple<string, string> existing = null;
 
-			if (credentialType == CredentialType.ProxyCredentials) {
-				Uri proxyUri = proxy?.GetProxy (uri);
-				if (proxyUri != null) {
-					existing = PasswordService.GetWebUserNameAndPassword (proxyUri);
-				}
-			}
+      if (credentialType == CredentialType.ProxyCredentials) {
+        Uri proxyUri = proxy?.GetProxy (uri);
+        if (proxyUri != null) {
+          existing = PasswordService.GetWebUserNameAndPassword (proxyUri);
+        }
+      }
 
-			if (existing == null) {
-				var rootUri = new Uri (uri.GetComponents (UriComponents.SchemeAndServer, UriFormat.SafeUnescaped));
-				existing =
-					PasswordService.GetWebUserNameAndPassword (uri) ??
-					PasswordService.GetWebUserNameAndPassword (rootUri);
-			}
+      if (existing == null) {
+        var rootUri = new Uri (uri.GetComponents (UriComponents.SchemeAndServer, UriFormat.SafeUnescaped));
+        existing =
+          PasswordService.GetWebUserNameAndPassword (uri) ??
+          PasswordService.GetWebUserNameAndPassword (rootUri);
+      }
 
-			if (existing != null && existing.Item1 != null && existing.Item2 != null) {
-				var credentials = new NetworkCredential (existing.Item1, existing.Item2);
+      if (existing != null && existing.Item1 != null && existing.Item2 != null) {
+        var credentials = new NetworkCredential (existing.Item1, existing.Item2);
 
-				// For some reason even though the proxy.Credentials is assigned the
-				// ProxyCache.Instance the credentials are not found so they are
-				// explicitly set on the proxy here.
-				if (credentialType == CredentialType.ProxyCredentials && proxy != null)
-					proxy.Credentials = credentials;
-				return new CredentialResponse (credentials);
-			}
+        // For some reason even though the proxy.Credentials is assigned the
+        // ProxyCache.Instance the credentials are not found so they are
+        // explicitly set on the proxy here.
+        if (credentialType == CredentialType.ProxyCredentials && proxy != null)
+          proxy.Credentials = credentials;
+        return new CredentialResponse (credentials);
+      }
 
-			return new CredentialResponse (CredentialStatus.ProviderNotApplicable);
-		}
-	}
+      return new CredentialResponse (CredentialStatus.ProviderNotApplicable);
+    }
+  }
 }
 

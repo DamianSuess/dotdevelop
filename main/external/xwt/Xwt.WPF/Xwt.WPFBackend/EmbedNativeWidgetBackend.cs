@@ -10,12 +10,12 @@ using Xwt.WPFBackend.Utilities;
 
 namespace Xwt.WPFBackend
 {
-	class EmbedNativeWidgetBackend: WidgetBackend, IEmbeddedWidgetBackend
-	{
-		public void SetContent(object nativeWidget, bool reparent)
-		{
-			if (nativeWidget is FrameworkElement)
-				Widget = (FrameworkElement)nativeWidget;
-		}
-	}
+  class EmbedNativeWidgetBackend: WidgetBackend, IEmbeddedWidgetBackend
+  {
+    public void SetContent(object nativeWidget, bool reparent)
+    {
+      if (nativeWidget is FrameworkElement)
+        Widget = (FrameworkElement)nativeWidget;
+    }
+  }
 }

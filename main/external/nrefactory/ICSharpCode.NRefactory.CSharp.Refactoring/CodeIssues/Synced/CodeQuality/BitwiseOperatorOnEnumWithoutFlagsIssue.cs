@@ -31,89 +31,89 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Bitwise operation on enum which has no [Flags] attribute",
-	                   Description = "Bitwise operation on enum which has no [Flags] attribute",
-					   Category = IssueCategories.CodeQualityIssues,
-					   Severity = Severity.Warning,
+  [IssueDescription ("Bitwise operation on enum which has no [Flags] attribute",
+                     Description = "Bitwise operation on enum which has no [Flags] attribute",
+             Category = IssueCategories.CodeQualityIssues,
+             Severity = Severity.Warning,
                        AnalysisDisableKeyword = "BitwiseOperatorOnEnumWithoutFlags")]
-	public class BitwiseOperatorOnEnumWithoutFlagsIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  public class BitwiseOperatorOnEnumWithoutFlagsIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<BitwiseOperatorOnEnumWithoutFlagsIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
-			
-			static bool IsBitwiseOperator (UnaryOperatorType op)
-			{
-				return op == UnaryOperatorType.BitNot;
-			}
+    class GatherVisitor : GatherVisitorBase<BitwiseOperatorOnEnumWithoutFlagsIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
+      
+      static bool IsBitwiseOperator (UnaryOperatorType op)
+      {
+        return op == UnaryOperatorType.BitNot;
+      }
 
-			static bool IsBitwiseOperator (AssignmentOperatorType op)
-			{
-				return op == AssignmentOperatorType.BitwiseAnd || op == AssignmentOperatorType.BitwiseOr ||
-					op == AssignmentOperatorType.ExclusiveOr;
-			}
+      static bool IsBitwiseOperator (AssignmentOperatorType op)
+      {
+        return op == AssignmentOperatorType.BitwiseAnd || op == AssignmentOperatorType.BitwiseOr ||
+          op == AssignmentOperatorType.ExclusiveOr;
+      }
 
-			static bool IsBitwiseOperator (BinaryOperatorType op)
-			{
-				return op == BinaryOperatorType.BitwiseAnd || op == BinaryOperatorType.BitwiseOr || 
-					op == BinaryOperatorType.ExclusiveOr;
-			}
+      static bool IsBitwiseOperator (BinaryOperatorType op)
+      {
+        return op == BinaryOperatorType.BitwiseAnd || op == BinaryOperatorType.BitwiseOr || 
+          op == BinaryOperatorType.ExclusiveOr;
+      }
 
-			bool IsNonFlagsEnum (Expression expr)
-			{
-				var resolveResult = ctx.Resolve (expr);
-				if (resolveResult == null || resolveResult.Type.Kind != TypeKind.Enum)
-					return false;
+      bool IsNonFlagsEnum (Expression expr)
+      {
+        var resolveResult = ctx.Resolve (expr);
+        if (resolveResult == null || resolveResult.Type.Kind != TypeKind.Enum)
+          return false;
 
-				// check [Flags]
-				var typeDef = resolveResult.Type.GetDefinition ();
-				return typeDef != null &&
-					typeDef.Attributes.All (attr => attr.AttributeType.FullName != "System.FlagsAttribute");
-			}
+        // check [Flags]
+        var typeDef = resolveResult.Type.GetDefinition ();
+        return typeDef != null &&
+          typeDef.Attributes.All (attr => attr.AttributeType.FullName != "System.FlagsAttribute");
+      }
 
-			private void AddIssue (CSharpTokenNode operatorToken)
-			{
-				AddIssue (new CodeIssue (operatorToken, ctx.TranslateString ("Bitwise Operations on enum not marked with Flags attribute")));
-			}
+      private void AddIssue (CSharpTokenNode operatorToken)
+      {
+        AddIssue (new CodeIssue (operatorToken, ctx.TranslateString ("Bitwise Operations on enum not marked with Flags attribute")));
+      }
 
-			public override void VisitUnaryOperatorExpression (UnaryOperatorExpression unaryOperatorExpression)
-			{
-				base.VisitUnaryOperatorExpression (unaryOperatorExpression);
+      public override void VisitUnaryOperatorExpression (UnaryOperatorExpression unaryOperatorExpression)
+      {
+        base.VisitUnaryOperatorExpression (unaryOperatorExpression);
 
-				if (!IsBitwiseOperator (unaryOperatorExpression.Operator))
-					return;
-				if (IsNonFlagsEnum (unaryOperatorExpression.Expression))
-					AddIssue (unaryOperatorExpression.OperatorToken);
-			}
+        if (!IsBitwiseOperator (unaryOperatorExpression.Operator))
+          return;
+        if (IsNonFlagsEnum (unaryOperatorExpression.Expression))
+          AddIssue (unaryOperatorExpression.OperatorToken);
+      }
 
-			public override void VisitAssignmentExpression (AssignmentExpression assignmentExpression)
-			{
-				base.VisitAssignmentExpression (assignmentExpression);
+      public override void VisitAssignmentExpression (AssignmentExpression assignmentExpression)
+      {
+        base.VisitAssignmentExpression (assignmentExpression);
 
-				if (!IsBitwiseOperator (assignmentExpression.Operator))
-					return;
-				if (IsNonFlagsEnum (assignmentExpression.Right))
-					AddIssue (assignmentExpression.OperatorToken);
-			}
+        if (!IsBitwiseOperator (assignmentExpression.Operator))
+          return;
+        if (IsNonFlagsEnum (assignmentExpression.Right))
+          AddIssue (assignmentExpression.OperatorToken);
+      }
 
-			public override void VisitBinaryOperatorExpression (BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression (binaryOperatorExpression);
+      public override void VisitBinaryOperatorExpression (BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression (binaryOperatorExpression);
 
-				if (!IsBitwiseOperator (binaryOperatorExpression.Operator))
-					return;
-				if (IsNonFlagsEnum (binaryOperatorExpression.Left) || IsNonFlagsEnum (binaryOperatorExpression.Right))
-					AddIssue (binaryOperatorExpression.OperatorToken);
-			}
+        if (!IsBitwiseOperator (binaryOperatorExpression.Operator))
+          return;
+        if (IsNonFlagsEnum (binaryOperatorExpression.Left) || IsNonFlagsEnum (binaryOperatorExpression.Right))
+          AddIssue (binaryOperatorExpression.OperatorToken);
+      }
 
-		}
-	}
+    }
+  }
 }

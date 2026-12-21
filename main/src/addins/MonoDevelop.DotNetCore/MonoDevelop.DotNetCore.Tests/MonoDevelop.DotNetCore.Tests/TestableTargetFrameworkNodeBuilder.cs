@@ -31,38 +31,38 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	class TestableTargetFrameworkNodeBuilder : TargetFrameworkNodeBuilder
-	{
-		public List<object> ChildNodes = new List<object> ();
+  class TestableTargetFrameworkNodeBuilder : TargetFrameworkNodeBuilder
+  {
+    public List<object> ChildNodes = new List<object> ();
 
-		public PackageDependenciesNode PackageDependencies;
-		public SdkDependenciesNode SdkDependencies;
-		public ProjectDependenciesNode ProjectDependencies;
-		public AssemblyDependenciesNode AssemblyDependencies;
-		public FrameworkReferencesNode FrameworkReferences;
+    public PackageDependenciesNode PackageDependencies;
+    public SdkDependenciesNode SdkDependencies;
+    public ProjectDependenciesNode ProjectDependencies;
+    public AssemblyDependenciesNode AssemblyDependencies;
+    public FrameworkReferencesNode FrameworkReferences;
 
-		void AddChild (ITreeBuilder treeBuilder, object dataObject)
-		{
-			ChildNodes.Add (dataObject);
+    void AddChild (ITreeBuilder treeBuilder, object dataObject)
+    {
+      ChildNodes.Add (dataObject);
 
-			if (dataObject is AssemblyDependenciesNode assemblyDependencies) {
-				AssemblyDependencies = assemblyDependencies;
-			} else if (dataObject is PackageDependenciesNode packageDependencies) {
-				PackageDependencies = packageDependencies;
-			} else if (dataObject is ProjectDependenciesNode projectDependencies) {
-				ProjectDependencies = projectDependencies;
-			} else if (dataObject is SdkDependenciesNode sdkDependencies) {
-				SdkDependencies = sdkDependencies;
-			} else if (dataObject is FrameworkReferencesNode frameworkReferences) {
-				FrameworkReferences = frameworkReferences;
-			}
-		}
+      if (dataObject is AssemblyDependenciesNode assemblyDependencies) {
+        AssemblyDependencies = assemblyDependencies;
+      } else if (dataObject is PackageDependenciesNode packageDependencies) {
+        PackageDependencies = packageDependencies;
+      } else if (dataObject is ProjectDependenciesNode projectDependencies) {
+        ProjectDependencies = projectDependencies;
+      } else if (dataObject is SdkDependenciesNode sdkDependencies) {
+        SdkDependencies = sdkDependencies;
+      } else if (dataObject is FrameworkReferencesNode frameworkReferences) {
+        FrameworkReferences = frameworkReferences;
+      }
+    }
 
-		protected override void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
-		{
-			foreach (object dataObject in dataObjects) {
-				AddChild (treeBuilder, dataObject);
-			}
-		}
-	}
+    protected override void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
+    {
+      foreach (object dataObject in dataObjects) {
+        AddChild (treeBuilder, dataObject);
+      }
+    }
+  }
 }

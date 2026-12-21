@@ -34,161 +34,161 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeDotNetProject : FakeProject, IDotNetProject
-	{
-		public FakeDotNetProject ()
-		{
-			References = new ProjectReferenceCollection ();
-			Files = new ProjectFileCollection ();
-			TargetFrameworkMoniker = new TargetFrameworkMoniker ("v4.5");
-			CreateEqualsAction ();
-		}
+  class FakeDotNetProject : FakeProject, IDotNetProject
+  {
+    public FakeDotNetProject ()
+    {
+      References = new ProjectReferenceCollection ();
+      Files = new ProjectFileCollection ();
+      TargetFrameworkMoniker = new TargetFrameworkMoniker ("v4.5");
+      CreateEqualsAction ();
+    }
 
-		public FakeDotNetProject (string fileName)
-			: base (fileName)
-		{
-			References = new ProjectReferenceCollection ();
-			Files = new ProjectFileCollection ();
-			TargetFrameworkMoniker = new TargetFrameworkMoniker ("v4.5");
-			CreateEqualsAction ();
-		}
+    public FakeDotNetProject (string fileName)
+      : base (fileName)
+    {
+      References = new ProjectReferenceCollection ();
+      Files = new ProjectFileCollection ();
+      TargetFrameworkMoniker = new TargetFrameworkMoniker ("v4.5");
+      CreateEqualsAction ();
+    }
 
-		public DotNetProject DotNetProject { get; set; }
-		public TargetFrameworkMoniker TargetFrameworkMoniker { get; set; }
-		public string DefaultNamespace { get; set; }
-		public ProjectReferenceCollection References { get; set; }
-		public ProjectFileCollection Files { get; set; }
+    public DotNetProject DotNetProject { get; set; }
+    public TargetFrameworkMoniker TargetFrameworkMoniker { get; set; }
+    public string DefaultNamespace { get; set; }
+    public ProjectReferenceCollection References { get; set; }
+    public ProjectFileCollection Files { get; set; }
 
-		public List<ProjectFile> FilesAdded = new List<ProjectFile> ();
+    public List<ProjectFile> FilesAdded = new List<ProjectFile> ();
 
-		public void AddFile (ProjectFile projectFile)
-		{
-			FilesAdded.Add (projectFile);
-			Files.Add (projectFile);
-		}
+    public void AddFile (ProjectFile projectFile)
+    {
+      FilesAdded.Add (projectFile);
+      Files.Add (projectFile);
+    }
 
-		public bool IsFileInProject (string fileName)
-		{
-			return Files.Any (file => file.FilePath == new FilePath (fileName));
-		}
+    public bool IsFileInProject (string fileName)
+    {
+      return Files.Any (file => file.FilePath == new FilePath (fileName));
+    }
 
-		public void AddProjectType (Guid guid)
-		{
-			AddFlavorGuid (guid.ToString ());
-		}
+    public void AddProjectType (Guid guid)
+    {
+      AddFlavorGuid (guid.ToString ());
+    }
 
-		public int ReferencesWhenSavedCount;
-		public int FilesAddedWhenSavedCount;
-		public int FilesInProjectWhenSavedCount { get; set; }
+    public int ReferencesWhenSavedCount;
+    public int FilesAddedWhenSavedCount;
+    public int FilesInProjectWhenSavedCount { get; set; }
 
-		public Action SaveAction = () => { };
+    public Action SaveAction = () => { };
 
-		public override async Task SaveAsync ()
-		{
-			SaveAction ();
-			await base.SaveAsync ();
-			ReferencesWhenSavedCount = References.Count;
-			FilesAddedWhenSavedCount = FilesAdded.Count;
-			FilesInProjectWhenSavedCount = Files.Count;
-		}
+    public override async Task SaveAsync ()
+    {
+      SaveAction ();
+      await base.SaveAsync ();
+      ReferencesWhenSavedCount = References.Count;
+      FilesAddedWhenSavedCount = FilesAdded.Count;
+      FilesInProjectWhenSavedCount = Files.Count;
+    }
 
-		public void AddDefaultBuildAction (string buildAction, string fileName)
-		{
-			DefaultBuildActions.Add (fileName.ToNativePath (), buildAction);
-		}
+    public void AddDefaultBuildAction (string buildAction, string fileName)
+    {
+      DefaultBuildActions.Add (fileName.ToNativePath (), buildAction);
+    }
 
-		public Dictionary<string, string> DefaultBuildActions = new Dictionary<string, string> ();
+    public Dictionary<string, string> DefaultBuildActions = new Dictionary<string, string> ();
 
-		public string GetDefaultBuildAction (string fileName)
-		{
-			string buildAction = null;
-			DefaultBuildActions.TryGetValue (fileName, out buildAction);
-			return buildAction;
-		}
+    public string GetDefaultBuildAction (string fileName)
+    {
+      string buildAction = null;
+      DefaultBuildActions.TryGetValue (fileName, out buildAction);
+      return buildAction;
+    }
 
-		public void AddImportIfMissing (string name, string condition)
-		{
-			throw new ApplicationException ("Obsolete should not be called.");
-		}
+    public void AddImportIfMissing (string name, string condition)
+    {
+      throw new ApplicationException ("Obsolete should not be called.");
+    }
 
-		public List<string> ImportsRemoved = new List <string> ();
+    public List<string> ImportsRemoved = new List <string> ();
 
-		public void RemoveImport (string name)
-		{
-			ImportsRemoved.Add (name);
-		}
+    public void RemoveImport (string name)
+    {
+      ImportsRemoved.Add (name);
+    }
 
-		public event EventHandler<ProjectModifiedEventArgs> Modified;
+    public event EventHandler<ProjectModifiedEventArgs> Modified;
 
-		public void RaiseModifiedEvent (IDotNetProject project, string propertyName)
-		{
-			if (Modified != null) {
-				Modified (this, new ProjectModifiedEventArgs (project, propertyName));
-			}
-		}
+    public void RaiseModifiedEvent (IDotNetProject project, string propertyName)
+    {
+      if (Modified != null) {
+        Modified (this, new ProjectModifiedEventArgs (project, propertyName));
+      }
+    }
 
-		public event EventHandler Saved;
+    public event EventHandler Saved;
 
-		public void RaiseSavedEvent ()
-		{
-			if (Saved != null) {
-				Saved (this, new EventArgs ());
-			}
-		}
+    public void RaiseSavedEvent ()
+    {
+      if (Saved != null) {
+        Saved (this, new EventArgs ());
+      }
+    }
 
-		public Func<IDotNetProject, bool> EqualsAction;
+    public Func<IDotNetProject, bool> EqualsAction;
 
-		void CreateEqualsAction ()
-		{
-			EqualsAction = project => {
-				return this == project;
-			};
-		}
+    void CreateEqualsAction ()
+    {
+      EqualsAction = project => {
+        return this == project;
+      };
+    }
 
-		public bool Equals (IDotNetProject project)
-		{
-			return EqualsAction (project);
-		}
+    public bool Equals (IDotNetProject project)
+    {
+      return EqualsAction (project);
+    }
 
-		public void RefreshProjectBuilder ()
-		{
-		}
+    public void RefreshProjectBuilder ()
+    {
+    }
 
-		public bool IsProjectBuilderDisposed;
+    public bool IsProjectBuilderDisposed;
 
-		public void DisposeProjectBuilder ()
-		{
-			IsProjectBuilderDisposed = true;
-		}
+    public void DisposeProjectBuilder ()
+    {
+      IsProjectBuilderDisposed = true;
+    }
 
-		public bool IsReferenceStatusRefreshed;
+    public bool IsReferenceStatusRefreshed;
 
-		public void RefreshReferenceStatus ()
-		{
-			IsReferenceStatusRefreshed = true;
-		}
+    public void RefreshReferenceStatus ()
+    {
+      IsReferenceStatusRefreshed = true;
+    }
 
-		public List<ProjectPackageReference> PackageReferences = new List<ProjectPackageReference> ();
+    public List<ProjectPackageReference> PackageReferences = new List<ProjectPackageReference> ();
 
-		public IEnumerable<ProjectPackageReference> GetPackageReferences ()
-		{
-			return PackageReferences;
-		}
+    public IEnumerable<ProjectPackageReference> GetPackageReferences ()
+    {
+      return PackageReferences;
+    }
 
-		public void AddTargetFramework (string targetFramework)
-		{
-			FakeEvaluatedProperties.PropertiesDictionary["TargetFramework"] = targetFramework;
-		}
+    public void AddTargetFramework (string targetFramework)
+    {
+      FakeEvaluatedProperties.PropertiesDictionary["TargetFramework"] = targetFramework;
+    }
 
-		public void AddPackageTargetFallback (string fallback)
-		{
-			FakeEvaluatedProperties.PropertiesDictionary["PackageTargetFallback"] = fallback;
-		}
+    public void AddPackageTargetFallback (string fallback)
+    {
+      FakeEvaluatedProperties.PropertiesDictionary["PackageTargetFallback"] = fallback;
+    }
 
-		public void AddProperty (string name, string value)
-		{
-			FakeEvaluatedProperties.PropertiesDictionary[name] = value;
-		}
-	}
+    public void AddProperty (string name, string value)
+    {
+      FakeEvaluatedProperties.PropertiesDictionary[name] = value;
+    }
+  }
 }
 

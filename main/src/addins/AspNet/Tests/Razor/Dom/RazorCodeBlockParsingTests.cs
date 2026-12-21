@@ -2,7 +2,7 @@
 // RazorCodeBlockParsingTests.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,63 +30,63 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public class RazorCodeBlockParsingTests : RazorParsingTests
-	{
-		[Test]
-		public void EmptyCodeBlock ()
-		{
-			parser.Parse ("@{$}$", () => {
-				parser.AssertStateIs<RazorCodeBlockState> ();
-				parser.AssertPath ("//@{ }");
-				parser.AssertNodeIs<RazorCodeBlock> ();
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+  [TestFixture]
+  public class RazorCodeBlockParsingTests : RazorParsingTests
+  {
+    [Test]
+    public void EmptyCodeBlock ()
+    {
+      parser.Parse ("@{$}$", () => {
+        parser.AssertStateIs<RazorCodeBlockState> ();
+        parser.AssertPath ("//@{ }");
+        parser.AssertNodeIs<RazorCodeBlock> ();
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void CodeBlock ()
-		{
-			parser.Parse ("@{Foo Bar() \n\n $ Baz}$", () => {
-				parser.AssertStateIs<RazorCodeBlockState> ();
-				parser.AssertPath ("//@{ }");
-				parser.AssertNodeIs<RazorCodeBlock> ();
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void CodeBlock ()
+    {
+      parser.Parse ("@{Foo Bar() \n\n $ Baz}$", () => {
+        parser.AssertStateIs<RazorCodeBlockState> ();
+        parser.AssertPath ("//@{ }");
+        parser.AssertNodeIs<RazorCodeBlock> ();
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void CodeBlockInHtml ()
-		{
-			parser.Parse ("<foo><bar>@{ $ }</bar></foo>", () => {
-				parser.AssertStateIs<RazorCodeBlockState> ();
-				parser.AssertPath ("//foo/bar/@{ }");
-			});
-		}
+    [Test]
+    public void CodeBlockInHtml ()
+    {
+      parser.Parse ("<foo><bar>@{ $ }</bar></foo>", () => {
+        parser.AssertStateIs<RazorCodeBlockState> ();
+        parser.AssertPath ("//foo/bar/@{ }");
+      });
+    }
 
-		[Test]
-		public void CodeBlockSupportsHtml ()
-		{
-			parser.Parse ("@{<foo><bar>$</bar></foo> }", () => {
-				parser.AssertStateIs<RazorCodeBlockState> ();
-				parser.AssertPath ("//@{ }/foo/bar");
-			});
-		}
+    [Test]
+    public void CodeBlockSupportsHtml ()
+    {
+      parser.Parse ("@{<foo><bar>$</bar></foo> }", () => {
+        parser.AssertStateIs<RazorCodeBlockState> ();
+        parser.AssertPath ("//@{ }/foo/bar");
+      });
+    }
 
-		[Test]
-		public void CodeBlockWithNestedBrackets ()
-		{
-			parser.Parse ("@{ { { $ } } $}", () => {
-				parser.AssertStateIs<RazorCodeBlockState> ();
-				parser.AssertPath ("//@{ }");
-			}, () => {
-				parser.AssertStateIs<RazorCodeBlockState> ();
-				parser.AssertPath ("//@{ }");
-			});
-		}
-	}
+    [Test]
+    public void CodeBlockWithNestedBrackets ()
+    {
+      parser.Parse ("@{ { { $ } } $}", () => {
+        parser.AssertStateIs<RazorCodeBlockState> ();
+        parser.AssertPath ("//@{ }");
+      }, () => {
+        parser.AssertStateIs<RazorCodeBlockState> ();
+        parser.AssertPath ("//@{ }");
+      });
+    }
+  }
 }

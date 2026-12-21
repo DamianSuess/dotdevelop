@@ -31,114 +31,114 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	public class DedicatedThreadScheduler : TaskScheduler, IDisposable
-	{
-		readonly BlockingCollection<Task> taskQueue = new BlockingCollection<Task> ();
-		readonly string threadName;
-		readonly CancellationTokenSource cancellation = new CancellationTokenSource ();
-		CancellationToken cancellationToken;
-		volatile bool isDisposed;
-		Thread dedicatedThread;
+  public class DedicatedThreadScheduler : TaskScheduler, IDisposable
+  {
+    readonly BlockingCollection<Task> taskQueue = new BlockingCollection<Task> ();
+    readonly string threadName;
+    readonly CancellationTokenSource cancellation = new CancellationTokenSource ();
+    CancellationToken cancellationToken;
+    volatile bool isDisposed;
+    Thread dedicatedThread;
 
-		public Thread DedicatedThread {
-			get {
-				EnsureThread ();
-				return dedicatedThread;
-			}
-		}
+    public Thread DedicatedThread {
+      get {
+        EnsureThread ();
+        return dedicatedThread;
+      }
+    }
 
-		public override int MaximumConcurrencyLevel => 1;
+    public override int MaximumConcurrencyLevel => 1;
 
-		public DedicatedThreadScheduler ()
-		{
-		}
+    public DedicatedThreadScheduler ()
+    {
+    }
 
-		public DedicatedThreadScheduler (string dedicatedThreadName)
-		{
-			threadName = dedicatedThreadName;
-		}
+    public DedicatedThreadScheduler (string dedicatedThreadName)
+    {
+      threadName = dedicatedThreadName;
+    }
 
-		void EnsureThread ()
-		{
-			AssertDisposed (false);
-			if (dedicatedThread == null) {
-				cancellationToken = cancellation.Token;
-				dedicatedThread = new Thread (Run) { IsBackground = true };
-				if (!string.IsNullOrEmpty (threadName))
-					dedicatedThread.Name = threadName;
-				dedicatedThread.Start ();
-			}
-		}
+    void EnsureThread ()
+    {
+      AssertDisposed (false);
+      if (dedicatedThread == null) {
+        cancellationToken = cancellation.Token;
+        dedicatedThread = new Thread (Run) { IsBackground = true };
+        if (!string.IsNullOrEmpty (threadName))
+          dedicatedThread.Name = threadName;
+        dedicatedThread.Start ();
+      }
+    }
 
-		void AssertDisposed (bool shouldBeDisposed)
-		{
-			if (shouldBeDisposed != isDisposed) {
-				if (!shouldBeDisposed)
-					throw new ObjectDisposedException (nameof (DedicatedThreadScheduler));
-				else
-					throw new InvalidOperationException ($"{nameof (DedicatedThreadScheduler)} not disposed as expected");
-			}
-		}
+    void AssertDisposed (bool shouldBeDisposed)
+    {
+      if (shouldBeDisposed != isDisposed) {
+        if (!shouldBeDisposed)
+          throw new ObjectDisposedException (nameof (DedicatedThreadScheduler));
+        else
+          throw new InvalidOperationException ($"{nameof (DedicatedThreadScheduler)} not disposed as expected");
+      }
+    }
 
-		void Run ()
-		{
-			AssertDisposed (false);
-			try {
-				while (!isDisposed) {
-					try {
-						var task = taskQueue.Take (cancellationToken);
-						TryExecuteTask (task);
-					} catch (OperationCanceledException) {
-						AssertDisposed (true);
-					}
-				}
-			} catch (Exception ex) {
-				LoggingService.LogInternalError ("Scheduler loop failed unexpectedly", ex);
-			} finally {
-				taskQueue.Dispose ();
-			}
-		}
+    void Run ()
+    {
+      AssertDisposed (false);
+      try {
+        while (!isDisposed) {
+          try {
+            var task = taskQueue.Take (cancellationToken);
+            TryExecuteTask (task);
+          } catch (OperationCanceledException) {
+            AssertDisposed (true);
+          }
+        }
+      } catch (Exception ex) {
+        LoggingService.LogInternalError ("Scheduler loop failed unexpectedly", ex);
+      } finally {
+        taskQueue.Dispose ();
+      }
+    }
 
-		protected override IEnumerable<Task> GetScheduledTasks ()
-		{
-			AssertDisposed (false);
-			return taskQueue;
-		}
+    protected override IEnumerable<Task> GetScheduledTasks ()
+    {
+      AssertDisposed (false);
+      return taskQueue;
+    }
 
-		protected override void QueueTask (Task task)
-		{
-			EnsureThread ();
-			taskQueue.Add (task);
-		}
+    protected override void QueueTask (Task task)
+    {
+      EnsureThread ();
+      taskQueue.Add (task);
+    }
 
-		protected override bool TryExecuteTaskInline (Task task, bool taskWasPreviouslyQueued)
-		{
-			if (Thread.CurrentThread == dedicatedThread) {
-				return TryExecuteTask (task);
-			}
-			return false;
-		}
+    protected override bool TryExecuteTaskInline (Task task, bool taskWasPreviouslyQueued)
+    {
+      if (Thread.CurrentThread == dedicatedThread) {
+        return TryExecuteTask (task);
+      }
+      return false;
+    }
 
-		protected virtual void Dispose (bool disposing)
-		{
-			if (!isDisposed) {
-				isDisposed = true;
-				if (disposing) {
-					cancellation.Cancel ();
-					cancellation.Dispose ();
-				}
-			}
-		}
+    protected virtual void Dispose (bool disposing)
+    {
+      if (!isDisposed) {
+        isDisposed = true;
+        if (disposing) {
+          cancellation.Cancel ();
+          cancellation.Dispose ();
+        }
+      }
+    }
 
-		~DedicatedThreadScheduler ()
-		{
-			Dispose (false);
-		}
+    ~DedicatedThreadScheduler ()
+    {
+      Dispose (false);
+    }
 
-		public void Dispose ()
-		{
-			Dispose (true);
-			GC.SuppressFinalize (this);
-		}
-	}
+    public void Dispose ()
+    {
+      Dispose (true);
+      GC.SuppressFinalize (this);
+    }
+  }
 }

@@ -6,15 +6,15 @@ using AppKit;
 
 namespace macdoc
 {
-	public partial class AppleDocMergeWindow : AppKit.NSWindow
-	{
-		public AppleDocMergeWindow (IntPtr handle) : base (handle)
-		{
-			Initialize ();
-		}
+  public partial class AppleDocMergeWindow : AppKit.NSWindow
+  {
+    public AppleDocMergeWindow (IntPtr handle) : base (handle)
+    {
+      Initialize ();
+    }
 
-		void Initialize ()
-		{
-		}
-	}
+    void Initialize ()
+    {
+    }
+  }
 }

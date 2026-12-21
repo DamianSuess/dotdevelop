@@ -24,41 +24,41 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.TypeSystem
 {
-	[TestFixture]
-	public class CyclicProjectDependency
-	{
-		IProjectContent pc1;
-		IProjectContent pc2;
-		ISolutionSnapshot solution;
-		
-		[SetUp]
-		public void Setup()
-		{
-			pc1 = new CSharpProjectContent()
-				.SetAssemblyName("PC1")
-				.SetProjectFileName("PC1.csproj")
-				.AddAssemblyReferences(new IAssemblyReference[] { CecilLoaderTests.Mscorlib, new ProjectReference("PC2.csproj") });
+  [TestFixture]
+  public class CyclicProjectDependency
+  {
+    IProjectContent pc1;
+    IProjectContent pc2;
+    ISolutionSnapshot solution;
+    
+    [SetUp]
+    public void Setup()
+    {
+      pc1 = new CSharpProjectContent()
+        .SetAssemblyName("PC1")
+        .SetProjectFileName("PC1.csproj")
+        .AddAssemblyReferences(new IAssemblyReference[] { CecilLoaderTests.Mscorlib, new ProjectReference("PC2.csproj") });
 
-			pc2 = new CSharpProjectContent()
-				.SetAssemblyName("PC2")
-				.SetProjectFileName("PC2.csproj")
-				.AddAssemblyReferences(new IAssemblyReference[] { CecilLoaderTests.Mscorlib, new ProjectReference("PC1.csproj") });
-			
-			solution = new DefaultSolutionSnapshot(new[] { pc1, pc2 });
-		}
-		
-		[Test]
-		public void CreateCompilation1()
-		{
-			ICompilation c = solution.GetCompilation(pc1);
-			Assert.AreEqual(new string[] { "PC1", "mscorlib", "PC2" }, c.Assemblies.Select(asm => asm.AssemblyName).ToArray());
-		}
-		
-		[Test]
-		public void CreateCompilation2()
-		{
-			ICompilation c = solution.GetCompilation(pc2);
-			Assert.AreEqual(new string[] { "PC2", "mscorlib", "PC1" }, c.Assemblies.Select(asm => asm.AssemblyName).ToArray());
-		}
-	}
+      pc2 = new CSharpProjectContent()
+        .SetAssemblyName("PC2")
+        .SetProjectFileName("PC2.csproj")
+        .AddAssemblyReferences(new IAssemblyReference[] { CecilLoaderTests.Mscorlib, new ProjectReference("PC1.csproj") });
+      
+      solution = new DefaultSolutionSnapshot(new[] { pc1, pc2 });
+    }
+    
+    [Test]
+    public void CreateCompilation1()
+    {
+      ICompilation c = solution.GetCompilation(pc1);
+      Assert.AreEqual(new string[] { "PC1", "mscorlib", "PC2" }, c.Assemblies.Select(asm => asm.AssemblyName).ToArray());
+    }
+    
+    [Test]
+    public void CreateCompilation2()
+    {
+      ICompilation c = solution.GetCompilation(pc2);
+      Assert.AreEqual(new string[] { "PC2", "mscorlib", "PC1" }, c.Assemblies.Select(asm => asm.AssemblyName).ToArray());
+    }
+  }
 }

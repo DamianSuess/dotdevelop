@@ -28,49 +28,49 @@ using System;
 
 namespace MonoDevelop.Core.StringParsing
 {
-	public class StringTagDescription
-	{
-		string name;
-		string description;
-		bool important = true;
-		
-		IStringTagProvider provider;
-		object instance;
-		
-		public StringTagDescription (string name, string description)
-		{
-			this.name = name;
-			this.description = description;
-		}
-		
-		public StringTagDescription (string name, string description, bool important)
-		{
-			this.name = name;
-			this.description = description;
-			this.important = important;
-		}
-		
-		internal void SetSource (IStringTagProvider provider, object instance)
-		{
-			this.provider = provider;
-			this.instance = instance;
-		}
-		
-		internal object GetValue ()
-		{
-			return provider.GetTagValue (instance, name.ToUpperInvariant ());
-		}
-		
-		public string Name {
-			get { return this.name; }
-		}
+  public class StringTagDescription
+  {
+    string name;
+    string description;
+    bool important = true;
+    
+    IStringTagProvider provider;
+    object instance;
+    
+    public StringTagDescription (string name, string description)
+    {
+      this.name = name;
+      this.description = description;
+    }
+    
+    public StringTagDescription (string name, string description, bool important)
+    {
+      this.name = name;
+      this.description = description;
+      this.important = important;
+    }
+    
+    internal void SetSource (IStringTagProvider provider, object instance)
+    {
+      this.provider = provider;
+      this.instance = instance;
+    }
+    
+    internal object GetValue ()
+    {
+      return provider.GetTagValue (instance, name.ToUpperInvariant ());
+    }
+    
+    public string Name {
+      get { return this.name; }
+    }
 
-		public string Description {
-			get { return this.description; }
-		}
+    public string Description {
+      get { return this.description; }
+    }
 
-		public bool Important {
-			get { return this.important; }
-		}
-	}
+    public bool Important {
+      get { return this.important; }
+    }
+  }
 }

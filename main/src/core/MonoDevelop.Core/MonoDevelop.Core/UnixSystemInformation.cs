@@ -27,31 +27,31 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	public abstract class UnixSystemInformation : SystemInformation
-	{
-		internal override void AppendOperatingSystem (System.Text.StringBuilder sb)
-		{
-			var psi = new System.Diagnostics.ProcessStartInfo ("uname", "-mrsv") {
-				RedirectStandardOutput = true,
-				UseShellExecute = false,
-			};
-			
-			var process = System.Diagnostics.Process.Start (psi);
-			process.WaitForExit (500);
-			if (process.HasExited && process.ExitCode == 0) {
-				string val = process.StandardOutput.ReadLine ();
+  public abstract class UnixSystemInformation : SystemInformation
+  {
+    internal override void AppendOperatingSystem (System.Text.StringBuilder sb)
+    {
+      var psi = new System.Diagnostics.ProcessStartInfo ("uname", "-mrsv") {
+        RedirectStandardOutput = true,
+        UseShellExecute = false,
+      };
+      
+      var process = System.Diagnostics.Process.Start (psi);
+      process.WaitForExit (500);
+      if (process.HasExited && process.ExitCode == 0) {
+        string val = process.StandardOutput.ReadLine ();
 
-				//wrap the mac value across multiple lines
-				if (Platform.IsMac && val != null) {
-					var split = val.Split (new string[] { ";", ": " }, StringSplitOptions.RemoveEmptyEntries);
-					for (int i = 0; i < split.Length; i++) {
-						split[i] = split[i].Trim ();
-					}
-					val = String.Join ("\n    ", split);
-				}
+        //wrap the mac value across multiple lines
+        if (Platform.IsMac && val != null) {
+          var split = val.Split (new string[] { ";", ": " }, StringSplitOptions.RemoveEmptyEntries);
+          for (int i = 0; i < split.Length; i++) {
+            split[i] = split[i].Trim ();
+          }
+          val = String.Join ("\n    ", split);
+        }
 
-				sb.AppendLine (val);
-			}
-		}
-	}
+        sb.AppendLine (val);
+      }
+    }
+  }
 }

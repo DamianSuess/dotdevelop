@@ -33,105 +33,105 @@ using System.Threading;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakeProgressMonitor : ProgressMonitor
-	{
-		public event MonitorHandler CancelRequested;
+  public class FakeProgressMonitor : ProgressMonitor
+  {
+    public event MonitorHandler CancelRequested;
 
-		protected virtual void OnCancelRequested (ProgressMonitor monitor)
-		{
-			var handler = CancelRequested;
-			if (handler != null)
-				handler (monitor);
-		}
+    protected virtual void OnCancelRequested (ProgressMonitor monitor)
+    {
+      var handler = CancelRequested;
+      if (handler != null)
+        handler (monitor);
+    }
 
-		public FakeProgressMonitor ()
-		{
-			Log = new StringWriter (LoggedMessages);
-		}
+    public FakeProgressMonitor ()
+    {
+      Log = new StringWriter (LoggedMessages);
+    }
 
-		protected override void OnBeginTask (string name, int totalWork, int stepWork)
-		{
-			BeginTaskTotalWork = totalWork;
-		}
+    protected override void OnBeginTask (string name, int totalWork, int stepWork)
+    {
+      BeginTaskTotalWork = totalWork;
+    }
 
-		public int BeginTaskTotalWork;
+    public int BeginTaskTotalWork;
 
-		public void BeginStepTask (string name, int totalWork, int stepSize)
-		{
-		}
+    public void BeginStepTask (string name, int totalWork, int stepSize)
+    {
+    }
 
-		protected override void OnEndTask (string name, int totalWork, int stepWork)
-		{
-			IsTaskEnded = true;
-		}
+    protected override void OnEndTask (string name, int totalWork, int stepWork)
+    {
+      IsTaskEnded = true;
+    }
 
-		public bool IsTaskEnded;
+    public bool IsTaskEnded;
 
-		protected override void OnStep (string message, int work)
-		{
-			StepCalledCount++;
-			TotalStepWork += work;
-		}
+    protected override void OnStep (string message, int work)
+    {
+      StepCalledCount++;
+      TotalStepWork += work;
+    }
 
-		public int StepCalledCount;
-		public int TotalStepWork;
+    public int StepCalledCount;
+    public int TotalStepWork;
 
-		protected override void OnWarningReported (string message)
-		{
-			ReportedWarningMessage = message;
-		}
+    protected override void OnWarningReported (string message)
+    {
+      ReportedWarningMessage = message;
+    }
 
-		public string ReportedWarningMessage;
+    public string ReportedWarningMessage;
 
-		protected override void OnSuccessReported (string message)
-		{
-			ReportedSuccessMessage = message;
-		}
+    protected override void OnSuccessReported (string message)
+    {
+      ReportedSuccessMessage = message;
+    }
 
-		public string ReportedSuccessMessage;
+    public string ReportedSuccessMessage;
 
-		protected override void OnErrorReported (string message, Exception exception)
-		{
-			ReportedErrorMessage = message;
-		}
+    protected override void OnErrorReported (string message, Exception exception)
+    {
+      ReportedErrorMessage = message;
+    }
 
-		public string ReportedErrorMessage;
+    public string ReportedErrorMessage;
 
-		public StringBuilder LoggedMessages = new StringBuilder ();
+    public StringBuilder LoggedMessages = new StringBuilder ();
 
-		public void AssertMessageIsLogged (string message)
-		{
-			string log = LoggedMessages.ToString ();
-			Assert.IsTrue (log.Contains (message), log);
-		}
+    public void AssertMessageIsLogged (string message)
+    {
+      string log = LoggedMessages.ToString ();
+      Assert.IsTrue (log.Contains (message), log);
+    }
 
-		public void AssertMessageIsNotLogged (string message)
-		{
-			string log = LoggedMessages.ToString ();
-			Assert.IsFalse (log.Contains (message), log);
-		}
+    public void AssertMessageIsNotLogged (string message)
+    {
+      string log = LoggedMessages.ToString ();
+      Assert.IsFalse (log.Contains (message), log);
+    }
 
-		public bool IsCancelRequested { get; set; }
-		public AsyncOperation AsyncOperation { get; set; }
-		public object SyncRoot { get; set; }
+    public bool IsCancelRequested { get; set; }
+    public AsyncOperation AsyncOperation { get; set; }
+    public object SyncRoot { get; set; }
 
-		protected override void OnDispose (bool disposing)
-		{
-			base.OnDispose (disposing);
-			IsDisposed = true;
-		}
+    protected override void OnDispose (bool disposing)
+    {
+      base.OnDispose (disposing);
+      IsDisposed = true;
+    }
 
-		public bool IsDisposed;
+    public bool IsDisposed;
 
-		public void Cancel ()
-		{
-			CancellationTokenSource.Cancel ();
-		}
+    public void Cancel ()
+    {
+      CancellationTokenSource.Cancel ();
+    }
 
-		public void SetCancellationTokenSource (CancellationTokenSource cancellationTokenSource)
-		{
-			CancellationTokenSource = cancellationTokenSource;
-		}
-	}
+    public void SetCancellationTokenSource (CancellationTokenSource cancellationTokenSource)
+    {
+      CancellationTokenSource = cancellationTokenSource;
+    }
+  }
 }
 

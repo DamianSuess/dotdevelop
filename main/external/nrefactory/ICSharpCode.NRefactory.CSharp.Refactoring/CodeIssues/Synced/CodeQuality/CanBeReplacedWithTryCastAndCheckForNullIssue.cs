@@ -34,39 +34,39 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Type check and casts can be replaced with 'as' and null check",
-	                  Description="Type check and casts can be replaced with 'as' and null check",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "CanBeReplacedWithTryCastAndCheckForNull")]
-	public class CanBeReplacedWithTryCastAndCheckForNullIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Type check and casts can be replaced with 'as' and null check",
+                    Description="Type check and casts can be replaced with 'as' and null check",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "CanBeReplacedWithTryCastAndCheckForNull")]
+  public class CanBeReplacedWithTryCastAndCheckForNullIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<CanBeReplacedWithTryCastAndCheckForNullIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
+    class GatherVisitor : GatherVisitorBase<CanBeReplacedWithTryCastAndCheckForNullIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
 
-				IsExpression isExpression;
-				int foundCastCount;
-				if (UseAsAndNullCheckAction.ScanIfElse(ctx, ifElseStatement, out isExpression, out foundCastCount) == null)
-					return;
-				if (foundCastCount == 0)
-					return;
+        IsExpression isExpression;
+        int foundCastCount;
+        if (UseAsAndNullCheckAction.ScanIfElse(ctx, ifElseStatement, out isExpression, out foundCastCount) == null)
+          return;
+        if (foundCastCount == 0)
+          return;
 
-				AddIssue(new CodeIssue(
-					isExpression.IsToken,
-					ctx.TranslateString("Type check and casts can be replaced with 'as' and null check")
-				) { ActionProvider = { typeof(UseAsAndNullCheckAction) } } );
-			}
-		}
-	}
+        AddIssue(new CodeIssue(
+          isExpression.IsToken,
+          ctx.TranslateString("Type check and casts can be replaced with 'as' and null check")
+        ) { ActionProvider = { typeof(UseAsAndNullCheckAction) } } );
+      }
+    }
+  }
 }

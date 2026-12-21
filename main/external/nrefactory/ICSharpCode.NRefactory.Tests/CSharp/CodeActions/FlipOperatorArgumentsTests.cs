@@ -30,35 +30,35 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class FlipOperatorArgumentsTests : ContextActionTestBase
-	{
-		[Test()]
-		public void Test ()
-		{
-			string result = RunContextAction (
-				new FlipOperatorArgumentsAction (),
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		if (a $!= b)" + Environment.NewLine +
-				"			;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		if (b != a)" + Environment.NewLine +
-				"			;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-	}
+  [TestFixture]
+  public class FlipOperatorArgumentsTests : ContextActionTestBase
+  {
+    [Test()]
+    public void Test ()
+    {
+      string result = RunContextAction (
+        new FlipOperatorArgumentsAction (),
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		if (a $!= b)" + Environment.NewLine +
+        "			;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		if (b != a)" + Environment.NewLine +
+        "			;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+  }
 }

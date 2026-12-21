@@ -66,8 +66,8 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             {
                 m_value = ParseDefaultValue(declaringType,ppvSigBlob,ppvRawValue, pcchValue);
             }
-			// [Xamarin] Expression evaluator.
-			MetadataHelperFunctionsExtensions.GetCustomAttribute (m_importer, m_fieldToken, typeof (DebuggerBrowsableAttribute));
+      // [Xamarin] Expression evaluator.
+      MetadataHelperFunctionsExtensions.GetCustomAttribute (m_importer, m_fieldToken, typeof (DebuggerBrowsableAttribute));
         }
 
         private static object ParseDefaultValue(MetadataType declaringType, IntPtr ppvSigBlob, IntPtr ppvRawValue, int rawValueSize)
@@ -159,30 +159,30 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             throw new NotImplementedException();
         }
 
-		// [Xamarin] Expression evaluator.
-		public override object[] GetCustomAttributes (bool inherit)
-		{
-			if (m_customAttributes == null)
-				m_customAttributes = MetadataHelperFunctionsExtensions.GetDebugAttributes (m_importer, m_fieldToken);
-			return m_customAttributes;
-		}
+    // [Xamarin] Expression evaluator.
+    public override object[] GetCustomAttributes (bool inherit)
+    {
+      if (m_customAttributes == null)
+        m_customAttributes = MetadataHelperFunctionsExtensions.GetDebugAttributes (m_importer, m_fieldToken);
+      return m_customAttributes;
+    }
 
-		// [Xamarin] Expression evaluator.
-		public override object[] GetCustomAttributes (Type attributeType, bool inherit)
-		{
-			ArrayList list = new ArrayList ();
-			foreach (object ob in GetCustomAttributes (inherit)) {
-				if (attributeType.IsInstanceOfType (ob))
-					list.Add (ob);
-			}
-			return list.ToArray ();
-		}
+    // [Xamarin] Expression evaluator.
+    public override object[] GetCustomAttributes (Type attributeType, bool inherit)
+    {
+      ArrayList list = new ArrayList ();
+      foreach (object ob in GetCustomAttributes (inherit)) {
+        if (attributeType.IsInstanceOfType (ob))
+          list.Add (ob);
+      }
+      return list.ToArray ();
+    }
 
-		// [Xamarin] Expression evaluator.
-		public override bool IsDefined (Type attributeType, bool inherit)
-		{
-			return GetCustomAttributes (attributeType, inherit).Length > 0;
-		}
+    // [Xamarin] Expression evaluator.
+    public override bool IsDefined (Type attributeType, bool inherit)
+    {
+      return GetCustomAttributes (attributeType, inherit).Length > 0;
+    }
 
 
         public  override Type FieldType 
@@ -256,7 +256,7 @@ namespace Microsoft.Samples.Debugging.CorMetadata
         private string m_name;
         private FieldAttributes m_fieldAttributes;
         private Object m_value;
-		// [Xamarin] Expression evaluator.
-		private object[] m_customAttributes;
+    // [Xamarin] Expression evaluator.
+    private object[] m_customAttributes;
     }
 }

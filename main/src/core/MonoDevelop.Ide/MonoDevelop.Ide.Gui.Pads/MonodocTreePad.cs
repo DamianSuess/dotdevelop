@@ -42,107 +42,107 @@ using TreeModel = Gtk.ITreeModel;
 
 namespace MonoDevelop.Ide.Gui.Pads
 {
-	internal class HelpTree : PadContent
-	{
-		TreeStore store;
-		MonoDevelop.Ide.Gui.Components.PadTreeView  tree_view;
+  internal class HelpTree : PadContent
+  {
+    TreeStore store;
+    MonoDevelop.Ide.Gui.Components.PadTreeView  tree_view;
 
-		ScrolledWindow scroller;
-		TreeIter root_iter;
+    ScrolledWindow scroller;
+    TreeIter root_iter;
 
-		public override string Id {
-			get { return "MonoDevelop.Ide.Gui.Pads.HelpTree"; }
-		}
+    public override string Id {
+      get { return "MonoDevelop.Ide.Gui.Pads.HelpTree"; }
+    }
 
-		public HelpTree ()
-		{
-			tree_view = new MonoDevelop.Ide.Gui.Components.PadTreeView ();
+    public HelpTree ()
+    {
+      tree_view = new MonoDevelop.Ide.Gui.Components.PadTreeView ();
 
-			tree_view.AppendColumn ("name_col", tree_view.TextRenderer, "text", 0);
-			tree_view.RowExpanded += new Gtk.RowExpandedHandler (RowExpanded);
-			tree_view.RowActivated += RowActivated;
-			store = new TreeStore (typeof (string), typeof (Monodoc.Node));
-			tree_view.Model = store;
-			tree_view.HeadersVisible = false;
+      tree_view.AppendColumn ("name_col", tree_view.TextRenderer, "text", 0);
+      tree_view.RowExpanded += new Gtk.RowExpandedHandler (RowExpanded);
+      tree_view.RowActivated += RowActivated;
+      store = new TreeStore (typeof (string), typeof (Monodoc.Node));
+      tree_view.Model = store;
+      tree_view.HeadersVisible = false;
 
-			scroller = new MonoDevelop.Components.CompactScrolledWindow ();
-			scroller.ShadowType = Gtk.ShadowType.None;
-			scroller.Add (tree_view);
+      scroller = new MonoDevelop.Components.CompactScrolledWindow ();
+      scroller.ShadowType = Gtk.ShadowType.None;
+      scroller.Add (tree_view);
 
-			if (IdeServices.HelpService.HelpTree != null) {
-				root_iter = store.AppendValues (GettextCatalog.GetString ("Mono Documentation"), IdeServices.HelpService.HelpTree);
-				PopulateNode (root_iter);
+      if (IdeServices.HelpService.HelpTree != null) {
+        root_iter = store.AppendValues (GettextCatalog.GetString ("Mono Documentation"), IdeServices.HelpService.HelpTree);
+        PopulateNode (root_iter);
 
-				tree_view.ExpandRow (new TreePath ("0"), false);
-				TreeIter child_iter;
-			start:
-				if (store.IterChildren (out child_iter, root_iter)) {
-					do {
-						if (!store.IterHasChild (child_iter)) {
-							store.Remove (ref child_iter);
-							goto start;
-						}
-					} while (store.IterNext (ref child_iter));
-				}
-			}
-			scroller.ShowAll ();
-		}
+        tree_view.ExpandRow (new TreePath ("0"), false);
+        TreeIter child_iter;
+      start:
+        if (store.IterChildren (out child_iter, root_iter)) {
+          do {
+            if (!store.IterHasChild (child_iter)) {
+              store.Remove (ref child_iter);
+              goto start;
+            }
+          } while (store.IterNext (ref child_iter));
+        }
+      }
+      scroller.ShowAll ();
+    }
 
-		Hashtable populated = new Hashtable ();
-		void RowExpanded (object o, Gtk.RowExpandedArgs args)
-		{
-			Monodoc.Node node = (Monodoc.Node)store.GetValue (args.Iter, 1);
-			if (node == null)
-				return;
-			if (populated.ContainsKey (node))
-				return;
+    Hashtable populated = new Hashtable ();
+    void RowExpanded (object o, Gtk.RowExpandedArgs args)
+    {
+      Monodoc.Node node = (Monodoc.Node)store.GetValue (args.Iter, 1);
+      if (node == null)
+        return;
+      if (populated.ContainsKey (node))
+        return;
 #pragma warning disable 618
-			if (node.Nodes == null)
-				return;
-			TreeIter iter;
-			if (store.IterChildren (out iter, args.Iter)) {
-				do {
-					PopulateNode (iter);
-				} while (store.IterNext (ref iter));
-			}
-			populated[node] = true;
-		}
+      if (node.Nodes == null)
+        return;
+      TreeIter iter;
+      if (store.IterChildren (out iter, args.Iter)) {
+        do {
+          PopulateNode (iter);
+        } while (store.IterNext (ref iter));
+      }
+      populated[node] = true;
+    }
 
-		void RowActivated (object o, EventArgs e)
-		{
-			Gtk.TreeIter iter;
-			Gtk.ITreeModel model;
+    void RowActivated (object o, EventArgs e)
+    {
+      Gtk.TreeIter iter;
+      Gtk.ITreeModel model;
 
-			if (tree_view.Selection.GetSelected (out model, out iter)) {
-				var path = store.GetPath (iter);
+      if (tree_view.Selection.GetSelected (out model, out iter)) {
+        var path = store.GetPath (iter);
 
-				if (path.Equals (store.GetPath (root_iter))) return;
+        if (path.Equals (store.GetPath (root_iter))) return;
 
-				if (store.IterHasChild (iter)) {
-					tree_view.ExpandRow (path, false);
-					return;
-				}
-				Monodoc.Node n = (Monodoc.Node)store.GetValue (iter, 1);
+        if (store.IterHasChild (iter)) {
+          tree_view.ExpandRow (path, false);
+          return;
+        }
+        Monodoc.Node n = (Monodoc.Node)store.GetValue (iter, 1);
 
-				IdeServices.HelpOperations.ShowHelp (n.PublicUrl);
-			}
-		}
+        IdeServices.HelpOperations.ShowHelp (n.PublicUrl);
+      }
+    }
 
 #pragma warning disable 618
-		void PopulateNode (TreeIter parent)
-		{
-			Monodoc.Node node = (Monodoc.Node)store.GetValue (parent, 1);
-			if (node.Nodes == null)
-				return;
+    void PopulateNode (TreeIter parent)
+    {
+      Monodoc.Node node = (Monodoc.Node)store.GetValue (parent, 1);
+      if (node.Nodes == null)
+        return;
 
-			foreach (Monodoc.Node n in node.Nodes) {
-				store.AppendValues (parent, n.Caption, n);
-			}
-		}
+      foreach (Monodoc.Node n in node.Nodes) {
+        store.AppendValues (parent, n.Caption, n);
+      }
+    }
 
-		public override Control Control {
-			get { return scroller; }
-		}
-	}
+    public override Control Control {
+      get { return scroller; }
+    }
+  }
 
 }

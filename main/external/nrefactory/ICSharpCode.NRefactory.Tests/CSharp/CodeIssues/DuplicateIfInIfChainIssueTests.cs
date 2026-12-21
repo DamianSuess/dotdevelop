@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class DuplicateIfInIfChainIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimple()
-		{
-			var input = @"
+  [TestFixture]
+  public class DuplicateIfInIfChainIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimple()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -42,7 +42,7 @@ class TestClass
 		if(i > 0) {}else if (i > 0){}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -51,13 +51,13 @@ class TestClass
 		} 
 	}
 }";
-			Test<DuplicateIfInIfChainIssue>(input, output);
-		}
+      Test<DuplicateIfInIfChainIssue>(input, output);
+    }
 
-		[Test]
-		public void Test()
-		{
-			var input = @"
+    [Test]
+    public void Test()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -70,7 +70,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -80,13 +80,13 @@ class TestClass
 		} 
 	}
 }";
-			Test<DuplicateIfInIfChainIssue>(input, output);
-		}
+      Test<DuplicateIfInIfChainIssue>(input, output);
+    }
 
-		[Test]
-		public void TestComplexWithMoreBranches()
-		{
-			var input = @"
+    [Test]
+    public void TestComplexWithMoreBranches()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -101,7 +101,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -112,7 +112,7 @@ class TestClass
 		}
 	}
 }";
-			Test<DuplicateIfInIfChainIssue>(input, output);
-		}
-	}
+      Test<DuplicateIfInIfChainIssue>(input, output);
+    }
+  }
 }

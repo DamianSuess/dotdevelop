@@ -28,19 +28,19 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	partial class NewStashDialog : Gtk.Dialog
-	{
-		public NewStashDialog ()
-		{
-			this.Build ();
+  partial class NewStashDialog : Gtk.Dialog
+  {
+    public NewStashDialog ()
+    {
+      this.Build ();
 
-			this.UseNativeContextMenus ();
+      this.UseNativeContextMenus ();
 
-			entryComment.Activated += (o, e) => Respond (Gtk.ResponseType.Ok);
-		}
+      entryComment.Activated += (o, e) => Respond (Gtk.ResponseType.Ok);
+    }
 
-		public string Comment {
-			get { return entryComment.Text; }
-		}
-	}
+    public string Comment {
+      get { return entryComment.Text; }
+    }
+  }
 }

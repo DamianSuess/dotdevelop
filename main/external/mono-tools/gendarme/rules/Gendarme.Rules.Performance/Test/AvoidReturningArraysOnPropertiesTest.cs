@@ -2,7 +2,7 @@
 // Unit tests for AvoidReturningArraysOnPropertiesRule
 //
 // Authors:
-//	Adrian Tsai <adrian_tsai@hotmail.com>
+//  Adrian Tsai <adrian_tsai@hotmail.com>
 //
 // Copyright (c) 2007 Adrian Tsai
 //
@@ -33,47 +33,47 @@ namespace Test.Rules.Performance {
 
 #pragma warning disable 649
 
-	[TestFixture]
-	public class AvoidReturningArraysOnPropertiesTest : MethodRuleTestFixture<AvoidReturningArraysOnPropertiesRule> {
+  [TestFixture]
+  public class AvoidReturningArraysOnPropertiesTest : MethodRuleTestFixture<AvoidReturningArraysOnPropertiesRule> {
 
-		public class ShouldBeCaught {
-			byte [] foo;
+    public class ShouldBeCaught {
+      byte [] foo;
 
-			byte [] Foo {
-				get { return foo; }
-			}
-		}
+      byte [] Foo {
+        get { return foo; }
+      }
+    }
 
-		public class ShouldBeIgnored {
-			byte [] Bar ()
-			{
-				return new byte [10];
-			}
+    public class ShouldBeIgnored {
+      byte [] Bar ()
+      {
+        return new byte [10];
+      }
 
-			int foo;
-			int Foo  {
-				get { return foo; }
-				set { foo = value; }
-			}
-		}
+      int foo;
+      int Foo  {
+        get { return foo; }
+        set { foo = value; }
+      }
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<ShouldBeCaught> ("get_Foo", 1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<ShouldBeCaught> ("get_Foo", 1);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<ShouldBeIgnored> ("get_Foo");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<ShouldBeIgnored> ("get_Foo");
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// not a property
-			AssertRuleDoesNotApply<ShouldBeIgnored> ("Bar");
-		}
-	}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // not a property
+      AssertRuleDoesNotApply<ShouldBeIgnored> ("Bar");
+    }
+  }
 }

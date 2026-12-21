@@ -33,31 +33,31 @@ using MonoDevelop.Projects;
 using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.VBNetBinding
-{	
-	public class ConfigurationOptionsPanel : MultiConfigItemOptionsPanel
-	{
-		ConfigurationOptionsPanelWidget widget;
-		
-		public ConfigurationOptionsPanel()
-		{
-		}
-		
-		public override Control CreatePanelWidget ()
-		{
-			Console.WriteLine ("ConfigurationOptionsPanel.CreatePanelWidget");
-			return (widget = new ConfigurationOptionsPanelWidget (ConfiguredProject));
-		}
-		
-		public override void LoadConfigData ()
-		{
-			Console.WriteLine ("ConfigurationOptionsPanel.LoadConfigData");
-			widget.Load ((DotNetProjectConfiguration) CurrentConfiguration);
-		}
-		
-		public override void ApplyChanges ()
-		{
-			Console.WriteLine ("ConfigurationOptionsPanel.ApplyChanges");
- 			widget.StorePanelContents ();
-		}
-	}
+{  
+  public class ConfigurationOptionsPanel : MultiConfigItemOptionsPanel
+  {
+    ConfigurationOptionsPanelWidget widget;
+    
+    public ConfigurationOptionsPanel()
+    {
+    }
+    
+    public override Control CreatePanelWidget ()
+    {
+      Console.WriteLine ("ConfigurationOptionsPanel.CreatePanelWidget");
+      return (widget = new ConfigurationOptionsPanelWidget (ConfiguredProject));
+    }
+    
+    public override void LoadConfigData ()
+    {
+      Console.WriteLine ("ConfigurationOptionsPanel.LoadConfigData");
+      widget.Load ((DotNetProjectConfiguration) CurrentConfiguration);
+    }
+    
+    public override void ApplyChanges ()
+    {
+      Console.WriteLine ("ConfigurationOptionsPanel.ApplyChanges");
+       widget.StorePanelContents ();
+    }
+  }
 }

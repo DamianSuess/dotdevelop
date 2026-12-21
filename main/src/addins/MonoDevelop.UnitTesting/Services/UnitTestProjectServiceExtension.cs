@@ -37,80 +37,80 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class UnitTestProjectServiceExtension: ProjectExtension
-	{
-		object canExecuteCheckLock = new object ();
+  public class UnitTestProjectServiceExtension: ProjectExtension
+  {
+    object canExecuteCheckLock = new object ();
 
-		bool unitTestChecked;
-		UnitTest unitTestFound;
+    bool unitTestChecked;
+    UnitTest unitTestFound;
 
-		protected override bool SupportsObject (WorkspaceObject item)
-		{
-			return IdeApp.IsInitialized && base.SupportsObject (item);
-		}
+    protected override bool SupportsObject (WorkspaceObject item)
+    {
+      return IdeApp.IsInitialized && base.SupportsObject (item);
+    }
 
-		protected override void Initialize ()
-		{
-			base.Initialize ();
-			if (IdeApp.IsInitialized)
-				UnitTestService.TestSuiteChanged += TestSuiteChanged;
-		}
+    protected override void Initialize ()
+    {
+      base.Initialize ();
+      if (IdeApp.IsInitialized)
+        UnitTestService.TestSuiteChanged += TestSuiteChanged;
+    }
 
-		public override void Dispose ()
-		{
-			base.Dispose ();
-			if (IdeApp.IsInitialized)
-				UnitTestService.TestSuiteChanged -= TestSuiteChanged;
-		}
+    public override void Dispose ()
+    {
+      base.Dispose ();
+      if (IdeApp.IsInitialized)
+        UnitTestService.TestSuiteChanged -= TestSuiteChanged;
+    }
 
-		void TestSuiteChanged (object sender, System.EventArgs e)
-		{
-			unitTestChecked = false;
-			unitTestFound = null;
-		}
+    void TestSuiteChanged (object sender, System.EventArgs e)
+    {
+      unitTestChecked = false;
+      unitTestFound = null;
+    }
 
-		UnitTest FindRootTest ()
-		{
-			if (!unitTestChecked) {
-				unitTestFound = UnitTestService.FindRootTest (Project);
-				unitTestChecked = true;
-			}
-			return unitTestFound;
-		}
+    UnitTest FindRootTest ()
+    {
+      if (!unitTestChecked) {
+        unitTestFound = UnitTestService.FindRootTest (Project);
+        unitTestChecked = true;
+      }
+      return unitTestFound;
+    }
 
-		static UnitTestingRunConfiguration unitTestingRunConfigurationInstance = new UnitTestingRunConfiguration ();
+    static UnitTestingRunConfiguration unitTestingRunConfigurationInstance = new UnitTestingRunConfiguration ();
 
-		protected override IEnumerable<SolutionItemRunConfiguration> OnGetRunConfigurations (OperationContext ctx)
-		{
-			var configs = base.OnGetRunConfigurations (ctx);
+    protected override IEnumerable<SolutionItemRunConfiguration> OnGetRunConfigurations (OperationContext ctx)
+    {
+      var configs = base.OnGetRunConfigurations (ctx);
 
-			// If the project has unit tests, add a configuration for running the tests
-			if (FindRootTest () != null)
-				configs = configs.Concat (unitTestingRunConfigurationInstance);
-			
-			return configs;
-		}
+      // If the project has unit tests, add a configuration for running the tests
+      if (FindRootTest () != null)
+        configs = configs.Concat (unitTestingRunConfigurationInstance);
+      
+      return configs;
+    }
 
-		protected override async Task OnExecute (MonoDevelop.Core.ProgressMonitor monitor, MonoDevelop.Projects.ExecutionContext context, ConfigurationSelector configuration, SolutionItemRunConfiguration runConfiguration)
-		{
-			if (runConfiguration == unitTestingRunConfigurationInstance) {
-				// The user selected to run the tests
-				UnitTest test = FindRootTest ();
-				if (test != null) {
-					using (var cs = CancellationTokenSource.CreateLinkedTokenSource (monitor.CancellationToken))
-						await UnitTestService.RunTest (test, context, false, false, cs);
-				}
-			} else
-				await base.OnExecute (monitor, context, configuration, runConfiguration);
-		}
+    protected override async Task OnExecute (MonoDevelop.Core.ProgressMonitor monitor, MonoDevelop.Projects.ExecutionContext context, ConfigurationSelector configuration, SolutionItemRunConfiguration runConfiguration)
+    {
+      if (runConfiguration == unitTestingRunConfigurationInstance) {
+        // The user selected to run the tests
+        UnitTest test = FindRootTest ();
+        if (test != null) {
+          using (var cs = CancellationTokenSource.CreateLinkedTokenSource (monitor.CancellationToken))
+            await UnitTestService.RunTest (test, context, false, false, cs);
+        }
+      } else
+        await base.OnExecute (monitor, context, configuration, runConfiguration);
+    }
 
-		protected override bool OnGetCanExecute (MonoDevelop.Projects.ExecutionContext context, ConfigurationSelector configuration, SolutionItemRunConfiguration runConfiguration)
-		{
-			if (runConfiguration == unitTestingRunConfigurationInstance) {
-				UnitTest test = FindRootTest ();
-				return (test != null) && test.CanRun (context.ExecutionHandler);
-			}
-			return base.OnGetCanExecute (context, configuration, runConfiguration);
-		}
-	}
+    protected override bool OnGetCanExecute (MonoDevelop.Projects.ExecutionContext context, ConfigurationSelector configuration, SolutionItemRunConfiguration runConfiguration)
+    {
+      if (runConfiguration == unitTestingRunConfigurationInstance) {
+        UnitTest test = FindRootTest ();
+        return (test != null) && test.CanRun (context.ExecutionHandler);
+      }
+      return base.OnGetCanExecute (context, configuration, runConfiguration);
+    }
+  }
 }

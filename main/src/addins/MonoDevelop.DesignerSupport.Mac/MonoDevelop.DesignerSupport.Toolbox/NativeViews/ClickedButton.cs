@@ -33,41 +33,41 @@ using MonoDevelop.Components.Mac;
 
 namespace MonoDevelop.DesignerSupport.Toolbox.NativeViews
 {
-	class ClickedButton : NSButton
-	{
-		public event EventHandler Focused;
-		public event EventHandler<NSEventArgs> KeyDownPressed;
+  class ClickedButton : NSButton
+  {
+    public event EventHandler Focused;
+    public event EventHandler<NSEventArgs> KeyDownPressed;
 
-		public override CGSize IntrinsicContentSize => Hidden ? CGSize.Empty : new CGSize (25, 25);
+    public override CGSize IntrinsicContentSize => Hidden ? CGSize.Empty : new CGSize (25, 25);
 
-		public ClickedButton ()
-		{
-			BezelStyle = NSBezelStyle.RoundRect;
-			FocusRingType = NSFocusRingType.Default;
-			SetButtonType (NSButtonType.MomentaryChange);
-			Bordered = false;
-			Title = "";
-			TranslatesAutoresizingMaskIntoConstraints = false;
-		}
+    public ClickedButton ()
+    {
+      BezelStyle = NSBezelStyle.RoundRect;
+      FocusRingType = NSFocusRingType.Default;
+      SetButtonType (NSButtonType.MomentaryChange);
+      Bordered = false;
+      Title = "";
+      TranslatesAutoresizingMaskIntoConstraints = false;
+    }
 
-		public override bool BecomeFirstResponder ()
-		{
-			Focused?.Invoke (this, EventArgs.Empty);
-			return base.BecomeFirstResponder ();
-		}
+    public override bool BecomeFirstResponder ()
+    {
+      Focused?.Invoke (this, EventArgs.Empty);
+      return base.BecomeFirstResponder ();
+    }
 
-		public override void KeyDown (NSEvent theEvent)
-		{
-			if ((int)theEvent.ModifierFlags == (int)KeyModifierFlag.None && (theEvent.KeyCode == (int)KeyCodes.Enter || theEvent.KeyCode == (int)KeyCodes.Space)) {
-				PerformClick (this);
-			}
+    public override void KeyDown (NSEvent theEvent)
+    {
+      if ((int)theEvent.ModifierFlags == (int)KeyModifierFlag.None && (theEvent.KeyCode == (int)KeyCodes.Enter || theEvent.KeyCode == (int)KeyCodes.Space)) {
+        PerformClick (this);
+      }
 
-			var args = new NSEventArgs (theEvent);
-			KeyDownPressed?.Invoke (this, args);
+      var args = new NSEventArgs (theEvent);
+      KeyDownPressed?.Invoke (this, args);
 
-			if (!args.Handled)
-				base.KeyDown (theEvent);
-		}
-	}
+      if (!args.Handled)
+        base.KeyDown (theEvent);
+    }
+  }
 }
 #endif

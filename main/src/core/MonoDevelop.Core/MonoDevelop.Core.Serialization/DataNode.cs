@@ -30,25 +30,25 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	[Serializable]
-	public class DataNode
-	{
-		string name;
-		
-		public string Name {
-			get { return name; }
-			set { name = value; }
-		}
-		
-		internal virtual string ToString (int indent)
-		{
-			return "";
-		}
+  [Serializable]
+  public class DataNode
+  {
+    string name;
+    
+    public string Name {
+      get { return name; }
+      set { name = value; }
+    }
+    
+    internal virtual string ToString (int indent)
+    {
+      return "";
+    }
 
-		/// <summary>
-		/// Gets or sets a value indicating whether this instance is default value.
-		/// </summary>
-		/// <remarks>This flag is set when an object is serialized using the IncludeDefaultValues or IncludeDeletedValues</remarks>
-		public bool IsDefaultValue { get; set; }
-	}
+    /// <summary>
+    /// Gets or sets a value indicating whether this instance is default value.
+    /// </summary>
+    /// <remarks>This flag is set when an object is serialized using the IncludeDefaultValues or IncludeDeletedValues</remarks>
+    public bool IsDefaultValue { get; set; }
+  }
 }

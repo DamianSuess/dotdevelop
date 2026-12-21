@@ -36,65 +36,65 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	[Serializable]
-	public class TextToolboxNode : ItemToolboxNode, ITextToolboxNode
-	{
-		string text = string.Empty;
-		string domain = GettextCatalog.GetString ("Text Snippets");
-		
-		public TextToolboxNode (string text)
-		{
-			Text = text;
-			ItemFilters.Add (new ToolboxItemFilterAttribute ("text/plain", ToolboxItemFilterType.Allow));
-		}
-		
-		public override bool Filter (string keyword)
-		{
-			return base.Filter (keyword)
-				   || ((Text != null) && (Text.IndexOf(keyword, StringComparison.InvariantCultureIgnoreCase) >= 0));
-		}
-		
-		public override bool Equals (object o)
-		{
-			return o is TextToolboxNode n && text == n.text && base.Equals (o);
-		}
-		
-		public override int GetHashCode ()
-		{
-			int code = base.GetHashCode ();
-			if (text != null)
-				code ^= text.GetHashCode ();
-			return code;
-		}
-		
-		[LocalizedDescription ("The text that will be inserted into the document.")]
-		public string Text {
-			get { return text; }
-			set { text = value; }
-		}
-		
-		[Browsable(false)]
-		public override string ItemDomain {
-			get { return domain; }
-		}
-		
-		public bool IsCompatibleWith (Document document)
-		{
-			return true;
-		}
-		
-		public string GetDragPreview (Document document)
-		{
-			return text;
-		}
-		
-		public void InsertAtCaret (Document document)
-		{
-			if (document.GetContent<ITextView> (true) is ITextView view) {
-				view.TextBuffer.Insert (view.Caret.Position.BufferPosition.Position, text);
-			} else if (document.GetContent<Ide.Editor.TextEditor> (true) is Ide.Editor.TextEditor textEditor) {
-				textEditor.InsertAtCaret (text);
-			}
-		}
-	}
+  [Serializable]
+  public class TextToolboxNode : ItemToolboxNode, ITextToolboxNode
+  {
+    string text = string.Empty;
+    string domain = GettextCatalog.GetString ("Text Snippets");
+    
+    public TextToolboxNode (string text)
+    {
+      Text = text;
+      ItemFilters.Add (new ToolboxItemFilterAttribute ("text/plain", ToolboxItemFilterType.Allow));
+    }
+    
+    public override bool Filter (string keyword)
+    {
+      return base.Filter (keyword)
+           || ((Text != null) && (Text.IndexOf(keyword, StringComparison.InvariantCultureIgnoreCase) >= 0));
+    }
+    
+    public override bool Equals (object o)
+    {
+      return o is TextToolboxNode n && text == n.text && base.Equals (o);
+    }
+    
+    public override int GetHashCode ()
+    {
+      int code = base.GetHashCode ();
+      if (text != null)
+        code ^= text.GetHashCode ();
+      return code;
+    }
+    
+    [LocalizedDescription ("The text that will be inserted into the document.")]
+    public string Text {
+      get { return text; }
+      set { text = value; }
+    }
+    
+    [Browsable(false)]
+    public override string ItemDomain {
+      get { return domain; }
+    }
+    
+    public bool IsCompatibleWith (Document document)
+    {
+      return true;
+    }
+    
+    public string GetDragPreview (Document document)
+    {
+      return text;
+    }
+    
+    public void InsertAtCaret (Document document)
+    {
+      if (document.GetContent<ITextView> (true) is ITextView view) {
+        view.TextBuffer.Insert (view.Caret.Position.BufferPosition.Position, text);
+      } else if (document.GetContent<Ide.Editor.TextEditor> (true) is Ide.Editor.TextEditor textEditor) {
+        textEditor.InsertAtCaret (text);
+      }
+    }
+  }
 }

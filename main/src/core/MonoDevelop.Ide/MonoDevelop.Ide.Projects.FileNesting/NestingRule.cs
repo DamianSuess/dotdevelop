@@ -34,120 +34,120 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Projects.FileNesting
 {
-	internal enum NestingRuleKind
-	{
-		ExtensionToExtension,
-		FileSuffixToExtension,
-		AddedExtension,
-		PathSegment,
-		AllExtensions,
-		FileToFile
-	}
+  internal enum NestingRuleKind
+  {
+    ExtensionToExtension,
+    FileSuffixToExtension,
+    AddedExtension,
+    PathSegment,
+    AllExtensions,
+    FileToFile
+  }
 
-	internal class NestingRule
-	{
-		public const string AllFilesWildcard = ".*";
+  internal class NestingRule
+  {
+    public const string AllFilesWildcard = ".*";
 
-		List<string> patterns;
+    List<string> patterns;
 
-		public NestingRule (NestingRuleKind kind, string appliesTo, IEnumerable<string> patterns)
-		{
-			Kind = kind;
-			AppliesTo = appliesTo ?? AllFilesWildcard;
-			this.patterns = patterns?.ToList () ?? new List<string> ();
-		}
+    public NestingRule (NestingRuleKind kind, string appliesTo, IEnumerable<string> patterns)
+    {
+      Kind = kind;
+      AppliesTo = appliesTo ?? AllFilesWildcard;
+      this.patterns = patterns?.ToList () ?? new List<string> ();
+    }
 
-		public NestingRuleKind Kind { get; private set; }
+    public NestingRuleKind Kind { get; private set; }
 
-		public string AppliesTo { get; private set; }
+    public string AppliesTo { get; private set; }
 
-		ProjectFile CheckParentForFile (ProjectFile inputFile, FilePath parentFile, FilePath inDirectory)
-		{
-			if (inputFile.FilePath != parentFile && inDirectory == parentFile.ParentDirectory) {
-				var parent = inputFile.Project.Files.GetFile (parentFile);
-				if (parent != null && parent.Subtype != Subtype.Directory) {
-					Debug.WriteLine ($"Applied rule for nesting {inputFile} under {parentFile}");
-					return parent;
-				}
-			}
+    ProjectFile CheckParentForFile (ProjectFile inputFile, FilePath parentFile, FilePath inDirectory)
+    {
+      if (inputFile.FilePath != parentFile && inDirectory == parentFile.ParentDirectory) {
+        var parent = inputFile.Project.Files.GetFile (parentFile);
+        if (parent != null && parent.Subtype != Subtype.Directory) {
+          Debug.WriteLine ($"Applied rule for nesting {inputFile} under {parentFile}");
+          return parent;
+        }
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public ProjectFile GetParentFile (ProjectFile inputFile, FilePath inDirectory)
-		{
-			string parentFile, inputExtension;
+    public ProjectFile GetParentFile (ProjectFile inputFile, FilePath inDirectory)
+    {
+      string parentFile, inputExtension;
 
-			inputExtension = inputFile.FilePath.Extension;
+      inputExtension = inputFile.FilePath.Extension;
 
-			switch (Kind) {
-			case NestingRuleKind.AddedExtension:
-				// This is the simplest rules, and applies to all files, if we find a file
-				// with the same name minus the extension, that's the parent.
-				parentFile = inDirectory.Combine (inputFile.FilePath.FileNameWithoutExtension);
-				return CheckParentForFile (inputFile, parentFile, inDirectory);
+      switch (Kind) {
+      case NestingRuleKind.AddedExtension:
+        // This is the simplest rules, and applies to all files, if we find a file
+        // with the same name minus the extension, that's the parent.
+        parentFile = inDirectory.Combine (inputFile.FilePath.FileNameWithoutExtension);
+        return CheckParentForFile (inputFile, parentFile, inDirectory);
 
-			case NestingRuleKind.AllExtensions:
-				if (AppliesTo == AllFilesWildcard || AppliesTo == inputExtension) {
-					foreach (var pt in patterns) {
-						parentFile = inDirectory.Combine ($"{Path.GetFileNameWithoutExtension (inputFile.FilePath)}{pt}");
-						var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
-						if (parent != null)
-							return parent;
-					}
-				}
-				break;
+      case NestingRuleKind.AllExtensions:
+        if (AppliesTo == AllFilesWildcard || AppliesTo == inputExtension) {
+          foreach (var pt in patterns) {
+            parentFile = inDirectory.Combine ($"{Path.GetFileNameWithoutExtension (inputFile.FilePath)}{pt}");
+            var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
+            if (parent != null)
+              return parent;
+          }
+        }
+        break;
 
-			case NestingRuleKind.ExtensionToExtension:
-				if (inputExtension == AppliesTo) {
-					foreach (var pt in patterns) {
-						parentFile = inDirectory.Combine ($"{Path.GetFileNameWithoutExtension (inputFile.FilePath)}{pt}");
-						var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
-						if (parent != null)
-							return parent;
-					}
-				}
-				break;
+      case NestingRuleKind.ExtensionToExtension:
+        if (inputExtension == AppliesTo) {
+          foreach (var pt in patterns) {
+            parentFile = inDirectory.Combine ($"{Path.GetFileNameWithoutExtension (inputFile.FilePath)}{pt}");
+            var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
+            if (parent != null)
+              return parent;
+          }
+        }
+        break;
 
-			case NestingRuleKind.FileSuffixToExtension:
-				string inputFileString = inputFile.FilePath;
-				if (inputFileString.EndsWith (AppliesTo, StringComparison.OrdinalIgnoreCase)) {
-					int suffixPosition = inputFileString.Length - AppliesTo.Length;
-					foreach (var pt in patterns) {
-						parentFile = inputFileString.Remove (suffixPosition, AppliesTo.Length).Insert (suffixPosition, pt);
-						var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
-						if (parent != null)
-							return parent;
-					}
-				}
-				break;
+      case NestingRuleKind.FileSuffixToExtension:
+        string inputFileString = inputFile.FilePath;
+        if (inputFileString.EndsWith (AppliesTo, StringComparison.OrdinalIgnoreCase)) {
+          int suffixPosition = inputFileString.Length - AppliesTo.Length;
+          foreach (var pt in patterns) {
+            parentFile = inputFileString.Remove (suffixPosition, AppliesTo.Length).Insert (suffixPosition, pt);
+            var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
+            if (parent != null)
+              return parent;
+          }
+        }
+        break;
 
-			case NestingRuleKind.FileToFile:
-				if (AppliesTo == Path.GetFileName (inputFile.FilePath)) {
-					foreach (var pt in patterns) {
-						parentFile = inDirectory.Combine (pt);
-						var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
-						if (parent != null)
-							return parent;
-					}
-				}
-				break;
+      case NestingRuleKind.FileToFile:
+        if (AppliesTo == Path.GetFileName (inputFile.FilePath)) {
+          foreach (var pt in patterns) {
+            parentFile = inDirectory.Combine (pt);
+            var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
+            if (parent != null)
+              return parent;
+          }
+        }
+        break;
 
-			case NestingRuleKind.PathSegment:
-				if (AppliesTo == AllFilesWildcard || AppliesTo == inputExtension) {
-					foreach (var pt in patterns) {
-						// Search for $filename.$extension for $filename.$path_segment.$extension
-						parentFile = inDirectory.Combine ($"{Path.GetFileNameWithoutExtension (Path.GetFileNameWithoutExtension (inputFile.FilePath))}{inputExtension}");
-						var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
-						if (parent != null)
-							return parent;
-					}
-				}
-				break;
+      case NestingRuleKind.PathSegment:
+        if (AppliesTo == AllFilesWildcard || AppliesTo == inputExtension) {
+          foreach (var pt in patterns) {
+            // Search for $filename.$extension for $filename.$path_segment.$extension
+            parentFile = inDirectory.Combine ($"{Path.GetFileNameWithoutExtension (Path.GetFileNameWithoutExtension (inputFile.FilePath))}{inputExtension}");
+            var parent = CheckParentForFile (inputFile, parentFile, inDirectory);
+            if (parent != null)
+              return parent;
+          }
+        }
+        break;
 
-			}
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

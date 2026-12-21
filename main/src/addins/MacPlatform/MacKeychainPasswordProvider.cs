@@ -31,36 +31,36 @@ using MonoDevelop.MacInterop;
 
 namespace MonoDevelop.MacIntegration
 {
-	public class MacKeychainPasswordProvider : IPasswordProvider
-	{
-		public void AddWebPassword (Uri uri, string password)
-		{
-			Keychain.AddInternetPassword (uri, password);
-		}
+  public class MacKeychainPasswordProvider : IPasswordProvider
+  {
+    public void AddWebPassword (Uri uri, string password)
+    {
+      Keychain.AddInternetPassword (uri, password);
+    }
 
-		public string GetWebPassword (Uri uri)
-		{
-			return Keychain.FindInternetPassword (uri);
-		}
+    public string GetWebPassword (Uri uri)
+    {
+      return Keychain.FindInternetPassword (uri);
+    }
 
-		public void AddWebUserNameAndPassword (Uri url, string username, string password)
-		{
-			Keychain.AddInternetPassword (url, username, password);
-		}
+    public void AddWebUserNameAndPassword (Uri url, string username, string password)
+    {
+      Keychain.AddInternetPassword (url, username, password);
+    }
 
-		public Tuple<string, string> GetWebUserNameAndPassword (Uri url)
-		{
-			return Keychain.FindInternetUserNameAndPassword (url);
-		}
+    public Tuple<string, string> GetWebUserNameAndPassword (Uri url)
+    {
+      return Keychain.FindInternetUserNameAndPassword (url);
+    }
 
-		public void RemoveWebPassword (Uri uri)
-		{
-			Keychain.RemoveInternetPassword (uri);
-		}
+    public void RemoveWebPassword (Uri uri)
+    {
+      Keychain.RemoveInternetPassword (uri);
+    }
 
-		public void RemoveWebUserNameAndPassword (Uri uri)
-		{
-			Keychain.RemoveInternetUserNameAndPassword (uri);
-		}
-	}
+    public void RemoveWebUserNameAndPassword (Uri uri)
+    {
+      Keychain.RemoveInternetUserNameAndPassword (uri);
+    }
+  }
 }

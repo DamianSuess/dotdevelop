@@ -32,38 +32,38 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Parameter hides a member",
-					   Description = "Parameter has the same name as a member and hides it.",
-					   Category = IssueCategories.CodeQualityIssues,
-					   Severity = Severity.Warning,
+  [IssueDescription ("Parameter hides a member",
+             Description = "Parameter has the same name as a member and hides it.",
+             Category = IssueCategories.CodeQualityIssues,
+             Severity = Severity.Warning,
                        AnalysisDisableKeyword = "ParameterHidesMember")]
     public class ParameterHidesMemberIssue : VariableHidesMemberIssue
-	{
-	    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  {
+      protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ParameterHidesMemberIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ParameterHidesMemberIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitParameterDeclaration (ParameterDeclaration parameterDeclaration)
-			{
-				base.VisitParameterDeclaration (parameterDeclaration);
+      public override void VisitParameterDeclaration (ParameterDeclaration parameterDeclaration)
+      {
+        base.VisitParameterDeclaration (parameterDeclaration);
 
-				var rr = ctx.Resolve(parameterDeclaration.Parent) as MemberResolveResult;
-				if (rr == null || rr.IsError)
-					return;
-				var parent = rr.Member;
-				if (parent.SymbolKind == SymbolKind.Constructor || parent.ImplementedInterfaceMembers.Any ())
-					return;
-				if (parent.IsOverride || parent.IsAbstract || parent.IsPublic || parent.IsProtected)
-					return;
-					
-				IMember member;
+        var rr = ctx.Resolve(parameterDeclaration.Parent) as MemberResolveResult;
+        if (rr == null || rr.IsError)
+          return;
+        var parent = rr.Member;
+        if (parent.SymbolKind == SymbolKind.Constructor || parent.ImplementedInterfaceMembers.Any ())
+          return;
+        if (parent.IsOverride || parent.IsAbstract || parent.IsPublic || parent.IsProtected)
+          return;
+          
+        IMember member;
                 if (HidesMember(ctx, parameterDeclaration, parameterDeclaration.Name, out member)) {
                     string msg;
                     switch (member.SymbolKind) {
@@ -83,10 +83,10 @@ namespace ICSharpCode.NRefactory.CSharp.Refactoring
                             msg = ctx.TranslateString("Parameter '{0}' hides member '{1}'");
                             break;
                     }
-					AddIssue(new CodeIssue(parameterDeclaration.NameToken,
-						string.Format(msg, parameterDeclaration.Name, member.FullName)));
-			    }
-			}
-		}
-	}
+          AddIssue(new CodeIssue(parameterDeclaration.NameToken,
+            string.Format(msg, parameterDeclaration.Name, member.FullName)));
+          }
+      }
+    }
+  }
 }

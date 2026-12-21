@@ -2,7 +2,7 @@
 // Unit tests for AvoidTypeInterfaceInconsistencyRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,56 +37,56 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Naming {
 
-	public interface IFoo {
-	}
+  public interface IFoo {
+  }
 
-	// misnamed interface
-	public interface JFoo {
-	}
+  // misnamed interface
+  public interface JFoo {
+  }
 
-	// not implementing IFoo
-	public class Foo : JFoo {
-	}
+  // not implementing IFoo
+  public class Foo : JFoo {
+  }
 
-	public interface IBar {
-	}
+  public interface IBar {
+  }
 
-	public class Bar : IBar {
-	}
+  public class Bar : IBar {
+  }
 
-	// misnamed interface
-	public interface Box {
-	}
+  // misnamed interface
+  public interface Box {
+  }
 
-	// misnamed type
-	public class IBox : Box {
-	}
+  // misnamed type
+  public class IBox : Box {
+  }
 
-	[TestFixture]
-	public class AvoidTypeInterfaceInconsistencyTest : TypeRuleTestFixture<AvoidTypeInterfaceInconsistencyRule> {
+  [TestFixture]
+  public class AvoidTypeInterfaceInconsistencyTest : TypeRuleTestFixture<AvoidTypeInterfaceInconsistencyRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// types
-			AssertRuleDoesNotApply<Bar> ();
-			AssertRuleDoesNotApply<Foo> ();
-			AssertRuleDoesNotApply<IBox> ();
-			// misnamed
-			AssertRuleDoesNotApply<JFoo> ();
-			AssertRuleDoesNotApply<Box> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // types
+      AssertRuleDoesNotApply<Bar> ();
+      AssertRuleDoesNotApply<Foo> ();
+      AssertRuleDoesNotApply<IBox> ();
+      // misnamed
+      AssertRuleDoesNotApply<JFoo> ();
+      AssertRuleDoesNotApply<Box> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<IBar> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<IBar> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<IFoo> (1);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<IFoo> (1);
+    }
+  }
 }

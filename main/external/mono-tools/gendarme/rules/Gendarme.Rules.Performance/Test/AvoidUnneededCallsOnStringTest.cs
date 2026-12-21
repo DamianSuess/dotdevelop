@@ -2,8 +2,8 @@
 // Unit test for AvoidUnneededCallsOnStringRule
 //
 // Authors:
-//	Lukasz Knop <lukasz.knop@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Lukasz Knop <lukasz.knop@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2007 Lukasz Knop
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -40,206 +40,206 @@ namespace Test.Rules.Performance {
 
 #pragma warning disable 649
 
-	[TestFixture]
-	public class AvoidUnneededCallsOnStringTest : MethodRuleTestFixture<AvoidUnneededCallsOnStringRule> {
+  [TestFixture]
+  public class AvoidUnneededCallsOnStringTest : MethodRuleTestFixture<AvoidUnneededCallsOnStringRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public class Item {
+    public class Item {
 
-			private string field = "";
-			private int nonStringField;
-			private static int nonStringStaticField;
+      private string field = "";
+      private int nonStringField;
+      private static int nonStringStaticField;
 
-			public string ToStringOnLocalString ()
-			{
-				string a = String.Empty;
-				return a.ToString ();
-			}
+      public string ToStringOnLocalString ()
+      {
+        string a = String.Empty;
+        return a.ToString ();
+      }
 
-			public string ToStringOnParameter (string param)
-			{
-				return param.ToString ();
-			}
+      public string ToStringOnParameter (string param)
+      {
+        return param.ToString ();
+      }
 
-			public static string ToStringOnParameterStatic (string param)
-			{
-				return param.ToString ();
-			}
+      public static string ToStringOnParameterStatic (string param)
+      {
+        return param.ToString ();
+      }
 
-			public string ToStringOnStaticField ()
-			{
-				return String.Empty.ToString ();
-			}
+      public string ToStringOnStaticField ()
+      {
+        return String.Empty.ToString ();
+      }
 
-			public string ToStringOnField ()
-			{
-				return field.ToString ();
-			}
+      public string ToStringOnField ()
+      {
+        return field.ToString ();
+      }
 
-			public string ToStringOnMethodResult ()
-			{
-				return String.Empty.ToLower ().ToString ();
-			}
+      public string ToStringOnMethodResult ()
+      {
+        return String.Empty.ToLower ().ToString ();
+      }
 
-			private int ReturnInt ()
-			{
-				return 0;
-			}
+      private int ReturnInt ()
+      {
+        return 0;
+      }
 
-			public void ValidToString (int param)
-			{
-				int local = 0;
-				string var = local.ToString ();
-				var = nonStringField.ToString ();
-				var = nonStringStaticField.ToString ();
-				var = param.ToString ();
-				var = ReturnInt ().ToString ();
-			}
+      public void ValidToString (int param)
+      {
+        int local = 0;
+        string var = local.ToString ();
+        var = nonStringField.ToString ();
+        var = nonStringStaticField.ToString ();
+        var = param.ToString ();
+        var = ReturnInt ().ToString ();
+      }
 
-			public string ThisToString ()
-			{
-				return this.ToString ();
-			}
+      public string ThisToString ()
+      {
+        return this.ToString ();
+      }
 
-			// ToString(IFormatProvider)
+      // ToString(IFormatProvider)
 
-			public string ToStringIFormatProviderField ()
-			{
-				return String.Empty.ToString (null);
-			}
+      public string ToStringIFormatProviderField ()
+      {
+        return String.Empty.ToString (null);
+      }
 
-			private object value;
+      private object value;
 
-			public string ToStringBadParameterType (string format)
-			{
-				return ((int) value).ToString (format);
-			}
+      public string ToStringBadParameterType (string format)
+      {
+        return ((int) value).ToString (format);
+      }
 
-			// Clone
+      // Clone
 
-			public object CloneField ()
-			{
-				return String.Empty.Clone ();
-			}
+      public object CloneField ()
+      {
+        return String.Empty.Clone ();
+      }
 
-			public object Clone ()
-			{
-				return null;
-			}
+      public object Clone ()
+      {
+        return null;
+      }
 
-			public object ThisClone ()
-			{
-				return this.Clone ();
-			}
+      public object ThisClone ()
+      {
+        return this.Clone ();
+      }
 
-			// Substring
+      // Substring
 
-			public object SubstringZeroField ()
-			{
-				return String.Empty.Substring (0);
-			}
+      public object SubstringZeroField ()
+      {
+        return String.Empty.Substring (0);
+      }
 
-			public object SubstringOneField ()
-			{
-				return String.Empty.Substring (1);
-			}
+      public object SubstringOneField ()
+      {
+        return String.Empty.Substring (1);
+      }
 
-			public object SubstringIntInt ()
-			{
-				return String.Empty.Substring (0, 0);
-			}
+      public object SubstringIntInt ()
+      {
+        return String.Empty.Substring (0, 0);
+      }
 
-			public string Substring (int n)
-			{
-				return String.Empty;
-			}
+      public string Substring (int n)
+      {
+        return String.Empty;
+      }
 
-			public void CallSubstring ()
-			{
-				Console.WriteLine (Substring (0));
-			}
-		}
+      public void CallSubstring ()
+      {
+        Console.WriteLine (Substring (0));
+      }
+    }
 
-		[Test]
-		public void TestLocalString ()
-		{
-			AssertRuleFailure<Item> ("ToStringOnLocalString", 1);
-		}
+    [Test]
+    public void TestLocalString ()
+    {
+      AssertRuleFailure<Item> ("ToStringOnLocalString", 1);
+    }
 
-		[Test]
-		public void TestParameter ()
-		{
-			AssertRuleFailure<Item> ("ToStringOnParameter", 1);
-			AssertRuleFailure<Item> ("ToStringOnParameterStatic", 1);
-		}
+    [Test]
+    public void TestParameter ()
+    {
+      AssertRuleFailure<Item> ("ToStringOnParameter", 1);
+      AssertRuleFailure<Item> ("ToStringOnParameterStatic", 1);
+    }
 
-		[Test]
-		public void TestStaticField ()
-		{
-			AssertRuleFailure<Item> ("ToStringOnStaticField", 1);
-		}
+    [Test]
+    public void TestStaticField ()
+    {
+      AssertRuleFailure<Item> ("ToStringOnStaticField", 1);
+    }
 
-		[Test]
-		public void TestField ()
-		{
-			AssertRuleFailure<Item> ("ToStringOnField", 1);
-		}
+    [Test]
+    public void TestField ()
+    {
+      AssertRuleFailure<Item> ("ToStringOnField", 1);
+    }
 
-		[Test]
-		public void TestMethodResult ()
-		{
-			AssertRuleFailure<Item> ("ToStringOnMethodResult", 1);
-		}
+    [Test]
+    public void TestMethodResult ()
+    {
+      AssertRuleFailure<Item> ("ToStringOnMethodResult", 1);
+    }
 
-		[Test]
-		public void TestValidToString ()
-		{
-			AssertRuleSuccess<Item> ("ValidToString");
-		}
+    [Test]
+    public void TestValidToString ()
+    {
+      AssertRuleSuccess<Item> ("ValidToString");
+    }
 
-		[Test]
-		public void ToStringIFormatProvider ()
-		{
-			AssertRuleFailure<Item> ("ToStringIFormatProviderField", 1);
-		}
+    [Test]
+    public void ToStringIFormatProvider ()
+    {
+      AssertRuleFailure<Item> ("ToStringIFormatProviderField", 1);
+    }
 
-		[Test]
-		public void ToStringOk ()
-		{
-			AssertRuleSuccess<Item> ("ToStringBadParameterType");
-			AssertRuleSuccess<Item> ("ThisToString");
-		}
+    [Test]
+    public void ToStringOk ()
+    {
+      AssertRuleSuccess<Item> ("ToStringBadParameterType");
+      AssertRuleSuccess<Item> ("ThisToString");
+    }
 
-		[Test]
-		public void Clone ()
-		{
-			AssertRuleFailure<Item> ("CloneField", 1);
-		}
+    [Test]
+    public void Clone ()
+    {
+      AssertRuleFailure<Item> ("CloneField", 1);
+    }
 
-		[Test]
-		public void CloneOk ()
-		{
-			AssertRuleSuccess<Item> ("ThisClone");
-		}
+    [Test]
+    public void CloneOk ()
+    {
+      AssertRuleSuccess<Item> ("ThisClone");
+    }
 
-		[Test]
-		public void Substring ()
-		{
-			AssertRuleFailure<Item> ("SubstringZeroField", 1);
-		}
+    [Test]
+    public void Substring ()
+    {
+      AssertRuleFailure<Item> ("SubstringZeroField", 1);
+    }
 
-		[Test]
-		public void SubstringOk ()
-		{
-			AssertRuleSuccess<Item> ("SubstringOneField");
-			AssertRuleSuccess<Item> ("SubstringIntInt");
-			AssertRuleSuccess<Item> ("CallSubstring");
-		}
-	}
+    [Test]
+    public void SubstringOk ()
+    {
+      AssertRuleSuccess<Item> ("SubstringOneField");
+      AssertRuleSuccess<Item> ("SubstringIntInt");
+      AssertRuleSuccess<Item> ("CallSubstring");
+    }
+  }
 }

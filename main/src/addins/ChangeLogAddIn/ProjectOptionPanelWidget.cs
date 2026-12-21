@@ -29,85 +29,85 @@ using MonoDevelop.Projects;
 using MonoDevelop.VersionControl;
 
 namespace MonoDevelop.ChangeLogAddIn
-{	
-	partial class ProjectOptionPanelWidget : Gtk.Bin
-	{
-		readonly ProjectOptionPanel parent;
-		CommitMessageStyle style;
-		
-		public ProjectOptionPanelWidget (ProjectOptionPanel parent)
-		{
-			this.parent = parent;
-			this.Build ();
-		}
-		
-		public void LoadFrom (ChangeLogPolicy policy)
-		{
-			switch (policy.UpdateMode) {
-			case ChangeLogUpdateMode.None:
-				noneRadioButton.Active = true;				
-				break;
-			case ChangeLogUpdateMode.Nearest:
-				nearestRadioButton.Active = true;				
-				break;
-			case ChangeLogUpdateMode.ProjectRoot:
-				oneChangeLogInProjectRootDirectoryRadioButton.Active = true;				
-				break;
-			case ChangeLogUpdateMode.Directory:
-				oneChangeLogInEachDirectoryRadioButton.Active = true;				
-				break;
-			}
-			
-			checkVersionControl.Active = policy.VcsIntegration != VcsIntegration.None;
-			checkRequireOnCommit.Active = policy.VcsIntegration == VcsIntegration.RequireEntry;
-			
-			style = new CommitMessageStyle ();
-			style.CopyFrom (policy.MessageStyle);
-			
-			var format = new CommitMessageFormat ();
-			format.MaxColumns = 70;
-			format.Style = style;
-			
-			SolutionFolderItem item = null;
-			if (parent.ConfiguredSolutionItem != null)
-				item = parent.ConfiguredSolutionItem;
-			else if (parent.ConfiguredSolution != null)
-				item = parent.ConfiguredSolution.RootFolder;
-			
-			messageWidget.Load (format, item != null ? item.AuthorInformation : AuthorInformation.Default);
-		}
-		
-		public ChangeLogPolicy GetPolicy ()
-		{
-			ChangeLogUpdateMode mode = ChangeLogUpdateMode.None;
-			if (nearestRadioButton.Active)
-				mode =  ChangeLogUpdateMode.Nearest;
-			else if (oneChangeLogInProjectRootDirectoryRadioButton.Active)
-				mode = ChangeLogUpdateMode.ProjectRoot;
-			else if (oneChangeLogInEachDirectoryRadioButton.Active)
-				mode = ChangeLogUpdateMode.Directory;
-			
-			VcsIntegration vcs = VcsIntegration.None;
-			if (checkVersionControl.Active) {
-				vcs = VcsIntegration.Enabled;
-				if (checkRequireOnCommit.Active)
-					vcs = VcsIntegration.RequireEntry;
-			}
-			
-			return new ChangeLogPolicy (mode, vcs, style);
-		}
+{  
+  partial class ProjectOptionPanelWidget : Gtk.Bin
+  {
+    readonly ProjectOptionPanel parent;
+    CommitMessageStyle style;
+    
+    public ProjectOptionPanelWidget (ProjectOptionPanel parent)
+    {
+      this.parent = parent;
+      this.Build ();
+    }
+    
+    public void LoadFrom (ChangeLogPolicy policy)
+    {
+      switch (policy.UpdateMode) {
+      case ChangeLogUpdateMode.None:
+        noneRadioButton.Active = true;        
+        break;
+      case ChangeLogUpdateMode.Nearest:
+        nearestRadioButton.Active = true;        
+        break;
+      case ChangeLogUpdateMode.ProjectRoot:
+        oneChangeLogInProjectRootDirectoryRadioButton.Active = true;        
+        break;
+      case ChangeLogUpdateMode.Directory:
+        oneChangeLogInEachDirectoryRadioButton.Active = true;        
+        break;
+      }
+      
+      checkVersionControl.Active = policy.VcsIntegration != VcsIntegration.None;
+      checkRequireOnCommit.Active = policy.VcsIntegration == VcsIntegration.RequireEntry;
+      
+      style = new CommitMessageStyle ();
+      style.CopyFrom (policy.MessageStyle);
+      
+      var format = new CommitMessageFormat ();
+      format.MaxColumns = 70;
+      format.Style = style;
+      
+      SolutionFolderItem item = null;
+      if (parent.ConfiguredSolutionItem != null)
+        item = parent.ConfiguredSolutionItem;
+      else if (parent.ConfiguredSolution != null)
+        item = parent.ConfiguredSolution.RootFolder;
+      
+      messageWidget.Load (format, item != null ? item.AuthorInformation : AuthorInformation.Default);
+    }
+    
+    public ChangeLogPolicy GetPolicy ()
+    {
+      ChangeLogUpdateMode mode = ChangeLogUpdateMode.None;
+      if (nearestRadioButton.Active)
+        mode =  ChangeLogUpdateMode.Nearest;
+      else if (oneChangeLogInProjectRootDirectoryRadioButton.Active)
+        mode = ChangeLogUpdateMode.ProjectRoot;
+      else if (oneChangeLogInEachDirectoryRadioButton.Active)
+        mode = ChangeLogUpdateMode.Directory;
+      
+      VcsIntegration vcs = VcsIntegration.None;
+      if (checkVersionControl.Active) {
+        vcs = VcsIntegration.Enabled;
+        if (checkRequireOnCommit.Active)
+          vcs = VcsIntegration.RequireEntry;
+      }
+      
+      return new ChangeLogPolicy (mode, vcs, style);
+    }
 
-		protected virtual void ValueChanged (object sender, System.EventArgs e)
-		{
-			//update sensitivity
-			checkVersionControl.Sensitive = !noneRadioButton.Active;
-			checkRequireOnCommit.Sensitive = (checkVersionControl.Sensitive && checkVersionControl.Active);
-			parent.UpdateSelectedNamedPolicy ();
-		}
+    protected virtual void ValueChanged (object sender, System.EventArgs e)
+    {
+      //update sensitivity
+      checkVersionControl.Sensitive = !noneRadioButton.Active;
+      checkRequireOnCommit.Sensitive = (checkVersionControl.Sensitive && checkVersionControl.Active);
+      parent.UpdateSelectedNamedPolicy ();
+    }
 
-		protected virtual void OnMessageWidgetChanged (object sender, System.EventArgs e)
-		{
-			parent.UpdateSelectedNamedPolicy ();
-		}
-	}
+    protected virtual void OnMessageWidgetChanged (object sender, System.EventArgs e)
+    {
+      parent.UpdateSelectedNamedPolicy ();
+    }
+  }
 }

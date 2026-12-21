@@ -28,17 +28,17 @@ using MonoDevelop.PackageManagement.Commands;
 
 namespace MonoDevelop.PackageManagement
 {
-	class ManagePackagesInProjectHandler : PackagesCommandHandler
-	{
-		protected override bool IsEnabled ()
-		{
-			return IsDotNetProjectSelected ();
-		}
+  class ManagePackagesInProjectHandler : PackagesCommandHandler
+  {
+    protected override bool IsEnabled ()
+    {
+      return IsDotNetProjectSelected ();
+    }
 
-		protected override void Run ()
-		{
-			var runner = new ManagePackagesDialogRunner ();
-			runner.Run (GetSelectedDotNetProject ());
-		}
-	}
+    protected override void Run ()
+    {
+      var runner = new ManagePackagesDialogRunner ();
+      runner.Run (GetSelectedDotNetProject ());
+    }
+  }
 }

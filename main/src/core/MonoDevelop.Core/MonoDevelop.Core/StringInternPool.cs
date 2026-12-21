@@ -28,48 +28,48 @@ using System.Text;
 
 namespace MonoDevelop.Core
 {
-	public sealed class StringInternPool
-	{
-		readonly StringTable table = new StringTable ();
+  public sealed class StringInternPool
+  {
+    readonly StringTable table = new StringTable ();
 
-		public string Add (string chars)
-		{
-			return table.Add (chars);
-		}
+    public string Add (string chars)
+    {
+      return table.Add (chars);
+    }
 
-		public string Add (string chars, int start, int len)
-		{
-			return table.Add (chars, start, len);
-		}
+    public string Add (string chars, int start, int len)
+    {
+      return table.Add (chars, start, len);
+    }
 
-		public string Add (StringBuilder chars)
-		{
-			return table.Add (chars);
-		}
+    public string Add (StringBuilder chars)
+    {
+      return table.Add (chars);
+    }
 
-		public string Add (char [] chars, int start, int len)
-		{
-			return table.Add (chars, start, len);
-		}
+    public string Add (char [] chars, int start, int len)
+    {
+      return table.Add (chars, start, len);
+    }
 
-		public string Add (char chars)
-		{
-			return table.Add (chars);
-		}
+    public string Add (char chars)
+    {
+      return table.Add (chars);
+    }
 
-		public static string AddShared (StringBuilder chars)
-		{
-			return StringTable.AddShared (chars);
-		}
+    public static string AddShared (StringBuilder chars)
+    {
+      return StringTable.AddShared (chars);
+    }
 
-		public static string AddShared (string chars)
-		{
-			return StringTable.AddShared (chars);
-		}
+    public static string AddShared (string chars)
+    {
+      return StringTable.AddShared (chars);
+    }
 
-		public static string AddShared (string chars, int start, int len)
-		{
-			return StringTable.AddShared (chars, start, len);
-		}
-	}
+    public static string AddShared (string chars, int start, int len)
+    {
+      return StringTable.AddShared (chars, start, len);
+    }
+  }
 }

@@ -28,50 +28,50 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Redundant comma in array initializer",
-						Description = "Redundant comma in array initializer.",
-						Category = IssueCategories.RedundanciesInCode,
-						Severity = Severity.Warning,
+  [IssueDescription ("Redundant comma in array initializer",
+            Description = "Redundant comma in array initializer.",
+            Category = IssueCategories.RedundanciesInCode,
+            Severity = Severity.Warning,
                         AnalysisDisableKeyword = "RedundantCommaInArrayInitializer")]
-	public class RedundantCommaInArrayInitializerIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  public class RedundantCommaInArrayInitializerIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantCommaInArrayInitializerIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantCommaInArrayInitializerIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitArrayInitializerExpression(ArrayInitializerExpression arrayInitializerExpression)
-			{
-				base.VisitArrayInitializerExpression(arrayInitializerExpression);
+      public override void VisitArrayInitializerExpression(ArrayInitializerExpression arrayInitializerExpression)
+      {
+        base.VisitArrayInitializerExpression(arrayInitializerExpression);
 
-				if (arrayInitializerExpression.IsSingleElement)
-					return;
+        if (arrayInitializerExpression.IsSingleElement)
+          return;
 
-				var commaToken = arrayInitializerExpression.RBraceToken.PrevSibling as CSharpTokenNode;
-				if (commaToken == null || commaToken.ToString() != ",")
-					return;
-				string issueDescription;
-				if (arrayInitializerExpression.Parent is ObjectCreateExpression) {
-					if (arrayInitializerExpression.Elements.FirstOrNullObject() is NamedExpression) {
-						issueDescription = ctx.TranslateString("Redundant comma in object initializer");
-					} else {
-						issueDescription = ctx.TranslateString("Redundant comma in collection initializer");
-					}
-				} else {
-					issueDescription = ctx.TranslateString("Redundant comma in array initializer");
-				}
-				AddIssue(new CodeIssue(commaToken,
-				         issueDescription,
-				         ctx.TranslateString("Remove ','"),
-					script => script.Remove(commaToken)) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+        var commaToken = arrayInitializerExpression.RBraceToken.PrevSibling as CSharpTokenNode;
+        if (commaToken == null || commaToken.ToString() != ",")
+          return;
+        string issueDescription;
+        if (arrayInitializerExpression.Parent is ObjectCreateExpression) {
+          if (arrayInitializerExpression.Elements.FirstOrNullObject() is NamedExpression) {
+            issueDescription = ctx.TranslateString("Redundant comma in object initializer");
+          } else {
+            issueDescription = ctx.TranslateString("Redundant comma in collection initializer");
+          }
+        } else {
+          issueDescription = ctx.TranslateString("Redundant comma in array initializer");
+        }
+        AddIssue(new CodeIssue(commaToken,
+                 issueDescription,
+                 ctx.TranslateString("Remove ','"),
+          script => script.Remove(commaToken)) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }

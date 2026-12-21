@@ -36,52 +36,52 @@ namespace MonoDevelop.VersionControl
 {
 
 
-	public class UnlockCommand
-	{
-		public static async Task<bool> UnlockAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
-		{
-			foreach (var item in items) {
-				var info = await item.GetVersionInfoAsync (cancellationToken);
-				if (!info.CanUnlock)
-					return false;
-			}
-			if (test)
-				return true;
+  public class UnlockCommand
+  {
+    public static async Task<bool> UnlockAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
+    {
+      foreach (var item in items) {
+        var info = await item.GetVersionInfoAsync (cancellationToken);
+        if (!info.CanUnlock)
+          return false;
+      }
+      if (test)
+        return true;
 
-			await new UnlockWorker (items).StartAsync(cancellationToken).ConfigureAwait (false);
-			return true;
-		}
+      await new UnlockWorker (items).StartAsync(cancellationToken).ConfigureAwait (false);
+      return true;
+    }
 
-		private class UnlockWorker : VersionControlTask
-		{
-			VersionControlItemList items;
+    private class UnlockWorker : VersionControlTask
+    {
+      VersionControlItemList items;
 
-			public UnlockWorker (VersionControlItemList items) {
-				this.items = items;
-			}
+      public UnlockWorker (VersionControlItemList items) {
+        this.items = items;
+      }
 
-			protected override string GetDescription() {
-				return GettextCatalog.GetString ("Unlocking...");
-			}
+      protected override string GetDescription() {
+        return GettextCatalog.GetString ("Unlocking...");
+      }
 
-			protected override Task RunAsync ()
-			{
-				try {
-					foreach (VersionControlItemList list in items.SplitByRepository ()) {
-						list [0].Repository.Unlock (Monitor, list.Paths);
-					}
-					Gtk.Application.Invoke ((o, args) => {
-						VersionControlService.NotifyFileStatusChanged (items);
-					});
-					Monitor.ReportSuccess (GettextCatalog.GetString ("Unlock operation completed."));
-				} catch (OperationCanceledException) {
-					return Task.CompletedTask;
-				} catch (Exception ex) {
-					LoggingService.LogError ("Unlock operation failed", ex);
-					MessageService.ShowError (GettextCatalog.GetString ("Version control command failed."), ex);
-				}
-				return Task.CompletedTask;
-			}
-		}
-	}
+      protected override Task RunAsync ()
+      {
+        try {
+          foreach (VersionControlItemList list in items.SplitByRepository ()) {
+            list [0].Repository.Unlock (Monitor, list.Paths);
+          }
+          Gtk.Application.Invoke ((o, args) => {
+            VersionControlService.NotifyFileStatusChanged (items);
+          });
+          Monitor.ReportSuccess (GettextCatalog.GetString ("Unlock operation completed."));
+        } catch (OperationCanceledException) {
+          return Task.CompletedTask;
+        } catch (Exception ex) {
+          LoggingService.LogError ("Unlock operation failed", ex);
+          MessageService.ShowError (GettextCatalog.GetString ("Version control command failed."), ex);
+        }
+        return Task.CompletedTask;
+      }
+    }
+  }
 }

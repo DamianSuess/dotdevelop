@@ -35,202 +35,202 @@ using System.Runtime.InteropServices;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkTextLayoutBackendHandler: TextLayoutBackendHandler
-	{
-		static Cairo.Context SharedContext;
-		
-		public double Heigth = -1;
+  public class GtkTextLayoutBackendHandler: TextLayoutBackendHandler
+  {
+    static Cairo.Context SharedContext;
+    
+    public double Heigth = -1;
 
-		internal class PangoBackend : IDisposable
-		{
-			Pango.Layout layout;
-			public Pango.Layout Layout {
-				get {
-					if (hasUnassignedAttributes) {
-						attributes.AssignTo (layout);
-						hasUnassignedAttributes = false;
-					}
-					return layout;
-				}
-				set {
-					layout = value;
-				}
-			}
+    internal class PangoBackend : IDisposable
+    {
+      Pango.Layout layout;
+      public Pango.Layout Layout {
+        get {
+          if (hasUnassignedAttributes) {
+            attributes.AssignTo (layout);
+            hasUnassignedAttributes = false;
+          }
+          return layout;
+        }
+        set {
+          layout = value;
+        }
+      }
 
-			FastPangoAttrList attributes;
-			bool hasUnassignedAttributes = false;
-			public FastPangoAttrList Attributes {
-				get {
-					if (attributes == null)
-						attributes = new FastPangoAttrList ();
-					hasUnassignedAttributes = true;
-					return attributes;
-				}
-				private set {
-					attributes = value;
-				}
-			}
+      FastPangoAttrList attributes;
+      bool hasUnassignedAttributes = false;
+      public FastPangoAttrList Attributes {
+        get {
+          if (attributes == null)
+            attributes = new FastPangoAttrList ();
+          hasUnassignedAttributes = true;
+          return attributes;
+        }
+        private set {
+          attributes = value;
+        }
+      }
 
-			string text = String.Empty;
-			public string Text {
-				get {
-					return text;
-				}
-				set {
-					text = value ?? String.Empty;;
-					indexer = null;
-					ClearAttributes ();
-				}
-			}
-			
-			TextIndexer indexer;
-			public TextIndexer TextIndexer {
-				get {
-					if (indexer == null)
-						indexer = new TextIndexer (Text);
-					return indexer;
-				}
-			}
+      string text = String.Empty;
+      public string Text {
+        get {
+          return text;
+        }
+        set {
+          text = value ?? String.Empty;;
+          indexer = null;
+          ClearAttributes ();
+        }
+      }
+      
+      TextIndexer indexer;
+      public TextIndexer TextIndexer {
+        get {
+          if (indexer == null)
+            indexer = new TextIndexer (Text);
+          return indexer;
+        }
+      }
 
-			public void ClearAttributes ()
-			{
-				if (attributes != null) {
-					attributes.Dispose ();
-					attributes = new FastPangoAttrList ();
-					hasUnassignedAttributes = true;
-				}
-			}
+      public void ClearAttributes ()
+      {
+        if (attributes != null) {
+          attributes.Dispose ();
+          attributes = new FastPangoAttrList ();
+          hasUnassignedAttributes = true;
+        }
+      }
 
-			public void Dispose ()
-			{
-				if (layout != null) {
-					layout.Dispose ();
-					layout = null;
-				}
-				if (attributes != null) {
-					attributes.Dispose ();
-					attributes = null;
-				}
-			}
-		}
+      public void Dispose ()
+      {
+        if (layout != null) {
+          layout.Dispose ();
+          layout = null;
+        }
+        if (attributes != null) {
+          attributes.Dispose ();
+          attributes = null;
+        }
+      }
+    }
 
-		static GtkTextLayoutBackendHandler ()
-		{
-			using (Cairo.Surface sf = new Cairo.ImageSurface (Cairo.Format.ARGB32, 1, 1)) {
-				SharedContext = new Cairo.Context (sf);
-			}
-		}
+    static GtkTextLayoutBackendHandler ()
+    {
+      using (Cairo.Surface sf = new Cairo.ImageSurface (Cairo.Format.ARGB32, 1, 1)) {
+        SharedContext = new Cairo.Context (sf);
+      }
+    }
 
-		public static void DisposeResources ()
-		{
-			((IDisposable)SharedContext).Dispose ();
-		}
-		
-		public override object Create ()
-		{
-			return new PangoBackend {
-				Layout = Pango.CairoHelper.CreateLayout (SharedContext)
-			};
-		}
+    public static void DisposeResources ()
+    {
+      ((IDisposable)SharedContext).Dispose ();
+    }
+    
+    public override object Create ()
+    {
+      return new PangoBackend {
+        Layout = Pango.CairoHelper.CreateLayout (SharedContext)
+      };
+    }
 
-		public override void SetText (object backend, string text)
-		{
-			var tl = (PangoBackend) backend;
-			text = text ?? String.Empty;
-			tl.Layout.SetText (text);
-			tl.Text = text;
-		}
+    public override void SetText (object backend, string text)
+    {
+      var tl = (PangoBackend) backend;
+      text = text ?? String.Empty;
+      tl.Layout.SetText (text);
+      tl.Text = text;
+    }
 
-		public override void SetFont (object backend, Xwt.Drawing.Font font)
-		{
-			var tl = (PangoBackend)backend;
-			tl.Layout.FontDescription = (Pango.FontDescription)ApplicationContext.Toolkit.GetSafeBackend (font);
-		}
-		
-		public override void SetWidth (object backend, double value)
-		{
-			var tl = (PangoBackend) backend;
-			tl.Layout.Width = (int) (value * Pango.Scale.PangoScale);
-		}
-		
-		public override void SetHeight (object backend, double value)
-		{
-			this.Heigth = value;
-		}
+    public override void SetFont (object backend, Xwt.Drawing.Font font)
+    {
+      var tl = (PangoBackend)backend;
+      tl.Layout.FontDescription = (Pango.FontDescription)ApplicationContext.Toolkit.GetSafeBackend (font);
+    }
+    
+    public override void SetWidth (object backend, double value)
+    {
+      var tl = (PangoBackend) backend;
+      tl.Layout.Width = (int) (value * Pango.Scale.PangoScale);
+    }
+    
+    public override void SetHeight (object backend, double value)
+    {
+      this.Heigth = value;
+    }
 
-		public override void SetAlignment (object backend, Alignment alignment)
-		{
-			var tl = (PangoBackend)backend;
-			tl.Layout.Alignment = alignment.ToPangoAlignment ();
-		}
+    public override void SetAlignment (object backend, Alignment alignment)
+    {
+      var tl = (PangoBackend)backend;
+      tl.Layout.Alignment = alignment.ToPangoAlignment ();
+    }
 
-		public override void SetTrimming (object backend, TextTrimming textTrimming)
-		{
-			var tl = (PangoBackend)backend;
-			if (textTrimming == TextTrimming.WordElipsis)
-				tl.Layout.Ellipsize = Pango.EllipsizeMode.End;
-			if (textTrimming == TextTrimming.Word)
-				tl.Layout.Ellipsize = Pango.EllipsizeMode.None;
-			
-		}
-		
-		public override Size GetSize (object backend)
-		{
-			var tl = (PangoBackend)backend;
-			int w, h;
-			tl.Layout.GetPixelSize (out w, out h);
-			return new Size ((double)w, (double)h);
-		}
+    public override void SetTrimming (object backend, TextTrimming textTrimming)
+    {
+      var tl = (PangoBackend)backend;
+      if (textTrimming == TextTrimming.WordElipsis)
+        tl.Layout.Ellipsize = Pango.EllipsizeMode.End;
+      if (textTrimming == TextTrimming.Word)
+        tl.Layout.Ellipsize = Pango.EllipsizeMode.None;
+      
+    }
+    
+    public override Size GetSize (object backend)
+    {
+      var tl = (PangoBackend)backend;
+      int w, h;
+      tl.Layout.GetPixelSize (out w, out h);
+      return new Size ((double)w, (double)h);
+    }
 
-		public override void AddAttribute (object backend, TextAttribute attribute)
-		{
-			var tl = (PangoBackend) backend;
-			tl.Attributes.AddAttribute (tl.TextIndexer, attribute);
-		}
+    public override void AddAttribute (object backend, TextAttribute attribute)
+    {
+      var tl = (PangoBackend) backend;
+      tl.Attributes.AddAttribute (tl.TextIndexer, attribute);
+    }
 
-		public override void ClearAttributes (object backend)
-		{
-			var tl = (PangoBackend) backend;
-			tl.ClearAttributes ();
-		}
+    public override void ClearAttributes (object backend)
+    {
+      var tl = (PangoBackend) backend;
+      tl.ClearAttributes ();
+    }
 
-		public override int GetIndexFromCoordinates (object backend, double x, double y)
-		{
-			var tl = (PangoBackend) backend;
-			int index, trailing;
-			tl.Layout.XyToIndex (Pango.Units.FromPixels ((int)x), Pango.Units.FromPixels ((int)y), out index, out trailing);
-			return tl.TextIndexer.ByteIndexToIndex (index);
-		}
+    public override int GetIndexFromCoordinates (object backend, double x, double y)
+    {
+      var tl = (PangoBackend) backend;
+      int index, trailing;
+      tl.Layout.XyToIndex (Pango.Units.FromPixels ((int)x), Pango.Units.FromPixels ((int)y), out index, out trailing);
+      return tl.TextIndexer.ByteIndexToIndex (index);
+    }
 
-		public override Point GetCoordinateFromIndex (object backend, int index)
-		{
-			var tl = (PangoBackend) backend;
-			var pos = tl.Layout.IndexToPos (tl.TextIndexer.IndexToByteIndex (index));
-			return new Point (pos.X / Pango.Scale.PangoScale, pos.Y / Pango.Scale.PangoScale);
-		}
+    public override Point GetCoordinateFromIndex (object backend, int index)
+    {
+      var tl = (PangoBackend) backend;
+      var pos = tl.Layout.IndexToPos (tl.TextIndexer.IndexToByteIndex (index));
+      return new Point (pos.X / Pango.Scale.PangoScale, pos.Y / Pango.Scale.PangoScale);
+    }
 
-		public override double GetBaseline (object backend)
-		{
-			var tl = (PangoBackend) backend;
-			// Just get the first line
-			using (var iter = tl.Layout.Iter)
-				return Pango.Units.ToPixels (iter.Baseline);
-		}
+    public override double GetBaseline (object backend)
+    {
+      var tl = (PangoBackend) backend;
+      // Just get the first line
+      using (var iter = tl.Layout.Iter)
+        return Pango.Units.ToPixels (iter.Baseline);
+    }
 
-		public override double GetMeanline (object backend)
-		{
-			var tl = (PangoBackend)backend;
-			var baseline = 0;
-			using (var iter = tl.Layout.Iter)
-				baseline = iter.Baseline;
-			var font = tl.Layout.Context.LoadFont (tl.Layout.FontDescription);
-			return Pango.Units.ToPixels (baseline - font.GetMetrics (Pango.Language.Default).StrikethroughPosition);
-		}
+    public override double GetMeanline (object backend)
+    {
+      var tl = (PangoBackend)backend;
+      var baseline = 0;
+      using (var iter = tl.Layout.Iter)
+        baseline = iter.Baseline;
+      var font = tl.Layout.Context.LoadFont (tl.Layout.FontDescription);
+      return Pango.Units.ToPixels (baseline - font.GetMetrics (Pango.Language.Default).StrikethroughPosition);
+    }
 
-		public override void Dispose (object backend)
-		{
-			var tl = (IDisposable) backend;
-			tl.Dispose ();
-		}
-	}
+    public override void Dispose (object backend)
+    {
+      var tl = (IDisposable) backend;
+      tl.Dispose ();
+    }
+  }
 }

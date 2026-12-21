@@ -39,59 +39,59 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.Components.MainToolbar
 {
-	class SearchInSolutionSearchCategory : SearchCategory
-	{
-		public SearchInSolutionSearchCategory () : base (GettextCatalog.GetString("Search"))
-		{
-			this.sortOrder = SearchInSolutionOrder;
-		}
+  class SearchInSolutionSearchCategory : SearchCategory
+  {
+    public SearchInSolutionSearchCategory () : base (GettextCatalog.GetString("Search"))
+    {
+      this.sortOrder = SearchInSolutionOrder;
+    }
 
-		public override Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern pattern, CancellationToken token)
-		{
-			if (IdeApp.ProjectOperations.CurrentSelectedSolution != null)
-				searchResultCallback.ReportResult (new SearchInSolutionSearchResult (pattern));
-			return Task.CompletedTask;
-		}
+    public override Task GetResults (ISearchResultCallback searchResultCallback, SearchPopupSearchPattern pattern, CancellationToken token)
+    {
+      if (IdeApp.ProjectOperations.CurrentSelectedSolution != null)
+        searchResultCallback.ReportResult (new SearchInSolutionSearchResult (pattern));
+      return Task.CompletedTask;
+    }
 
-		//public override Task<ISearchDataSource> GetResults (SearchPopupSearchPattern searchPattern, int resultsCount, CancellationToken token)
-		//{
-		//	return Task.Factory.StartNew (delegate {
-		//		return (ISearchDataSource)new SearchInSolutionDataSource (searchPattern);
-		//	});
-		//} 
-		public override string [] Tags { get; } = { "search" };
+    //public override Task<ISearchDataSource> GetResults (SearchPopupSearchPattern searchPattern, int resultsCount, CancellationToken token)
+    //{
+    //  return Task.Factory.StartNew (delegate {
+    //    return (ISearchDataSource)new SearchInSolutionDataSource (searchPattern);
+    //  });
+    //} 
+    public override string [] Tags { get; } = { "search" };
 
-		public override bool IsValidTag (string tag) => tag == "search";
+    public override bool IsValidTag (string tag) => tag == "search";
 
-		class SearchInSolutionSearchResult : SearchResult
-		{
-			SearchPopupSearchPattern pattern;
+    class SearchInSolutionSearchResult : SearchResult
+    {
+      SearchPopupSearchPattern pattern;
 
-			public override bool CanActivate {
-				get {
-					return true;
-				}
-			}
+      public override bool CanActivate {
+        get {
+          return true;
+        }
+      }
 
-			public SearchInSolutionSearchResult (SearchPopupSearchPattern pattern) : base ("", "", 0)
-			{
-				this.pattern = pattern;
-			}
+      public SearchInSolutionSearchResult (SearchPopupSearchPattern pattern) : base ("", "", 0)
+      {
+        this.pattern = pattern;
+      }
 
-			public override string AccessibilityMessage => GettextCatalog.GetString ("Search for {0} in solution", pattern.Pattern);
+      public override string AccessibilityMessage => GettextCatalog.GetString ("Search for {0} in solution", pattern.Pattern);
 
-			public override void Activate ()
-			{
-				var options = new FilterOptions ();
-				if (PropertyService.Get ("AutoSetPatternCasing", false))
-					options.CaseSensitive = pattern.Pattern.Any (char.IsUpper);
-				FindInFilesDialog.SearchReplace (pattern.Pattern, null, new WholeSolutionScope (), options, null, null);
-			}
+      public override void Activate ()
+      {
+        var options = new FilterOptions ();
+        if (PropertyService.Get ("AutoSetPatternCasing", false))
+          options.CaseSensitive = pattern.Pattern.Any (char.IsUpper);
+        FindInFilesDialog.SearchReplace (pattern.Pattern, null, new WholeSolutionScope (), options, null, null);
+      }
 
-			public override string GetMarkupText (bool selected)
-			{
-				return GettextCatalog.GetString ("Search in Solution…");
-			}
-		}
-	}
+      public override string GetMarkupText (bool selected)
+      {
+        return GettextCatalog.GetString ("Search in Solution…");
+      }
+    }
+  }
 }

@@ -36,112 +36,112 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.CodeFormatting
 {
-	[Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public sealed class CodeFormatter
-	{
-		readonly AbstractCodeFormatter formatter;
-		readonly string mimeType;
+  [Obsolete ("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public sealed class CodeFormatter
+  {
+    readonly AbstractCodeFormatter formatter;
+    readonly string mimeType;
 
-		public bool IsDefault {
-			get {
-				return formatter is DefaultCodeFormatter;
-			}
-		}
+    public bool IsDefault {
+      get {
+        return formatter is DefaultCodeFormatter;
+      }
+    }
 
-		public bool SupportsPartialDocumentFormatting { get { return formatter.SupportsPartialDocumentFormatting; }  }
+    public bool SupportsPartialDocumentFormatting { get { return formatter.SupportsPartialDocumentFormatting; }  }
 
-		internal CodeFormatter (string mimeType, AbstractCodeFormatter formatter)
-		{
-			this.mimeType = mimeType;
-			this.formatter = formatter;
-		}
+    internal CodeFormatter (string mimeType, AbstractCodeFormatter formatter)
+    {
+      this.mimeType = mimeType;
+      this.formatter = formatter;
+    }
 
-		public ITextSource Format (PolicyContainer policyParent, ITextSource input, int fromOffset, int toOffset)
-		{
-			return formatter.Format (policyParent, mimeType, input, fromOffset, toOffset);
-		}
+    public ITextSource Format (PolicyContainer policyParent, ITextSource input, int fromOffset, int toOffset)
+    {
+      return formatter.Format (policyParent, mimeType, input, fromOffset, toOffset);
+    }
 
-		public ITextSource Format (PolicyContainer policyParent, ITextSource input, ISegment segment = null)
-		{
-			try {
-				if (segment == null)
-					return formatter.Format (policyParent, mimeType, input);
-				return formatter.Format (policyParent, mimeType, input, segment.Offset, segment.EndOffset);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while formatting text.", e);
-				if (segment == null)
-					return input;
-				return input.CreateSnapshot (segment.Offset, segment.Length);
-			}
-		}
+    public ITextSource Format (PolicyContainer policyParent, ITextSource input, ISegment segment = null)
+    {
+      try {
+        if (segment == null)
+          return formatter.Format (policyParent, mimeType, input);
+        return formatter.Format (policyParent, mimeType, input, segment.Offset, segment.EndOffset);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while formatting text.", e);
+        if (segment == null)
+          return input;
+        return input.CreateSnapshot (segment.Offset, segment.Length);
+      }
+    }
 
-		public string FormatText (PolicyContainer policyParent, string input, int fromOffset, int toOffset)
-		{
-			return formatter.FormatText (policyParent, mimeType, input, fromOffset, toOffset);
-		}
+    public string FormatText (PolicyContainer policyParent, string input, int fromOffset, int toOffset)
+    {
+      return formatter.FormatText (policyParent, mimeType, input, fromOffset, toOffset);
+    }
 
-		public string FormatText (PolicyContainer policyParent, string input, ISegment segment = null)
-		{
-			try {
-				if (segment == null)
-					return formatter.FormatText (policyParent, mimeType, input, 0, input.Length);
-				return formatter.FormatText (policyParent, mimeType, input, segment.Offset, segment.EndOffset);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while formatting text.", e);
-				if (segment == null)
-					return input;
-				return input.Substring (segment.Offset, segment.Length);
-			}
-		}
+    public string FormatText (PolicyContainer policyParent, string input, ISegment segment = null)
+    {
+      try {
+        if (segment == null)
+          return formatter.FormatText (policyParent, mimeType, input, 0, input.Length);
+        return formatter.FormatText (policyParent, mimeType, input, segment.Offset, segment.EndOffset);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while formatting text.", e);
+        if (segment == null)
+          return input;
+        return input.Substring (segment.Offset, segment.Length);
+      }
+    }
 
-		public bool SupportsOnTheFlyFormatting { get { return formatter.SupportsOnTheFlyFormatting; } }
+    public bool SupportsOnTheFlyFormatting { get { return formatter.SupportsOnTheFlyFormatting; } }
 
-		[Obsolete("Use OnTheFlyFormat (TextEditor editor, DocumentContext context, ISegment segment) instead. This function is going to be removed.")]
-		public void OnTheFlyFormat (TextEditor editor, DocumentContext context, int startOffset, int endOffset)
-		{
-			formatter.OnTheFlyFormat (editor, context, startOffset, endOffset - startOffset);
-		}
+    [Obsolete("Use OnTheFlyFormat (TextEditor editor, DocumentContext context, ISegment segment) instead. This function is going to be removed.")]
+    public void OnTheFlyFormat (TextEditor editor, DocumentContext context, int startOffset, int endOffset)
+    {
+      formatter.OnTheFlyFormat (editor, context, startOffset, endOffset - startOffset);
+    }
 
-		public void OnTheFlyFormat (TextEditor editor, DocumentContext context, ISegment segment = null)
-		{
-			try {
-				if (segment == null) {
-					formatter.OnTheFlyFormat (editor, context, 0, editor.Length);
-				} else {
-					formatter.OnTheFlyFormat (editor, context, segment.Offset, segment.Length);
-				}
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while on the fly format.", e);
-			}
-		}
+    public void OnTheFlyFormat (TextEditor editor, DocumentContext context, ISegment segment = null)
+    {
+      try {
+        if (segment == null) {
+          formatter.OnTheFlyFormat (editor, context, 0, editor.Length);
+        } else {
+          formatter.OnTheFlyFormat (editor, context, segment.Offset, segment.Length);
+        }
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while on the fly format.", e);
+      }
+    }
 
-		[Obsolete("Use OnTheFlyFormat (TextEditor editor, DocumentContext context, ISegment segment) instead. This function is going to be removed.")]
-		public void OnTheFlyFormat (Document ideDocument, int startOffset, int endOffset)
-		{
-			formatter.OnTheFlyFormat (ideDocument.Editor, ideDocument.DocumentContext, startOffset, endOffset - startOffset);
-		}
+    [Obsolete("Use OnTheFlyFormat (TextEditor editor, DocumentContext context, ISegment segment) instead. This function is going to be removed.")]
+    public void OnTheFlyFormat (Document ideDocument, int startOffset, int endOffset)
+    {
+      formatter.OnTheFlyFormat (ideDocument.Editor, ideDocument.DocumentContext, startOffset, endOffset - startOffset);
+    }
 
-		public bool SupportsCorrectingIndent { get { return formatter.SupportsCorrectingIndent; } }
+    public bool SupportsCorrectingIndent { get { return formatter.SupportsCorrectingIndent; } }
 
-		public void CorrectIndenting (PolicyContainer policyParent, TextEditor editor, int line)
-		{
-			formatter.CorrectIndenting (policyParent, editor, line);
-		}
+    public void CorrectIndenting (PolicyContainer policyParent, TextEditor editor, int line)
+    {
+      formatter.CorrectIndenting (policyParent, editor, line);
+    }
 
-		public Task CorrectIndentingAsync (TextEditor editor, DocumentContext context, int startLine, int endLine, CancellationToken cancellationToken = default)
-		{
-			return formatter.CorrectIndentingAsync (editor, context, startLine, endLine, cancellationToken);
-		}
+    public Task CorrectIndentingAsync (TextEditor editor, DocumentContext context, int startLine, int endLine, CancellationToken cancellationToken = default)
+    {
+      return formatter.CorrectIndentingAsync (editor, context, startLine, endLine, cancellationToken);
+    }
 
-		public void CorrectIndenting (PolicyContainer policyParent, TextEditor editor, IDocumentLine line)
-		{
-			try {
-				if (line == null)
-					throw new ArgumentNullException (nameof (line));
-				formatter.CorrectIndenting (policyParent, editor, line.LineNumber);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while indenting.", e);
-			}
-		}
-	}
+    public void CorrectIndenting (PolicyContainer policyParent, TextEditor editor, IDocumentLine line)
+    {
+      try {
+        if (line == null)
+          throw new ArgumentNullException (nameof (line));
+        formatter.CorrectIndenting (policyParent, editor, line.LineNumber);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while indenting.", e);
+      }
+    }
+  }
 }

@@ -29,50 +29,50 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction ("Replace 'Enum.HasFlag' call with bitwise flag comparison", Description = "Replace 'Enum.HasFlag' call with bitwise flag comparison")]
-	public class ConvertHasFlagsToBitwiseFlagComparisonAction : SpecializedCodeAction<InvocationExpression>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, InvocationExpression node)
-		{
-			var mRef = node.Target as MemberReferenceExpression;
-			if (mRef == null)
-				return null;
-			var rr = context.Resolve(node) as CSharpInvocationResolveResult;
-			if (rr == null || rr.IsError)
-				return null;
-			if (rr.Member.Name != "HasFlag" || rr.Member.DeclaringType.GetDefinition().KnownTypeCode != ICSharpCode.NRefactory.TypeSystem.KnownTypeCode.Enum)
-				return null;
-			var arg = node.Arguments.First ().Clone ();
-			if (!arg.DescendantsAndSelf.All(x => !(x is BinaryOperatorExpression) || ((BinaryOperatorExpression)x).Operator == BinaryOperatorType.BitwiseOr))
-				return null;
-			arg = ConvertBitwiseFlagComparisonToHasFlagsAction.MakeFlatExpression(arg, BinaryOperatorType.BitwiseAnd);
-			if (arg is BinaryOperatorExpression)
-				arg = new ParenthesizedExpression(arg);
-			return new CodeAction(
-				context.TranslateString("Replace with bitwise flag comparison"), 
-				script => {
-					var uOp = node.Parent as UnaryOperatorExpression;
-					if (uOp != null && uOp.Operator == UnaryOperatorType.Not) {
-						script.Replace(uOp, 
-							new BinaryOperatorExpression(
-								new ParenthesizedExpression(new BinaryOperatorExpression(mRef.Target.Clone(), BinaryOperatorType.BitwiseAnd, arg)), 
-								BinaryOperatorType.Equality, 
-								new PrimitiveExpression(0)
-							)
-						);
-					} else {
-						script.Replace(node, 
-							new BinaryOperatorExpression(
-								new ParenthesizedExpression(new BinaryOperatorExpression(mRef.Target.Clone(), BinaryOperatorType.BitwiseAnd, arg)), 
-								BinaryOperatorType.InEquality, 
-								new PrimitiveExpression(0)
-							)
-						);
-					}
-				}, 
-				node
-			);
-		}
-	}
+  [ContextAction ("Replace 'Enum.HasFlag' call with bitwise flag comparison", Description = "Replace 'Enum.HasFlag' call with bitwise flag comparison")]
+  public class ConvertHasFlagsToBitwiseFlagComparisonAction : SpecializedCodeAction<InvocationExpression>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, InvocationExpression node)
+    {
+      var mRef = node.Target as MemberReferenceExpression;
+      if (mRef == null)
+        return null;
+      var rr = context.Resolve(node) as CSharpInvocationResolveResult;
+      if (rr == null || rr.IsError)
+        return null;
+      if (rr.Member.Name != "HasFlag" || rr.Member.DeclaringType.GetDefinition().KnownTypeCode != ICSharpCode.NRefactory.TypeSystem.KnownTypeCode.Enum)
+        return null;
+      var arg = node.Arguments.First ().Clone ();
+      if (!arg.DescendantsAndSelf.All(x => !(x is BinaryOperatorExpression) || ((BinaryOperatorExpression)x).Operator == BinaryOperatorType.BitwiseOr))
+        return null;
+      arg = ConvertBitwiseFlagComparisonToHasFlagsAction.MakeFlatExpression(arg, BinaryOperatorType.BitwiseAnd);
+      if (arg is BinaryOperatorExpression)
+        arg = new ParenthesizedExpression(arg);
+      return new CodeAction(
+        context.TranslateString("Replace with bitwise flag comparison"), 
+        script => {
+          var uOp = node.Parent as UnaryOperatorExpression;
+          if (uOp != null && uOp.Operator == UnaryOperatorType.Not) {
+            script.Replace(uOp, 
+              new BinaryOperatorExpression(
+                new ParenthesizedExpression(new BinaryOperatorExpression(mRef.Target.Clone(), BinaryOperatorType.BitwiseAnd, arg)), 
+                BinaryOperatorType.Equality, 
+                new PrimitiveExpression(0)
+              )
+            );
+          } else {
+            script.Replace(node, 
+              new BinaryOperatorExpression(
+                new ParenthesizedExpression(new BinaryOperatorExpression(mRef.Target.Clone(), BinaryOperatorType.BitwiseAnd, arg)), 
+                BinaryOperatorType.InEquality, 
+                new PrimitiveExpression(0)
+              )
+            );
+          }
+        }, 
+        node
+      );
+    }
+  }
 }
 

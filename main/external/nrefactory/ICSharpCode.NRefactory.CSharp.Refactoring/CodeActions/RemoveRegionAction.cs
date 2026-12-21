@@ -30,75 +30,75 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Remove region", Description = "Removes a pre processor #region/#endregion directive.")]
-	public class RemoveRegionAction : CodeActionProvider
-	{
-		static PreProcessorDirective GetEndDirective(PreProcessorDirective directive)
-		{
-			var nextNode = directive.GetNextNode();
-			int d = 0;
-			while (nextNode != null) {
-				var pp = nextNode as PreProcessorDirective;
-				if (pp != null) {
-					if (pp.Type == PreProcessorDirectiveType.Region) {
-						d++;
-					} else if (pp.Type == PreProcessorDirectiveType.Endregion) {
-						if (d == 0) {
-							return pp;
-						}
-						d--;
-					}
-				}
-				nextNode = nextNode.GetNextNode();
-			}
-			return null;
-		}
+  [ContextAction("Remove region", Description = "Removes a pre processor #region/#endregion directive.")]
+  public class RemoveRegionAction : CodeActionProvider
+  {
+    static PreProcessorDirective GetEndDirective(PreProcessorDirective directive)
+    {
+      var nextNode = directive.GetNextNode();
+      int d = 0;
+      while (nextNode != null) {
+        var pp = nextNode as PreProcessorDirective;
+        if (pp != null) {
+          if (pp.Type == PreProcessorDirectiveType.Region) {
+            d++;
+          } else if (pp.Type == PreProcessorDirectiveType.Endregion) {
+            if (d == 0) {
+              return pp;
+            }
+            d--;
+          }
+        }
+        nextNode = nextNode.GetNextNode();
+      }
+      return null;
+    }
 
-		static PreProcessorDirective GetStartDirective(PreProcessorDirective directive)
-		{
-			var nextNode = directive.GetPrevNode();
-			int d = 0;
-			while (nextNode != null) {
-				var pp = nextNode as PreProcessorDirective;
-				if (pp != null) {
-					if (pp.Type == PreProcessorDirectiveType.Endregion) {
-						d++;
-					} else if (pp.Type == PreProcessorDirectiveType.Region) {
-						if (d == 0) {
-							return pp;
-						}
-						d--;
-					}
-				}
-				nextNode = nextNode.GetPrevNode();
-			}
-			return null;
-		}
+    static PreProcessorDirective GetStartDirective(PreProcessorDirective directive)
+    {
+      var nextNode = directive.GetPrevNode();
+      int d = 0;
+      while (nextNode != null) {
+        var pp = nextNode as PreProcessorDirective;
+        if (pp != null) {
+          if (pp.Type == PreProcessorDirectiveType.Endregion) {
+            d++;
+          } else if (pp.Type == PreProcessorDirectiveType.Region) {
+            if (d == 0) {
+              return pp;
+            }
+            d--;
+          }
+        }
+        nextNode = nextNode.GetPrevNode();
+      }
+      return null;
+    }
 
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var directive = GetDirective(context);
-			if (directive == null)
-				yield break;
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var directive = GetDirective(context);
+      if (directive == null)
+        yield break;
 
-			PreProcessorDirective endDirective = directive.Type == PreProcessorDirectiveType.Region ? GetEndDirective(directive) : GetStartDirective(directive);
+      PreProcessorDirective endDirective = directive.Type == PreProcessorDirectiveType.Region ? GetEndDirective(directive) : GetStartDirective(directive);
 
-			if (endDirective == null)
-				yield break;
+      if (endDirective == null)
+        yield break;
 
-			yield return new CodeAction (context.TranslateString("Remove region"), script => {
-				script.Remove (directive);
-				script.Remove (endDirective);
-			}, directive);
-		}
-		
-		static PreProcessorDirective GetDirective (RefactoringContext context)
-		{
-			var directive = context.GetNode<PreProcessorDirective> ();
-			if (directive == null || directive.Type != PreProcessorDirectiveType.Region && directive.Type != PreProcessorDirectiveType.Endregion)
-				return null;
-			return directive;
-		}
-	}
+      yield return new CodeAction (context.TranslateString("Remove region"), script => {
+        script.Remove (directive);
+        script.Remove (endDirective);
+      }, directive);
+    }
+    
+    static PreProcessorDirective GetDirective (RefactoringContext context)
+    {
+      var directive = context.GetNode<PreProcessorDirective> ();
+      if (directive == null || directive.Type != PreProcessorDirectiveType.Region && directive.Type != PreProcessorDirectiveType.Endregion)
+        return null;
+      return directive;
+    }
+  }
 }
 

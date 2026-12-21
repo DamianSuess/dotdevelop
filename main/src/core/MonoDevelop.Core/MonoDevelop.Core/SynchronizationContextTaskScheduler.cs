@@ -31,27 +31,27 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Core
 {
-	// Based on CoreCLR's implementation of the TaskScheduler they return from TaskScheduler.FromCurrentSynchronizationContext
-	class SynchronizationContextTaskScheduler : TaskScheduler
-	{
-		readonly SendOrPostCallback _postCallback;
-		readonly SynchronizationContext _synchronizationContext;
+  // Based on CoreCLR's implementation of the TaskScheduler they return from TaskScheduler.FromCurrentSynchronizationContext
+  class SynchronizationContextTaskScheduler : TaskScheduler
+  {
+    readonly SendOrPostCallback _postCallback;
+    readonly SynchronizationContext _synchronizationContext;
 
-		internal SynchronizationContextTaskScheduler (SynchronizationContext synchronizationContext)
-		{
-			_postCallback = new SendOrPostCallback (PostCallback);
-			_synchronizationContext = synchronizationContext ?? throw new ArgumentNullException (nameof (synchronizationContext));
-		}
+    internal SynchronizationContextTaskScheduler (SynchronizationContext synchronizationContext)
+    {
+      _postCallback = new SendOrPostCallback (PostCallback);
+      _synchronizationContext = synchronizationContext ?? throw new ArgumentNullException (nameof (synchronizationContext));
+    }
 
-		public override int MaximumConcurrencyLevel => 1;
+    public override int MaximumConcurrencyLevel => 1;
 
-		protected override void QueueTask (Task task) => _synchronizationContext.Post (_postCallback, task);
+    protected override void QueueTask (Task task) => _synchronizationContext.Post (_postCallback, task);
 
-		protected override bool TryExecuteTaskInline (Task task, bool taskWasPreviouslyQueued) =>
-			SynchronizationContext.Current == _synchronizationContext && TryExecuteTask (task);
+    protected override bool TryExecuteTaskInline (Task task, bool taskWasPreviouslyQueued) =>
+      SynchronizationContext.Current == _synchronizationContext && TryExecuteTask (task);
 
-		protected override IEnumerable<Task> GetScheduledTasks () => null;
+    protected override IEnumerable<Task> GetScheduledTasks () => null;
 
-		void PostCallback (object obj) => TryExecuteTask ((Task)obj);
-	}
+    void PostCallback (object obj) => TryExecuteTask ((Task)obj);
+  }
 }

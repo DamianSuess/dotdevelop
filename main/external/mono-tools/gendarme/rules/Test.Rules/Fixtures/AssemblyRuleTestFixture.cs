@@ -4,10 +4,10 @@
 // tests for Gendarme.
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
-//	Based on a previous work of Daniel Abramov
+//  Néstor Salceda <nestor.salceda@gmail.com>
+//  Based on a previous work of Daniel Abramov
 //
-// 	(C) 2008 Néstor Salceda
+//   (C) 2008 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -33,6 +33,6 @@ using Gendarme.Framework;
 using Mono.Cecil;
 
 namespace Test.Rules.Fixtures {
-	public abstract class AssemblyRuleTestFixture<TAssemblyRule> : RuleTestFixture<TAssemblyRule, AssemblyDefinition> where TAssemblyRule : IAssemblyRule, new () {
-	}
+  public abstract class AssemblyRuleTestFixture<TAssemblyRule> : RuleTestFixture<TAssemblyRule, AssemblyDefinition> where TAssemblyRule : IAssemblyRule, new () {
+  }
 }

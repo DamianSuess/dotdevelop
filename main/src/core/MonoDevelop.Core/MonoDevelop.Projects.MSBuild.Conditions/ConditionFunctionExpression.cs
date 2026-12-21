@@ -34,83 +34,83 @@ using System.Reflection;
 using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild.Conditions {
-	internal sealed class ConditionFunctionExpression : ConditionExpression {
-	
-		List <ConditionFactorExpression> 	args;
-		string					name;
-		
-		static readonly Dictionary<string, Func<string, IExpressionContext, bool>> functions = new Dictionary<string, Func<string, IExpressionContext, bool>> (StringComparer.OrdinalIgnoreCase) {
-			{ "Exists", Exists },
-			{ "HasTrailingSlash" , HasTrailingSlash }
-		};
-		
-		public ConditionFunctionExpression (string name, List <ConditionFactorExpression> args)
-		{
-			this.args = args;
-			this.name = name;
-		}
-		
-		public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
-		{
-			result = false;
-			Func<string, IExpressionContext, bool> func;
-			if (!functions.TryGetValue (name, out func)) {
-				return false;
+  internal sealed class ConditionFunctionExpression : ConditionExpression {
+  
+    List <ConditionFactorExpression>   args;
+    string          name;
+    
+    static readonly Dictionary<string, Func<string, IExpressionContext, bool>> functions = new Dictionary<string, Func<string, IExpressionContext, bool>> (StringComparer.OrdinalIgnoreCase) {
+      { "Exists", Exists },
+      { "HasTrailingSlash" , HasTrailingSlash }
+    };
+    
+    public ConditionFunctionExpression (string name, List <ConditionFactorExpression> args)
+    {
+      this.args = args;
+      this.name = name;
+    }
+    
+    public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
+    {
+      result = false;
+      Func<string, IExpressionContext, bool> func;
+      if (!functions.TryGetValue (name, out func)) {
+        return false;
 
-				// Not sure how this would be reached before.
-				// MSB4091
-				//throw new Exception (string.Format ("Found a call to an undefined function \"{0}\".", name));
-			}
+        // Not sure how this would be reached before.
+        // MSB4091
+        //throw new Exception (string.Format ("Found a call to an undefined function \"{0}\".", name));
+      }
 
-			if (args.Count != 1) {
-				// MSB4089
-				throw new Exception (string.Format ("Incorrect number of arguments to function in condition \"{0}\". Found {1} argument(s) when expecting {2}.",
-					name, args.Count, 1));
-			}
+      if (args.Count != 1) {
+        // MSB4089
+        throw new Exception (string.Format ("Incorrect number of arguments to function in condition \"{0}\". Found {1} argument(s) when expecting {2}.",
+          name, args.Count, 1));
+      }
 
-			bool canEvaluate = args [0].TryEvaluateToString (context, out string arg0);
-			result = func (arg0, context);
-			return true;
-		}
+      bool canEvaluate = args [0].TryEvaluateToString (context, out string arg0);
+      result = func (arg0, context);
+      return true;
+    }
 
 #pragma warning disable 0169
 #region Functions
-		// FIXME imported projects
-		static bool Exists (string file, IExpressionContext context)
-		{
-			if (string.IsNullOrEmpty (file))
-				return false;
+    // FIXME imported projects
+    static bool Exists (string file, IExpressionContext context)
+    {
+      if (string.IsNullOrEmpty (file))
+        return false;
 
-			string directory = context.FullDirectoryName;
+      string directory = context.FullDirectoryName;
 
-			file = MSBuildProjectService.FromMSBuildPath (directory, file);
-			bool res;
-			lock (context.ExistsEvaluationCache) {
-				if (context.ExistsEvaluationCache.TryGetValue (file, out res))
-					return res;
+      file = MSBuildProjectService.FromMSBuildPath (directory, file);
+      bool res;
+      lock (context.ExistsEvaluationCache) {
+        if (context.ExistsEvaluationCache.TryGetValue (file, out res))
+          return res;
 
-				res = File.Exists (file) || Directory.Exists (file);
-				context.ExistsEvaluationCache[file] = res;
-			}
-			return res;
-		}
+        res = File.Exists (file) || Directory.Exists (file);
+        context.ExistsEvaluationCache[file] = res;
+      }
+      return res;
+    }
 
-		static bool HasTrailingSlash (string file, IExpressionContext context)
-		{
-			if (file == null)
-				return false;
+    static bool HasTrailingSlash (string file, IExpressionContext context)
+    {
+      if (file == null)
+        return false;
 
-			file = file.Trim ();
+      file = file.Trim ();
 
-			int len = file.Length;
-			if (len == 0)
-				return false;
+      int len = file.Length;
+      if (len == 0)
+        return false;
 
-			return file [len - 1] == '\\' || file [len - 1] == '/';
-		}
+      return file [len - 1] == '\\' || file [len - 1] == '/';
+    }
 
 #endregion
 #pragma warning restore 0169
 
-	}
+  }
 }

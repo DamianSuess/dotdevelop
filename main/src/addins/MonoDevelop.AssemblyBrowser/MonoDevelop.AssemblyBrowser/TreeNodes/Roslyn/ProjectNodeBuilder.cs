@@ -37,94 +37,94 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class ProjectNodeBuilder : TypeNodeBuilder
-	{
-		internal AssemblyBrowserWidget Widget {
-			get;
-			private set;
-		}
+  class ProjectNodeBuilder : TypeNodeBuilder
+  {
+    internal AssemblyBrowserWidget Widget {
+      get;
+      private set;
+    }
 
-		public override Type NodeDataType {
-			get { return typeof(Project); }
-		}
+    public override Type NodeDataType {
+      get { return typeof(Project); }
+    }
 
-		public ProjectNodeBuilder (AssemblyBrowserWidget widget)
-		{
-			Widget = widget;
-		}
+    public ProjectNodeBuilder (AssemblyBrowserWidget widget)
+    {
+      Widget = widget;
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var project = (Project)dataObject;
-			return project.Name;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var project = (Project)dataObject;
+      return project.Name;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var project = (Project)dataObject;
-			
-			nodeInfo.Label = Ambience.EscapeText (project.Name);
-			nodeInfo.Icon = Context.GetIcon (project.StockIcon);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			Project project = (Project)dataObject;
-			bool publicOnly = Widget.PublicApiOnly;
-			var dom = IdeApp.TypeSystemService.GetCompilationAsync (project).Result;
-			if (dom == null)
-				return;
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var project = (Project)dataObject;
+      
+      nodeInfo.Label = Ambience.EscapeText (project.Name);
+      nodeInfo.Icon = Context.GetIcon (project.StockIcon);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      Project project = (Project)dataObject;
+      bool publicOnly = Widget.PublicApiOnly;
+      var dom = IdeApp.TypeSystemService.GetCompilationAsync (project).Result;
+      if (dom == null)
+        return;
 
-			var data = new List<NamespaceData> (32);
-			CollectNamespaces (data, dom.Assembly.GlobalNamespace.GetNamespaceMembers ());
-			builder.AddChildren (data);
+      var data = new List<NamespaceData> (32);
+      CollectNamespaces (data, dom.Assembly.GlobalNamespace.GetNamespaceMembers ());
+      builder.AddChildren (data);
 
-			var types = dom.Assembly.GlobalNamespace.GetTypeMembers ();
-			if (types.Length > 0) {
-				var children = publicOnly
-					? types.Where (t => t.IsPublic ())
-					: types;
+      var types = dom.Assembly.GlobalNamespace.GetTypeMembers ();
+      if (types.Length > 0) {
+        var children = publicOnly
+          ? types.Where (t => t.IsPublic ())
+          : types;
 
-				builder.AddChildren (children);
-			}
-		}
+        builder.AddChildren (children);
+      }
+    }
 
-		static void CollectNamespaces (List<NamespaceData> acc, IEnumerable<Microsoft.CodeAnalysis.INamespaceSymbol> namespaces)
-		{
-			acc.AddRange (namespaces.Select (x => new NamespaceData (x)));
+    static void CollectNamespaces (List<NamespaceData> acc, IEnumerable<Microsoft.CodeAnalysis.INamespaceSymbol> namespaces)
+    {
+      acc.AddRange (namespaces.Select (x => new NamespaceData (x)));
 
-			foreach (var ns in namespaces) {
-				CollectNamespaces (acc, ns.GetNamespaceMembers ());
-			}
-		}
+      foreach (var ns in namespaces) {
+        CollectNamespaces (acc, ns.GetNamespaceMembers ());
+      }
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
-		
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			try {
-				if (thisNode == null || otherNode == null)
-					return -1;
-				var e1 = thisNode.DataItem as Project;
-				var e2 = otherNode.DataItem as Project;
-				
-				if (e1 == null && e2 == null)
-					return 0;
-				if (e1 == null)
-					return -1;
-				if (e2 == null)
-					return 1;
-				
-				return string.Compare (e1.Name, e2.Name, StringComparison.Ordinal);
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception in assembly browser sort function.", e);
-				return -1;
-			}
-		}
-		
-	}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
+    
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      try {
+        if (thisNode == null || otherNode == null)
+          return -1;
+        var e1 = thisNode.DataItem as Project;
+        var e2 = otherNode.DataItem as Project;
+        
+        if (e1 == null && e2 == null)
+          return 0;
+        if (e1 == null)
+          return -1;
+        if (e2 == null)
+          return 1;
+        
+        return string.Compare (e1.Name, e2.Name, StringComparison.Ordinal);
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception in assembly browser sort function.", e);
+        return -1;
+      }
+    }
+    
+  }
 }
 

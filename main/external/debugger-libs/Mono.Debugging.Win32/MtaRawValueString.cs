@@ -2,28 +2,28 @@
 
 namespace Mono.Debugging.Win32
 {
-	class MtaRawValueString : IRawValueString
-	{
-		readonly IRawValueString source;
+  class MtaRawValueString : IRawValueString
+  {
+    readonly IRawValueString source;
 
-		public MtaRawValueString (IRawValueString s)
-		{
-			source = s;
-		}
+    public MtaRawValueString (IRawValueString s)
+    {
+      source = s;
+    }
 
-		public int Length
-		{
-			get { return MtaThread.Run (() => source.Length); }
-		}
+    public int Length
+    {
+      get { return MtaThread.Run (() => source.Length); }
+    }
 
-		public string Substring (int index, int length)
-		{
-			return MtaThread.Run (() => source.Substring (index, length));
-		}
+    public string Substring (int index, int length)
+    {
+      return MtaThread.Run (() => source.Substring (index, length));
+    }
 
-		public string Value
-		{
-			get { return MtaThread.Run (() => source.Value); }
-		}
-	}
+    public string Value
+    {
+      get { return MtaThread.Run (() => source.Value); }
+    }
+  }
 }

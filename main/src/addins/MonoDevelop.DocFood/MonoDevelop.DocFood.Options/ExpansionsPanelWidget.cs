@@ -29,42 +29,42 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.DocFood.Options
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class ExpansionsPanelWidget : Gtk.Bin
-	{
-//		DocConfig config;
-		
-		public ExpansionsPanelWidget (DocConfig config)
-		{
-//			this.config = config;
-			this.Build ();
-		}
-	}
-	
-		
-	/// <summary>
-	/// Expansions panel.
-	/// </summary>
-	class ExpansionsPanel : OptionsPanel
-	{
-		ExpansionsPanelWidget panel;
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class ExpansionsPanelWidget : Gtk.Bin
+  {
+//    DocConfig config;
+    
+    public ExpansionsPanelWidget (DocConfig config)
+    {
+//      this.config = config;
+      this.Build ();
+    }
+  }
+  
+    
+  /// <summary>
+  /// Expansions panel.
+  /// </summary>
+  class ExpansionsPanel : OptionsPanel
+  {
+    ExpansionsPanelWidget panel;
 
-		/// <summary>
-		/// Creates the panel widget.
-		/// </summary>
-		/// <returns>
-		/// The panel widget.
-		/// </returns>
-		public override Control CreatePanelWidget ()
-		{
-			panel = new ExpansionsPanelWidget (DocConfig.Instance);
-			return panel;
-		}
-		
-		public override void ApplyChanges ()
-		{
-		//	panel.Store ();
-		}
-	}
+    /// <summary>
+    /// Creates the panel widget.
+    /// </summary>
+    /// <returns>
+    /// The panel widget.
+    /// </returns>
+    public override Control CreatePanelWidget ()
+    {
+      panel = new ExpansionsPanelWidget (DocConfig.Instance);
+      return panel;
+    }
+    
+    public override void ApplyChanges ()
+    {
+    //  panel.Store ();
+    }
+  }
 }
 

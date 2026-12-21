@@ -32,54 +32,54 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableCheckForNuGetPackageUpdatesTaskRunner : CheckForNuGetPackageUpdatesTaskRunner
-	{
-		public TestableCheckForNuGetPackageUpdatesTaskRunner (
-			UpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
-			: base (updatedPackagesInWorkspace)
-		{
-		}
+  class TestableCheckForNuGetPackageUpdatesTaskRunner : CheckForNuGetPackageUpdatesTaskRunner
+  {
+    public TestableCheckForNuGetPackageUpdatesTaskRunner (
+      UpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
+      : base (updatedPackagesInWorkspace)
+    {
+    }
 
-		public FakeSolutionManager SolutionManager = new FakeSolutionManager ();
-		public List<Exception> ErrorsLogged = new List<Exception> ();
+    public FakeSolutionManager SolutionManager = new FakeSolutionManager ();
+    public List<Exception> ErrorsLogged = new List<Exception> ();
 
-		protected override IMonoDevelopSolutionManager GetSolutionManager (ISolution solution)
-		{
-			return SolutionManager;
-		}
+    protected override IMonoDevelopSolutionManager GetSolutionManager (ISolution solution)
+    {
+      return SolutionManager;
+    }
 
-		protected override NuGetProject CreateNuGetProject (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject project)
-		{
-			return nugetProjects[project];
-		}
+    protected override NuGetProject CreateNuGetProject (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject project)
+    {
+      return nugetProjects[project];
+    }
 
-		Dictionary<IDotNetProject, NuGetProject> nugetProjects = new Dictionary<IDotNetProject, NuGetProject> ();
+    Dictionary<IDotNetProject, NuGetProject> nugetProjects = new Dictionary<IDotNetProject, NuGetProject> ();
 
-		public FakeNuGetProject AddNuGetProject (IDotNetProject project)
-		{
-			var nugetProject = new FakeNuGetProject (project);
-			nugetProjects[project] = nugetProject;
-			return nugetProject;
-		}
+    public FakeNuGetProject AddNuGetProject (IDotNetProject project)
+    {
+      var nugetProject = new FakeNuGetProject (project);
+      nugetProjects[project] = nugetProject;
+      return nugetProject;
+    }
 
-		public Task CheckForUpdatesTask;
-		public Action AfterCheckForUpdatesAction = () => { };
+    public Task CheckForUpdatesTask;
+    public Action AfterCheckForUpdatesAction = () => { };
 
-		protected override Task CheckForUpdates (
-			IEnumerable<IDotNetProject> projects,
-			ISourceRepositoryProvider sourceRepositoryProvider)
-		{
-			CheckForUpdatesTask = base.CheckForUpdates (projects, sourceRepositoryProvider);
-			AfterCheckForUpdatesAction ();
-			return CheckForUpdatesTask;
-		}
+    protected override Task CheckForUpdates (
+      IEnumerable<IDotNetProject> projects,
+      ISourceRepositoryProvider sourceRepositoryProvider)
+    {
+      CheckForUpdatesTask = base.CheckForUpdates (projects, sourceRepositoryProvider);
+      AfterCheckForUpdatesAction ();
+      return CheckForUpdatesTask;
+    }
 
-		protected override void LogError (string message, Exception ex)
-		{
-			ErrorsLogged.Add (ex);
-		}
-	}
+    protected override void LogError (string message, Exception ex)
+    {
+      ErrorsLogged.Add (ex);
+    }
+  }
 }
 

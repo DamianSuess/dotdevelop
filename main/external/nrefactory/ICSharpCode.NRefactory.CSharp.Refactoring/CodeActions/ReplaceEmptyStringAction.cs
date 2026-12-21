@@ -29,26 +29,26 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Use string.Empty", Description = "Replaces \"\" with string.Empty")]
-	public class ReplaceEmptyStringAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var expr = GetEmptyString(context);
-			if (expr == null) {
-				yield break;
-			}
-			yield return new CodeAction(context.TranslateString("Use string.Empty"), script => {
-				script.Replace(expr, new PrimitiveType ("string").Member("Empty"));
-			}, expr);
-		}
-		
-		static PrimitiveExpression GetEmptyString (RefactoringContext context)
-		{
-			var node = context.GetNode<PrimitiveExpression> ();
-			if (node == null || !(node.Value is string) || node.Value.ToString () != "")
-				return null;
-			return  node;
-		}
-	}
+  [ContextAction("Use string.Empty", Description = "Replaces \"\" with string.Empty")]
+  public class ReplaceEmptyStringAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var expr = GetEmptyString(context);
+      if (expr == null) {
+        yield break;
+      }
+      yield return new CodeAction(context.TranslateString("Use string.Empty"), script => {
+        script.Replace(expr, new PrimitiveType ("string").Member("Empty"));
+      }, expr);
+    }
+    
+    static PrimitiveExpression GetEmptyString (RefactoringContext context)
+    {
+      var node = context.GetNode<PrimitiveExpression> ();
+      if (node == null || !(node.Value is string) || node.Value.ToString () != "")
+        return null;
+      return  node;
+    }
+  }
 }

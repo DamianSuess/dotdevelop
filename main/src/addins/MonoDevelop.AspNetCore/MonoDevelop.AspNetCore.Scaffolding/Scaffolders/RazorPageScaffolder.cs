@@ -28,36 +28,36 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class RazorPageScaffolder : RazorPageScaffolderBase
-	{
-		public RazorPageScaffolder (ScaffolderArgs args): base(args)
-		{
-		}
+  class RazorPageScaffolder : RazorPageScaffolderBase
+  {
+    public RazorPageScaffolder (ScaffolderArgs args): base(args)
+    {
+    }
 
-		public override string Name => GettextCatalog.GetString("Razor Page");
+    public override string Name => GettextCatalog.GetString("Razor Page");
 
-		public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields();
+    public override IEnumerable<ScaffolderField> Fields => fields ?? GetFields();
 
-		IEnumerable<ScaffolderField> GetFields()
-		{
-			var scriptLibrariesField = ReferenceScriptLibrariesField;
-			scriptLibrariesField.Enabled = false;
+    IEnumerable<ScaffolderField> GetFields()
+    {
+      var scriptLibrariesField = ReferenceScriptLibrariesField;
+      scriptLibrariesField.Enabled = false;
 
-			var options = new List<BoolField> {
-				PageModelField,
-				PartialViewField,
-				scriptLibrariesField,
-				LayoutPageField
-			};
+      var options = new List<BoolField> {
+        PageModelField,
+        PartialViewField,
+        scriptLibrariesField,
+        LayoutPageField
+      };
 
-			fields = new ScaffolderField [] {
-				NameField,
-				new ArgumentField("Empty"),
-				new BoolFieldList(options),
-				CustomLayoutField
-			};
+      fields = new ScaffolderField [] {
+        NameField,
+        new ArgumentField("Empty"),
+        new BoolFieldList(options),
+        CustomLayoutField
+      };
 
-			return fields;
-		}
-	}
+      return fields;
+    }
+  }
 }

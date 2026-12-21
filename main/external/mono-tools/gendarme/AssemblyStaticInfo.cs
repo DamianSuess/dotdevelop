@@ -2,7 +2,7 @@
 // AssemblyStaticInfo.cs for Gendarme
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2005-2011 Novell, Inc (http://www.novell.com)
 //

@@ -32,55 +32,55 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	public abstract class ItemOptionsPanel: OptionsPanel
-	{
-		SolutionItem solutionItem;
-		WorkspaceItem workspaceItem;
-		
-		public SolutionItem ConfiguredSolutionItem {
-			get {
-				return solutionItem;
-			}
-		}
-		
-		public Project ConfiguredProject {
-			get { return solutionItem as Project; }
-		}
-		
-		public WorkspaceItem ConfiguredWorkspaceItem {
-			get {
-				return workspaceItem;
-			}
-		}
-		
-		public Solution ConfiguredSolution {
-			get {
-				return workspaceItem as Solution;
-			}
-		}
-		
-		public System.Collections.Generic.IEnumerable<ItemConfiguration> ItemConfigurations {
-			get {
-				if (ParentDialog is MultiConfigItemOptionsDialog)
-					return ((MultiConfigItemOptionsDialog)ParentDialog).Configurations;
-				else if (solutionItem != null)
-					return solutionItem.Configurations;
-				else if (ConfiguredSolution != null)
-					return ConfiguredSolution.Configurations;
-				else
-					return new ItemConfiguration [0];
-			}
-		}
+  public abstract class ItemOptionsPanel: OptionsPanel
+  {
+    SolutionItem solutionItem;
+    WorkspaceItem workspaceItem;
+    
+    public SolutionItem ConfiguredSolutionItem {
+      get {
+        return solutionItem;
+      }
+    }
+    
+    public Project ConfiguredProject {
+      get { return solutionItem as Project; }
+    }
+    
+    public WorkspaceItem ConfiguredWorkspaceItem {
+      get {
+        return workspaceItem;
+      }
+    }
+    
+    public Solution ConfiguredSolution {
+      get {
+        return workspaceItem as Solution;
+      }
+    }
+    
+    public System.Collections.Generic.IEnumerable<ItemConfiguration> ItemConfigurations {
+      get {
+        if (ParentDialog is MultiConfigItemOptionsDialog)
+          return ((MultiConfigItemOptionsDialog)ParentDialog).Configurations;
+        else if (solutionItem != null)
+          return solutionItem.Configurations;
+        else if (ConfiguredSolution != null)
+          return ConfiguredSolution.Configurations;
+        else
+          return new ItemConfiguration [0];
+      }
+    }
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			base.Initialize (dialog, dataObject);
-			
-			solutionItem = dataObject as SolutionItem;
-			if (solutionItem != null)
-				workspaceItem = solutionItem.ParentSolution;
-			else
-				workspaceItem = dataObject as WorkspaceItem;
-		}
-	}
+    public override void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      base.Initialize (dialog, dataObject);
+      
+      solutionItem = dataObject as SolutionItem;
+      if (solutionItem != null)
+        workspaceItem = solutionItem.ParentSolution;
+      else
+        workspaceItem = dataObject as WorkspaceItem;
+    }
+  }
 }

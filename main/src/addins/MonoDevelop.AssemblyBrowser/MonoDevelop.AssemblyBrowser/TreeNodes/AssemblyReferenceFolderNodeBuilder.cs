@@ -34,57 +34,57 @@ using ICSharpCode.Decompiler.Metadata;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyReferenceFolderNodeBuilder : AssemblyBrowserTypeNodeBuilder
-	{
-		public AssemblyReferenceFolderNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
-		{
-		}
-		
-		public override Type NodeDataType {
-			get { return typeof(AssemblyReferenceFolder); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return "References";
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			nodeInfo.Label = MonoDevelop.Core.GettextCatalog.GetString ("References");
-			nodeInfo.Icon = Context.GetIcon (Stock.OpenReferenceFolder);
-			nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedReferenceFolder);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
-		{
-			var referenceFolder = (AssemblyReferenceFolder)dataObject;
-			var wrapper = (AssemblyLoader)ctx.GetParentDataItem (typeof (AssemblyLoader), false);
-			
-			foreach (var assemblyNameReference in referenceFolder.AssemblyReferences) {
-				try {
-					string assemblyFile = wrapper.LookupAssembly (assemblyNameReference.FullName);
-					if (assemblyFile != null && System.IO.File.Exists (assemblyFile)) {
-						ctx.AddChild (assemblyNameReference);
-					} else {
-						ctx.AddChild (new Error (MonoDevelop.Core.GettextCatalog.GetString ("Can't load:") + assemblyNameReference.FullName));
-					}
-				} catch (Exception) {
-					//	ctx.AddChild (new Error (MonoDevelop.Core.GettextCatalog.GetString ("Error while loading:") + assemblyNameReference.FullName + "/" + e.Message));
-				}
-			}
+  class AssemblyReferenceFolderNodeBuilder : AssemblyBrowserTypeNodeBuilder
+  {
+    public AssemblyReferenceFolderNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
+    {
+    }
+    
+    public override Type NodeDataType {
+      get { return typeof(AssemblyReferenceFolder); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return "References";
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      nodeInfo.Label = MonoDevelop.Core.GettextCatalog.GetString ("References");
+      nodeInfo.Icon = Context.GetIcon (Stock.OpenReferenceFolder);
+      nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedReferenceFolder);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
+    {
+      var referenceFolder = (AssemblyReferenceFolder)dataObject;
+      var wrapper = (AssemblyLoader)ctx.GetParentDataItem (typeof (AssemblyLoader), false);
+      
+      foreach (var assemblyNameReference in referenceFolder.AssemblyReferences) {
+        try {
+          string assemblyFile = wrapper.LookupAssembly (assemblyNameReference.FullName);
+          if (assemblyFile != null && System.IO.File.Exists (assemblyFile)) {
+            ctx.AddChild (assemblyNameReference);
+          } else {
+            ctx.AddChild (new Error (MonoDevelop.Core.GettextCatalog.GetString ("Can't load:") + assemblyNameReference.FullName));
+          }
+        } catch (Exception) {
+          //  ctx.AddChild (new Error (MonoDevelop.Core.GettextCatalog.GetString ("Error while loading:") + assemblyNameReference.FullName + "/" + e.Message));
+        }
+      }
 
-			ctx.AddChildren (referenceFolder.ModuleReferences);
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+      ctx.AddChildren (referenceFolder.ModuleReferences);
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -200;
-		}
-	}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -200;
+    }
+  }
 }

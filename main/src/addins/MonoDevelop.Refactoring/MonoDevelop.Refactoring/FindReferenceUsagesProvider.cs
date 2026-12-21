@@ -30,8 +30,8 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Refactoring
 {
-	abstract class FindReferenceUsagesProvider
-	{
-		public abstract Task FindReferences (ProjectReference projectReference, SearchProgressMonitor monitor);
-	}
+  abstract class FindReferenceUsagesProvider
+  {
+    public abstract Task FindReferences (ProjectReference projectReference, SearchProgressMonitor monitor);
+  }
 }

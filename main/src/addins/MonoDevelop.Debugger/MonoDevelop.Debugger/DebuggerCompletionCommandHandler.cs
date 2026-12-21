@@ -34,78 +34,78 @@ using Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion;
 
 namespace MonoDevelop.Debugger
 {
-	[Name ("Debbugger Completion CommandHandler")]
-	[ContentType (DebuggerCompletion.ContentType)]
-	[TextViewRole (PredefinedTextViewRoles.Interactive)]
-	[Export (typeof (ICommandHandler))]
-	[Order (After = PredefinedCompletionNames.CompletionCommandHandler)]
-	sealed class DebuggerCompletionCommandHandler :
-		ICommandHandler<EscapeKeyCommandArgs>,
-		ICommandHandler<ReturnKeyCommandArgs>,
-		ICommandHandler<TabKeyCommandArgs>
-	{
-		public string DisplayName => nameof (DebuggerCompletionCommandHandler);
+  [Name ("Debbugger Completion CommandHandler")]
+  [ContentType (DebuggerCompletion.ContentType)]
+  [TextViewRole (PredefinedTextViewRoles.Interactive)]
+  [Export (typeof (ICommandHandler))]
+  [Order (After = PredefinedCompletionNames.CompletionCommandHandler)]
+  sealed class DebuggerCompletionCommandHandler :
+    ICommandHandler<EscapeKeyCommandArgs>,
+    ICommandHandler<ReturnKeyCommandArgs>,
+    ICommandHandler<TabKeyCommandArgs>
+  {
+    public string DisplayName => nameof (DebuggerCompletionCommandHandler);
 
-		#region EscapeKey
+    #region EscapeKey
 
-		public CommandState GetCommandState (EscapeKeyCommandArgs args)
-		{
-			return CommandState.Available;
-		}
+    public CommandState GetCommandState (EscapeKeyCommandArgs args)
+    {
+      return CommandState.Available;
+    }
 
-		public bool ExecuteCommand (EscapeKeyCommandArgs args, CommandExecutionContext executionContext)
-		{
+    public bool ExecuteCommand (EscapeKeyCommandArgs args, CommandExecutionContext executionContext)
+    {
 #if DD_Mac_TODO
-			var cocoaTextView = (ICocoaTextView) args.TextView;
-			var bgView = cocoaTextView.VisualElement.Superview; // the NSView that draws the background color
-			var superview = bgView?.Superview;
+      var cocoaTextView = (ICocoaTextView) args.TextView;
+      var bgView = cocoaTextView.VisualElement.Superview; // the NSView that draws the background color
+      var superview = bgView?.Superview;
 
-			if (superview is MacDebuggerObjectNameView nameView)
-				nameView.CancelEdit ();
-			else
-				System.Console.WriteLine ("superview is {0}", superview.GetType ().FullName);
+      if (superview is MacDebuggerObjectNameView nameView)
+        nameView.CancelEdit ();
+      else
+        System.Console.WriteLine ("superview is {0}", superview.GetType ().FullName);
 #endif
-			return true;
-		}
+      return true;
+    }
 
-		#endregion // EscapeKey
+    #endregion // EscapeKey
 
-		#region ReturnKey
+    #region ReturnKey
 
-		public CommandState GetCommandState (ReturnKeyCommandArgs args)
-		{
-			return CommandState.Available;
-		}
+    public CommandState GetCommandState (ReturnKeyCommandArgs args)
+    {
+      return CommandState.Available;
+    }
 
-		public bool ExecuteCommand (ReturnKeyCommandArgs args, CommandExecutionContext executionContext)
-		{
+    public bool ExecuteCommand (ReturnKeyCommandArgs args, CommandExecutionContext executionContext)
+    {
 #if DD_Mac_TODO
-			var cocoaTextView = (ICocoaTextView) args.TextView;
+      var cocoaTextView = (ICocoaTextView) args.TextView;
 
-			cocoaTextView.VisualElement.ResignFirstResponder ();
+      cocoaTextView.VisualElement.ResignFirstResponder ();
 #endif
-			return true;
-		}
+      return true;
+    }
 
-		#endregion // ReturnKey
+    #endregion // ReturnKey
 
-		#region TabKey
+    #region TabKey
 
-		public CommandState GetCommandState (TabKeyCommandArgs args)
-		{
-			return CommandState.Available;
-		}
+    public CommandState GetCommandState (TabKeyCommandArgs args)
+    {
+      return CommandState.Available;
+    }
 
-		public bool ExecuteCommand (TabKeyCommandArgs args, CommandExecutionContext executionContext)
-		{
+    public bool ExecuteCommand (TabKeyCommandArgs args, CommandExecutionContext executionContext)
+    {
 #if DD_Mac_TODO
-			var cocoaTextView = (ICocoaTextView) args.TextView;
+      var cocoaTextView = (ICocoaTextView) args.TextView;
 
-			cocoaTextView.VisualElement.ResignFirstResponder ();
+      cocoaTextView.VisualElement.ResignFirstResponder ();
 #endif
-			return true;
-		}
+      return true;
+    }
 
-		#endregion // TabKey
-	}
+    #endregion // TabKey
+  }
 }

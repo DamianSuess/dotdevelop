@@ -32,46 +32,46 @@ using System.Linq;
 
 namespace MonoDevelop.WebReferences
 {
-	[ExportProjectModelExtension]
-	class WebReferencesProjectExtension : DotNetProjectExtension
-	{
-		protected override void OnItemReady ()
-		{
-			base.OnItemReady ();
-		}
+  [ExportProjectModelExtension]
+  class WebReferencesProjectExtension : DotNetProjectExtension
+  {
+    protected override void OnItemReady ()
+    {
+      base.OnItemReady ();
+    }
 
-		void ClearCache ()
-		{
-			webReferenceItemsWcf = null;
-			webReferenceItemsWS = null;
-		}
+    void ClearCache ()
+    {
+      webReferenceItemsWcf = null;
+      webReferenceItemsWS = null;
+    }
 
-		protected override void OnItemsAdded (IEnumerable<ProjectItem> objs)
-		{
-			base.OnItemsAdded (objs);
-			ClearCache ();
-		}
+    protected override void OnItemsAdded (IEnumerable<ProjectItem> objs)
+    {
+      base.OnItemsAdded (objs);
+      ClearCache ();
+    }
 
-		protected override void OnItemsRemoved (IEnumerable<ProjectItem> objs)
-		{
-			base.OnItemsRemoved (objs);
-			ClearCache ();
-		}
+    protected override void OnItemsRemoved (IEnumerable<ProjectItem> objs)
+    {
+      base.OnItemsRemoved (objs);
+      ClearCache ();
+    }
 
-		List<WebReferenceItem> webReferenceItemsWcf;
-		internal IEnumerable<WebReferenceItem> GetWebReferenceItemsWCF ()
-		{
-			if (webReferenceItemsWcf == null)
-				webReferenceItemsWcf = WebReferencesService.WcfEngine.GetReferenceItems (Project).ToList ();
-			return webReferenceItemsWcf;
-		}
+    List<WebReferenceItem> webReferenceItemsWcf;
+    internal IEnumerable<WebReferenceItem> GetWebReferenceItemsWCF ()
+    {
+      if (webReferenceItemsWcf == null)
+        webReferenceItemsWcf = WebReferencesService.WcfEngine.GetReferenceItems (Project).ToList ();
+      return webReferenceItemsWcf;
+    }
 
-		List<WebReferenceItem> webReferenceItemsWS;
-		internal IEnumerable<WebReferenceItem> GetWebReferenceItemsWS ()
-		{
-			if (webReferenceItemsWS == null)
-				webReferenceItemsWS = WebReferencesService.WsEngine.GetReferenceItems (Project).ToList ();
-			return webReferenceItemsWS;
-		}
-	}
+    List<WebReferenceItem> webReferenceItemsWS;
+    internal IEnumerable<WebReferenceItem> GetWebReferenceItemsWS ()
+    {
+      if (webReferenceItemsWS == null)
+        webReferenceItemsWS = WebReferencesService.WsEngine.GetReferenceItems (Project).ToList ();
+      return webReferenceItemsWS;
+    }
+  }
 }

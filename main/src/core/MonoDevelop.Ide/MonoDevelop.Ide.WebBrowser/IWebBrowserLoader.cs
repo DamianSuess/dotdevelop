@@ -30,10 +30,10 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	public interface IWebBrowserLoader
-	{
-		bool CanCreateBrowser { get; }
-		IWebBrowser GetBrowser ();
-	}
+  
+  public interface IWebBrowserLoader
+  {
+    bool CanCreateBrowser { get; }
+    IWebBrowser GetBrowser ();
+  }
 }

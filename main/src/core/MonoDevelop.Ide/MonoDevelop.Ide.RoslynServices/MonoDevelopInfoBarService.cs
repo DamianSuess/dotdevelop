@@ -36,81 +36,81 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[ExportWorkspaceService (typeof (IInfoBarService), layer: ServiceLayer.Host), Shared]
-	sealed class MonoDevelopInfoBarService : ForegroundThreadAffinitizedObject, IInfoBarService
-	{
-		readonly IForegroundNotificationService _foregroundNotificationService;
-		readonly IAsynchronousOperationListener _listener;
+  [ExportWorkspaceService (typeof (IInfoBarService), layer: ServiceLayer.Host), Shared]
+  sealed class MonoDevelopInfoBarService : ForegroundThreadAffinitizedObject, IInfoBarService
+  {
+    readonly IForegroundNotificationService _foregroundNotificationService;
+    readonly IAsynchronousOperationListener _listener;
 
-		[ImportingConstructor]
-		public MonoDevelopInfoBarService (IThreadingContext threadingContext, IForegroundNotificationService foregroundNotificationService, IAsynchronousOperationListenerProvider listenerProvider)
-			: base (threadingContext)
-		{
-			_foregroundNotificationService = foregroundNotificationService;
-			_listener = listenerProvider.GetListener (FeatureAttribute.InfoBar);
-		}
+    [ImportingConstructor]
+    public MonoDevelopInfoBarService (IThreadingContext threadingContext, IForegroundNotificationService foregroundNotificationService, IAsynchronousOperationListenerProvider listenerProvider)
+      : base (threadingContext)
+    {
+      _foregroundNotificationService = foregroundNotificationService;
+      _listener = listenerProvider.GetListener (FeatureAttribute.InfoBar);
+    }
 
-		public void ShowInfoBarInActiveView (string message, params InfoBarUI [] items)
-		{
-			ThisCanBeCalledOnAnyThread ();
-			ShowInfoBar (activeView: true, message: message, items: items);
-		}
+    public void ShowInfoBarInActiveView (string message, params InfoBarUI [] items)
+    {
+      ThisCanBeCalledOnAnyThread ();
+      ShowInfoBar (activeView: true, message: message, items: items);
+    }
 
-		public void ShowInfoBarInGlobalView (string message, params InfoBarUI [] items)
-		{
-			ThisCanBeCalledOnAnyThread ();
-			ShowInfoBar (activeView: false, message: message, items: items);
-		}
+    public void ShowInfoBarInGlobalView (string message, params InfoBarUI [] items)
+    {
+      ThisCanBeCalledOnAnyThread ();
+      ShowInfoBar (activeView: false, message: message, items: items);
+    }
 
-		void ShowInfoBar (bool activeView, string message, params InfoBarUI [] items)
-		{
-			// We can be called from any thread since errors can occur anywhere, however we can only construct and InfoBar from the UI thread.
-			_foregroundNotificationService.RegisterNotification (() => {
-				if (TryGetInfoBarHost (activeView, out var infoBarHost)) {
-					var options = new InfoBarOptions (message) {
-						Items = ToUIItems (items)
-					};
-					infoBarHost.AddInfoBar (options);
-				}
-			}, _listener.BeginAsyncOperation (nameof (ShowInfoBar)));
+    void ShowInfoBar (bool activeView, string message, params InfoBarUI [] items)
+    {
+      // We can be called from any thread since errors can occur anywhere, however we can only construct and InfoBar from the UI thread.
+      _foregroundNotificationService.RegisterNotification (() => {
+        if (TryGetInfoBarHost (activeView, out var infoBarHost)) {
+          var options = new InfoBarOptions (message) {
+            Items = ToUIItems (items)
+          };
+          infoBarHost.AddInfoBar (options);
+        }
+      }, _listener.BeginAsyncOperation (nameof (ShowInfoBar)));
 
-			static InfoBarItem [] ToUIItems (InfoBarUI [] items)
-				=> items?.Select (x => new InfoBarItem (x.Title, ToUIKind (x.Kind), x.Action, x.CloseAfterAction)).ToArray ();
-		}
+      static InfoBarItem [] ToUIItems (InfoBarUI [] items)
+        => items?.Select (x => new InfoBarItem (x.Title, ToUIKind (x.Kind), x.Action, x.CloseAfterAction)).ToArray ();
+    }
 
-		static InfoBarItemKind ToUIKind (InfoBarUI.UIKind kind)
-		{
-			switch (kind) {
-			case InfoBarUI.UIKind.Button:
-				return InfoBarItemKind.Button;
-			case InfoBarUI.UIKind.Close:
-				return InfoBarItemKind.Close;
-			case InfoBarUI.UIKind.HyperLink:
-				return InfoBarItemKind.Hyperlink;
-			default:
-				LoggingService.LogError ("Unknown InfoBarUI.UIKind value {0}", kind.ToString ());
-				return InfoBarItemKind.Button;
-			}
+    static InfoBarItemKind ToUIKind (InfoBarUI.UIKind kind)
+    {
+      switch (kind) {
+      case InfoBarUI.UIKind.Button:
+        return InfoBarItemKind.Button;
+      case InfoBarUI.UIKind.Close:
+        return InfoBarItemKind.Close;
+      case InfoBarUI.UIKind.HyperLink:
+        return InfoBarItemKind.Hyperlink;
+      default:
+        LoggingService.LogError ("Unknown InfoBarUI.UIKind value {0}", kind.ToString ());
+        return InfoBarItemKind.Button;
+      }
 
-		}
+    }
 
-		bool TryGetInfoBarHost (bool activeView, out IInfoBarHost infoBarHost)
-		{
-			AssertIsForeground ();
+    bool TryGetInfoBarHost (bool activeView, out IInfoBarHost infoBarHost)
+    {
+      AssertIsForeground ();
 
-			infoBarHost = null;
-			if (!IdeApp.IsInitialized || IdeApp.Workbench == null)
-				return false;
+      infoBarHost = null;
+      if (!IdeApp.IsInitialized || IdeApp.Workbench == null)
+        return false;
 
-			if (activeView) {
-				// Maybe for pads also? Not sure if we should.
-				infoBarHost = IdeApp.Workbench.ActiveDocument?.GetContent<IInfoBarHost> (true);
-			}
+      if (activeView) {
+        // Maybe for pads also? Not sure if we should.
+        infoBarHost = IdeApp.Workbench.ActiveDocument?.GetContent<IInfoBarHost> (true);
+      }
 
-			if (infoBarHost == null)
-				infoBarHost = IdeApp.Workbench.RootWindow as IInfoBarHost;
+      if (infoBarHost == null)
+        infoBarHost = IdeApp.Workbench.RootWindow as IInfoBarHost;
 
-			return infoBarHost != null;
-		}
-	}
+      return infoBarHost != null;
+    }
+  }
 }

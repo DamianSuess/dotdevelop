@@ -3,24 +3,24 @@
           created="2009/02/17"
           lastModified="2009/02/17">
 
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>ASP.NET MVC Master Page</_Name>
-		<Icon>md-html-file-icon</Icon>
-		<_Category>ASP.NET MVC</_Category>
-		<LanguageName>C#</LanguageName>
-		<ProjectType>AspNetApp</ProjectType>
-		<_Description>Creates an ASP.NET MVC Master Page.</_Description>
-	</TemplateConfiguration>
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>ASP.NET MVC Master Page</_Name>
+    <Icon>md-html-file-icon</Icon>
+    <_Category>ASP.NET MVC</_Category>
+    <LanguageName>C#</LanguageName>
+    <ProjectType>AspNetApp</ProjectType>
+    <_Description>Creates an ASP.NET MVC Master Page.</_Description>
+  </TemplateConfiguration>
 
-	<Conditions>
-		<AspNetMvc />
-	</Conditions>
-	
-	<!-- Template Content -->
-	<TemplateFiles>
-		<File name="${Name}.master">
-				<![CDATA[<%@ Master Language="C#" Inherits="System.Web.Mvc.ViewMasterPage" %>
+  <Conditions>
+    <AspNetMvc />
+  </Conditions>
+  
+  <!-- Template Content -->
+  <TemplateFiles>
+    <File name="${Name}.master">
+        <![CDATA[<%@ Master Language="C#" Inherits="System.Web.Mvc.ViewMasterPage" %>
 <!DOCTYPE html>
 <html>
 <head runat="server">
@@ -35,6 +35,6 @@
 </body>
 </html>
 ]]>
-		</File>
-	</TemplateFiles>
+    </File>
+  </TemplateFiles>
 </Template>

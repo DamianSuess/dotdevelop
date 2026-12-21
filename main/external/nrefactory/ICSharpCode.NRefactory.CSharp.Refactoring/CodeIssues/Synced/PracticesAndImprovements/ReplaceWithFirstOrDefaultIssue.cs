@@ -33,65 +33,65 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Replace with FirstOrDefault<T>()",
-	                  Description = "Replace with call to FirstOrDefault<T>()",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "ReplaceWithFirstOrDefault")]
-	public class ReplaceWithFirstOrDefaultIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Replace with FirstOrDefault<T>()",
+                    Description = "Replace with call to FirstOrDefault<T>()",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "ReplaceWithFirstOrDefault")]
+  public class ReplaceWithFirstOrDefaultIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ReplaceWithFirstOrDefaultIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ReplaceWithFirstOrDefaultIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			readonly AstNode pattern =
-				new ConditionalExpression(
-					new InvocationExpression(
-						new MemberReferenceExpression(new AnyNode("expr"), "Any"),
-						new AnyNodeOrNull("param")
-					),
-					new InvocationExpression(
-						new MemberReferenceExpression(new Backreference("expr"), "First"),
-						new Backreference("param")
-					),
-					new Choice {
-						new NullReferenceExpression(),
-						new DefaultValueExpression(new AnyNode())
-					}
-				);
+      readonly AstNode pattern =
+        new ConditionalExpression(
+          new InvocationExpression(
+            new MemberReferenceExpression(new AnyNode("expr"), "Any"),
+            new AnyNodeOrNull("param")
+          ),
+          new InvocationExpression(
+            new MemberReferenceExpression(new Backreference("expr"), "First"),
+            new Backreference("param")
+          ),
+          new Choice {
+            new NullReferenceExpression(),
+            new DefaultValueExpression(new AnyNode())
+          }
+        );
 
-			public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
-			{
-				base.VisitConditionalExpression(conditionalExpression);
-				var match = pattern.Match(conditionalExpression);
-				if (!match.Success)
-					return;
-				var expression = match.Get<Expression>("expr").First();
-				var param      = match.Get<Expression>("param").First();
+      public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
+      {
+        base.VisitConditionalExpression(conditionalExpression);
+        var match = pattern.Match(conditionalExpression);
+        if (!match.Success)
+          return;
+        var expression = match.Get<Expression>("expr").First();
+        var param      = match.Get<Expression>("param").First();
 
-				AddIssue(new CodeIssue(
-					conditionalExpression,
-					ctx.TranslateString("Expression can be simlified to 'FirstOrDefault<T>()'"),
-					ctx.TranslateString("Replace with 'FirstOrDefault<T>()'"),
-					script => {
-						var invocation = new InvocationExpression(new MemberReferenceExpression(expression.Clone(), "FirstOrDefault"));
-						if (param != null && !param.IsNull)
-							invocation.Arguments.Add(param.Clone());
-						script.Replace(
-							conditionalExpression,
-							invocation
-						);
-					}
-				));
-			}
-		}
-	}
+        AddIssue(new CodeIssue(
+          conditionalExpression,
+          ctx.TranslateString("Expression can be simlified to 'FirstOrDefault<T>()'"),
+          ctx.TranslateString("Replace with 'FirstOrDefault<T>()'"),
+          script => {
+            var invocation = new InvocationExpression(new MemberReferenceExpression(expression.Clone(), "FirstOrDefault"));
+            if (param != null && !param.IsNull)
+              invocation.Arguments.Add(param.Clone());
+            script.Replace(
+              conditionalExpression,
+              invocation
+            );
+          }
+        ));
+      }
+    }
+  }
 }
 

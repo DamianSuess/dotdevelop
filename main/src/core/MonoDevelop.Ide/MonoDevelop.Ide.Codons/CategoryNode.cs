@@ -29,9 +29,9 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	public class CategoryNode: ExtensionNode
-	{
-		[NodeAttribute("_name", "Category name", Localizable=true, Required=true)]
-		public string Name { get; private set; }
-	}
+  public class CategoryNode: ExtensionNode
+  {
+    [NodeAttribute("_name", "Category name", Localizable=true, Required=true)]
+    public string Name { get; private set; }
+  }
 }

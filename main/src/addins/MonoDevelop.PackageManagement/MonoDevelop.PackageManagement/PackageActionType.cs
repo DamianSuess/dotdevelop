@@ -26,11 +26,11 @@
 
 namespace MonoDevelop.PackageManagement
 {
-	enum PackageActionType
-	{
-		None,
-		Install,
-		Uninstall,
-		Restore
-	}
+  enum PackageActionType
+  {
+    None,
+    Install,
+    Uninstall,
+    Restore
+  }
 }

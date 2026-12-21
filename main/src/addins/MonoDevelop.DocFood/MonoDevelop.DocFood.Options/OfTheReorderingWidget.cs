@@ -29,32 +29,32 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.DocFood.Options
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class OfTheReorderingWidget : Gtk.Bin
-	{
-//		DocConfig config;
-		
-		public OfTheReorderingWidget (DocConfig config)
-		{
-//			this.config = config;
-			this.Build ();
-		}
-	}
-	
-	class OfTheReordering : OptionsPanel
-	{
-		OfTheReorderingWidget panel;
-		
-		public override Control CreatePanelWidget ()
-		{
-			panel = new OfTheReorderingWidget (DocConfig.Instance);
-			return panel;
-		}
-		
-		public override void ApplyChanges ()
-		{
-		//	panel.Store ();
-		}
-	}
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class OfTheReorderingWidget : Gtk.Bin
+  {
+//    DocConfig config;
+    
+    public OfTheReorderingWidget (DocConfig config)
+    {
+//      this.config = config;
+      this.Build ();
+    }
+  }
+  
+  class OfTheReordering : OptionsPanel
+  {
+    OfTheReorderingWidget panel;
+    
+    public override Control CreatePanelWidget ()
+    {
+      panel = new OfTheReorderingWidget (DocConfig.Instance);
+      return panel;
+    }
+    
+    public override void ApplyChanges ()
+    {
+    //  panel.Store ();
+    }
+  }
 }
 

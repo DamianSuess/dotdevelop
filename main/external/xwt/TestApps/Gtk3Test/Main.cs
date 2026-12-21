@@ -29,11 +29,11 @@ using Xwt;
 
 namespace GtkTest
 {
-	class MainClass
-	{
-		public static void Main (string[] args)
-		{
-			App.Run (ToolkitType.Gtk3);
-		}
-	}
+  class MainClass
+  {
+    public static void Main (string[] args)
+    {
+      App.Run (ToolkitType.Gtk3);
+    }
+  }
 }

@@ -6,15 +6,15 @@ using TextEditorSWF.ExtensionModel;
 
 namespace TextEditorSWF.Commands
 {
-	/// <summary>
-	/// The cut command.
-	/// </summary>
-	[Command ("Cut", IconResource = "TextEditorSWF.Icons.cut.png", Id = "Cut")]
-	class CutCommand : ICommand
-	{
-		public void Run ()
-		{
-			Program.MainWindow.Editor.Cut ();
-		}
-	}
+  /// <summary>
+  /// The cut command.
+  /// </summary>
+  [Command ("Cut", IconResource = "TextEditorSWF.Icons.cut.png", Id = "Cut")]
+  class CutCommand : ICommand
+  {
+    public void Run ()
+    {
+      Program.MainWindow.Editor.Cut ();
+    }
+  }
 }

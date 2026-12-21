@@ -27,22 +27,22 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IScrollableWidgetBackend
-	{
-		ScrollPolicy VerticalScrollPolicy { get; set; }
-		ScrollPolicy HorizontalScrollPolicy { get; set; }
+  public interface IScrollableWidgetBackend
+  {
+    ScrollPolicy VerticalScrollPolicy { get; set; }
+    ScrollPolicy HorizontalScrollPolicy { get; set; }
 
-		/// <summary>
-		/// Returns the vertical adjustment for the widget. Called only once.
-		/// </summary>
-		/// <returns>The vertical scroll adjustment.</returns>
-		IScrollControlBackend CreateVerticalScrollControl ();
+    /// <summary>
+    /// Returns the vertical adjustment for the widget. Called only once.
+    /// </summary>
+    /// <returns>The vertical scroll adjustment.</returns>
+    IScrollControlBackend CreateVerticalScrollControl ();
 
-		/// <summary>
-		/// Returns the horizontal adjustment for the widget. Called only once.
-		/// </summary>
-		/// <returns>The horizontal scroll adjustment.</returns>
-		IScrollControlBackend CreateHorizontalScrollControl ();
-	}
+    /// <summary>
+    /// Returns the horizontal adjustment for the widget. Called only once.
+    /// </summary>
+    /// <returns>The horizontal scroll adjustment.</returns>
+    IScrollControlBackend CreateHorizontalScrollControl ();
+  }
 }
 

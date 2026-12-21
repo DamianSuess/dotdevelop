@@ -2,7 +2,7 @@
 // StateEngineService.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -32,34 +32,34 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	public static class StateEngineService
-	{
-		public static void EndCodeFragment<T> (IXmlParserContext context, int minus = 0) where T : XNode
-		{
-			EndCodeFragment<T> (context, context.LocationMinus (minus));
-		}
+  public static class StateEngineService
+  {
+    public static void EndCodeFragment<T> (IXmlParserContext context, int minus = 0) where T : XNode
+    {
+      EndCodeFragment<T> (context, context.LocationMinus (minus));
+    }
 
-		public static void EndCodeFragment<T> (IXmlParserContext context, DocumentLocation loc) where T : XNode
-		{
-			var top = context.Nodes.Pop ();
-			var node = top as T;
-			if (node == null) {
-				if (top.IsEnded)
-					node = context.Nodes.Pop () as T;
-				if (node == null) {
-					Debug.Fail ("Unexpected node at the top of the stack");
-					LoggingService.LogError ("Error in Razor StateEngine parser: unexpected node at the top of the stack.\n"
-						+ "Expected: {0}\n{1}", typeof (T), context.ToString ());
-					return;
-				}
-			}
-			node.End (loc);
-			if (context.BuildTree) {
-				var xObj = context.Nodes.Peek ();
-				var container = xObj as XContainer;
-				if (container != null)
-					container.AddChildNode (node);
-			}
-		}
-	}
+    public static void EndCodeFragment<T> (IXmlParserContext context, DocumentLocation loc) where T : XNode
+    {
+      var top = context.Nodes.Pop ();
+      var node = top as T;
+      if (node == null) {
+        if (top.IsEnded)
+          node = context.Nodes.Pop () as T;
+        if (node == null) {
+          Debug.Fail ("Unexpected node at the top of the stack");
+          LoggingService.LogError ("Error in Razor StateEngine parser: unexpected node at the top of the stack.\n"
+            + "Expected: {0}\n{1}", typeof (T), context.ToString ());
+          return;
+        }
+      }
+      node.End (loc);
+      if (context.BuildTree) {
+        var xObj = context.Nodes.Peek ();
+        var container = xObj as XContainer;
+        if (container != null)
+          container.AddChildNode (node);
+      }
+    }
+  }
 }

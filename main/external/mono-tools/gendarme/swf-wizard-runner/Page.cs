@@ -2,7 +2,7 @@
 // Page.cs: Page enumaration
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -30,13 +30,13 @@ using System;
 
 namespace Gendarme {
 
-	[Serializable]
-	public enum Page {
-		Welcome,
-		AddFiles,
-		SelectRules,
-		Options,	// new in 2.1+
-		Analyze,
-		Report
-	}
+  [Serializable]
+  public enum Page {
+    Welcome,
+    AddFiles,
+    SelectRules,
+    Options,  // new in 2.1+
+    Analyze,
+    Report
+  }
 }

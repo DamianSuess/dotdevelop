@@ -36,93 +36,93 @@ using MonoDevelop.Core.Text;
 
 namespace Mono.TextEditor
 {
-	static class HelperMethods
-	{
-		public static T Kill<T>(this T gc) where T : IDisposable
-		{
-			if (gc != null) 
-				gc.Dispose ();
-			return default(T);
-		}
-		
-		public static T Kill<T>(this T gc, Action<T> action) where T : IDisposable
-		{
-			if (gc != null) {
-				action (gc);
-				gc.Dispose ();
-			}
-			
-			return default(T);
-		}
-		
-		/*
-		[DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
-		static extern void pango_cairo_show_layout (IntPtr cr, IntPtr layout);
+  static class HelperMethods
+  {
+    public static T Kill<T>(this T gc) where T : IDisposable
+    {
+      if (gc != null) 
+        gc.Dispose ();
+      return default(T);
+    }
+    
+    public static T Kill<T>(this T gc, Action<T> action) where T : IDisposable
+    {
+      if (gc != null) {
+        action (gc);
+        gc.Dispose ();
+      }
+      
+      return default(T);
+    }
+    
+    /*
+    [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
+    static extern void pango_cairo_show_layout (IntPtr cr, IntPtr layout);
 
-		public static void ShowLayout (this Cairo.Context cr, Pango.Layout layout)
-		{
-			pango_cairo_show_layout (cr == null ? IntPtr.Zero : cr.Handle, layout == null ? IntPtr.Zero : layout.Handle);
-		}
+    public static void ShowLayout (this Cairo.Context cr, Pango.Layout layout)
+    {
+      pango_cairo_show_layout (cr == null ? IntPtr.Zero : cr.Handle, layout == null ? IntPtr.Zero : layout.Handle);
+    }
 */
-		public static Pango.Layout CreateLayout (this Cairo.Context cr)
-		{
-			return Pango.CairoHelper.CreateLayout (cr);
-		}
+    public static Pango.Layout CreateLayout (this Cairo.Context cr)
+    {
+      return Pango.CairoHelper.CreateLayout (cr);
+    }
 
-		// [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
-		// static extern void pango_cairo_layout_path (IntPtr cr, IntPtr layout);
-		//
-		// public static void LayoutPath (this Cairo.Context cr, Pango.Layout layout)
-		// {
-		// 	pango_cairo_layout_path (cr == null ? IntPtr.Zero : cr.Handle, layout == null ? IntPtr.Zero : layout.Handle);
-		// }
+    // [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
+    // static extern void pango_cairo_layout_path (IntPtr cr, IntPtr layout);
+    //
+    // public static void LayoutPath (this Cairo.Context cr, Pango.Layout layout)
+    // {
+    //   pango_cairo_layout_path (cr == null ? IntPtr.Zero : cr.Handle, layout == null ? IntPtr.Zero : layout.Handle);
+    // }
 
-		// [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
-		// static extern void pango_cairo_context_set_resolution (IntPtr pango_context, double dpi);
-		//
-		// public static void ContextSetResolution (this Pango.Context context, double dpi)
-		// {
-		// 	pango_cairo_context_set_resolution (context == null ? IntPtr.Zero : context.Handle, dpi);
-		// }
+    // [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
+    // static extern void pango_cairo_context_set_resolution (IntPtr pango_context, double dpi);
+    //
+    // public static void ContextSetResolution (this Pango.Context context, double dpi)
+    // {
+    //   pango_cairo_context_set_resolution (context == null ? IntPtr.Zero : context.Handle, dpi);
+    // }
 
-		// [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
-		// static extern IntPtr pango_layout_get_context (IntPtr layout);
+    // [DllImport(PangoUtil.LIBPANGOCAIRO, CallingConvention=CallingConvention.Cdecl)]
+    // static extern IntPtr pango_layout_get_context (IntPtr layout);
 
-		public static string GetColorString (Gdk.Color color)
-		{
-			return string.Format ("#{0:X02}{1:X02}{2:X02}", color.Red / 256, color.Green / 256, color.Blue / 256);
-		}
+    public static string GetColorString (Gdk.Color color)
+    {
+      return string.Format ("#{0:X02}{1:X02}{2:X02}", color.Red / 256, color.Green / 256, color.Blue / 256);
+    }
 
-		// public static Pango.Context LayoutGetContext (this Pango.Layout layout)
-		// {
-		// 	IntPtr handle = pango_layout_get_context (layout.Handle);
-		// 	return handle.Equals (IntPtr.Zero) ? null : GLib.Object.GetObject (handle) as Pango.Context;
-		// }
-		
-		public static void DrawLine (this Cairo.Context cr, Cairo.Color color, double x1, double y1, double x2, double y2)
-		{
-			cr.SetSourceColor (color);
-			cr.MoveTo (x1, y1);
-			cr.LineTo (x2, y2);
-			cr.Stroke ();
-		}
-		
-		public static void Line (this Cairo.Context cr, double x1, double y1, double x2, double y2)
-		{
-			cr.MoveTo (x1, y1);
-			cr.LineTo (x2, y2);
-		}
-		
-		public static void SharpLineX (this Cairo.Context cr, double x1, double y1, double x2, double y2)
-		{
-			cr.MoveTo (x1 + 0.5, y1);
-			cr.LineTo (x2 + 0.5, y2);
-		}
-		
-		public static void SharpLineY (this Cairo.Context cr, double x1, double y1, double x2, double y2)
-		{
-			cr.MoveTo (x1, y1 + 0.5);
-			cr.LineTo (x2, y2 + 0.5);
-		}
-	}
+    // public static Pango.Context LayoutGetContext (this Pango.Layout layout)
+    // {
+    //   IntPtr handle = pango_layout_get_context (layout.Handle);
+    //   return handle.Equals (IntPtr.Zero) ? null : GLib.Object.GetObject (handle) as Pango.Context;
+    // }
+    
+    public static void DrawLine (this Cairo.Context cr, Cairo.Color color, double x1, double y1, double x2, double y2)
+    {
+      cr.SetSourceColor (color);
+      cr.MoveTo (x1, y1);
+      cr.LineTo (x2, y2);
+      cr.Stroke ();
+    }
+    
+    public static void Line (this Cairo.Context cr, double x1, double y1, double x2, double y2)
+    {
+      cr.MoveTo (x1, y1);
+      cr.LineTo (x2, y2);
+    }
+    
+    public static void SharpLineX (this Cairo.Context cr, double x1, double y1, double x2, double y2)
+    {
+      cr.MoveTo (x1 + 0.5, y1);
+      cr.LineTo (x2 + 0.5, y2);
+    }
+    
+    public static void SharpLineY (this Cairo.Context cr, double x1, double y1, double x2, double y2)
+    {
+      cr.MoveTo (x1, y1 + 0.5);
+      cr.LineTo (x2, y2 + 0.5);
+    }
+  }
 }

@@ -8,18 +8,18 @@ using NuGet.Packaging;
 
 namespace NuGet.PackageManagement.UI
 {
-	public class PackageDependencySetMetadata
-	{
-		public PackageDependencySetMetadata(PackageDependencyGroup dependencyGroup)
-		{
-			TargetFramework = dependencyGroup.TargetFramework;
-			Dependencies = dependencyGroup.Packages
-				.Select(d => new PackageDependencyMetadata(d))
-				.ToList()
-				.AsReadOnly();
-		}
+  public class PackageDependencySetMetadata
+  {
+    public PackageDependencySetMetadata(PackageDependencyGroup dependencyGroup)
+    {
+      TargetFramework = dependencyGroup.TargetFramework;
+      Dependencies = dependencyGroup.Packages
+        .Select(d => new PackageDependencyMetadata(d))
+        .ToList()
+        .AsReadOnly();
+    }
 
-		public NuGetFramework TargetFramework { get; private set; }
-		public IReadOnlyCollection<PackageDependencyMetadata> Dependencies { get; private set; }
-	}
+    public NuGetFramework TargetFramework { get; private set; }
+    public IReadOnlyCollection<PackageDependencyMetadata> Dependencies { get; private set; }
+  }
 }

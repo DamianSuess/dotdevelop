@@ -2,7 +2,7 @@
 // RazorDirectivesParsingTests.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -29,208 +29,208 @@ using MonoDevelop.AspNet.Razor.Parser;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public class RazorDirectivesParsingTests : RazorParsingTests
-	{
-		[Test]
-		public void InheritsDirective ()
-		{
-			parser.Parse ("@inherits Class.Foo.Bar$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@inherits");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+  [TestFixture]
+  public class RazorDirectivesParsingTests : RazorParsingTests
+  {
+    [Test]
+    public void InheritsDirective ()
+    {
+      parser.Parse ("@inherits Class.Foo.Bar$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@inherits");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void ModelDirective ()
-		{
-			parser.Parse ("@model Foo.Bar$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@model");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void ModelDirective ()
+    {
+      parser.Parse ("@model Foo.Bar$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@model");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void SessionstateDirective ()
-		{
-			parser.Parse ("@sessionstate Bar$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@sessionstate");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void SessionstateDirective ()
+    {
+      parser.Parse ("@sessionstate Bar$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@sessionstate");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void LayoutDirective ()
-		{
-			parser.Parse ("@layout Foo Bar$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@layout");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void LayoutDirective ()
+    {
+      parser.Parse ("@layout Foo Bar$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@layout");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void UsingDirective ()
-		{
-			parser.Parse ("@using System.Foo.Bar$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@using");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void UsingDirective ()
+    {
+      parser.Parse ("@using System.Foo.Bar$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@using");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void UsingDirectiveAsTypeAlias ()
-		{
-			parser.Parse ("@using Foo = System.Foo.Bar$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@using");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void UsingDirectiveAsTypeAlias ()
+    {
+      parser.Parse ("@using Foo = System.Foo.Bar$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@using");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void UsingDirectivesCanBeInOneLine ()
-		{
-			parser.Parse ("@using Foo.Bar$  @using Bar.Foo$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@using");
-			}, () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@using");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void UsingDirectivesCanBeInOneLine ()
+    {
+      parser.Parse ("@using Foo.Bar$  @using Bar.Foo$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@using");
+      }, () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@using");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void SimpleDirectiveSupportsGenerics ()
-		{
-			parser.Parse ("@inherits Web.Foo<IEnumerable<Model<Bar>>$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@inherits");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void SimpleDirectiveSupportsGenerics ()
+    {
+      parser.Parse ("@inherits Web.Foo<IEnumerable<Model<Bar>>$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@inherits");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void SimpleDirectiveSupportsArray ()
-		{
-			parser.Parse ("@inherits Web.Foo[][]$\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@inherits");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void SimpleDirectiveSupportsArray ()
+    {
+      parser.Parse ("@inherits Web.Foo[][]$\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@inherits");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void SimpleDirectiveSupportsSpacesInsideName ()
-		{
-			parser.Parse ("@model    Web.Foo [] [] $\n$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@model");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void SimpleDirectiveSupportsSpacesInsideName ()
+    {
+      parser.Parse ("@model    Web.Foo [] [] $\n$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@model");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void FunctionsDirective ()
-		{
-			parser.Parse ("@functions ${ foo();$\n bar(); }$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@functions");
-			}, () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@functions");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void FunctionsDirective ()
+    {
+      parser.Parse ("@functions ${ foo();$\n bar(); }$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@functions");
+      }, () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@functions");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void SectionDirective ()
-		{
-			parser.Parse ("@section $Section { <p>Foo $ Bar</p> }$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@section");
-			}, () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@section/p");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void SectionDirective ()
+    {
+      parser.Parse ("@section $Section { <p>Foo $ Bar</p> }$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@section");
+      }, () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@section/p");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void HelperDirective ()
-		{
-			parser.Parse ("@helper $Strong(string value) {\n foo($); }$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@helper");
-			}, () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@helper");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void HelperDirective ()
+    {
+      parser.Parse ("@helper $Strong(string value) {\n foo($); }$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@helper");
+      }, () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@helper");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void DirectiveWithNestedBrackets ()
-		{
-			parser.Parse ("@helper Strong (string value) { { { $ } } $}$", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@helper");
-			}, () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@helper");
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test]
+    public void DirectiveWithNestedBrackets ()
+    {
+      parser.Parse ("@helper Strong (string value) { { { $ } } $}$", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@helper");
+      }, () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@helper");
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test]
-		public void DirectiveInHtml ()
-		{
-			parser.Parse ("<foo><bar>@section Section { Foo $ bar }</bar></foo>", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//foo/bar/@section");
-			});
-		}
+    [Test]
+    public void DirectiveInHtml ()
+    {
+      parser.Parse ("<foo><bar>@section Section { Foo $ bar }</bar></foo>", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//foo/bar/@section");
+      });
+    }
 
-		[Test]
-		public void DirectiveSupportsHtml ()
-		{
-			parser.Parse ("@section Section {<foo><bar>$</bar></foo> }", () => {
-				parser.AssertStateIs<RazorDirectiveState> ();
-				parser.AssertPath ("//@section/foo/bar");
-			});
-		}
-	}
+    [Test]
+    public void DirectiveSupportsHtml ()
+    {
+      parser.Parse ("@section Section {<foo><bar>$</bar></foo> }", () => {
+        parser.AssertStateIs<RazorDirectiveState> ();
+        parser.AssertPath ("//@section/foo/bar");
+      });
+    }
+  }
 }

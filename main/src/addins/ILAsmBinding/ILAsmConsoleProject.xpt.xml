@@ -2,34 +2,34 @@
 <Template originator   = "John Luke"
           created      = "04/25/2004"
           lastModified = "04/25/2004">
-	
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>Console Project</_Name>
-		<Category>other/net/general</Category>
-		<Icon>md-console-project</Icon>
-		<Image id="md-console-project" />
-		<LanguageName>IL</LanguageName>
-		<_Description>Creates an IL Console Project.</_Description>
-		<DefaultFilename>ILConsoleProject</DefaultFilename>
-		<GroupId>md-project-console</GroupId>
-	</TemplateConfiguration>
-	
-	<!-- Actions -->
-	<Actions>
-		<Open filename = "main.il"/>
-	</Actions>
-	
-	<!-- Template Content -->
-	<Combine name = "${ProjectName}" directory = ".">
-		<Options>
-			<StartupProject>${ProjectName}</StartupProject>
-		</Options>
-		
-		<Project name = "${ProjectName}" directory = ".">
-			<Options/>
-			<Files>
-				<File name="main.il"><![CDATA[.assembly HelloWorld
+  
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>Console Project</_Name>
+    <Category>other/net/general</Category>
+    <Icon>md-console-project</Icon>
+    <Image id="md-console-project" />
+    <LanguageName>IL</LanguageName>
+    <_Description>Creates an IL Console Project.</_Description>
+    <DefaultFilename>ILConsoleProject</DefaultFilename>
+    <GroupId>md-project-console</GroupId>
+  </TemplateConfiguration>
+  
+  <!-- Actions -->
+  <Actions>
+    <Open filename = "main.il"/>
+  </Actions>
+  
+  <!-- Template Content -->
+  <Combine name = "${ProjectName}" directory = ".">
+    <Options>
+      <StartupProject>${ProjectName}</StartupProject>
+    </Options>
+    
+    <Project name = "${ProjectName}" directory = ".">
+      <Options/>
+      <Files>
+        <File name="main.il"><![CDATA[.assembly HelloWorld
 {
 }
 
@@ -49,7 +49,7 @@
 		}
 	}
 }]]></File>
-			</Files>
-		</Project>
-	</Combine>
+      </Files>
+    </Project>
+  </Combine>
 </Template>

@@ -31,117 +31,117 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public abstract class FileDialogBackend : IFileDialogBackend
-	{
-		NSSavePanel panel;
+  public abstract class FileDialogBackend : IFileDialogBackend
+  {
+    NSSavePanel panel;
 
-		protected NSSavePanel Panel {
-			get {
-				if (panel == null) {
-					//TODO: since we use static out-of-proc panels, we should store initial values and reset on Cleanup
-					panel = GetFilePanel ();
-				}
-				return panel;
-			}
-		}
+    protected NSSavePanel Panel {
+      get {
+        if (panel == null) {
+          //TODO: since we use static out-of-proc panels, we should store initial values and reset on Cleanup
+          panel = GetFilePanel ();
+        }
+        return panel;
+      }
+    }
 
-		#region IFileDialogBackend implementation
-		public void Initialize (System.Collections.Generic.IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
-		{
-			if (!string.IsNullOrEmpty (initialFileName))
-				Panel.DirectoryUrl = new NSUrl (initialFileName, true);
+    #region IFileDialogBackend implementation
+    public void Initialize (System.Collections.Generic.IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
+    {
+      if (!string.IsNullOrEmpty (initialFileName))
+        Panel.DirectoryUrl = new NSUrl (initialFileName, true);
 
-			Panel.Prompt = Application.TranslationCatalog.GetPluralString ("Select File", "Select Files", multiselect ? 2 : 1);
+      Panel.Prompt = Application.TranslationCatalog.GetPluralString ("Select File", "Select Files", multiselect ? 2 : 1);
 
-			OnInitialize (filters, multiselect, initialFileName);
-		}
+      OnInitialize (filters, multiselect, initialFileName);
+    }
 
-		protected virtual void OnInitialize (System.Collections.Generic.IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
-		{
-		}
+    protected virtual void OnInitialize (System.Collections.Generic.IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
+    {
+    }
 
-		protected abstract NSSavePanel GetFilePanel ();
+    protected abstract NSSavePanel GetFilePanel ();
 
-		public bool Run (IWindowFrameBackend parent)
-		{
-			var returnValue = Panel.RunModal ();
-			if (parent != null) {
-				var win = parent as NSWindow ?? Runtime.GetNSObject (parent.NativeHandle) as NSWindow;
-				if (win != null) {
-					win.MakeKeyAndOrderFront (win);
-				}
-			}
-			return returnValue == 1;
-		}
+    public bool Run (IWindowFrameBackend parent)
+    {
+      var returnValue = Panel.RunModal ();
+      if (parent != null) {
+        var win = parent as NSWindow ?? Runtime.GetNSObject (parent.NativeHandle) as NSWindow;
+        if (win != null) {
+          win.MakeKeyAndOrderFront (win);
+        }
+      }
+      return returnValue == 1;
+    }
 
-		public void Cleanup ()
-		{
-			//TODO: restore shared panel properties
-		}
+    public void Cleanup ()
+    {
+      //TODO: restore shared panel properties
+    }
 
-		public string Title {
-			get {
-				return Panel.Title;
-			}
-			set {
-				Panel.Title = value;
-			}
-		}
+    public string Title {
+      get {
+        return Panel.Title;
+      }
+      set {
+        Panel.Title = value;
+      }
+    }
 
-		public string FileName {
-			get {
-				return Panel.Url == null ? string.Empty : Panel.Url.Path;
-			}
-		}
+    public string FileName {
+      get {
+        return Panel.Url == null ? string.Empty : Panel.Url.Path;
+      }
+    }
 
-		public string [] FileNames {
-			get {
-				var openPanel = Panel as NSOpenPanel;
-				if (openPanel != null) {
-					return openPanel.Urls.Length == 0 ? new string [0] : openPanel.Urls.Select (x => x.Path).ToArray ();
-				}
-				return new string [] { FileName };
-			}
-		}
+    public string [] FileNames {
+      get {
+        var openPanel = Panel as NSOpenPanel;
+        if (openPanel != null) {
+          return openPanel.Urls.Length == 0 ? new string [0] : openPanel.Urls.Select (x => x.Path).ToArray ();
+        }
+        return new string [] { FileName };
+      }
+    }
 
-		public string CurrentFolder {
-			get {
-				return Panel.DirectoryUrl.AbsoluteString;
-			}
-			set {
-				Panel.DirectoryUrl = new NSUrl (value, true);
-			}
-		}
+    public string CurrentFolder {
+      get {
+        return Panel.DirectoryUrl.AbsoluteString;
+      }
+      set {
+        Panel.DirectoryUrl = new NSUrl (value, true);
+      }
+    }
 
-		public FileDialogFilter ActiveFilter {
-			get {
-				return null;
-			}
-			set {
+    public FileDialogFilter ActiveFilter {
+      get {
+        return null;
+      }
+      set {
 
-			}
-		}
+      }
+    }
 
-		#endregion
+    #endregion
 
-		#region IBackend implementation
+    #region IBackend implementation
 
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
 
-		}
+    }
 
-		public void EnableEvent (object eventId)
-		{
+    public void EnableEvent (object eventId)
+    {
 
-		}
+    }
 
-		public void DisableEvent (object eventId)
-		{
+    public void DisableEvent (object eventId)
+    {
 
-		}
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

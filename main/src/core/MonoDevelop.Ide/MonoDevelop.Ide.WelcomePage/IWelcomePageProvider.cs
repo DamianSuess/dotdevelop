@@ -29,10 +29,10 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	[TypeExtensionPoint]
-	public interface IWelcomePageProvider
-	{
-		Control CreateWidget ();
-	}
+  [TypeExtensionPoint]
+  public interface IWelcomePageProvider
+  {
+    Control CreateWidget ();
+  }
 }
 

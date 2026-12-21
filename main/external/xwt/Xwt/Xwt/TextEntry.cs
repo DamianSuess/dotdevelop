@@ -29,178 +29,178 @@ using System.ComponentModel;
 
 namespace Xwt
 {
-	[BackendType (typeof(ITextEntryBackend))]
-	public class TextEntry: Widget
-	{
-		EventHandler changed, activated, selectionChanged;
-		
-		static TextEntry ()
-		{
-			MapEvent (TextEntryEvent.Changed, typeof(TextEntry), "OnChanged");
-			MapEvent (TextEntryEvent.Activated, typeof(TextEntry), "OnActivated");
-			MapEvent (TextEntryEvent.SelectionChanged, typeof(TextEntry), "OnSelectionChanged");
-		}
-		
-		protected new class WidgetBackendHost: Widget.WidgetBackendHost, ITextEntryEventSink
-		{
-			public void OnChanged ()
-			{
-				((TextEntry)Parent).OnChanged (EventArgs.Empty);
-			}
+  [BackendType (typeof(ITextEntryBackend))]
+  public class TextEntry: Widget
+  {
+    EventHandler changed, activated, selectionChanged;
+    
+    static TextEntry ()
+    {
+      MapEvent (TextEntryEvent.Changed, typeof(TextEntry), "OnChanged");
+      MapEvent (TextEntryEvent.Activated, typeof(TextEntry), "OnActivated");
+      MapEvent (TextEntryEvent.SelectionChanged, typeof(TextEntry), "OnSelectionChanged");
+    }
+    
+    protected new class WidgetBackendHost: Widget.WidgetBackendHost, ITextEntryEventSink
+    {
+      public void OnChanged ()
+      {
+        ((TextEntry)Parent).OnChanged (EventArgs.Empty);
+      }
 
-			public void OnActivated ()
-			{
-				((TextEntry)Parent).OnActivated (EventArgs.Empty);
-			}
+      public void OnActivated ()
+      {
+        ((TextEntry)Parent).OnActivated (EventArgs.Empty);
+      }
 
-			public void OnSelectionChanged ()
-			{
-				((TextEntry)Parent).OnSelectionChanged (EventArgs.Empty);
-			}
-			
-			public override Size GetDefaultNaturalSize ()
-			{
-				return DefaultNaturalSizes.TextEntry;
-			}
-		}
-		
-		public TextEntry ()
-		{
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
-		
-		ITextEntryBackend Backend {
-			get { return (ITextEntryBackend) BackendHost.Backend; }
-		}
-		
-		[DefaultValue ("")]
-		public string Text {
-			get { return Backend.Text; }
-			set { Backend.Text = value; }
-		}
+      public void OnSelectionChanged ()
+      {
+        ((TextEntry)Parent).OnSelectionChanged (EventArgs.Empty);
+      }
+      
+      public override Size GetDefaultNaturalSize ()
+      {
+        return DefaultNaturalSizes.TextEntry;
+      }
+    }
+    
+    public TextEntry ()
+    {
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
+    
+    ITextEntryBackend Backend {
+      get { return (ITextEntryBackend) BackendHost.Backend; }
+    }
+    
+    [DefaultValue ("")]
+    public string Text {
+      get { return Backend.Text; }
+      set { Backend.Text = value; }
+    }
 
-		public Alignment TextAlignment {
-			get { return Backend.TextAlignment; }
-			set { Backend.TextAlignment = value; }
-		}
+    public Alignment TextAlignment {
+      get { return Backend.TextAlignment; }
+      set { Backend.TextAlignment = value; }
+    }
 
-		[DefaultValue ("")]
-		public string PlaceholderText {
-			get { return Backend.PlaceholderText; }
-			set { Backend.PlaceholderText = value; }
-		}
-		
-		[DefaultValue (false)]
-		public bool ReadOnly {
-			get { return Backend.ReadOnly; }
-			set { Backend.ReadOnly = value; }
-		}
-		
-		[DefaultValue (true)]
-		public bool ShowFrame {
-			get { return Backend.ShowFrame; }
-			set { Backend.ShowFrame = value; }
-		}
+    [DefaultValue ("")]
+    public string PlaceholderText {
+      get { return Backend.PlaceholderText; }
+      set { Backend.PlaceholderText = value; }
+    }
+    
+    [DefaultValue (false)]
+    public bool ReadOnly {
+      get { return Backend.ReadOnly; }
+      set { Backend.ReadOnly = value; }
+    }
+    
+    [DefaultValue (true)]
+    public bool ShowFrame {
+      get { return Backend.ShowFrame; }
+      set { Backend.ShowFrame = value; }
+    }
 
-		[DefaultValue (0)]
-		public int CursorPosition {
-			get { return Backend.CursorPosition; }
-			set { Backend.CursorPosition = value; }
-		}
+    [DefaultValue (0)]
+    public int CursorPosition {
+      get { return Backend.CursorPosition; }
+      set { Backend.CursorPosition = value; }
+    }
 
-		[DefaultValue (0)]
-		public int SelectionStart {
-			get { return Backend.SelectionStart; }
-			set { Backend.SelectionStart = value; }
-		}
+    [DefaultValue (0)]
+    public int SelectionStart {
+      get { return Backend.SelectionStart; }
+      set { Backend.SelectionStart = value; }
+    }
 
-		[DefaultValue (0)]
-		public int SelectionLength {
-			get { return Backend.SelectionLength; }
-			set { Backend.SelectionLength = value; }
-		}
+    [DefaultValue (0)]
+    public int SelectionLength {
+      get { return Backend.SelectionLength; }
+      set { Backend.SelectionLength = value; }
+    }
 
-		[DefaultValue ("")]
-		public string SelectedText {
-			get { return Backend.SelectedText; }
-			set { Backend.SelectedText = value; }
-		}
-		
-		[DefaultValue (true)]
-		public bool MultiLine {
-			get { return Backend.MultiLine; }
-			set { Backend.MultiLine = value; }
-		}
+    [DefaultValue ("")]
+    public string SelectedText {
+      get { return Backend.SelectedText; }
+      set { Backend.SelectedText = value; }
+    }
+    
+    [DefaultValue (true)]
+    public bool MultiLine {
+      get { return Backend.MultiLine; }
+      set { Backend.MultiLine = value; }
+    }
 
-		[DefaultValue (false)]
-		public bool HasCompletions {
-			get { return Backend.HasCompletions; }
-		}
+    [DefaultValue (false)]
+    public bool HasCompletions {
+      get { return Backend.HasCompletions; }
+    }
 
-		public void SetCompletions (string[] completions)
-		{
-			Backend.SetCompletions (completions);
-		}
+    public void SetCompletions (string[] completions)
+    {
+      Backend.SetCompletions (completions);
+    }
 
-		public void SetCompletionMatchFunction (Func<string, string, bool> matchFunc)
-		{
-			Backend.SetCompletionMatchFunc (matchFunc);
-		}
+    public void SetCompletionMatchFunction (Func<string, string, bool> matchFunc)
+    {
+      Backend.SetCompletionMatchFunc (matchFunc);
+    }
 
-		protected virtual void OnChanged (EventArgs e)
-		{
-			if (changed != null)
-				changed (this, e);
-		}
-		
-		public event EventHandler Changed {
-			add {
-				BackendHost.OnBeforeEventAdd (TextEntryEvent.Changed, changed);
-				changed += value;
-			}
-			remove {
-				changed -= value;
-				BackendHost.OnAfterEventRemove (TextEntryEvent.Changed, changed);
-			}
-		}
+    protected virtual void OnChanged (EventArgs e)
+    {
+      if (changed != null)
+        changed (this, e);
+    }
+    
+    public event EventHandler Changed {
+      add {
+        BackendHost.OnBeforeEventAdd (TextEntryEvent.Changed, changed);
+        changed += value;
+      }
+      remove {
+        changed -= value;
+        BackendHost.OnAfterEventRemove (TextEntryEvent.Changed, changed);
+      }
+    }
 
-		protected virtual void OnSelectionChanged (EventArgs e)
-		{
-			if (selectionChanged != null)
-				selectionChanged (this, e);
-		}
+    protected virtual void OnSelectionChanged (EventArgs e)
+    {
+      if (selectionChanged != null)
+        selectionChanged (this, e);
+    }
 
-		public event EventHandler SelectionChanged {
-			add {
-				BackendHost.OnBeforeEventAdd (TextEntryEvent.SelectionChanged, selectionChanged);
-				selectionChanged += value;
-			}
-			remove {
-				selectionChanged -= value;
-				BackendHost.OnAfterEventRemove (TextEntryEvent.SelectionChanged, selectionChanged);
-			}
-		}
+    public event EventHandler SelectionChanged {
+      add {
+        BackendHost.OnBeforeEventAdd (TextEntryEvent.SelectionChanged, selectionChanged);
+        selectionChanged += value;
+      }
+      remove {
+        selectionChanged -= value;
+        BackendHost.OnAfterEventRemove (TextEntryEvent.SelectionChanged, selectionChanged);
+      }
+    }
 
-		protected virtual void OnActivated (EventArgs e)
-		{
-			if (activated != null)
-				activated (this, e);
-		}
+    protected virtual void OnActivated (EventArgs e)
+    {
+      if (activated != null)
+        activated (this, e);
+    }
 
-		public event EventHandler Activated {
-			add {
-				BackendHost.OnBeforeEventAdd (TextEntryEvent.Activated, activated);
-				activated += value;
-			}
-			remove {
-				activated -= value;
-				BackendHost.OnAfterEventRemove (TextEntryEvent.Activated, activated);
-			}
-		}
-	}
+    public event EventHandler Activated {
+      add {
+        BackendHost.OnBeforeEventAdd (TextEntryEvent.Activated, activated);
+        activated += value;
+      }
+      remove {
+        activated -= value;
+        BackendHost.OnAfterEventRemove (TextEntryEvent.Activated, activated);
+      }
+    }
+  }
 }
 

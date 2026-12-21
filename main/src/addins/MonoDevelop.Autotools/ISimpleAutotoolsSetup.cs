@@ -1,5 +1,5 @@
-// Title:	ISimpleAutotoolsSetup.cs
-// Author: 	Scott Ellington <scott.ellington@gmail.com>
+// Title:  ISimpleAutotoolsSetup.cs
+// Author:   Scott Ellington <scott.ellington@gmail.com>
 //
 // Copyright (C) 2006 Scott Ellington and authors
 //
@@ -26,13 +26,13 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Autotools
 {
-	public interface ISimpleAutotoolsSetup
-	{
-		string GetCompilerCommand ( Project project, string configuration );
+  public interface ISimpleAutotoolsSetup
+  {
+    string GetCompilerCommand ( Project project, string configuration );
 
-		string GetCompilerFlags ( Project project, string configuration );
-		
-		bool CanDeploy ( Project project );
-	}
+    string GetCompilerFlags ( Project project, string configuration );
+    
+    bool CanDeploy ( Project project );
+  }
 }
 

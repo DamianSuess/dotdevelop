@@ -29,39 +29,39 @@ using MonoDevelop.Deployment.Targets;
 
 namespace MonoDevelop.Deployment.Gui
 {
-	
-	
-	internal partial class SshFuseFileCopyConfigurationEditorWidget : Gtk.Bin
-	{
-		SshFuseFileCopyConfiguration config;
-		
-		public SshFuseFileCopyConfigurationEditorWidget (SshFuseFileCopyConfiguration config)
-		{
-			this.Build();
-			
-			this.config = config;
-			
-			if (config.Directory != null)
-				entryDirectory.Text =  config.Directory;
-			if (config.UserName != null)
-				entryUserName.Text = config.UserName;
-			if (config.HostName != null)
-				entryHostName.Text = config.HostName;
-		}
+  
+  
+  internal partial class SshFuseFileCopyConfigurationEditorWidget : Gtk.Bin
+  {
+    SshFuseFileCopyConfiguration config;
+    
+    public SshFuseFileCopyConfigurationEditorWidget (SshFuseFileCopyConfiguration config)
+    {
+      this.Build();
+      
+      this.config = config;
+      
+      if (config.Directory != null)
+        entryDirectory.Text =  config.Directory;
+      if (config.UserName != null)
+        entryUserName.Text = config.UserName;
+      if (config.HostName != null)
+        entryHostName.Text = config.HostName;
+    }
 
-		void HostnameChanged (object sender, System.EventArgs e)
-		{
-			config.HostName = entryHostName.Text;
-		}
+    void HostnameChanged (object sender, System.EventArgs e)
+    {
+      config.HostName = entryHostName.Text;
+    }
 
-		void DirectoryChanged (object sender, System.EventArgs e)
-		{
-			config.Directory = entryDirectory.Text;
-		}
+    void DirectoryChanged (object sender, System.EventArgs e)
+    {
+      config.Directory = entryDirectory.Text;
+    }
 
-		void UserNameChanged (object sender, System.EventArgs e)
-		{
-			config.UserName = entryUserName.Text;
-		}
-	}
+    void UserNameChanged (object sender, System.EventArgs e)
+    {
+      config.UserName = entryUserName.Text;
+    }
+  }
 }

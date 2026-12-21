@@ -28,17 +28,17 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class ApiControllerWithActionsScaffolder : ControllerScaffolder
-	{
-		public override string Name => GettextCatalog.GetString("API Controller with read / write actions");
+  class ApiControllerWithActionsScaffolder : ControllerScaffolder
+  {
+    public override string Name => GettextCatalog.GetString("API Controller with read / write actions");
 
-		public override string CommandLineName => "controller";
+    public override string CommandLineName => "controller";
 
-		public ApiControllerWithActionsScaffolder (ScaffolderArgs args) : base (args)
-		{
-			base.DefaultArgs.Add (new CommandLineArg ("--restWithNoViews", "--readWriteActions"));
-		}
+    public ApiControllerWithActionsScaffolder (ScaffolderArgs args) : base (args)
+    {
+      base.DefaultArgs.Add (new CommandLineArg ("--restWithNoViews", "--readWriteActions"));
+    }
 
-		public override IEnumerable<ScaffolderField> Fields => nameField;
-	}
+    public override IEnumerable<ScaffolderField> Fields => nameField;
+  }
 }

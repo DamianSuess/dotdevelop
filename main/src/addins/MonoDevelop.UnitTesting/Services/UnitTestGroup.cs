@@ -38,224 +38,224 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class UnitTestGroup: UnitTest
-	{
-		UnitTestCollection tests;
-		
-		public UnitTestGroup (string name): base (name)
-		{
-		}
-		
-		protected UnitTestGroup (string name, WorkspaceObject ownerSolutionItem): base (name, ownerSolutionItem)
-		{
-		}
-		
-		public virtual bool HasTests {
-			get {
-				foreach (UnitTest t in Tests) {
-					if (t is UnitTestGroup) {
-						if (((UnitTestGroup)t).HasTests)
-							return true;
-					} else
-						return true;
-				}
-				return false;
-			}
-		}
+  public class UnitTestGroup: UnitTest
+  {
+    UnitTestCollection tests;
+    
+    public UnitTestGroup (string name): base (name)
+    {
+    }
+    
+    protected UnitTestGroup (string name, WorkspaceObject ownerSolutionItem): base (name, ownerSolutionItem)
+    {
+    }
+    
+    public virtual bool HasTests {
+      get {
+        foreach (UnitTest t in Tests) {
+          if (t is UnitTestGroup) {
+            if (((UnitTestGroup)t).HasTests)
+              return true;
+          } else
+            return true;
+        }
+        return false;
+      }
+    }
 
-		public override void ResetLastResult ()
-		{
-			foreach (var test in Tests)
-				test.ResetLastResult();
-			base.ResetLastResult ();
-		}
+    public override void ResetLastResult ()
+    {
+      foreach (var test in Tests)
+        test.ResetLastResult();
+      base.ResetLastResult ();
+    }
 
-		static UnitTestResult GenerateResultFromTests (UnitTestCollection tests, out bool isHistoric)
-		{
-			int passed = 0; 
-			int errors = 0;
-			int failures = 0;
-			int skipped = 0;
-			int uniqueCount = 0;
+    static UnitTestResult GenerateResultFromTests (UnitTestCollection tests, out bool isHistoric)
+    {
+      int passed = 0; 
+      int errors = 0;
+      int failures = 0;
+      int skipped = 0;
+      int uniqueCount = 0;
 
-			isHistoric = false;
-			ResultStatus? lastStatus = null;
-			var resultStatus = ResultStatus.Inconclusive;
+      isHistoric = false;
+      ResultStatus? lastStatus = null;
+      var resultStatus = ResultStatus.Inconclusive;
 
-			foreach (var test in tests) {
-				var res = test?.GetLastResult ();
-				if (res == null) 
-					continue;
-				passed += res.Passed;
-				errors += res.Errors;
-				failures += res.Failures;
-				skipped += res.Skipped;
+      foreach (var test in tests) {
+        var res = test?.GetLastResult ();
+        if (res == null) 
+          continue;
+        passed += res.Passed;
+        errors += res.Errors;
+        failures += res.Failures;
+        skipped += res.Skipped;
 
-				if (res.Status != lastStatus)
-					uniqueCount++;
-				
-				lastStatus = res.Status;
-				isHistoric |= test.IsHistoricResult;
-			}
+        if (res.Status != lastStatus)
+          uniqueCount++;
+        
+        lastStatus = res.Status;
+        isHistoric |= test.IsHistoricResult;
+      }
 
-			if (uniqueCount == 1)
-				resultStatus = lastStatus.Value;
-			
-			var result = new UnitTestResult () {
-				Status = resultStatus,
-				Passed = passed,
-				Errors = errors,
-				Skipped = skipped,
-				Failures = failures
-			};
+      if (uniqueCount == 1)
+        resultStatus = lastStatus.Value;
+      
+      var result = new UnitTestResult () {
+        Status = resultStatus,
+        Passed = passed,
+        Errors = errors,
+        Skipped = skipped,
+        Failures = failures
+      };
 
-			return result;
-		}
+      return result;
+    }
 
-		protected override void OnTestStatusChanged ()
-		{
-			if (Status == TestStatus.Ready) {
-				var calculatedResult = GenerateResultFromTests (Tests, out bool isHistoricResult);
-				var storedResult = GetLastResult ();
-				if (!calculatedResult.Equals (storedResult)) {
-					lastResult = calculatedResult;
-					IsHistoricResult = isHistoricResult;
-				}
-			}
-			base.OnTestStatusChanged ();
-		}
+    protected override void OnTestStatusChanged ()
+    {
+      if (Status == TestStatus.Ready) {
+        var calculatedResult = GenerateResultFromTests (Tests, out bool isHistoricResult);
+        var storedResult = GetLastResult ();
+        if (!calculatedResult.Equals (storedResult)) {
+          lastResult = calculatedResult;
+          IsHistoricResult = isHistoricResult;
+        }
+      }
+      base.OnTestStatusChanged ();
+    }
 
-		public UnitTestCollection Tests {
-			get {
-				if (tests == null) {
-					tests = new UnitTestCollection (this);
-					OnCreateTests ();
-				}
-				return tests;
-			}
-		}
-		
-		public UnitTestCollection GetFailedTests (DateTime date)
-		{
-			UnitTestCollection col = new UnitTestCollection ();
-			CollectFailedTests (col, date);
-			return col;
-		}
-		
-		void CollectFailedTests (UnitTestCollection col, DateTime date)
-		{
-			foreach (UnitTest t in Tests) {
-				if (t is UnitTestGroup)
-					((UnitTestGroup)t).CollectFailedTests (col, date);
-				else {
-					UnitTestResult res = t.Results.GetLastResult (date);
-					if (res != null && res.IsFailure)
-						col.Add (t);
-				}
-			}
-		}
-		
-		public void UpdateTests ()
-		{
-			if (tests != null) {
-				foreach (UnitTest t in tests)
-					t.Dispose ();
-				tests = null;
-				OnTestChanged ();
-			}
-		}
-		
-		public override void SaveResults ()
-		{
-			base.SaveResults ();
-			if (tests != null) {
-				foreach (UnitTest t in tests)
-					t.SaveResults ();
-			}
-		}
-		
-		
-		public override int CountTestCases ()
-		{
-			int total = 0;
-			foreach (UnitTest t in Tests)
-				total += t.CountTestCases ();
-			return total;
-		}
-		
-		protected virtual void OnCreateTests ()
-		{
-		}
-		
-		public async override Task Refresh (CancellationToken ct)
-		{
-			foreach (UnitTest t in Tests)
-				await t.Refresh (ct);
-		}
-		
-		protected override UnitTestResult OnRun (TestContext testContext)
-		{
-			UnitTestResult tres = new UnitTestResult ();
-			OnBeginTest (testContext);
-			
-			try {
-				foreach (UnitTest t in Tests) {
-					if (t.IsExplicit)
-						continue;
-					UnitTestResult res;
-					try {
-						res = OnRunChildTest (t, testContext);
-						if (testContext.Monitor.CancellationToken.IsCancellationRequested)
-							break;
-					} catch (Exception ex) {
-						res = UnitTestResult.CreateFailure (ex);
-					}
-					tres.Add (res);
-				}
-			} finally {
-				OnEndTest (testContext);
-			}
-			return tres;
-		}
-		
-		protected override bool OnCanRun (MonoDevelop.Core.Execution.IExecutionHandler executionContext)
-		{
-			foreach (UnitTest t in Tests)
-				if (!t.CanRun (executionContext))
-					return false;
-			return true;
-		}
+    public UnitTestCollection Tests {
+      get {
+        if (tests == null) {
+          tests = new UnitTestCollection (this);
+          OnCreateTests ();
+        }
+        return tests;
+      }
+    }
+    
+    public UnitTestCollection GetFailedTests (DateTime date)
+    {
+      UnitTestCollection col = new UnitTestCollection ();
+      CollectFailedTests (col, date);
+      return col;
+    }
+    
+    void CollectFailedTests (UnitTestCollection col, DateTime date)
+    {
+      foreach (UnitTest t in Tests) {
+        if (t is UnitTestGroup)
+          ((UnitTestGroup)t).CollectFailedTests (col, date);
+        else {
+          UnitTestResult res = t.Results.GetLastResult (date);
+          if (res != null && res.IsFailure)
+            col.Add (t);
+        }
+      }
+    }
+    
+    public void UpdateTests ()
+    {
+      if (tests != null) {
+        foreach (UnitTest t in tests)
+          t.Dispose ();
+        tests = null;
+        OnTestChanged ();
+      }
+    }
+    
+    public override void SaveResults ()
+    {
+      base.SaveResults ();
+      if (tests != null) {
+        foreach (UnitTest t in tests)
+          t.SaveResults ();
+      }
+    }
+    
+    
+    public override int CountTestCases ()
+    {
+      int total = 0;
+      foreach (UnitTest t in Tests)
+        total += t.CountTestCases ();
+      return total;
+    }
+    
+    protected virtual void OnCreateTests ()
+    {
+    }
+    
+    public async override Task Refresh (CancellationToken ct)
+    {
+      foreach (UnitTest t in Tests)
+        await t.Refresh (ct);
+    }
+    
+    protected override UnitTestResult OnRun (TestContext testContext)
+    {
+      UnitTestResult tres = new UnitTestResult ();
+      OnBeginTest (testContext);
+      
+      try {
+        foreach (UnitTest t in Tests) {
+          if (t.IsExplicit)
+            continue;
+          UnitTestResult res;
+          try {
+            res = OnRunChildTest (t, testContext);
+            if (testContext.Monitor.CancellationToken.IsCancellationRequested)
+              break;
+          } catch (Exception ex) {
+            res = UnitTestResult.CreateFailure (ex);
+          }
+          tres.Add (res);
+        }
+      } finally {
+        OnEndTest (testContext);
+      }
+      return tres;
+    }
+    
+    protected override bool OnCanRun (MonoDevelop.Core.Execution.IExecutionHandler executionContext)
+    {
+      foreach (UnitTest t in Tests)
+        if (!t.CanRun (executionContext))
+          return false;
+      return true;
+    }
 
-		
-		protected virtual void OnBeginTest (TestContext testContext)
-		{
-		}
-		
-		protected virtual UnitTestResult OnRunChildTest (UnitTest test, TestContext testContext)
-		{
-			return test.Run (testContext);
-		}
-		
-		protected virtual void OnEndTest (TestContext testContext)
-		{
-		}
-		
-		internal override void FindRegressions (UnitTestCollection list, DateTime fromDate, DateTime toDate)
-		{
-			foreach (UnitTest test in Tests)
-				test.FindRegressions (list, fromDate, toDate);
-		}
-		
-		public override void Dispose ()
-		{
-			base.Dispose ();
+    
+    protected virtual void OnBeginTest (TestContext testContext)
+    {
+    }
+    
+    protected virtual UnitTestResult OnRunChildTest (UnitTest test, TestContext testContext)
+    {
+      return test.Run (testContext);
+    }
+    
+    protected virtual void OnEndTest (TestContext testContext)
+    {
+    }
+    
+    internal override void FindRegressions (UnitTestCollection list, DateTime fromDate, DateTime toDate)
+    {
+      foreach (UnitTest test in Tests)
+        test.FindRegressions (list, fromDate, toDate);
+    }
+    
+    public override void Dispose ()
+    {
+      base.Dispose ();
 
-			if (tests != null) {
-				foreach (UnitTest t in tests)
-					t.Dispose ();
-			}
-		}
-		
-	}
+      if (tests != null) {
+        foreach (UnitTest t in tests)
+          t.Dispose ();
+      }
+    }
+    
+  }
 }
 

@@ -24,13 +24,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Resolver
 {
-	[TestFixture]
-	public class ComTests : ResolverTestBase
-	{
-		[Test]
-		public void NewCoClass()
-		{
-			string program = @"using System;
+  [TestFixture]
+  public class ComTests : ResolverTestBase
+  {
+    [Test]
+    public void NewCoClass()
+    {
+      string program = @"using System;
 using System.Runtime.InteropServices;
 
 [ComImport, Guid(""698D8281-3890-41A6-8A2F-DBC29CBAB8BC""), CoClass(typeof(Test))]
@@ -43,23 +43,23 @@ public class Test : Dummy {
 		$
 	}
 }";
-			var rr = Resolve<CSharpInvocationResolveResult>(program.Replace("$", "var x = $new Dummy()$;"));
-			Assert.IsFalse(rr.IsError);
-			Assert.AreEqual("Dummy", rr.Type.ReflectionName);
-			Assert.AreEqual(1, rr.Member.Parameters.Count);
-		}
-		
-		[Test]
-		public void CyclicCoClass()
-		{
-			string program = @"using System;
+      var rr = Resolve<CSharpInvocationResolveResult>(program.Replace("$", "var x = $new Dummy()$;"));
+      Assert.IsFalse(rr.IsError);
+      Assert.AreEqual("Dummy", rr.Type.ReflectionName);
+      Assert.AreEqual(1, rr.Member.Parameters.Count);
+    }
+    
+    [Test]
+    public void CyclicCoClass()
+    {
+      string program = @"using System;
 using System.Runtime.InteropServices;
 
 [ComImport, Guid(""698D8281-3890-41A6-8A2F-DBC29CBAB8BC""), CoClass(typeof(Dummy))]
 public interface $Dummy { }";
-			
-			var trr = ResolveAtLocation<TypeResolveResult>(program);
-			Assert.AreEqual(0, trr.Type.GetConstructors().Count());
-		}
-	}
+      
+      var trr = ResolveAtLocation<TypeResolveResult>(program);
+      Assert.AreEqual(0, trr.Type.GetConstructors().Count());
+    }
+  }
 }

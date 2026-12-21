@@ -32,91 +32,91 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription (
-		"Method with optional parameter is hidden by overload",
-		Description = "Method with optional parameter is hidden by overload",
-		Category = IssueCategories.CodeQualityIssues,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "MethodOverloadWithOptionalParameter")]
-	public class MethodOverloadWithOptionalParameterIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription (
+    "Method with optional parameter is hidden by overload",
+    Description = "Method with optional parameter is hidden by overload",
+    Category = IssueCategories.CodeQualityIssues,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "MethodOverloadWithOptionalParameter")]
+  public class MethodOverloadWithOptionalParameterIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<MethodOverloadWithOptionalParameterIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
-
-
-			void CheckParameters(IParameterizedMember member,  List<IParameterizedMember> overloads, List<ParameterDeclaration> parameterDeclarations)
-			{
-				for (int i = 0; i < member.Parameters.Count; i++) {
-					if (!member.Parameters[i].IsOptional)
-						continue;
-
-					foreach (var overload in overloads) {
-						if (overload.Parameters.Count != i)
-							continue;
-						bool equal = true;
-						for (int j = 0; j < i; j++)  {
-							if (overload.Parameters[j].Type != member.Parameters[j].Type) {
-								equal = false;
-								break;
-							}
-						}
-						if (equal) {
-							AddIssue(new CodeIssue(
-								parameterDeclarations[i],
-								member.SymbolKind == SymbolKind.Method ?
-								ctx.TranslateString("Method with optional parameter is hidden by overload") :
-								ctx.TranslateString("Indexer with optional parameter is hidden by overload")));
-						}
-					}
-				}
-			}
-
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				var rr = ctx.Resolve(methodDeclaration) as MemberResolveResult;
-				if (rr == null || rr.IsError)
-					return;
-				var method = rr.Member as IMethod;
-				if (method == null)
-					return;
-				CheckParameters (method, 
-					method.DeclaringType.GetMethods(m =>
-						m.Name == method.Name && m.TypeParameters.Count == method.TypeParameters.Count).Cast<IParameterizedMember>().ToList(),
-					methodDeclaration.Parameters.ToList()
-				);
-
-			}
-
-			public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
-			{
-				var rr = ctx.Resolve(indexerDeclaration) as MemberResolveResult;
-				if (rr == null || rr.IsError)
-					return;
-				var method = rr.Member as IProperty;
-				if (method == null)
-					return;
-				CheckParameters (method, 
-					method.DeclaringType.GetProperties(m =>
-						m.IsIndexer &&
-						m != method.UnresolvedMember).Cast<IParameterizedMember>().ToList(),
-					indexerDeclaration.Parameters.ToList()
-				);
-			}
+    class GatherVisitor : GatherVisitorBase<MethodOverloadWithOptionalParameterIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// SKIP
-			}
-		}
-	}
+      void CheckParameters(IParameterizedMember member,  List<IParameterizedMember> overloads, List<ParameterDeclaration> parameterDeclarations)
+      {
+        for (int i = 0; i < member.Parameters.Count; i++) {
+          if (!member.Parameters[i].IsOptional)
+            continue;
+
+          foreach (var overload in overloads) {
+            if (overload.Parameters.Count != i)
+              continue;
+            bool equal = true;
+            for (int j = 0; j < i; j++)  {
+              if (overload.Parameters[j].Type != member.Parameters[j].Type) {
+                equal = false;
+                break;
+              }
+            }
+            if (equal) {
+              AddIssue(new CodeIssue(
+                parameterDeclarations[i],
+                member.SymbolKind == SymbolKind.Method ?
+                ctx.TranslateString("Method with optional parameter is hidden by overload") :
+                ctx.TranslateString("Indexer with optional parameter is hidden by overload")));
+            }
+          }
+        }
+      }
+
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        var rr = ctx.Resolve(methodDeclaration) as MemberResolveResult;
+        if (rr == null || rr.IsError)
+          return;
+        var method = rr.Member as IMethod;
+        if (method == null)
+          return;
+        CheckParameters (method, 
+          method.DeclaringType.GetMethods(m =>
+            m.Name == method.Name && m.TypeParameters.Count == method.TypeParameters.Count).Cast<IParameterizedMember>().ToList(),
+          methodDeclaration.Parameters.ToList()
+        );
+
+      }
+
+      public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
+      {
+        var rr = ctx.Resolve(indexerDeclaration) as MemberResolveResult;
+        if (rr == null || rr.IsError)
+          return;
+        var method = rr.Member as IProperty;
+        if (method == null)
+          return;
+        CheckParameters (method, 
+          method.DeclaringType.GetProperties(m =>
+            m.IsIndexer &&
+            m != method.UnresolvedMember).Cast<IParameterizedMember>().ToList(),
+          indexerDeclaration.Parameters.ToList()
+        );
+      }
+
+
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // SKIP
+      }
+    }
+  }
 }
 

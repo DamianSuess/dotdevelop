@@ -45,125 +45,125 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[ExportWorkspaceService (typeof (IPersistentStorageLocationService), ServiceLayer.Host), Shared]
-	class MonoDevelopPersistentStorageLocationService : IPersistentStorageLocationService
-	{
-		private readonly object _gate = new object ();
-		private WorkspaceId primaryWorkspace = WorkspaceId.Empty;
-		private SolutionId _currentSolutionId = null;
-		private string _currentWorkingFolderPath = null;
+  [ExportWorkspaceService (typeof (IPersistentStorageLocationService), ServiceLayer.Host), Shared]
+  class MonoDevelopPersistentStorageLocationService : IPersistentStorageLocationService
+  {
+    private readonly object _gate = new object ();
+    private WorkspaceId primaryWorkspace = WorkspaceId.Empty;
+    private SolutionId _currentSolutionId = null;
+    private string _currentWorkingFolderPath = null;
 
-		public event EventHandler<PersistentStorageLocationChangingEventArgs> StorageLocationChanging;
+    public event EventHandler<PersistentStorageLocationChangingEventArgs> StorageLocationChanging;
 
-		[ImportingConstructor]
-		[Obsolete (MefConstruction.ImportingConstructorMessage, error: true)]
-		public MonoDevelopPersistentStorageLocationService ()
-		{
-		}
+    [ImportingConstructor]
+    [Obsolete (MefConstruction.ImportingConstructorMessage, error: true)]
+    public MonoDevelopPersistentStorageLocationService ()
+    {
+    }
 
-		public IDisposable RegisterPrimaryWorkspace (WorkspaceId id)
-		{
-			if (primaryWorkspace.Equals (WorkspaceId.Empty)) {
-				primaryWorkspace = id;
-				return new WorkspaceRegistration (this);
-			}
-			return null;
-		}
+    public IDisposable RegisterPrimaryWorkspace (WorkspaceId id)
+    {
+      if (primaryWorkspace.Equals (WorkspaceId.Empty)) {
+        primaryWorkspace = id;
+        return new WorkspaceRegistration (this);
+      }
+      return null;
+    }
 
-		class WorkspaceRegistration : IDisposable
-		{
-			readonly MonoDevelopPersistentStorageLocationService service;
-			bool disposed;
+    class WorkspaceRegistration : IDisposable
+    {
+      readonly MonoDevelopPersistentStorageLocationService service;
+      bool disposed;
 
-			public WorkspaceRegistration (MonoDevelopPersistentStorageLocationService service) => this.service = service;
+      public WorkspaceRegistration (MonoDevelopPersistentStorageLocationService service) => this.service = service;
 
-			public void Dispose ()
-			{
-				if (!disposed) {
-					service.DisconnectCurrentStorage ();
-					disposed = true;
-				}
-			}
-		}
+      public void Dispose ()
+      {
+        if (!disposed) {
+          service.DisconnectCurrentStorage ();
+          disposed = true;
+        }
+      }
+    }
 
-		public bool IsSupported (Workspace workspace) => workspace is MonoDevelopWorkspace;
+    public bool IsSupported (Workspace workspace) => workspace is MonoDevelopWorkspace;
 
-		public string TryGetStorageLocation (SolutionId solutionId)
-		{
-			lock (_gate) {
-				if (solutionId == _currentSolutionId) {
-					return _currentWorkingFolderPath;
-				}
-			}
+    public string TryGetStorageLocation (SolutionId solutionId)
+    {
+      lock (_gate) {
+        if (solutionId == _currentSolutionId) {
+          return _currentWorkingFolderPath;
+        }
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		internal void SetupSolution (MonoDevelopWorkspace visualStudioWorkspace)
-		{
-			lock (_gate) {
-				// Don't trigger events for workspaces other than those we want to inspect.
-				if (!primaryWorkspace.Equals (visualStudioWorkspace.Id))
-					return;
+    internal void SetupSolution (MonoDevelopWorkspace visualStudioWorkspace)
+    {
+      lock (_gate) {
+        // Don't trigger events for workspaces other than those we want to inspect.
+        if (!primaryWorkspace.Equals (visualStudioWorkspace.Id))
+          return;
 
-				if (visualStudioWorkspace.CurrentSolution.Id == _currentSolutionId && _currentWorkingFolderPath != null) {
-					return;
-				}
+        if (visualStudioWorkspace.CurrentSolution.Id == _currentSolutionId && _currentWorkingFolderPath != null) {
+          return;
+        }
 
-				var solution = visualStudioWorkspace.MonoDevelopSolution;
-				solution.Modified += OnSolutionModified;
-				if (string.IsNullOrWhiteSpace (solution.BaseDirectory))
-					return;
+        var solution = visualStudioWorkspace.MonoDevelopSolution;
+        solution.Modified += OnSolutionModified;
+        if (string.IsNullOrWhiteSpace (solution.BaseDirectory))
+          return;
 
-				var workingFolderPath = solution.GetPreferencesDirectory ();
+        var workingFolderPath = solution.GetPreferencesDirectory ();
 
-				try {
-					if (!string.IsNullOrWhiteSpace (workingFolderPath)) {
-						OnWorkingFolderChanging_NoLock (
-							new PersistentStorageLocationChangingEventArgs (
-								visualStudioWorkspace.CurrentSolution.Id,
-								workingFolderPath,
-								mustUseNewStorageLocationImmediately: false));
-					}
-				} catch {
-					// don't crash just because solution having problem getting working folder information
-				}
-			}
-		}
+        try {
+          if (!string.IsNullOrWhiteSpace (workingFolderPath)) {
+            OnWorkingFolderChanging_NoLock (
+              new PersistentStorageLocationChangingEventArgs (
+                visualStudioWorkspace.CurrentSolution.Id,
+                workingFolderPath,
+                mustUseNewStorageLocationImmediately: false));
+          }
+        } catch {
+          // don't crash just because solution having problem getting working folder information
+        }
+      }
+    }
 
-		async void OnSolutionModified (object sender, MonoDevelop.Projects.WorkspaceItemEventArgs args)
-		{
-			var sol = (MonoDevelop.Projects.Solution)args.Item;
-			var workspace = await IdeServices.TypeSystemService.GetWorkspaceAsync (sol, CancellationToken.None);
-			if (workspace.Id.Equals (primaryWorkspace)) {
-				DisconnectCurrentStorage ();
-			}
-		}
+    async void OnSolutionModified (object sender, MonoDevelop.Projects.WorkspaceItemEventArgs args)
+    {
+      var sol = (MonoDevelop.Projects.Solution)args.Item;
+      var workspace = await IdeServices.TypeSystemService.GetWorkspaceAsync (sol, CancellationToken.None);
+      if (workspace.Id.Equals (primaryWorkspace)) {
+        DisconnectCurrentStorage ();
+      }
+    }
 
-		private void OnWorkingFolderChanging_NoLock (PersistentStorageLocationChangingEventArgs eventArgs)
-		{
-			StorageLocationChanging?.Invoke (this, eventArgs);
+    private void OnWorkingFolderChanging_NoLock (PersistentStorageLocationChangingEventArgs eventArgs)
+    {
+      StorageLocationChanging?.Invoke (this, eventArgs);
 
-			_currentSolutionId = eventArgs.SolutionId;
-			_currentWorkingFolderPath = eventArgs.NewStorageLocation;
-		}
+      _currentSolutionId = eventArgs.SolutionId;
+      _currentWorkingFolderPath = eventArgs.NewStorageLocation;
+    }
 
-		void DisconnectCurrentStorage ()
-		{
-			lock (_gate) {
-				var workspace = IdeServices.TypeSystemService.GetWorkspace (primaryWorkspace);
-				var solution = workspace.MonoDevelopSolution;
-				if (solution != null)
-					solution.Modified -= OnSolutionModified;
+    void DisconnectCurrentStorage ()
+    {
+      lock (_gate) {
+        var workspace = IdeServices.TypeSystemService.GetWorkspace (primaryWorkspace);
+        var solution = workspace.MonoDevelopSolution;
+        if (solution != null)
+          solution.Modified -= OnSolutionModified;
 
-				// We want to make sure everybody synchronously detaches
-				OnWorkingFolderChanging_NoLock (
-					new PersistentStorageLocationChangingEventArgs (
-						_currentSolutionId,
-						newStorageLocation: null,
-						mustUseNewStorageLocationImmediately: true));
-				primaryWorkspace = WorkspaceId.Empty;
-			}
-		}
-	}
+        // We want to make sure everybody synchronously detaches
+        OnWorkingFolderChanging_NoLock (
+          new PersistentStorageLocationChangingEventArgs (
+            _currentSolutionId,
+            newStorageLocation: null,
+            mustUseNewStorageLocationImmediately: true));
+        primaryWorkspace = WorkspaceId.Empty;
+      }
+    }
+  }
 }

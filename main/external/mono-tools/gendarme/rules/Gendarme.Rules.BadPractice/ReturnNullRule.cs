@@ -2,7 +2,7 @@
 // Abstract Gendarme.Rules.BadPractice.ReturnsNullRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008, 2010 Novell, Inc (http://www.novell.com)
 //
@@ -33,63 +33,63 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.BadPractice {
 
-	// Notes: 
-	// * We don't implement IMethodRule on purpose since a rule that inherit
-	//   from us can be an ITypeRule (checking for a specific method in the type)
+  // Notes: 
+  // * We don't implement IMethodRule on purpose since a rule that inherit
+  //   from us can be an ITypeRule (checking for a specific method in the type)
 
-	[EngineDependency (typeof (OpCodeEngine))]
-	abstract public class ReturnNullRule : Rule {
+  [EngineDependency (typeof (OpCodeEngine))]
+  abstract public class ReturnNullRule : Rule {
 
-		void CheckReturn (Instruction ins, MethodDefinition method)
-		{
-			// trace back what is being returned
-			Instruction previous = ins.TraceBack (method);
-			while (previous != null) {
-				// most of the time we'll find the null value on the first trace back call
-				if (previous.OpCode.Code == Code.Ldnull) {
-					Report (method, ins);
-					break;
-				}
+    void CheckReturn (Instruction ins, MethodDefinition method)
+    {
+      // trace back what is being returned
+      Instruction previous = ins.TraceBack (method);
+      while (previous != null) {
+        // most of the time we'll find the null value on the first trace back call
+        if (previous.OpCode.Code == Code.Ldnull) {
+          Report (method, ins);
+          break;
+        }
 
-				// but CSC non-optimized code generation results in strange IL that needs a few 
-				// more calls. e.g. "return null" == "nop | ldnull | stloc.0 | br.s | ldloc.0 | ret"
-				if ((previous.OpCode.FlowControl == FlowControl.Branch) || (previous.IsLoadLocal ()
-					|| previous.IsStoreLocal ())) {
-					previous = previous.TraceBack (method);
-				} else
-					break;
-			}
-		}
+        // but CSC non-optimized code generation results in strange IL that needs a few 
+        // more calls. e.g. "return null" == "nop | ldnull | stloc.0 | br.s | ldloc.0 | ret"
+        if ((previous.OpCode.FlowControl == FlowControl.Branch) || (previous.IsLoadLocal ()
+          || previous.IsStoreLocal ())) {
+          previous = previous.TraceBack (method);
+        } else
+          break;
+      }
+    }
 
-		void CheckLdnull (Instruction ins, MethodDefinition method)
-		{
-			Instruction branch = (ins.Next.Operand as Instruction);
-			if (branch.Is (Code.Ret))
-				Report (method, ins);
-		}
+    void CheckLdnull (Instruction ins, MethodDefinition method)
+    {
+      Instruction branch = (ins.Next.Operand as Instruction);
+      if (branch.Is (Code.Ret))
+        Report (method, ins);
+    }
 
-		public virtual RuleResult CheckMethod (MethodDefinition method)
-		{
-			// is there any Ldnull instructions in this method
-			if (!OpCodeEngine.GetBitmask (method).Get (Code.Ldnull))
-				return RuleResult.DoesNotApply;
+    public virtual RuleResult CheckMethod (MethodDefinition method)
+    {
+      // is there any Ldnull instructions in this method
+      if (!OpCodeEngine.GetBitmask (method).Get (Code.Ldnull))
+        return RuleResult.DoesNotApply;
 
-			foreach (Instruction ins in method.Body.Instructions) {
-				switch (ins.OpCode.Code) {
-				case Code.Ret:
-					// look if a null is returned
-					CheckReturn (ins, method);
-					break;
-				case Code.Ldnull:
-					// look for branching, e.g. immediate if
-					CheckLdnull (ins, method);
-					break;
-				}
-			}
+      foreach (Instruction ins in method.Body.Instructions) {
+        switch (ins.OpCode.Code) {
+        case Code.Ret:
+          // look if a null is returned
+          CheckReturn (ins, method);
+          break;
+        case Code.Ldnull:
+          // look for branching, e.g. immediate if
+          CheckLdnull (ins, method);
+          break;
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
+      return Runner.CurrentRuleResult;
+    }
 
-		protected abstract void Report (MethodDefinition method, Instruction ins);
-	}
+    protected abstract void Report (MethodDefinition method, Instruction ins);
+  }
 }

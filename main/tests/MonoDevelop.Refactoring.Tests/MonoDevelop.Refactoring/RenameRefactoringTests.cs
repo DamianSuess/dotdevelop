@@ -41,67 +41,67 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Refactoring.Tests
 {
-	[TestFixture]
-	class RenameRefactoringTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  class RenameRefactoringTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		async Task CheckRename (string input)
-		{
-			var sb = StringBuilderCache.Allocate ();
-			try {
-				bool inLink = false;
-				int linkStart = 0;
-				var expectedLinks = new List<TextSegment> ();
-				foreach (var ch in input) {
-					if (ch == '$') {
-						if (inLink) {
-							expectedLinks.Add (new TextSegment (linkStart, sb.Length - linkStart));
-						} else {
-							linkStart = sb.Length;
-						}
-						inLink = !inLink;
-						continue;
-					}
-					sb.Append (ch);
-				}
+    async Task CheckRename (string input)
+    {
+      var sb = StringBuilderCache.Allocate ();
+      try {
+        bool inLink = false;
+        int linkStart = 0;
+        var expectedLinks = new List<TextSegment> ();
+        foreach (var ch in input) {
+          if (ch == '$') {
+            if (inLink) {
+              expectedLinks.Add (new TextSegment (linkStart, sb.Length - linkStart));
+            } else {
+              linkStart = sb.Length;
+            }
+            inLink = !inLink;
+            continue;
+          }
+          sb.Append (ch);
+        }
 
-				using (var testCase = await SetupTestCase (sb.ToString())) {
-					var model = await testCase.Document.DocumentContext.AnalysisDocument.GetSemanticModelAsync ();
-					ISymbol symbol = null;
-					var root = await model.SyntaxTree.GetRootAsync ();
-					foreach (var l in expectedLinks) {
-						var node = root.FindToken (l.Offset).Parent;
-						if (node == null)
-							continue;
-						var symbolInfo = model.GetSymbolInfo (node);
-						if (symbolInfo.Symbol == null)
-							continue;
-						symbol = symbolInfo.Symbol;
-						break;
-					}
-					Assert.NotNull (symbol, "No symbol found.");
+        using (var testCase = await SetupTestCase (sb.ToString())) {
+          var model = await testCase.Document.DocumentContext.AnalysisDocument.GetSemanticModelAsync ();
+          ISymbol symbol = null;
+          var root = await model.SyntaxTree.GetRootAsync ();
+          foreach (var l in expectedLinks) {
+            var node = root.FindToken (l.Offset).Parent;
+            if (node == null)
+              continue;
+            var symbolInfo = model.GetSymbolInfo (node);
+            if (symbolInfo.Symbol == null)
+              continue;
+            symbol = symbolInfo.Symbol;
+            break;
+          }
+          Assert.NotNull (symbol, "No symbol found.");
 
-					var links = await RenameRefactoring.GetTextLinksAsync (testCase.Document, 0, symbol);
-					Assert.AreEqual (expectedLinks.Count, links [0].Links.Count);
-					foreach (var l in links [0].Links) {
-						var expected = expectedLinks.FirstOrDefault (el => l.Offset == el.Offset);
-						Assert.NotNull (expected, "No expected link found at : " + l.Offset);
-						Assert.AreEqual (expected.Length, l.Length);
-					}
-				}
-			} finally {
-				StringBuilderCache.Free (sb);
-			}
-		}
+          var links = await RenameRefactoring.GetTextLinksAsync (testCase.Document, 0, symbol);
+          Assert.AreEqual (expectedLinks.Count, links [0].Links.Count);
+          foreach (var l in links [0].Links) {
+            var expected = expectedLinks.FirstOrDefault (el => l.Offset == el.Offset);
+            Assert.NotNull (expected, "No expected link found at : " + l.Offset);
+            Assert.AreEqual (expected.Length, l.Length);
+          }
+        }
+      } finally {
+        StringBuilderCache.Free (sb);
+      }
+    }
 
-		/// <summary>
-		/// Bug 641295: Renaming method should not trigger removal of generic type arguments
-		/// </summary>
-		[Test]
-		public async Task TestVSTS641295 ()
-		{
-			await CheckRename (@"using System;
+    /// <summary>
+    /// Bug 641295: Renaming method should not trigger removal of generic type arguments
+    /// </summary>
+    [Test]
+    public async Task TestVSTS641295 ()
+    {
+      await CheckRename (@"using System;
 
 namespace RenameGenericMethodParameterInference
 {
@@ -118,16 +118,16 @@ namespace RenameGenericMethodParameterInference
 		}
 	}
 }");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 40464 - Rename refactoring a method parameter causes subsequent document elements to be removed.
-		/// </summary>
-		[Test]
-		public async Task TestBugzilla40464 ()
-		{
-			await CheckRename (@"using System;
+    /// <summary>
+    /// Bug 40464 - Rename refactoring a method parameter causes subsequent document elements to be removed.
+    /// </summary>
+    [Test]
+    public async Task TestBugzilla40464 ()
+    {
+      await CheckRename (@"using System;
 
 namespace RenameGenericMethodParameterInference
 {
@@ -148,6 +148,6 @@ namespace RenameGenericMethodParameterInference
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

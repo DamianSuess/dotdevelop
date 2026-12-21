@@ -28,11 +28,11 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	class MsNetExecutionHandler: NativePlatformExecutionHandler
-	{
-		public override bool CanExecute (ExecutionCommand command)
-		{
-			return command is DotNetExecutionCommand;
-		}
-	}
+  class MsNetExecutionHandler: NativePlatformExecutionHandler
+  {
+    public override bool CanExecute (ExecutionCommand command)
+    {
+      return command is DotNetExecutionCommand;
+    }
+  }
 }

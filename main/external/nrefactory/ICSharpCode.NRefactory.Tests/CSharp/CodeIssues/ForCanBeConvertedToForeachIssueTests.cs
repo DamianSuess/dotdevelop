@@ -29,13 +29,13 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ForCanBeConvertedToForeachIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestArrayCase ()
-		{
-			Test<ForCanBeConvertedToForeachIssue>(@"
+  [TestFixture]
+  public class ForCanBeConvertedToForeachIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestArrayCase ()
+    {
+      Test<ForCanBeConvertedToForeachIssue>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -55,12 +55,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestIListCase ()
-		{
-			Test<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestIListCase ()
+    {
+      Test<ForCanBeConvertedToForeachIssue>(@"
 using System.Collections.Generic;
 
 class Test
@@ -84,12 +84,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalid ()
-		{
-			TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestInvalid ()
+    {
+      TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -101,12 +101,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase2 ()
-		{
-			TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestInvalidCase2 ()
+    {
+      TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -118,12 +118,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase3 ()
-		{
-			TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestInvalidCase3 ()
+    {
+      TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -135,13 +135,13 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestComplexExpression ()
-		{
-			Test<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestComplexExpression ()
+    {
+      Test<ForCanBeConvertedToForeachIssue>(@"
 using System.Collections.Generic;
 
 class Test
@@ -169,13 +169,13 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestOptimizedFor ()
-		{
-			Test<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestOptimizedFor ()
+    {
+      Test<ForCanBeConvertedToForeachIssue>(@"
 using System.Collections.Generic;
 
 class Test
@@ -203,14 +203,14 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ForCanBeConvertedToForeachIssue>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -222,7 +222,7 @@ class Test
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -24,82 +24,82 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.ConsistencyCheck
 {
-	public class TypeSystemTests
-	{
-		public static void IDStringConsistencyCheck(Solution solution)
-		{
-			foreach (var project in solution.Projects) {
-				var compilation = project.Compilation;
-				HashSet<string> idStrings = new HashSet<string>();
-				var context = compilation.TypeResolveContext;
-				foreach (var typeDef in compilation.MainAssembly.GetAllTypeDefinitions()) {
-					Check(typeDef, context, idStrings);
-					foreach (var member in typeDef.Members) {
-						Check(member, context, idStrings);
-					}
-				}
-			}
-		}
-		
-		static void Check(IEntity entity, ITypeResolveContext context, HashSet<string> idStrings)
-		{
-			string id = IdStringProvider.GetIdString(entity);
-			if (!idStrings.Add(id))
-				throw new InvalidOperationException("Duplicate ID string " + id);
-			IEntity resolvedEntity = IdStringProvider.FindEntity(id, context);
-			if (resolvedEntity != entity)
-				throw new InvalidOperationException(id);
-		}
-		
-		public static void ResolvedUnresolvedMembers(Solution solution)
-		{
-			foreach (var project in solution.Projects) {
-				var compilation = project.Compilation;
-				var assemblyContext = new SimpleTypeResolveContext(compilation.MainAssembly);
-				foreach (var typeDef in compilation.MainAssembly.GetAllTypeDefinitions()) {
-					foreach (var part in typeDef.Parts) {
-						if (!typeDef.Equals(part.Resolve(assemblyContext)))
-							throw new InvalidOperationException();
-					}
-					foreach (var member in IncludeAccessors(typeDef.Members)) {
-						var resolvedMember = member.UnresolvedMember.Resolve(assemblyContext);
-						if (!member.Equals(resolvedMember))
-							throw new InvalidOperationException();
-					}
-					// ToMemberReference() requires an appropriate generic context if the member
-					// contains open generics; otherwise the main context of the compilation is sufficient.
-					ITypeResolveContext context;
-					if (typeDef.TypeParameterCount > 0)
-						context = new SimpleTypeResolveContext(typeDef);
-					else
-						context = compilation.TypeResolveContext;
-					// Include (potentially specialized) inherited members when testing ToMemberReference()
-					foreach (var member in IncludeAccessors(typeDef.GetMembers())) {
-						var resolvedMember = member.ToReference().Resolve(context);
-						if (!member.Equals(resolvedMember))
-							throw new InvalidOperationException();
-					}
-				}
-			}
-		}
-		
-		static IEnumerable<IMember> IncludeAccessors(IEnumerable<IMember> members)
-		{
-			foreach (var member in members) {
-				yield return member;
-				IProperty p = member as IProperty;
-				if (p != null && p.CanGet)
-					yield return p.Getter;
-				if (p != null && p.CanSet)
-					yield return p.Setter;
-				IEvent e = member as IEvent;
-				if (e != null && e.CanAdd)
-					yield return e.AddAccessor;
-				if (e != null && e.CanRemove)
-					yield return e.RemoveAccessor;
-				if (e != null && e.CanInvoke)
-					yield return e.InvokeAccessor;
-			}
-		}
-	}
+  public class TypeSystemTests
+  {
+    public static void IDStringConsistencyCheck(Solution solution)
+    {
+      foreach (var project in solution.Projects) {
+        var compilation = project.Compilation;
+        HashSet<string> idStrings = new HashSet<string>();
+        var context = compilation.TypeResolveContext;
+        foreach (var typeDef in compilation.MainAssembly.GetAllTypeDefinitions()) {
+          Check(typeDef, context, idStrings);
+          foreach (var member in typeDef.Members) {
+            Check(member, context, idStrings);
+          }
+        }
+      }
+    }
+    
+    static void Check(IEntity entity, ITypeResolveContext context, HashSet<string> idStrings)
+    {
+      string id = IdStringProvider.GetIdString(entity);
+      if (!idStrings.Add(id))
+        throw new InvalidOperationException("Duplicate ID string " + id);
+      IEntity resolvedEntity = IdStringProvider.FindEntity(id, context);
+      if (resolvedEntity != entity)
+        throw new InvalidOperationException(id);
+    }
+    
+    public static void ResolvedUnresolvedMembers(Solution solution)
+    {
+      foreach (var project in solution.Projects) {
+        var compilation = project.Compilation;
+        var assemblyContext = new SimpleTypeResolveContext(compilation.MainAssembly);
+        foreach (var typeDef in compilation.MainAssembly.GetAllTypeDefinitions()) {
+          foreach (var part in typeDef.Parts) {
+            if (!typeDef.Equals(part.Resolve(assemblyContext)))
+              throw new InvalidOperationException();
+          }
+          foreach (var member in IncludeAccessors(typeDef.Members)) {
+            var resolvedMember = member.UnresolvedMember.Resolve(assemblyContext);
+            if (!member.Equals(resolvedMember))
+              throw new InvalidOperationException();
+          }
+          // ToMemberReference() requires an appropriate generic context if the member
+          // contains open generics; otherwise the main context of the compilation is sufficient.
+          ITypeResolveContext context;
+          if (typeDef.TypeParameterCount > 0)
+            context = new SimpleTypeResolveContext(typeDef);
+          else
+            context = compilation.TypeResolveContext;
+          // Include (potentially specialized) inherited members when testing ToMemberReference()
+          foreach (var member in IncludeAccessors(typeDef.GetMembers())) {
+            var resolvedMember = member.ToReference().Resolve(context);
+            if (!member.Equals(resolvedMember))
+              throw new InvalidOperationException();
+          }
+        }
+      }
+    }
+    
+    static IEnumerable<IMember> IncludeAccessors(IEnumerable<IMember> members)
+    {
+      foreach (var member in members) {
+        yield return member;
+        IProperty p = member as IProperty;
+        if (p != null && p.CanGet)
+          yield return p.Getter;
+        if (p != null && p.CanSet)
+          yield return p.Setter;
+        IEvent e = member as IEvent;
+        if (e != null && e.CanAdd)
+          yield return e.AddAccessor;
+        if (e != null && e.CanRemove)
+          yield return e.RemoveAccessor;
+        if (e != null && e.CanInvoke)
+          yield return e.InvokeAccessor;
+      }
+    }
+  }
 }

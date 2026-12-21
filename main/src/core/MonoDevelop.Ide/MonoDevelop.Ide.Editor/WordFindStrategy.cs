@@ -27,11 +27,11 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public enum WordFindStrategy
-	{
-		MonoDevelop,
-		Emacs,
-		SharpDevelop
-	}
+  public enum WordFindStrategy
+  {
+    MonoDevelop,
+    Emacs,
+    SharpDevelop
+  }
 }
 

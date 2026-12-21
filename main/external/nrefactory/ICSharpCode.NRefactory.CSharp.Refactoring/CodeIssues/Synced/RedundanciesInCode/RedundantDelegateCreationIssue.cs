@@ -31,46 +31,46 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription (
-		"Explicit delegate creation expression is redundant",
-		Description = "Explicit delegate creation expression is redundant",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RedundantDelegateCreation")]
-	public class RedundantDelegateCreationIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription (
+    "Explicit delegate creation expression is redundant",
+    Description = "Explicit delegate creation expression is redundant",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RedundantDelegateCreation")]
+  public class RedundantDelegateCreationIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantDelegateCreationIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantDelegateCreationIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
-			{
-				base.VisitAssignmentExpression(assignmentExpression);
-				if (assignmentExpression.Operator != AssignmentOperatorType.Add && assignmentExpression.Operator != AssignmentOperatorType.Subtract)
-					return;
-				var oce = assignmentExpression.Right as ObjectCreateExpression;
-				if (oce == null || oce.Arguments.Count != 1)
-					return;
-				var left = ctx.Resolve(assignmentExpression.Left) as MemberResolveResult;
-				if (left == null || left.Member.SymbolKind != SymbolKind.Event)
-					return;
-				var right = ctx.Resolve(assignmentExpression.Right);
-				if (right.IsError || !Equals(left.Type, right.Type))
-					return;
-				AddIssue(new CodeIssue(oce.StartLocation, oce.Type.EndLocation,
-					ctx.TranslateString("Redundant explicit delegate declaration"),
-					ctx.TranslateString("Remove redundant 'new'"),
-					s => s.Replace(assignmentExpression.Right, oce.Arguments.First())
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+      public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
+      {
+        base.VisitAssignmentExpression(assignmentExpression);
+        if (assignmentExpression.Operator != AssignmentOperatorType.Add && assignmentExpression.Operator != AssignmentOperatorType.Subtract)
+          return;
+        var oce = assignmentExpression.Right as ObjectCreateExpression;
+        if (oce == null || oce.Arguments.Count != 1)
+          return;
+        var left = ctx.Resolve(assignmentExpression.Left) as MemberResolveResult;
+        if (left == null || left.Member.SymbolKind != SymbolKind.Event)
+          return;
+        var right = ctx.Resolve(assignmentExpression.Right);
+        if (right.IsError || !Equals(left.Type, right.Type))
+          return;
+        AddIssue(new CodeIssue(oce.StartLocation, oce.Type.EndLocation,
+          ctx.TranslateString("Redundant explicit delegate declaration"),
+          ctx.TranslateString("Remove redundant 'new'"),
+          s => s.Replace(assignmentExpression.Right, oce.Arguments.First())
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }
 

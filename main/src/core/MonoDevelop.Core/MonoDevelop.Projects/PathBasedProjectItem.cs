@@ -29,34 +29,34 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	/// <summary>
-	/// A base class for project items that represent a file or a folder
-	/// </summary>
-	public abstract class PathBasedProjectItem: ProjectItem
-	{
-		public FilePath Path { get; protected set; }
+  /// <summary>
+  /// A base class for project items that represent a file or a folder
+  /// </summary>
+  public abstract class PathBasedProjectItem: ProjectItem
+  {
+    public FilePath Path { get; protected set; }
 
-		public override string Include {
-			get {
-				return MSBuildProjectService.ToMSBuildPath (Project != null ? Project.ItemDirectory : null, Path);
-			}
-			protected set {
-				Path = MSBuildProjectService.FromMSBuildPath (Project != null ? Project.ItemDirectory : null, value);
-			}
-		}
+    public override string Include {
+      get {
+        return MSBuildProjectService.ToMSBuildPath (Project != null ? Project.ItemDirectory : null, Path);
+      }
+      protected set {
+        Path = MSBuildProjectService.FromMSBuildPath (Project != null ? Project.ItemDirectory : null, value);
+      }
+    }
 
-		internal protected override void Read (Project project, IMSBuildItemEvaluated buildItem)
-		{
-			base.Read (project, buildItem);
-			Path = MSBuildProjectService.FromMSBuildPath (project.ItemDirectory, buildItem.Include);
-		}
+    internal protected override void Read (Project project, IMSBuildItemEvaluated buildItem)
+    {
+      base.Read (project, buildItem);
+      Path = MSBuildProjectService.FromMSBuildPath (project.ItemDirectory, buildItem.Include);
+    }
 
-		internal protected override void Write (Project project, MSBuildItem buildItem)
-		{
-			if (string.IsNullOrEmpty (Include))
-				Include = MSBuildProjectService.ToMSBuildPath (project.ItemDirectory, Path);
-			base.Write (project, buildItem);
-		}
-	}
+    internal protected override void Write (Project project, MSBuildItem buildItem)
+    {
+      if (string.IsNullOrEmpty (Include))
+        Include = MSBuildProjectService.ToMSBuildPath (project.ItemDirectory, Path);
+      base.Write (project, buildItem);
+    }
+  }
 }
 

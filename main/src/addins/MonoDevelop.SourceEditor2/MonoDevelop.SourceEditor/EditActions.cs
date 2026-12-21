@@ -30,60 +30,60 @@ using System.Threading;
 
 namespace MonoDevelop.SourceEditor
 {
-	class TabAction
-	{
-		ExtensibleTextEditor editor;
-		
-		public TabAction (ExtensibleTextEditor editor)
-		{
-			this.editor = editor;
-		}
-		
-		public void Action (TextEditorData data)
-		{
-			if (!editor.DoInsertTemplate ())
-				MiscActions.InsertTab (data);
-		}
-	}
-	
-	static class EditActions
-	{
-		
-		public static void AdvancedBackspace (TextEditorData data)
-		{
-			RemoveCharBeforCaret (data);
-			//DeleteActions.Backspace (data, RemoveCharBeforCaret);
-		}
-		
-		static int GetNextNonWsCharOffset (TextEditorData data, int offset)
-		{
-			int result = offset;
-			if (result >= data.Document.Length)
-				return -1;
-			while (Char.IsWhiteSpace (data.Document.GetCharAt (result))) {
-				result++;
-				if (result >= data.Document.Length)
-					return -1;
-			}
-			return result;
-		}
-		
-		static async void RemoveCharBeforCaret (TextEditorData data)
-		{
-			if (!data.IsSomethingSelected && MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.AutoInsertMatchingBracket) {
-				if (data.Caret.Offset > 0) {
-					char ch = data.Document.GetCharAt (data.Caret.Offset - 1);
-					DeleteActions.Backspace (data);
-					if (data.Caret.Offset > 0) {
-						var stack = await data.Document.SyntaxMode.GetScopeStackAsync (data.Caret.Offset - 1, CancellationToken.None);
-						if (stack.Any (s => s.Contains ("string") || s.Contains ("comment"))) {
-							return;
-						}
-					}
-					return;
-				}
-			}
-			DeleteActions.Backspace (data);
-		}
-	}
+  class TabAction
+  {
+    ExtensibleTextEditor editor;
+    
+    public TabAction (ExtensibleTextEditor editor)
+    {
+      this.editor = editor;
+    }
+    
+    public void Action (TextEditorData data)
+    {
+      if (!editor.DoInsertTemplate ())
+        MiscActions.InsertTab (data);
+    }
+  }
+  
+  static class EditActions
+  {
+    
+    public static void AdvancedBackspace (TextEditorData data)
+    {
+      RemoveCharBeforCaret (data);
+      //DeleteActions.Backspace (data, RemoveCharBeforCaret);
+    }
+    
+    static int GetNextNonWsCharOffset (TextEditorData data, int offset)
+    {
+      int result = offset;
+      if (result >= data.Document.Length)
+        return -1;
+      while (Char.IsWhiteSpace (data.Document.GetCharAt (result))) {
+        result++;
+        if (result >= data.Document.Length)
+          return -1;
+      }
+      return result;
+    }
+    
+    static async void RemoveCharBeforCaret (TextEditorData data)
+    {
+      if (!data.IsSomethingSelected && MonoDevelop.Ide.Editor.DefaultSourceEditorOptions.Instance.AutoInsertMatchingBracket) {
+        if (data.Caret.Offset > 0) {
+          char ch = data.Document.GetCharAt (data.Caret.Offset - 1);
+          DeleteActions.Backspace (data);
+          if (data.Caret.Offset > 0) {
+            var stack = await data.Document.SyntaxMode.GetScopeStackAsync (data.Caret.Offset - 1, CancellationToken.None);
+            if (stack.Any (s => s.Contains ("string") || s.Contains ("comment"))) {
+              return;
+            }
+          }
+          return;
+        }
+      }
+      DeleteActions.Backspace (data);
+    }
+  }
 }

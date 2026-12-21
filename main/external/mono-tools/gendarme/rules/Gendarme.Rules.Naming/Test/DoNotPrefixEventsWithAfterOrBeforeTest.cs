@@ -2,7 +2,7 @@
 // Unit tests for DoNotPrefixEventsWithAfterOrBeforeTest
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -40,85 +40,85 @@ namespace Test.Rules.Naming {
 
 #pragma warning disable 67, 169
 
-	[TestFixture]
-	public class DoNotPrefixEventsWithAfterOrBeforeTest : TypeRuleTestFixture<DoNotPrefixEventsWithAfterOrBeforeRule> {
+  [TestFixture]
+  public class DoNotPrefixEventsWithAfterOrBeforeTest : TypeRuleTestFixture<DoNotPrefixEventsWithAfterOrBeforeRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+    }
 
-		public class ClassicBad {
-			public event EventHandler Before;
-			public event EventHandler After;
-		}
+    public class ClassicBad {
+      public event EventHandler Before;
+      public event EventHandler After;
+    }
 
-		public class CustomBad {
-			public event AssemblyLoadEventHandler BeforeLoad;
-			public event UnhandledExceptionEventHandler AfterException;
-		}
+    public class CustomBad {
+      public event AssemblyLoadEventHandler BeforeLoad;
+      public event UnhandledExceptionEventHandler AfterException;
+    }
 
-		public class GenericsBad {
-			public event EventHandler<RunnerEventArgs> BeforeGenerics;
-			public event EventHandler<RunnerEventArgs> AfterGenerics;
-		}
+    public class GenericsBad {
+      public event EventHandler<RunnerEventArgs> BeforeGenerics;
+      public event EventHandler<RunnerEventArgs> AfterGenerics;
+    }
 
-		public struct StructBad {
-			public event EventHandler Before;
-		}
+    public struct StructBad {
+      public event EventHandler Before;
+    }
 
-		public interface IBad {
-			event EventHandler After;
-		}
+    public interface IBad {
+      event EventHandler After;
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<ClassicBad> (2);
-			AssertRuleFailure<CustomBad> (2);
-			AssertRuleFailure<GenericsBad> (2);
-			AssertRuleFailure<StructBad> (1);
-			AssertRuleFailure<IBad> (1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<ClassicBad> (2);
+      AssertRuleFailure<CustomBad> (2);
+      AssertRuleFailure<GenericsBad> (2);
+      AssertRuleFailure<StructBad> (1);
+      AssertRuleFailure<IBad> (1);
+    }
 
-		public class ClassicOk {
-			// stetching a bit ;-)
-			public event EventHandler JustBefore;
-			public event EventHandler JustAfter;
-		}
+    public class ClassicOk {
+      // stetching a bit ;-)
+      public event EventHandler JustBefore;
+      public event EventHandler JustAfter;
+    }
 
-		public class CustomOk {
-			public event ResolveEventHandler Resolving;
-			public event ModuleResolveEventHandler Resolved;
-		}
+    public class CustomOk {
+      public event ResolveEventHandler Resolving;
+      public event ModuleResolveEventHandler Resolved;
+    }
 
-		public class GenericOk {
-			public event EventHandler<RunnerEventArgs> Genericing;
-			public event EventHandler<RunnerEventArgs> Genericed;
-		}
+    public class GenericOk {
+      public event EventHandler<RunnerEventArgs> Genericing;
+      public event EventHandler<RunnerEventArgs> Genericed;
+    }
 
-		public struct StructOk {
-			public event EventHandler Beforing;
-		}
+    public struct StructOk {
+      public event EventHandler Beforing;
+    }
 
-		[Test]
-		public void Ok ()
-		{
-			AssertRuleSuccess<ClassicOk> ();
-			AssertRuleSuccess<CustomOk> ();
-			AssertRuleSuccess<GenericOk> ();
-			AssertRuleSuccess<StructOk> ();
-		}
+    [Test]
+    public void Ok ()
+    {
+      AssertRuleSuccess<ClassicOk> ();
+      AssertRuleSuccess<CustomOk> ();
+      AssertRuleSuccess<GenericOk> ();
+      AssertRuleSuccess<StructOk> ();
+    }
 
-		[Test]
-		public void None ()
-		{
-			// no events
-			AssertRuleSuccess (SimpleTypes.Class);
-			AssertRuleSuccess (SimpleTypes.Interface);
-			AssertRuleSuccess (SimpleTypes.Structure);
-		}
-	}
+    [Test]
+    public void None ()
+    {
+      // no events
+      AssertRuleSuccess (SimpleTypes.Class);
+      AssertRuleSuccess (SimpleTypes.Interface);
+      AssertRuleSuccess (SimpleTypes.Structure);
+    }
+  }
 }

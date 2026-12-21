@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ImplementNotImplementedPropertyTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestGetter ()
-		{
-			Test<ImplementNotImplementedProperty> (@"class TestClass
+  [TestFixture]
+  public class ImplementNotImplementedPropertyTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestGetter ()
+    {
+      Test<ImplementNotImplementedProperty> (@"class TestClass
 {
 	string $Test { get { throw new System.NotImplementedException (); } }
 }", @"class TestClass
@@ -46,12 +46,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestGetterAndSetter ()
-		{
-			Test<ImplementNotImplementedProperty> (@"class TestClass
+    [Test]
+    public void TestGetterAndSetter ()
+    {
+      Test<ImplementNotImplementedProperty> (@"class TestClass
 {
 	string $Test {
 		get {
@@ -73,13 +73,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestWrongLocation()
-		{
-			TestWrongContext<ImplementNotImplementedProperty> (@"class TestClass
+    [Test]
+    public void TestWrongLocation()
+    {
+      TestWrongContext<ImplementNotImplementedProperty> (@"class TestClass
 {
 	public $string Test {
 		get {
@@ -91,7 +91,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<ImplementNotImplementedProperty> (@"class TestClass
+      TestWrongContext<ImplementNotImplementedProperty> (@"class TestClass
 {
 	public string $FooBar.Test {
 		get {
@@ -103,7 +103,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<ImplementNotImplementedProperty> (@"class TestClass
+      TestWrongContext<ImplementNotImplementedProperty> (@"class TestClass
 {
 	public string Test ${
 		get {
@@ -114,9 +114,9 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

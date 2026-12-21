@@ -28,76 +28,76 @@ using System.Collections.Generic;
 
 namespace System
 {
-	public static partial class CoreExtensions
-	{
-		public static Func<R> Memoize<R> (this Func<R> f)
-		{
-			R value = default;
-			bool hasValue = false;
+  public static partial class CoreExtensions
+  {
+    public static Func<R> Memoize<R> (this Func<R> f)
+    {
+      R value = default;
+      bool hasValue = false;
 
-			return () => {
-				if (!hasValue) {
-					hasValue = true;
-					value = f ();
-				}
-				return value;
-			};
-		}
+      return () => {
+        if (!hasValue) {
+          hasValue = true;
+          value = f ();
+        }
+        return value;
+      };
+    }
 
-		public static Func<T1, R> Memoize<T1, R> (this Func<T1, R> f)
-		{
-			var map = new Dictionary<T1, R> ();
-			return a => {
-				if (!map.TryGetValue (a, out R value)) {
-					map [a] = value = f (a);
-				}
-				return value;
-			};
-		}
+    public static Func<T1, R> Memoize<T1, R> (this Func<T1, R> f)
+    {
+      var map = new Dictionary<T1, R> ();
+      return a => {
+        if (!map.TryGetValue (a, out R value)) {
+          map [a] = value = f (a);
+        }
+        return value;
+      };
+    }
 
-		public static Func<T1, R> MemoizeWithLock<T1, R> (this Func<T1, R> f)
-		{
-			var map = new Dictionary<T1, R> ();
-			return a => {
-				lock (map) {
-					if (!map.TryGetValue (a, out R value)) {
-						map[a] = value = f (a);
-					}
-					return value;
-				}
-			};
-		}
+    public static Func<T1, R> MemoizeWithLock<T1, R> (this Func<T1, R> f)
+    {
+      var map = new Dictionary<T1, R> ();
+      return a => {
+        lock (map) {
+          if (!map.TryGetValue (a, out R value)) {
+            map[a] = value = f (a);
+          }
+          return value;
+        }
+      };
+    }
 
-		public static Func<T1, T2, R> Memoize<T1, T2, R> (this Func<T1, T2, R> f)
-		{
-			var map = new Dictionary<(T1, T2), R> ();
-			return (a, b) => {
-				var key = (a, b);
-				if (!map.TryGetValue (key, out R value)) {
-					map [key] = value = f (a, b);
-				}
-				return value;
-			};
-		}
+    public static Func<T1, T2, R> Memoize<T1, T2, R> (this Func<T1, T2, R> f)
+    {
+      var map = new Dictionary<(T1, T2), R> ();
+      return (a, b) => {
+        var key = (a, b);
+        if (!map.TryGetValue (key, out R value)) {
+          map [key] = value = f (a, b);
+        }
+        return value;
+      };
+    }
 
-		public static Func<T1, T2, R> MemoizeWithLock<T1, T2, R> (this Func<T1, T2, R> f)
-		{
-			var map = new Dictionary<(T1, T2), R> ();
-			return (a, b) => {
-				var key = (a, b);
-				lock (map) {
-					if (!map.TryGetValue (key, out R value)) {
-						map [key] = value = f (a, b);
-					}
-					return value;
-				}
-			};
-		}
+    public static Func<T1, T2, R> MemoizeWithLock<T1, T2, R> (this Func<T1, T2, R> f)
+    {
+      var map = new Dictionary<(T1, T2), R> ();
+      return (a, b) => {
+        var key = (a, b);
+        lock (map) {
+          if (!map.TryGetValue (key, out R value)) {
+            map [key] = value = f (a, b);
+          }
+          return value;
+        }
+      };
+    }
 
-		static class MemoizeUtil<Value>
-		{
-			public static Dictionary<Key, Value> Create<Key> (Key justForFancyTypeInference)
-				=> new Dictionary<Key, Value> ();
-		}
-	}
+    static class MemoizeUtil<Value>
+    {
+      public static Dictionary<Key, Value> Create<Key> (Key justForFancyTypeInference)
+        => new Dictionary<Key, Value> ();
+    }
+  }
 }

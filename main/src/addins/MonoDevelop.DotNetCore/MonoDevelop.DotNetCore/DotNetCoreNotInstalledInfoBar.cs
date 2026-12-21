@@ -30,23 +30,23 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreNotInstalledInfoBar
-	{
-		string downloadUrl;
+  class DotNetCoreNotInstalledInfoBar
+  {
+    string downloadUrl;
 
-		public void Prompt (string message, DotNetCoreVersion requiredDotNetCoreVersion)
-		{
-			var items = new InfoBarItem [] {
-				new InfoBarItem (GettextCatalog.GetString ("Download .NET Core"), InfoBarItemKind.Button, DownloadButtonClicked, true)
-				};
+    public void Prompt (string message, DotNetCoreVersion requiredDotNetCoreVersion)
+    {
+      var items = new InfoBarItem [] {
+        new InfoBarItem (GettextCatalog.GetString ("Download .NET Core"), InfoBarItemKind.Button, DownloadButtonClicked, true)
+        };
 
-			downloadUrl = requiredDotNetCoreVersion != null ? DotNetCoreDownloadUrl.GetDotNetCoreDownloadUrl (requiredDotNetCoreVersion) : DotNetCoreDownloadUrl.GetDotNetCoreDownloadUrl ();
-			
-			IdeApp.Workbench.ShowInfoBar (false, new InfoBarOptions (message) {
-				Items = items
-			});
-		}
+      downloadUrl = requiredDotNetCoreVersion != null ? DotNetCoreDownloadUrl.GetDotNetCoreDownloadUrl (requiredDotNetCoreVersion) : DotNetCoreDownloadUrl.GetDotNetCoreDownloadUrl ();
+      
+      IdeApp.Workbench.ShowInfoBar (false, new InfoBarOptions (message) {
+        Items = items
+      });
+    }
 
-		void DownloadButtonClicked () => IdeServices.DesktopService.ShowUrl (downloadUrl);
-	}
+    void DownloadButtonClicked () => IdeServices.DesktopService.ShowUrl (downloadUrl);
+  }
 }

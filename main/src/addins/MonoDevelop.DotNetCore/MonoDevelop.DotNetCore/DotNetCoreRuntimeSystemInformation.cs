@@ -33,60 +33,60 @@ using MonoDevelop.Ide.Updater;
 
 namespace MonoDevelop.DotNetCore
 {
-	/// <summary>
-	/// Used to fetch a 2.1 runtime for Azure functions as
-	/// 3.0 and later currently don't work for this.
-	/// </summary>
-	sealed class DotNetCoreRuntimeSystemInformation : ProductInformationProvider
-	{
-		public override string Title => GettextCatalog.GetString (".NET Core Runtime");
+  /// <summary>
+  /// Used to fetch a 2.1 runtime for Azure functions as
+  /// 3.0 and later currently don't work for this.
+  /// </summary>
+  sealed class DotNetCoreRuntimeSystemInformation : ProductInformationProvider
+  {
+    public override string Title => GettextCatalog.GetString (".NET Core Runtime");
 
-		public override string Description => GetDescription ();
+    public override string Description => GetDescription ();
 
-		public override string Version => version?.ToString ();
+    public override string Version => version?.ToString ();
 
-		public override string ApplicationId => "392e9bd0-7214-4d2f-8b38-420b38e3b20f";
+    public override string ApplicationId => "392e9bd0-7214-4d2f-8b38-420b38e3b20f";
 
-		readonly DotNetCoreVersion version = DotNetCoreRuntime.Versions.FirstOrDefault (v => v.Major == 2 && v.Minor == 1);
+    readonly DotNetCoreVersion version = DotNetCoreRuntime.Versions.FirstOrDefault (v => v.Major == 2 && v.Minor == 1);
 
-		public override UpdateInfo GetUpdateInfo ()
-		{
-			if (version != null) {
-				return new UpdateInfo (ApplicationId, version.Version);
-			}
+    public override UpdateInfo GetUpdateInfo ()
+    {
+      if (version != null) {
+        return new UpdateInfo (ApplicationId, version.Version);
+      }
 
-			if (DotNetCoreRuntime.IsInstalled)
-				// Force the install of the 2.1 runtime
-				return new UpdateInfo (ApplicationId, versionId: 0);
-			// Do not force it on users who never installed any dotnet cli and do not need it.
-			return null;
-		}
+      if (DotNetCoreRuntime.IsInstalled)
+        // Force the install of the 2.1 runtime
+        return new UpdateInfo (ApplicationId, versionId: 0);
+      // Do not force it on users who never installed any dotnet cli and do not need it.
+      return null;
+    }
 
-		string GetDescription ()
-		{
-			var description = new StringBuilder ();
+    string GetDescription ()
+    {
+      var description = new StringBuilder ();
 
-			description.AppendLine (GettextCatalog.GetString ("Runtime: {0}", GetDotNetRuntimeLocation ()));
-			AppendDotNetCoreRuntimeVersions (description);
+      description.AppendLine (GettextCatalog.GetString ("Runtime: {0}", GetDotNetRuntimeLocation ()));
+      AppendDotNetCoreRuntimeVersions (description);
 
-			return description.ToString ();
-		}
+      return description.ToString ();
+    }
 
-		static string GetDotNetRuntimeLocation ()
-		{
-			if (DotNetCoreRuntime.IsInstalled)
-				return DotNetCoreRuntime.FileName;
+    static string GetDotNetRuntimeLocation ()
+    {
+      if (DotNetCoreRuntime.IsInstalled)
+        return DotNetCoreRuntime.FileName;
 
-			return DotNetCoreSystemInformation.GetNotInstalledString ();
-		}
+      return DotNetCoreSystemInformation.GetNotInstalledString ();
+    }
 
-		static void AppendDotNetCoreRuntimeVersions (StringBuilder description)
-		{
-			DotNetCoreSystemInformation.AppendVersions (
-				description,
-				DotNetCoreRuntime.Versions,
-				version => GettextCatalog.GetString ("Runtime Version: {0}", version),
-				() => GettextCatalog.GetString ("Runtime Versions:"));
-		}
-	}
+    static void AppendDotNetCoreRuntimeVersions (StringBuilder description)
+    {
+      DotNetCoreSystemInformation.AppendVersions (
+        description,
+        DotNetCoreRuntime.Versions,
+        version => GettextCatalog.GetString ("Runtime Version: {0}", version),
+        () => GettextCatalog.GetString ("Runtime Versions:"));
+    }
+  }
 }

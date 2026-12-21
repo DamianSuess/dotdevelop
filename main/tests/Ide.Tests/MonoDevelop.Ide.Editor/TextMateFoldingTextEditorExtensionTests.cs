@@ -36,25 +36,25 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public class TextMateFoldingTextEditorExtensionTests : IdeTestBase
-	{
-		[Test]
-		public void TestOneLevel ()
-		{
-			TestFoldings (@"
+  [TestFixture]
+  public class TextMateFoldingTextEditorExtensionTests : IdeTestBase
+  {
+    [Test]
+    public void TestOneLevel ()
+    {
+      TestFoldings (@"
 {+
 	foo
 	bar
 }-
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestSeveralLevels ()
-		{
-			TestFoldings (@"
+    [Test]
+    public void TestSeveralLevels ()
+    {
+      TestFoldings (@"
 {+
 	foo
 	{+
@@ -67,12 +67,12 @@ namespace MonoDevelop.Ide.Editor
 	bar
 }-
 ");
-		}
+    }
 
-		[Test]
-		public void TestSkipEmptyLines ()
-		{
-			TestFoldings (@"
+    [Test]
+    public void TestSkipEmptyLines ()
+    {
+      TestFoldings (@"
 {+
 	foo
 	if (true)
@@ -81,35 +81,35 @@ namespace MonoDevelop.Ide.Editor
 
 }-
 ");
-		}
+    }
 
 
-		void TestFoldings (string text)
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
-			var sb = new StringBuilder ();
-			var foldStack = new Stack<int> ();
-			var expected = new List<ISegment> ();
-			foreach (var ch in text) {
-				if (ch == '+') {
-					foldStack.Push (sb.Length);
-					continue;
-				}
-				if (ch == '-') {
-					expected.Add (TextSegment.FromBounds (foldStack.Pop (), sb.Length));
-					continue;
-				}
-				sb.Append (ch);
-			}
-			editor.Text = sb.ToString ();
-			var ext = new TextMateFoldingTextEditorExtension ();
-			var foldings = ext.GetFoldingsAsync (editor, default (CancellationToken)).Result.ToList ();
-			Assert.AreEqual (expected.Count, foldings.Count);
+    void TestFoldings (string text)
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
+      var sb = new StringBuilder ();
+      var foldStack = new Stack<int> ();
+      var expected = new List<ISegment> ();
+      foreach (var ch in text) {
+        if (ch == '+') {
+          foldStack.Push (sb.Length);
+          continue;
+        }
+        if (ch == '-') {
+          expected.Add (TextSegment.FromBounds (foldStack.Pop (), sb.Length));
+          continue;
+        }
+        sb.Append (ch);
+      }
+      editor.Text = sb.ToString ();
+      var ext = new TextMateFoldingTextEditorExtension ();
+      var foldings = ext.GetFoldingsAsync (editor, default (CancellationToken)).Result.ToList ();
+      Assert.AreEqual (expected.Count, foldings.Count);
 
-			for (int i = 0; i < foldings.Count; i++) {
-				Assert.AreEqual (expected [i].Offset, foldings [i].Offset);
-				Assert.AreEqual (expected [i].Length, foldings [i].Length);
-			}
-		}
-	}
+      for (int i = 0; i < foldings.Count; i++) {
+        Assert.AreEqual (expected [i].Offset, foldings [i].Offset);
+        Assert.AreEqual (expected [i].Length, foldings [i].Length);
+      }
+    }
+  }
 }

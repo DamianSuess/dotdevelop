@@ -10,15 +10,15 @@
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
-	using System;
-	using System.Text;
-	using System.Collections;
-	using System.Collections.Generic;
-	using MonoDevelop.Core.Text;
+  using System;
+  using System.Text;
+  using System.Collections;
+  using System.Collections.Generic;
+  using MonoDevelop.Core.Text;
 
-	[Obsolete ("Old editor")]
-	internal sealed class RegexReplacement
-	{
+  [Obsolete ("Old editor")]
+  internal sealed class RegexReplacement
+  {
         /*
          * Since RegexReplacement shares the same parser as Regex,
          * the constructor takes a RegexNode which is a concatenation
@@ -126,7 +126,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
          * Given a Match, emits into the List<String> the evaluated
          * Right-to-Left substitution pattern.
          */
-		private void ReplacementImplRTL(List<string> al, Match match) {
+    private void ReplacementImplRTL(List<string> al, Match match) {
             for (int i = _rules.Count - 1; i >= 0; i--) {
                 int r = _rules[i];
                 if (r >= 0)  // string lookup
@@ -136,16 +136,16 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                 else {
                     switch (-Specials - 1 - r) { // special insertion patterns
                         case LeftPortion:
-						al.Add(match.GetLeftSubstring().ToString ());
+            al.Add(match.GetLeftSubstring().ToString ());
                             break;
                         case RightPortion:
-						al.Add(match.GetRightSubstring().ToString ());
+            al.Add(match.GetRightSubstring().ToString ());
                             break;
                         case LastGroup:
                             al.Add(match.LastGroupToStringImpl());
                             break;
                         case WholeString:
-						al.Add(match.GetOriginalString().ToString ());
+            al.Add(match.GetOriginalString().ToString ());
                             break;
                     }
                 }
@@ -196,11 +196,11 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                 throw new ArgumentOutOfRangeException("startat");
 
             if (count == 0)
-				return input.ToString ();
+        return input.ToString ();
 
             match = regex.Match(input, startat);
             if (!match.Success) {
-				return input.ToString ();
+        return input.ToString ();
             }
             else {
                 StringBuilder sb;
@@ -211,7 +211,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
                     do {
                         if (match.Index != prevat)
-							sb.Append (input.Substring (prevat, match.Index - prevat));
+              sb.Append (input.Substring (prevat, match.Index - prevat));
 
                         prevat = match.Index + match.Length;
                         ReplacementImpl(sb, match);
@@ -222,7 +222,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     } while (match.Success);
 
                     if (prevat < input.Length)
-						sb.Append (input.Substring (prevat, input.Length - prevat));
+            sb.Append (input.Substring (prevat, input.Length - prevat));
                 }
                 else {
                     List<String> al = new List<String>();
@@ -230,7 +230,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
                     do {
                         if (match.Index + match.Length != prevat)
-							al.Add (input.Substring (match.Index + match.Length, prevat - match.Index - match.Length));
+              al.Add (input.Substring (match.Index + match.Length, prevat - match.Index - match.Length));
 
                         prevat = match.Index;
                         ReplacementImplRTL(al, match);
@@ -243,7 +243,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     sb = new StringBuilder();
 
                     if (prevat > 0)
-						sb.Append (input.Substring (0, prevat));
+            sb.Append (input.Substring (0, prevat));
 
                     for (int i = al.Count - 1; i >= 0; i--) {
                         sb.Append(al[i]);
@@ -275,12 +275,12 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                 throw new ArgumentOutOfRangeException(nameof(startat));
 
             if (count == 0)
-				return input.ToString ();
+        return input.ToString ();
 
             match = regex.Match(input, startat);
 
             if (!match.Success) {
-				return input.ToString ();
+        return input.ToString ();
             }
             else {
                 StringBuilder sb;
@@ -291,7 +291,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
                     do {
                         if (match.Index != prevat)
-							sb.Append (input.Substring (prevat, match.Index - prevat));
+              sb.Append (input.Substring (prevat, match.Index - prevat));
 
                         prevat = match.Index + match.Length;
 
@@ -304,7 +304,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     } while (match.Success);
 
                     if (prevat < input.Length)
-						sb.Append (input.Substring (prevat, input.Length - prevat));
+            sb.Append (input.Substring (prevat, input.Length - prevat));
                 }
                 else {
                     List<String> al = new List<String>();
@@ -312,7 +312,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
                     do {
                         if (match.Index + match.Length != prevat)
-							al.Add (input.Substring (match.Index + match.Length, prevat - match.Index - match.Length));
+              al.Add (input.Substring (match.Index + match.Length, prevat - match.Index - match.Length));
 
                         prevat = match.Index;
 
@@ -327,7 +327,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                     sb = new StringBuilder();
 
                     if (prevat > 0)
-						sb.Append (input.Substring (0, prevat));
+            sb.Append (input.Substring (0, prevat));
 
                     for (int i = al.Count - 1; i >= 0; i--) {
                         sb.Append(al[i]);
@@ -344,7 +344,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
          */
         internal static string[] Split(Regex regex, string input, int count, int startat) {
             Match match;
-			string [] result;
+      string [] result;
 
             if (count < 0)
                 throw new ArgumentOutOfRangeException("count");
@@ -353,7 +353,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                 throw new ArgumentOutOfRangeException("startat");
                 
             if (count == 1) {
-				result = new string[1];
+        result = new string[1];
                 result[0] = input;
                 return result;
             }
@@ -363,25 +363,25 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
             match = regex.Match(input, startat);
 
             if (!match.Success) {
-				result = new string[1];
+        result = new string[1];
                 result[0] = input;
                 return result;
             }
             else {
-				List<string> al = new List<string>();
+        List<string> al = new List<string>();
 
                 if (!regex.RightToLeft) {
                     int prevat = 0;
 
                     for (;;) {
-						al.Add (input.Substring(prevat, match.Index - prevat));
+            al.Add (input.Substring(prevat, match.Index - prevat));
 
                         prevat = match.Index + match.Length;
                         
                         // add all matched capture groups to the list.
                         for (int i=1; i<match.Groups.Count; i++) {
                             if (match.IsMatched(i))
-								al.Add(match.Groups[i].ToString ());
+                al.Add(match.Groups[i].ToString ());
                         }
 
                         if (--count == 0)
@@ -393,20 +393,20 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                             break;
                     }
 
-					al.Add (input.Substring(prevat, input.Length - prevat));
+          al.Add (input.Substring(prevat, input.Length - prevat));
                 }
                 else {
                     int prevat = input.Length;
 
                     for (;;) {
-						al.Add (input.Substring(match.Index + match.Length, prevat - match.Index - match.Length));
+            al.Add (input.Substring(match.Index + match.Length, prevat - match.Index - match.Length));
 
                         prevat = match.Index;
 
                         // add all matched capture groups to the list.
                         for (int i=1; i<match.Groups.Count; i++) {
                             if (match.IsMatched(i))
-								al.Add(match.Groups[i].ToString());
+                al.Add(match.Groups[i].ToString());
                         }
 
                         if (--count == 0)
@@ -418,7 +418,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                             break;
                     }
 
-					al.Add (input.Substring(0, prevat));
+          al.Add (input.Substring(0, prevat));
 
                     al.Reverse(0, al.Count);
                 }

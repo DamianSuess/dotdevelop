@@ -32,46 +32,46 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.VersionControl
 {
-	public class VersionControlPolicyPanel: PolicyOptionsPanel<VersionControlPolicy>
-	{
-		CommitMessageStylePanelWidget widget;
-		CommitMessageFormat format;
-		
-		public override Control CreatePanelWidget ()
-		{
-			format = new CommitMessageFormat ();
-			widget = new CommitMessageStylePanelWidget ();
-			widget.Changed += delegate {
-				UpdateSelectedNamedPolicy ();
-			};
-			widget.Show ();
-			return widget;
-		}
-		
-		protected override string PolicyTitleWithMnemonic {
-			get {
-				return GettextCatalog.GetString ("Version Control _Policy");
-			}
-		}
-		
-		protected override VersionControlPolicy GetPolicy ()
-		{
-			VersionControlPolicy policy = new VersionControlPolicy ();
-			policy.CommitMessageStyle.CopyFrom (format.Style);
-			return policy;
-		}
-		
-		protected override void LoadFrom (VersionControlPolicy policy)
-		{
-			format.Style = new CommitMessageStyle ();
-			format.Style.CopyFrom (policy.CommitMessageStyle);
-			AuthorInformation uinfo;
-			if (ConfiguredSolutionItem != null)
-				uinfo = ConfiguredSolutionItem.AuthorInformation;
-			else
-				uinfo = ConfiguredSolution != null ? ConfiguredSolution.AuthorInformation : AuthorInformation.Default;
-			
-			widget.Load (format, uinfo);
-		}
-	}
+  public class VersionControlPolicyPanel: PolicyOptionsPanel<VersionControlPolicy>
+  {
+    CommitMessageStylePanelWidget widget;
+    CommitMessageFormat format;
+    
+    public override Control CreatePanelWidget ()
+    {
+      format = new CommitMessageFormat ();
+      widget = new CommitMessageStylePanelWidget ();
+      widget.Changed += delegate {
+        UpdateSelectedNamedPolicy ();
+      };
+      widget.Show ();
+      return widget;
+    }
+    
+    protected override string PolicyTitleWithMnemonic {
+      get {
+        return GettextCatalog.GetString ("Version Control _Policy");
+      }
+    }
+    
+    protected override VersionControlPolicy GetPolicy ()
+    {
+      VersionControlPolicy policy = new VersionControlPolicy ();
+      policy.CommitMessageStyle.CopyFrom (format.Style);
+      return policy;
+    }
+    
+    protected override void LoadFrom (VersionControlPolicy policy)
+    {
+      format.Style = new CommitMessageStyle ();
+      format.Style.CopyFrom (policy.CommitMessageStyle);
+      AuthorInformation uinfo;
+      if (ConfiguredSolutionItem != null)
+        uinfo = ConfiguredSolutionItem.AuthorInformation;
+      else
+        uinfo = ConfiguredSolution != null ? ConfiguredSolution.AuthorInformation : AuthorInformation.Default;
+      
+      widget.Load (format, uinfo);
+    }
+  }
 }

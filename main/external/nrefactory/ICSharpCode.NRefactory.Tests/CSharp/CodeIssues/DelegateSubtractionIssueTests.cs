@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class DelegateSubtractionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSubtraction()
-		{
-			TestIssue<DelegateSubtractionIssue>(@"
+  [TestFixture]
+  public class DelegateSubtractionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSubtraction()
+    {
+      TestIssue<DelegateSubtractionIssue>(@"
 using System;
 class Foo
 {
@@ -45,12 +45,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAssignmentSubtraction()
-		{
-			TestIssue<DelegateSubtractionIssue>(@"
+    [Test]
+    public void TestAssignmentSubtraction()
+    {
+      TestIssue<DelegateSubtractionIssue>(@"
 using System;
 class Foo
 {
@@ -60,12 +60,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<DelegateSubtractionIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<DelegateSubtractionIssue>(@"
 using System;
 class Foo
 {
@@ -76,15 +76,15 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 18061 - Incorrect "delegate subtraction has unpredictable result" warning
-		/// </summary>
-		[Test]
-		public void TestBug18061()
-		{
-			TestWrongContext<DelegateSubtractionIssue>(@"
+    /// <summary>
+    /// Bug 18061 - Incorrect "delegate subtraction has unpredictable result" warning
+    /// </summary>
+    [Test]
+    public void TestBug18061()
+    {
+      TestWrongContext<DelegateSubtractionIssue>(@"
 using System;
 class Test
 {
@@ -96,8 +96,8 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

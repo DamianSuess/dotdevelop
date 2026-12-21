@@ -31,139 +31,139 @@ using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildNode: IMSBuildProjectObject
-	{
-		public MSBuildNode ()
-		{
-		}
+  public class MSBuildNode: IMSBuildProjectObject
+  {
+    public MSBuildNode ()
+    {
+    }
 
-		MSBuildProject project;
-		MSBuildNode parentObject;
+    MSBuildProject project;
+    MSBuildNode parentObject;
 
-		internal object StartWhitespace { get; set; }
-		internal object EndWhitespace { get; set; }
-		internal virtual bool SkipSerialization { get { return false; } }
+    internal object StartWhitespace { get; set; }
+    internal object EndWhitespace { get; set; }
+    internal virtual bool SkipSerialization { get { return false; } }
 
-		internal virtual void Read (MSBuildXmlReader reader)
-		{
-		}
+    internal virtual void Read (MSBuildXmlReader reader)
+    {
+    }
 
-		internal virtual void Write (XmlWriter writer, WriteContext context)
-		{
-		}
+    internal virtual void Write (XmlWriter writer, WriteContext context)
+    {
+    }
 
-		internal virtual void AssertCanModify ()
-		{
-			var pp = ParentProject;
-			if (pp != null)
-				pp.AssertCanModify ();
-		}
+    internal virtual void AssertCanModify ()
+    {
+      var pp = ParentProject;
+      if (pp != null)
+        pp.AssertCanModify ();
+    }
 
-		internal MSBuildNode ParentNode {
-			get {
-				return parentObject;
-			}
-			set {
-				parentObject = value;
-				if (parentObject != null && parentObject.ParentProject != null)
-					OnProjectSet ();
-			}
-		}
+    internal MSBuildNode ParentNode {
+      get {
+        return parentObject;
+      }
+      set {
+        parentObject = value;
+        if (parentObject != null && parentObject.ParentProject != null)
+          OnProjectSet ();
+      }
+    }
 
-		public MSBuildObject ParentObject {
-			get {
-				if (ParentNode == null)
-					return null;
-				return ParentNode is MSBuildObject ? (MSBuildObject) ParentNode : ParentNode.ParentObject;
-			}
-		}
+    public MSBuildObject ParentObject {
+      get {
+        if (ParentNode == null)
+          return null;
+        return ParentNode is MSBuildObject ? (MSBuildObject) ParentNode : ParentNode.ParentObject;
+      }
+    }
 
-		public MSBuildProject ParentProject {
-			get {
-				return project ?? (ParentObject != null ? ParentObject.ParentProject : null);
-			}
-			internal set {
-				project = value;
-				OnProjectSet ();
-			}
-		}
+    public MSBuildProject ParentProject {
+      get {
+        return project ?? (ParentObject != null ? ParentObject.ParentProject : null);
+      }
+      internal set {
+        project = value;
+        OnProjectSet ();
+      }
+    }
 
-		internal virtual IEnumerable<MSBuildNode> GetChildren ()
-		{
-			yield break;
-		}
+    internal virtual IEnumerable<MSBuildNode> GetChildren ()
+    {
+      yield break;
+    }
 
-		internal virtual MSBuildNode GetPreviousSibling ()
-		{
-			var p = ParentObject;
-			if (p != null) {
-				MSBuildNode last = null;
-				foreach (var c in p.GetChildren ()) {
-					if (c == this)
-						return last;
-					last = c;
-				}
-			}
-			return null;
-		}
+    internal virtual MSBuildNode GetPreviousSibling ()
+    {
+      var p = ParentObject;
+      if (p != null) {
+        MSBuildNode last = null;
+        foreach (var c in p.GetChildren ()) {
+          if (c == this)
+            return last;
+          last = c;
+        }
+      }
+      return null;
+    }
 
-		internal void NotifyChanged ()
-		{
-			if (ParentProject != null)
-				ParentProject.NotifyChanged ();
-		}
+    internal void NotifyChanged ()
+    {
+      if (ParentProject != null)
+        ParentProject.NotifyChanged ();
+    }
 
-		internal virtual void OnProjectSet ()
-		{
-		}
-	}
+    internal virtual void OnProjectSet ()
+    {
+    }
+  }
 
 
-	class MSBuildXmlValueNode: MSBuildNode
-	{
-		public string Value { get; set; }
+  class MSBuildXmlValueNode: MSBuildNode
+  {
+    public string Value { get; set; }
 
-		internal override void Read (MSBuildXmlReader reader)
-		{
-			StartWhitespace = reader.ConsumeWhitespace ();
-			Value = reader.Value;
-			reader.Read ();
+    internal override void Read (MSBuildXmlReader reader)
+    {
+      StartWhitespace = reader.ConsumeWhitespace ();
+      Value = reader.Value;
+      reader.Read ();
 
-			while (reader.IsWhitespace)
-				reader.ReadAndStoreWhitespace ();
+      while (reader.IsWhitespace)
+        reader.ReadAndStoreWhitespace ();
 
-			EndWhitespace = reader.ConsumeWhitespaceUntilNewLine ();
-		}
-	}
+      EndWhitespace = reader.ConsumeWhitespaceUntilNewLine ();
+    }
+  }
 
-	class MSBuildXmlTextNode: MSBuildXmlValueNode
-	{
-		internal override void Write (XmlWriter writer, WriteContext context)
-		{
-			MSBuildWhitespace.Write (StartWhitespace, writer);
-			writer.WriteString (Value);
-			MSBuildWhitespace.Write (EndWhitespace, writer);
-		}
-	}
+  class MSBuildXmlTextNode: MSBuildXmlValueNode
+  {
+    internal override void Write (XmlWriter writer, WriteContext context)
+    {
+      MSBuildWhitespace.Write (StartWhitespace, writer);
+      writer.WriteString (Value);
+      MSBuildWhitespace.Write (EndWhitespace, writer);
+    }
+  }
 
-	class MSBuildXmlCDataNode : MSBuildXmlValueNode
-	{
-		internal override void Write (XmlWriter writer, WriteContext context)
-		{
-			MSBuildWhitespace.Write (StartWhitespace, writer);
-			writer.WriteCData (Value);
-			MSBuildWhitespace.Write (EndWhitespace, writer);
-		}
-	}
+  class MSBuildXmlCDataNode : MSBuildXmlValueNode
+  {
+    internal override void Write (XmlWriter writer, WriteContext context)
+    {
+      MSBuildWhitespace.Write (StartWhitespace, writer);
+      writer.WriteCData (Value);
+      MSBuildWhitespace.Write (EndWhitespace, writer);
+    }
+  }
 
-	class MSBuildXmlCommentNode: MSBuildXmlValueNode
-	{
-		internal override void Write (XmlWriter writer, WriteContext context)
-		{
-			MSBuildWhitespace.Write (StartWhitespace, writer);
-			writer.WriteComment (Value);
-			MSBuildWhitespace.Write (EndWhitespace, writer);
-		}
-	}
+  class MSBuildXmlCommentNode: MSBuildXmlValueNode
+  {
+    internal override void Write (XmlWriter writer, WriteContext context)
+    {
+      MSBuildWhitespace.Write (StartWhitespace, writer);
+      writer.WriteComment (Value);
+      MSBuildWhitespace.Write (EndWhitespace, writer);
+    }
+  }
 }
 

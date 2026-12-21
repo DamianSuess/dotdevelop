@@ -29,31 +29,31 @@ using Xwt.Drawing;
 
 namespace Mono.MHex
 {
-	enum StringRepresentationTypes{
-		ASCII,
-		UTF16
-	}
+  enum StringRepresentationTypes{
+    ASCII,
+    UTF16
+  }
 
-	interface IHexEditorOptions
-	{
-		double Zoom { get; set; }
-		bool CanZoomIn { get; }
-		bool CanZoomOut { get; }
-		bool CanResetZoom { get; }
-		void ZoomIn ();
-		void ZoomOut ();
-		void ZoomReset ();
-		StringRepresentationTypes StringRepresentationType { get; set; }
-		
-		bool ShowIconMargin { get; set; }
-		bool ShowLineNumberMargin { get; set; }
-		
-		int GroupBytes {get; set;}
-		
-		string FontName { get;  set; }
-		Font Font { get;  }
-		
-		void RaiseChanged ();
-		event EventHandler Changed;
-	}
+  interface IHexEditorOptions
+  {
+    double Zoom { get; set; }
+    bool CanZoomIn { get; }
+    bool CanZoomOut { get; }
+    bool CanResetZoom { get; }
+    void ZoomIn ();
+    void ZoomOut ();
+    void ZoomReset ();
+    StringRepresentationTypes StringRepresentationType { get; set; }
+    
+    bool ShowIconMargin { get; set; }
+    bool ShowLineNumberMargin { get; set; }
+    
+    int GroupBytes {get; set;}
+    
+    string FontName { get;  set; }
+    Font Font { get;  }
+    
+    void RaiseChanged ();
+    event EventHandler Changed;
+  }
 }

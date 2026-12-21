@@ -28,24 +28,24 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	class DefaultExecutionMode: IExecutionMode
-	{
-		public string Name {
-			get {
-				return GettextCatalog.GetString ("Default");
-			}
-		}
-		
-		public string Id {
-			get {
-				return "Default";
-			}
-		}
-		
-		public IExecutionHandler ExecutionHandler {
-			get {
-				return Runtime.ProcessService.DefaultExecutionHandler;
-			}
-		}
-	}
+  class DefaultExecutionMode: IExecutionMode
+  {
+    public string Name {
+      get {
+        return GettextCatalog.GetString ("Default");
+      }
+    }
+    
+    public string Id {
+      get {
+        return "Default";
+      }
+    }
+    
+    public IExecutionHandler ExecutionHandler {
+      get {
+        return Runtime.ProcessService.DefaultExecutionHandler;
+      }
+    }
+  }
 }

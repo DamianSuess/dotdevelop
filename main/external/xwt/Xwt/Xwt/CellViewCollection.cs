@@ -31,47 +31,47 @@ using System.Collections.Generic;
 
 namespace Xwt
 {
-	public class CellViewCollection: Collection<CellView>
-	{
-		ICellContainer parent;
-		
-		internal CellViewCollection (ICellContainer parent)
-		{
-			this.parent = parent;
-		}
-		
-		protected override void InsertItem (int index, CellView item)
-		{
-			base.InsertItem (index, item);
-			if (parent != null)
-				parent.NotifyCellChanged ();
-		}
-		
-		protected override void RemoveItem (int index)
-		{
-			base.RemoveItem (index);
-			if (parent != null)
-				parent.NotifyCellChanged ();
-		}
-		
-		protected override void SetItem (int index, CellView item)
-		{
-			base.SetItem (index, item);
-			if (parent != null)
-				parent.NotifyCellChanged ();
-		}
-		
-		protected override void ClearItems ()
-		{
-			base.ClearItems ();
-			if (parent != null)
-				parent.NotifyCellChanged ();
-		}
+  public class CellViewCollection: Collection<CellView>
+  {
+    ICellContainer parent;
+    
+    internal CellViewCollection (ICellContainer parent)
+    {
+      this.parent = parent;
+    }
+    
+    protected override void InsertItem (int index, CellView item)
+    {
+      base.InsertItem (index, item);
+      if (parent != null)
+        parent.NotifyCellChanged ();
+    }
+    
+    protected override void RemoveItem (int index)
+    {
+      base.RemoveItem (index);
+      if (parent != null)
+        parent.NotifyCellChanged ();
+    }
+    
+    protected override void SetItem (int index, CellView item)
+    {
+      base.SetItem (index, item);
+      if (parent != null)
+        parent.NotifyCellChanged ();
+    }
+    
+    protected override void ClearItems ()
+    {
+      base.ClearItems ();
+      if (parent != null)
+        parent.NotifyCellChanged ();
+    }
 
-		public void Add (CellView item, bool expands)
-		{
-			item.Expands = expands;
-			Add (item);
-		}
-	}
+    public void Add (CellView item, bool expands)
+    {
+      item.Expands = expands;
+      Add (item);
+    }
+  }
 }

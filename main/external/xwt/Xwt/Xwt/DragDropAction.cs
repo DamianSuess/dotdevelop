@@ -28,15 +28,15 @@ using System;
 
 namespace Xwt
 {
-	[Flags]
-	public enum DragDropAction
-	{
-		None,
-		Copy = 1,
-		Move = 2,
-		Link = 4,
-		Default = 8,
-		All = Copy | Move | Link
-	}
+  [Flags]
+  public enum DragDropAction
+  {
+    None,
+    Copy = 1,
+    Move = 2,
+    Link = 4,
+    Default = 8,
+    All = Copy | Move | Link
+  }
 }
 

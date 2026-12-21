@@ -29,40 +29,40 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.DesignerSupport.Projects
 {
-	class ImplicitFrameworkAssemblyReferenceDescriptor : CustomDescriptor
-	{
-		readonly ImplicitFrameworkAssemblyReference aref;
+  class ImplicitFrameworkAssemblyReferenceDescriptor : CustomDescriptor
+  {
+    readonly ImplicitFrameworkAssemblyReference aref;
 
-		public ImplicitFrameworkAssemblyReferenceDescriptor (ImplicitFrameworkAssemblyReference aref)
-		{
-			this.aref = aref;
-		}
+    public ImplicitFrameworkAssemblyReferenceDescriptor (ImplicitFrameworkAssemblyReference aref)
+    {
+      this.aref = aref;
+    }
 
-		[LocalizedCategory ("Reference")]
-		[LocalizedDisplayName ("Assembly Name")]
-		[LocalizedDescription ("Name of the assembly.")]
-		public string FullName {
-			get {
-				return aref.Assembly.FullName;
-			}
-		}
+    [LocalizedCategory ("Reference")]
+    [LocalizedDisplayName ("Assembly Name")]
+    [LocalizedDescription ("Name of the assembly.")]
+    public string FullName {
+      get {
+        return aref.Assembly.FullName;
+      }
+    }
 
-		[LocalizedCategory ("Reference")]
-		[LocalizedDisplayName ("Path")]
-		[LocalizedDescription ("Path to the assembly.")]
-		public string Path {
-			get {
-				return aref.Assembly.Location;
-			}
-		}
+    [LocalizedCategory ("Reference")]
+    [LocalizedDisplayName ("Path")]
+    [LocalizedDescription ("Path to the assembly.")]
+    public string Path {
+      get {
+        return aref.Assembly.Location;
+      }
+    }
 
-		[LocalizedCategory ("Reference")]
-		[LocalizedDisplayName ("Framework")]
-		[LocalizedDescription ("Framework that provides this reference.")]
-		public string Package {
-			get {
-				return aref.Assembly.Package.TargetFramework.ToString ();
-			}
-		}
-	}
+    [LocalizedCategory ("Reference")]
+    [LocalizedDisplayName ("Framework")]
+    [LocalizedDescription ("Framework that provides this reference.")]
+    public string Package {
+      get {
+        return aref.Assembly.Package.TargetFramework.ToString ();
+      }
+    }
+  }
 }

@@ -34,27 +34,27 @@ using System.Threading;
 
 namespace MonoDevelop.VersionControl
 {
-	public class ResolveConflictsCommand
-	{
-		public static async Task<bool> ResolveConflicts (VersionControlItemList list, bool test, CancellationToken cancellationToken = default)
-		{
-			if (test) {
-				foreach (var item in list) {
-					var info = await item.GetVersionInfoAsync (cancellationToken);
-					if ((info.Status & VersionStatus.Conflicted) != VersionStatus.Conflicted)
-						return false;
-				}
-				return true;
-			}
+  public class ResolveConflictsCommand
+  {
+    public static async Task<bool> ResolveConflicts (VersionControlItemList list, bool test, CancellationToken cancellationToken = default)
+    {
+      if (test) {
+        foreach (var item in list) {
+          var info = await item.GetVersionInfoAsync (cancellationToken);
+          if ((info.Status & VersionStatus.Conflicted) != VersionStatus.Conflicted)
+            return false;
+        }
+        return true;
+      }
 
-			foreach (var item in list) {
-				var info = await item.GetVersionInfoAsync (cancellationToken);
-				if ((info.Status & VersionStatus.Conflicted) != VersionStatus.Conflicted)
-					continue;
-				var doc = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, true);
-				doc?.GetContent<VersionControlDocumentController> ()?.ShowMergeView ();
-			}
-			return true;
-		}
-	}
+      foreach (var item in list) {
+        var info = await item.GetVersionInfoAsync (cancellationToken);
+        if ((info.Status & VersionStatus.Conflicted) != VersionStatus.Conflicted)
+          continue;
+        var doc = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, true);
+        doc?.GetContent<VersionControlDocumentController> ()?.ShowMergeView ();
+      }
+      return true;
+    }
+  }
 }

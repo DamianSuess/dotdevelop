@@ -31,60 +31,60 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class MacGradientBackendHandler: GradientBackendHandler
-	{
-		public override object CreateLinear (double x0, double y0, double x1, double y1)
-		{
-			return new GradientInfo () {
-				Linear = true,
-				Start = new CGPoint ((nfloat)x0, (nfloat)y0),
-				End = new CGPoint ((nfloat)x1, (nfloat)y1)
-			};
-		}
+  public class MacGradientBackendHandler: GradientBackendHandler
+  {
+    public override object CreateLinear (double x0, double y0, double x1, double y1)
+    {
+      return new GradientInfo () {
+        Linear = true,
+        Start = new CGPoint ((nfloat)x0, (nfloat)y0),
+        End = new CGPoint ((nfloat)x1, (nfloat)y1)
+      };
+    }
 
-		public override void Dispose (object backend)
-		{
-		}
+    public override void Dispose (object backend)
+    {
+    }
 
-		public override object CreateRadial (double cx0, double cy0, double radius0, double cx1, double cy1, double radius1)
-		{
-			return new GradientInfo () {
-				Linear = false,
-				Start = new CGPoint ((nfloat)cx0, (nfloat)cy0),
-				End = new CGPoint ((nfloat)cx1, (nfloat)cy1),
-				StartRadius = (nfloat)radius0,
-				EndRadius = (nfloat)radius1
-			};
-		}
+    public override object CreateRadial (double cx0, double cy0, double radius0, double cx1, double cy1, double radius1)
+    {
+      return new GradientInfo () {
+        Linear = false,
+        Start = new CGPoint ((nfloat)cx0, (nfloat)cy0),
+        End = new CGPoint ((nfloat)cx1, (nfloat)cy1),
+        StartRadius = (nfloat)radius0,
+        EndRadius = (nfloat)radius1
+      };
+    }
 
-		public override void AddColorStop (object backend, double position, Xwt.Drawing.Color color)
-		{
-			GradientInfo gr = (GradientInfo) backend;
-			gr.Colors.Add (color.ToCGColor ());
-			gr.Stops.Add ((float)position);
-		}
+    public override void AddColorStop (object backend, double position, Xwt.Drawing.Color color)
+    {
+      GradientInfo gr = (GradientInfo) backend;
+      gr.Colors.Add (color.ToCGColor ());
+      gr.Stops.Add ((float)position);
+    }
 
-		internal static void Draw (CGContext ctx, GradientInfo gradient)
-		{
-			ctx.SaveState ();
-			ctx.Clip ();
-			using (var cg = new CGGradient (Util.DeviceRGBColorSpace, gradient.Colors.ToArray (), gradient.Stops.ToArray ())) {
-				if (gradient.Linear)
-					ctx.DrawLinearGradient (cg, gradient.Start, gradient.End, CGGradientDrawingOptions.DrawsBeforeStartLocation | CGGradientDrawingOptions.DrawsAfterEndLocation);
-				else
-					ctx.DrawRadialGradient (cg, gradient.Start, gradient.StartRadius, gradient.End, gradient.EndRadius, CGGradientDrawingOptions.DrawsBeforeStartLocation | CGGradientDrawingOptions.DrawsAfterEndLocation);
-			}
-			ctx.RestoreState ();
-		}
-	}
+    internal static void Draw (CGContext ctx, GradientInfo gradient)
+    {
+      ctx.SaveState ();
+      ctx.Clip ();
+      using (var cg = new CGGradient (Util.DeviceRGBColorSpace, gradient.Colors.ToArray (), gradient.Stops.ToArray ())) {
+        if (gradient.Linear)
+          ctx.DrawLinearGradient (cg, gradient.Start, gradient.End, CGGradientDrawingOptions.DrawsBeforeStartLocation | CGGradientDrawingOptions.DrawsAfterEndLocation);
+        else
+          ctx.DrawRadialGradient (cg, gradient.Start, gradient.StartRadius, gradient.End, gradient.EndRadius, CGGradientDrawingOptions.DrawsBeforeStartLocation | CGGradientDrawingOptions.DrawsAfterEndLocation);
+      }
+      ctx.RestoreState ();
+    }
+  }
 
-	class GradientInfo
-	{
-		public bool Linear;
-		public CGPoint Start, End;
-		public nfloat StartRadius, EndRadius;
-		public List<CGColor> Colors = new List<CGColor> ();
-		public List<nfloat> Stops = new List<nfloat> ();
-	}
+  class GradientInfo
+  {
+    public bool Linear;
+    public CGPoint Start, End;
+    public nfloat StartRadius, EndRadius;
+    public List<CGColor> Colors = new List<CGColor> ();
+    public List<nfloat> Stops = new List<nfloat> ();
+  }
 }
 

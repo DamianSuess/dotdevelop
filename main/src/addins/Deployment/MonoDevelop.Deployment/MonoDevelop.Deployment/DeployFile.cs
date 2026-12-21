@@ -37,112 +37,112 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Deployment
 {
-	public class DeployFile
-	{
-		FilePath sourcePath;
-		FilePath relativeTargetPath;
-		string targetDirectoryID;
-		DeployContext deployContext;
-		bool isTemplate;
-		SolutionFolderItem sourceSolutionItem;
-		string displayName;
-		DeployFileAttributes attributes;
-		
-		public DeployFile (ProjectFile pfile)
-		{
-			DeployProperties props = DeployService.GetDeployProperties (pfile);
-			this.targetDirectoryID = props.TargetDirectory;
-			this.sourcePath = pfile.FilePath;
-			this.relativeTargetPath = props.RelativeDeployPath;
-			this.attributes = props.FileAttributes;
-			if (props.HasPathReferences)
-				isTemplate = true;
-			sourceSolutionItem = pfile.Project;
-		}
+  public class DeployFile
+  {
+    FilePath sourcePath;
+    FilePath relativeTargetPath;
+    string targetDirectoryID;
+    DeployContext deployContext;
+    bool isTemplate;
+    SolutionFolderItem sourceSolutionItem;
+    string displayName;
+    DeployFileAttributes attributes;
+    
+    public DeployFile (ProjectFile pfile)
+    {
+      DeployProperties props = DeployService.GetDeployProperties (pfile);
+      this.targetDirectoryID = props.TargetDirectory;
+      this.sourcePath = pfile.FilePath;
+      this.relativeTargetPath = props.RelativeDeployPath;
+      this.attributes = props.FileAttributes;
+      if (props.HasPathReferences)
+        isTemplate = true;
+      sourceSolutionItem = pfile.Project;
+    }
 
-		public DeployFile (SolutionFolderItem sourceSolutionItem, FilePath sourcePath, FilePath relativeTargetPath)
-		 : this (sourceSolutionItem, sourcePath, relativeTargetPath, TargetDirectory.ProgramFiles)
-		{
-		}
+    public DeployFile (SolutionFolderItem sourceSolutionItem, FilePath sourcePath, FilePath relativeTargetPath)
+     : this (sourceSolutionItem, sourcePath, relativeTargetPath, TargetDirectory.ProgramFiles)
+    {
+    }
 
-		public DeployFile (SolutionFolderItem sourceSolutionItem, FilePath sourcePath, FilePath relativeTargetPath, string targetDirectoryID)
-		{
-			this.targetDirectoryID = targetDirectoryID;
-			this.sourcePath = sourcePath;
-			this.relativeTargetPath = relativeTargetPath;
-			this.sourceSolutionItem = sourceSolutionItem;
-		}
-		
-		internal void SetContext (DeployContext deployContext)
-		{
-			this.deployContext = deployContext;
-		}
-		
-		public SolutionFolderItem SourceSolutionItem {
-			get { return sourceSolutionItem; }
-		}
-		
-		public string DisplayName {
-			get { 
-				if (displayName != null)
-					return displayName;
-				else {
-					return FileService.AbsoluteToRelativePath (sourceSolutionItem.BaseDirectory, SourcePath);
-				}
-			}
-			set { displayName = value; }
-		}
-		
-		public FilePath SourcePath {
-			get { return sourcePath; }
-			set { sourcePath = value; }
-		}
-		
-		public FilePath RelativeTargetPath {
-			get { return relativeTargetPath; }
-			set { relativeTargetPath = value; }
-		}
+    public DeployFile (SolutionFolderItem sourceSolutionItem, FilePath sourcePath, FilePath relativeTargetPath, string targetDirectoryID)
+    {
+      this.targetDirectoryID = targetDirectoryID;
+      this.sourcePath = sourcePath;
+      this.relativeTargetPath = relativeTargetPath;
+      this.sourceSolutionItem = sourceSolutionItem;
+    }
+    
+    internal void SetContext (DeployContext deployContext)
+    {
+      this.deployContext = deployContext;
+    }
+    
+    public SolutionFolderItem SourceSolutionItem {
+      get { return sourceSolutionItem; }
+    }
+    
+    public string DisplayName {
+      get { 
+        if (displayName != null)
+          return displayName;
+        else {
+          return FileService.AbsoluteToRelativePath (sourceSolutionItem.BaseDirectory, SourcePath);
+        }
+      }
+      set { displayName = value; }
+    }
+    
+    public FilePath SourcePath {
+      get { return sourcePath; }
+      set { sourcePath = value; }
+    }
+    
+    public FilePath RelativeTargetPath {
+      get { return relativeTargetPath; }
+      set { relativeTargetPath = value; }
+    }
 
-		public string TargetDirectoryID {
-			get { return targetDirectoryID; }
-			set { targetDirectoryID = value; }
-		}
-		
-		public bool ContainsPathReferences {
-			get { return isTemplate; }
-			set { isTemplate = value; }
-		}
-		
-		public DeployFileAttributes FileAttributes {
-			get { return attributes; }
-			set { attributes = value; }
-		}
-		
-		public string ResolvedTargetFile {
-			get {
-				if (deployContext == null)
-					throw new InvalidOperationException ();
-				return deployContext.GetResolvedPath (targetDirectoryID, RelativeTargetPath);
-			}
-		}
-	}
-	
-	public class DeployFileCollection : List<DeployFile>
-	{
-		public DeployFileCollection ()
-		{
-		}
-		
-		public DeployFileCollection (DeployFileCollection other): base (other)
-		{
-		}
-	}
-	
-	[Flags]
-	public enum DeployFileAttributes
-	{
-		None = 0,
-		Executable = 1,
-		ReadOnly = 2
-	}
+    public string TargetDirectoryID {
+      get { return targetDirectoryID; }
+      set { targetDirectoryID = value; }
+    }
+    
+    public bool ContainsPathReferences {
+      get { return isTemplate; }
+      set { isTemplate = value; }
+    }
+    
+    public DeployFileAttributes FileAttributes {
+      get { return attributes; }
+      set { attributes = value; }
+    }
+    
+    public string ResolvedTargetFile {
+      get {
+        if (deployContext == null)
+          throw new InvalidOperationException ();
+        return deployContext.GetResolvedPath (targetDirectoryID, RelativeTargetPath);
+      }
+    }
+  }
+  
+  public class DeployFileCollection : List<DeployFile>
+  {
+    public DeployFileCollection ()
+    {
+    }
+    
+    public DeployFileCollection (DeployFileCollection other): base (other)
+    {
+    }
+  }
+  
+  [Flags]
+  public enum DeployFileAttributes
+  {
+    None = 0,
+    Executable = 1,
+    ReadOnly = 2
+  }
 }

@@ -32,29 +32,29 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	sealed class ProjectReferenceMaintainerCollection : IDisposable
-	{
-		List<ProjectReferenceMaintainer> referenceMaintainers;
+  sealed class ProjectReferenceMaintainerCollection : IDisposable
+  {
+    List<ProjectReferenceMaintainer> referenceMaintainers;
 
-		public ProjectReferenceMaintainerCollection (IEnumerable<NuGetProject> projects)
-		{
-			referenceMaintainers = projects
-				.Select (project => new ProjectReferenceMaintainer (project))
-				.ToList ();
-		}
+    public ProjectReferenceMaintainerCollection (IEnumerable<NuGetProject> projects)
+    {
+      referenceMaintainers = projects
+        .Select (project => new ProjectReferenceMaintainer (project))
+        .ToList ();
+    }
 
-		public void Dispose ()
-		{
-			foreach (ProjectReferenceMaintainer referenceMaintainer in referenceMaintainers) {
-				referenceMaintainer.Dispose ();
-			}
-		}
+    public void Dispose ()
+    {
+      foreach (ProjectReferenceMaintainer referenceMaintainer in referenceMaintainers) {
+        referenceMaintainer.Dispose ();
+      }
+    }
 
-		public async Task ApplyChangesAsync ()
-		{
-			foreach (ProjectReferenceMaintainer referenceMaintainer in referenceMaintainers) {
-				await referenceMaintainer.ApplyChanges ();
-			}
-		}
-	}
+    public async Task ApplyChangesAsync ()
+    {
+      foreach (ProjectReferenceMaintainer referenceMaintainer in referenceMaintainers) {
+        await referenceMaintainer.ApplyChanges ();
+      }
+    }
+  }
 }

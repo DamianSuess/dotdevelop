@@ -33,13 +33,13 @@ using System.Text;
 namespace MonoDevelop.Ide.Editor
 {
 
-	[TestFixture]
-	class SyntaxHighlightingTest_TextMate : IdeTestBase
-	{
-		[Test]
-		public void TestMatch ()
-		{
-			string highlighting = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+  [TestFixture]
+  class SyntaxHighlightingTest_TextMate : IdeTestBase
+  {
+    [Test]
+    public void TestMatch ()
+    {
+      string highlighting = @"<?xml version=""1.0"" encoding=""UTF-8""?>
 <!DOCTYPE plist PUBLIC ""-//Apple//DTD PLIST 1.0//EN"" ""http://www.apple.com/DTDs/PropertyList-1.0.dtd"">
 <plist version=""1.0"">
 <dict>
@@ -65,21 +65,21 @@ namespace MonoDevelop.Ide.Editor
 </dict>
 </plist>
 ";
-			string test = @"
+      string test = @"
 test foo this bar
 ^ source
      ^ keyword
          ^ source
               ^ keyword
 ";
-			var h = TextMateFormat.ReadHighlighting (new MemoryStream (Encoding.UTF8.GetBytes (highlighting)));
-			SyntaxHighlightingTest.RunHighlightingTest (h, test);
-		}
+      var h = TextMateFormat.ReadHighlighting (new MemoryStream (Encoding.UTF8.GetBytes (highlighting)));
+      SyntaxHighlightingTest.RunHighlightingTest (h, test);
+    }
 
-		[Test]
-		public void TestPushPop ()
-		{
-			string highlighting = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+    [Test]
+    public void TestPushPop ()
+    {
+      string highlighting = @"<?xml version=""1.0"" encoding=""UTF-8""?>
 <!DOCTYPE plist PUBLIC ""-//Apple//DTD PLIST 1.0//EN"" ""http://www.apple.com/DTDs/PropertyList-1.0.dtd"">
 <plist version=""1.0"">
 <dict>
@@ -132,7 +132,7 @@ test foo this bar
 </dict>
 </plist>
 ";
-			string test = @"
+      string test = @"
 test ""f\t"" this bar
 ^ source
      ^ punctuation.definition.string.begin
@@ -140,16 +140,16 @@ test ""f\t"" this bar
        ^ constant.character.escape
          ^ punctuation.definition.string.end
 ";
-			var h = TextMateFormat.ReadHighlighting (new MemoryStream (Encoding.UTF8.GetBytes (highlighting)));
-			SyntaxHighlightingTest.RunHighlightingTest (h, test);
-		}
+      var h = TextMateFormat.ReadHighlighting (new MemoryStream (Encoding.UTF8.GetBytes (highlighting)));
+      SyntaxHighlightingTest.RunHighlightingTest (h, test);
+    }
 
-		[Test]
-		public void TestTryScanJSonStyle ()
-		{
-			using (var stream = new MemoryStream ())
-			using (var writer = new StreamWriter (stream)) {
-				writer.Write (@"{
+    [Test]
+    public void TestTryScanJSonStyle ()
+    {
+      using (var stream = new MemoryStream ())
+      using (var writer = new StreamWriter (stream)) {
+        writer.Write (@"{
 	""information_for_contributors"": [
 		""This file has been converted from https://github.com/Microsoft/TypeScript-TmLanguage/blob/master/TypeScript.tmLanguage"",
 		""If you want to provide a fix or improvement, please create a pull request against the original repository."",
@@ -161,14 +161,14 @@ test ""f\t"" this bar
 	""fileTypes"": [
 		""ts""
 	],");
-				writer.Flush ();
-				stream.Position = 0;
-				bool result = SyntaxHighlightingService.TryScanJSonStyle (stream, out var name, out var format, out var fileTypes, out var scopeName);
-				Assert.AreEqual (true, result);
-				Assert.AreEqual ("TypeScript", name);
-				Assert.AreEqual ("source.ts", scopeName);
-				Assert.True (fileTypes.Contains ("ts"));
-			}
-		}
-	}
+        writer.Flush ();
+        stream.Position = 0;
+        bool result = SyntaxHighlightingService.TryScanJSonStyle (stream, out var name, out var format, out var fileTypes, out var scopeName);
+        Assert.AreEqual (true, result);
+        Assert.AreEqual ("TypeScript", name);
+        Assert.AreEqual ("source.ts", scopeName);
+        Assert.True (fileTypes.Contains ("ts"));
+      }
+    }
+  }
 }

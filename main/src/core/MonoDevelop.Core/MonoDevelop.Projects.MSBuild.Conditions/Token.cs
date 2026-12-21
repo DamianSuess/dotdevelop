@@ -32,106 +32,106 @@ using System.Diagnostics.Contracts;
 
 namespace MonoDevelop.Projects.MSBuild.Conditions {
 
-	internal readonly struct Token : IEquatable<Token> {
-		public Token (string tokenValue, TokenType tokenType, int position)
-		{
-			this.Value = tokenValue;
-			this.Type = tokenType;
-			this.Position = position + 1;
-		}
+  internal readonly struct Token : IEquatable<Token> {
+    public Token (string tokenValue, TokenType tokenType, int position)
+    {
+      this.Value = tokenValue;
+      this.Type = tokenType;
+      this.Position = position + 1;
+    }
 
-		public string Value { get; }
-		public TokenType Type { get; }
-		// this is 1-based
-		public int Position { get; }
+    public string Value { get; }
+    public TokenType Type { get; }
+    // this is 1-based
+    public int Position { get; }
 
-		[Pure]
-		public static string TypeAsString (TokenType tokenType)
-		{
-			switch (tokenType) {
-				case TokenType.Item:return "@";
-				case TokenType.Property:return "$";
-				case TokenType.Metadata:return "%";
-				case TokenType.Transform:return "->";
-				case TokenType.Less:return "<";
-				case TokenType.Greater:return ">";
-				case TokenType.LessOrEqual:return "<=";
-				case TokenType.GreaterOrEqual:return ">=";
-				case TokenType.Equal:return "=";
-				case TokenType.NotEqual:return "!=";
-				case TokenType.LeftParen:return "(";
-				case TokenType.RightParen:return ")";
-				case TokenType.Dot:return ".";
-				case TokenType.Comma:return ",";
-				case TokenType.Not:return "!";
-				case TokenType.And:return "and";
-				case TokenType.Or:return "or";
-				case TokenType.Apostrophe:return "'";
-				default: return tokenType.ToString ();
-			}
-		}
+    [Pure]
+    public static string TypeAsString (TokenType tokenType)
+    {
+      switch (tokenType) {
+        case TokenType.Item:return "@";
+        case TokenType.Property:return "$";
+        case TokenType.Metadata:return "%";
+        case TokenType.Transform:return "->";
+        case TokenType.Less:return "<";
+        case TokenType.Greater:return ">";
+        case TokenType.LessOrEqual:return "<=";
+        case TokenType.GreaterOrEqual:return ">=";
+        case TokenType.Equal:return "=";
+        case TokenType.NotEqual:return "!=";
+        case TokenType.LeftParen:return "(";
+        case TokenType.RightParen:return ")";
+        case TokenType.Dot:return ".";
+        case TokenType.Comma:return ",";
+        case TokenType.Not:return "!";
+        case TokenType.And:return "and";
+        case TokenType.Or:return "or";
+        case TokenType.Apostrophe:return "'";
+        default: return tokenType.ToString ();
+      }
+    }
 
-		public override string ToString ()
-		{
-			if (Type == TokenType.EOF || Type == TokenType.BOF)
-				return String.Format ("{0} at character position {1}", Type.ToString (), Position);
+    public override string ToString ()
+    {
+      if (Type == TokenType.EOF || Type == TokenType.BOF)
+        return String.Format ("{0} at character position {1}", Type.ToString (), Position);
 
-			return String.Format ("\"{0}\" at character position {1}", Value, Position);
-		}
+      return String.Format ("\"{0}\" at character position {1}", Value, Position);
+    }
 
-		public override int GetHashCode()
-		{
-			return (Value?.GetHashCode () ?? 0) ^ Type.GetHashCode () ^ Position.GetHashCode ();
-		}
+    public override int GetHashCode()
+    {
+      return (Value?.GetHashCode () ?? 0) ^ Type.GetHashCode () ^ Position.GetHashCode ();
+    }
 
-		public override bool Equals (object obj)
-		{
-			if (!(obj is Token))
-				return false;
+    public override bool Equals (object obj)
+    {
+      if (!(obj is Token))
+        return false;
 
-			var other = (Token)obj;
-			return Equals (other);
-		}
+      var other = (Token)obj;
+      return Equals (other);
+    }
 
-		public bool Equals (Token other)
-		{
-			return Value == other.Value && Type == other.Type && Position == other.Position;
-		}
-	}
-	
-	internal enum TokenType {
-		EOF,
-		BOF,
-		Number,
-		String,
-		//Keyword,
-		Punct,
-		WhiteSpace,
-		Item,
-		Property,
-		Metadata,
-		FunctionName,
-		Transform,
-//		LiteralSubExpression,
+    public bool Equals (Token other)
+    {
+      return Value == other.Value && Type == other.Type && Position == other.Position;
+    }
+  }
+  
+  internal enum TokenType {
+    EOF,
+    BOF,
+    Number,
+    String,
+    //Keyword,
+    Punct,
+    WhiteSpace,
+    Item,
+    Property,
+    Metadata,
+    FunctionName,
+    Transform,
+//    LiteralSubExpression,
 
-		FirstPunct,
+    FirstPunct,
 
-		Less,
-		Greater,
-		LessOrEqual,
-		GreaterOrEqual,
-		Equal,
-		NotEqual,
-		LeftParen,
-		RightParen,
-		Dot,
-		Comma,
-		Not,
-		And,
-		Or,
-		Apostrophe,
-		
-		LastPunct,
-		Invalid,
-	}
+    Less,
+    Greater,
+    LessOrEqual,
+    GreaterOrEqual,
+    Equal,
+    NotEqual,
+    LeftParen,
+    RightParen,
+    Dot,
+    Comma,
+    Not,
+    And,
+    Or,
+    Apostrophe,
+    
+    LastPunct,
+    Invalid,
+  }
 }

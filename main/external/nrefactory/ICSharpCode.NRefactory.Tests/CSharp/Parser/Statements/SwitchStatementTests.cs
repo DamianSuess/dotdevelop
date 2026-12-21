@@ -21,15 +21,15 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class SwitchStatementTests
-	{
-		[Test]
-		public void SwitchStatementTest()
-		{
-			SwitchStatement switchStmt = ParseUtilCSharp.ParseStatement<SwitchStatement>("switch (a) { case 4: case 5: break; case 6: break; default: break; }");
-			Assert.AreEqual("a", ((IdentifierExpression)switchStmt.Expression).Identifier);
-			// TODO: Extend test
-		}
-	}
+  [TestFixture]
+  public class SwitchStatementTests
+  {
+    [Test]
+    public void SwitchStatementTest()
+    {
+      SwitchStatement switchStmt = ParseUtilCSharp.ParseStatement<SwitchStatement>("switch (a) { case 4: case 5: break; case 6: break; default: break; }");
+      Assert.AreEqual("a", ((IdentifierExpression)switchStmt.Expression).Identifier);
+      // TODO: Extend test
+    }
+  }
 }

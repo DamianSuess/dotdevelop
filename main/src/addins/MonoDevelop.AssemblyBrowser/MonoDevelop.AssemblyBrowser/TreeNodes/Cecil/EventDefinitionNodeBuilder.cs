@@ -43,76 +43,76 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class EventDefinitionNodeBuilder : AssemblyBrowserTypeNodeBuilder, IAssemblyBrowserNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(IEvent); }
-		}
-		
-		public EventDefinitionNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
-		{
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var evt = (IEvent)dataObject;
-			return evt.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var evt = (IEvent)dataObject;
-			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (evt.GetDisplayString ());
-			var accessor = evt.AddAccessor ?? evt.RemoveAccessor;
+  class EventDefinitionNodeBuilder : AssemblyBrowserTypeNodeBuilder, IAssemblyBrowserNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(IEvent); }
+    }
+    
+    public EventDefinitionNodeBuilder (AssemblyBrowserWidget widget) : base (widget)
+    {
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var evt = (IEvent)dataObject;
+      return evt.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var evt = (IEvent)dataObject;
+      nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (evt.GetDisplayString ());
+      var accessor = evt.AddAccessor ?? evt.RemoveAccessor;
 
-			if (!accessor.IsPublic ())
-				nodeInfo.Label = MethodDefinitionNodeBuilder.FormatPrivate (nodeInfo.Label);
+      if (!accessor.IsPublic ())
+        nodeInfo.Label = MethodDefinitionNodeBuilder.FormatPrivate (nodeInfo.Label);
 
-			nodeInfo.Icon = Context.GetIcon (GetStockIcon (evt));
-		}
+      nodeInfo.Icon = Context.GetIcon (GetStockIcon (evt));
+    }
 
-		public static IconId GetStockIcon (IEvent evt)
-		{
-			var accessor = evt.AddAccessor ?? evt.RemoveAccessor;
-			return MethodDefinitionNodeBuilder.GetStockIcon (accessor);
-		}
+    public static IconId GetStockIcon (IEvent evt)
+    {
+      var accessor = evt.AddAccessor ?? evt.RemoveAccessor;
+      return MethodDefinitionNodeBuilder.GetStockIcon (accessor);
+    }
 
-		public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
-		{
-			var evt = (IEvent)dataObject;
-			if (evt.AddAccessor != null)
-				ctx.AddChild (evt.AddAccessor);
-			if (evt.RemoveAccessor != null)
-				ctx.AddChild (evt.RemoveAccessor);
-			if (evt.InvokeAccessor != null)
-				ctx.AddChild (evt.InvokeAccessor);
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return false;
-		}
+    public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
+    {
+      var evt = (IEvent)dataObject;
+      if (evt.AddAccessor != null)
+        ctx.AddChild (evt.AddAccessor);
+      if (evt.RemoveAccessor != null)
+        ctx.AddChild (evt.RemoveAccessor);
+      if (evt.InvokeAccessor != null)
+        ctx.AddChild (evt.InvokeAccessor);
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return false;
+    }
 
-		#region IAssemblyBrowserNodeBuilder
-		Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DisassembleAsync (TextEditor data, ITreeNavigator navigator)
-		{
-			if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
-				return EmptyReferenceSegmentTask;
-			var evt = (IEvent)navigator.DataItem;
-			return MethodDefinitionNodeBuilder.DisassembleAsync (data, rd => rd.DisassembleEvent (evt.ParentModule.PEFile, (System.Reflection.Metadata.EventDefinitionHandle)evt.MetadataToken));
-		}
+    #region IAssemblyBrowserNodeBuilder
+    Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DisassembleAsync (TextEditor data, ITreeNavigator navigator)
+    {
+      if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
+        return EmptyReferenceSegmentTask;
+      var evt = (IEvent)navigator.DataItem;
+      return MethodDefinitionNodeBuilder.DisassembleAsync (data, rd => rd.DisassembleEvent (evt.ParentModule.PEFile, (System.Reflection.Metadata.EventDefinitionHandle)evt.MetadataToken));
+    }
 
-		Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
-		{
-			if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
-				return EmptyReferenceSegmentTask;
-			var evt = navigator.DataItem as IEvent;
-			if (evt == null)
-				return EmptyReferenceSegmentTask;
-			return MethodDefinitionNodeBuilder.DecompileAsync (data, MethodDefinitionNodeBuilder.GetAssemblyLoader (navigator), b => b.Decompile (evt.MetadataToken), flags: flags);
-		}
+    Task<List<ReferenceSegment>> IAssemblyBrowserNodeBuilder.DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
+    {
+      if (MethodDefinitionNodeBuilder.HandleSourceCodeEntity (navigator, data)) 
+        return EmptyReferenceSegmentTask;
+      var evt = navigator.DataItem as IEvent;
+      if (evt == null)
+        return EmptyReferenceSegmentTask;
+      return MethodDefinitionNodeBuilder.DecompileAsync (data, MethodDefinitionNodeBuilder.GetAssemblyLoader (navigator), b => b.Decompile (evt.MetadataToken), flags: flags);
+    }
 
-		#endregion
-		
-	}
+    #endregion
+    
+  }
 }

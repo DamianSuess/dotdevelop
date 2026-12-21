@@ -89,27 +89,27 @@
     <glob pattern="*.mdsx"/>
   </mime-type>
   <mime-type type="application/x-mdp">
-  	<sub-class-of type="text/plain"/>
+    <sub-class-of type="text/plain"/>
     <comment xml:lang="en">MonoDevelop project</comment>
     <glob pattern="*.mdp"/>
   </mime-type>
   <mime-type type="application/x-mds">
-  	<sub-class-of type="text/plain"/>
+    <sub-class-of type="text/plain"/>
     <comment xml:lang="en">MonoDevelop solution</comment>
     <glob pattern="*.mds"/>
   </mime-type>
   <mime-type type="application/x-csproj">
-  	<sub-class-of type="text/plain"/>
+    <sub-class-of type="text/plain"/>
     <comment xml:lang="en">Visual Studio .NET C# project</comment>
     <glob pattern="*.csproj"/>
   </mime-type>
   <mime-type type="application/x-vbproj">
-  	<sub-class-of type="text/plain"/>
+    <sub-class-of type="text/plain"/>
     <comment xml:lang="en">Visual Studio .NET VB.NET project</comment>
     <glob pattern="*.vbproj"/>
   </mime-type>
   <mime-type type="application/x-sln">
-  	<sub-class-of type="text/plain"/>
+    <sub-class-of type="text/plain"/>
     <comment xml:lang="en">Visual Studio .NET Solution</comment>
     <glob pattern="*.sln"/>
   </mime-type>

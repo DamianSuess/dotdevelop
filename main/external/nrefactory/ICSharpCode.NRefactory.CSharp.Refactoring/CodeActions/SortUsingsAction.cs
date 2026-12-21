@@ -33,66 +33,66 @@ using ICSharpCode.NRefactory.TypeSystem.Implementation;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Sort usings", Description = "Sorts usings by their origin and then alphabetically.")]
-	public class SortUsingsAction: CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var usingNode = FindUsingNodeAtCursor(context);
-			if (usingNode == null)
-				yield break;
+  [ContextAction("Sort usings", Description = "Sorts usings by their origin and then alphabetically.")]
+  public class SortUsingsAction: CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var usingNode = FindUsingNodeAtCursor(context);
+      if (usingNode == null)
+        yield break;
 
-			yield return new CodeAction(context.TranslateString("Sort usings"), script =>
-			{
-				var blocks = EnumerateUsingBlocks(context.RootNode);
+      yield return new CodeAction(context.TranslateString("Sort usings"), script =>
+      {
+        var blocks = EnumerateUsingBlocks(context.RootNode);
 
-				foreach (var block in blocks)
-				{
-					var originalNodes = block.ToArray();
-					var sortedNodes = UsingHelper.SortUsingBlock(originalNodes, context).ToArray();
+        foreach (var block in blocks)
+        {
+          var originalNodes = block.ToArray();
+          var sortedNodes = UsingHelper.SortUsingBlock(originalNodes, context).ToArray();
 
-					for (var i = 0; i < originalNodes.Length; ++i)
-						script.Replace(originalNodes[i], sortedNodes[i].Clone());
-				}
-			}, usingNode);
-		}
+          for (var i = 0; i < originalNodes.Length; ++i)
+            script.Replace(originalNodes[i], sortedNodes[i].Clone());
+        }
+      }, usingNode);
+    }
 
-		static AstNode FindUsingNodeAtCursor(RefactoringContext context)
-		{
-			// If cursor is inside using declaration
-			var locationAsIs = context.Location;
-			// If cursor is at end of line with using declaration
-			var locationLeft = new TextLocation(locationAsIs.Line, locationAsIs.Column - 1);
+    static AstNode FindUsingNodeAtCursor(RefactoringContext context)
+    {
+      // If cursor is inside using declaration
+      var locationAsIs = context.Location;
+      // If cursor is at end of line with using declaration
+      var locationLeft = new TextLocation(locationAsIs.Line, locationAsIs.Column - 1);
 
-			var possibleNodes = new[] { locationAsIs, locationLeft }
-				.Select(_ => context.RootNode.GetNodeAt(_, IsUsingDeclaration));
-			var usingNode = possibleNodes.Where(_ => _ != null).Distinct().SingleOrDefault();
+      var possibleNodes = new[] { locationAsIs, locationLeft }
+        .Select(_ => context.RootNode.GetNodeAt(_, IsUsingDeclaration));
+      var usingNode = possibleNodes.Where(_ => _ != null).Distinct().SingleOrDefault();
 
-			return usingNode;
-		}
+      return usingNode;
+    }
 
-		static bool IsUsingDeclaration(AstNode node)
-		{
-			return node is UsingDeclaration || node is UsingAliasDeclaration;
-		}
+    static bool IsUsingDeclaration(AstNode node)
+    {
+      return node is UsingDeclaration || node is UsingAliasDeclaration;
+    }
 
-		static IEnumerable<IEnumerable<AstNode>> EnumerateUsingBlocks(AstNode root)
-		{
-			var alreadyAddedNodes = new HashSet<AstNode>();
+    static IEnumerable<IEnumerable<AstNode>> EnumerateUsingBlocks(AstNode root)
+    {
+      var alreadyAddedNodes = new HashSet<AstNode>();
 
-			foreach (var child in root.Descendants)
-				if (IsUsingDeclaration(child) && !alreadyAddedNodes.Contains(child)) {
-					var blockNodes = EnumerateUsingBlockNodes(child);
+      foreach (var child in root.Descendants)
+        if (IsUsingDeclaration(child) && !alreadyAddedNodes.Contains(child)) {
+          var blockNodes = EnumerateUsingBlockNodes(child);
 
-					alreadyAddedNodes.UnionWith(blockNodes);
-					yield return blockNodes;
-				}
-		}
+          alreadyAddedNodes.UnionWith(blockNodes);
+          yield return blockNodes;
+        }
+    }
 
-		static IEnumerable<AstNode> EnumerateUsingBlockNodes(AstNode firstNode)
-		{
-			for (var node = firstNode; IsUsingDeclaration(node); node = node.GetNextSibling (n => n.Role != Roles.NewLine))
-				yield return node;
-		}
-	}
+    static IEnumerable<AstNode> EnumerateUsingBlockNodes(AstNode firstNode)
+    {
+      for (var node = firstNode; IsUsingDeclaration(node); node = node.GetNextSibling (n => n.Role != Roles.NewLine))
+        yield return node;
+    }
+  }
 }

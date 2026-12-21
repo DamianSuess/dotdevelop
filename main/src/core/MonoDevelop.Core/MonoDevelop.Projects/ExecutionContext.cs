@@ -31,45 +31,45 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects
 {
-	[Serializable]
-	public sealed class ExecutionContext
-	{
-		IExecutionHandler executionHandler;
-		OperationConsoleFactory consoleFactory;
-		ExecutionTarget executionTarget;
-		
-		public ExecutionContext (IExecutionMode executionMode, OperationConsoleFactory consoleFactory, ExecutionTarget target)
-			: this (executionMode.ExecutionHandler, consoleFactory, target)
-		{
-		}
-		
-		public ExecutionContext (IExecutionHandler executionHandler, OperationConsoleFactory consoleFactory, ExecutionTarget target)
-		{
-			var targetedHandler = executionHandler as ITargetedExecutionHandler;
-			if (targetedHandler != null)
-				target = targetedHandler.Target ?? target;
+  [Serializable]
+  public sealed class ExecutionContext
+  {
+    IExecutionHandler executionHandler;
+    OperationConsoleFactory consoleFactory;
+    ExecutionTarget executionTarget;
+    
+    public ExecutionContext (IExecutionMode executionMode, OperationConsoleFactory consoleFactory, ExecutionTarget target)
+      : this (executionMode.ExecutionHandler, consoleFactory, target)
+    {
+    }
+    
+    public ExecutionContext (IExecutionHandler executionHandler, OperationConsoleFactory consoleFactory, ExecutionTarget target)
+    {
+      var targetedHandler = executionHandler as ITargetedExecutionHandler;
+      if (targetedHandler != null)
+        target = targetedHandler.Target ?? target;
 
-			this.executionHandler = executionHandler;
-			this.consoleFactory = consoleFactory;
-			this.executionTarget = target;
-		}
-		
-		public IExecutionHandler ExecutionHandler {
-			get { return executionHandler; }
-		}
-		
-		public ExecutionTarget ExecutionTarget {
-			get { return executionTarget; }
-		}
-		
-		public OperationConsoleFactory ConsoleFactory {
-			get { return consoleFactory; }
-		}
-		
-		public ExternalConsoleFactory ExternalConsoleFactory {
-			get { return MonoDevelop.Core.Execution.ExternalConsoleFactory.Instance; }
-		}
+      this.executionHandler = executionHandler;
+      this.consoleFactory = consoleFactory;
+      this.executionTarget = target;
+    }
+    
+    public IExecutionHandler ExecutionHandler {
+      get { return executionHandler; }
+    }
+    
+    public ExecutionTarget ExecutionTarget {
+      get { return executionTarget; }
+    }
+    
+    public OperationConsoleFactory ConsoleFactory {
+      get { return consoleFactory; }
+    }
+    
+    public ExternalConsoleFactory ExternalConsoleFactory {
+      get { return MonoDevelop.Core.Execution.ExternalConsoleFactory.Instance; }
+    }
 
-		internal object RunConfiguration { get; set; }
-	}
+    internal object RunConfiguration { get; set; }
+  }
 }

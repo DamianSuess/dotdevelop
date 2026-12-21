@@ -30,16 +30,16 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.VBNetBinding
 {
-	public class Import: ProjectItem
-	{
-		public Import ()
-		{
-			ItemName = "Import";
-		}
-		
-		public Import (string include): this ()
-		{
-			Include = include;
-		}
-	}
+  public class Import: ProjectItem
+  {
+    public Import ()
+    {
+      ItemName = "Import";
+    }
+    
+    public Import (string include): this ()
+    {
+      Include = include;
+    }
+  }
 }

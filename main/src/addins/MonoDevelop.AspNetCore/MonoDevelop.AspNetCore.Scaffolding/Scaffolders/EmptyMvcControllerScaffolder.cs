@@ -28,12 +28,12 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class EmptyMvcControllerScaffolder : ControllerScaffolder
-	{
-		public override string Name => GettextCatalog.GetString("MVC Controller - Empty");
+  class EmptyMvcControllerScaffolder : ControllerScaffolder
+  {
+    public override string Name => GettextCatalog.GetString("MVC Controller - Empty");
 
-		public EmptyMvcControllerScaffolder (ScaffolderArgs args) : base (args) { }
+    public EmptyMvcControllerScaffolder (ScaffolderArgs args) : base (args) { }
 
-		public override IEnumerable<ScaffolderField> Fields => nameField;
-	}
+    public override IEnumerable<ScaffolderField> Fields => nameField;
+  }
 }

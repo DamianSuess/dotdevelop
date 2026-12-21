@@ -38,184 +38,184 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Debugger.VSTextView.PinnedWatches
 {
-	sealed class PinnedWatchAdornmentManager : IDisposable
-	{
-		readonly Dictionary<PinnedWatch, NSView> adornments = new Dictionary<PinnedWatch, NSView> ();
-		readonly ICocoaViewFactory cocoaViewFactory;
-		readonly IXPlatAdornmentLayer layer;
-		readonly ICocoaTextView textView;
-		readonly string path;
-		bool debugging;
+  sealed class PinnedWatchAdornmentManager : IDisposable
+  {
+    readonly Dictionary<PinnedWatch, NSView> adornments = new Dictionary<PinnedWatch, NSView> ();
+    readonly ICocoaViewFactory cocoaViewFactory;
+    readonly IXPlatAdornmentLayer layer;
+    readonly ICocoaTextView textView;
+    readonly string path;
+    bool debugging;
 
-		public PinnedWatchAdornmentManager (ICocoaViewFactory cocoaViewFactory, ICocoaTextView textView)
-		{
-			path = textView.TextDataModel.DocumentBuffer.GetFilePathOrNull ();
+    public PinnedWatchAdornmentManager (ICocoaViewFactory cocoaViewFactory, ICocoaTextView textView)
+    {
+      path = textView.TextDataModel.DocumentBuffer.GetFilePathOrNull ();
 
-			if (path == null)
-				return;
+      if (path == null)
+        return;
 
-			DebuggingService.PinnedWatches.WatchAdded += OnWatchAdded;
-			DebuggingService.PinnedWatches.WatchChanged += OnWatchChanged;
-			DebuggingService.PinnedWatches.WatchRemoved += OnWatchRemoved;
-			DebuggingService.DebugSessionStarted += OnDebugSessionStarted;
-			DebuggingService.StoppedEvent += OnDebuggingSessionStopped;
-			DebuggingService.VariableChanged += OnVariableChanged;
+      DebuggingService.PinnedWatches.WatchAdded += OnWatchAdded;
+      DebuggingService.PinnedWatches.WatchChanged += OnWatchChanged;
+      DebuggingService.PinnedWatches.WatchRemoved += OnWatchRemoved;
+      DebuggingService.DebugSessionStarted += OnDebugSessionStarted;
+      DebuggingService.StoppedEvent += OnDebuggingSessionStopped;
+      DebuggingService.VariableChanged += OnVariableChanged;
 
-			this.layer = textView.GetXPlatAdornmentLayer ("PinnedWatch");
-			this.cocoaViewFactory = cocoaViewFactory;
-			this.textView = textView;
+      this.layer = textView.GetXPlatAdornmentLayer ("PinnedWatch");
+      this.cocoaViewFactory = cocoaViewFactory;
+      this.textView = textView;
 
-			this.textView.LayoutChanged += OnTextViewLayoutChanged;
+      this.textView.LayoutChanged += OnTextViewLayoutChanged;
 
-			if (DebuggingService.IsDebugging) {
-				RenderAllAdornments ();
-				debugging = true;
-			}
-		}
+      if (DebuggingService.IsDebugging) {
+        RenderAllAdornments ();
+        debugging = true;
+      }
+    }
 
-		void OnWatchAdded (object sender, PinnedWatchEventArgs e)
-		{
-			if (!debugging || e.Watch.File != path)
-				return;
+    void OnWatchAdded (object sender, PinnedWatchEventArgs e)
+    {
+      if (!debugging || e.Watch.File != path)
+        return;
 
-			RenderAdornment (e.Watch);
-		}
+      RenderAdornment (e.Watch);
+    }
 
-		void OnWatchChanged (object sender, PinnedWatchEventArgs e)
-		{
-			if (!debugging || e.Watch.File != path)
-				return;
+    void OnWatchChanged (object sender, PinnedWatchEventArgs e)
+    {
+      if (!debugging || e.Watch.File != path)
+        return;
 
-			if (!adornments.TryGetValue (e.Watch, out var adornment))
-				return;
+      if (!adornments.TryGetValue (e.Watch, out var adornment))
+        return;
 
-			var view = (PinnedWatchView) ((ICocoaMaterialView) adornment).ContentView;
+      var view = (PinnedWatchView) ((ICocoaMaterialView) adornment).ContentView;
 
-			view.SetObjectValue (e.Watch.Value);
-		}
+      view.SetObjectValue (e.Watch.Value);
+    }
 
-		void OnWatchRemoved (object sender, PinnedWatchEventArgs e)
-		{
-			if (!debugging || e.Watch.File != path)
-				return;
+    void OnWatchRemoved (object sender, PinnedWatchEventArgs e)
+    {
+      if (!debugging || e.Watch.File != path)
+        return;
 
-			layer.RemoveAdornmentsByTag (e.Watch);
-			adornments.Remove (e.Watch);
-		}
+      layer.RemoveAdornmentsByTag (e.Watch);
+      adornments.Remove (e.Watch);
+    }
 
-		private void OnVariableChanged (object sender, EventArgs e)
-		{
-			if (!debugging)
-				return;
+    private void OnVariableChanged (object sender, EventArgs e)
+    {
+      if (!debugging)
+        return;
 
-			foreach (var watch in adornments) {
-				var view = (PinnedWatchView)((ICocoaMaterialView)watch.Value).ContentView;
-				view.Refresh ();
-			}
-		}
+      foreach (var watch in adornments) {
+        var view = (PinnedWatchView)((ICocoaMaterialView)watch.Value).ContentView;
+        view.Refresh ();
+      }
+    }
 
-		SnapshotSpan GetSnapshotSpan (PinnedWatch watch)
-		{
-			var newSpan = textView.TextSnapshot.SpanFromMDColumnAndLine (watch.Line, watch.Column, watch.EndLine, watch.EndColumn);
-			var trackingSpan = textView.TextSnapshot.CreateTrackingSpan (newSpan, SpanTrackingMode.EdgeInclusive);
-			return trackingSpan.GetSpan (textView.TextSnapshot);
-		}
+    SnapshotSpan GetSnapshotSpan (PinnedWatch watch)
+    {
+      var newSpan = textView.TextSnapshot.SpanFromMDColumnAndLine (watch.Line, watch.Column, watch.EndLine, watch.EndColumn);
+      var trackingSpan = textView.TextSnapshot.CreateTrackingSpan (newSpan, SpanTrackingMode.EdgeInclusive);
+      return trackingSpan.GetSpan (textView.TextSnapshot);
+    }
 
-		void RenderAdornment (PinnedWatch watch)
-		{
-			var span = GetSnapshotSpan (watch);
+    void RenderAdornment (PinnedWatch watch)
+    {
+      var span = GetSnapshotSpan (watch);
 
-			if (textView.TextViewLines == null)
-				return;
+      if (textView.TextViewLines == null)
+        return;
 
-			if (!textView.TextViewLines.FormattedSpan.Contains (span.End))
-				return;
+      if (!textView.TextViewLines.FormattedSpan.Contains (span.End))
+        return;
 
-			var pinnedWatchView = new PinnedWatchView (watch, DebuggingService.CurrentFrame);
-			var materialView = cocoaViewFactory.CreateMaterialView ();
-			materialView.Material = NSVisualEffectMaterial.WindowBackground;
-			materialView.ContentView = pinnedWatchView;
-			materialView.CornerRadius = 3;
+      var pinnedWatchView = new PinnedWatchView (watch, DebuggingService.CurrentFrame);
+      var materialView = cocoaViewFactory.CreateMaterialView ();
+      materialView.Material = NSVisualEffectMaterial.WindowBackground;
+      materialView.ContentView = pinnedWatchView;
+      materialView.CornerRadius = 3;
 
-			var view = (NSView) materialView;
-			view.WantsLayer = true;
+      var view = (NSView) materialView;
+      view.WantsLayer = true;
 
-			UpdateAdornmentLayout (watch, view, span);
+      UpdateAdornmentLayout (watch, view, span);
 
-			adornments [watch] = view;
-		}
+      adornments [watch] = view;
+    }
 
-		void UpdateAdornmentLayout (PinnedWatch watch, NSView view, SnapshotSpan span)
-		{
-			try {
-				if (!textView.TextViewLines.IntersectsBufferSpan (span)) {
-					layer.RemoveAdornment (view);
-					return;
-				}
+    void UpdateAdornmentLayout (PinnedWatch watch, NSView view, SnapshotSpan span)
+    {
+      try {
+        if (!textView.TextViewLines.IntersectsBufferSpan (span)) {
+          layer.RemoveAdornment (view);
+          return;
+        }
 
-				var charBound = textView.TextViewLines.GetCharacterBounds (span.End);
-				var origin = new CGPoint (
-					Math.Round (charBound.Left),
-					Math.Round (charBound.TextTop + charBound.TextHeight / 2 - view.Frame.Height / 2));
-				view.SetFrameOrigin (origin);
+        var charBound = textView.TextViewLines.GetCharacterBounds (span.End);
+        var origin = new CGPoint (
+          Math.Round (charBound.Left),
+          Math.Round (charBound.TextTop + charBound.TextHeight / 2 - view.Frame.Height / 2));
+        view.SetFrameOrigin (origin);
 
-				if (view.Superview == null || view.VisibleRect () == CGRect.Empty) {
-					layer.RemoveAdornment (view);
-					layer.AddAdornment (XPlatAdornmentPositioningBehavior.TextRelative, span, watch, view, null);
-				}
-			} catch (Exception ex) {
-				view.SetFrameOrigin (default);
-				LoggingService.LogInternalError ("https://vsmac.dev/923058", ex);
-			}
-		}
+        if (view.Superview == null || view.VisibleRect () == CGRect.Empty) {
+          layer.RemoveAdornment (view);
+          layer.AddAdornment (XPlatAdornmentPositioningBehavior.TextRelative, span, watch, view, null);
+        }
+      } catch (Exception ex) {
+        view.SetFrameOrigin (default);
+        LoggingService.LogInternalError ("https://vsmac.dev/923058", ex);
+      }
+    }
 
-		void RenderAllAdornments ()
-		{
-			foreach (var watch in DebuggingService.PinnedWatches.GetWatchesForFile (path))
-				RenderAdornment (watch);
-		}
+    void RenderAllAdornments ()
+    {
+      foreach (var watch in DebuggingService.PinnedWatches.GetWatchesForFile (path))
+        RenderAdornment (watch);
+    }
 
-		void OnDebugSessionStarted (object sender, EventArgs e)
-		{
-			if (debugging || !DebuggingService.IsDebugging)
-				return;
+    void OnDebugSessionStarted (object sender, EventArgs e)
+    {
+      if (debugging || !DebuggingService.IsDebugging)
+        return;
 
-			RenderAllAdornments ();
-			debugging = true;
-		}
+      RenderAllAdornments ();
+      debugging = true;
+    }
 
-		void OnDebuggingSessionStopped (object sender, EventArgs e)
-		{
-			if (DebuggingService.IsDebugging)
-				return;
+    void OnDebuggingSessionStopped (object sender, EventArgs e)
+    {
+      if (DebuggingService.IsDebugging)
+        return;
 
-			layer.RemoveAllAdornments ();
-			adornments.Clear ();
-			debugging = false;
-		}
+      layer.RemoveAllAdornments ();
+      adornments.Clear ();
+      debugging = false;
+    }
 
-		void OnTextViewLayoutChanged (object sender, TextViewLayoutChangedEventArgs e)
-		{
-			if (!DebuggingService.IsDebugging)
-				return;
+    void OnTextViewLayoutChanged (object sender, TextViewLayoutChangedEventArgs e)
+    {
+      if (!DebuggingService.IsDebugging)
+        return;
 
-			foreach (var adornmentPair in adornments)
-				UpdateAdornmentLayout (adornmentPair.Key, adornmentPair.Value, GetSnapshotSpan(adornmentPair.Key));
-		}
+      foreach (var adornmentPair in adornments)
+        UpdateAdornmentLayout (adornmentPair.Key, adornmentPair.Value, GetSnapshotSpan(adornmentPair.Key));
+    }
 
-		public void Dispose ()
-		{
-			if (path == null)
-				return;
+    public void Dispose ()
+    {
+      if (path == null)
+        return;
 
-			DebuggingService.PinnedWatches.WatchAdded -= OnWatchAdded;
-			DebuggingService.PinnedWatches.WatchChanged -= OnWatchChanged;
-			DebuggingService.PinnedWatches.WatchRemoved -= OnWatchRemoved;
-			DebuggingService.DebugSessionStarted -= OnDebugSessionStarted;
-			DebuggingService.StoppedEvent -= OnDebuggingSessionStopped;
-			DebuggingService.VariableChanged -= OnVariableChanged;
+      DebuggingService.PinnedWatches.WatchAdded -= OnWatchAdded;
+      DebuggingService.PinnedWatches.WatchChanged -= OnWatchChanged;
+      DebuggingService.PinnedWatches.WatchRemoved -= OnWatchRemoved;
+      DebuggingService.DebugSessionStarted -= OnDebugSessionStarted;
+      DebuggingService.StoppedEvent -= OnDebuggingSessionStopped;
+      DebuggingService.VariableChanged -= OnVariableChanged;
 
-			textView.LayoutChanged -= OnTextViewLayoutChanged;
-		}
-	}
+      textView.LayoutChanged -= OnTextViewLayoutChanged;
+    }
+  }
 }

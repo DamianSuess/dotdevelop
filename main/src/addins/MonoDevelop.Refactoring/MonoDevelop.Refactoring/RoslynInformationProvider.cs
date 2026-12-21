@@ -30,14 +30,14 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Refactoring
 {
-	sealed class RoslynInformationProvider : ISystemInformationProvider
-	{
-		public string Title => "Roslyn (Language Service)";
+  sealed class RoslynInformationProvider : ISystemInformationProvider
+  {
+    public string Title => "Roslyn (Language Service)";
 
-		public string Description
-			=> typeof (Microsoft.CodeAnalysis.Compilation)
-				.Assembly
-				.GetCustomAttribute<AssemblyInformationalVersionAttribute> ()
-				.InformationalVersion;
-	}
+    public string Description
+      => typeof (Microsoft.CodeAnalysis.Compilation)
+        .Assembly
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute> ()
+        .InformationalVersion;
+  }
 }

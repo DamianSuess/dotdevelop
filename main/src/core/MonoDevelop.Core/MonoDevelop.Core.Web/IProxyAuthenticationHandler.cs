@@ -20,44 +20,44 @@ using System.Net;
 
 namespace MonoDevelop.Core.Web
 {
-	///<summary>Proxy authentication handler.</summary>
-	[Obsolete]
-	public interface IProxyAuthenticationHandler
-	{
-		/// <summary>
-		/// Adds a proxy to the cache.
-		/// </summary>
-		/// <param name="proxy">Proxy.</param>
-		void AddProxyToCache (IWebProxy proxy);
+  ///<summary>Proxy authentication handler.</summary>
+  [Obsolete]
+  public interface IProxyAuthenticationHandler
+  {
+    /// <summary>
+    /// Adds a proxy to the cache.
+    /// </summary>
+    /// <param name="proxy">Proxy.</param>
+    void AddProxyToCache (IWebProxy proxy);
 
-		/// <summary>
-		/// Gets a cached proxy for the Url, if available.
-		/// </summary>
-		/// <returns>The cached proxy.</returns>
-		/// <param name="uri">URI for which the proxy will be used.</param>
-		IWebProxy GetCachedProxy (Uri uri);
+    /// <summary>
+    /// Gets a cached proxy for the Url, if available.
+    /// </summary>
+    /// <returns>The cached proxy.</returns>
+    /// <param name="uri">URI for which the proxy will be used.</param>
+    IWebProxy GetCachedProxy (Uri uri);
 
-		/// <summary>
-		/// Adds credentials to the cache.
-		/// </summary>
-		/// <param name="uri">URI for which the credentials are valid.</param>
-		/// <param name="credentials">Credentials.</param>
-		void AddCredentialsToCache (Uri uri, ICredentials credentials);
+    /// <summary>
+    /// Adds credentials to the cache.
+    /// </summary>
+    /// <param name="uri">URI for which the credentials are valid.</param>
+    /// <param name="credentials">Credentials.</param>
+    void AddCredentialsToCache (Uri uri, ICredentials credentials);
 
-		/// <summary>
-		/// Gets cached credentials, if available.
-		/// </summary>
-		/// <returns>The cached credentials.</returns>
-		/// <param name="uri">URI for which the credentials will be used.</param>
-		ICredentials GetCachedCredentials (Uri uri);
+    /// <summary>
+    /// Gets cached credentials, if available.
+    /// </summary>
+    /// <returns>The cached credentials.</returns>
+    /// <param name="uri">URI for which the credentials will be used.</param>
+    ICredentials GetCachedCredentials (Uri uri);
 
-		/// <summary>
-		/// Gets credentials from user.
-		/// </summary>
-		/// <returns>The credentials from user.</returns>
-		/// <param name="request">Request for which the credentials will be used.</param>
-		/// <param name="credentialType">Type of the credentials.</param>
-		/// <param name="retrying">Whether retrying.</param>
-		ICredentials GetCredentialsFromUser (HttpWebRequest request, CredentialType credentialType, bool retrying);
-	}
+    /// <summary>
+    /// Gets credentials from user.
+    /// </summary>
+    /// <returns>The credentials from user.</returns>
+    /// <param name="request">Request for which the credentials will be used.</param>
+    /// <param name="credentialType">Type of the credentials.</param>
+    /// <param name="retrying">Whether retrying.</param>
+    ICredentials GetCredentialsFromUser (HttpWebRequest request, CredentialType credentialType, bool retrying);
+  }
 }

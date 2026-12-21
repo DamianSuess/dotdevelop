@@ -33,106 +33,106 @@ using Roslyn.Utilities;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	// exporting both Abstract and HostDiagnosticUpdateSource is just to make testing easier.
-	// use HostDiagnosticUpdateSource when abstract one is not needed for testing purpose
+  // exporting both Abstract and HostDiagnosticUpdateSource is just to make testing easier.
+  // use HostDiagnosticUpdateSource when abstract one is not needed for testing purpose
 
-	// FIXME: Not sure we can use this until roslyn supports multi-workspace or we go single workspace
-	//[Export (typeof (AbstractHostDiagnosticUpdateSource))]
-	//[Export (typeof (HostDiagnosticUpdateSource))]
-	internal sealed class HostDiagnosticUpdateSource : AbstractHostDiagnosticUpdateSource
-	{
-		private readonly MonoDevelopWorkspace _workspace;
-		private readonly object _gate = new object ();
-		private readonly Dictionary<ProjectId, HashSet<object>> _diagnosticMap = new Dictionary<ProjectId, HashSet<object>> ();
+  // FIXME: Not sure we can use this until roslyn supports multi-workspace or we go single workspace
+  //[Export (typeof (AbstractHostDiagnosticUpdateSource))]
+  //[Export (typeof (HostDiagnosticUpdateSource))]
+  internal sealed class HostDiagnosticUpdateSource : AbstractHostDiagnosticUpdateSource
+  {
+    private readonly MonoDevelopWorkspace _workspace;
+    private readonly object _gate = new object ();
+    private readonly Dictionary<ProjectId, HashSet<object>> _diagnosticMap = new Dictionary<ProjectId, HashSet<object>> ();
 
-		public HostDiagnosticUpdateSource (MonoDevelopWorkspace workspace, IDiagnosticUpdateSourceRegistrationService registrationService)
-		{
-			_workspace = workspace;
+    public HostDiagnosticUpdateSource (MonoDevelopWorkspace workspace, IDiagnosticUpdateSourceRegistrationService registrationService)
+    {
+      _workspace = workspace;
 
-			registrationService.Register (this);
-		}
+      registrationService.Register (this);
+    }
 
-		public override Microsoft.CodeAnalysis.Workspace Workspace {
-			get {
-				return _workspace;
-			}
-		}
+    public override Microsoft.CodeAnalysis.Workspace Workspace {
+      get {
+        return _workspace;
+      }
+    }
 
-		private void RaiseDiagnosticsCreatedForProject (ProjectId projectId, object key, IEnumerable<DiagnosticData> items)
-		{
-			var args = DiagnosticsUpdatedArgs.DiagnosticsCreated (
-				CreateId (projectId, key),
-				_workspace,
-				solution: null,
-				projectId: projectId,
-				documentId: null,
-				diagnostics: items.AsImmutableOrEmpty ());
+    private void RaiseDiagnosticsCreatedForProject (ProjectId projectId, object key, IEnumerable<DiagnosticData> items)
+    {
+      var args = DiagnosticsUpdatedArgs.DiagnosticsCreated (
+        CreateId (projectId, key),
+        _workspace,
+        solution: null,
+        projectId: projectId,
+        documentId: null,
+        diagnostics: items.AsImmutableOrEmpty ());
 
-			RaiseDiagnosticsUpdated (args);
-		}
+      RaiseDiagnosticsUpdated (args);
+    }
 
-		private void RaiseDiagnosticsRemovedForProject (ProjectId projectId, object key)
-		{
-			var args = DiagnosticsUpdatedArgs.DiagnosticsRemoved (
-				CreateId (projectId, key),
-				_workspace,
-				solution: null,
-				projectId: projectId,
-				documentId: null);
+    private void RaiseDiagnosticsRemovedForProject (ProjectId projectId, object key)
+    {
+      var args = DiagnosticsUpdatedArgs.DiagnosticsRemoved (
+        CreateId (projectId, key),
+        _workspace,
+        solution: null,
+        projectId: projectId,
+        documentId: null);
 
-			RaiseDiagnosticsUpdated (args);
-		}
+      RaiseDiagnosticsUpdated (args);
+    }
 
-		private object CreateId (ProjectId projectId, object key) => Tuple.Create (this, projectId, key);
+    private object CreateId (ProjectId projectId, object key) => Tuple.Create (this, projectId, key);
 
-		public void UpdateDiagnosticsForProject (ProjectId projectId, object key, IEnumerable<DiagnosticData> items)
-		{
-			Contract.ThrowIfNull (projectId);
-			Contract.ThrowIfNull (key);
-			Contract.ThrowIfNull (items);
+    public void UpdateDiagnosticsForProject (ProjectId projectId, object key, IEnumerable<DiagnosticData> items)
+    {
+      Contract.ThrowIfNull (projectId);
+      Contract.ThrowIfNull (key);
+      Contract.ThrowIfNull (items);
 
-			lock (_gate) {
-				_diagnosticMap.GetOrAdd (projectId, id => new HashSet<object> ()).Add (key);
-			}
+      lock (_gate) {
+        _diagnosticMap.GetOrAdd (projectId, id => new HashSet<object> ()).Add (key);
+      }
 
-			RaiseDiagnosticsCreatedForProject (projectId, key, items);
-		}
+      RaiseDiagnosticsCreatedForProject (projectId, key, items);
+    }
 
-		public void ClearAllDiagnosticsForProject (ProjectId projectId)
-		{
-			Contract.ThrowIfNull (projectId);
+    public void ClearAllDiagnosticsForProject (ProjectId projectId)
+    {
+      Contract.ThrowIfNull (projectId);
 
-			HashSet<object> projectDiagnosticKeys;
-			lock (_gate) {
-				if (_diagnosticMap.TryGetValue (projectId, out projectDiagnosticKeys)) {
-					_diagnosticMap.Remove (projectId);
-				}
-			}
+      HashSet<object> projectDiagnosticKeys;
+      lock (_gate) {
+        if (_diagnosticMap.TryGetValue (projectId, out projectDiagnosticKeys)) {
+          _diagnosticMap.Remove (projectId);
+        }
+      }
 
-			if (projectDiagnosticKeys != null) {
-				foreach (var key in projectDiagnosticKeys) {
-					RaiseDiagnosticsRemovedForProject (projectId, key);
-				}
-			}
+      if (projectDiagnosticKeys != null) {
+        foreach (var key in projectDiagnosticKeys) {
+          RaiseDiagnosticsRemovedForProject (projectId, key);
+        }
+      }
 
-			ClearAnalyzerDiagnostics (projectId);
-		}
+      ClearAnalyzerDiagnostics (projectId);
+    }
 
-		public void ClearDiagnosticsForProject (ProjectId projectId, object key)
-		{
-			Contract.ThrowIfNull (projectId);
-			Contract.ThrowIfNull (key);
+    public void ClearDiagnosticsForProject (ProjectId projectId, object key)
+    {
+      Contract.ThrowIfNull (projectId);
+      Contract.ThrowIfNull (key);
 
-			var raiseEvent = false;
-			lock (_gate) {
-				if (_diagnosticMap.TryGetValue (projectId, out var projectDiagnosticKeys)) {
-					raiseEvent = projectDiagnosticKeys.Remove (key);
-				}
-			}
+      var raiseEvent = false;
+      lock (_gate) {
+        if (_diagnosticMap.TryGetValue (projectId, out var projectDiagnosticKeys)) {
+          raiseEvent = projectDiagnosticKeys.Remove (key);
+        }
+      }
 
-			if (raiseEvent) {
-				RaiseDiagnosticsRemovedForProject (projectId, key);
-			}
-		}
-	}
+      if (raiseEvent) {
+        RaiseDiagnosticsRemovedForProject (projectId, key);
+      }
+    }
+  }
 }

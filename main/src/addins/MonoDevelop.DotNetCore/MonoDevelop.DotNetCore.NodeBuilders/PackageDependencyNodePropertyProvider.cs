@@ -28,16 +28,16 @@ using MonoDevelop.DesignerSupport;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class PackageDependencyNodePropertyProvider : IPropertyProvider
-	{
-		public bool SupportsObject (object obj)
-		{
-			return obj is PackageDependencyNode;
-		}
+  class PackageDependencyNodePropertyProvider : IPropertyProvider
+  {
+    public bool SupportsObject (object obj)
+    {
+      return obj is PackageDependencyNode;
+    }
 
-		public object CreateProvider (object obj)
-		{
-			return new PackageDependencyNodeDescriptor ((PackageDependencyNode)obj);
-		}
-	}
+    public object CreateProvider (object obj)
+    {
+      return new PackageDependencyNodeDescriptor ((PackageDependencyNode)obj);
+    }
+  }
 }

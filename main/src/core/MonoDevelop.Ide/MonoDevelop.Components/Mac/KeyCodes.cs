@@ -29,19 +29,19 @@ using System;
 
 namespace MonoDevelop.Components.Mac
 {
- 	internal enum KeyCodes
-	{
-		Enter = 0x24,
-		Tab = 0x30,
-		Space = 0x31
-	}
+   internal enum KeyCodes
+  {
+    Enter = 0x24,
+    Tab = 0x30,
+    Space = 0x31
+  }
 
-	[Flags]
-	internal enum KeyModifierFlag
-	{
-		None = 0x100,
-		Shift = 0x20102
-	}
+  [Flags]
+  internal enum KeyModifierFlag
+  {
+    None = 0x100,
+    Shift = 0x20102
+  }
 }
 
 #endif

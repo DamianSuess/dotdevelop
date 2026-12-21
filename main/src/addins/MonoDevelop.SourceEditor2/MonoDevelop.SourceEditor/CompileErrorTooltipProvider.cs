@@ -33,44 +33,44 @@ using System.Threading;
 
 namespace MonoDevelop.SourceEditor
 {
-	class CompileErrorTooltipProvider: TooltipProvider
-	{
-		internal static ExtensibleTextEditor GetExtensibleTextEditor (TextEditor editor)
-		{
-			var view = editor.GetContent<SourceEditorView> ();
-			if (view == null)
-				return null;
-			return view.TextEditor;
-		}
+  class CompileErrorTooltipProvider: TooltipProvider
+  {
+    internal static ExtensibleTextEditor GetExtensibleTextEditor (TextEditor editor)
+    {
+      var view = editor.GetContent<SourceEditorView> ();
+      if (view == null)
+        return null;
+      return view.TextEditor;
+    }
 
-		#region ITooltipProvider implementation 
-		public override Task<TooltipItem> GetItem (TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default(CancellationToken))
-		{
-			var ed = GetExtensibleTextEditor (editor);
-			if (ed == null)
-				return Task.FromResult<TooltipItem> (null);
+    #region ITooltipProvider implementation 
+    public override Task<TooltipItem> GetItem (TextEditor editor, DocumentContext ctx, int offset, CancellationToken token = default(CancellationToken))
+    {
+      var ed = GetExtensibleTextEditor (editor);
+      if (ed == null)
+        return Task.FromResult<TooltipItem> (null);
 
-			string errorInformation = ed.GetErrorInformationAt (offset);
-			if (string.IsNullOrEmpty (errorInformation))
-				return Task.FromResult<TooltipItem> (null);
+      string errorInformation = ed.GetErrorInformationAt (offset);
+      if (string.IsNullOrEmpty (errorInformation))
+        return Task.FromResult<TooltipItem> (null);
 
-			return Task.FromResult (new TooltipItem (errorInformation, editor.GetLineByOffset (offset)));
-		}
+      return Task.FromResult (new TooltipItem (errorInformation, editor.GetLineByOffset (offset)));
+    }
 
-		public override Window CreateTooltipWindow (TextEditor editor, DocumentContext ctx, TooltipItem item, int offset, Xwt.ModifierKeys modifierState)
-		{
-			var result = new LanguageItemWindow (GetExtensibleTextEditor (editor), modifierState, null, (string)item.Item, null);
-			if (result.IsEmpty)
-				return null;
-			return result;
-		}
-		
-		public override void GetRequiredPosition (TextEditor editor, Window tipWindow, out int requiredWidth, out double xalign)
-		{
-			var win = (LanguageItemWindow) tipWindow;
-			requiredWidth = win.SetMaxWidth (win.Screen.Width / 4);
-			xalign = 0.5;
-		}
-		#endregion 
-	}
+    public override Window CreateTooltipWindow (TextEditor editor, DocumentContext ctx, TooltipItem item, int offset, Xwt.ModifierKeys modifierState)
+    {
+      var result = new LanguageItemWindow (GetExtensibleTextEditor (editor), modifierState, null, (string)item.Item, null);
+      if (result.IsEmpty)
+        return null;
+      return result;
+    }
+    
+    public override void GetRequiredPosition (TextEditor editor, Window tipWindow, out int requiredWidth, out double xalign)
+    {
+      var win = (LanguageItemWindow) tipWindow;
+      requiredWidth = win.SetMaxWidth (win.Screen.Width / 4);
+      xalign = 0.5;
+    }
+    #endregion 
+  }
 }

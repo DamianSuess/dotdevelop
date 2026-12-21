@@ -33,11 +33,11 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.GtkCore
 {
-	class GtkCoreStartupCommand: CommandHandler
-	{
-		protected override void Run()
-		{
-			ReferenceManager.Initialize ();
-		}
-	}
+  class GtkCoreStartupCommand: CommandHandler
+  {
+    protected override void Run()
+    {
+      ReferenceManager.Initialize ();
+    }
+  }
 }

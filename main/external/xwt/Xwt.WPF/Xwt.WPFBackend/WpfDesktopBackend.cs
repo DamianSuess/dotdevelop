@@ -32,125 +32,125 @@ using System.Collections.Generic;
 
 namespace Xwt.WPFBackend
 {
-	public class WpfDesktopBackend: DesktopBackend
-	{
-		// http://msdn.microsoft.com/en-us/library/windows/desktop/dd464660(v=vs.85).aspx#determining_the_dpi_scale_factor
-		const double BASELINE_DPI = 96d;
+  public class WpfDesktopBackend: DesktopBackend
+  {
+    // http://msdn.microsoft.com/en-us/library/windows/desktop/dd464660(v=vs.85).aspx#determining_the_dpi_scale_factor
+    const double BASELINE_DPI = 96d;
 
-		public WpfDesktopBackend ()
-		{
-			Microsoft.Win32.SystemEvents.DisplaySettingsChanged += delegate
-			{
-				System.Windows.Application.Current.Dispatcher.BeginInvoke (new Action (OnScreensChanged));
-			};
-		}
+    public WpfDesktopBackend ()
+    {
+      Microsoft.Win32.SystemEvents.DisplaySettingsChanged += delegate
+      {
+        System.Windows.Application.Current.Dispatcher.BeginInvoke (new Action (OnScreensChanged));
+      };
+    }
 
-		static bool cannotCallGetDpiForMonitor;
-		public override double GetScaleFactor (object backend)
-		{
-			//FIXME: Is it possible for the Y dpi to differ from the X dpi,
-			//  and if so, what should we do about it?
-			int dpi = (int)BASELINE_DPI;
+    static bool cannotCallGetDpiForMonitor;
+    public override double GetScaleFactor (object backend)
+    {
+      //FIXME: Is it possible for the Y dpi to differ from the X dpi,
+      //  and if so, what should we do about it?
+      int dpi = (int)BASELINE_DPI;
 
-			// In Windows 8.1, there can be a different dpi per monitor
-			if (!cannotCallGetDpiForMonitor) {
-				// .. I wish there was a less hacky way of getting the HMONITOR from the SWF.Screen :/
-				var hmonitorField = typeof (SWF.Screen).GetField ("hmonitor", BindingFlags.Instance | BindingFlags.NonPublic);
-				if (hmonitorField == null) {
-					cannotCallGetDpiForMonitor = true;
-				} else {
-					try {
-						int dpiY;
-						GetDpiForMonitor ((IntPtr)hmonitorField.GetValue (backend), MDT_Effective_DPI, out dpi, out dpiY);
-					} catch {
-						cannotCallGetDpiForMonitor = true;
-					}
-				}
-			}
-			if (cannotCallGetDpiForMonitor) {
-				// Get system-wide dpi
-				var hdc = GetDC (IntPtr.Zero);
-				if (hdc != IntPtr.Zero) {
-					try {
-						dpi = GetDeviceCaps (hdc, LOGPIXELSX);
-					} finally {
-						ReleaseDC (IntPtr.Zero, hdc);
-					}
-				}
-			}
-			return dpi / BASELINE_DPI;
-		}
+      // In Windows 8.1, there can be a different dpi per monitor
+      if (!cannotCallGetDpiForMonitor) {
+        // .. I wish there was a less hacky way of getting the HMONITOR from the SWF.Screen :/
+        var hmonitorField = typeof (SWF.Screen).GetField ("hmonitor", BindingFlags.Instance | BindingFlags.NonPublic);
+        if (hmonitorField == null) {
+          cannotCallGetDpiForMonitor = true;
+        } else {
+          try {
+            int dpiY;
+            GetDpiForMonitor ((IntPtr)hmonitorField.GetValue (backend), MDT_Effective_DPI, out dpi, out dpiY);
+          } catch {
+            cannotCallGetDpiForMonitor = true;
+          }
+        }
+      }
+      if (cannotCallGetDpiForMonitor) {
+        // Get system-wide dpi
+        var hdc = GetDC (IntPtr.Zero);
+        if (hdc != IntPtr.Zero) {
+          try {
+            dpi = GetDeviceCaps (hdc, LOGPIXELSX);
+          } finally {
+            ReleaseDC (IntPtr.Zero, hdc);
+          }
+        }
+      }
+      return dpi / BASELINE_DPI;
+    }
 
-		#region implemented abstract members of DesktopBackend
+    #region implemented abstract members of DesktopBackend
 
-		public override Point GetMouseLocation()
-		{
-			var loc = SWF.Cursor.Position;
-			var screen = SWF.Screen.FromPoint (loc);
-			var scale = GetScaleFactor (screen);
+    public override Point GetMouseLocation()
+    {
+      var loc = SWF.Cursor.Position;
+      var screen = SWF.Screen.FromPoint (loc);
+      var scale = GetScaleFactor (screen);
 
-			// We need to convert the device pixels into WPF's device-independent pixels..
-			return new Point (loc.X / scale, loc.Y / scale);
-		}
+      // We need to convert the device pixels into WPF's device-independent pixels..
+      return new Point (loc.X / scale, loc.Y / scale);
+    }
 
-		public override IEnumerable<object> GetScreens ()
-		{
-			return SWF.Screen.AllScreens;
-		}
+    public override IEnumerable<object> GetScreens ()
+    {
+      return SWF.Screen.AllScreens;
+    }
 
-		public override bool IsPrimaryScreen (object backend)
-		{
-			return ((SWF.Screen)backend).Primary;
-		}
+    public override bool IsPrimaryScreen (object backend)
+    {
+      return ((SWF.Screen)backend).Primary;
+    }
 
-		public override Rectangle GetScreenBounds (object backend)
-		{
-			var r = ((SWF.Screen)backend).Bounds;
-			var scaleFactor = GetScaleFactor(backend);
+    public override Rectangle GetScreenBounds (object backend)
+    {
+      var r = ((SWF.Screen)backend).Bounds;
+      var scaleFactor = GetScaleFactor(backend);
 
-			if (scaleFactor == 1.0)
-			{
-				return new Rectangle(r.X, r.Y, r.Width, r.Height);
-			}
-			else
-			{
-				return new Rectangle(r.X / scaleFactor, r.Y / scaleFactor, r.Width / scaleFactor, r.Height / scaleFactor);
-			}
-		}
+      if (scaleFactor == 1.0)
+      {
+        return new Rectangle(r.X, r.Y, r.Width, r.Height);
+      }
+      else
+      {
+        return new Rectangle(r.X / scaleFactor, r.Y / scaleFactor, r.Width / scaleFactor, r.Height / scaleFactor);
+      }
+    }
 
-		public override Rectangle GetScreenVisibleBounds (object backend)
-		{
-			var r = ((SWF.Screen)backend).WorkingArea;
-			var scaleFactor = GetScaleFactor(backend);
+    public override Rectangle GetScreenVisibleBounds (object backend)
+    {
+      var r = ((SWF.Screen)backend).WorkingArea;
+      var scaleFactor = GetScaleFactor(backend);
 
-			if (scaleFactor == 1.0)
-			{
-				return new Rectangle(r.X, r.Y, r.Width, r.Height);
-			}
-			else
-			{
-				return new Rectangle(r.X / scaleFactor, r.Y / scaleFactor, r.Width / scaleFactor, r.Height / scaleFactor);
-			}
-		}
+      if (scaleFactor == 1.0)
+      {
+        return new Rectangle(r.X, r.Y, r.Width, r.Height);
+      }
+      else
+      {
+        return new Rectangle(r.X / scaleFactor, r.Y / scaleFactor, r.Width / scaleFactor, r.Height / scaleFactor);
+      }
+    }
 
-		public override string GetScreenDeviceName (object backend)
-		{
-			return ((SWF.Screen)backend).DeviceName;
-		}
+    public override string GetScreenDeviceName (object backend)
+    {
+      return ((SWF.Screen)backend).DeviceName;
+    }
 
-		#endregion
+    #endregion
 
-		#region P/Invoke
+    #region P/Invoke
 
-		const int LOGPIXELSX = 88;
-		const int LOGPIXELSY = 90;
-		const int MDT_Effective_DPI = 0;
+    const int LOGPIXELSX = 88;
+    const int LOGPIXELSY = 90;
+    const int MDT_Effective_DPI = 0;
 
-		[DllImport ("user32")] static extern IntPtr GetDC (IntPtr hWnd);
-		[DllImport ("user32")] static extern int ReleaseDC (IntPtr hWnd, IntPtr hdc);
-		[DllImport ("gdi32")]  static extern int GetDeviceCaps (IntPtr hdc, int nIndex);
-		[DllImport ("Shcore")] static extern int GetDpiForMonitor (IntPtr hmonitor, int dpiType, out int dpiX, out int dpiY);
-		#endregion
-	}
+    [DllImport ("user32")] static extern IntPtr GetDC (IntPtr hWnd);
+    [DllImport ("user32")] static extern int ReleaseDC (IntPtr hWnd, IntPtr hdc);
+    [DllImport ("gdi32")]  static extern int GetDeviceCaps (IntPtr hdc, int nIndex);
+    [DllImport ("Shcore")] static extern int GetDpiForMonitor (IntPtr hmonitor, int dpiType, out int dpiX, out int dpiY);
+    #endregion
+  }
 }
 

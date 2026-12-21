@@ -30,28 +30,28 @@ using System.Runtime.Remoting.Messaging;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public interface ILogWriter
-	{
-		void Write (string text);
-	}
-	
-	public class LogWriter: MarshalByRefObject, ILogWriter
-	{
-		TextWriter writer;
-		
-		public LogWriter (TextWriter writer)
-		{
-			this.writer = writer;
-		}
+  public interface ILogWriter
+  {
+    void Write (string text);
+  }
+  
+  public class LogWriter: MarshalByRefObject, ILogWriter
+  {
+    TextWriter writer;
+    
+    public LogWriter (TextWriter writer)
+    {
+      this.writer = writer;
+    }
 
-		public void Write (string text)
-		{
-			writer.Write (text);
-		}
-		
-		public override object InitializeLifetimeService ()
-		{
-			return null;
-		}
-	}
+    public void Write (string text)
+    {
+      writer.Write (text);
+    }
+    
+    public override object InitializeLifetimeService ()
+    {
+      return null;
+    }
+  }
 }

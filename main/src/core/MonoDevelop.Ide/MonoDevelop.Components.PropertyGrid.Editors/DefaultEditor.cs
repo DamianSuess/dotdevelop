@@ -39,11 +39,11 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 {
-	public class DefaultEditor : PropertyEditorCell
-	{
-		protected override string GetValueMarkup ()
-		{
-			return "<span foreground=\"grey\">&lt;" + Property.PropertyType.ToString() + "&gt;</span>";
-		}
-	}
+  public class DefaultEditor : PropertyEditorCell
+  {
+    protected override string GetValueMarkup ()
+    {
+      return "<span foreground=\"grey\">&lt;" + Property.PropertyType.ToString() + "&gt;</span>";
+    }
+  }
 }

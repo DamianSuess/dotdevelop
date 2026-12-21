@@ -36,35 +36,35 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public class SolutionItemConfigurationCollection : ItemConfigurationCollection<SolutionItemConfiguration>
-	{
-		SolutionItem parentItem;
+  public class SolutionItemConfigurationCollection : ItemConfigurationCollection<SolutionItemConfiguration>
+  {
+    SolutionItem parentItem;
 
-		public SolutionItemConfigurationCollection ()
-		{
-		}
-		
-		internal SolutionItemConfigurationCollection (SolutionItem parentItem)
-		{
-			this.parentItem = parentItem;
-		}
+    public SolutionItemConfigurationCollection ()
+    {
+    }
+    
+    internal SolutionItemConfigurationCollection (SolutionItem parentItem)
+    {
+      this.parentItem = parentItem;
+    }
 
-		protected override void OnItemsAdded (IEnumerable<SolutionItemConfiguration> confs)
-		{
-			if (parentItem != null) {
-				foreach (var conf in confs)
-					conf.SetParentItem (parentItem);
-			}
-			base.OnItemsAdded (confs);
-		}
-		
-		protected override void OnItemsRemoved (IEnumerable<SolutionItemConfiguration> confs)
-		{
-			if (parentItem != null) {
-				foreach (var conf in confs)
-					conf.SetParentItem (null);
-			}
-			base.OnItemsRemoved (confs);
-		}
-	}
+    protected override void OnItemsAdded (IEnumerable<SolutionItemConfiguration> confs)
+    {
+      if (parentItem != null) {
+        foreach (var conf in confs)
+          conf.SetParentItem (parentItem);
+      }
+      base.OnItemsAdded (confs);
+    }
+    
+    protected override void OnItemsRemoved (IEnumerable<SolutionItemConfiguration> confs)
+    {
+      if (parentItem != null) {
+        foreach (var conf in confs)
+          conf.SetParentItem (null);
+      }
+      base.OnItemsRemoved (confs);
+    }
+  }
 }

@@ -29,41 +29,41 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	[ExtensionNode (Description="A template for color and syntax shemes.")]
-	class TemplateCodon : ExtensionNode, IStreamProvider
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A template for color and syntax shemes.")]
+  class TemplateCodon : ExtensionNode, IStreamProvider
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("resource", "Name of the resource where the template is stored.")]
-		string resource;
-		
-		[NodeAttribute("file", "Name of the file where the template is stored.")]
-		string file;
+    [NodeAttribute ("resource", "Name of the resource where the template is stored.")]
+    string resource;
+    
+    [NodeAttribute("file", "Name of the file where the template is stored.")]
+    string file;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public string Name { get { return file ?? resource; } }
+    public string Name { get { return file ?? resource; } }
 
-		public TemplateCodon ()
-		{
-			resource = file = null;
-		}
-		
-		public Stream Open ()
-		{
-			Stream stream;
-			if (!string.IsNullOrEmpty (file)) {
-				stream = File.OpenRead (Addin.GetFilePath (file));
-			} else if (!string.IsNullOrEmpty (resource)) {
-				stream = Addin.GetResource (resource);
-				if (stream == null)
-					throw new ApplicationException ("Template " + resource + " not found");
-			} else {
-				throw new InvalidOperationException ("Template file or resource not provided");
-			}
-			
-			return stream;
-		}
-	}
+    public TemplateCodon ()
+    {
+      resource = file = null;
+    }
+    
+    public Stream Open ()
+    {
+      Stream stream;
+      if (!string.IsNullOrEmpty (file)) {
+        stream = File.OpenRead (Addin.GetFilePath (file));
+      } else if (!string.IsNullOrEmpty (resource)) {
+        stream = Addin.GetResource (resource);
+        if (stream == null)
+          throw new ApplicationException ("Template " + resource + " not found");
+      } else {
+        throw new InvalidOperationException ("Template file or resource not provided");
+      }
+      
+      return stream;
+    }
+  }
 }

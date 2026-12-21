@@ -31,46 +31,46 @@ using NUnit.Framework;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	[TestFixture]
-	class TargetFrameworkTests : DotNetCoreTestBase
-	{
-		[TestCase ("1.0", "1.0", "1.1", "2.0", "2.1", "2.2", "3.0", "3.1")]
-		[TestCase ("1.1", "1.1", "2.0", "2.1", "2.2", "3.0", "3.1")]
-		[TestCase ("2.0", "2.0", "2.1", "2.2", "3.0", "3.1")]
-		[TestCase ("2.1", "2.1", "2.2", "3.0", "3.1")]
-		[TestCase ("2.2", "2.2", "3.0", "3.1")]
-		[TestCase ("3.0", "3.0", "3.1")]
-		public void NetCoreApp_IsVersionOrHigher (string version, params string[] versionsToCheck)
-		{
-			var frameworkVersion = DotNetCoreVersion.Parse (version);
-			foreach (var v in versionsToCheck) {
-				var framework = CreateTargetFramework (".NETCoreApp", v);
-				Assert.True (framework.IsNetCoreAppOrHigher (frameworkVersion));
-			}
-		}
+  [TestFixture]
+  class TargetFrameworkTests : DotNetCoreTestBase
+  {
+    [TestCase ("1.0", "1.0", "1.1", "2.0", "2.1", "2.2", "3.0", "3.1")]
+    [TestCase ("1.1", "1.1", "2.0", "2.1", "2.2", "3.0", "3.1")]
+    [TestCase ("2.0", "2.0", "2.1", "2.2", "3.0", "3.1")]
+    [TestCase ("2.1", "2.1", "2.2", "3.0", "3.1")]
+    [TestCase ("2.2", "2.2", "3.0", "3.1")]
+    [TestCase ("3.0", "3.0", "3.1")]
+    public void NetCoreApp_IsVersionOrHigher (string version, params string[] versionsToCheck)
+    {
+      var frameworkVersion = DotNetCoreVersion.Parse (version);
+      foreach (var v in versionsToCheck) {
+        var framework = CreateTargetFramework (".NETCoreApp", v);
+        Assert.True (framework.IsNetCoreAppOrHigher (frameworkVersion));
+      }
+    }
 
-		[TestCase ("1.0", "1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
-		[TestCase ("1.1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
-		[TestCase ("1.2", "1.2", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
-		[TestCase ("1.3", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
-		[TestCase ("1.4", "1.4", "1.5", "1.6", "2.0", "2.1")]
-		[TestCase ("1.5", "1.5", "1.6", "2.0", "2.1")]
-		[TestCase ("1.6", "1.6", "2.0", "2.1")]
-		[TestCase ("2.0", "2.0", "2.1")]
-		[TestCase ("2.1", "2.1")]
-		public void NetStandard_IsVersionOrHigher (string version, params string [] versionsToCheck)
-		{
-			var frameworkVersion = DotNetCoreVersion.Parse (version);
-			foreach (var v in versionsToCheck) {
-				var framework = CreateTargetFramework (".NETStandard", v);
-				Assert.True (framework.IsNetStandardOrHigher (frameworkVersion));
-			}
-		}
+    [TestCase ("1.0", "1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
+    [TestCase ("1.1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
+    [TestCase ("1.2", "1.2", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
+    [TestCase ("1.3", "1.3", "1.4", "1.5", "1.6", "2.0", "2.1")]
+    [TestCase ("1.4", "1.4", "1.5", "1.6", "2.0", "2.1")]
+    [TestCase ("1.5", "1.5", "1.6", "2.0", "2.1")]
+    [TestCase ("1.6", "1.6", "2.0", "2.1")]
+    [TestCase ("2.0", "2.0", "2.1")]
+    [TestCase ("2.1", "2.1")]
+    public void NetStandard_IsVersionOrHigher (string version, params string [] versionsToCheck)
+    {
+      var frameworkVersion = DotNetCoreVersion.Parse (version);
+      foreach (var v in versionsToCheck) {
+        var framework = CreateTargetFramework (".NETStandard", v);
+        Assert.True (framework.IsNetStandardOrHigher (frameworkVersion));
+      }
+    }
 
-		static TargetFramework CreateTargetFramework (string identifier, string version)
-		{
-			var moniker = new TargetFrameworkMoniker (identifier, version);
-			return Runtime.SystemAssemblyService.GetTargetFramework (moniker);
-		}
-	}
+    static TargetFramework CreateTargetFramework (string identifier, string version)
+    {
+      var moniker = new TargetFrameworkMoniker (identifier, version);
+      return Runtime.SystemAssemblyService.GetTargetFramework (moniker);
+    }
+  }
 }

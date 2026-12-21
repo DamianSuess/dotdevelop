@@ -29,19 +29,19 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class DotNetProjectEventArgs : EventArgs
-	{
-		public DotNetProjectEventArgs (IDotNetProject project)
-		{
-			Project = project;
-		}
+  internal class DotNetProjectEventArgs : EventArgs
+  {
+    public DotNetProjectEventArgs (IDotNetProject project)
+    {
+      Project = project;
+    }
 
-		public DotNetProjectEventArgs (DotNetProject project)
-			: this (new DotNetProjectProxy (project))
-		{
-		}
+    public DotNetProjectEventArgs (DotNetProject project)
+      : this (new DotNetProjectProxy (project))
+    {
+    }
 
-		public IDotNetProject Project { get; private set; }
-	}
+    public IDotNetProject Project { get; private set; }
+  }
 }
 

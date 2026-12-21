@@ -30,54 +30,54 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public abstract class XContainer : XNode
-	{
-		protected XContainer (DocumentLocation start) : base (start) {	}
+  public abstract class XContainer : XNode
+  {
+    protected XContainer (DocumentLocation start) : base (start) {  }
 
-		XNode firstNode;
-		XNode lastChild;
-		public XNode FirstChild { get { return firstNode; } }
-		public XNode LastChild { get { return lastChild; } }
+    XNode firstNode;
+    XNode lastChild;
+    public XNode FirstChild { get { return firstNode; } }
+    public XNode LastChild { get { return lastChild; } }
 
-		public IEnumerable<XNode> Nodes {
-			get {
-				XNode next = firstNode;
-				while (next != null) {
-					yield return next;
-					next = next.NextSibling;
-				}
-			}
-		}
+    public IEnumerable<XNode> Nodes {
+      get {
+        XNode next = firstNode;
+        while (next != null) {
+          yield return next;
+          next = next.NextSibling;
+        }
+      }
+    }
 
-		public IEnumerable<XNode> AllDescendentNodes {
-			get {
-				foreach (XNode n in Nodes) {
-					yield return n;
-					XContainer c = n as XContainer;
-					if (c != null)
-						foreach (XNode n2 in c.AllDescendentNodes)
-							yield return n2;
-				}
-			}
-		}
+    public IEnumerable<XNode> AllDescendentNodes {
+      get {
+        foreach (XNode n in Nodes) {
+          yield return n;
+          XContainer c = n as XContainer;
+          if (c != null)
+            foreach (XNode n2 in c.AllDescendentNodes)
+              yield return n2;
+        }
+      }
+    }
 
-		public virtual void AddChildNode (XNode newChild)
-		{
-			newChild.Parent = this;
-			if (lastChild != null)
-				lastChild.NextSibling = newChild;
-			if (firstNode == null)
-				firstNode = newChild;
-			lastChild = newChild;
-		}
+    public virtual void AddChildNode (XNode newChild)
+    {
+      newChild.Parent = this;
+      if (lastChild != null)
+        lastChild.NextSibling = newChild;
+      if (firstNode == null)
+        firstNode = newChild;
+      lastChild = newChild;
+    }
 
-		protected XContainer () {}
+    protected XContainer () {}
 
-		public override void BuildTreeString (StringBuilder builder, int indentLevel)
-		{
-			base.BuildTreeString (builder, indentLevel);
-			foreach (XNode child in Nodes)
-				child.BuildTreeString (builder, indentLevel + 1);
-		}
-	}
+    public override void BuildTreeString (StringBuilder builder, int indentLevel)
+    {
+      base.BuildTreeString (builder, indentLevel);
+      foreach (XNode child in Nodes)
+        child.BuildTreeString (builder, indentLevel + 1);
+    }
+  }
 }

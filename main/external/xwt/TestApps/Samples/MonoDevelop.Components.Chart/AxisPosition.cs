@@ -30,11 +30,11 @@ using System;
 
 namespace MonoDevelop.Components.Chart
 {
-	public enum AxisPosition
-	{
-		Left,
-		Top,
-		Right,
-		Bottom
-	}
+  public enum AxisPosition
+  {
+    Left,
+    Top,
+    Right,
+    Bottom
+  }
 }

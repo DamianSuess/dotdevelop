@@ -31,26 +31,26 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class ItemTemplate
-	{
-		internal ItemTemplate (string id, string name)
-		{
-			Id = id;
-			Name = name;
-		}
+  public class ItemTemplate
+  {
+    internal ItemTemplate (string id, string name)
+    {
+      Id = id;
+      Name = name;
+    }
 
-		public string Id { get; private set; }
-		public string Name { get; private set; }
-		public string Language { get; set; }
+    public string Id { get; private set; }
+    public string Name { get; private set; }
+    public string Language { get; set; }
 
-		public virtual Stream GetStream (string path)
-		{
-			return File.OpenRead (path);
-		}
+    public virtual Stream GetStream (string path)
+    {
+      return File.OpenRead (path);
+    }
 
-		public virtual Image GetImage (string path)
-		{
-			return Image.FromFile (path);
-		}
-	}
+    public virtual Image GetImage (string path)
+    {
+      return Image.FromFile (path);
+    }
+  }
 }

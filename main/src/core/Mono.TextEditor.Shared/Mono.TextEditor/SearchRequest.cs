@@ -30,76 +30,76 @@ using MonoDevelop.Core.Text;
 
 namespace Mono.TextEditor
 {
-	class SearchRequest
-	{
-		bool wholeWordOnly;
-		public bool WholeWordOnly {
-			get {
-				return wholeWordOnly;
-			}
-			set {
-				if (wholeWordOnly != value) {
-					wholeWordOnly = value;
-					OnChanged ();
-				}
-			}
-		}
-		
-		string searchPattern;
-		public string SearchPattern {
-			get {
-				return searchPattern;
-			}
-			set {
-				if (searchPattern != value) {
-					searchPattern = value;
-					OnChanged ();
-				}
-			}
-		}
-		
-		bool caseSensitive;
-		public bool CaseSensitive {
-			get {
-				return caseSensitive;
-			}
-			set {
-				if (caseSensitive != value) {
-					caseSensitive = value;
-					OnChanged ();
-				}
-			}
-		}
-		
-		ISegment searchRegion = TextSegment.Invalid;
-		public ISegment SearchRegion {
-			get {
-				return searchRegion;
-			}
-			set {
-				if (searchRegion != value) {
-					searchRegion = value;
-					OnChanged ();
-				}
-			}
-		}
+  class SearchRequest
+  {
+    bool wholeWordOnly;
+    public bool WholeWordOnly {
+      get {
+        return wholeWordOnly;
+      }
+      set {
+        if (wholeWordOnly != value) {
+          wholeWordOnly = value;
+          OnChanged ();
+        }
+      }
+    }
+    
+    string searchPattern;
+    public string SearchPattern {
+      get {
+        return searchPattern;
+      }
+      set {
+        if (searchPattern != value) {
+          searchPattern = value;
+          OnChanged ();
+        }
+      }
+    }
+    
+    bool caseSensitive;
+    public bool CaseSensitive {
+      get {
+        return caseSensitive;
+      }
+      set {
+        if (caseSensitive != value) {
+          caseSensitive = value;
+          OnChanged ();
+        }
+      }
+    }
+    
+    ISegment searchRegion = TextSegment.Invalid;
+    public ISegment SearchRegion {
+      get {
+        return searchRegion;
+      }
+      set {
+        if (searchRegion != value) {
+          searchRegion = value;
+          OnChanged ();
+        }
+      }
+    }
 
-		public SearchRequest Clone ()
-		{
-			return new SearchRequest () {
-				WholeWordOnly = this.WholeWordOnly,
-				SearchPattern = this.SearchPattern,
-				CaseSensitive = this.CaseSensitive,
-				SearchRegion = this.SearchRegion
-			};
-		}
-		
-		void OnChanged ()
-		{
-			if (Changed != null)
-				Changed (this, EventArgs.Empty);
-		}
-		
-		public event EventHandler Changed;
-	}
+    public SearchRequest Clone ()
+    {
+      return new SearchRequest () {
+        WholeWordOnly = this.WholeWordOnly,
+        SearchPattern = this.SearchPattern,
+        CaseSensitive = this.CaseSensitive,
+        SearchRegion = this.SearchRegion
+      };
+    }
+    
+    void OnChanged ()
+    {
+      if (Changed != null)
+        Changed (this, EventArgs.Empty);
+    }
+    
+    public event EventHandler Changed;
+  }
 }

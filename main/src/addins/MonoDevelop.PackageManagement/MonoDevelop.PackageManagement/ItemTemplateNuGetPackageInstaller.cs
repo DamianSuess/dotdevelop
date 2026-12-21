@@ -37,91 +37,91 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	class ItemTemplateNuGetPackageInstaller : ItemTemplatePackageInstaller
-	{
-		IBackgroundPackageActionRunner backgroundPackageActionRunner;
+  class ItemTemplateNuGetPackageInstaller : ItemTemplatePackageInstaller
+  {
+    IBackgroundPackageActionRunner backgroundPackageActionRunner;
 
-		public ItemTemplateNuGetPackageInstaller ()
-			: this (PackageManagementServices.BackgroundPackageActionRunner)
-		{
-		}
+    public ItemTemplateNuGetPackageInstaller ()
+      : this (PackageManagementServices.BackgroundPackageActionRunner)
+    {
+    }
 
-		public ItemTemplateNuGetPackageInstaller (
-			IBackgroundPackageActionRunner backgroundPackageActionRunner)
-		{
-			this.backgroundPackageActionRunner = backgroundPackageActionRunner;
-		}
+    public ItemTemplateNuGetPackageInstaller (
+      IBackgroundPackageActionRunner backgroundPackageActionRunner)
+    {
+      this.backgroundPackageActionRunner = backgroundPackageActionRunner;
+    }
 
-		public override async Task Run (Project project, IEnumerable<TemplatePackageReference> packageReferences)
-		{
-			var dotNetProject = project as DotNetProject;
-			if (dotNetProject == null)
-				return;
+    public override async Task Run (Project project, IEnumerable<TemplatePackageReference> packageReferences)
+    {
+      var dotNetProject = project as DotNetProject;
+      if (dotNetProject == null)
+        return;
 
-			var installPackageActions = await CreatePackageActions (dotNetProject, packageReferences);
-			if (!installPackageActions.Any ())
-				return;
+      var installPackageActions = await CreatePackageActions (dotNetProject, packageReferences);
+      if (!installPackageActions.Any ())
+        return;
 
-			var progressMessage = GetProgressMonitorStatusMessage (installPackageActions);
-			backgroundPackageActionRunner.Run (progressMessage, installPackageActions);
-		}
+      var progressMessage = GetProgressMonitorStatusMessage (installPackageActions);
+      backgroundPackageActionRunner.Run (progressMessage, installPackageActions);
+    }
 
-		async Task<List<InstallNuGetPackageAction>> CreatePackageActions (DotNetProject project, IEnumerable<TemplatePackageReference> packageReferences)
-		{
-			var repositoryProvider = SourceRepositoryProviderFactory.CreateSourceRepositoryProvider ();
-			var repositories = repositoryProvider.GetRepositories ().ToList ();
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+    async Task<List<InstallNuGetPackageAction>> CreatePackageActions (DotNetProject project, IEnumerable<TemplatePackageReference> packageReferences)
+    {
+      var repositoryProvider = SourceRepositoryProviderFactory.CreateSourceRepositoryProvider ();
+      var repositories = repositoryProvider.GetRepositories ().ToList ();
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
 
-			var installPackageActions = new List<InstallNuGetPackageAction> ();
+      var installPackageActions = new List<InstallNuGetPackageAction> ();
 
-			var context = new NuGetProjectContext (solutionManager.Settings) {
-				FileConflictResolution = FileConflictAction.IgnoreAll
-			};
+      var context = new NuGetProjectContext (solutionManager.Settings) {
+        FileConflictResolution = FileConflictAction.IgnoreAll
+      };
 
-			var dotNetProject = new DotNetProjectProxy (project);
-			var nugetProject = solutionManager.GetNuGetProject (dotNetProject);
-			var installedPackages = (await nugetProject.GetInstalledPackagesAsync (CancellationToken.None)).ToList ();
+      var dotNetProject = new DotNetProjectProxy (project);
+      var nugetProject = solutionManager.GetNuGetProject (dotNetProject);
+      var installedPackages = (await nugetProject.GetInstalledPackagesAsync (CancellationToken.None)).ToList ();
 
-			foreach (var packageReference in packageReferences) {
-				var version = new NuGetVersion (packageReference.Version);
+      foreach (var packageReference in packageReferences) {
+        var version = new NuGetVersion (packageReference.Version);
 
-				if (!ShouldInstallPackage (packageReference.Id, version, installedPackages))
-					continue;
+        if (!ShouldInstallPackage (packageReference.Id, version, installedPackages))
+          continue;
 
-				var action = new InstallNuGetPackageAction (
-					repositories,
-					solutionManager,
-					dotNetProject,
-					context) {
-					LicensesMustBeAccepted = false,
-					OpenReadmeFile = false,
-					PackageId = packageReference.Id,
-					Version = version
-				};
+        var action = new InstallNuGetPackageAction (
+          repositories,
+          solutionManager,
+          dotNetProject,
+          context) {
+          LicensesMustBeAccepted = false,
+          OpenReadmeFile = false,
+          PackageId = packageReference.Id,
+          Version = version
+        };
 
-				installPackageActions.Add (action);
-			}
+        installPackageActions.Add (action);
+      }
 
-			return installPackageActions;
-		}
+      return installPackageActions;
+    }
 
-		ProgressMonitorStatusMessage GetProgressMonitorStatusMessage (List<InstallNuGetPackageAction> packageActions)
-		{
-			if (packageActions.Count == 1) {
-				string packageId = packageActions.First ().PackageId;
-				return ProgressMonitorStatusMessageFactory.CreateInstallingSinglePackageMessage (packageId);
-			}
-			return ProgressMonitorStatusMessageFactory.CreateInstallingMultiplePackagesMessage (packageActions.Count);
-		}
+    ProgressMonitorStatusMessage GetProgressMonitorStatusMessage (List<InstallNuGetPackageAction> packageActions)
+    {
+      if (packageActions.Count == 1) {
+        string packageId = packageActions.First ().PackageId;
+        return ProgressMonitorStatusMessageFactory.CreateInstallingSinglePackageMessage (packageId);
+      }
+      return ProgressMonitorStatusMessageFactory.CreateInstallingMultiplePackagesMessage (packageActions.Count);
+    }
 
-		/// <summary>
-		/// Package should be installed if it is not installed or if an older version is installed.
-		/// </summary>
-		bool ShouldInstallPackage (string packageId, NuGetVersion version, List<PackageReference> installedPackages)
-		{
-			return !installedPackages
-				.Where (package => StringComparer.OrdinalIgnoreCase.Equals (package.PackageIdentity.Id,  packageId))
-				.Any (package => package.IsAtLeastVersion (version));
-		}
-	}
+    /// <summary>
+    /// Package should be installed if it is not installed or if an older version is installed.
+    /// </summary>
+    bool ShouldInstallPackage (string packageId, NuGetVersion version, List<PackageReference> installedPackages)
+    {
+      return !installedPackages
+        .Where (package => StringComparer.OrdinalIgnoreCase.Equals (package.PackageIdentity.Id,  packageId))
+        .Any (package => package.IsAtLeastVersion (version));
+    }
+  }
 }

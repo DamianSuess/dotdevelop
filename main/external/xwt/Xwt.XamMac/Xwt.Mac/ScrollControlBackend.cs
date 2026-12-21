@@ -31,94 +31,94 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	class ScrollControlBackend: IScrollControlBackend
-	{
-		bool vertical;
-		NSScrollView scrollView;
-		IScrollControlEventSink eventSink;
-		ApplicationContext appContext;
-		double lastValue;
+  class ScrollControlBackend: IScrollControlBackend
+  {
+    bool vertical;
+    NSScrollView scrollView;
+    IScrollControlEventSink eventSink;
+    ApplicationContext appContext;
+    double lastValue;
 
-		public ScrollControlBackend (ApplicationContext appContext, NSScrollView scrollView, bool vertical)
-		{
-			this.vertical = vertical;
-			this.scrollView = scrollView;
-			this.appContext = appContext;
-			lastValue = Value;
-		}
+    public ScrollControlBackend (ApplicationContext appContext, NSScrollView scrollView, bool vertical)
+    {
+      this.vertical = vertical;
+      this.scrollView = scrollView;
+      this.appContext = appContext;
+      lastValue = Value;
+    }
 
-		public void NotifyValueChanged ()
-		{
-			if (lastValue != Value) {
-				lastValue = Value;
-				appContext.InvokeUserCode (eventSink.OnValueChanged);
-			}
-		}
+    public void NotifyValueChanged ()
+    {
+      if (lastValue != Value) {
+        lastValue = Value;
+        appContext.InvokeUserCode (eventSink.OnValueChanged);
+      }
+    }
 
-		#region IBackend implementation
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-		}
+    #region IBackend implementation
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+    }
 
-		public void EnableEvent (object eventId)
-		{
-		}
+    public void EnableEvent (object eventId)
+    {
+    }
 
-		public void DisableEvent (object eventId)
-		{
-		}
-		#endregion
+    public void DisableEvent (object eventId)
+    {
+    }
+    #endregion
 
-		#region IScrollAdjustmentBackend implementation
-		public void Initialize (IScrollControlEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-		}
+    #region IScrollAdjustmentBackend implementation
+    public void Initialize (IScrollControlEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+    }
 
-		public double Value {
-			get {
-				if (vertical)
-					return scrollView.DocumentVisibleRect.Y;
-				else
-					return scrollView.DocumentVisibleRect.X;
-			}
-			set {
-				if (vertical)
-					scrollView.ContentView.ScrollToPoint (new CGPoint (scrollView.DocumentVisibleRect.X, (nfloat)value));
-				else
-					scrollView.ContentView.ScrollToPoint (new CGPoint ((nfloat)value, scrollView.DocumentVisibleRect.Y));
-				scrollView.ReflectScrolledClipView (scrollView.ContentView);
-			}
-		}
+    public double Value {
+      get {
+        if (vertical)
+          return scrollView.DocumentVisibleRect.Y;
+        else
+          return scrollView.DocumentVisibleRect.X;
+      }
+      set {
+        if (vertical)
+          scrollView.ContentView.ScrollToPoint (new CGPoint (scrollView.DocumentVisibleRect.X, (nfloat)value));
+        else
+          scrollView.ContentView.ScrollToPoint (new CGPoint ((nfloat)value, scrollView.DocumentVisibleRect.Y));
+        scrollView.ReflectScrolledClipView (scrollView.ContentView);
+      }
+    }
 
-		public double LowerValue {
-			get {
-				return 0;
-			}
-		}
+    public double LowerValue {
+      get {
+        return 0;
+      }
+    }
 
-		public double UpperValue {
-			get { return vertical ? scrollView.ContentSize.Height : scrollView.ContentSize.Width; }
-		}
+    public double UpperValue {
+      get { return vertical ? scrollView.ContentSize.Height : scrollView.ContentSize.Width; }
+    }
 
-		public double PageIncrement {
-			get {
-				return vertical ? scrollView.VerticalPageScroll : scrollView.HorizontalPageScroll;
-			}
-		}
+    public double PageIncrement {
+      get {
+        return vertical ? scrollView.VerticalPageScroll : scrollView.HorizontalPageScroll;
+      }
+    }
 
-		public double PageSize {
-			get {
-				return vertical ? scrollView.DocumentVisibleRect.Height : scrollView.DocumentVisibleRect.Width;
-			}
-		}
+    public double PageSize {
+      get {
+        return vertical ? scrollView.DocumentVisibleRect.Height : scrollView.DocumentVisibleRect.Width;
+      }
+    }
 
-		public double StepIncrement {
-			get {
-				return vertical ? scrollView.VerticalLineScroll : scrollView.HorizontalLineScroll;
-			}
-		}
-		#endregion
-	}
+    public double StepIncrement {
+      get {
+        return vertical ? scrollView.VerticalLineScroll : scrollView.HorizontalLineScroll;
+      }
+    }
+    #endregion
+  }
 }
 

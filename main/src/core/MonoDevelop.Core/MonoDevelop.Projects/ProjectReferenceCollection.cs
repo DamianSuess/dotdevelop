@@ -32,11 +32,11 @@ using System.Collections.ObjectModel;
 
 namespace MonoDevelop.Projects
 {
-	[Serializable()]
-	public class ProjectReferenceCollection : ProjectItemCollection<ProjectReference>
-	{
-		public ProjectReferenceCollection()
-		{
-		}
-	}
+  [Serializable()]
+  public class ProjectReferenceCollection : ProjectItemCollection<ProjectReference>
+  {
+    public ProjectReferenceCollection()
+    {
+    }
+  }
 }

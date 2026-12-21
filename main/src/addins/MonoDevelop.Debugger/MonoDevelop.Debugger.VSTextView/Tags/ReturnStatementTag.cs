@@ -2,15 +2,15 @@
 
 namespace MonoDevelop.Debugger
 {
-	internal class ReturnStatementTag : TextMarkerTag
-	{
-		internal const string TagId = "returnstatement";
+  internal class ReturnStatementTag : TextMarkerTag
+  {
+    internal const string TagId = "returnstatement";
 
-		public static readonly ReturnStatementTag Instance = new ReturnStatementTag ();
+    public static readonly ReturnStatementTag Instance = new ReturnStatementTag ();
 
-		private ReturnStatementTag ()
-			: base (TagId)
-		{
-		}
-	}
+    private ReturnStatementTag ()
+      : base (TagId)
+    {
+    }
+  }
 }

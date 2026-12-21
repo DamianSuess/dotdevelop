@@ -33,70 +33,70 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class PackageDependenciesNode
-	{
-		public static readonly string NodeName = "PackageDependencies";
+  class PackageDependenciesNode
+  {
+    public static readonly string NodeName = "PackageDependencies";
 
-		public PackageDependenciesNode (DependenciesNode parentNode)
-		{
-			ParentNode = parentNode;
-		}
+    public PackageDependenciesNode (DependenciesNode parentNode)
+    {
+      ParentNode = parentNode;
+    }
 
-		public PackageDependenciesNode (TargetFrameworkNode frameworkNode)
-		{
-			FrameworkNode = frameworkNode;
-			ParentNode = frameworkNode.DependenciesNode;
-		}
+    public PackageDependenciesNode (TargetFrameworkNode frameworkNode)
+    {
+      FrameworkNode = frameworkNode;
+      ParentNode = frameworkNode.DependenciesNode;
+    }
 
-		internal DotNetProject Project {
-			get { return ParentNode.Project; }
-		}
+    internal DotNetProject Project {
+      get { return ParentNode.Project; }
+    }
 
-		internal TargetFrameworkNode FrameworkNode { get; private set; }
+    internal TargetFrameworkNode FrameworkNode { get; private set; }
 
-		internal DependenciesNode ParentNode { get; private set; }
+    internal DependenciesNode ParentNode { get; private set; }
 
-		public string GetLabel ()
-		{
-			return "NuGet";
-		}
+    public string GetLabel ()
+    {
+      return "NuGet";
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			return ParentNode.GetSecondaryLabel ();
-		}
+    public string GetSecondaryLabel ()
+    {
+      return ParentNode.GetSecondaryLabel ();
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public bool LoadedDependencies {
-			get { return ParentNode.PackageDependencyCache.LoadedDependencies; }
-		}
+    public bool LoadedDependencies {
+      get { return ParentNode.PackageDependencyCache.LoadedDependencies; }
+    }
 
-		public IEnumerable<PackageDependencyNode> GetProjectPackageReferencesAsDependencyNodes ()
-		{
-			return ParentNode.GetProjectPackageReferencesAsDependencyNodes ();
-		}
+    public IEnumerable<PackageDependencyNode> GetProjectPackageReferencesAsDependencyNodes ()
+    {
+      return ParentNode.GetProjectPackageReferencesAsDependencyNodes ();
+    }
 
-		public bool HasChildNodes ()
-		{
-			return GetChildNodes ().Any ();
-		}
+    public bool HasChildNodes ()
+    {
+      return GetChildNodes ().Any ();
+    }
 
-		public IEnumerable<PackageDependencyNode> GetChildNodes ()
-		{
-			if (FrameworkNode != null) {
-				return FrameworkNode.GetDependencyNodes (sdkDependencies: false);
-			} else {
-				// Projects sometimes return no dependencies from MSBuild initially so
-				// add the default nodes until the dependencies are updated.
-				return GetProjectPackageReferencesAsDependencyNodes ();
-			}
-		}
-	}
+    public IEnumerable<PackageDependencyNode> GetChildNodes ()
+    {
+      if (FrameworkNode != null) {
+        return FrameworkNode.GetDependencyNodes (sdkDependencies: false);
+      } else {
+        // Projects sometimes return no dependencies from MSBuild initially so
+        // add the default nodes until the dependencies are updated.
+        return GetProjectPackageReferencesAsDependencyNodes ();
+      }
+    }
+  }
 }

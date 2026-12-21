@@ -28,19 +28,19 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	public interface IUndoHandler
-	{
-		bool EnableUndo {
-			get;
-		}
-		
-		bool EnableRedo {
-			get;
-		}
-		
-		void Undo ();
-		void Redo ();
-		
-		IDisposable OpenUndoGroup ();
-	}
+  public interface IUndoHandler
+  {
+    bool EnableUndo {
+      get;
+    }
+    
+    bool EnableRedo {
+      get;
+    }
+    
+    void Undo ();
+    void Redo ();
+    
+    IDisposable OpenUndoGroup ();
+  }
 }

@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class DoNotCallOverridableMethodsInConstructorIssueTests : InspectionActionTestBase
-	{ 
+  [TestFixture]
+  public class DoNotCallOverridableMethodsInConstructorIssueTests : InspectionActionTestBase
+  { 
 
-		[Test]
-		public void CatchesBadCase()
-		{
-			var input = @"class Foo
+    [Test]
+    public void CatchesBadCase()
+    {
+      var input = @"class Foo
 {
 	Foo()
 	{
@@ -49,14 +49,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }";
-			TestRefactoringContext context;
+      TestRefactoringContext context;
             var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
-			Assert.AreEqual(2, issues.Count);
-		}
+      Assert.AreEqual(2, issues.Count);
+    }
 
-		[Test]
-		public void TestDisable()
-		{
+    [Test]
+    public void TestDisable()
+    {
             var input = @"class Foo
 {
 	Foo()
@@ -70,14 +70,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
             TestWrongContext<DoNotCallOverridableMethodsInConstructorIssue>(input);
-		}
+    }
 
 
 
-		[Test]
-		public void IgnoresGoodCase()
-		{
-			var input = @"class Foo
+    [Test]
+    public void IgnoresGoodCase()
+    {
+      var input = @"class Foo
 {
 	Foo()
 	{
@@ -89,15 +89,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresSealedClasses()
-		{
-			var input = @"sealed class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresSealedClasses()
+    {
+      var input = @"sealed class Foo
 {
 	Foo()
 	{
@@ -109,15 +109,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresNonLocalCalls()
-		{
-			var input = @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresNonLocalCalls()
+    {
+      var input = @"class Foo
 {
 	Foo()
 	{
@@ -129,15 +129,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresEventHandlers()
-		{
-			var input = @"class Foo
+      TestRefactoringContext context;
+      var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresEventHandlers()
+    {
+      var input = @"class Foo
 {
 	Foo()
 	{
@@ -148,19 +148,19 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
 
-		/// <summary>
-		/// Bug 14450 - False positive of "Virtual member call in constructor"
-		/// </summary>
-		[Test]
-		public void TestBug14450()
-		{
-			var input = @"
+    /// <summary>
+    /// Bug 14450 - False positive of "Virtual member call in constructor"
+    /// </summary>
+    [Test]
+    public void TestBug14450()
+    {
+      var input = @"
 using System;
 
 public class Test {
@@ -168,14 +168,14 @@ public class Test {
         action();
     }
 }
-";		
-			TestWrongContext<DoNotCallOverridableMethodsInConstructorIssue>(input);
-		}
-		
-		[Test]
-		public void SetVirtualProperty()
-		{
-			var input = @"class Foo
+";    
+      TestWrongContext<DoNotCallOverridableMethodsInConstructorIssue>(input);
+    }
+    
+    [Test]
+    public void SetVirtualProperty()
+    {
+      var input = @"class Foo
 {
 	Foo()
 	{
@@ -184,9 +184,9 @@ public class Test {
 
 	public virtual int AutoProperty { get; set; }
 }";
-			TestRefactoringContext context;
+      TestRefactoringContext context;
             var issues = GetIssues(new DoNotCallOverridableMethodsInConstructorIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-	}
+      Assert.AreEqual(1, issues.Count);
+    }
+  }
 }

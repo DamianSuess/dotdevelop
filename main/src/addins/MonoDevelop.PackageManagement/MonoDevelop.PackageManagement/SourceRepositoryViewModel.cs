@@ -32,48 +32,48 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class SourceRepositoryViewModel
-	{
-		List<SourceRepository> sourceRepositories;
+  internal class SourceRepositoryViewModel
+  {
+    List<SourceRepository> sourceRepositories;
 
-		public SourceRepositoryViewModel (string name)
-		{
-			Name = name;
-			sourceRepositories = new List<SourceRepository> ();
-		}
+    public SourceRepositoryViewModel (string name)
+    {
+      Name = name;
+      sourceRepositories = new List<SourceRepository> ();
+    }
 
-		public SourceRepositoryViewModel (SourceRepository sourceRepository)
-			: this (
-				new [] { sourceRepository },
-				sourceRepository.PackageSource)
-		{
-		}
+    public SourceRepositoryViewModel (SourceRepository sourceRepository)
+      : this (
+        new [] { sourceRepository },
+        sourceRepository.PackageSource)
+    {
+    }
 
-		protected SourceRepositoryViewModel (
-			IEnumerable<SourceRepository> sourceRepositories,
-			PackageSource packageSource)
-		{
-			this.sourceRepositories = sourceRepositories.ToList ();
-			PackageSource = packageSource;
+    protected SourceRepositoryViewModel (
+      IEnumerable<SourceRepository> sourceRepositories,
+      PackageSource packageSource)
+    {
+      this.sourceRepositories = sourceRepositories.ToList ();
+      PackageSource = packageSource;
 
-			if (IsAggregate) {
-				Name = GettextCatalog.GetString ("All Sources");
-			} else {
-				Name = packageSource.Name;
-			}
-		}
+      if (IsAggregate) {
+        Name = GettextCatalog.GetString ("All Sources");
+      } else {
+        Name = packageSource.Name;
+      }
+    }
 
-		public string Name { get; private set; }
-		public PackageSource PackageSource { get; private set; }
+    public string Name { get; private set; }
+    public PackageSource PackageSource { get; private set; }
 
-		public IEnumerable<SourceRepository> GetSourceRepositories ()
-		{
-			return sourceRepositories;
-		}
+    public IEnumerable<SourceRepository> GetSourceRepositories ()
+    {
+      return sourceRepositories;
+    }
 
-		public bool IsAggregate {
-			get { return sourceRepositories.Count > 1; }
-		}
-	}
+    public bool IsAggregate {
+      get { return sourceRepositories.Count > 1; }
+    }
+  }
 }
 

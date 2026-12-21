@@ -28,37 +28,37 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public abstract class ContainerTests: WidgetTests
-	{
-		protected abstract void AddChild (Widget parent, Widget child);
+  public abstract class ContainerTests: WidgetTests
+  {
+    protected abstract void AddChild (Widget parent, Widget child);
 
-		[Test]
-		public void ChildMargin ()
-		{
-			using (var win = new Window ()) {
-				var c = CreateWidget ();
-				win.Content = c;
-				win.Size = new Size (100, 100);
-				var box = new SquareBox (10);
-				AddChild (c, box);
-				ShowWindow (win);
-				VerifyMargin (box);
-			}
-		}
-		
-		[Test]
-		public void ChildAlignment ()
-		{
-			using (var win = new Window ()) {
-				var c = CreateWidget ();
-				win.Content = c;
-				win.Size = new Size (100, 100);
-				var box = new SquareBox (10);
-				AddChild (c, box);
-				ShowWindow (win);
-				VerifyAlignment (box);
-			}
-		}
-	}
+    [Test]
+    public void ChildMargin ()
+    {
+      using (var win = new Window ()) {
+        var c = CreateWidget ();
+        win.Content = c;
+        win.Size = new Size (100, 100);
+        var box = new SquareBox (10);
+        AddChild (c, box);
+        ShowWindow (win);
+        VerifyMargin (box);
+      }
+    }
+    
+    [Test]
+    public void ChildAlignment ()
+    {
+      using (var win = new Window ()) {
+        var c = CreateWidget ();
+        win.Content = c;
+        win.Size = new Size (100, 100);
+        var box = new SquareBox (10);
+        AddChild (c, box);
+        ShowWindow (win);
+        VerifyAlignment (box);
+      }
+    }
+  }
 }
 

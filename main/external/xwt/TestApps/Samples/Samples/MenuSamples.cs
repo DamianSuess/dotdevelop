@@ -28,59 +28,59 @@ using Xwt;
 
 namespace Samples
 {
-	public class MenuSamples: VBox
-	{
-		Menu menu;
-		
-		public MenuSamples ()
-		{
-			Label la = new Label ("Right click here to show the context menu");
-			menu = new Menu ();
-			menu.Items.Add (new MenuItem ("One"));
+  public class MenuSamples: VBox
+  {
+    Menu menu;
+    
+    public MenuSamples ()
+    {
+      Label la = new Label ("Right click here to show the context menu");
+      menu = new Menu ();
+      menu.Items.Add (new MenuItem ("One"));
 
-			var menuItem = new MenuItem("Two");
-			menuItem.Accessible.Label = "Menu Item: Two";
-			menu.Items.Add (menuItem);
+      var menuItem = new MenuItem("Two");
+      menuItem.Accessible.Label = "Menu Item: Two";
+      menu.Items.Add (menuItem);
 
-			menu.Items.Add (new MenuItem ("Three"));
-			menu.Items.Add (new SeparatorMenuItem ());
+      menu.Items.Add (new MenuItem ("Three"));
+      menu.Items.Add (new SeparatorMenuItem ());
 
-			var rgroup = new RadioButtonMenuItemGroup ();
-			menu.Items.Add (new RadioButtonMenuItem ("Opt 1") { Group = rgroup, Sensitive = false });
-			menu.Items.Add (new RadioButtonMenuItem ("Opt 2") { Group = rgroup, Checked = true });
-			menu.Items.Add (new RadioButtonMenuItem ("Opt 3") { Group = rgroup });
+      var rgroup = new RadioButtonMenuItemGroup ();
+      menu.Items.Add (new RadioButtonMenuItem ("Opt 1") { Group = rgroup, Sensitive = false });
+      menu.Items.Add (new RadioButtonMenuItem ("Opt 2") { Group = rgroup, Checked = true });
+      menu.Items.Add (new RadioButtonMenuItem ("Opt 3") { Group = rgroup });
 
-			menu.Items.Add (new SeparatorMenuItem ());
+      menu.Items.Add (new SeparatorMenuItem ());
 
-			menu.Items.Add (new CheckBoxMenuItem ("Check 1"));
-			menu.Items.Add (new CheckBoxMenuItem ("Check 2") { Checked = true });
+      menu.Items.Add (new CheckBoxMenuItem ("Check 1"));
+      menu.Items.Add (new CheckBoxMenuItem ("Check 2") { Checked = true });
 
-			menu.Items.Add (new SeparatorMenuItem ());
+      menu.Items.Add (new SeparatorMenuItem ());
 
-			var subMenu = new MenuItem ("Submenu");
-			subMenu.SubMenu = new Menu ();
-			subMenu.SubMenu.Font = subMenu.SubMenu.Font.WithSize (20).WithWeight (Xwt.Drawing.FontWeight.Bold);
-			var subZoomIn = new MenuItem (new Command ("Zoom+", StockIcons.ZoomIn));
-			var subZoomOut = new MenuItem (new Command ("Zoom-", StockIcons.ZoomOut));
-			subMenu.SubMenu.Items.Add (subZoomIn);
-			subMenu.SubMenu.Items.Add (subZoomOut);
-			menu.Items.Add (subMenu);
+      var subMenu = new MenuItem ("Submenu");
+      subMenu.SubMenu = new Menu ();
+      subMenu.SubMenu.Font = subMenu.SubMenu.Font.WithSize (20).WithWeight (Xwt.Drawing.FontWeight.Bold);
+      var subZoomIn = new MenuItem (new Command ("Zoom+", StockIcons.ZoomIn));
+      var subZoomOut = new MenuItem (new Command ("Zoom-", StockIcons.ZoomOut));
+      subMenu.SubMenu.Items.Add (subZoomIn);
+      subMenu.SubMenu.Items.Add (subZoomOut);
+      menu.Items.Add (subMenu);
 
-			subZoomIn.Clicked += (sender, e) => MessageDialog.ShowMessage ("'Zoom+' item clicked.");
-			subZoomOut.Clicked += (sender, e) => MessageDialog.ShowMessage ("'Zoom-' item clicked.");
+      subZoomIn.Clicked += (sender, e) => MessageDialog.ShowMessage ("'Zoom+' item clicked.");
+      subZoomOut.Clicked += (sender, e) => MessageDialog.ShowMessage ("'Zoom-' item clicked.");
 
-			la.ButtonPressed += HandleButtonPressed;
-			PackStart (la);
-		}
+      la.ButtonPressed += HandleButtonPressed;
+      PackStart (la);
+    }
 
-		void HandleButtonPressed (object sender, ButtonEventArgs e)
-		{
-			if (e.Button == PointerButton.Right) {
-				menu.Popup();
-				menu.Accessible.Label = "Menu";
-				menu.Accessible.Identifier = nameof(menu);
-			}
-		}
-	}
+    void HandleButtonPressed (object sender, ButtonEventArgs e)
+    {
+      if (e.Button == PointerButton.Right) {
+        menu.Popup();
+        menu.Accessible.Label = "Menu";
+        menu.Accessible.Identifier = nameof(menu);
+      }
+    }
+  }
 }
 

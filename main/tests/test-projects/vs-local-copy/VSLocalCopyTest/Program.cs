@@ -4,11 +4,11 @@ using System.Text;
 
 namespace VSLocalCopyTest
 {
-	class Program
-	{
-		static void Main (string[] args)
-		{
-			ClassLibrary1.Class1.Foo ();
-		}
-	}
+  class Program
+  {
+    static void Main (string[] args)
+    {
+      ClassLibrary1.Class1.Foo ();
+    }
+  }
 }

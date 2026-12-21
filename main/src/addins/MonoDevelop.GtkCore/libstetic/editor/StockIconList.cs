@@ -6,22 +6,22 @@ using Gtk;
 
 namespace Stetic.Editor
 {
-	class StockIconList : IconList 
-	{
-		public StockIconList ()
-		{
-			foreach (PropertyInfo info in typeof (Gtk.Stock).GetProperties (BindingFlags.Public | BindingFlags.Static)) {
-				if (info.CanRead && info.PropertyType == typeof (string)) {
-					string name = (string) info.GetValue (null, null);
-					AddIcon (name, WidgetUtils.LoadIcon (name, Gtk.IconSize.Menu), name);
-				}
-			}
-			foreach (PropertyInfo info in GnomeStock.Properties) {
-				if (info.CanRead && info.PropertyType == typeof (string)) {
-					string name = (string) info.GetValue (null, null);
-					AddIcon (name, WidgetUtils.LoadIcon (name, Gtk.IconSize.Menu), name);
-				}
-			}
-		}
-	}
+  class StockIconList : IconList 
+  {
+    public StockIconList ()
+    {
+      foreach (PropertyInfo info in typeof (Gtk.Stock).GetProperties (BindingFlags.Public | BindingFlags.Static)) {
+        if (info.CanRead && info.PropertyType == typeof (string)) {
+          string name = (string) info.GetValue (null, null);
+          AddIcon (name, WidgetUtils.LoadIcon (name, Gtk.IconSize.Menu), name);
+        }
+      }
+      foreach (PropertyInfo info in GnomeStock.Properties) {
+        if (info.CanRead && info.PropertyType == typeof (string)) {
+          string name = (string) info.GetValue (null, null);
+          AddIcon (name, WidgetUtils.LoadIcon (name, Gtk.IconSize.Menu), name);
+        }
+      }
+    }
+  }
 }

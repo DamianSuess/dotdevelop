@@ -32,59 +32,59 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeSolution : ISolution
-	{
-		public FilePath BaseDirectory { get; set; }
-		public FilePath FileName { get; set; }
+  class FakeSolution : ISolution
+  {
+    public FilePath BaseDirectory { get; set; }
+    public FilePath FileName { get; set; }
 
-		public FakeSolution ()
-		{
-		}
+    public FakeSolution ()
+    {
+    }
 
-		public FakeSolution (string fileName)
-		{
-			FileName = new FilePath (fileName.ToNativePath ());
-			BaseDirectory = FileName.ParentDirectory;
-		}
+    public FakeSolution (string fileName)
+    {
+      FileName = new FilePath (fileName.ToNativePath ());
+      BaseDirectory = FileName.ParentDirectory;
+    }
 
-		public Solution Solution {
-			get { return null; }
-		}
+    public Solution Solution {
+      get { return null; }
+    }
 
-		public List<FakeDotNetProject> Projects = new List<FakeDotNetProject> ();
+    public List<FakeDotNetProject> Projects = new List<FakeDotNetProject> ();
 
-		public IEnumerable<IDotNetProject> GetAllProjects ()
-		{
-			return Projects;
-		}
+    public IEnumerable<IDotNetProject> GetAllProjects ()
+    {
+      return Projects;
+    }
 
-		public event EventHandler<DotNetProjectEventArgs> ProjectAdded;
+    public event EventHandler<DotNetProjectEventArgs> ProjectAdded;
 
-		public void RaiseProjectAddedEvent (IDotNetProject project)
-		{
-			if (ProjectAdded != null) {
-				ProjectAdded (this, new DotNetProjectEventArgs (project));
-			}
-		}
+    public void RaiseProjectAddedEvent (IDotNetProject project)
+    {
+      if (ProjectAdded != null) {
+        ProjectAdded (this, new DotNetProjectEventArgs (project));
+      }
+    }
 
-		public event EventHandler<DotNetProjectEventArgs> ProjectRemoved;
+    public event EventHandler<DotNetProjectEventArgs> ProjectRemoved;
 
-		public void RaiseProjectRemovedEvent (IDotNetProject project)
-		{
-			if (ProjectRemoved != null) {
-				ProjectRemoved (this, new DotNetProjectEventArgs (project));
-			}
-		}
+    public void RaiseProjectRemovedEvent (IDotNetProject project)
+    {
+      if (ProjectRemoved != null) {
+        ProjectRemoved (this, new DotNetProjectEventArgs (project));
+      }
+    }
 
-		public bool Equals (ISolution solution)
-		{
-			return this == solution;
-		}
+    public bool Equals (ISolution solution)
+    {
+      return this == solution;
+    }
 
-		public IDotNetProject ResolveProject (ProjectReference projectReference)
-		{
-			return Projects.FirstOrDefault (project => project.Name == projectReference.Include);
-		}
-	}
+    public IDotNetProject ResolveProject (ProjectReference projectReference)
+    {
+      return Projects.FirstOrDefault (project => project.Name == projectReference.Include);
+    }
+  }
 }
 

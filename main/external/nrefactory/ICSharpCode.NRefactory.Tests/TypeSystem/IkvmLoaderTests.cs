@@ -25,37 +25,37 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.TypeSystem
 {
-	[TestFixture]
-	public class IkvmLoaderTests : BinaryLoaderTests
-	{
-		static readonly Lazy<IUnresolvedAssembly> mscorlib = new Lazy<IUnresolvedAssembly>(
-			delegate {
-				return new IkvmLoader().LoadAssemblyFile(typeof(object).Assembly.Location);
-			});
-		
-		static readonly Lazy<IUnresolvedAssembly> systemCore = new Lazy<IUnresolvedAssembly>(
-			delegate {
-			return new IkvmLoader().LoadAssemblyFile(typeof(System.Linq.Enumerable).Assembly.Location);
-		});
+  [TestFixture]
+  public class IkvmLoaderTests : BinaryLoaderTests
+  {
+    static readonly Lazy<IUnresolvedAssembly> mscorlib = new Lazy<IUnresolvedAssembly>(
+      delegate {
+        return new IkvmLoader().LoadAssemblyFile(typeof(object).Assembly.Location);
+      });
+    
+    static readonly Lazy<IUnresolvedAssembly> systemCore = new Lazy<IUnresolvedAssembly>(
+      delegate {
+      return new IkvmLoader().LoadAssemblyFile(typeof(System.Linq.Enumerable).Assembly.Location);
+    });
 
-		public static IUnresolvedAssembly Mscorlib { get { return mscorlib.Value; } }
-		public static IUnresolvedAssembly SystemCore { get { return systemCore.Value; } }
+    public static IUnresolvedAssembly Mscorlib { get { return mscorlib.Value; } }
+    public static IUnresolvedAssembly SystemCore { get { return systemCore.Value; } }
 
-		public override IUnresolvedAssembly MscorlibInstance { get { return mscorlib.Value; } }
-		public override IUnresolvedAssembly SystemCoreInstance { get { return systemCore.Value; } }
+    public override IUnresolvedAssembly MscorlibInstance { get { return mscorlib.Value; } }
+    public override IUnresolvedAssembly SystemCoreInstance { get { return systemCore.Value; } }
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp()
-		{
-			try {
-				// use "IncludeInternalMembers" so that Cecil results match C# parser results
-				IkvmLoader loader = new IkvmLoader() { IncludeInternalMembers = true };
-				IUnresolvedAssembly asm = loader.LoadAssemblyFile(typeof(TestCase.SimplePublicClass).Assembly.Location);
-				compilation = new SimpleCompilation(asm, IkvmLoaderTests.Mscorlib);
-			} catch (Exception e) {
-				Console.WriteLine(e);
-				throw;
-			}
-		}
-	}
+    [TestFixtureSetUp]
+    public void FixtureSetUp()
+    {
+      try {
+        // use "IncludeInternalMembers" so that Cecil results match C# parser results
+        IkvmLoader loader = new IkvmLoader() { IncludeInternalMembers = true };
+        IUnresolvedAssembly asm = loader.LoadAssemblyFile(typeof(TestCase.SimplePublicClass).Assembly.Location);
+        compilation = new SimpleCompilation(asm, IkvmLoaderTests.Mscorlib);
+      } catch (Exception e) {
+        Console.WriteLine(e);
+        throw;
+      }
+    }
+  }
 }

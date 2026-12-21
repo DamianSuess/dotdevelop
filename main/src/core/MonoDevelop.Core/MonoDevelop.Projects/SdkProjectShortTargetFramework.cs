@@ -29,73 +29,73 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Projects
 {
-	class SdkProjectShortTargetFramework
-	{
-		SdkProjectShortTargetFramework ()
-		{
-		}
+  class SdkProjectShortTargetFramework
+  {
+    SdkProjectShortTargetFramework ()
+    {
+    }
 
-		public string Identifier { get; private set; }
-		public string Version { get; private set; }
-		public string OriginalString { get; private set; }
+    public string Identifier { get; private set; }
+    public string Version { get; private set; }
+    public string OriginalString { get; private set; }
 
-		public override string ToString ()
-		{
-			return $"{Identifier}{Version}";
-		}
+    public override string ToString ()
+    {
+      return $"{Identifier}{Version}";
+    }
 
-		/// <summary>
-		/// Parse the specified short target framework. Logic is based on:
-		/// https://github.com/dotnet/sdk/blob/cfe8ff3c4e51c473ae75ca32d1c7a62043e96990/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.TargetFrameworkInference.targets#L50
-		/// </summary>
-		public static SdkProjectShortTargetFramework Parse (string input)
-		{
-			if (string.IsNullOrEmpty (input))
-				throw new ArgumentException ("Sdk project short target framework cannot be null or an empty string.", nameof (input));
+    /// <summary>
+    /// Parse the specified short target framework. Logic is based on:
+    /// https://github.com/dotnet/sdk/blob/cfe8ff3c4e51c473ae75ca32d1c7a62043e96990/src/Tasks/Microsoft.NET.Build.Tasks/targets/Microsoft.NET.TargetFrameworkInference.targets#L50
+    /// </summary>
+    public static SdkProjectShortTargetFramework Parse (string input)
+    {
+      if (string.IsNullOrEmpty (input))
+        throw new ArgumentException ("Sdk project short target framework cannot be null or an empty string.", nameof (input));
 
-			if (input.Contains (","))
-				throw new ArgumentException ("Sdk project short target framework cannot contain ','.", nameof (input));
+      if (input.Contains (","))
+        throw new ArgumentException ("Sdk project short target framework cannot contain ','.", nameof (input));
 
-			if (input.Contains ("+"))
-				throw new ArgumentException ("Sdk project short target framework cannot contain '+'.", nameof (input));
+      if (input.Contains ("+"))
+        throw new ArgumentException ("Sdk project short target framework cannot contain '+'.", nameof (input));
 
-			string identifier = input.TrimEnd ('.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
-			string version = input.Substring (identifier.Length);
+      string identifier = input.TrimEnd ('.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+      string version = input.Substring (identifier.Length);
 
-			return new SdkProjectShortTargetFramework {
-				Identifier = identifier,
-				OriginalString = input,
-				Version = version
-			};
-		}
+      return new SdkProjectShortTargetFramework {
+        Identifier = identifier,
+        OriginalString = input,
+        Version = version
+      };
+    }
 
-		public static bool TryParse (string input, out SdkProjectShortTargetFramework framework)
-		{
-			framework = null;
+    public static bool TryParse (string input, out SdkProjectShortTargetFramework framework)
+    {
+      framework = null;
 
-			if (string.IsNullOrEmpty (input))
-				return false;
+      if (string.IsNullOrEmpty (input))
+        return false;
 
-			if (input.Contains (",") || input.Contains ("+"))
-				return false;
+      if (input.Contains (",") || input.Contains ("+"))
+        return false;
 
-			framework = Parse (input);
+      framework = Parse (input);
 
-			return true;
-		}
+      return true;
+    }
 
-		public void Update (TargetFrameworkMoniker framework)
-		{
-			UpdateVersion (framework.Version);
-		}
+    public void Update (TargetFrameworkMoniker framework)
+    {
+      UpdateVersion (framework.Version);
+    }
 
-		void UpdateVersion (string newVersion)
-		{
-			if (Version.Contains (".")) {
-				Version = newVersion;
-			} else {
-				Version = newVersion.Replace (".", string.Empty);
-			}
-		}
-	}
+    void UpdateVersion (string newVersion)
+    {
+      if (Version.Contains (".")) {
+        Version = newVersion;
+      } else {
+        Version = newVersion.Replace (".", string.Empty);
+      }
+    }
+  }
 }

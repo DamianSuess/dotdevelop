@@ -33,60 +33,60 @@ using MonoDevelop.Xml.Completion;
 
 namespace MonoDevelop.AspNet.Html
 {
-	
-	public class HtmlSchema
-	{
-		string docType;
-		string name;
-		string substituteProvider;
-		IXmlCompletionProvider provider;
-		
-		public HtmlSchema (string name, string docType, IXmlCompletionProvider provider)
-		{
-			this.docType = docType;
-			this.name = name;
-			this.provider = provider;
-		}
-		
-		public HtmlSchema (string name, string docType, string substituteProvider)
-			: this (name, docType, (IXmlCompletionProvider) null)
-		{
-			this.substituteProvider = string.IsNullOrEmpty (substituteProvider)? null : substituteProvider;
-		}
-		
-		public string DocType {
-			get { return docType; }
-		}
-		
-		public string Name {
-			get { return name; }
-		}
-		
-		public IXmlCompletionProvider CompletionProvider {
-			get {
-				if (substituteProvider != null)
-					ResolveProvider ();
-				return provider;
-			}
-		}
-		
-		void ResolveProvider ()
-		{
-			try {
-				HtmlSchema hs = HtmlSchemaService.GetSchema (substituteProvider);
-				if (hs != null)
-					provider = hs.CompletionProvider;
-			} catch (StackOverflowException) {
-				MonoDevelop.Core.LoggingService.LogWarning (
-				    "HTML doctype '{0}' contains a substitute schema reference that is either cyclical or too deep, and hence cannot be resolved.'", 
-				    name);
-			}
-			if (provider == null) {
-				provider = new EmptyXmlCompletionProvider ();
-				MonoDevelop.Core.LoggingService.LogWarning (
-				    "HTML doctype '{0}' cannot find substitute schema '{1}'", name, substituteProvider);
-			}
-			substituteProvider = null;
-		}
-	}
+  
+  public class HtmlSchema
+  {
+    string docType;
+    string name;
+    string substituteProvider;
+    IXmlCompletionProvider provider;
+    
+    public HtmlSchema (string name, string docType, IXmlCompletionProvider provider)
+    {
+      this.docType = docType;
+      this.name = name;
+      this.provider = provider;
+    }
+    
+    public HtmlSchema (string name, string docType, string substituteProvider)
+      : this (name, docType, (IXmlCompletionProvider) null)
+    {
+      this.substituteProvider = string.IsNullOrEmpty (substituteProvider)? null : substituteProvider;
+    }
+    
+    public string DocType {
+      get { return docType; }
+    }
+    
+    public string Name {
+      get { return name; }
+    }
+    
+    public IXmlCompletionProvider CompletionProvider {
+      get {
+        if (substituteProvider != null)
+          ResolveProvider ();
+        return provider;
+      }
+    }
+    
+    void ResolveProvider ()
+    {
+      try {
+        HtmlSchema hs = HtmlSchemaService.GetSchema (substituteProvider);
+        if (hs != null)
+          provider = hs.CompletionProvider;
+      } catch (StackOverflowException) {
+        MonoDevelop.Core.LoggingService.LogWarning (
+            "HTML doctype '{0}' contains a substitute schema reference that is either cyclical or too deep, and hence cannot be resolved.'", 
+            name);
+      }
+      if (provider == null) {
+        provider = new EmptyXmlCompletionProvider ();
+        MonoDevelop.Core.LoggingService.LogWarning (
+            "HTML doctype '{0}' cannot find substitute schema '{1}'", name, substituteProvider);
+      }
+      substituteProvider = null;
+    }
+  }
 }

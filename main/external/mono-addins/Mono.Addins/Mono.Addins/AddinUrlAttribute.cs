@@ -27,27 +27,27 @@ using System;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Addin URL attribute.
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=false)]
-	public class AddinUrlAttribute: Attribute
-	{
-		/// <summary>
-		/// Initializes the attribute
-		/// </summary>
-		/// <param name="url">
-		/// Url of the add-in
-		/// </param>
-		public AddinUrlAttribute (string url)
-		{
-			this.Url = url;
-		}
+  /// <summary>
+  /// Addin URL attribute.
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=false)]
+  public class AddinUrlAttribute: Attribute
+  {
+    /// <summary>
+    /// Initializes the attribute
+    /// </summary>
+    /// <param name="url">
+    /// Url of the add-in
+    /// </param>
+    public AddinUrlAttribute (string url)
+    {
+      this.Url = url;
+    }
 
-		/// <summary>
-		/// Url of the add-in
-		/// </summary>
-		public string Url { get; set; }
-	}
+    /// <summary>
+    /// Url of the add-in
+    /// </summary>
+    public string Url { get; set; }
+  }
 }
 

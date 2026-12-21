@@ -31,24 +31,24 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="A display option of a solution pad.")]
-	internal class PadOptionCodon : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A display option of a solution pad.")]
+  internal class PadOptionCodon : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_label", true, "Display name of the option", Localizable=true)]
-		string label = null;
-		
-		[NodeAttribute("defaultValue", "Default value of the option")]
-		bool defaultValue;
+    [NodeAttribute ("_label", true, "Display name of the option", Localizable=true)]
+    string label = null;
+    
+    [NodeAttribute("defaultValue", "Default value of the option")]
+    bool defaultValue;
 
-		public TreePadOption Option { get; private set; }
+    public TreePadOption Option { get; private set; }
 
-		protected override void Read (NodeElement elem)
-		{
-			base.Read (elem);
-			Option = new TreePadOption (Id, label, defaultValue);
-		}
-	}
+    protected override void Read (NodeElement elem)
+    {
+      base.Read (elem);
+      Option = new TreePadOption (Id, label, defaultValue);
+    }
+  }
 }

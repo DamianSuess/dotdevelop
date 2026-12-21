@@ -29,54 +29,54 @@ using System;
 
 namespace Mono.Debugging.Client
 {
-	[Serializable]
-	public class ProcessInfo
-	{
-		long id;
-		string name;
-		string description;
+  [Serializable]
+  public class ProcessInfo
+  {
+    long id;
+    string name;
+    string description;
 
-		[NonSerialized]
-		DebuggerSession session;
-		
-		internal void Attach (DebuggerSession session)
-		{
-			this.session = session;
-		}
-		
-		public long Id {
-			get {
-				return id;
-			}
-		}
+    [NonSerialized]
+    DebuggerSession session;
+    
+    internal void Attach (DebuggerSession session)
+    {
+      this.session = session;
+    }
+    
+    public long Id {
+      get {
+        return id;
+      }
+    }
 
-		public string Name {
-			get {
-				return name;
-			}
-		}
+    public string Name {
+      get {
+        return name;
+      }
+    }
 
-		public string Description {
-			get {
-				return description;
-			}
-		}
+    public string Description {
+      get {
+        return description;
+      }
+    }
 
-		public ProcessInfo (string name, string description)
-		{
-			this.name = name;
-			this.description = description;
-		}
+    public ProcessInfo (string name, string description)
+    {
+      this.name = name;
+      this.description = description;
+    }
 
-		public ProcessInfo (long id, string name)
-		{
-			this.id = id;
-			this.name = name;
-		}
-		
-		public ThreadInfo[] GetThreads ()
-		{
-			return session.GetThreads (id);
-		}
-	}
+    public ProcessInfo (long id, string name)
+    {
+      this.id = id;
+      this.name = name;
+    }
+    
+    public ThreadInfo[] GetThreads ()
+    {
+      return session.GetThreads (id);
+    }
+  }
 }

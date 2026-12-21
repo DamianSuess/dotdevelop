@@ -13,9 +13,9 @@ using System;
     ///    <para>[To be supplied.]</para>
     /// </devdoc>
     [Flags]
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     enum RegexOptions
-	{
+  {
         /// <devdoc>
         ///    <para>[To be supplied.]</para>
         /// </devdoc>

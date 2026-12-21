@@ -29,16 +29,16 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class EmptyApiControllerScaffolder : ControllerScaffolder
-	{
-		public override string Name => GettextCatalog.GetString("API Controller - Empty");
-		public override string CommandLineName => "controller";
+  class EmptyApiControllerScaffolder : ControllerScaffolder
+  {
+    public override string Name => GettextCatalog.GetString("API Controller - Empty");
+    public override string CommandLineName => "controller";
 
-		public EmptyApiControllerScaffolder (ScaffolderArgs args) : base (args)
-		{
-			DefaultArgs.Add (new CommandLineArg ("--restWithNoViews"));
-		}
+    public EmptyApiControllerScaffolder (ScaffolderArgs args) : base (args)
+    {
+      DefaultArgs.Add (new CommandLineArg ("--restWithNoViews"));
+    }
 
-		public override IEnumerable<ScaffolderField> Fields => nameField;
-	}
+    public override IEnumerable<ScaffolderField> Fields => nameField;
+  }
 }

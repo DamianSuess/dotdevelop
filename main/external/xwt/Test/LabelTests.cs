@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class LabelTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new Label ();
-		}
-	}
+  public class LabelTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new Label ();
+    }
+  }
 }
 

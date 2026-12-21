@@ -2,7 +2,7 @@
 // Unit tests for EnumsShouldUseInt32Rule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -32,69 +32,69 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class EnumsShouldUseInt32Test : TypeRuleTestFixture<EnumsShouldUseInt32Rule> {
+  [TestFixture]
+  public class EnumsShouldUseInt32Test : TypeRuleTestFixture<EnumsShouldUseInt32Rule> {
 
-		public enum DefaultEnum {
-		}
+    public enum DefaultEnum {
+    }
 
-		public enum ByteEnum : byte {
-		}
+    public enum ByteEnum : byte {
+    }
 
-		public enum SignedByteEnum : sbyte {
-		}
+    public enum SignedByteEnum : sbyte {
+    }
 
-		public enum ShortEnum : short {
-		}
+    public enum ShortEnum : short {
+    }
 
-		public enum UnsignedShortEnum : ushort {
-		}
+    public enum UnsignedShortEnum : ushort {
+    }
 
-		public enum IntEnum : int {
-		}
+    public enum IntEnum : int {
+    }
 
-		public enum UnsignedIntEnum : uint {
-		}
+    public enum UnsignedIntEnum : uint {
+    }
 
-		public enum LongEnum : long {
-		}
+    public enum LongEnum : long {
+    }
 
-		public enum UnsignedLongEnum : ulong {
-		}
+    public enum UnsignedLongEnum : ulong {
+    }
 
-		[Test]
-		public void NotAnEnum ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void NotAnEnum ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		[Test]
-		public void Ok ()
-		{
-			AssertRuleSuccess<DefaultEnum> ();
-			AssertRuleSuccess<IntEnum> ();
-		}
+    [Test]
+    public void Ok ()
+    {
+      AssertRuleSuccess<DefaultEnum> ();
+      AssertRuleSuccess<IntEnum> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			// CLS compliant types: Byte, Int16 or Int64 (Int32 is CLS but Ok)
-			AssertRuleFailure<ByteEnum> (1);
-			AssertRuleFailure<ShortEnum> (1);
-			AssertRuleFailure<LongEnum> (1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      // CLS compliant types: Byte, Int16 or Int64 (Int32 is CLS but Ok)
+      AssertRuleFailure<ByteEnum> (1);
+      AssertRuleFailure<ShortEnum> (1);
+      AssertRuleFailure<LongEnum> (1);
+    }
 
-		[Test]
-		public void ReallyBad ()
-		{
-			// i.e. using non-CLS compliant types, SByte, UInt16, UInt32 or UInt64
-			AssertRuleFailure<SignedByteEnum> (1);
-			AssertRuleFailure<UnsignedShortEnum> (1);
-			AssertRuleFailure<UnsignedIntEnum> (1);
-			AssertRuleFailure<UnsignedLongEnum> (1);
-		}
-	}
+    [Test]
+    public void ReallyBad ()
+    {
+      // i.e. using non-CLS compliant types, SByte, UInt16, UInt32 or UInt64
+      AssertRuleFailure<SignedByteEnum> (1);
+      AssertRuleFailure<UnsignedShortEnum> (1);
+      AssertRuleFailure<UnsignedIntEnum> (1);
+      AssertRuleFailure<UnsignedLongEnum> (1);
+    }
+  }
 }

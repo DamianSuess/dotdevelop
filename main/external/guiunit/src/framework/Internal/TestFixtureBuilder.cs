@@ -30,13 +30,13 @@ using NUnit.Framework.Builders;
 
 namespace NUnit.Framework.Internal
 {
-	/// <summary>
-	/// TestFixtureBuilder contains static methods for building
-	/// TestFixtures from types. It uses builtin SuiteBuilders
-	/// and any installed extensions to do it.
-	/// </summary>
-	public class TestFixtureBuilder
-	{
+  /// <summary>
+  /// TestFixtureBuilder contains static methods for building
+  /// TestFixtures from types. It uses builtin SuiteBuilders
+  /// and any installed extensions to do it.
+  /// </summary>
+  public class TestFixtureBuilder
+  {
 #if NUNITLITE
         private static Extensibility.ISuiteBuilder builder = new NUnitTestFixtureBuilder();
 #else
@@ -48,46 +48,46 @@ namespace NUnit.Framework.Internal
         /// </summary>
         /// <param name="type">The type.</param>
         /// <returns>
-        /// 	<c>true</c> if this instance [can build from] the specified type; otherwise, <c>false</c>.
+        ///   <c>true</c> if this instance [can build from] the specified type; otherwise, <c>false</c>.
         /// </returns>
-		public static bool CanBuildFrom( Type type )
-		{
+    public static bool CanBuildFrom( Type type )
+    {
             return builder.CanBuildFrom(type);
-		}
+    }
 
-		/// <summary>
-		/// Build a test fixture from a given type.
-		/// </summary>
-		/// <param name="type">The type to be used for the fixture</param>
-		/// <returns>A TestSuite if the fixture can be built, null if not</returns>
-		public static Test BuildFrom( Type type )
-		{
+    /// <summary>
+    /// Build a test fixture from a given type.
+    /// </summary>
+    /// <param name="type">The type to be used for the fixture</param>
+    /// <returns>A TestSuite if the fixture can be built, null if not</returns>
+    public static Test BuildFrom( Type type )
+    {
             Test suite = builder.BuildFrom( type );
 
 #if !NUNITLITE
-			if ( suite != null )
-				suite = CoreExtensions.Host.TestDecorators.Decorate( suite, type );
+      if ( suite != null )
+        suite = CoreExtensions.Host.TestDecorators.Decorate( suite, type );
 #endif
 
-			return suite;
-		}
+      return suite;
+    }
 
-		/// <summary>
-		/// Build a fixture from an object. 
-		/// </summary>
-		/// <param name="fixture">The object to be used for the fixture</param>
-		/// <returns>A TestSuite if fixture type can be built, null if not</returns>
-		public static Test BuildFrom( object fixture )
-		{
-			Test suite = BuildFrom( fixture.GetType() );
-			if( suite != null)
-				suite.Fixture = fixture;
-			return suite;
-		}
+    /// <summary>
+    /// Build a fixture from an object. 
+    /// </summary>
+    /// <param name="fixture">The object to be used for the fixture</param>
+    /// <returns>A TestSuite if fixture type can be built, null if not</returns>
+    public static Test BuildFrom( object fixture )
+    {
+      Test suite = BuildFrom( fixture.GetType() );
+      if( suite != null)
+        suite.Fixture = fixture;
+      return suite;
+    }
 
-		/// <summary>
-		/// Private constructor to prevent instantiation
-		/// </summary>
-		private TestFixtureBuilder() { }
-	}
+    /// <summary>
+    /// Private constructor to prevent instantiation
+    /// </summary>
+    private TestFixtureBuilder() { }
+  }
 }

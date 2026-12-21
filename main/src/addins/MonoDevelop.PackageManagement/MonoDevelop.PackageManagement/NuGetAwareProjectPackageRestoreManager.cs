@@ -31,45 +31,45 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class NuGetAwareProjectPackageRestoreManager
-	{
-		IMonoDevelopSolutionManager solutionManager;
+  class NuGetAwareProjectPackageRestoreManager
+  {
+    IMonoDevelopSolutionManager solutionManager;
 
-		public NuGetAwareProjectPackageRestoreManager (
-			IMonoDevelopSolutionManager solutionManager)
-		{
-			this.solutionManager = solutionManager;
-		}
+    public NuGetAwareProjectPackageRestoreManager (
+      IMonoDevelopSolutionManager solutionManager)
+    {
+      this.solutionManager = solutionManager;
+    }
 
-		public Task RestoreMissingPackagesAsync (
-			INuGetAwareProject project,
-			INuGetProjectContext context,
-			CancellationToken token)
-		{
-			return project.RestorePackagesAsync (solutionManager, context, token);
-		}
+    public Task RestoreMissingPackagesAsync (
+      INuGetAwareProject project,
+      INuGetProjectContext context,
+      CancellationToken token)
+    {
+      return project.RestorePackagesAsync (solutionManager, context, token);
+    }
 
-		public async Task RestoreMissingPackagesAsync (
-			IEnumerable<INuGetAwareProject> projects,
-			NuGetProjectContext context,
-			CancellationToken token)
-		{
-			foreach (INuGetAwareProject project in projects) {
-				await RestoreMissingPackagesAsync (project, context, token);
-			}
-		}
+    public async Task RestoreMissingPackagesAsync (
+      IEnumerable<INuGetAwareProject> projects,
+      NuGetProjectContext context,
+      CancellationToken token)
+    {
+      foreach (INuGetAwareProject project in projects) {
+        await RestoreMissingPackagesAsync (project, context, token);
+      }
+    }
 
-		public async Task<IEnumerable<INuGetAwareProject>> GetProjectsRequiringRestore (
-			IEnumerable<INuGetAwareProject> projects)
-		{
-			var projectsToBeRestored = new List<INuGetAwareProject> ();
+    public async Task<IEnumerable<INuGetAwareProject>> GetProjectsRequiringRestore (
+      IEnumerable<INuGetAwareProject> projects)
+    {
+      var projectsToBeRestored = new List<INuGetAwareProject> ();
 
-			foreach (INuGetAwareProject project in projects) {
-				if (await project.HasMissingPackages (solutionManager))
-					projectsToBeRestored.Add (project);
-			}
+      foreach (INuGetAwareProject project in projects) {
+        if (await project.HasMissingPackages (solutionManager))
+          projectsToBeRestored.Add (project);
+      }
 
-			return projectsToBeRestored;
-		}
-	}
+      return projectsToBeRestored;
+    }
+  }
 }

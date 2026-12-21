@@ -37,179 +37,179 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	public class WelcomePageRecentProjectsList : WelcomePageSection
-	{
-		bool destroyed;
-		readonly VBox box;
-		int itemCount = 10;
-		readonly Xwt.Drawing.Image openProjectIcon;
-		readonly Xwt.Drawing.Image newProjectIcon;
+  public class WelcomePageRecentProjectsList : WelcomePageSection
+  {
+    bool destroyed;
+    readonly VBox box;
+    int itemCount = 10;
+    readonly Xwt.Drawing.Image openProjectIcon;
+    readonly Xwt.Drawing.Image newProjectIcon;
 
-		public WelcomePageRecentProjectsList (string title = null, int count = 10): base (title)
-		{
-			openProjectIcon = Xwt.Drawing.Image.FromResource ("welcome-open-solution-16.png");
-			newProjectIcon = Xwt.Drawing.Image.FromResource ("welcome-new-solution-16.png");
-			box = new VBox ();
+    public WelcomePageRecentProjectsList (string title = null, int count = 10): base (title)
+    {
+      openProjectIcon = Xwt.Drawing.Image.FromResource ("welcome-open-solution-16.png");
+      newProjectIcon = Xwt.Drawing.Image.FromResource ("welcome-new-solution-16.png");
+      box = new VBox ();
 
-			itemCount = count;
-			
-			IdeServices.DesktopService.RecentFiles.Changed += RecentFilesChanged;
+      itemCount = count;
+      
+      IdeServices.DesktopService.RecentFiles.Changed += RecentFilesChanged;
 
-			SetContent (box);
-			RecentFilesChanged (null, null);
+      SetContent (box);
+      RecentFilesChanged (null, null);
 
-			TitleAlignment.BottomPadding = Styles.WelcomeScreen.Pad.Solutions.LargeTitleMarginBottom;
-			ContentAlignment.LeftPadding = 0;
-			ContentAlignment.RightPadding = 0;
-		}
-		
-		protected override void OnDestroyed ()
-		{
-			destroyed = true;
-			base.OnDestroyed ();
-			IdeServices.DesktopService.RecentFiles.Changed -= RecentFilesChanged;
-		}
+      TitleAlignment.BottomPadding = Styles.WelcomeScreen.Pad.Solutions.LargeTitleMarginBottom;
+      ContentAlignment.LeftPadding = 0;
+      ContentAlignment.RightPadding = 0;
+    }
+    
+    protected override void OnDestroyed ()
+    {
+      destroyed = true;
+      base.OnDestroyed ();
+      IdeServices.DesktopService.RecentFiles.Changed -= RecentFilesChanged;
+    }
 
-		void RecentFilesChanged (object sender, EventArgs e)
-		{
-			//this can get called by async dispatch after the widget is destroyed
-			if (destroyed)
-				return;
-			
-			foreach (var c in box.Children) {
-				RemoveAccessibiltyTitledWidget (c);
-				box.Remove (c);
-				c.Destroy ();
-			}
+    void RecentFilesChanged (object sender, EventArgs e)
+    {
+      //this can get called by async dispatch after the widget is destroyed
+      if (destroyed)
+        return;
+      
+      foreach (var c in box.Children) {
+        RemoveAccessibiltyTitledWidget (c);
+        box.Remove (c);
+        c.Destroy ();
+      }
 
-			Gtk.HBox hbox = new HBox ();
-			hbox.Accessible.SetShouldIgnore (true);
+      Gtk.HBox hbox = new HBox ();
+      hbox.Accessible.SetShouldIgnore (true);
 
-			var btn = new WelcomePageListButton (GettextCatalog.GetString ("New..."), null, newProjectIcon, "monodevelop://MonoDevelop.Ide.Commands.FileCommands.NewProject");
-			btn.Accessible.Description = "Create a new solution";
-			btn.Accessible.Name = "WelcomePage.RecentSolutions.NewButton";
-			btn.WidthRequest = (int) (Styles.WelcomeScreen.Pad.Solutions.SolutionTile.Width / 2.3);
-			btn.BorderPadding = 6;
-			btn.LeftTextPadding = 24;
-			hbox.PackStart (btn, false, false, 0);
+      var btn = new WelcomePageListButton (GettextCatalog.GetString ("New..."), null, newProjectIcon, "monodevelop://MonoDevelop.Ide.Commands.FileCommands.NewProject");
+      btn.Accessible.Description = "Create a new solution";
+      btn.Accessible.Name = "WelcomePage.RecentSolutions.NewButton";
+      btn.WidthRequest = (int) (Styles.WelcomeScreen.Pad.Solutions.SolutionTile.Width / 2.3);
+      btn.BorderPadding = 6;
+      btn.LeftTextPadding = 24;
+      hbox.PackStart (btn, false, false, 0);
 
-			SetTitledWidget (btn);
+      SetTitledWidget (btn);
 
-			btn = new WelcomePageListButton (GettextCatalog.GetString ("Open..."), null, openProjectIcon, "monodevelop://MonoDevelop.Ide.Commands.FileCommands.OpenFile");
-			btn.Accessible.Description = "Open an existing solution";
-			btn.Accessible.Name = "WelcomePage.RecentSolutions.OpenButton";
-			btn.WidthRequest = (int) (Styles.WelcomeScreen.Pad.Solutions.SolutionTile.Width / 2.3);
-			btn.BorderPadding = 6;
-			btn.LeftTextPadding = 24;
-			hbox.PackStart (btn, false, false, 0);
+      btn = new WelcomePageListButton (GettextCatalog.GetString ("Open..."), null, openProjectIcon, "monodevelop://MonoDevelop.Ide.Commands.FileCommands.OpenFile");
+      btn.Accessible.Description = "Open an existing solution";
+      btn.Accessible.Name = "WelcomePage.RecentSolutions.OpenButton";
+      btn.WidthRequest = (int) (Styles.WelcomeScreen.Pad.Solutions.SolutionTile.Width / 2.3);
+      btn.BorderPadding = 6;
+      btn.LeftTextPadding = 24;
+      hbox.PackStart (btn, false, false, 0);
 
-			SetTitledWidget (btn);
+      SetTitledWidget (btn);
 
-			box.PackStart (hbox, false, false, 0);
+      box.PackStart (hbox, false, false, 0);
 
-			//TODO: pinned files
-			int idx = 1;
-			foreach (var recent in IdeServices.DesktopService.RecentFiles.GetProjects ().Take (itemCount)) {
-				var filename = recent.FileName;
+      //TODO: pinned files
+      int idx = 1;
+      foreach (var recent in IdeServices.DesktopService.RecentFiles.GetProjects ().Take (itemCount)) {
+        var filename = recent.FileName;
 
-				var accessed = recent.TimeStamp;
-				var pixbuf = ImageService.GetIcon (GetIcon (filename), IconSize.Dnd);
-				var button = new WelcomePageListButton (recent.DisplayName, System.IO.Path.GetDirectoryName (filename), pixbuf, "project://" + filename);
+        var accessed = recent.TimeStamp;
+        var pixbuf = ImageService.GetIcon (GetIcon (filename), IconSize.Dnd);
+        var button = new WelcomePageListButton (recent.DisplayName, System.IO.Path.GetDirectoryName (filename), pixbuf, "project://" + filename);
 
-				button.Accessible.SetUrl ("file://" + filename);
-				button.Accessible.Name = string.Format ("WelcomePage.RecentSolutions.RecentFile{0}", idx);
-				idx++;
+        button.Accessible.SetUrl ("file://" + filename);
+        button.Accessible.Name = string.Format ("WelcomePage.RecentSolutions.RecentFile{0}", idx);
+        idx++;
 
-				button.BorderPadding = 2;
-				button.AllowPinning = true;
-				button.Pinned = recent.IsFavorite;
-				//FIXME: update times as needed. currently QueryTooltip causes crashes on Windows
-				//button.QueryTooltip += delegate (object o, QueryTooltipArgs args) {
-				//	args.Tooltip.Text = filename + "\n" + TimeSinceEdited (accessed);
-				//	args.RetVal = true;
-				//};
-				//button.HasTooltip = true;
-				button.TooltipText = filename + "\n" + TimeSinceEdited (accessed);
-				box.PackStart (button, false, false, 0);
-				var pinClickHandler = new PinClickHandler (filename);
-				pinClickHandler.Register (button);
+        button.BorderPadding = 2;
+        button.AllowPinning = true;
+        button.Pinned = recent.IsFavorite;
+        //FIXME: update times as needed. currently QueryTooltip causes crashes on Windows
+        //button.QueryTooltip += delegate (object o, QueryTooltipArgs args) {
+        //  args.Tooltip.Text = filename + "\n" + TimeSinceEdited (accessed);
+        //  args.RetVal = true;
+        //};
+        //button.HasTooltip = true;
+        button.TooltipText = filename + "\n" + TimeSinceEdited (accessed);
+        box.PackStart (button, false, false, 0);
+        var pinClickHandler = new PinClickHandler (filename);
+        pinClickHandler.Register (button);
 
-				SetTitledWidget (button);
-			}
+        SetTitledWidget (button);
+      }
 
-			this.ShowAll ();
-		}
+      this.ShowAll ();
+    }
 
-		class PinClickHandler : IDisposable
-		{
-			WelcomePageListButton button;
-			string filename;
+    class PinClickHandler : IDisposable
+    {
+      WelcomePageListButton button;
+      string filename;
 
-			public PinClickHandler (string filename)
-			{
-				this.filename = filename;
-			}
+      public PinClickHandler (string filename)
+      {
+        this.filename = filename;
+      }
 
-			public void Dispose ()
-			{
-				if (button == null)
-					return;
-				button.PinClicked -= Button_PinClicked;
-				button.Destroyed -= Button_Destroyed;
-				button = null;
-			}
+      public void Dispose ()
+      {
+        if (button == null)
+          return;
+        button.PinClicked -= Button_PinClicked;
+        button.Destroyed -= Button_Destroyed;
+        button = null;
+      }
 
-			internal void Register (WelcomePageListButton button)
-			{
-				this.button = button;
-				button.PinClicked += Button_PinClicked;
-				button.Destroyed += Button_Destroyed;
-			}
+      internal void Register (WelcomePageListButton button)
+      {
+        this.button = button;
+        button.PinClicked += Button_PinClicked;
+        button.Destroyed += Button_Destroyed;
+      }
 
-			void Button_PinClicked (object sender, EventArgs e)
-			{
-				IdeServices.DesktopService.RecentFiles.SetFavoriteFile (filename, button.Pinned);
-			}
+      void Button_PinClicked (object sender, EventArgs e)
+      {
+        IdeServices.DesktopService.RecentFiles.SetFavoriteFile (filename, button.Pinned);
+      }
 
-			void Button_Destroyed (object sender, EventArgs e)
-			{
-				Dispose ();
-			}
-		}
+      void Button_Destroyed (object sender, EventArgs e)
+      {
+        Dispose ();
+      }
+    }
 
 
-		static string TimeSinceEdited (DateTime prjtime)
-		{
-			TimeSpan sincelast = DateTime.UtcNow - prjtime;
+    static string TimeSinceEdited (DateTime prjtime)
+    {
+      TimeSpan sincelast = DateTime.UtcNow - prjtime;
 
-			if (sincelast.Days >= 1)
-				return GettextCatalog.GetPluralString ("Last opened {0} day ago", "Last opened {0} days ago", sincelast.Days, sincelast.Days);
-			if (sincelast.Hours >= 1)
-				return GettextCatalog.GetPluralString ("Last opened {0} hour ago", "Last opened {0} hours ago", sincelast.Hours, sincelast.Hours);
-			if (sincelast.Minutes > 0)
-				return GettextCatalog.GetPluralString ("Last opened {0} minute ago", "Last opened {0} minutes ago", sincelast.Minutes, sincelast.Minutes);
-			
-			return GettextCatalog.GetString ("Last opened less than a minute ago");
-		}
-		
-		static string GetIcon (string fileName)
-		{
-			//string icon;
-			//getting the icon requires probing the file, so handle IO errors
-			try {
+      if (sincelast.Days >= 1)
+        return GettextCatalog.GetPluralString ("Last opened {0} day ago", "Last opened {0} days ago", sincelast.Days, sincelast.Days);
+      if (sincelast.Hours >= 1)
+        return GettextCatalog.GetPluralString ("Last opened {0} hour ago", "Last opened {0} hours ago", sincelast.Hours, sincelast.Hours);
+      if (sincelast.Minutes > 0)
+        return GettextCatalog.GetPluralString ("Last opened {0} minute ago", "Last opened {0} minutes ago", sincelast.Minutes, sincelast.Minutes);
+      
+      return GettextCatalog.GetString ("Last opened less than a minute ago");
+    }
+    
+    static string GetIcon (string fileName)
+    {
+      //string icon;
+      //getting the icon requires probing the file, so handle IO errors
+      try {
 /* delay project service creation. 
-				icon = IdeServices.ProjectService.FileFormats.GetFileFormats
-						(fileName, typeof(Solution)).Length > 0
-							? "md-solution"
-							: "md-workspace"; */
-				
-				return System.IO.Path.GetExtension (fileName) != ".mdw"
-							? "md-solution"
-							: "md-workspace";
-			} catch (System.IO.IOException ex) {
-				LoggingService.LogWarning ("Error building recent solutions list", ex);
-				return null;
-			}
-		}
-	}
+        icon = IdeServices.ProjectService.FileFormats.GetFileFormats
+            (fileName, typeof(Solution)).Length > 0
+              ? "md-solution"
+              : "md-workspace"; */
+        
+        return System.IO.Path.GetExtension (fileName) != ".mdw"
+              ? "md-solution"
+              : "md-workspace";
+      } catch (System.IO.IOException ex) {
+        LoggingService.LogWarning ("Error building recent solutions list", ex);
+        return null;
+      }
+    }
+  }
 }

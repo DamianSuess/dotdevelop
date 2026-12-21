@@ -31,39 +31,39 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 {
-	[PropertyEditorType (typeof (Double))]
-	[PropertyEditorType (typeof (Single))]
-	public class FloatRange : Gtk.SpinButton, IPropertyEditor
-	{
-		Type propType;
-		
-		public FloatRange (): base (0, 0, 0.01)
-		{
-		}
-		
-		public void Initialize (EditSession session)
-		{
-			propType = session.Property.PropertyType;
-			
-			double min, max;
-			
-			if (propType == typeof(double)) {
-				min = Double.MinValue;
-				max = Double.MaxValue;
-			} else if (propType == typeof(float)) {
-				min = float.MinValue;
-				max = float.MaxValue;
-			} else
-				throw new ApplicationException ("FloatRange editor does not support editing values of type " + propType);
-			
-			SetRange (min, max);
-			
-			Digits = 2;
-		}
-		
-		object IPropertyEditor.Value {
-			get { return Convert.ChangeType (base.Value, propType); }
-			set { base.Value = (double) Convert.ChangeType (value, typeof(double)); }
-		}
-	}
+  [PropertyEditorType (typeof (Double))]
+  [PropertyEditorType (typeof (Single))]
+  public class FloatRange : Gtk.SpinButton, IPropertyEditor
+  {
+    Type propType;
+    
+    public FloatRange (): base (0, 0, 0.01)
+    {
+    }
+    
+    public void Initialize (EditSession session)
+    {
+      propType = session.Property.PropertyType;
+      
+      double min, max;
+      
+      if (propType == typeof(double)) {
+        min = Double.MinValue;
+        max = Double.MaxValue;
+      } else if (propType == typeof(float)) {
+        min = float.MinValue;
+        max = float.MaxValue;
+      } else
+        throw new ApplicationException ("FloatRange editor does not support editing values of type " + propType);
+      
+      SetRange (min, max);
+      
+      Digits = 2;
+    }
+    
+    object IPropertyEditor.Value {
+      get { return Convert.ChangeType (base.Value, propType); }
+      set { base.Value = (double) Convert.ChangeType (value, typeof(double)); }
+    }
+  }
 }

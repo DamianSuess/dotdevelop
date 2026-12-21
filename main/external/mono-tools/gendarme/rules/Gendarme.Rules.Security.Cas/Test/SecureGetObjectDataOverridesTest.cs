@@ -2,7 +2,7 @@
 // Unit tests for SecureGetObjectDataOverridesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005,2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,127 +37,127 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security.Cas {
 
-	[TestFixture]
-	public class SecureGetObjectDataOverridesTest : TypeRuleTestFixture<SecureGetObjectDataOverridesRule> {
+  [TestFixture]
+  public class SecureGetObjectDataOverridesTest : TypeRuleTestFixture<SecureGetObjectDataOverridesRule> {
 
-		[Serializable]
-		public class SerializableClass {
-		}
+    [Serializable]
+    public class SerializableClass {
+    }
 
-		public class ISerializableClass : ISerializable {
+    public class ISerializableClass : ISerializable {
 
-			public virtual void GetObjectData(SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      public virtual void GetObjectData(SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class InheritISerializableClass : ISerializableClass {
+    public class InheritISerializableClass : ISerializableClass {
 
-			public override void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      public override void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class InheritISerializableWithoutOverrideClass : ISerializableClass {
+    public class InheritISerializableWithoutOverrideClass : ISerializableClass {
 
-			public InheritISerializableWithoutOverrideClass ()
-			{
-			}
-		}
+      public InheritISerializableWithoutOverrideClass ()
+      {
+      }
+    }
 
-		public class LinkDemandClass: ISerializable {
+    public class LinkDemandClass: ISerializable {
 
-			[SecurityPermission (SecurityAction.LinkDemand, SerializationFormatter = true)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, SerializationFormatter = true)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class AlternateSyntaxLinkDemandClass : ISerializable {
+    public class AlternateSyntaxLinkDemandClass : ISerializable {
 
-			[SecurityPermission (SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class InheritanceDemandClass: ISerializable {
+    public class InheritanceDemandClass: ISerializable {
 
-			[SecurityPermission (SecurityAction.InheritanceDemand, SerializationFormatter = true)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.InheritanceDemand, SerializationFormatter = true)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class AlternateSyntaxInheritanceDemandClass : ISerializable {
+    public class AlternateSyntaxInheritanceDemandClass : ISerializable {
 
-			[SecurityPermission (SecurityAction.InheritanceDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.InheritanceDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class DemandClass: ISerializable {
+    public class DemandClass: ISerializable {
 
-			[SecurityPermission (SecurityAction.Demand, SerializationFormatter = true)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.Demand, SerializationFormatter = true)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class AlternateSyntaxDemandClass : ISerializable {
+    public class AlternateSyntaxDemandClass : ISerializable {
 
-			[SecurityPermission (SecurityAction.Demand, Flags = SecurityPermissionFlag.SerializationFormatter)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.Demand, Flags = SecurityPermissionFlag.SerializationFormatter)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		public class DemandWrongPermissionClass: ISerializable {
+    public class DemandWrongPermissionClass: ISerializable {
 
-			[SecurityPermission (SecurityAction.Demand, ControlAppDomain = true)]
-			public void GetObjectData (SerializationInfo info, StreamingContext context)
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.Demand, ControlAppDomain = true)]
+      public void GetObjectData (SerializationInfo info, StreamingContext context)
+      {
+      }
+    }
 
-		[Test]
-		public void SerializableWithoutGetObjectData ()
-		{
-			// there's no GetObjectData method here so the test does not apply
-			AssertRuleDoesNotApply<SerializableClass> ();
-			AssertRuleDoesNotApply<InheritISerializableWithoutOverrideClass> ();
-		}
+    [Test]
+    public void SerializableWithoutGetObjectData ()
+    {
+      // there's no GetObjectData method here so the test does not apply
+      AssertRuleDoesNotApply<SerializableClass> ();
+      AssertRuleDoesNotApply<InheritISerializableWithoutOverrideClass> ();
+    }
 
-		[Test]
-		public void GetObjectDataWithoutDemand ()
-		{
-			AssertRuleFailure<ISerializableClass> ();
-			AssertRuleFailure<InheritISerializableClass> ();
-		}
+    [Test]
+    public void GetObjectDataWithoutDemand ()
+    {
+      AssertRuleFailure<ISerializableClass> ();
+      AssertRuleFailure<InheritISerializableClass> ();
+    }
 
-		[Test]
-		public void GetObjectDataWithSerializationFormatterDemand ()
-		{
-			AssertRuleSuccess<DemandClass> ();
-			AssertRuleSuccess<LinkDemandClass> ();
-			// not enough
-			AssertRuleFailure<InheritanceDemandClass> ();
-		}
+    [Test]
+    public void GetObjectDataWithSerializationFormatterDemand ()
+    {
+      AssertRuleSuccess<DemandClass> ();
+      AssertRuleSuccess<LinkDemandClass> ();
+      // not enough
+      AssertRuleFailure<InheritanceDemandClass> ();
+    }
 
-		[Test]
-		public void GetObjectDataWithSerializationFormatterDemand_UsingFlags ()
-		{
-			AssertRuleSuccess<AlternateSyntaxDemandClass> ();
-			AssertRuleSuccess<AlternateSyntaxLinkDemandClass> ();
-			// not enough
-			AssertRuleFailure<AlternateSyntaxInheritanceDemandClass> ();
-		}
+    [Test]
+    public void GetObjectDataWithSerializationFormatterDemand_UsingFlags ()
+    {
+      AssertRuleSuccess<AlternateSyntaxDemandClass> ();
+      AssertRuleSuccess<AlternateSyntaxLinkDemandClass> ();
+      // not enough
+      AssertRuleFailure<AlternateSyntaxInheritanceDemandClass> ();
+    }
 
-		[Test]
-		public void GetObjectDataWithWrongDemand ()
-		{
-			AssertRuleFailure<DemandWrongPermissionClass> ();
-		}
-	}
+    [Test]
+    public void GetObjectDataWithWrongDemand ()
+    {
+      AssertRuleFailure<DemandWrongPermissionClass> ();
+    }
+  }
 }

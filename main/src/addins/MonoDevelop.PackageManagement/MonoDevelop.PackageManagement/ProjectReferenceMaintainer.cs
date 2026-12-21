@@ -34,136 +34,136 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	/// <summary>
-	/// Keeps a record of references added and removed from a project without applying the changes until the
-	/// ApplyChanges is called. This allows the conversion of a reference being removed and then a new reference
-	/// being added for the same reference but with a different hint path to be converted into an update of the
-	/// original reference. This prevents references from being moved around the project file.
-	///
-	/// On an error NuGet will rollback the changes by applying the opposite actions (e.g. install => uninstall).
-	/// There is no logic in the ProjectReferenceMaintainer class to handle a rollback
-	/// since on a rollback an exception will be thrown by NuGet so any changes recorded in the
-	/// ProjectReferenceMaintainer will not be applied since ApplyChanges will not be called.
-	/// </summary>
-	class ProjectReferenceMaintainer : IProjectReferenceMaintainer, IDisposable
-	{
-		NuGetProject project;
-		IDotNetProject dotNetProject;
-		IHasProjectReferenceMaintainer hasProjectReferenceMaintainer;
-		IProjectReferenceMaintainer originalProjectReferenceMaintainer;
-		List<ProjectReference> references;
-		List<ProjectReference> removedReferences = new List<ProjectReference> ();
-		List<ProjectReference> addedReferences = new List<ProjectReference> ();
-		List<UpdatedProjectReference> updatedReferences = new List<UpdatedProjectReference> ();
+  /// <summary>
+  /// Keeps a record of references added and removed from a project without applying the changes until the
+  /// ApplyChanges is called. This allows the conversion of a reference being removed and then a new reference
+  /// being added for the same reference but with a different hint path to be converted into an update of the
+  /// original reference. This prevents references from being moved around the project file.
+  ///
+  /// On an error NuGet will rollback the changes by applying the opposite actions (e.g. install => uninstall).
+  /// There is no logic in the ProjectReferenceMaintainer class to handle a rollback
+  /// since on a rollback an exception will be thrown by NuGet so any changes recorded in the
+  /// ProjectReferenceMaintainer will not be applied since ApplyChanges will not be called.
+  /// </summary>
+  class ProjectReferenceMaintainer : IProjectReferenceMaintainer, IDisposable
+  {
+    NuGetProject project;
+    IDotNetProject dotNetProject;
+    IHasProjectReferenceMaintainer hasProjectReferenceMaintainer;
+    IProjectReferenceMaintainer originalProjectReferenceMaintainer;
+    List<ProjectReference> references;
+    List<ProjectReference> removedReferences = new List<ProjectReference> ();
+    List<ProjectReference> addedReferences = new List<ProjectReference> ();
+    List<UpdatedProjectReference> updatedReferences = new List<UpdatedProjectReference> ();
 
-		public ProjectReferenceMaintainer (NuGetProject project)
-		{
-			this.project = project;
-			dotNetProject = project.GetDotNetProject ();
+    public ProjectReferenceMaintainer (NuGetProject project)
+    {
+      this.project = project;
+      dotNetProject = project.GetDotNetProject ();
 
-			hasProjectReferenceMaintainer = project as IHasProjectReferenceMaintainer;
-			if (hasProjectReferenceMaintainer != null) {
-				originalProjectReferenceMaintainer = hasProjectReferenceMaintainer.ProjectReferenceMaintainer;
-				hasProjectReferenceMaintainer.ProjectReferenceMaintainer = this;
-				references = new List<ProjectReference> (dotNetProject.References);
-			}
-		}
+      hasProjectReferenceMaintainer = project as IHasProjectReferenceMaintainer;
+      if (hasProjectReferenceMaintainer != null) {
+        originalProjectReferenceMaintainer = hasProjectReferenceMaintainer.ProjectReferenceMaintainer;
+        hasProjectReferenceMaintainer.ProjectReferenceMaintainer = this;
+        references = new List<ProjectReference> (dotNetProject.References);
+      }
+    }
 
-		public IEnumerable<ProjectReference> GetReferences ()
-		{
-			return references;
-		}
+    public IEnumerable<ProjectReference> GetReferences ()
+    {
+      return references;
+    }
 
-		public void Dispose ()
-		{
-			if (hasProjectReferenceMaintainer == null)
-				return;
+    public void Dispose ()
+    {
+      if (hasProjectReferenceMaintainer == null)
+        return;
 
-			hasProjectReferenceMaintainer.ProjectReferenceMaintainer = originalProjectReferenceMaintainer;
-		}
+      hasProjectReferenceMaintainer.ProjectReferenceMaintainer = originalProjectReferenceMaintainer;
+    }
 
-		public async Task ApplyChanges ()
-		{
-			if (hasProjectReferenceMaintainer == null)
-				return;
+    public async Task ApplyChanges ()
+    {
+      if (hasProjectReferenceMaintainer == null)
+        return;
 
-			if (!AnyChanges ())
-				return;
+      if (!AnyChanges ())
+        return;
 
-			await Runtime.RunInMainThread (() => ApplyChangesInternal ());
-		}
+      await Runtime.RunInMainThread (() => ApplyChangesInternal ());
+    }
 
-		async Task ApplyChangesInternal ()
-		{
-			foreach (ProjectReference removedReference in removedReferences) {
-				dotNetProject.References.Remove (removedReference);
-			}
+    async Task ApplyChangesInternal ()
+    {
+      foreach (ProjectReference removedReference in removedReferences) {
+        dotNetProject.References.Remove (removedReference);
+      }
 
-			foreach (ProjectReference addedReference in addedReferences) {
-				dotNetProject.References.Add (addedReference);
-			}
+      foreach (ProjectReference addedReference in addedReferences) {
+        dotNetProject.References.Add (addedReference);
+      }
 
-			foreach (UpdatedProjectReference updatedReference in updatedReferences) {
-				updatedReference.ApplyChanges ();
-			}
+      foreach (UpdatedProjectReference updatedReference in updatedReferences) {
+        updatedReference.ApplyChanges ();
+      }
 
-			await dotNetProject.SaveAsync ();
-		}
+      await dotNetProject.SaveAsync ();
+    }
 
-		public Task RemoveReference (ProjectReference reference)
-		{
-			references.Remove (reference);
-			removedReferences.Add (reference);
+    public Task RemoveReference (ProjectReference reference)
+    {
+      references.Remove (reference);
+      removedReferences.Add (reference);
 
-			return Task.CompletedTask;
-		}
+      return Task.CompletedTask;
+    }
 
-		public Task AddReference (ProjectReference reference)
-		{
-			references.Add (reference);
+    public Task AddReference (ProjectReference reference)
+    {
+      references.Add (reference);
 
-			ProjectReference removedReference = FindMatchingRemovedReference (reference);
-			if (removedReference != null) {
-				var updatedReference = new UpdatedProjectReference (removedReference, reference);
-				updatedReferences.Add (updatedReference);
-				removedReferences.Remove (removedReference);
-			} else {
-				addedReferences.Add (reference);
-			}
+      ProjectReference removedReference = FindMatchingRemovedReference (reference);
+      if (removedReference != null) {
+        var updatedReference = new UpdatedProjectReference (removedReference, reference);
+        updatedReferences.Add (updatedReference);
+        removedReferences.Remove (removedReference);
+      } else {
+        addedReferences.Add (reference);
+      }
 
-			return Task.CompletedTask;
-		}
+      return Task.CompletedTask;
+    }
 
-		ProjectReference FindMatchingRemovedReference (ProjectReference reference)
-		{
-			return removedReferences.FirstOrDefault (removedReference => IsMatch (reference, removedReference));
-		}
+    ProjectReference FindMatchingRemovedReference (ProjectReference reference)
+    {
+      return removedReferences.FirstOrDefault (removedReference => IsMatch (reference, removedReference));
+    }
 
-		static bool IsMatch (ProjectReference x, ProjectReference y)
-		{
-			return StringComparer.OrdinalIgnoreCase.Equals (x.Reference, y.Reference);
-		}
+    static bool IsMatch (ProjectReference x, ProjectReference y)
+    {
+      return StringComparer.OrdinalIgnoreCase.Equals (x.Reference, y.Reference);
+    }
 
-		bool AnyChanges ()
-		{
-			return removedReferences.Any () || addedReferences.Any () || updatedReferences.Any ();
-		}
+    bool AnyChanges ()
+    {
+      return removedReferences.Any () || addedReferences.Any () || updatedReferences.Any ();
+    }
 
-		class UpdatedProjectReference
-		{
-			public UpdatedProjectReference (ProjectReference oldReference, ProjectReference newReference)
-			{
-				OldReference = oldReference;
-				NewReference = newReference;
-			}
+    class UpdatedProjectReference
+    {
+      public UpdatedProjectReference (ProjectReference oldReference, ProjectReference newReference)
+      {
+        OldReference = oldReference;
+        NewReference = newReference;
+      }
 
-			public ProjectReference OldReference { get; }
-			public ProjectReference NewReference { get; }
+      public ProjectReference OldReference { get; }
+      public ProjectReference NewReference { get; }
 
-			public void ApplyChanges ()
-			{
-				OldReference.HintPath = NewReference.HintPath;
-			}
-		}
-	}
+      public void ApplyChanges ()
+      {
+        OldReference.HintPath = NewReference.HintPath;
+      }
+    }
+  }
 }

@@ -31,44 +31,44 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.Tasks
 {
-	public class CommentTaskChange
-	{
-		readonly string filename;
-		readonly IReadOnlyList<Tag> tagComments;
-		readonly Project project;
+  public class CommentTaskChange
+  {
+    readonly string filename;
+    readonly IReadOnlyList<Tag> tagComments;
+    readonly Project project;
 
-		public string FileName { get { return filename; } }
+    public string FileName { get { return filename; } }
 
-		public IReadOnlyList<Tag> TagComments { get { return tagComments; } }
+    public IReadOnlyList<Tag> TagComments { get { return tagComments; } }
 
-		public Project Project { get { return project; } }
+    public Project Project { get { return project; } }
 
-		public CommentTaskChange (string filename, IReadOnlyList<Tag> tagComments, Project project)
-		{
-			this.filename = filename;
-			this.tagComments = tagComments;
-			this.project = project;
-		}
-	}
+    public CommentTaskChange (string filename, IReadOnlyList<Tag> tagComments, Project project)
+    {
+      this.filename = filename;
+      this.tagComments = tagComments;
+      this.project = project;
+    }
+  }
 
-	public class CommentTasksChangedEventArgs : EventArgs
-	{
-		IReadOnlyList<CommentTaskChange> changes;
+  public class CommentTasksChangedEventArgs : EventArgs
+  {
+    IReadOnlyList<CommentTaskChange> changes;
 
-		public IReadOnlyList<CommentTaskChange> Changes {
-			get {
-				return changes;
-			}
-		}
+    public IReadOnlyList<CommentTaskChange> Changes {
+      get {
+        return changes;
+      }
+    }
 
-		public CommentTasksChangedEventArgs (IReadOnlyList<CommentTaskChange> changes)
-		{
-			this.changes = changes;
-		}
+    public CommentTasksChangedEventArgs (IReadOnlyList<CommentTaskChange> changes)
+    {
+      this.changes = changes;
+    }
 
-		public CommentTasksChangedEventArgs (string filename, IReadOnlyList<Tag> tagComments, Project project)
-		{
-			changes = new [] { new CommentTaskChange (filename, tagComments, project) };
-		}
-	}
+    public CommentTasksChangedEventArgs (string filename, IReadOnlyList<Tag> tagComments, Project project)
+    {
+      changes = new [] { new CommentTaskChange (filename, tagComments, project) };
+    }
+  }
 }

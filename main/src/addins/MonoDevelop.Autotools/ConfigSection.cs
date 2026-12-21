@@ -34,37 +34,37 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Autotools {
 
-	class ConfigSection {
-		private string name;
-		private StringBuilder buildVariables = new StringBuilder ();
-		private Dictionary<string, DeployFile> deployFileVars;
+  class ConfigSection {
+    private string name;
+    private StringBuilder buildVariables = new StringBuilder ();
+    private Dictionary<string, DeployFile> deployFileVars;
 
-		public StringBuilder BuildVariablesBuilder {
-			get { return buildVariables; }
-		}
+    public StringBuilder BuildVariablesBuilder {
+      get { return buildVariables; }
+    }
 
-		public string Name {
-			get { return name; }
-		}
-		
-		public ConfigurationSelector Selector {
-			get;
-			private set;
-		}
+    public string Name {
+      get { return name; }
+    }
+    
+    public ConfigurationSelector Selector {
+      get;
+      private set;
+    }
 
-		public Dictionary<string, DeployFile> DeployFileVars {
-			get {
-				if (deployFileVars == null)
-					deployFileVars = new Dictionary<string, DeployFile> ();
-				return deployFileVars;
-			}
-		}
+    public Dictionary<string, DeployFile> DeployFileVars {
+      get {
+        if (deployFileVars == null)
+          deployFileVars = new Dictionary<string, DeployFile> ();
+        return deployFileVars;
+      }
+    }
 
-		public ConfigSection (string name)
-		{
-			this.name = name;
-			Selector = (SolutionConfigurationSelector) name;
-		}
-	}
+    public ConfigSection (string name)
+    {
+      this.name = name;
+      Selector = (SolutionConfigurationSelector) name;
+    }
+  }
 
 }

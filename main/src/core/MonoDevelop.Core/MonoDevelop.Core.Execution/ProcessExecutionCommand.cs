@@ -29,65 +29,65 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Execution
 {
-	public enum ProcessExecutionArchitecture
-	{
-		Unspecified,
-		X86,
-		X64
-	}
+  public enum ProcessExecutionArchitecture
+  {
+    Unspecified,
+    X86,
+    X64
+  }
 
-	public class ProcessExecutionCommand: ExecutionCommand
-	{
-		IDictionary<string, string> environmentVariables;
-		string arguments;
+  public class ProcessExecutionCommand: ExecutionCommand
+  {
+    IDictionary<string, string> environmentVariables;
+    string arguments;
 
-		public ProcessExecutionCommand(): this (null)
-		{
-		}
-		
-		public ProcessExecutionCommand (string command)
-			: this (command, "", ".", null)
-		{
-		}
-		
-		public ProcessExecutionCommand (string command, string arguments)
-			: this (command, arguments, ".", null)
-		{
-		}
-		
-		public ProcessExecutionCommand (string command, string arguments, string workingDirectory)
-			: this (command, arguments, workingDirectory, null)
-		{
-		}
-		
-		public ProcessExecutionCommand (string command, string arguments, string workingDirectory, IDictionary<string, string> environmentVariables)
-		{
-			Command = command;
-			Arguments = arguments;
-			WorkingDirectory = workingDirectory;
-			this.environmentVariables = environmentVariables;
-		}
-		
-		public string Command { get; set; }
-		
-		public string Arguments {
-			get { return arguments ?? ""; }
-			set { arguments = value; }
-		}
-		
-		public string WorkingDirectory { get; set; }
+    public ProcessExecutionCommand(): this (null)
+    {
+    }
+    
+    public ProcessExecutionCommand (string command)
+      : this (command, "", ".", null)
+    {
+    }
+    
+    public ProcessExecutionCommand (string command, string arguments)
+      : this (command, arguments, ".", null)
+    {
+    }
+    
+    public ProcessExecutionCommand (string command, string arguments, string workingDirectory)
+      : this (command, arguments, workingDirectory, null)
+    {
+    }
+    
+    public ProcessExecutionCommand (string command, string arguments, string workingDirectory, IDictionary<string, string> environmentVariables)
+    {
+      Command = command;
+      Arguments = arguments;
+      WorkingDirectory = workingDirectory;
+      this.environmentVariables = environmentVariables;
+    }
+    
+    public string Command { get; set; }
+    
+    public string Arguments {
+      get { return arguments ?? ""; }
+      set { arguments = value; }
+    }
+    
+    public string WorkingDirectory { get; set; }
 
-		public ProcessExecutionArchitecture ProcessExecutionArchitecture { get; set; }
+    public ProcessExecutionArchitecture ProcessExecutionArchitecture { get; set; }
 
-		public IDictionary<string, string> EnvironmentVariables {
-			get {
-				if (environmentVariables == null)
-					environmentVariables = new Dictionary<string, string> ();
-				return environmentVariables;
-			}
-			set {
-				environmentVariables = value;
-			}
-		}
-	}
+    public IDictionary<string, string> EnvironmentVariables {
+      get {
+        if (environmentVariables == null)
+          environmentVariables = new Dictionary<string, string> ();
+        return environmentVariables;
+      }
+      set {
+        environmentVariables = value;
+      }
+    }
+  }
 }

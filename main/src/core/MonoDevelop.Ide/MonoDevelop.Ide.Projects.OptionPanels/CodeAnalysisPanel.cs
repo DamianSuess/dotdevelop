@@ -33,118 +33,118 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	class CodeAnalysisPanel : MultiConfigItemOptionsPanel
-	{
-		CodeAnalysisPanelWidget widget;
+  class CodeAnalysisPanel : MultiConfigItemOptionsPanel
+  {
+    CodeAnalysisPanelWidget widget;
 
-		public CodeAnalysisPanel ()
-		{
-			AllowMixedConfigurations = true;
-		}
+    public CodeAnalysisPanel ()
+    {
+      AllowMixedConfigurations = true;
+    }
 
-		public override bool IsVisible ()
-		{
-			return ConfiguredProject is DotNetProject;
-		}
+    public override bool IsVisible ()
+    {
+      return ConfiguredProject is DotNetProject;
+    }
 
-		public override Control CreatePanelWidget ()
-		{
-			return (widget = new CodeAnalysisPanelWidget ());
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return (widget = new CodeAnalysisPanelWidget ());
+    }
 
-		public override bool ValidateChanges ()
-		{
-			return widget.ValidateChanges ();
-		}
+    public override bool ValidateChanges ()
+    {
+      return widget.ValidateChanges ();
+    }
 
-		public override void LoadConfigData ()
-		{
-			widget.Load (ConfiguredProject, CurrentConfigurations);
-		}
+    public override void LoadConfigData ()
+    {
+      widget.Load (ConfiguredProject, CurrentConfigurations);
+    }
 
-		protected override bool ConfigurationsAreEqual (IEnumerable<ItemConfiguration> configs)
-		{
-			bool? enabled;
-			CodeAnalysisPanelWidget.GetCommonData (configs, out enabled);
-			return enabled.HasValue;
-		}
+    protected override bool ConfigurationsAreEqual (IEnumerable<ItemConfiguration> configs)
+    {
+      bool? enabled;
+      CodeAnalysisPanelWidget.GetCommonData (configs, out enabled);
+      return enabled.HasValue;
+    }
 
 
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
 
-	class CodeAnalysisPanelWidget : VBox
-	{
-		ItemConfiguration [] configurations;
-		CheckButton enabledCheckBox;
+  class CodeAnalysisPanelWidget : VBox
+  {
+    ItemConfiguration [] configurations;
+    CheckButton enabledCheckBox;
 
-		public CodeAnalysisPanelWidget ()
-		{
-			Build ();
-		}
+    public CodeAnalysisPanelWidget ()
+    {
+      Build ();
+    }
 
-		void Build ()
-		{
-			enabledCheckBox = new CheckButton ();
-			enabledCheckBox.Label = GettextCatalog.GetString ("Enable Code Analysis on Build");
-			enabledCheckBox.CanFocus = true;
-			enabledCheckBox.DrawIndicator = true;
-			enabledCheckBox.UseUnderline = true;
-			enabledCheckBox.Toggled += (s, e) => enabledCheckBox.Inconsistent = false;
-			PackStart (enabledCheckBox, false, true, 0);
-			ShowAll ();
-		}
+    void Build ()
+    {
+      enabledCheckBox = new CheckButton ();
+      enabledCheckBox.Label = GettextCatalog.GetString ("Enable Code Analysis on Build");
+      enabledCheckBox.CanFocus = true;
+      enabledCheckBox.DrawIndicator = true;
+      enabledCheckBox.UseUnderline = true;
+      enabledCheckBox.Toggled += (s, e) => enabledCheckBox.Inconsistent = false;
+      PackStart (enabledCheckBox, false, true, 0);
+      ShowAll ();
+    }
 
-		public void Load (Project project, ItemConfiguration [] configs)
-		{
-			this.configurations = configs;
-			bool? enabled;
+    public void Load (Project project, ItemConfiguration [] configs)
+    {
+      this.configurations = configs;
+      bool? enabled;
 
-			GetCommonData (configs, out enabled);
+      GetCommonData (configs, out enabled);
 
-			if (enabled.HasValue) {
-				enabledCheckBox.Inconsistent = false;
-				enabledCheckBox.Active = enabled.Value;
-			} else {
-				enabledCheckBox.Inconsistent = true;
-			}
-		}
+      if (enabled.HasValue) {
+        enabledCheckBox.Inconsistent = false;
+        enabledCheckBox.Active = enabled.Value;
+      } else {
+        enabledCheckBox.Inconsistent = true;
+      }
+    }
 
-		internal static void GetCommonData (IEnumerable<ItemConfiguration> configs, out bool? enabled)
-		{
-			enabled = null;
+    internal static void GetCommonData (IEnumerable<ItemConfiguration> configs, out bool? enabled)
+    {
+      enabled = null;
 
-			foreach (DotNetProjectConfiguration conf in configs) {
-				var runCodeAnalysisEnabled = conf.Properties.HasProperty ("RunCodeAnalysis") ? conf.Properties.GetValue<bool> ("RunCodeAnalysis") : false;
-				if (!enabled.HasValue) {
-					enabled = runCodeAnalysisEnabled;
-				} else if (enabled.Value != runCodeAnalysisEnabled) {
-					//Different values between different configs, reuturn null as inconsistant
-					enabled = null;
-					return;
-				}
-			}
-		}
+      foreach (DotNetProjectConfiguration conf in configs) {
+        var runCodeAnalysisEnabled = conf.Properties.HasProperty ("RunCodeAnalysis") ? conf.Properties.GetValue<bool> ("RunCodeAnalysis") : false;
+        if (!enabled.HasValue) {
+          enabled = runCodeAnalysisEnabled;
+        } else if (enabled.Value != runCodeAnalysisEnabled) {
+          //Different values between different configs, reuturn null as inconsistant
+          enabled = null;
+          return;
+        }
+      }
+    }
 
-		public bool ValidateChanges ()
-		{
-			return true;
-		}
+    public bool ValidateChanges ()
+    {
+      return true;
+    }
 
-		public void Store ()
-		{
-			if (configurations == null)
-				return;
-			//If Inconsistent, don't do anything
-			if (!enabledCheckBox.Inconsistent) {
-				foreach (DotNetProjectConfiguration conf in configurations) {
-					conf.Properties.SetValue ("RunCodeAnalysis", enabledCheckBox.Active ? "true" : "false", "false");
-				}
-			}
-		}
-	}
+    public void Store ()
+    {
+      if (configurations == null)
+        return;
+      //If Inconsistent, don't do anything
+      if (!enabledCheckBox.Inconsistent) {
+        foreach (DotNetProjectConfiguration conf in configurations) {
+          conf.Properties.SetValue ("RunCodeAnalysis", enabledCheckBox.Active ? "true" : "false", "false");
+        }
+      }
+    }
+  }
 }
 

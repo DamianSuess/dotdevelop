@@ -33,120 +33,120 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class ProjectPackagesProjectNodeBuilderExtension : NodeBuilderExtension
-	{
-		IPackageManagementEvents packageManagementEvents;
+  internal class ProjectPackagesProjectNodeBuilderExtension : NodeBuilderExtension
+  {
+    IPackageManagementEvents packageManagementEvents;
 
-		public ProjectPackagesProjectNodeBuilderExtension ()
-		{
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+    public ProjectPackagesProjectNodeBuilderExtension ()
+    {
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
 
-			packageManagementEvents.PackagesRestored += PackagesRestored;
-			packageManagementEvents.PackageOperationsStarting += PackageOperationsStarting;
-			packageManagementEvents.PackageOperationsFinished += PackageOperationsFinished;
-			packageManagementEvents.PackageOperationError += PackageOperationError;
-			packageManagementEvents.UpdatedPackagesAvailable += UpdatedPackagesAvailable;
+      packageManagementEvents.PackagesRestored += PackagesRestored;
+      packageManagementEvents.PackageOperationsStarting += PackageOperationsStarting;
+      packageManagementEvents.PackageOperationsFinished += PackageOperationsFinished;
+      packageManagementEvents.PackageOperationError += PackageOperationError;
+      packageManagementEvents.UpdatedPackagesAvailable += UpdatedPackagesAvailable;
 
-			FileService.FileChanged += FileChanged;
-		}
+      FileService.FileChanged += FileChanged;
+    }
 
-		void PackagesRestored (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes ();
-		}
+    void PackagesRestored (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes ();
+    }
 
-		void PackageOperationsStarting (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes ();
-		}
+    void PackageOperationsStarting (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes ();
+    }
 
-		void PackageOperationsFinished (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes ();
-		}
+    void PackageOperationsFinished (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes ();
+    }
 
-		void PackageOperationError (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes ();
-		}
+    void PackageOperationError (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes ();
+    }
 
-		void UpdatedPackagesAvailable (object sender, EventArgs e)
-		{
-			RefreshAllChildNodes ();
-		}
+    void UpdatedPackagesAvailable (object sender, EventArgs e)
+    {
+      RefreshAllChildNodes ();
+    }
 
-		void RefreshAllChildNodes ()
-		{
-			Runtime.RunInMainThread (() => {
-				foreach (DotNetProject project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
-					RefreshChildNodes (project);
-				}
-			});
-		}
+    void RefreshAllChildNodes ()
+    {
+      Runtime.RunInMainThread (() => {
+        foreach (DotNetProject project in IdeApp.Workspace.GetAllItems<DotNetProject> ()) {
+          RefreshChildNodes (project);
+        }
+      });
+    }
 
-		void RefreshChildNodes (DotNetProject project)
-		{
-			ITreeBuilder builder = Context.GetTreeBuilder (project);
-			if (builder != null) {
-				if (builder.MoveToChild (ProjectPackagesFolderNode.NodeName, typeof (ProjectPackagesFolderNode))) {
-					var packagesFolder = (ProjectPackagesFolderNode)builder.DataItem;
-					packagesFolder.RefreshPackages ();
-					builder.MoveToParent ();
-				}
-			}
-		}
+    void RefreshChildNodes (DotNetProject project)
+    {
+      ITreeBuilder builder = Context.GetTreeBuilder (project);
+      if (builder != null) {
+        if (builder.MoveToChild (ProjectPackagesFolderNode.NodeName, typeof (ProjectPackagesFolderNode))) {
+          var packagesFolder = (ProjectPackagesFolderNode)builder.DataItem;
+          packagesFolder.RefreshPackages ();
+          builder.MoveToParent ();
+        }
+      }
+    }
 
-		public override void Dispose ()
-		{
-			FileService.FileChanged -= FileChanged;
+    public override void Dispose ()
+    {
+      FileService.FileChanged -= FileChanged;
 
-			packageManagementEvents.PackagesRestored -= PackagesRestored;
-			packageManagementEvents.PackageOperationsStarting -= PackageOperationsStarting;
-			packageManagementEvents.PackageOperationsFinished -= PackageOperationsFinished;
-			packageManagementEvents.PackageOperationError -= PackageOperationError;
-			packageManagementEvents.UpdatedPackagesAvailable -= UpdatedPackagesAvailable;
+      packageManagementEvents.PackagesRestored -= PackagesRestored;
+      packageManagementEvents.PackageOperationsStarting -= PackageOperationsStarting;
+      packageManagementEvents.PackageOperationsFinished -= PackageOperationsFinished;
+      packageManagementEvents.PackageOperationError -= PackageOperationError;
+      packageManagementEvents.UpdatedPackagesAvailable -= UpdatedPackagesAvailable;
 
-			base.Dispose ();
-		}
+      base.Dispose ();
+    }
 
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(DotNetProject).IsAssignableFrom (dataType);
-		}
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(DotNetProject).IsAssignableFrom (dataType);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return ShowPackagesFolderForProject ((DotNetProject)dataObject);
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return ShowPackagesFolderForProject ((DotNetProject)dataObject);
+    }
 
-		bool ShowPackagesFolderForProject (DotNetProject project)
-		{
-			return !project.IsDotNetCoreProject ();
-		}
+    bool ShowPackagesFolderForProject (DotNetProject project)
+    {
+      return !project.IsDotNetCoreProject ();
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var project = (DotNetProject)dataObject;
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var project = (DotNetProject)dataObject;
 
-			if (!ShowPackagesFolderForProject (project))
-				return;
+      if (!ShowPackagesFolderForProject (project))
+        return;
 
-			var folderNode = new ProjectPackagesFolderNode (project);
-			folderNode.RefreshPackages ();
-			treeBuilder.AddChild (folderNode);
-		}
+      var folderNode = new ProjectPackagesFolderNode (project);
+      folderNode.RefreshPackages ();
+      treeBuilder.AddChild (folderNode);
+    }
 
-		void FileChanged (object sender, FileEventArgs e)
-		{
-			if (IsPackagesConfigOrProjectJsonFileChanged (e)) {
-				RefreshAllChildNodes ();
-			}
-		}
+    void FileChanged (object sender, FileEventArgs e)
+    {
+      if (IsPackagesConfigOrProjectJsonFileChanged (e)) {
+        RefreshAllChildNodes ();
+      }
+    }
 
-		bool IsPackagesConfigOrProjectJsonFileChanged (FileEventArgs fileEventArgs)
-		{
-			return fileEventArgs.Any (file => file.FileName.IsPackagesConfigOrProjectJsonFileName ());
-		}
-	}
+    bool IsPackagesConfigOrProjectJsonFileChanged (FileEventArgs fileEventArgs)
+    {
+      return fileEventArgs.Any (file => file.FileName.IsPackagesConfigOrProjectJsonFileName ());
+    }
+  }
 }
 

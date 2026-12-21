@@ -31,29 +31,29 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Packaging
 {
-	class MSBuildGlobalPropertyProvider : IMSBuildGlobalPropertyProvider
-	{
-		Lazy<Dictionary<string, string>> properties = new Lazy<Dictionary<string, string>> (CreateProperties);
+  class MSBuildGlobalPropertyProvider : IMSBuildGlobalPropertyProvider
+  {
+    Lazy<Dictionary<string, string>> properties = new Lazy<Dictionary<string, string>> (CreateProperties);
 
-		#pragma warning disable 67
-		public event EventHandler GlobalPropertiesChanged;
-		#pragma warning restore 67
+    #pragma warning disable 67
+    public event EventHandler GlobalPropertiesChanged;
+    #pragma warning restore 67
 
-		public IDictionary<string, string> GetGlobalProperties ()
-		{
-			return properties.Value;
-		}
+    public IDictionary<string, string> GetGlobalProperties ()
+    {
+      return properties.Value;
+    }
 
-		static Dictionary<string, string> CreateProperties ()
-		{
-			string addinDirectory = Path.GetDirectoryName (typeof (MSBuildGlobalPropertyProvider).Assembly.Location);
-			string targetsDirectory = Path.Combine (addinDirectory, "Targets");
+    static Dictionary<string, string> CreateProperties ()
+    {
+      string addinDirectory = Path.GetDirectoryName (typeof (MSBuildGlobalPropertyProvider).Assembly.Location);
+      string targetsDirectory = Path.Combine (addinDirectory, "Targets");
 
-			var properties = new Dictionary<string, string> ();
-			properties.Add ("NuGetAuthoringPath", targetsDirectory);
+      var properties = new Dictionary<string, string> ();
+      properties.Add ("NuGetAuthoringPath", targetsDirectory);
 
-			return properties;
-		}
-	}
+      return properties;
+    }
+  }
 }
 

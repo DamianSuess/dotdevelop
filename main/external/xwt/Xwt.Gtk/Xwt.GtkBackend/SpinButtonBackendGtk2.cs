@@ -27,20 +27,20 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class SpinButtonBackend
-	{
-		void InitializeGtk ()
-		{
-			Widget.ExposeEvent += HandleExposeEvent;
-		}
+  public partial class SpinButtonBackend
+  {
+    void InitializeGtk ()
+    {
+      Widget.ExposeEvent += HandleExposeEvent;
+    }
 
-		// This is a workaround for bug https://bugzilla.xamarin.com/show_bug.cgi?id=10904
-		void HandleExposeEvent (object o, EventArgs args)
-		{
-			if (indeterminateMessage != null && !Widget.Numeric)
-				Widget.Text = indeterminateMessage;
-			Widget.ExposeEvent -= HandleExposeEvent;
-		}
-	}
+    // This is a workaround for bug https://bugzilla.xamarin.com/show_bug.cgi?id=10904
+    void HandleExposeEvent (object o, EventArgs args)
+    {
+      if (indeterminateMessage != null && !Widget.Numeric)
+        Widget.Text = indeterminateMessage;
+      Widget.ExposeEvent -= HandleExposeEvent;
+    }
+  }
 }
 

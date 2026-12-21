@@ -30,35 +30,35 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	class NuGetFileDescriptor : CustomDescriptor
-	{
-		ProjectFile projectFile;
+  class NuGetFileDescriptor : CustomDescriptor
+  {
+    ProjectFile projectFile;
 
-		public NuGetFileDescriptor (ProjectFile file)
-		{
-			projectFile = file;
-		}
+    public NuGetFileDescriptor (ProjectFile file)
+    {
+      projectFile = file;
+    }
 
-		[LocalizedCategory ("NuGet")]
-		[LocalizedDescription ("Specifies whether the file will be included in the package. Supported for None items only.")]
-		[LocalizedDisplayName ("Include in Package")]
-		public bool IncludeInPackage {
-			get {
-				return projectFile.Metadata.GetValue<bool> (nameof (IncludeInPackage), false);
-			}
-			set {
-				if (value) {
-					projectFile.Metadata.SetValue (nameof (IncludeInPackage), value, false);
-				} else {
-					// HACK: Removing the property does not seem to work. Nor does setting the
-					// value back to its default value of false work which also removes the
-					// property. The saved project file still has the property. For now
-					// working around this by setting it to false but changing the default value to
-					// true so the property is not removed.
-					projectFile.Metadata.SetValue (nameof (IncludeInPackage), value, true);
-				}
-			}
-		}
-	}
+    [LocalizedCategory ("NuGet")]
+    [LocalizedDescription ("Specifies whether the file will be included in the package. Supported for None items only.")]
+    [LocalizedDisplayName ("Include in Package")]
+    public bool IncludeInPackage {
+      get {
+        return projectFile.Metadata.GetValue<bool> (nameof (IncludeInPackage), false);
+      }
+      set {
+        if (value) {
+          projectFile.Metadata.SetValue (nameof (IncludeInPackage), value, false);
+        } else {
+          // HACK: Removing the property does not seem to work. Nor does setting the
+          // value back to its default value of false work which also removes the
+          // property. The saved project file still has the property. For now
+          // working around this by setting it to false but changing the default value to
+          // true so the property is not removed.
+          projectFile.Metadata.SetValue (nameof (IncludeInPackage), value, true);
+        }
+      }
+    }
+  }
 }
 

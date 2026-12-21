@@ -2,7 +2,7 @@
 // Gendarme.Framework.EngineDependencyAttribute
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -29,28 +29,28 @@ using System;
 
 namespace Gendarme.Framework {
 
-	/// <summary>
-	/// This attribute is needed to declare that a rule depends on an a engine.
-	/// This guarantee that the engine will have done it's job prior to the 
-	/// Runner calls into the rules Check* methods
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
-	public sealed class EngineDependencyAttribute : Attribute {
+  /// <summary>
+  /// This attribute is needed to declare that a rule depends on an a engine.
+  /// This guarantee that the engine will have done it's job prior to the 
+  /// Runner calls into the rules Check* methods
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = true, Inherited = true)]
+  public sealed class EngineDependencyAttribute : Attribute {
 
-		public EngineDependencyAttribute (Type engineType)
-		{
-			if (engineType == null)
-				throw new ArgumentNullException ("engineType");
-			EngineType = engineType.FullName;
-		}
+    public EngineDependencyAttribute (Type engineType)
+    {
+      if (engineType == null)
+        throw new ArgumentNullException ("engineType");
+      EngineType = engineType.FullName;
+    }
 
-		public EngineDependencyAttribute (string engineType)
-		{
-			if (engineType == null)
-				throw new ArgumentNullException ("engineType");
-			EngineType = engineType;
-		}
+    public EngineDependencyAttribute (string engineType)
+    {
+      if (engineType == null)
+        throw new ArgumentNullException ("engineType");
+      EngineType = engineType;
+    }
 
-		public string EngineType { get; internal set; }
-	}
+    public string EngineType { get; internal set; }
+  }
 }

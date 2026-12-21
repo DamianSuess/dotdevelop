@@ -31,26 +31,26 @@ using AppKit;
 
 namespace MonoDevelop.MacInterop
 {
-	public static class ProcessManager
-	{
-		public static bool KillProcess (int pid)
-		{
-			NSRunningApplication runningApp = NSRunningApplication.GetRunningApplication (pid);
-			if (runningApp == null)
-				return false;
+  public static class ProcessManager
+  {
+    public static bool KillProcess (int pid)
+    {
+      NSRunningApplication runningApp = NSRunningApplication.GetRunningApplication (pid);
+      if (runningApp == null)
+        return false;
 
-			return runningApp.ForceTerminate ();
-		}
+      return runningApp.ForceTerminate ();
+    }
 
-		public static bool IsRunning (int pid)
-		{
-			return NSRunningApplication.GetRunningApplication (pid) != null;
-		}
+    public static bool IsRunning (int pid)
+    {
+      return NSRunningApplication.GetRunningApplication (pid) != null;
+    }
 
-		enum OSStatus
-		{
-			Ok = 0
-		}
-	}
+    enum OSStatus
+    {
+      Ok = 0
+    }
+  }
 }
 

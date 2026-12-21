@@ -36,79 +36,79 @@ using NuGet.Packaging.Signing;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetProjectContext : INuGetProjectContext
-	{
-		IPackageManagementEvents packageManagementEvents;
-		IDEExecutionContext executionContext;
-		ISettings settings;
-		PackageExtractionContext packageExtractionContext;
-		PackageManagementLogger logger;
+  internal class NuGetProjectContext : INuGetProjectContext
+  {
+    IPackageManagementEvents packageManagementEvents;
+    IDEExecutionContext executionContext;
+    ISettings settings;
+    PackageExtractionContext packageExtractionContext;
+    PackageManagementLogger logger;
 
-		public NuGetProjectContext (ISettings settings)
-		{
-			this.settings = settings;
-			packageManagementEvents = PackageManagementServices.PackageManagementEvents;
-			var commonOperations = new MonoDevelopCommonOperations ();
-			executionContext = new IDEExecutionContext (commonOperations);
-			logger = new PackageManagementLogger (packageManagementEvents);
-		}
+    public NuGetProjectContext (ISettings settings)
+    {
+      this.settings = settings;
+      packageManagementEvents = PackageManagementServices.PackageManagementEvents;
+      var commonOperations = new MonoDevelopCommonOperations ();
+      executionContext = new IDEExecutionContext (commonOperations);
+      logger = new PackageManagementLogger (packageManagementEvents);
+    }
 
-		public ExecutionContext ExecutionContext {
-			get { return executionContext; }
-		}
+    public ExecutionContext ExecutionContext {
+      get { return executionContext; }
+    }
 
-		public NuGetActionType ActionType { get; set; }
-		public XDocument OriginalPackagesConfig { get; set; }
-		public Guid OperationId { get; set; }
+    public NuGetActionType ActionType { get; set; }
+    public XDocument OriginalPackagesConfig { get; set; }
+    public Guid OperationId { get; set; }
 
-		public ISourceControlManagerProvider SourceControlManagerProvider {
-			get { return null; }
-		}
+    public ISourceControlManagerProvider SourceControlManagerProvider {
+      get { return null; }
+    }
 
-		public void Log (MessageLevel level, string message, params object [] args)
-		{
-			packageManagementEvents.OnPackageOperationMessageLogged (level, message, args);
-		}
+    public void Log (MessageLevel level, string message, params object [] args)
+    {
+      packageManagementEvents.OnPackageOperationMessageLogged (level, message, args);
+    }
 
-		public void ReportError (string message)
-		{
-			packageManagementEvents.OnPackageOperationMessageLogged (MessageLevel.Error, message);
-		}
+    public void ReportError (string message)
+    {
+      packageManagementEvents.OnPackageOperationMessageLogged (MessageLevel.Error, message);
+    }
 
-		public FileConflictAction? FileConflictResolution { get; set; }
+    public FileConflictAction? FileConflictResolution { get; set; }
 
-		public FileConflictAction ResolveFileConflict (string message)
-		{
-			if (FileConflictResolution.HasValue && FileConflictResolution != FileConflictAction.PromptUser)
-				return FileConflictResolution.Value;
+    public FileConflictAction ResolveFileConflict (string message)
+    {
+      if (FileConflictResolution.HasValue && FileConflictResolution != FileConflictAction.PromptUser)
+        return FileConflictResolution.Value;
 
-			return packageManagementEvents.OnResolveFileConflict (message);
-		}
+      return packageManagementEvents.OnResolveFileConflict (message);
+    }
 
-		public void Log (ILogMessage message)
-		{
-			logger.Log (message);
-		}
+    public void Log (ILogMessage message)
+    {
+      logger.Log (message);
+    }
 
-		public void ReportError (ILogMessage message)
-		{
-			logger.Log (message);
-		}
+    public void ReportError (ILogMessage message)
+    {
+      logger.Log (message);
+    }
 
-		public PackageExtractionContext PackageExtractionContext {
-			get {
-				if (packageExtractionContext == null) {
-					var loggerAdapter = new LoggerAdapter (this);
-					packageExtractionContext = new PackageExtractionContext (
-						PackageSaveMode.Defaultv2,
-						PackageExtractionBehavior.XmlDocFileSaveMode,
-						ClientPolicyContext.GetClientPolicy (settings, loggerAdapter),
-						loggerAdapter);
-				}
-				return packageExtractionContext;
-			}
-			set { packageExtractionContext = value; }
-		}
-	}
+    public PackageExtractionContext PackageExtractionContext {
+      get {
+        if (packageExtractionContext == null) {
+          var loggerAdapter = new LoggerAdapter (this);
+          packageExtractionContext = new PackageExtractionContext (
+            PackageSaveMode.Defaultv2,
+            PackageExtractionBehavior.XmlDocFileSaveMode,
+            ClientPolicyContext.GetClientPolicy (settings, loggerAdapter),
+            loggerAdapter);
+        }
+        return packageExtractionContext;
+      }
+      set { packageExtractionContext = value; }
+    }
+  }
 }
 

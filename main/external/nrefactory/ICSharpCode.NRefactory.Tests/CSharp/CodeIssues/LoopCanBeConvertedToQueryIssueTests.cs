@@ -29,14 +29,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[Ignore]
-	[TestFixture]
-	public class LoopCanBeConvertedToQueryIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCount()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+  [Ignore]
+  [TestFixture]
+  public class LoopCanBeConvertedToQueryIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCount()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -60,12 +60,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCountCase2()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestCountCase2()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -89,12 +89,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCountPredicate()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestCountPredicate()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -119,12 +119,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestForeachSum()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestForeachSum()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -149,12 +149,12 @@ public class Bar
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestForSum()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    }
+  
+    [Test]
+    public void TestForSum()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -178,12 +178,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestForBinaryExpression()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestForBinaryExpression()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -208,12 +208,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMaxCase1()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestMaxCase1()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -238,12 +238,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMaxCase2()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestMaxCase2()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -268,12 +268,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMaxCase3()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestMaxCase3()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -298,7 +298,7 @@ public class Bar
 	}
 }
 ");
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -323,12 +323,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMaxCase4()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestMaxCase4()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -353,7 +353,7 @@ public class Bar
 	}
 }
 ");
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -378,12 +378,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMinCase1()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestMinCase1()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -408,12 +408,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestCastMatch()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestCastMatch()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -441,12 +441,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestOfTypeMatch()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestOfTypeMatch()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -475,12 +475,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestFirstOrDefault()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestFirstOrDefault()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -506,12 +506,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestLastOrDefault()
-		{
-			Test<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestLastOrDefault()
+    {
+      Test<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -536,12 +536,12 @@ public class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<LoopCanBeConvertedToQueryIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<LoopCanBeConvertedToQueryIssue>(@"
 using System;
 
 public class Bar
@@ -556,7 +556,7 @@ public class Bar
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

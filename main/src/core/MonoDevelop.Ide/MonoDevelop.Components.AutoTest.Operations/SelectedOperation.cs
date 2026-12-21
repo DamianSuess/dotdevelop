@@ -28,31 +28,31 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class SelectedOperation : Operation, IFilterOperation
-	{
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+  public class SelectedOperation : Operation, IFilterOperation
+  {
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				AppResult newResult = result.Selected ();
-				if (newResult != null) {
-					newResultSet.Add (newResult);
-				}
-			}
+      foreach (var result in resultSet) {
+        AppResult newResult = result.Selected ();
+        if (newResult != null) {
+          newResultSet.Add (newResult);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public AppResult Filter (AppResult result)
-		{
-			return result.Selected ();
-		}
+    public AppResult Filter (AppResult result)
+    {
+      return result.Selected ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("Selected ()");
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("Selected ()");
+    }
+  }
 }
 

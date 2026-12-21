@@ -34,64 +34,64 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 {
-	[PropertyEditorType (typeof (DateTime))]
-	public class DateTimeEditorCell: PropertyEditorCell
-	{
-		protected override string GetValueText ()
-		{
-			return ((DateTime)Value).ToLongDateString ();
-		}
-		
-		protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, Gtk.StateType state)
-		{
-			return new DateTimeEditor ();
-		}
-	}
-	
-	public class DateTimeEditor: Gtk.HBox, IPropertyEditor
-	{
-		Gtk.Entry entry;
-		DateTime time;
-		
-		public DateTimeEditor()
-		{
-			entry = new Gtk.Entry ();
-			entry.Changed += OnChanged;
-			entry.HasFrame = false;
-			PackStart (entry, true, true, 0);
-			ShowAll ();
-		}
-		
-		public void Initialize (EditSession session)
-		{
-		}
-		
-		public object Value {
-			get { return time; }
-			set {
-				time = (DateTime) value;
-				entry.Changed -= OnChanged;
-				entry.Text = time.ToString ("G");
-				entry.Changed += OnChanged;
-			}
-		}
-		
-		void OnChanged (object o, EventArgs a)
-		{
-			string s = entry.Text;
-			
-			foreach (string form in formats) {
-				DateTime temp;
-				if (DateTime.TryParseExact (s, form, null, System.Globalization.DateTimeStyles.None, out temp)) {
-					time = temp;
-					ValueChanged?.Invoke (this, a);
-					break;
-				}
-			}
-		}
-		
-		public event EventHandler ValueChanged;
-		
-		static string[] formats = {"u", "G", "g", "d", "T", "t"};
-	}
+  [PropertyEditorType (typeof (DateTime))]
+  public class DateTimeEditorCell: PropertyEditorCell
+  {
+    protected override string GetValueText ()
+    {
+      return ((DateTime)Value).ToLongDateString ();
+    }
+    
+    protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, Gtk.StateType state)
+    {
+      return new DateTimeEditor ();
+    }
+  }
+  
+  public class DateTimeEditor: Gtk.HBox, IPropertyEditor
+  {
+    Gtk.Entry entry;
+    DateTime time;
+    
+    public DateTimeEditor()
+    {
+      entry = new Gtk.Entry ();
+      entry.Changed += OnChanged;
+      entry.HasFrame = false;
+      PackStart (entry, true, true, 0);
+      ShowAll ();
+    }
+    
+    public void Initialize (EditSession session)
+    {
+    }
+    
+    public object Value {
+      get { return time; }
+      set {
+        time = (DateTime) value;
+        entry.Changed -= OnChanged;
+        entry.Text = time.ToString ("G");
+        entry.Changed += OnChanged;
+      }
+    }
+    
+    void OnChanged (object o, EventArgs a)
+    {
+      string s = entry.Text;
+      
+      foreach (string form in formats) {
+        DateTime temp;
+        if (DateTime.TryParseExact (s, form, null, System.Globalization.DateTimeStyles.None, out temp)) {
+          time = temp;
+          ValueChanged?.Invoke (this, a);
+          break;
+        }
+      }
+    }
+    
+    public event EventHandler ValueChanged;
+    
+    static string[] formats = {"u", "G", "g", "d", "T", "t"};
+  }
 }

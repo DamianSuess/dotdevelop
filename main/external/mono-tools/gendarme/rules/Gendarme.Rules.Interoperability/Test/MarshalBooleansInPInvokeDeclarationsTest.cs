@@ -2,7 +2,7 @@
 // Unit tests for MarshalBooleansInPInvokeDeclarationsRule.
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,55 +35,55 @@ using Test.Rules.Fixtures;
 using Test.Rules.Definitions;
 
 namespace Test.Rules.Interoperability {
-	
-	[TestFixture]
-	public class MarshalBooleansInPInvokeDeclarationsTest : MethodRuleTestFixture<MarshalBooleansInPInvokeDeclarationsRule> {
+  
+  [TestFixture]
+  public class MarshalBooleansInPInvokeDeclarationsTest : MethodRuleTestFixture<MarshalBooleansInPInvokeDeclarationsRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// not pinvokes
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-			AssertRuleDoesNotApply (SimpleMethods.GeneratedCodeMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // not pinvokes
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+      AssertRuleDoesNotApply (SimpleMethods.GeneratedCodeMethod);
+    }
 
-		[DllImport ("liberty.so")]
-		[return: MarshalAs (UnmanagedType.Bool)]
-		private static extern bool GoodBoolReturn ();
+    [DllImport ("liberty.so")]
+    [return: MarshalAs (UnmanagedType.Bool)]
+    private static extern bool GoodBoolReturn ();
 
-		[DllImport ("liberty.so")]
-		private static extern void GoodOutBool ([MarshalAs (UnmanagedType.U1)] out bool b);
+    [DllImport ("liberty.so")]
+    private static extern void GoodOutBool ([MarshalAs (UnmanagedType.U1)] out bool b);
 
-		[DllImport ("liberty.so")]
-		private static extern void GoodBoolTwo ([MarshalAs (UnmanagedType.Bool)] bool b1,
-			[MarshalAs (UnmanagedType.U1)] ref bool b2);
+    [DllImport ("liberty.so")]
+    private static extern void GoodBoolTwo ([MarshalAs (UnmanagedType.Bool)] bool b1,
+      [MarshalAs (UnmanagedType.U1)] ref bool b2);
 
-		[Test]
-		public void Ok ()
-		{
-			// no boolean parameters
-			AssertRuleSuccess (SimpleMethods.ExternalMethod);
+    [Test]
+    public void Ok ()
+    {
+      // no boolean parameters
+      AssertRuleSuccess (SimpleMethods.ExternalMethod);
 
-			AssertRuleSuccess<MarshalBooleansInPInvokeDeclarationsTest> ("GoodBoolReturn");
-			AssertRuleSuccess<MarshalBooleansInPInvokeDeclarationsTest> ("GoodOutBool");
-			AssertRuleSuccess<MarshalBooleansInPInvokeDeclarationsTest> ("GoodBoolTwo");
-		}
+      AssertRuleSuccess<MarshalBooleansInPInvokeDeclarationsTest> ("GoodBoolReturn");
+      AssertRuleSuccess<MarshalBooleansInPInvokeDeclarationsTest> ("GoodOutBool");
+      AssertRuleSuccess<MarshalBooleansInPInvokeDeclarationsTest> ("GoodBoolTwo");
+    }
 
-		[DllImport ("liberty.so")]
-		private static extern bool BadBoolReturn ();
+    [DllImport ("liberty.so")]
+    private static extern bool BadBoolReturn ();
 
-		[DllImport ("liberty.so")]
-		private static extern void BadOutBool (out bool b);
+    [DllImport ("liberty.so")]
+    private static extern void BadOutBool (out bool b);
 
-		[DllImport ("liberty.so")]
-		private static extern void BadBoolTwo (bool b1, ref bool b2);
+    [DllImport ("liberty.so")]
+    private static extern void BadBoolTwo (bool b1, ref bool b2);
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<MarshalBooleansInPInvokeDeclarationsTest> ("BadBoolReturn", 1);
-			AssertRuleFailure<MarshalBooleansInPInvokeDeclarationsTest> ("BadOutBool", 1);
-			AssertRuleFailure<MarshalBooleansInPInvokeDeclarationsTest> ("BadBoolTwo", 2);
-		}
-	}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<MarshalBooleansInPInvokeDeclarationsTest> ("BadBoolReturn", 1);
+      AssertRuleFailure<MarshalBooleansInPInvokeDeclarationsTest> ("BadOutBool", 1);
+      AssertRuleFailure<MarshalBooleansInPInvokeDeclarationsTest> ("BadBoolTwo", 2);
+    }
+  }
 }

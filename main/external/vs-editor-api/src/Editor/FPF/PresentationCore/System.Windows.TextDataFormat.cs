@@ -1,12 +1,12 @@
 namespace System.Windows
 {
-	public  enum TextDataFormat 
-	{		Text,
-		UnicodeText,
-		Rtf,
-		Html,
-		CommaSeparatedValue,
-		Xaml,
+  public  enum TextDataFormat 
+  {    Text,
+    UnicodeText,
+    Rtf,
+    Html,
+    CommaSeparatedValue,
+    Xaml,
 
-	}
+  }
 }

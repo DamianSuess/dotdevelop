@@ -37,180 +37,180 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.DesignerSupport
 {
-	[Obsolete("Use Roslyn")]
-	public class CodeBehindWriter
-	{
-		List<string> openFiles;
-		List<KeyValuePair<FilePath,string>> filesToWrite = new List<KeyValuePair<FilePath,string>> ();
-		CodeDomProvider provider;
-		CodeGeneratorOptions options;
-		ProgressMonitor monitor;
-		
-		public CodeDomProvider Provider { get { return provider; } }
-		public CodeGeneratorOptions GeneratorOptions { get { return options; } }
-		
-		public bool SupportsPartialTypes {
-			get {
-				return provider.Supports (GeneratorSupport.PartialTypes);
-			}
-		}
+  [Obsolete("Use Roslyn")]
+  public class CodeBehindWriter
+  {
+    List<string> openFiles;
+    List<KeyValuePair<FilePath,string>> filesToWrite = new List<KeyValuePair<FilePath,string>> ();
+    CodeDomProvider provider;
+    CodeGeneratorOptions options;
+    ProgressMonitor monitor;
+    
+    public CodeDomProvider Provider { get { return provider; } }
+    public CodeGeneratorOptions GeneratorOptions { get { return options; } }
+    
+    public bool SupportsPartialTypes {
+      get {
+        return provider.Supports (GeneratorSupport.PartialTypes);
+      }
+    }
 
-		public CodeBehindWriter ()
-		{
-		}
-		
-		CodeBehindWriter (ProgressMonitor monitor, CodeDomProvider provider, CodeGeneratorOptions options)
-		{
-			this.provider = provider;
-			this.options = options;
-			this.monitor = monitor;
-		}
-		
-		public static CodeBehindWriter CreateForProject (ProgressMonitor monitor, DotNetProject project)
-		{
-			var pol = project.Policies.Get<TextStylePolicy> ();
-			var options = new CodeGeneratorOptions () {
-				IndentString = pol.TabsToSpaces? new string (' ', pol.TabWidth) : "\t",
-				BlankLinesBetweenMembers = true,
-			};
-			var provider = project.LanguageBinding.GetCodeDomProvider ();
-			
-			return new CodeBehindWriter (monitor, provider, options);
-		}
-		
-		List<string> OpenFiles {
-			get {
-				if (openFiles == null) {
-					openFiles = new List<string> ();
-					if (!IdeApp.IsInitialized)
-						return openFiles;
-					Runtime.RunInMainThread (delegate {
-						foreach (var doc in IdeApp.Workbench.Documents)
-							if (doc.Editor != null)
-								openFiles.Add (doc.FileName);
-					}).Wait ();
-				}
-				return openFiles;
-			}
-		}
-		
-		public void WriteFile (FilePath path, Action<TextWriter> write)
-		{
-			if (OpenFiles.Contains (path)) {
-				using (var sw = new StringWriter ()) {
-					write (sw);
-					filesToWrite.Add (new KeyValuePair<FilePath, string> (path, sw.ToString ()));
-				}
-				return;
-			}
-			
-			try {
-				var tempPath = path.ParentDirectory.Combine (".#" + path.FileName);
-				using (var sw = new StreamWriter (tempPath)) {
-					write (sw);
-				}
-				FileService.SystemRename (tempPath, path);
-				WrittenCount++;
-			} catch (IOException ex) {
-				if (monitor != null)
-					monitor.ReportError (GettextCatalog.GetString ("Failed to write file '{0}'.", path), ex);
-				else
-					LoggingService.LogError ("CodeBehindWriter failed", ex);
-			} catch (Exception ex) {
-				if (monitor != null)
-					monitor.ReportError (GettextCatalog.GetString ("Failed to generate code for file '{0}'.", path), ex);
-				else
-					LoggingService.LogError ("CodeBehindWriter failed", ex);
-			}
-		}
+    public CodeBehindWriter ()
+    {
+    }
+    
+    CodeBehindWriter (ProgressMonitor monitor, CodeDomProvider provider, CodeGeneratorOptions options)
+    {
+      this.provider = provider;
+      this.options = options;
+      this.monitor = monitor;
+    }
+    
+    public static CodeBehindWriter CreateForProject (ProgressMonitor monitor, DotNetProject project)
+    {
+      var pol = project.Policies.Get<TextStylePolicy> ();
+      var options = new CodeGeneratorOptions () {
+        IndentString = pol.TabsToSpaces? new string (' ', pol.TabWidth) : "\t",
+        BlankLinesBetweenMembers = true,
+      };
+      var provider = project.LanguageBinding.GetCodeDomProvider ();
+      
+      return new CodeBehindWriter (monitor, provider, options);
+    }
+    
+    List<string> OpenFiles {
+      get {
+        if (openFiles == null) {
+          openFiles = new List<string> ();
+          if (!IdeApp.IsInitialized)
+            return openFiles;
+          Runtime.RunInMainThread (delegate {
+            foreach (var doc in IdeApp.Workbench.Documents)
+              if (doc.Editor != null)
+                openFiles.Add (doc.FileName);
+          }).Wait ();
+        }
+        return openFiles;
+      }
+    }
+    
+    public void WriteFile (FilePath path, Action<TextWriter> write)
+    {
+      if (OpenFiles.Contains (path)) {
+        using (var sw = new StringWriter ()) {
+          write (sw);
+          filesToWrite.Add (new KeyValuePair<FilePath, string> (path, sw.ToString ()));
+        }
+        return;
+      }
+      
+      try {
+        var tempPath = path.ParentDirectory.Combine (".#" + path.FileName);
+        using (var sw = new StreamWriter (tempPath)) {
+          write (sw);
+        }
+        FileService.SystemRename (tempPath, path);
+        WrittenCount++;
+      } catch (IOException ex) {
+        if (monitor != null)
+          monitor.ReportError (GettextCatalog.GetString ("Failed to write file '{0}'.", path), ex);
+        else
+          LoggingService.LogError ("CodeBehindWriter failed", ex);
+      } catch (Exception ex) {
+        if (monitor != null)
+          monitor.ReportError (GettextCatalog.GetString ("Failed to generate code for file '{0}'.", path), ex);
+        else
+          LoggingService.LogError ("CodeBehindWriter failed", ex);
+      }
+    }
 
-		public void WriteFile (FilePath path, System.CodeDom.CodeCompileUnit ccu)
-		{
-			WriteFile (path, (TextWriter tw) => provider.GenerateCodeFromCompileUnit (ccu, tw, options));
-		}
-		
-		public void WriteFile (FilePath path, string contents)
-		{
-			if (OpenFiles.Contains (path)) {
-				using (var sw = new StringWriter ())
-					filesToWrite.Add (new KeyValuePair<FilePath, string> (path, contents));
-				return;
-			}
-			
-			try {
-				var tempPath = path.ParentDirectory.Combine (".#" + path.FileName);
-				File.WriteAllText (tempPath, contents);
-				FileService.SystemRename (tempPath, path);
-				//mark the file as changed so it gets reparsed
-				WrittenCount++;
-			} catch (IOException ex) {
-				if (monitor != null)
-					monitor.ReportError (GettextCatalog.GetString ("Failed to write file '{0}'.", path), ex);
-				else
-					LoggingService.LogError ("CodeBehindWriter failed", ex);
-			} catch (Exception ex) {
-				if (monitor != null)
-					monitor.ReportError (GettextCatalog.GetString ("Failed to generate code for file '{0}'.", path), ex);
-				else
-					LoggingService.LogError ("CodeBehindWriter failed", ex);
-			}
-		}
-		
-		public void WriteOpenFiles ()
-		{
-			if (filesToWrite == null) {
-				return;
-			}
-			
-			if (filesToWrite.Count == 0) {
-				filesToWrite = null;
-				return;
-			}
-			
-			//these documents are open, so needs to run in GUI thread
-			Runtime.RunInMainThread (delegate {
-				foreach (KeyValuePair<FilePath, string> item in filesToWrite) {
-					try {
-						
-						bool updated = false;
-						foreach (MonoDevelop.Ide.Gui.Document doc in IdeApp.Workbench.Documents) {
-							if (doc.FileName == item.Key) {
-								var textFile = doc.GetContent<MonoDevelop.Ide.Editor.TextEditor> ();
-								if (textFile == null)
-									continue;
-								
-								//change the contents
-								//FIXME: Workaround for "Bug 484574 - Setting SourceEditorView.Text doesn't mark the document as dirty"
-								// The bug means that the docuemnt doesn't get saved or reparsed.
-								doc.Editor.Text = item.Value;
-								doc.IsDirty = true;
+    public void WriteFile (FilePath path, System.CodeDom.CodeCompileUnit ccu)
+    {
+      WriteFile (path, (TextWriter tw) => provider.GenerateCodeFromCompileUnit (ccu, tw, options));
+    }
+    
+    public void WriteFile (FilePath path, string contents)
+    {
+      if (OpenFiles.Contains (path)) {
+        using (var sw = new StringWriter ())
+          filesToWrite.Add (new KeyValuePair<FilePath, string> (path, contents));
+        return;
+      }
+      
+      try {
+        var tempPath = path.ParentDirectory.Combine (".#" + path.FileName);
+        File.WriteAllText (tempPath, contents);
+        FileService.SystemRename (tempPath, path);
+        //mark the file as changed so it gets reparsed
+        WrittenCount++;
+      } catch (IOException ex) {
+        if (monitor != null)
+          monitor.ReportError (GettextCatalog.GetString ("Failed to write file '{0}'.", path), ex);
+        else
+          LoggingService.LogError ("CodeBehindWriter failed", ex);
+      } catch (Exception ex) {
+        if (monitor != null)
+          monitor.ReportError (GettextCatalog.GetString ("Failed to generate code for file '{0}'.", path), ex);
+        else
+          LoggingService.LogError ("CodeBehindWriter failed", ex);
+      }
+    }
+    
+    public void WriteOpenFiles ()
+    {
+      if (filesToWrite == null) {
+        return;
+      }
+      
+      if (filesToWrite.Count == 0) {
+        filesToWrite = null;
+        return;
+      }
+      
+      //these documents are open, so needs to run in GUI thread
+      Runtime.RunInMainThread (delegate {
+        foreach (KeyValuePair<FilePath, string> item in filesToWrite) {
+          try {
+            
+            bool updated = false;
+            foreach (MonoDevelop.Ide.Gui.Document doc in IdeApp.Workbench.Documents) {
+              if (doc.FileName == item.Key) {
+                var textFile = doc.GetContent<MonoDevelop.Ide.Editor.TextEditor> ();
+                if (textFile == null)
+                  continue;
+                
+                //change the contents
+                //FIXME: Workaround for "Bug 484574 - Setting SourceEditorView.Text doesn't mark the document as dirty"
+                // The bug means that the docuemnt doesn't get saved or reparsed.
+                doc.Editor.Text = item.Value;
+                doc.IsDirty = true;
 
-								doc.Save ();
-								updated = true;
-								break;
-							}
-						}
-						
-						if (!updated) {
-							var textFile = MonoDevelop.Projects.Text.TextFile.ReadFile (item.Key);
-							textFile.Text = item.Value;
-							textFile.Save ();
-						}
-						
-						WrittenCount++;
-						
-					} catch (IOException ex) {
-						if (monitor != null)
-							monitor.ReportError (GettextCatalog.GetString ("Failed to write file '{0}'.", item.Key), ex);
-						else
-							LoggingService.LogError ("CodeBehindWriter failed", ex);
-					}
-				}
-			}).Wait ();
-			
-			filesToWrite = null;
-		}
-		
-		public int WrittenCount { get; private set; }
-	}
+                doc.Save ();
+                updated = true;
+                break;
+              }
+            }
+            
+            if (!updated) {
+              var textFile = MonoDevelop.Projects.Text.TextFile.ReadFile (item.Key);
+              textFile.Text = item.Value;
+              textFile.Save ();
+            }
+            
+            WrittenCount++;
+            
+          } catch (IOException ex) {
+            if (monitor != null)
+              monitor.ReportError (GettextCatalog.GetString ("Failed to write file '{0}'.", item.Key), ex);
+            else
+              LoggingService.LogError ("CodeBehindWriter failed", ex);
+          }
+        }
+      }).Wait ();
+      
+      filesToWrite = null;
+    }
+    
+    public int WrittenCount { get; private set; }
+  }
 }

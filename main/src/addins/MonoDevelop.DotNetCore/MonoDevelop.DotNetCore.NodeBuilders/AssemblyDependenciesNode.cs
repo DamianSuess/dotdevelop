@@ -32,43 +32,43 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class AssemblyDependenciesNode
-	{
-		public static readonly string NodeName = "AssemblyDependencies";
+  class AssemblyDependenciesNode
+  {
+    public static readonly string NodeName = "AssemblyDependencies";
 
-		public AssemblyDependenciesNode (DotNetProject project)
-		{
-			Project = project;
-		}
+    public AssemblyDependenciesNode (DotNetProject project)
+    {
+      Project = project;
+    }
 
-		internal DotNetProject Project { get; private set; }
+    internal DotNetProject Project { get; private set; }
 
-		public bool HasChildNodes ()
-		{
-			return Project.References.Any (ProjectReferenceExtensions.IsAssemblyReference);
-		}
+    public bool HasChildNodes ()
+    {
+      return Project.References.Any (ProjectReferenceExtensions.IsAssemblyReference);
+    }
 
-		public string GetLabel ()
-		{
-			return GettextCatalog.GetString ("Assemblies");
-		}
+    public string GetLabel ()
+    {
+      return GettextCatalog.GetString ("Assemblies");
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			return string.Empty;
-		}
+    public string GetSecondaryLabel ()
+    {
+      return string.Empty;
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public IEnumerable<ProjectReference> GetChildNodes ()
-		{
-			return Project.References.Where (ProjectReferenceExtensions.IsAssemblyReference);
-		}
-	}
+    public IEnumerable<ProjectReference> GetChildNodes ()
+    {
+      return Project.References.Where (ProjectReferenceExtensions.IsAssemblyReference);
+    }
+  }
 }

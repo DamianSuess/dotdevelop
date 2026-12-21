@@ -29,15 +29,15 @@ using System;
 
 namespace Mono.Debugging.Client
 {
-	public class BreakpointEventArgs : EventArgs
-	{
-		public BreakpointEventArgs (Breakpoint bp)
-		{
-			Breakpoint = bp;
-		}
-		
-		public Breakpoint Breakpoint {
-			get; private set;
-		}
-	}
+  public class BreakpointEventArgs : EventArgs
+  {
+    public BreakpointEventArgs (Breakpoint bp)
+    {
+      Breakpoint = bp;
+    }
+    
+    public Breakpoint Breakpoint {
+      get; private set;
+    }
+  }
 }

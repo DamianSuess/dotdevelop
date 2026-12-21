@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UseArrayCreationExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestTypeOfIsAssignableFrom ()
-		{
-			Test<UseArrayCreationExpressionIssue> (@"
+  [TestFixture]
+  public class UseArrayCreationExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestTypeOfIsAssignableFrom ()
+    {
+      Test<UseArrayCreationExpressionIssue> (@"
 class Test
 {
 	void Foo()
@@ -51,12 +51,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void MultiDim ()
-		{
-			Test<UseArrayCreationExpressionIssue> (@"
+    [Test]
+    public void MultiDim ()
+    {
+      Test<UseArrayCreationExpressionIssue> (@"
 class Test
 {
 	void Foo(int i)
@@ -73,12 +73,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<UseArrayCreationExpressionIssue> (@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<UseArrayCreationExpressionIssue> (@"
 class Test
 {
 	void Foo()
@@ -88,8 +88,8 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

@@ -35,59 +35,59 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class MSBuildPackageSpecCreatorTests : TestBase
-	{
-		[Test]
-		public async Task NetStandardProject_XamarinFormsPackageReference ()
-		{
-			string projectFile = Util.GetSampleProject ("NetStandardXamarinForms", "NetStandardXamarinForms", "NetStandardXamarinForms.csproj");
-			using (var project = (DotNetProject)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile)) {
-				var spec = await MSBuildPackageSpecCreator.CreatePackageSpec (project, ConfigurationSelector.Default, NullLogger.Instance);
+  [TestFixture]
+  public class MSBuildPackageSpecCreatorTests : TestBase
+  {
+    [Test]
+    public async Task NetStandardProject_XamarinFormsPackageReference ()
+    {
+      string projectFile = Util.GetSampleProject ("NetStandardXamarinForms", "NetStandardXamarinForms", "NetStandardXamarinForms.csproj");
+      using (var project = (DotNetProject)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile)) {
+        var spec = await MSBuildPackageSpecCreator.CreatePackageSpec (project, ConfigurationSelector.Default, NullLogger.Instance);
 
-				var targetFramework = spec.TargetFrameworks.Single ();
-				var dependency = targetFramework.Dependencies.Single (d => d.Name == "Xamarin.Forms");
-				Assert.AreEqual ("NetStandardXamarinForms", spec.Name);
-				Assert.AreEqual (ProjectStyle.PackageReference, spec.RestoreMetadata.ProjectStyle);
-				Assert.AreEqual ("NetStandardXamarinForms", spec.RestoreMetadata.ProjectName);
-				Assert.AreEqual ("netstandard1.0", spec.RestoreMetadata.OriginalTargetFrameworks.Single ());
-				Assert.AreEqual (".NETStandard,Version=v1.0", targetFramework.FrameworkName.ToString ());
-				Assert.AreEqual ("Xamarin.Forms", dependency.Name);
-				Assert.AreEqual (LibraryDependencyType.Default, dependency.Type);
-				Assert.AreEqual (LibraryIncludeFlags.All, dependency.IncludeType);
-				Assert.AreEqual (LibraryIncludeFlagUtils.DefaultSuppressParent, dependency.SuppressParent);
-				Assert.AreEqual ("[2.4.0.280, )", dependency.LibraryRange.VersionRange.ToString ());
-				Assert.AreEqual (LibraryDependencyTarget.Package, dependency.LibraryRange.TypeConstraint);
-				Assert.AreEqual ("Xamarin.Forms", dependency.LibraryRange.Name);
-			}
-		}
+        var targetFramework = spec.TargetFrameworks.Single ();
+        var dependency = targetFramework.Dependencies.Single (d => d.Name == "Xamarin.Forms");
+        Assert.AreEqual ("NetStandardXamarinForms", spec.Name);
+        Assert.AreEqual (ProjectStyle.PackageReference, spec.RestoreMetadata.ProjectStyle);
+        Assert.AreEqual ("NetStandardXamarinForms", spec.RestoreMetadata.ProjectName);
+        Assert.AreEqual ("netstandard1.0", spec.RestoreMetadata.OriginalTargetFrameworks.Single ());
+        Assert.AreEqual (".NETStandard,Version=v1.0", targetFramework.FrameworkName.ToString ());
+        Assert.AreEqual ("Xamarin.Forms", dependency.Name);
+        Assert.AreEqual (LibraryDependencyType.Default, dependency.Type);
+        Assert.AreEqual (LibraryIncludeFlags.All, dependency.IncludeType);
+        Assert.AreEqual (LibraryIncludeFlagUtils.DefaultSuppressParent, dependency.SuppressParent);
+        Assert.AreEqual ("[2.4.0.280, )", dependency.LibraryRange.VersionRange.ToString ());
+        Assert.AreEqual (LibraryDependencyTarget.Package, dependency.LibraryRange.TypeConstraint);
+        Assert.AreEqual ("Xamarin.Forms", dependency.LibraryRange.Name);
+      }
+    }
 
-		[Test]
-		public async Task MultiTarget_NetCoreApp_NetStandard ()
-		{
-			string projectFile = Util.GetSampleProject ("multi-target", "multi-target.csproj");
-			using (var project = (DotNetProject)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile)) {
-				var spec = await MSBuildPackageSpecCreator.CreatePackageSpec (project, ConfigurationSelector.Default, NullLogger.Instance);
+    [Test]
+    public async Task MultiTarget_NetCoreApp_NetStandard ()
+    {
+      string projectFile = Util.GetSampleProject ("multi-target", "multi-target.csproj");
+      using (var project = (DotNetProject)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile)) {
+        var spec = await MSBuildPackageSpecCreator.CreatePackageSpec (project, ConfigurationSelector.Default, NullLogger.Instance);
 
-				var netstandard = spec.TargetFrameworks.Single (f => f.FrameworkName.Framework == ".NETStandard");
-				var netcoreapp = spec.TargetFrameworks.Single (f => f.FrameworkName.Framework == ".NETCoreApp");
-				var dependency = netstandard.Dependencies.Single (d => d.Name == "Newtonsoft.Json");
-				Assert.IsFalse (netcoreapp.Dependencies.Any (d => d.Name == "Newtonsoft.Json"));
-				Assert.AreEqual ("multi-target", spec.Name);
-				Assert.AreEqual (ProjectStyle.PackageReference, spec.RestoreMetadata.ProjectStyle);
-				Assert.AreEqual ("multi-target", spec.RestoreMetadata.ProjectName);
-				Assert.IsTrue (spec.RestoreMetadata.OriginalTargetFrameworks.Contains ("netstandard1.0"));
-				Assert.IsTrue (spec.RestoreMetadata.OriginalTargetFrameworks.Contains ("netcoreapp1.1"));
-				Assert.AreEqual (".NETCoreApp,Version=v1.1", netcoreapp.FrameworkName.ToString ());
-				Assert.AreEqual (".NETStandard,Version=v1.0", netstandard.FrameworkName.ToString ());
-				Assert.AreEqual ("Newtonsoft.Json", dependency.Name);
-				Assert.AreEqual (LibraryDependencyType.Default, dependency.Type);
-				Assert.AreEqual (LibraryIncludeFlags.All, dependency.IncludeType);
-				Assert.AreEqual (LibraryIncludeFlagUtils.DefaultSuppressParent, dependency.SuppressParent);
-				Assert.AreEqual ("[10.0.1, )", dependency.LibraryRange.VersionRange.ToString ());
-				Assert.AreEqual (LibraryDependencyTarget.Package, dependency.LibraryRange.TypeConstraint);
-				Assert.AreEqual ("Newtonsoft.Json", dependency.LibraryRange.Name);
-			}
-		}
-	}
+        var netstandard = spec.TargetFrameworks.Single (f => f.FrameworkName.Framework == ".NETStandard");
+        var netcoreapp = spec.TargetFrameworks.Single (f => f.FrameworkName.Framework == ".NETCoreApp");
+        var dependency = netstandard.Dependencies.Single (d => d.Name == "Newtonsoft.Json");
+        Assert.IsFalse (netcoreapp.Dependencies.Any (d => d.Name == "Newtonsoft.Json"));
+        Assert.AreEqual ("multi-target", spec.Name);
+        Assert.AreEqual (ProjectStyle.PackageReference, spec.RestoreMetadata.ProjectStyle);
+        Assert.AreEqual ("multi-target", spec.RestoreMetadata.ProjectName);
+        Assert.IsTrue (spec.RestoreMetadata.OriginalTargetFrameworks.Contains ("netstandard1.0"));
+        Assert.IsTrue (spec.RestoreMetadata.OriginalTargetFrameworks.Contains ("netcoreapp1.1"));
+        Assert.AreEqual (".NETCoreApp,Version=v1.1", netcoreapp.FrameworkName.ToString ());
+        Assert.AreEqual (".NETStandard,Version=v1.0", netstandard.FrameworkName.ToString ());
+        Assert.AreEqual ("Newtonsoft.Json", dependency.Name);
+        Assert.AreEqual (LibraryDependencyType.Default, dependency.Type);
+        Assert.AreEqual (LibraryIncludeFlags.All, dependency.IncludeType);
+        Assert.AreEqual (LibraryIncludeFlagUtils.DefaultSuppressParent, dependency.SuppressParent);
+        Assert.AreEqual ("[10.0.1, )", dependency.LibraryRange.VersionRange.ToString ());
+        Assert.AreEqual (LibraryDependencyTarget.Package, dependency.LibraryRange.TypeConstraint);
+        Assert.AreEqual ("Newtonsoft.Json", dependency.LibraryRange.Name);
+      }
+    }
+  }
 }

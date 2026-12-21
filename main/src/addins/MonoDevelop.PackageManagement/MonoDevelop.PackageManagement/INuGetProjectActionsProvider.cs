@@ -29,9 +29,9 @@ using NuGet.PackageManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface INuGetProjectActionsProvider
-	{
-		IEnumerable<NuGetProjectAction> GetNuGetProjectActions ();
-	}
+  internal interface INuGetProjectActionsProvider
+  {
+    IEnumerable<NuGetProjectAction> GetNuGetProjectActions ();
+  }
 }
 

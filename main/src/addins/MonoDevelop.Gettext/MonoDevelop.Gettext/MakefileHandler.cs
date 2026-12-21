@@ -37,57 +37,57 @@ using MonoDevelop.Deployment;
 
 namespace MonoDevelop.Gettext
 {
-	class MakefileHandler: IMakefileHandler
-	{
-		public bool CanDeploy (SolutionFolderItem entry, MakefileType type)
-		{
-			return entry is TranslationProject;
-		}
+  class MakefileHandler: IMakefileHandler
+  {
+    public bool CanDeploy (SolutionFolderItem entry, MakefileType type)
+    {
+      return entry is TranslationProject;
+    }
 
-		public Makefile Deploy (AutotoolsContext ctx, SolutionFolderItem entry, ProgressMonitor monitor)
-		{
-			Makefile mkfile = new Makefile ();
-			TranslationProject project = (TranslationProject) entry;
-			
-			StringBuilder files = new StringBuilder ();
-			foreach (Translation t in project.Translations) {
-				files.Append ("\\\n\t").Append (t.FileName);
-			}
-			
-			string dir;
-			if (project.OutputType == TranslationOutputType.SystemPath) {
-				dir = ctx.DeployContext.GetResolvedPath (TargetDirectory.CommonApplicationDataRoot, "locale");
-			} else {
-				dir = ctx.DeployContext.GetResolvedPath (TargetDirectory.ProgramFiles, project.RelPath);
-			}
-			dir = dir.Replace ("@prefix@", "$(prefix)");
-			dir = dir.Replace ("@PACKAGE@", "$(PACKAGE)");
-			
-			TemplateEngine templateEngine = new TemplateEngine ();
-			templateEngine.Variables ["TOP_SRCDIR"] = FileService.AbsoluteToRelativePath (project.BaseDirectory, ctx.TargetSolution.BaseDirectory);
-			templateEngine.Variables ["FILES"] = files.ToString ();
-			templateEngine.Variables ["BUILD_DIR"] = ".";
-			templateEngine.Variables ["INSTALL_DIR"] = "$(DESTDIR)" + dir;
-			templateEngine.Variables ["ALL_TARGET"] = (ctx.TargetSolution.BaseDirectory == project.BaseDirectory) ? "all-local" : "all";
-			
-			StringWriter sw = new StringWriter ();
-			
-			string mt;
-			if (ctx.MakefileType == MakefileType.AutotoolsMakefile)
-				mt = "Makefile_am.template";
-			else
-				mt = "Makefile.template";
+    public Makefile Deploy (AutotoolsContext ctx, SolutionFolderItem entry, ProgressMonitor monitor)
+    {
+      Makefile mkfile = new Makefile ();
+      TranslationProject project = (TranslationProject) entry;
+      
+      StringBuilder files = new StringBuilder ();
+      foreach (Translation t in project.Translations) {
+        files.Append ("\\\n\t").Append (t.FileName);
+      }
+      
+      string dir;
+      if (project.OutputType == TranslationOutputType.SystemPath) {
+        dir = ctx.DeployContext.GetResolvedPath (TargetDirectory.CommonApplicationDataRoot, "locale");
+      } else {
+        dir = ctx.DeployContext.GetResolvedPath (TargetDirectory.ProgramFiles, project.RelPath);
+      }
+      dir = dir.Replace ("@prefix@", "$(prefix)");
+      dir = dir.Replace ("@PACKAGE@", "$(PACKAGE)");
+      
+      TemplateEngine templateEngine = new TemplateEngine ();
+      templateEngine.Variables ["TOP_SRCDIR"] = FileService.AbsoluteToRelativePath (project.BaseDirectory, ctx.TargetSolution.BaseDirectory);
+      templateEngine.Variables ["FILES"] = files.ToString ();
+      templateEngine.Variables ["BUILD_DIR"] = ".";
+      templateEngine.Variables ["INSTALL_DIR"] = "$(DESTDIR)" + dir;
+      templateEngine.Variables ["ALL_TARGET"] = (ctx.TargetSolution.BaseDirectory == project.BaseDirectory) ? "all-local" : "all";
+      
+      StringWriter sw = new StringWriter ();
+      
+      string mt;
+      if (ctx.MakefileType == MakefileType.AutotoolsMakefile)
+        mt = "Makefile_am.template";
+      else
+        mt = "Makefile.template";
 
-			using (Stream stream = GetType().Assembly.GetManifestResourceStream (mt)) {
-				StreamReader reader = new StreamReader (stream);
+      using (Stream stream = GetType().Assembly.GetManifestResourceStream (mt)) {
+        StreamReader reader = new StreamReader (stream);
 
-				templateEngine.Process (reader, sw);
-				reader.Close ();
-			}
+        templateEngine.Process (reader, sw);
+        reader.Close ();
+      }
 
-			mkfile.Append (sw.ToString ());
-			
-			return mkfile;
-		}
-	}
+      mkfile.Append (sw.ToString ());
+      
+      return mkfile;
+    }
+  }
 }

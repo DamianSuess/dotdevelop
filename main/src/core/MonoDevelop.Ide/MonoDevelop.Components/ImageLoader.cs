@@ -34,156 +34,156 @@ using System.Net.Http;
 
 namespace MonoDevelop.Components
 {
-	public class ImageLoader
-	{
-		readonly object mutex = new object ();
-		Xwt.Drawing.Image image = null;
-		string cachePath, url;
-		double scaleFactor;
+  public class ImageLoader
+  {
+    readonly object mutex = new object ();
+    Xwt.Drawing.Image image = null;
+    string cachePath, url;
+    double scaleFactor;
 
-		internal ImageLoader (string cacheFile, string url, double scaleFactor)
-		{
-			Downloading = true;
-			this.cachePath = cacheFile;
-			this.url = url;
-			this.scaleFactor = scaleFactor;
-			Load ();
-		}
+    internal ImageLoader (string cacheFile, string url, double scaleFactor)
+    {
+      Downloading = true;
+      this.cachePath = cacheFile;
+      this.url = url;
+      this.scaleFactor = scaleFactor;
+      Load ();
+    }
 
-		public Xwt.Drawing.Image Image {
-			get { return image; }
-		}
+    public Xwt.Drawing.Image Image {
+      get { return image; }
+    }
 
-		public bool Downloading { get; private set; }
+    public bool Downloading { get; private set; }
 
-		void Load ()
-		{
-			string tempPath = cachePath + ".tmp";
+    void Load ()
+    {
+      string tempPath = cachePath + ".tmp";
 
-			LoadFromDisk (cachePath, false);
+      LoadFromDisk (cachePath, false);
 
-			var finfo = new FileInfo (cachePath);
+      var finfo = new FileInfo (cachePath);
 
-			var client = HttpClientProvider.CreateHttpClient (url);
-			if (finfo.Exists)
-				client.DefaultRequestHeaders.IfModifiedSince = finfo.LastWriteTime;
-			client.GetAsync (url, HttpCompletionOption.ResponseHeadersRead).ContinueWith (async t => {
-				try {
-					using (var response = t.Result) {
-						// If the errorcode is NotModified the file we cached on disk is still the latest one.
-						if (t.Result.StatusCode == HttpStatusCode.NotModified) {
-							Cleanup ();
-							return;
-						}
-						//if 404, there is no gravatar for the user
-						if (t.Result.StatusCode == HttpStatusCode.NotFound) {
-							image = null;
-							Cleanup ();
-							return;
-						}
+      var client = HttpClientProvider.CreateHttpClient (url);
+      if (finfo.Exists)
+        client.DefaultRequestHeaders.IfModifiedSince = finfo.LastWriteTime;
+      client.GetAsync (url, HttpCompletionOption.ResponseHeadersRead).ContinueWith (async t => {
+        try {
+          using (var response = t.Result) {
+            // If the errorcode is NotModified the file we cached on disk is still the latest one.
+            if (t.Result.StatusCode == HttpStatusCode.NotModified) {
+              Cleanup ();
+              return;
+            }
+            //if 404, there is no gravatar for the user
+            if (t.Result.StatusCode == HttpStatusCode.NotFound) {
+              image = null;
+              Cleanup ();
+              return;
+            }
 
-						finfo.Directory.Create ();
+            finfo.Directory.Create ();
 
-						// Copy out the new file and reload it
-						if (response.StatusCode == HttpStatusCode.OK) {
-							using (var tempFile = File.Create (tempPath)) {
-								await response.Content.CopyToAsync (tempFile);
-							}
-							FileService.SystemRename (tempPath, cachePath);
-						}
-						LoadFromDisk (cachePath, true);
-					}
-				} catch (Exception ex) {
-					var aex = ex as AggregateException;
-					if (aex != null)
-						ex = aex.Flatten ().InnerException;
-					var wex = ex?.InnerException as WebException;
-					if (wex != null && wex.Status.IsCannotReachInternetError ())
-						LoggingService.LogWarning ("Gravatar service could not be reached.");
-					else
-						LoggingService.LogError ("Error in Gravatar downloader.", ex);
-					Cleanup ();
-				} finally {
-					try {
-						client.Dispose ();
-						if (File.Exists (tempPath))
-							File.Delete (tempPath);
-					} catch (Exception ex) {
-						LoggingService.LogError ("Error deleting Gravatar temp file.", ex);
-					}
-				}
-			});
-		}
+            // Copy out the new file and reload it
+            if (response.StatusCode == HttpStatusCode.OK) {
+              using (var tempFile = File.Create (tempPath)) {
+                await response.Content.CopyToAsync (tempFile);
+              }
+              FileService.SystemRename (tempPath, cachePath);
+            }
+            LoadFromDisk (cachePath, true);
+          }
+        } catch (Exception ex) {
+          var aex = ex as AggregateException;
+          if (aex != null)
+            ex = aex.Flatten ().InnerException;
+          var wex = ex?.InnerException as WebException;
+          if (wex != null && wex.Status.IsCannotReachInternetError ())
+            LoggingService.LogWarning ("Gravatar service could not be reached.");
+          else
+            LoggingService.LogError ("Error in Gravatar downloader.", ex);
+          Cleanup ();
+        } finally {
+          try {
+            client.Dispose ();
+            if (File.Exists (tempPath))
+              File.Delete (tempPath);
+          } catch (Exception ex) {
+            LoggingService.LogError ("Error deleting Gravatar temp file.", ex);
+          }
+        }
+      });
+    }
 
-		void Cleanup ()
-		{
-			Xwt.Application.Invoke (() => UpdateImage (image, true));
-		}
+    void Cleanup ()
+    {
+      Xwt.Application.Invoke (() => UpdateImage (image, true));
+    }
 
-		void LoadFromDisk (string path, bool downloaded)
-		{
-			Xwt.Application.Invoke (delegate {
-				Xwt.Drawing.Image newImage = null;
-				try {
-					if (File.Exists (path)) {
-						using (var stream = File.OpenRead (path))
-							newImage = Xwt.Drawing.Image.FromStream (stream);
-						if (Math.Abs (scaleFactor - 1) > 0.2)
-							newImage = newImage.Scale (1 / scaleFactor);
-					}
-					UpdateImage (newImage, downloaded);
-				} catch (Exception ex) {
-					LoggingService.LogError ("Failed to load cached image", ex);
-					try {
-						File.Delete (path);
-					} catch {
-						LoggingService.LogError ("Failed to delete corrupt cached image", ex);
-					}
-					UpdateImage (null, downloaded);
-				}
-			});
-		}
+    void LoadFromDisk (string path, bool downloaded)
+    {
+      Xwt.Application.Invoke (delegate {
+        Xwt.Drawing.Image newImage = null;
+        try {
+          if (File.Exists (path)) {
+            using (var stream = File.OpenRead (path))
+              newImage = Xwt.Drawing.Image.FromStream (stream);
+            if (Math.Abs (scaleFactor - 1) > 0.2)
+              newImage = newImage.Scale (1 / scaleFactor);
+          }
+          UpdateImage (newImage, downloaded);
+        } catch (Exception ex) {
+          LoggingService.LogError ("Failed to load cached image", ex);
+          try {
+            File.Delete (path);
+          } catch {
+            LoggingService.LogError ("Failed to delete corrupt cached image", ex);
+          }
+          UpdateImage (null, downloaded);
+        }
+      });
+    }
 
-		void UpdateImage (Xwt.Drawing.Image value, bool final)
-		{
-			EventHandler handler;
+    void UpdateImage (Xwt.Drawing.Image value, bool final)
+    {
+      EventHandler handler;
 
-			lock (mutex) {
-				handler = completed;
-				if (image == value) {
-					handler = null;
-				} else {
-					image = value;
-				}
+      lock (mutex) {
+        handler = completed;
+        if (image == value) {
+          handler = null;
+        } else {
+          image = value;
+        }
 
-				// Null out the event handlers once the download has completed so we don't
-				// retain the objects the handler references forever.
-				if (final) {
-					completed = null;
-					Downloading = false;
-				}
-			}
+        // Null out the event handlers once the download has completed so we don't
+        // retain the objects the handler references forever.
+        if (final) {
+          completed = null;
+          Downloading = false;
+        }
+      }
 
-			if (handler != null)
-				handler (this, EventArgs.Empty);
-		}
+      if (handler != null)
+        handler (this, EventArgs.Empty);
+    }
 
-		EventHandler completed;
-		public event EventHandler Completed {
-			add {
-				lock (mutex) {
-					if (Downloading)
-						completed += value;
-					else
-						value (this, EventArgs.Empty);
-				}
-			}
-			remove {
-				lock (mutex) {
-					if (completed != null)
-						completed -= value;
-				}
-			}
-		}
-	}
+    EventHandler completed;
+    public event EventHandler Completed {
+      add {
+        lock (mutex) {
+          if (Downloading)
+            completed += value;
+          else
+            value (this, EventArgs.Empty);
+        }
+      }
+      remove {
+        lock (mutex) {
+          if (completed != null)
+            completed -= value;
+        }
+      }
+    }
+  }
 }

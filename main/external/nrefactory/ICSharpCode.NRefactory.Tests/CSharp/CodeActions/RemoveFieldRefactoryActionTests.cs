@@ -28,23 +28,23 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class RemoveFieldRefactoryActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void RemoveOneField()
-		{
-			Test<RemoveFieldRefactoryAction>(
-				@"
+  [TestFixture]
+  public class RemoveFieldRefactoryActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void RemoveOneField()
+    {
+      Test<RemoveFieldRefactoryAction>(
+        @"
 class A {
 	int $field;
 }
 ",
-				@"
+        @"
 class A {
 }
 "
-				);}
+        );}
 
         [Test]
         public void RemoveOneFieldAndAssignmentValue()
@@ -67,7 +67,7 @@ class A {
                 );
         }
 
-	    [Test]
+      [Test]
         public void RemoveOneFieldAndAssignmentValueAndMethodCall()
         {
             Test<RemoveFieldRefactoryAction>(
@@ -91,6 +91,6 @@ if(TODO!=0)
 "
                 );
         }
-	}
+  }
 }
 

@@ -27,13 +27,13 @@ using System;
 using NUnit.Framework;
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class UserProfileTests
-	{
-		[Test]
-		public void TestCurrentVersionWillMigrate ()
-		{
-			Assert.That (UserProfile.ProfileVersions, Contains.Item (BuildInfo.CompatVersion));
-		}
-	}
+  [TestFixture]
+  public class UserProfileTests
+  {
+    [Test]
+    public void TestCurrentVersionWillMigrate ()
+    {
+      Assert.That (UserProfile.ProfileVersions, Contains.Item (BuildInfo.CompatVersion));
+    }
+  }
 }

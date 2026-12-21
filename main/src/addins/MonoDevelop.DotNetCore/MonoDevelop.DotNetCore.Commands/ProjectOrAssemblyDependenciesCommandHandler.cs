@@ -30,11 +30,11 @@ using MonoDevelop.Ide.Commands;
 
 namespace MonoDevelop.DotNetCore.Commands
 {
-	class ProjectOrAssemblyDependenciesCommandHandler : NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			IdeApp.CommandService.DispatchCommand (ProjectCommands.AddReference);
-		}
-	}
+  class ProjectOrAssemblyDependenciesCommandHandler : NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      IdeApp.CommandService.DispatchCommand (ProjectCommands.AddReference);
+    }
+  }
 }

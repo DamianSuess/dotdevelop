@@ -29,30 +29,30 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Execution
 {
-	public abstract class RunConfigurationEditor
-	{
-		public abstract Control CreateControl ();
+  public abstract class RunConfigurationEditor
+  {
+    public abstract Control CreateControl ();
 
-		public abstract void Load (Project project, SolutionItemRunConfiguration config);
+    public abstract void Load (Project project, SolutionItemRunConfiguration config);
 
-		public abstract void Save ();
+    public abstract void Save ();
 
-		/// <summary>
-		/// Validates that the editor contains valid data. If the data is valid the method returns True.
-		/// If the data is not valid, the editor can show error messages to the user and return False.
-		/// </summary>
-		public virtual bool Validate ()
-		{
-			return true;
-		}
+    /// <summary>
+    /// Validates that the editor contains valid data. If the data is valid the method returns True.
+    /// If the data is not valid, the editor can show error messages to the user and return False.
+    /// </summary>
+    public virtual bool Validate ()
+    {
+      return true;
+    }
 
-		public event EventHandler Changed;
+    public event EventHandler Changed;
 
-		public void NotifyChanged ()
-		{
-			if (Changed != null)
-				Changed (this, EventArgs.Empty);
-		}
-	}
+    public void NotifyChanged ()
+    {
+      if (Changed != null)
+        Changed (this, EventArgs.Empty);
+    }
+  }
 }
 

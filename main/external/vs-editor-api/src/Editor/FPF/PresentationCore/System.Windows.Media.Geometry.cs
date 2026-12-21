@@ -13,5 +13,5 @@ namespace System.Windows.Media
         public static System.Windows.Media.Geometry Empty { get; } = new GeometryGroup();
         public virtual System.Windows.Rect Bounds { get {  throw new System.NotImplementedException(); } }
 
-	}
+  }
 }

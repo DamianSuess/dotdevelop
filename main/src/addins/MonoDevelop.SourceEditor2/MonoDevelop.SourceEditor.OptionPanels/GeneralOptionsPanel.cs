@@ -37,114 +37,114 @@ using MonoDevelop.Components.Extensions;
 
 namespace MonoDevelop.SourceEditor.OptionPanels
 {
-	partial class GeneralOptionsPanel : Gtk.Bin, IOptionsPanel
-	{
-		readonly Xwt.CheckBox wordWrapCheckBox;
-		readonly Xwt.CheckBox wordWrapVisualGlyphsCheckBox;
+  partial class GeneralOptionsPanel : Gtk.Bin, IOptionsPanel
+  {
+    readonly Xwt.CheckBox wordWrapCheckBox;
+    readonly Xwt.CheckBox wordWrapVisualGlyphsCheckBox;
 
-		public GeneralOptionsPanel()
-		{
-			this.Build();
+    public GeneralOptionsPanel()
+    {
+      this.Build();
 
-			this.comboboxLineEndings.AppendText (GettextCatalog.GetString ("Always ask for conversion"));
-			this.comboboxLineEndings.AppendText (GettextCatalog.GetString ("Leave line endings as is"));
-			this.comboboxLineEndings.AppendText (GettextCatalog.GetString ("Always convert line endings"));
-			this.comboboxLineEndings.Active = (int)DefaultSourceEditorOptions.Instance.LineEndingConversion;
+      this.comboboxLineEndings.AppendText (GettextCatalog.GetString ("Always ask for conversion"));
+      this.comboboxLineEndings.AppendText (GettextCatalog.GetString ("Leave line endings as is"));
+      this.comboboxLineEndings.AppendText (GettextCatalog.GetString ("Always convert line endings"));
+      this.comboboxLineEndings.Active = (int)DefaultSourceEditorOptions.Instance.LineEndingConversion;
 
-			var newEditorOptionsBox = new Xwt.VBox ();
+      var newEditorOptionsBox = new Xwt.VBox ();
 
-			wordWrapCheckBox = new Xwt.CheckBox (GettextCatalog.GetString ("_Word wrap"));
-			wordWrapCheckBox.Active = DefaultSourceEditorOptions.Instance.WordWrapStyle.HasFlag (WordWrapStyles.WordWrap);
-			wordWrapCheckBox.Toggled += HandleNewEditorOptionToggled;
-			newEditorOptionsBox.PackStart (wordWrapCheckBox);
+      wordWrapCheckBox = new Xwt.CheckBox (GettextCatalog.GetString ("_Word wrap"));
+      wordWrapCheckBox.Active = DefaultSourceEditorOptions.Instance.WordWrapStyle.HasFlag (WordWrapStyles.WordWrap);
+      wordWrapCheckBox.Toggled += HandleNewEditorOptionToggled;
+      newEditorOptionsBox.PackStart (wordWrapCheckBox);
 
-			wordWrapVisualGlyphsCheckBox = new Xwt.CheckBox (GettextCatalog.GetString ("Show visible glyphs for word wrap"));
-			wordWrapVisualGlyphsCheckBox.MarginLeft = 18;
-			wordWrapVisualGlyphsCheckBox.Active = DefaultSourceEditorOptions.Instance.WordWrapStyle.HasFlag (WordWrapStyles.VisibleGlyphs);
-			wordWrapVisualGlyphsCheckBox.Toggled += HandleNewEditorOptionToggled;
-			newEditorOptionsBox.PackStart (wordWrapVisualGlyphsCheckBox);
+      wordWrapVisualGlyphsCheckBox = new Xwt.CheckBox (GettextCatalog.GetString ("Show visible glyphs for word wrap"));
+      wordWrapVisualGlyphsCheckBox.MarginLeft = 18;
+      wordWrapVisualGlyphsCheckBox.Active = DefaultSourceEditorOptions.Instance.WordWrapStyle.HasFlag (WordWrapStyles.VisibleGlyphs);
+      wordWrapVisualGlyphsCheckBox.Toggled += HandleNewEditorOptionToggled;
+      newEditorOptionsBox.PackStart (wordWrapVisualGlyphsCheckBox);
 
-			if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk || Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk3)
-				vbox4.PackStart ((Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (newEditorOptionsBox), false, false, 0);
-			else
-				LoggingService.LogError ("GeneralOptionsPanel: unsupported Xwt toolkit");
+      if (Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk || Xwt.Toolkit.CurrentEngine.Type == Xwt.ToolkitType.Gtk3)
+        vbox4.PackStart ((Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (newEditorOptionsBox), false, false, 0);
+      else
+        LoggingService.LogError ("GeneralOptionsPanel: unsupported Xwt toolkit");
 
-			HandleNewEditorOptionToggled (this, EventArgs.Empty);
+      HandleNewEditorOptionToggled (this, EventArgs.Empty);
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			comboboxLineEndings.SetCommonAccessibilityAttributes ("SourceEditorGeneral.lineEndings", label1,
-			                                                      GettextCatalog.GetString ("Select how to handle line ending conversions"));
-			foldingCheckbutton.SetCommonAccessibilityAttributes ("SourceEditorGeneral.folding", "",
-			                                                     GettextCatalog.GetString ("Check to enable line folding"));
-			foldregionsCheckbutton.SetCommonAccessibilityAttributes ("SourceEditorGeneral.regions", "",
-			                                                         GettextCatalog.GetString ("Check to fold regions by default"));
-			foldCommentsCheckbutton.SetCommonAccessibilityAttributes ("SourceEditorGeneral.commens", "",
-			                                                          GettextCatalog.GetString ("Check to fold comments by default"));
-			wordWrapCheckBox.SetCommonAccessibilityAttributes ("SourceEditorGeneral.newEditor.wordWrap", "",
-			                                                   GettextCatalog.GetString ("Check to enable word wrap in the modern editor"));
-			wordWrapVisualGlyphsCheckBox.SetCommonAccessibilityAttributes ("SourceEditorGeneral.newEditor.wordWrap.enableVisualGlyphs", "",
-			                                                               GettextCatalog.GetString ("Check to enable visual word wrap glyphs in the modern editor"));
-		}
+    void SetupAccessibility ()
+    {
+      comboboxLineEndings.SetCommonAccessibilityAttributes ("SourceEditorGeneral.lineEndings", label1,
+                                                            GettextCatalog.GetString ("Select how to handle line ending conversions"));
+      foldingCheckbutton.SetCommonAccessibilityAttributes ("SourceEditorGeneral.folding", "",
+                                                           GettextCatalog.GetString ("Check to enable line folding"));
+      foldregionsCheckbutton.SetCommonAccessibilityAttributes ("SourceEditorGeneral.regions", "",
+                                                               GettextCatalog.GetString ("Check to fold regions by default"));
+      foldCommentsCheckbutton.SetCommonAccessibilityAttributes ("SourceEditorGeneral.commens", "",
+                                                                GettextCatalog.GetString ("Check to fold comments by default"));
+      wordWrapCheckBox.SetCommonAccessibilityAttributes ("SourceEditorGeneral.newEditor.wordWrap", "",
+                                                         GettextCatalog.GetString ("Check to enable word wrap in the modern editor"));
+      wordWrapVisualGlyphsCheckBox.SetCommonAccessibilityAttributes ("SourceEditorGeneral.newEditor.wordWrap.enableVisualGlyphs", "",
+                                                                     GettextCatalog.GetString ("Check to enable visual word wrap glyphs in the modern editor"));
+    }
 
-		public virtual Control CreatePanelWidget ()
-		{
-			this.foldingCheckbutton.Active = DefaultSourceEditorOptions.Instance.ShowFoldMargin;
-			this.foldregionsCheckbutton.Active = DefaultSourceEditorOptions.Instance.DefaultRegionsFolding;
-			this.foldCommentsCheckbutton.Active = DefaultSourceEditorOptions.Instance.DefaultCommentFolding;
+    public virtual Control CreatePanelWidget ()
+    {
+      this.foldingCheckbutton.Active = DefaultSourceEditorOptions.Instance.ShowFoldMargin;
+      this.foldregionsCheckbutton.Active = DefaultSourceEditorOptions.Instance.DefaultRegionsFolding;
+      this.foldCommentsCheckbutton.Active = DefaultSourceEditorOptions.Instance.DefaultCommentFolding;
 
-			antiAliasingCheckbutton.Visible = false;
-			GtkLabel15.Visible = false;
+      antiAliasingCheckbutton.Visible = false;
+      GtkLabel15.Visible = false;
 
-			return this;
-		}
-		
-		public virtual void ApplyChanges ()
-		{
-			DefaultSourceEditorOptions.Instance.DefaultRegionsFolding = this.foldregionsCheckbutton.Active;
-			DefaultSourceEditorOptions.Instance.DefaultCommentFolding = this.foldCommentsCheckbutton.Active;
-			DefaultSourceEditorOptions.Instance.LineEndingConversion = (LineEndingConversion)this.comboboxLineEndings.Active;
+      return this;
+    }
+    
+    public virtual void ApplyChanges ()
+    {
+      DefaultSourceEditorOptions.Instance.DefaultRegionsFolding = this.foldregionsCheckbutton.Active;
+      DefaultSourceEditorOptions.Instance.DefaultCommentFolding = this.foldCommentsCheckbutton.Active;
+      DefaultSourceEditorOptions.Instance.LineEndingConversion = (LineEndingConversion)this.comboboxLineEndings.Active;
 
-			if (DefaultSourceEditorOptions.Instance.ShowFoldMargin != this.foldingCheckbutton.Active) {
-				DefaultSourceEditorOptions.Instance.ShowFoldMargin = this.foldingCheckbutton.Active;
-				HighlightingPanel.UpdateActiveDocument ();
-			}
-		}
+      if (DefaultSourceEditorOptions.Instance.ShowFoldMargin != this.foldingCheckbutton.Active) {
+        DefaultSourceEditorOptions.Instance.ShowFoldMargin = this.foldingCheckbutton.Active;
+        HighlightingPanel.UpdateActiveDocument ();
+      }
+    }
 
-		void HandleNewEditorOptionToggled (object sender, EventArgs e)
-		{
-			wordWrapVisualGlyphsCheckBox.Sensitive = wordWrapCheckBox.Active;
+    void HandleNewEditorOptionToggled (object sender, EventArgs e)
+    {
+      wordWrapVisualGlyphsCheckBox.Sensitive = wordWrapCheckBox.Active;
 
-			var wrap = DefaultSourceEditorOptions.Instance.WordWrapStyle;
+      var wrap = DefaultSourceEditorOptions.Instance.WordWrapStyle;
 
-			if (wordWrapCheckBox.Active)
-				wrap |= WordWrapStyles.WordWrap;
-			else
-				wrap &= ~WordWrapStyles.WordWrap;
+      if (wordWrapCheckBox.Active)
+        wrap |= WordWrapStyles.WordWrap;
+      else
+        wrap &= ~WordWrapStyles.WordWrap;
 
-			if (wordWrapVisualGlyphsCheckBox.Active)
-				wrap |= WordWrapStyles.VisibleGlyphs;
-			else
-				wrap &= ~WordWrapStyles.VisibleGlyphs;
+      if (wordWrapVisualGlyphsCheckBox.Active)
+        wrap |= WordWrapStyles.VisibleGlyphs;
+      else
+        wrap &= ~WordWrapStyles.VisibleGlyphs;
 
-			DefaultSourceEditorOptions.Instance.WordWrapStyle = wrap;
-		}
+      DefaultSourceEditorOptions.Instance.WordWrapStyle = wrap;
+    }
 
-		public void Initialize (OptionsDialog dialog, object dataObject)
-		{
-		}
+    public void Initialize (OptionsDialog dialog, object dataObject)
+    {
+    }
 
-		public bool IsVisible ()
-		{
-			return true;
-		}
+    public bool IsVisible ()
+    {
+      return true;
+    }
 
-		public bool ValidateChanges ()
-		{
-			return true;
-		}
-	}
+    public bool ValidateChanges ()
+    {
+      return true;
+    }
+  }
 }

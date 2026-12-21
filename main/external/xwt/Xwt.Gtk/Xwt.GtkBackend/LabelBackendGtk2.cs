@@ -29,96 +29,96 @@ using Xwt.CairoBackend;
 
 namespace Xwt.GtkBackend
 {
-	public partial class LabelBackend
-	{
-		Color? bgColor;
-		int wrapHeight, wrapWidth;
+  public partial class LabelBackend
+  {
+    Color? bgColor;
+    int wrapHeight, wrapWidth;
 
-		public override Xwt.Drawing.Color BackgroundColor {
-			get {
-				return bgColor.HasValue ? bgColor.Value : base.BackgroundColor;
-			}
-			set {
-				if (!bgColor.HasValue)
-					Label.ExposeEvent += HandleLabelExposeEvent;
+    public override Xwt.Drawing.Color BackgroundColor {
+      get {
+        return bgColor.HasValue ? bgColor.Value : base.BackgroundColor;
+      }
+      set {
+        if (!bgColor.HasValue)
+          Label.ExposeEvent += HandleLabelExposeEvent;
 
-				bgColor = value;
-				Label.QueueDraw ();
-			}
-		}
+        bgColor = value;
+        Label.QueueDraw ();
+      }
+    }
 
-		[GLib.ConnectBefore]
-		void HandleLabelExposeEvent (object o, Gtk.ExposeEventArgs args)
-		{
-			using (var ctx = Gdk.CairoHelper.Create (Label.GdkWindow)) {
-				ctx.Rectangle (Label.Allocation.X, Label.Allocation.Y, Label.Allocation.Width, Label.Allocation.Height);
-				ctx.SetSourceColor (bgColor.Value.ToCairoColor ());
-				ctx.Fill ();
-			}
-		}
+    [GLib.ConnectBefore]
+    void HandleLabelExposeEvent (object o, Gtk.ExposeEventArgs args)
+    {
+      using (var ctx = Gdk.CairoHelper.Create (Label.GdkWindow)) {
+        ctx.Rectangle (Label.Allocation.X, Label.Allocation.Y, Label.Allocation.Width, Label.Allocation.Height);
+        ctx.SetSourceColor (bgColor.Value.ToCairoColor ());
+        ctx.Fill ();
+      }
+    }
 
-		void HandleLabelDynamicSizeAllocate (object o, Gtk.SizeAllocatedArgs args)
-		{
-			int unused, oldHeight = wrapHeight;
-			Label.Layout.Width = Pango.Units.FromPixels (args.Allocation.Width);
-			Label.Layout.GetPixelSize (out unused, out wrapHeight);
-			if (wrapWidth != args.Allocation.Width || oldHeight != wrapHeight) {
-				wrapWidth = args.Allocation.Width;
-				Label.QueueResize ();
-			}
-			// GTK renders the text using the calculated pixel width, not the allocated width.
-			// If the calculated width is smaller and text is not left aligned, then a gap is
-			// shown at the right of the label. We then have the adjust the allocation.
-			if (Label.Justify == Gtk.Justification.Right) {
-				var w = wrapWidth - unused;
-				if (w != Label.Xpad)
-					Label.Xpad = w;
-			} else if (Label.Justify == Gtk.Justification.Center) {
-				var w = (wrapWidth - unused) / 2;
-				if (w != Label.Xpad)
-					Label.Xpad = w;
-			}
-		}
+    void HandleLabelDynamicSizeAllocate (object o, Gtk.SizeAllocatedArgs args)
+    {
+      int unused, oldHeight = wrapHeight;
+      Label.Layout.Width = Pango.Units.FromPixels (args.Allocation.Width);
+      Label.Layout.GetPixelSize (out unused, out wrapHeight);
+      if (wrapWidth != args.Allocation.Width || oldHeight != wrapHeight) {
+        wrapWidth = args.Allocation.Width;
+        Label.QueueResize ();
+      }
+      // GTK renders the text using the calculated pixel width, not the allocated width.
+      // If the calculated width is smaller and text is not left aligned, then a gap is
+      // shown at the right of the label. We then have the adjust the allocation.
+      if (Label.Justify == Gtk.Justification.Right) {
+        var w = wrapWidth - unused;
+        if (w != Label.Xpad)
+          Label.Xpad = w;
+      } else if (Label.Justify == Gtk.Justification.Center) {
+        var w = (wrapWidth - unused) / 2;
+        if (w != Label.Xpad)
+          Label.Xpad = w;
+      }
+    }
 
-		void HandleLabelDynamicSizeRequest (object o, Gtk.SizeRequestedArgs args)
-		{
-			if (wrapHeight > 0) {
-				var req = args.Requisition;
-				req.Width = Label.WidthRequest != -1 ? Label.WidthRequest : 0;
-				req.Height = wrapHeight;
-				args.Requisition = req;
-			}
-		}
+    void HandleLabelDynamicSizeRequest (object o, Gtk.SizeRequestedArgs args)
+    {
+      if (wrapHeight > 0) {
+        var req = args.Requisition;
+        req.Width = Label.WidthRequest != -1 ? Label.WidthRequest : 0;
+        req.Height = wrapHeight;
+        args.Requisition = req;
+      }
+    }
 
-		void SetAlignmentGtk ()
-		{
-			switch (TextAlignment) {
-				case Alignment.Start:
-					Label.Xalign = 0f;
-					break;
-				case Alignment.End:
-					Label.Xalign = Label.LineWrap ? 0 : 1;
-					break;
-				case Alignment.Center:
-					Label.Xalign = Label.LineWrap ? 0 : 0.5f;
-					break;
-			}
-		}
+    void SetAlignmentGtk ()
+    {
+      switch (TextAlignment) {
+        case Alignment.Start:
+          Label.Xalign = 0f;
+          break;
+        case Alignment.End:
+          Label.Xalign = Label.LineWrap ? 0 : 1;
+          break;
+        case Alignment.Center:
+          Label.Xalign = Label.LineWrap ? 0 : 0.5f;
+          break;
+      }
+    }
 
-		void ToggleSizeCheckEventsForWrap (WrapMode wrapMode)
-		{
-			if (wrapMode == WrapMode.None){
-				if (Label.LineWrap) {
-					Label.SizeAllocated -= HandleLabelDynamicSizeAllocate;
-					Label.SizeRequested -= HandleLabelDynamicSizeRequest;
-				}
-			} else {
-				if (!Label.LineWrap) {
-					Label.SizeAllocated += HandleLabelDynamicSizeAllocate;
-					Label.SizeRequested += HandleLabelDynamicSizeRequest;
-				}
-			}
-		}
-	}
+    void ToggleSizeCheckEventsForWrap (WrapMode wrapMode)
+    {
+      if (wrapMode == WrapMode.None){
+        if (Label.LineWrap) {
+          Label.SizeAllocated -= HandleLabelDynamicSizeAllocate;
+          Label.SizeRequested -= HandleLabelDynamicSizeRequest;
+        }
+      } else {
+        if (!Label.LineWrap) {
+          Label.SizeAllocated += HandleLabelDynamicSizeAllocate;
+          Label.SizeRequested += HandleLabelDynamicSizeRequest;
+        }
+      }
+    }
+  }
 }
 

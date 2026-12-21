@@ -31,89 +31,89 @@ using MonoDevelop.Components.AutoTest;
 
 namespace UserInterfaceTests
 {
-	[TestFixture, Timeout(60000)]
-	[Category ("Git")]
-	[Category ("StashManager")]
-	public class GitStashManagerTests : GitBase
-	{
-		[Test]
-		[Description ("Create a project with git, commit changes. Make changes and stash. Remove stash from Stash Manager")]
-		public void GitRemoveStashTest ()
-		{
-			CreateProjectAndCommitAndStash ();
+  [TestFixture, Timeout(60000)]
+  [Category ("Git")]
+  [Category ("StashManager")]
+  public class GitStashManagerTests : GitBase
+  {
+    [Test]
+    [Description ("Create a project with git, commit changes. Make changes and stash. Remove stash from Stash Manager")]
+    public void GitRemoveStashTest ()
+    {
+      CreateProjectAndCommitAndStash ();
 
-			OpenStashManager ();
-			RemoveStash (0);
-			Assert.IsEmpty (Session.Query (StashEntries));
-			CloseStashManager ();
-		}
+      OpenStashManager ();
+      RemoveStash (0);
+      Assert.IsEmpty (Session.Query (StashEntries));
+      CloseStashManager ();
+    }
 
-		[Test]
-		[Description ("Create a project with git, commit changes. Make changes and stash. Apply and Remove stash from Stash Manager")]
-		public void GitApplyAndRemoveStashTest ()
-		{
-			CreateProjectAndCommitAndStash ();
+    [Test]
+    [Description ("Create a project with git, commit changes. Make changes and stash. Apply and Remove stash from Stash Manager")]
+    public void GitApplyAndRemoveStashTest ()
+    {
+      CreateProjectAndCommitAndStash ();
 
-			OpenStashManager ();
-			ApplyAndRemoveStash (0);
+      OpenStashManager ();
+      ApplyAndRemoveStash (0);
 
-			Session.WaitForElement (IdeQuery.TextArea);
-			TakeScreenShot ("Stash-Applied");
-			OpenStashManager ();
+      Session.WaitForElement (IdeQuery.TextArea);
+      TakeScreenShot ("Stash-Applied");
+      OpenStashManager ();
 
-			TakeScreenShot ("Asserting-if-Not-Stash-Present");
-			Session.WaitForNoElement (StashEntries);
-			CloseStashManager ();
-		}
+      TakeScreenShot ("Asserting-if-Not-Stash-Present");
+      Session.WaitForNoElement (StashEntries);
+      CloseStashManager ();
+    }
 
-		[Test]
-		[Description ("Create a project with git, commit changes. Make changes and stash. Apply stash from Stash Manager")]
-		public void GitApplyStashTest ()
-		{
-			CreateProjectAndCommitAndStash ();
+    [Test]
+    [Description ("Create a project with git, commit changes. Make changes and stash. Apply stash from Stash Manager")]
+    public void GitApplyStashTest ()
+    {
+      CreateProjectAndCommitAndStash ();
 
-			OpenStashManager ();
-			ApplyStash (0);
-			OpenStashManager ();
+      OpenStashManager ();
+      ApplyStash (0);
+      OpenStashManager ();
 
-			TakeScreenShot ("Asserting-if-Stash-Still-Present");
-			Assert.IsNotEmpty (Session.Query (StashEntries));
-			CloseStashManager ();
-		}
+      TakeScreenShot ("Asserting-if-Stash-Still-Present");
+      Assert.IsNotEmpty (Session.Query (StashEntries));
+      CloseStashManager ();
+    }
 
-		[Test]
-		[Description ("Create a project with git, commit changes. Make changes and stash. Convert stash to branch from Stash Manager")]
-		public void GitStashConvertToBranchTest ()
-		{
-			CreateProjectAndCommitAndStash ();
+    [Test]
+    [Description ("Create a project with git, commit changes. Make changes and stash. Convert stash to branch from Stash Manager")]
+    public void GitStashConvertToBranchTest ()
+    {
+      CreateProjectAndCommitAndStash ();
 
-			var branchName = "sample-branch";
-			OpenStashManager ();
-			ComvertToBranch (0, branchName);
-			OpenStashManager ();
-			TakeScreenShot ("Asserting-if-Stash-Still-Present");
-			Assert.IsEmpty (Session.Query (StashEntries));
-			CloseStashManager ();
+      var branchName = "sample-branch";
+      OpenStashManager ();
+      ComvertToBranch (0, branchName);
+      OpenStashManager ();
+      TakeScreenShot ("Asserting-if-Stash-Still-Present");
+      Assert.IsEmpty (Session.Query (StashEntries));
+      CloseStashManager ();
 
-			OpenRepositoryConfiguration ("Branches");
-			IsBranchSwitched (branchName);
-			CloseRepositoryConfiguration ();
-		}
+      OpenRepositoryConfiguration ("Branches");
+      IsBranchSwitched (branchName);
+      CloseRepositoryConfiguration ();
+    }
 
-		void CreateProjectAndCommitAndStash ()
-		{
-			var templateOptions = new TemplateSelectionOptions {
-				CategoryRoot = OtherCategoryRoot,
-				Category = ".NET",
-				TemplateKindRoot = GeneralKindRoot,
-				TemplateKind = "Console Project"
-			};
-			GitCreateAndCommit (templateOptions, "First commit");
-			var changeDescription = MakeSomeChangesAndSaveAll ("Program.cs");
-			TestGitStash (changeDescription);
-			Session.WaitForElement (IdeQuery.TextArea, 20000);
-			TakeScreenShot ("After-Stash");
-		}
-	}
+    void CreateProjectAndCommitAndStash ()
+    {
+      var templateOptions = new TemplateSelectionOptions {
+        CategoryRoot = OtherCategoryRoot,
+        Category = ".NET",
+        TemplateKindRoot = GeneralKindRoot,
+        TemplateKind = "Console Project"
+      };
+      GitCreateAndCommit (templateOptions, "First commit");
+      var changeDescription = MakeSomeChangesAndSaveAll ("Program.cs");
+      TestGitStash (changeDescription);
+      Session.WaitForElement (IdeQuery.TextArea, 20000);
+      TakeScreenShot ("After-Stash");
+    }
+  }
 }
 

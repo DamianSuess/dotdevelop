@@ -2,7 +2,7 @@
 // RazorCSharpCodeFormatter.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -31,24 +31,24 @@ using MonoDevelop.Projects.Policies;
 
 namespace MonoDevelop.AspNet.Razor
 {
-	public class RazorCSharpFormatter : AbstractCodeFormatter
-	{
-		public override bool SupportsOnTheFlyFormatting { get { return true; } }
-		public override bool SupportsCorrectingIndent { get { return true; } }
-		public override bool SupportsPartialDocumentFormatting { get { return true; } }
+  public class RazorCSharpFormatter : AbstractCodeFormatter
+  {
+    public override bool SupportsOnTheFlyFormatting { get { return true; } }
+    public override bool SupportsCorrectingIndent { get { return true; } }
+    public override bool SupportsPartialDocumentFormatting { get { return true; } }
 
-		protected override void CorrectIndentingImplementation (PolicyContainer policyParent, TextEditor editor, int line)
-		{
-		}
+    protected override void CorrectIndentingImplementation (PolicyContainer policyParent, TextEditor editor, int line)
+    {
+    }
 
-		protected override Core.Text.ITextSource FormatImplementation (PolicyContainer policyParent, string mimeType, Core.Text.ITextSource input, int startOffset, int length)
-		{
-			return input.CreateSnapshot (startOffset, length);
+    protected override Core.Text.ITextSource FormatImplementation (PolicyContainer policyParent, string mimeType, Core.Text.ITextSource input, int startOffset, int length)
+    {
+      return input.CreateSnapshot (startOffset, length);
         }
 
-		protected override void OnTheFlyFormatImplementation (TextEditor editor, DocumentContext context, int startOffset, int length)
-		{
-		}
+    protected override void OnTheFlyFormatImplementation (TextEditor editor, DocumentContext context, int startOffset, int length)
+    {
+    }
 
-	}
+  }
 }

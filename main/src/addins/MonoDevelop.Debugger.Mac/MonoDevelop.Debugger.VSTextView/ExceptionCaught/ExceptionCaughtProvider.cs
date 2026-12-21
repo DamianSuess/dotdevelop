@@ -27,23 +27,23 @@ using Microsoft.VisualStudio.Utilities;
 
 namespace MonoDevelop.Debugger.VSTextView.ExceptionCaught
 {
-	[Export (typeof (ICocoaTextViewCreationListener))]
-	[ContentType ("text")]
-	[TextViewRole (PredefinedTextViewRoles.Debuggable)]
-	sealed class ExceptionCaughtProvider : ICocoaTextViewCreationListener
-	{
-		[Import]
-		internal ICocoaViewFactory cocoaViewFactory;
+  [Export (typeof (ICocoaTextViewCreationListener))]
+  [ContentType ("text")]
+  [TextViewRole (PredefinedTextViewRoles.Debuggable)]
+  sealed class ExceptionCaughtProvider : ICocoaTextViewCreationListener
+  {
+    [Import]
+    internal ICocoaViewFactory cocoaViewFactory;
 
-		public void TextViewCreated (ICocoaTextView textView)
-		{
-			var manager = new ExceptionCaughtAdornmentManager (cocoaViewFactory, textView);
-			textView.Closed += (s, e) => manager.Dispose ();
-		}
+    public void TextViewCreated (ICocoaTextView textView)
+    {
+      var manager = new ExceptionCaughtAdornmentManager (cocoaViewFactory, textView);
+      textView.Closed += (s, e) => manager.Dispose ();
+    }
 
-		[Export]
-		[Name ("ExceptionCaught")]
-		[Order (After = PredefinedAdornmentLayers.Caret)]
-		internal AdornmentLayerDefinition visibleWhitespaceLayer;
-	}
+    [Export]
+    [Name ("ExceptionCaught")]
+    [Order (After = PredefinedAdornmentLayers.Caret)]
+    internal AdornmentLayerDefinition visibleWhitespaceLayer;
+  }
 }

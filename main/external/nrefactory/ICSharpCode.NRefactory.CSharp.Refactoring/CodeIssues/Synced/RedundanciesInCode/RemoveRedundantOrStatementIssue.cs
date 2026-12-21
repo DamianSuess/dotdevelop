@@ -31,46 +31,46 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Remove redundant statement",
-		Description = "Remove redundant statement",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Warning,
-		AnalysisDisableKeyword = "RemoveRedundantOrStatement")]
-	public class RemoveRedundantOrStatementIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Remove redundant statement",
+    Description = "Remove redundant statement",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Warning,
+    AnalysisDisableKeyword = "RemoveRedundantOrStatement")]
+  public class RemoveRedundantOrStatementIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RemoveRedundantOrStatementIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RemoveRedundantOrStatementIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			readonly AstNode pattern = new ExpressionStatement (
-				new Choice {
-					new AssignmentExpression(new AnyNode(), AssignmentOperatorType.BitwiseOr, new PrimitiveExpression(false)),
-					new AssignmentExpression(new AnyNode(), AssignmentOperatorType.BitwiseAnd, new PrimitiveExpression(true))
-				}
-			);
+      readonly AstNode pattern = new ExpressionStatement (
+        new Choice {
+          new AssignmentExpression(new AnyNode(), AssignmentOperatorType.BitwiseOr, new PrimitiveExpression(false)),
+          new AssignmentExpression(new AnyNode(), AssignmentOperatorType.BitwiseAnd, new PrimitiveExpression(true))
+        }
+      );
 
-			public override void VisitExpressionStatement(ExpressionStatement expressionStatement)
-			{
-				base.VisitExpressionStatement(expressionStatement);
-				if (pattern.IsMatch(expressionStatement)) {
-					AddIssue(new CodeIssue(
-						expressionStatement,
-						ctx.TranslateString("Statement is redundant"),
-						ctx.TranslateString("Remove redundant statement"),
-						s => s.Remove(expressionStatement)
-					) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
-		}
-	}
+      public override void VisitExpressionStatement(ExpressionStatement expressionStatement)
+      {
+        base.VisitExpressionStatement(expressionStatement);
+        if (pattern.IsMatch(expressionStatement)) {
+          AddIssue(new CodeIssue(
+            expressionStatement,
+            ctx.TranslateString("Statement is redundant"),
+            ctx.TranslateString("Remove redundant statement"),
+            s => s.Remove(expressionStatement)
+          ) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
+    }
+  }
 }
 

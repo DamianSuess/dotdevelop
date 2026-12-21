@@ -29,54 +29,54 @@ using MonoDevelop.Components.AutoTest.Results;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	partial class AppQueryRunner
-	{
-		void ProcessGtkWindows (AppResult rootNode, ref AppResult lastChild)
-		{
-			Gtk.Window [] windows = Gtk.Window.ListToplevels ();
+  partial class AppQueryRunner
+  {
+    void ProcessGtkWindows (AppResult rootNode, ref AppResult lastChild)
+    {
+      Gtk.Window [] windows = Gtk.Window.ListToplevels ();
 
-			foreach (var window in windows) {
-				ProcessGtkWindow (window, rootNode, ref lastChild);
-			}
-		}
+      foreach (var window in windows) {
+        ProcessGtkWindow (window, rootNode, ref lastChild);
+      }
+    }
 
-		void ProcessGtkWindow (Gtk.Window window, AppResult rootNode, ref AppResult lastChild)
-		{
-			AppResult node = AddGtkResult (window);
-			if (node == null)
-				return;
+    void ProcessGtkWindow (Gtk.Window window, AppResult rootNode, ref AppResult lastChild)
+    {
+      AppResult node = AddGtkResult (window);
+      if (node == null)
+        return;
 
-			AddChild (rootNode, node, ref lastChild);
+      AddChild (rootNode, node, ref lastChild);
 
-			// Create the children list and link them onto the node
-			GenerateChildrenForContainer (node, window);
-		}
+      // Create the children list and link them onto the node
+      GenerateChildrenForContainer (node, window);
+    }
 
-		void GenerateChildrenForContainer (AppResult parent, Gtk.Widget widget)
-		{
-			if (!(widget is Gtk.Container container))
-				return;
+    void GenerateChildrenForContainer (AppResult parent, Gtk.Widget widget)
+    {
+      if (!(widget is Gtk.Container container))
+        return;
 
-			AppResult lastChild = null;
+      AppResult lastChild = null;
 
-			foreach (var child in container.Children) {
-				AppResult node = AddGtkResult (child);
-				if (node == null)
-					continue;
+      foreach (var child in container.Children) {
+        AppResult node = AddGtkResult (child);
+        if (node == null)
+          continue;
 
-				AddChild (parent, node, ref lastChild);
-				GenerateChildrenForContainer (node, child);
-			}
-		}
+        AddChild (parent, node, ref lastChild);
+        GenerateChildrenForContainer (node, child);
+      }
+    }
 
-		AppResult AddGtkResult (Gtk.Widget widget)
-		{
-			if (!includeHidden && widget.Visible == false) {
-				return null;
-			}
+    AppResult AddGtkResult (Gtk.Widget widget)
+    {
+      if (!includeHidden && widget.Visible == false) {
+        return null;
+      }
 
-			AppResult node = new GtkWidgetResult (widget) { SourceQuery = sourceQuery };
-			return AddToResultSet (node);
-		}
-	}
+      AppResult node = new GtkWidgetResult (widget) { SourceQuery = sourceQuery };
+      return AddToResultSet (node);
+    }
+  }
 }

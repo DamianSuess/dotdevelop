@@ -39,113 +39,113 @@ using System.Threading.Tasks;
 namespace MonoDevelop.Projects.MSBuild
 {
 
-	class MSBuildXmlReader
-	{
-		public bool ForEvaluation;
+  class MSBuildXmlReader
+  {
+    public bool ForEvaluation;
 
-		object currentWhitespace;
+    object currentWhitespace;
 
-		public MSBuildXmlReader ()
-		{
-		}
+    public MSBuildXmlReader ()
+    {
+    }
 
-		public object ConsumeWhitespace ()
-		{
-			var ws = MSBuildWhitespace.GenerateStrings (currentWhitespace);
-			currentWhitespace = null;
-			return ws;
-		}
+    public object ConsumeWhitespace ()
+    {
+      var ws = MSBuildWhitespace.GenerateStrings (currentWhitespace);
+      currentWhitespace = null;
+      return ws;
+    }
 
-		public object ConsumeWhitespaceUntilNewLine ()
-		{
-			return MSBuildWhitespace.ConsumeUntilNewLine (ref currentWhitespace);
-		}
+    public object ConsumeWhitespaceUntilNewLine ()
+    {
+      return MSBuildWhitespace.ConsumeUntilNewLine (ref currentWhitespace);
+    }
 
-		public void ReadAndStoreWhitespace ()
-		{
-			currentWhitespace = MSBuildWhitespace.Append (currentWhitespace, XmlReader);
-			Read ();
-		}
+    public void ReadAndStoreWhitespace ()
+    {
+      currentWhitespace = MSBuildWhitespace.Append (currentWhitespace, XmlReader);
+      Read ();
+    }
 
-		public bool EOF {
-			get {
-				return XmlReader.EOF;
-			}
-		}
+    public bool EOF {
+      get {
+        return XmlReader.EOF;
+      }
+    }
 
-		public bool IsEmptyElement {
-			get {
-				return XmlReader.IsEmptyElement;
-			}
-		}
+    public bool IsEmptyElement {
+      get {
+        return XmlReader.IsEmptyElement;
+      }
+    }
 
-		public bool IsWhitespace {
-			get {
-				return MSBuildWhitespace.IsWhitespace (XmlReader);
-			}
-		}
+    public bool IsWhitespace {
+      get {
+        return MSBuildWhitespace.IsWhitespace (XmlReader);
+      }
+    }
 
-		public string LocalName {
-			get {
-				return XmlReader.LocalName;
-			}
-		}
+    public string LocalName {
+      get {
+        return XmlReader.LocalName;
+      }
+    }
 
-		public string NamespaceURI {
-			get {
-				return XmlReader.NamespaceURI;
-			}
-		}
+    public string NamespaceURI {
+      get {
+        return XmlReader.NamespaceURI;
+      }
+    }
 
-		public XmlNodeType NodeType {
-			get {
-				return XmlReader.NodeType;
-			}
-		}
+    public XmlNodeType NodeType {
+      get {
+        return XmlReader.NodeType;
+      }
+    }
 
-		public string Prefix {
-			get {
-				return XmlReader.Prefix;
-			}
-		}
+    public string Prefix {
+      get {
+        return XmlReader.Prefix;
+      }
+    }
 
-		public string Value {
-			get {
-				return XmlReader.Value;
-			}
-		}
+    public string Value {
+      get {
+        return XmlReader.Value;
+      }
+    }
 
-		public XmlReader XmlReader { get; internal set; }
+    public XmlReader XmlReader { get; internal set; }
 
-		internal string GetAttribute (string v)
-		{
-			return XmlReader.GetAttribute (v);
-		}
+    internal string GetAttribute (string v)
+    {
+      return XmlReader.GetAttribute (v);
+    }
 
-		internal void MoveToElement ()
-		{
-			XmlReader.MoveToElement ();
-		}
+    internal void MoveToElement ()
+    {
+      XmlReader.MoveToElement ();
+    }
 
-		internal bool MoveToFirstAttribute ()
-		{
-			return XmlReader.MoveToFirstAttribute ();
-		}
+    internal bool MoveToFirstAttribute ()
+    {
+      return XmlReader.MoveToFirstAttribute ();
+    }
 
-		internal bool MoveToNextAttribute ()
-		{
-			return XmlReader.MoveToNextAttribute ();
-		}
+    internal bool MoveToNextAttribute ()
+    {
+      return XmlReader.MoveToNextAttribute ();
+    }
 
-		internal bool Read ()
-		{
-			return XmlReader.Read ();
-		}
+    internal bool Read ()
+    {
+      return XmlReader.Read ();
+    }
 
-		internal void Skip ()
-		{
-			XmlReader.Skip ();
-		}
-	}
-	
+    internal void Skip ()
+    {
+      XmlReader.Skip ();
+    }
+  }
+  
 }

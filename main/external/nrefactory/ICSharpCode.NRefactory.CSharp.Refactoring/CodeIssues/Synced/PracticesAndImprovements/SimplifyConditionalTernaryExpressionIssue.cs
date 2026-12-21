@@ -31,107 +31,107 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Simplify conditional expression",
-	                  Description = "Conditional expression can be simplified",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "SimplifyConditionalTernaryExpression")]
-	public class SimplifyConditionalTernaryExpressionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Simplify conditional expression",
+                    Description = "Conditional expression can be simplified",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "SimplifyConditionalTernaryExpression")]
+  public class SimplifyConditionalTernaryExpressionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<SimplifyConditionalTernaryExpressionIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<SimplifyConditionalTernaryExpressionIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			static bool? GetBool(Expression trueExpression)
-			{
-				var pExpr = trueExpression as PrimitiveExpression;
-				if (pExpr == null || !(pExpr.Value is bool))
-					return null;
-				return (bool)pExpr.Value;
-			}
+      static bool? GetBool(Expression trueExpression)
+      {
+        var pExpr = trueExpression as PrimitiveExpression;
+        if (pExpr == null || !(pExpr.Value is bool))
+          return null;
+        return (bool)pExpr.Value;
+      }
 
-			public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
-			{
-				base.VisitConditionalExpression(conditionalExpression);
+      public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
+      {
+        base.VisitConditionalExpression(conditionalExpression);
 
-				bool? trueBranch = GetBool(CSharpUtil.GetInnerMostExpression(conditionalExpression.TrueExpression));
-				bool? falseBranch = GetBool(CSharpUtil.GetInnerMostExpression(conditionalExpression.FalseExpression));
+        bool? trueBranch = GetBool(CSharpUtil.GetInnerMostExpression(conditionalExpression.TrueExpression));
+        bool? falseBranch = GetBool(CSharpUtil.GetInnerMostExpression(conditionalExpression.FalseExpression));
 
-				if (trueBranch == falseBranch || 
-				    trueBranch == true && falseBranch == false) // Handled by RedundantTernaryExpressionIssue
-					return;
+        if (trueBranch == falseBranch || 
+            trueBranch == true && falseBranch == false) // Handled by RedundantTernaryExpressionIssue
+          return;
 
-				AddIssue(new CodeIssue(
-					conditionalExpression.QuestionMarkToken.StartLocation,
-					conditionalExpression.FalseExpression.EndLocation,
-					ctx.TranslateString("Simplify conditional expression"),
-					ctx.TranslateString("Simplify conditional expression"),
-					script => {
-						if (trueBranch == false && falseBranch == true) {
-							script.Replace(conditionalExpression, CSharpUtil.InvertCondition(conditionalExpression.Condition));
-							return;
-						}
-						if (trueBranch == true) {
-							script.Replace(
-								conditionalExpression,
-								new BinaryOperatorExpression(
-									conditionalExpression.Condition.Clone(), 
-									BinaryOperatorType.ConditionalOr,
-									conditionalExpression.FalseExpression.Clone()
-								)
-							);
-							return;
-						}
+        AddIssue(new CodeIssue(
+          conditionalExpression.QuestionMarkToken.StartLocation,
+          conditionalExpression.FalseExpression.EndLocation,
+          ctx.TranslateString("Simplify conditional expression"),
+          ctx.TranslateString("Simplify conditional expression"),
+          script => {
+            if (trueBranch == false && falseBranch == true) {
+              script.Replace(conditionalExpression, CSharpUtil.InvertCondition(conditionalExpression.Condition));
+              return;
+            }
+            if (trueBranch == true) {
+              script.Replace(
+                conditionalExpression,
+                new BinaryOperatorExpression(
+                  conditionalExpression.Condition.Clone(), 
+                  BinaryOperatorType.ConditionalOr,
+                  conditionalExpression.FalseExpression.Clone()
+                )
+              );
+              return;
+            }
 
-						if (trueBranch == false) {
-							script.Replace(
-								conditionalExpression,
-								new BinaryOperatorExpression(
-									CSharpUtil.InvertCondition(conditionalExpression.Condition), 
-									BinaryOperatorType.ConditionalAnd,
-									conditionalExpression.FalseExpression.Clone()
-								)
-							);
-							return;
-						}
-						
-						if (falseBranch == true) {
-							script.Replace(
-								conditionalExpression,
-								new BinaryOperatorExpression(
-									CSharpUtil.InvertCondition(conditionalExpression.Condition), 
-									BinaryOperatorType.ConditionalOr,
-									conditionalExpression.TrueExpression.Clone()
-								)
-							);
-							return;
-						}
+            if (trueBranch == false) {
+              script.Replace(
+                conditionalExpression,
+                new BinaryOperatorExpression(
+                  CSharpUtil.InvertCondition(conditionalExpression.Condition), 
+                  BinaryOperatorType.ConditionalAnd,
+                  conditionalExpression.FalseExpression.Clone()
+                )
+              );
+              return;
+            }
+            
+            if (falseBranch == true) {
+              script.Replace(
+                conditionalExpression,
+                new BinaryOperatorExpression(
+                  CSharpUtil.InvertCondition(conditionalExpression.Condition), 
+                  BinaryOperatorType.ConditionalOr,
+                  conditionalExpression.TrueExpression.Clone()
+                )
+              );
+              return;
+            }
 
-						if (falseBranch == false) {
-							script.Replace(
-								conditionalExpression,
-								new BinaryOperatorExpression(
-									conditionalExpression.Condition.Clone(), 
-									BinaryOperatorType.ConditionalAnd,
-									conditionalExpression.TrueExpression.Clone()
-								)
-							);
-							return;
-						}
+            if (falseBranch == false) {
+              script.Replace(
+                conditionalExpression,
+                new BinaryOperatorExpression(
+                  conditionalExpression.Condition.Clone(), 
+                  BinaryOperatorType.ConditionalAnd,
+                  conditionalExpression.TrueExpression.Clone()
+                )
+              );
+              return;
+            }
 
-						// Should never happen
-					}
-				));
-			}
+            // Should never happen
+          }
+        ));
+      }
 
-		}
-	}
+    }
+  }
 }
 

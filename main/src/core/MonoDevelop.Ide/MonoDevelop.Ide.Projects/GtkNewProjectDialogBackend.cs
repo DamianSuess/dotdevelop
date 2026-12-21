@@ -41,96 +41,96 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Projects
 {
-	partial class GtkNewProjectDialogBackend : INewProjectDialogBackend
-	{
-		INewProjectDialogController controller;
-		Xwt.Menu popupMenu;
-		bool isLastPressedKeySpace;
+  partial class GtkNewProjectDialogBackend : INewProjectDialogBackend
+  {
+    INewProjectDialogController controller;
+    Xwt.Menu popupMenu;
+    bool isLastPressedKeySpace;
 
-		public GtkNewProjectDialogBackend ()
-		{
-			this.Build ();
+    public GtkNewProjectDialogBackend ()
+    {
+      this.Build ();
 
-			// Set up the list store so the test framework can work out the correct columns
-			SemanticModelAttribute modelAttr = new SemanticModelAttribute ("templateCategoriesListStore__Name", "templateCategoriesListStore__Icon", "templateCategoriesListStore__Category");
-			TypeDescriptor.AddAttributes (templateCategoriesTreeStore, modelAttr);
-			modelAttr = new SemanticModelAttribute ("templateListStore__Name", "templateListStore__Icon", "templateListStore__Template", "templateListStore__Category", "templateListStore__Language");
-			TypeDescriptor.AddAttributes (templatesTreeStore, modelAttr);
+      // Set up the list store so the test framework can work out the correct columns
+      SemanticModelAttribute modelAttr = new SemanticModelAttribute ("templateCategoriesListStore__Name", "templateCategoriesListStore__Icon", "templateCategoriesListStore__Category");
+      TypeDescriptor.AddAttributes (templateCategoriesTreeStore, modelAttr);
+      modelAttr = new SemanticModelAttribute ("templateListStore__Name", "templateListStore__Icon", "templateListStore__Template", "templateListStore__Category", "templateListStore__Language");
+      TypeDescriptor.AddAttributes (templatesTreeStore, modelAttr);
 
-			templateCategoriesTreeView.Selection.Changed += TemplateCategoriesTreeViewSelectionChanged;
-			templateCategoriesTreeView.Selection.SelectFunction = TemplateCategoriesTreeViewSelection;
+      templateCategoriesTreeView.Selection.Changed += TemplateCategoriesTreeViewSelectionChanged;
+      templateCategoriesTreeView.Selection.SelectFunction = TemplateCategoriesTreeViewSelection;
 
-			templatesTreeView.Selection.Changed += TemplatesTreeViewSelectionChanged;
-			templatesTreeView.ButtonPressEvent += TemplatesTreeViewButtonPressed;
-			templatesTreeView.Selection.SelectFunction = TemplatesTreeViewSelection;
-			templatesTreeView.RowActivated += TreeViewRowActivated;
-			templatesTreeView.KeyPressEvent += TemplatesTreeViewKeyPressed;
+      templatesTreeView.Selection.Changed += TemplatesTreeViewSelectionChanged;
+      templatesTreeView.ButtonPressEvent += TemplatesTreeViewButtonPressed;
+      templatesTreeView.Selection.SelectFunction = TemplatesTreeViewSelection;
+      templatesTreeView.RowActivated += TreeViewRowActivated;
+      templatesTreeView.KeyPressEvent += TemplatesTreeViewKeyPressed;
 
-			cancelButton.Clicked += CancelButtonClicked;
-			nextButton.Clicked += NextButtonClicked;
-			previousButton.Clicked += (sender, e) => MoveToPreviousPage ();
+      cancelButton.Clicked += CancelButtonClicked;
+      nextButton.Clicked += NextButtonClicked;
+      previousButton.Clicked += (sender, e) => MoveToPreviousPage ();
 
-			nextButton.CanDefault = true;
-			nextButton.GrabDefault ();
+      nextButton.CanDefault = true;
+      nextButton.GrabDefault ();
 
-			// Setup the treeview to be able to have a context menu
-			var actionHandler = new ActionDelegate (templatesTreeView);
-			actionHandler.PerformShowMenu += PerformShowMenu;
-		}
+      // Setup the treeview to be able to have a context menu
+      var actionHandler = new ActionDelegate (templatesTreeView);
+      actionHandler.PerformShowMenu += PerformShowMenu;
+    }
 
-		async void NextButtonClicked (object sender, EventArgs e) => await MoveToNextPage ();
+    async void NextButtonClicked (object sender, EventArgs e) => await MoveToNextPage ();
 
-		public void ShowDialog ()
-		{
-			MessageService.ShowCustomDialog (this, IdeServices.DesktopService.GetFocusedTopLevelWindow ());
-		}
+    public void ShowDialog ()
+    {
+      MessageService.ShowCustomDialog (this, IdeServices.DesktopService.GetFocusedTopLevelWindow ());
+    }
 
-		public void CloseDialog ()
-		{
-			Destroy ();
-		}
+    public void CloseDialog ()
+    {
+      Destroy ();
+    }
 
-		public bool CanMoveToNextPage {
-			get { return nextButton.Sensitive; }
-			set { nextButton.Sensitive = value; }
-		}
+    public bool CanMoveToNextPage {
+      get { return nextButton.Sensitive; }
+      set { nextButton.Sensitive = value; }
+    }
 
-		public void RegisterController (INewProjectDialogController controller)
-		{
-			this.controller = controller;
-			languageCellRenderer.SelectedLanguage = controller.SelectedLanguage;
-			topBannerLabel.Text = controller.BannerText;
-			LoadTemplates ();
-			SelectTemplateDefinedbyController ();
-			if (CanMoveToNextPage && !controller.ShowTemplateSelection)
-				MoveToNextPage ().Ignore();
-		}
+    public void RegisterController (INewProjectDialogController controller)
+    {
+      this.controller = controller;
+      languageCellRenderer.SelectedLanguage = controller.SelectedLanguage;
+      topBannerLabel.Text = controller.BannerText;
+      LoadTemplates ();
+      SelectTemplateDefinedbyController ();
+      if (CanMoveToNextPage && !controller.ShowTemplateSelection)
+        MoveToNextPage ().Ignore();
+    }
 
-		void SetTemplateCategoryCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
-		{
-			var categoryTextRenderer = (GtkTemplateCategoryCellRenderer)renderer;
-			categoryTextRenderer.Category = (TemplateCategory)model.GetValue (it, TemplateCategoryColumn);
-			categoryTextRenderer.CategoryIcon = model.GetValue (it, TemplateCategoryIconColumn) as Xwt.Drawing.Image;
-			categoryTextRenderer.CategoryName = model.GetValue (it, TemplateCategoryNameColumn) as string;
-		}
+    void SetTemplateCategoryCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
+    {
+      var categoryTextRenderer = (GtkTemplateCategoryCellRenderer)renderer;
+      categoryTextRenderer.Category = (TemplateCategory)model.GetValue (it, TemplateCategoryColumn);
+      categoryTextRenderer.CategoryIcon = model.GetValue (it, TemplateCategoryIconColumn) as Xwt.Drawing.Image;
+      categoryTextRenderer.CategoryName = model.GetValue (it, TemplateCategoryNameColumn) as string;
+    }
 
-		static void SetTemplateTextCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
-		{
-			var template = (SolutionTemplate)model.GetValue (it, TemplateColumn);
-			var templateTextRenderer = (GtkTemplateCellRenderer)renderer;
-			templateTextRenderer.Template = template;
-			templateTextRenderer.TemplateIcon = model.GetValue (it, TemplateIconColumn) as Xwt.Drawing.Image;
-			templateTextRenderer.TemplateCategory = model.GetValue (it, TemplateOwnCategoryNameColumn) as string;
-		}
+    static void SetTemplateTextCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
+    {
+      var template = (SolutionTemplate)model.GetValue (it, TemplateColumn);
+      var templateTextRenderer = (GtkTemplateCellRenderer)renderer;
+      templateTextRenderer.Template = template;
+      templateTextRenderer.TemplateIcon = model.GetValue (it, TemplateIconColumn) as Xwt.Drawing.Image;
+      templateTextRenderer.TemplateCategory = model.GetValue (it, TemplateOwnCategoryNameColumn) as string;
+    }
 
-		static void SetLanguageCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
-		{
-			var template = (SolutionTemplate)model.GetValue (it, TemplateColumn);
-			var language = (string)model.GetValue (it, TemplateA11yLanguageNameColumn);
-			var languageRenderer = (LanguageCellRenderer)renderer;
-			languageRenderer.Template = template;
-			languageRenderer.SelectedLanguage = language ?? template?.Language ?? string.Empty;
-		}
+    static void SetLanguageCellData (TreeViewColumn col, CellRenderer renderer, ITreeModel model, TreeIter it)
+    {
+      var template = (SolutionTemplate)model.GetValue (it, TemplateColumn);
+      var language = (string)model.GetValue (it, TemplateA11yLanguageNameColumn);
+      var languageRenderer = (LanguageCellRenderer)renderer;
+      languageRenderer.Template = template;
+      languageRenderer.SelectedLanguage = language ?? template?.Language ?? string.Empty;
+    }
 
         void HandlePopup(SolutionTemplate template, uint eventTime)
         {
@@ -159,222 +159,222 @@ namespace MonoDevelop.Ide.Projects
         }
 
         [GLib.ConnectBefore]
-		void TemplatesTreeViewButtonPressed (object o, ButtonPressEventArgs args)
-		{
+    void TemplatesTreeViewButtonPressed (object o, ButtonPressEventArgs args)
+    {
 
-			SolutionTemplate template = GetSelectedTemplate ();
-			if ((template == null) || (template.AvailableLanguages.Count <= 1)) {
-				return;
-			}
+      SolutionTemplate template = GetSelectedTemplate ();
+      if ((template == null) || (template.AvailableLanguages.Count <= 1)) {
+        return;
+      }
 
-			// Only display the popup menu on a single press, ignore anything else
-			// Fixes a crash when triple clicking. VSTS #849556
-			if (args.Event.Type == Gdk.EventType.ButtonPress && languageCellRenderer.IsLanguageButtonPressed (args.Event)) {
-				HandlePopup (template, args.Event.Time);
-			}
-		}
+      // Only display the popup menu on a single press, ignore anything else
+      // Fixes a crash when triple clicking. VSTS #849556
+      if (args.Event.Type == Gdk.EventType.ButtonPress && languageCellRenderer.IsLanguageButtonPressed (args.Event)) {
+        HandlePopup (template, args.Event.Time);
+      }
+    }
 
-		[GLib.ConnectBefore]
-		private void TemplatesTreeViewKeyPressed (object o, KeyPressEventArgs args)
-		{
-			isLastPressedKeySpace = args.Event.Key == Gdk.Key.space;
+    [GLib.ConnectBefore]
+    private void TemplatesTreeViewKeyPressed (object o, KeyPressEventArgs args)
+    {
+      isLastPressedKeySpace = args.Event.Key == Gdk.Key.space;
 
-			if (isLastPressedKeySpace) {
-				isLastPressedKeySpace = true;
-				var template = GetSelectedTemplate ();
+      if (isLastPressedKeySpace) {
+        isLastPressedKeySpace = true;
+        var template = GetSelectedTemplate ();
 
-				if (template == null)
-					return;
-				if (template.AvailableLanguages.Count > 1)
-					HandlePopup (template, 0);
-				else
-					System.Media.SystemSounds.Beep.Play ();
-			}
-		}
+        if (template == null)
+          return;
+        if (template.AvailableLanguages.Count > 1)
+          HandlePopup (template, 0);
+        else
+          System.Media.SystemSounds.Beep.Play ();
+      }
+    }
 
-		void ClearPopupMenuItems ()
-		{
-			popupMenu.Items.Clear ();
-		}
+    void ClearPopupMenuItems ()
+    {
+      popupMenu.Items.Clear ();
+    }
 
-		void PerformShowMenu (object sender, EventArgs args)
-		{
-			SolutionTemplate template = GetSelectedTemplate ();
-			if ((template == null) || (template.AvailableLanguages.Count <= 1)) {
-				return;
-			}
+    void PerformShowMenu (object sender, EventArgs args)
+    {
+      SolutionTemplate template = GetSelectedTemplate ();
+      if ((template == null) || (template.AvailableLanguages.Count <= 1)) {
+        return;
+      }
 
-			HandlePopup (template, Gdk.EventHelper.GetTime (null));
-		}
+      HandlePopup (template, Gdk.EventHelper.GetTime (null));
+    }
 
-		void AddLanguageMenuItems (Xwt.Menu menu, SolutionTemplate template)
-		{
-			foreach (string language in template.AvailableLanguages.OrderBy (item => item)) {
-				var menuItem = new Xwt.MenuItem (language);
-				menuItem.Accessible.Label = LanguageCellRenderer.GetAccessibleLanguageName (language);
-				menuItem.Clicked += (o, e) => {
-					languageCellRenderer.SelectedLanguage = language;
-					controller.SelectedLanguage = language;
-					templatesTreeView.QueueDraw ();
-					if (templatesTreeView.Selection.GetSelected (out var selIter))
-						templatesTreeStore.SetValue (selIter, TemplateA11yLanguageNameColumn, languageCellRenderer.SelectedLanguage);
-					ShowSelectedTemplate ();
-				};
-				menu.Items.Add (menuItem);
-			}
-		}
+    void AddLanguageMenuItems (Xwt.Menu menu, SolutionTemplate template)
+    {
+      foreach (string language in template.AvailableLanguages.OrderBy (item => item)) {
+        var menuItem = new Xwt.MenuItem (language);
+        menuItem.Accessible.Label = LanguageCellRenderer.GetAccessibleLanguageName (language);
+        menuItem.Clicked += (o, e) => {
+          languageCellRenderer.SelectedLanguage = language;
+          controller.SelectedLanguage = language;
+          templatesTreeView.QueueDraw ();
+          if (templatesTreeView.Selection.GetSelected (out var selIter))
+            templatesTreeStore.SetValue (selIter, TemplateA11yLanguageNameColumn, languageCellRenderer.SelectedLanguage);
+          ShowSelectedTemplate ();
+        };
+        menu.Items.Add (menuItem);
+      }
+    }
 
-		bool TemplateCategoriesTreeViewSelection (TreeSelection selection, ITreeModel model, TreePath path, bool path_currently_selected)
-		{
-			TreeIter iter;
-			if (model.GetIter (out iter, path)) {
-				var category = model.GetValue (iter, TemplateCategoryColumn) as TemplateCategory;
-				if (category?.IsTopLevel == true) { // don't allow selection for top level categories
-					return false;
-				}
-			}
+    bool TemplateCategoriesTreeViewSelection (TreeSelection selection, ITreeModel model, TreePath path, bool path_currently_selected)
+    {
+      TreeIter iter;
+      if (model.GetIter (out iter, path)) {
+        var category = model.GetValue (iter, TemplateCategoryColumn) as TemplateCategory;
+        if (category?.IsTopLevel == true) { // don't allow selection for top level categories
+          return false;
+        }
+      }
 
-			return true;
-		}
+      return true;
+    }
 
-		bool TemplatesTreeViewSelection (TreeSelection selection, ITreeModel model, TreePath path, bool path_currently_selected)
-		{
-			TreeIter iter;
-			if (model.GetIter (out iter, path)) {
-				var template = model.GetValue (iter, TemplateColumn) as SolutionTemplate;
-				if (template == null) {
-					return false;
-				}
-			}
+    bool TemplatesTreeViewSelection (TreeSelection selection, ITreeModel model, TreePath path, bool path_currently_selected)
+    {
+      TreeIter iter;
+      if (model.GetIter (out iter, path)) {
+        var template = model.GetValue (iter, TemplateColumn) as SolutionTemplate;
+        if (template == null) {
+          return false;
+        }
+      }
 
-			return true;
-		}
+      return true;
+    }
 
-		void TemplateCategoriesTreeViewSelectionChanged (object sender, EventArgs e)
-		{
-			ShowTemplatesForSelectedCategory ();
-		}
+    void TemplateCategoriesTreeViewSelectionChanged (object sender, EventArgs e)
+    {
+      ShowTemplatesForSelectedCategory ();
+    }
 
-		void TemplatesTreeViewSelectionChanged (object sender, EventArgs e)
-		{
-			controller.SelectedTemplate = GetSelectedTemplate ();
-			if (templateTextRenderer.RenderRecentTemplate && controller.SelectedTemplate != null) {
-				// reset selected language if a recent template has been selected
-				templateTextRenderer.SelectedLanguage = controller.SelectedTemplate.Language;
-				languageCellRenderer.SelectedLanguage = controller.SelectedTemplate.Language;
-				controller.SelectedLanguage = controller.SelectedTemplate.Language;
-			}
-			ShowSelectedTemplate ();
-		}
+    void TemplatesTreeViewSelectionChanged (object sender, EventArgs e)
+    {
+      controller.SelectedTemplate = GetSelectedTemplate ();
+      if (templateTextRenderer.RenderRecentTemplate && controller.SelectedTemplate != null) {
+        // reset selected language if a recent template has been selected
+        templateTextRenderer.SelectedLanguage = controller.SelectedTemplate.Language;
+        languageCellRenderer.SelectedLanguage = controller.SelectedTemplate.Language;
+        controller.SelectedLanguage = controller.SelectedTemplate.Language;
+      }
+      ShowSelectedTemplate ();
+    }
 
-		void CancelButtonClicked (object sender, EventArgs e)
-		{
-			Destroy ();
-		}
+    void CancelButtonClicked (object sender, EventArgs e)
+    {
+      Destroy ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			if (popupMenu != null) {
-				popupMenu.Dispose ();
-				popupMenu = null;
-			}
+    protected override void OnDestroyed ()
+    {
+      if (popupMenu != null) {
+        popupMenu.Dispose ();
+        popupMenu = null;
+      }
 
-			if (!controller.IsFirstPage)
-				templatesHBox.Destroy ();
+      if (!controller.IsFirstPage)
+        templatesHBox.Destroy ();
 
-			if (!controller.IsLastPage)
-				projectConfigurationWidget.Destroy ();
+      if (!controller.IsLastPage)
+        projectConfigurationWidget.Destroy ();
 
-			base.OnDestroyed ();
-		}
+      base.OnDestroyed ();
+    }
 
-		void LoadTemplates ()
-		{
-			if (controller.RecentTemplates.Count > 0)
-				AddRecentTemplateCategory ();
-			foreach (TemplateCategory category in controller.TemplateCategories) {
-				AddTopLevelTemplateCategory (category);
-			}
-		}
+    void LoadTemplates ()
+    {
+      if (controller.RecentTemplates.Count > 0)
+        AddRecentTemplateCategory ();
+      foreach (TemplateCategory category in controller.TemplateCategories) {
+        AddTopLevelTemplateCategory (category);
+      }
+    }
 
-		void AddRecentTemplateCategory ()
-		{
-			Xwt.Drawing.Image icon = GetIcon ("md-recent", IconSize.Menu);
-			categoryTextRenderer.CategoryIconWidth = (int)icon.Width;
+    void AddRecentTemplateCategory ()
+    {
+      Xwt.Drawing.Image icon = GetIcon ("md-recent", IconSize.Menu);
+      categoryTextRenderer.CategoryIconWidth = (int)icon.Width;
 
-			templateCategoriesTreeStore.AppendValues (
-				Core.GettextCatalog.GetString ("Recently used"),
-				icon,
-				null);
-		}
+      templateCategoriesTreeStore.AppendValues (
+        Core.GettextCatalog.GetString ("Recently used"),
+        icon,
+        null);
+    }
 
-		void AddTopLevelTemplateCategory (TemplateCategory category)
-		{
-			Xwt.Drawing.Image icon = GetIcon (category.IconId ?? "md-platform-other", IconSize.Menu);
-			categoryTextRenderer.CategoryIconWidth = (int)icon.Width;
+    void AddTopLevelTemplateCategory (TemplateCategory category)
+    {
+      Xwt.Drawing.Image icon = GetIcon (category.IconId ?? "md-platform-other", IconSize.Menu);
+      categoryTextRenderer.CategoryIconWidth = (int)icon.Width;
 
-			var iter = templateCategoriesTreeStore.AppendValues (
-				MarkupTopLevelCategoryName (category.Name),
-				icon,
-				category);
+      var iter = templateCategoriesTreeStore.AppendValues (
+        MarkupTopLevelCategoryName (category.Name),
+        icon,
+        category);
 
-			foreach (TemplateCategory subCategory in category.Categories) {
-				AddSubTemplateCategory (iter, subCategory);
-			}
-			templateCategoriesTreeView.ExpandAll ();
-		}
+      foreach (TemplateCategory subCategory in category.Categories) {
+        AddSubTemplateCategory (iter, subCategory);
+      }
+      templateCategoriesTreeView.ExpandAll ();
+    }
 
-		void AddSubTemplateCategory (TreeIter iter, TemplateCategory category)
-		{
-			templateCategoriesTreeStore.AppendValues (
-				iter,
-				GLib.Markup.EscapeText (category.Name),
-				null,
-				category);
-		}
+    void AddSubTemplateCategory (TreeIter iter, TemplateCategory category)
+    {
+      templateCategoriesTreeStore.AppendValues (
+        iter,
+        GLib.Markup.EscapeText (category.Name),
+        null,
+        category);
+    }
 
-		static string MarkupTopLevelCategoryName (string name)
-		{
-			return "<span font_weight='bold'>" + GLib.Markup.EscapeText (name) + "</span>";
-		}
+    static string MarkupTopLevelCategoryName (string name)
+    {
+      return "<span font_weight='bold'>" + GLib.Markup.EscapeText (name) + "</span>";
+    }
 
-		static string MarkupTemplateName (string name)
-		{
-			return "<span font_weight='bold' size='larger'>" + GLib.Markup.EscapeText (name) + "</span>";
-		}
+    static string MarkupTemplateName (string name)
+    {
+      return "<span font_weight='bold' size='larger'>" + GLib.Markup.EscapeText (name) + "</span>";
+    }
 
-		void ShowTemplatesForSelectedCategory ()
-		{
-			ClearSelectedCategoryInformation ();
+    void ShowTemplatesForSelectedCategory ()
+    {
+      ClearSelectedCategoryInformation ();
 
-			TemplateCategory category = GetSelectedTemplateCategory ();
-			if ((category != null) && (category.IconId == null)) {
-				ShowTemplatesForCategory (category);
-				SelectFirstTemplate ();
-			} else if (category == null) {
-				ShowRecentTemplates ();
-				SelectFirstTemplate ();
-			}
-		}
+      TemplateCategory category = GetSelectedTemplateCategory ();
+      if ((category != null) && (category.IconId == null)) {
+        ShowTemplatesForCategory (category);
+        SelectFirstTemplate ();
+      } else if (category == null) {
+        ShowRecentTemplates ();
+        SelectFirstTemplate ();
+      }
+    }
 
-		void ClearSelectedCategoryInformation ()
-		{
-			templatesTreeStore.Clear ();
-		}
+    void ClearSelectedCategoryInformation ()
+    {
+      templatesTreeStore.Clear ();
+    }
 
-		TemplateCategory GetSelectedTemplateCategory ()
-		{
-			TreeIter item;
-			if (templateCategoriesTreeView.Selection.GetSelected (out item)) {
-				return templateCategoriesTreeStore.GetValue (item, TemplateCategoryColumn) as TemplateCategory;
-			}
-			return null;
-		}
+    TemplateCategory GetSelectedTemplateCategory ()
+    {
+      TreeIter item;
+      if (templateCategoriesTreeView.Selection.GetSelected (out item)) {
+        return templateCategoriesTreeStore.GetValue (item, TemplateCategoryColumn) as TemplateCategory;
+      }
+      return null;
+    }
 
-		void ShowTemplatesForCategory (TemplateCategory category)
-		{
-			templateTextRenderer.RenderRecentTemplate = false;
-			languageCellRenderer.RenderRecentTemplate = false;
+    void ShowTemplatesForCategory (TemplateCategory category)
+    {
+      templateTextRenderer.RenderRecentTemplate = false;
+      languageCellRenderer.RenderRecentTemplate = false;
             foreach (TemplateCategory subCategory in category.Categories)
             {
                 var iter = templatesTreeStore.AppendValues(
@@ -400,117 +400,117 @@ namespace MonoDevelop.Ide.Projects
                 }
             }
             templatesTreeView.ExpandAll ();
-		}
+    }
 
-		string GetLanguageForTemplate (SolutionTemplate template)
-		{
-			string language = controller.SelectedLanguage;
-			if (template.AvailableLanguages.Contains (language)) {
-				return language;
-			}
+    string GetLanguageForTemplate (SolutionTemplate template)
+    {
+      string language = controller.SelectedLanguage;
+      if (template.AvailableLanguages.Contains (language)) {
+        return language;
+      }
 
-			return template.AvailableLanguages.OrderBy (item => item).FirstOrDefault ();
-		}
+      return template.AvailableLanguages.OrderBy (item => item).FirstOrDefault ();
+    }
 
-		void ShowRecentTemplates ()
-		{
-			templateTextRenderer.RenderRecentTemplate = true;
-			languageCellRenderer.RenderRecentTemplate = true;
-			var subCategoryName = Core.GettextCatalog.GetString ("Recently used templates");
-			var iter = templatesTreeStore.AppendValues (
-				subCategoryName,
-				null,
-				null,
-				subCategoryName,
-				null);
-			foreach (SolutionTemplate template in controller.RecentTemplates) {
-				if (template.HasProjects || controller.IsNewSolution) {
-					templatesTreeStore.AppendValues (
-						iter,
-						template.Name,
-						GetIcon (template.IconId, IconSize.Dnd),
-						template,
-						controller.GetCategoryPathText (template),
-						template.Language);
-				}
-			}
-			templatesTreeView.ExpandAll ();
-		}
+    void ShowRecentTemplates ()
+    {
+      templateTextRenderer.RenderRecentTemplate = true;
+      languageCellRenderer.RenderRecentTemplate = true;
+      var subCategoryName = Core.GettextCatalog.GetString ("Recently used templates");
+      var iter = templatesTreeStore.AppendValues (
+        subCategoryName,
+        null,
+        null,
+        subCategoryName,
+        null);
+      foreach (SolutionTemplate template in controller.RecentTemplates) {
+        if (template.HasProjects || controller.IsNewSolution) {
+          templatesTreeStore.AppendValues (
+            iter,
+            template.Name,
+            GetIcon (template.IconId, IconSize.Dnd),
+            template,
+            controller.GetCategoryPathText (template),
+            template.Language);
+        }
+      }
+      templatesTreeView.ExpandAll ();
+    }
 
-		static Xwt.Drawing.Image GetIcon (string id, IconSize size)
-		{
-			return ImageService.GetIcon (id, size);
-		}
+    static Xwt.Drawing.Image GetIcon (string id, IconSize size)
+    {
+      return ImageService.GetIcon (id, size);
+    }
 
-		void ShowSelectedTemplate ()
-		{
-			ClearSelectedTemplateInformation ();
+    void ShowSelectedTemplate ()
+    {
+      ClearSelectedTemplateInformation ();
 
-			SolutionTemplate template = controller.GetSelectedTemplateForSelectedLanguage ();
-			if (template != null) {
-				ShowTemplate (template);
-			}
+      SolutionTemplate template = controller.GetSelectedTemplateForSelectedLanguage ();
+      if (template != null) {
+        ShowTemplate (template);
+      }
 
-			CanMoveToNextPage = controller.CanMoveToNextPage;
-		}
+      CanMoveToNextPage = controller.CanMoveToNextPage;
+    }
 
-		void ClearSelectedTemplateInformation ()
-		{
-			templateVBox.Visible = false;
-		}
+    void ClearSelectedTemplateInformation ()
+    {
+      templateVBox.Visible = false;
+    }
 
-		SolutionTemplate GetSelectedTemplate ()
-		{
-			TreeIter item;
-			if (templatesTreeView.Selection.GetSelected (out item)) {
-				return templatesTreeStore.GetValue (item, TemplateColumn) as SolutionTemplate;
-			}
-			return null;
-		}
+    SolutionTemplate GetSelectedTemplate ()
+    {
+      TreeIter item;
+      if (templatesTreeView.Selection.GetSelected (out item)) {
+        return templatesTreeStore.GetValue (item, TemplateColumn) as SolutionTemplate;
+      }
+      return null;
+    }
 
-		void ShowTemplate (SolutionTemplate template)
-		{
-			string language = GetLanguageForTemplate (controller.SelectedTemplate);
+    void ShowTemplate (SolutionTemplate template)
+    {
+      string language = GetLanguageForTemplate (controller.SelectedTemplate);
 
-			TreeIter item;
-			if (templatesTreeView.Selection.GetSelected (out item)) {
-				templatesTreeStore.SetValue (item, TemplateA11yLanguageNameColumn, language);
-			}
+      TreeIter item;
+      if (templatesTreeView.Selection.GetSelected (out item)) {
+        templatesTreeStore.SetValue (item, TemplateA11yLanguageNameColumn, language);
+      }
 
-			templateNameLabel.Markup = MarkupTemplateName (template.Name);
-			templateDescriptionLabel.Text = template.Description;
-			templateImage.Image = controller.GetImage (template);
-			templateVBox.Visible = true;
-			templateVBox.ShowAll ();
-		}
+      templateNameLabel.Markup = MarkupTemplateName (template.Name);
+      templateDescriptionLabel.Text = template.Description;
+      templateImage.Image = controller.GetImage (template);
+      templateVBox.Visible = true;
+      templateVBox.ShowAll ();
+    }
 
-		void SelectTemplateDefinedbyController ()
-		{
-			SolutionTemplate selectedTemplate = controller.SelectedTemplate;
+    void SelectTemplateDefinedbyController ()
+    {
+      SolutionTemplate selectedTemplate = controller.SelectedTemplate;
 
-			if (selectedTemplate != null && controller.RecentTemplates.Count > 0) {
-				if (controller.RecentTemplates.Contains (selectedTemplate)) {
-					SelectRecentTemplatesCategory ();
-					SelectTemplate (selectedTemplate);
-					return;
-				}
-			}
+      if (selectedTemplate != null && controller.RecentTemplates.Count > 0) {
+        if (controller.RecentTemplates.Contains (selectedTemplate)) {
+          SelectRecentTemplatesCategory ();
+          SelectTemplate (selectedTemplate);
+          return;
+        }
+      }
 
-			if (controller.SelectedSecondLevelCategory == null) {
-				SelectFirstSubTemplateCategory ();
-				return;
-			}
+      if (controller.SelectedSecondLevelCategory == null) {
+        SelectFirstSubTemplateCategory ();
+        return;
+      }
 
-			SelectTemplateCategory (controller.SelectedSecondLevelCategory);
+      SelectTemplateCategory (controller.SelectedSecondLevelCategory);
 
-			if (selectedTemplate != null) {
-				SelectTemplate (selectedTemplate);
-			}
-		}
+      if (selectedTemplate != null) {
+        SelectTemplate (selectedTemplate);
+      }
+    }
 
-		void SelectRecentTemplatesCategory ()
-		{
-			TreeIter iter = TreeIter.Zero;
+    void SelectRecentTemplatesCategory ()
+    {
+      TreeIter iter = TreeIter.Zero;
             // recent templates entry is always the first one and has no category assigned to it
             if (templateCategoriesTreeStore.GetIterFirst(out iter) && templateCategoriesTreeStore.GetValue(iter, TemplateCategoryColumn) == null)
             {
@@ -520,177 +520,177 @@ namespace MonoDevelop.Ide.Projects
             }
         }
 
-		void SelectFirstSubTemplateCategory ()
-		{
-			var iters = WalkTree (templateCategoriesTreeStore, TreeIter.Zero);
+    void SelectFirstSubTemplateCategory ()
+    {
+      var iters = WalkTree (templateCategoriesTreeStore, TreeIter.Zero);
 
-			foreach (var iter in iters) {
-				var currentCategory = templateCategoriesTreeStore.GetValue (iter, TemplateCategoryColumn) as TemplateCategory;
-				if (currentCategory?.IsTopLevel == false) {
-					templateCategoriesTreeView.Selection.SelectIter (iter);
-					TreePath path = templateCategoriesTreeStore.GetPath (iter);
-					templateCategoriesTreeView.ScrollToCell (path, null, true, 1, 0);
-					break;
-				}
-			}
-		}
+      foreach (var iter in iters) {
+        var currentCategory = templateCategoriesTreeStore.GetValue (iter, TemplateCategoryColumn) as TemplateCategory;
+        if (currentCategory?.IsTopLevel == false) {
+          templateCategoriesTreeView.Selection.SelectIter (iter);
+          TreePath path = templateCategoriesTreeStore.GetPath (iter);
+          templateCategoriesTreeView.ScrollToCell (path, null, true, 1, 0);
+          break;
+        }
+      }
+    }
 
-		void SelectTemplateCategory (TemplateCategory category)
-		{
-			var iters = WalkTree (templateCategoriesTreeStore, TreeIter.Zero);
+    void SelectTemplateCategory (TemplateCategory category)
+    {
+      var iters = WalkTree (templateCategoriesTreeStore, TreeIter.Zero);
 
-			foreach (var iter in iters) {
-				var currentCategory = templateCategoriesTreeStore.GetValue (iter, TemplateCategoryColumn) as TemplateCategory;
-				if (currentCategory == category) {
-					templateCategoriesTreeView.Selection.SelectIter (iter);
-					TreePath path = templateCategoriesTreeStore.GetPath (iter);
-					templateCategoriesTreeView.ScrollToCell (path, null, true, 1, 0);
-					break;
-				}
-			}
-		}
+      foreach (var iter in iters) {
+        var currentCategory = templateCategoriesTreeStore.GetValue (iter, TemplateCategoryColumn) as TemplateCategory;
+        if (currentCategory == category) {
+          templateCategoriesTreeView.Selection.SelectIter (iter);
+          TreePath path = templateCategoriesTreeStore.GetPath (iter);
+          templateCategoriesTreeView.ScrollToCell (path, null, true, 1, 0);
+          break;
+        }
+      }
+    }
 
-		IEnumerable<TreeIter> WalkTree (TreeStore model, TreeIter iter)
-		{
-			if (iter.Equals(TreeIter.Zero)) {
-				if (!model.GetIterFirst (out TreeIter first)) {
-					yield break;
-				}
-				iter = first;
-			}
+    IEnumerable<TreeIter> WalkTree (TreeStore model, TreeIter iter)
+    {
+      if (iter.Equals(TreeIter.Zero)) {
+        if (!model.GetIterFirst (out TreeIter first)) {
+          yield break;
+        }
+        iter = first;
+      }
 
-			do {
-				yield return iter;
-				if (model.IterHasChild (iter)) {
-					if (model.IterChildren (out TreeIter childIter, iter))
-						foreach (var node in WalkTree (model, childIter))
-							yield return node;
-				}
+      do {
+        yield return iter;
+        if (model.IterHasChild (iter)) {
+          if (model.IterChildren (out TreeIter childIter, iter))
+            foreach (var node in WalkTree (model, childIter))
+              yield return node;
+        }
 
-			} while (model.IterNext (ref iter));
-		}
+      } while (model.IterNext (ref iter));
+    }
 
-		void SelectTemplate (SolutionTemplate template)
-		{
-			var iters = WalkTree (templatesTreeStore, TreeIter.Zero);
+    void SelectTemplate (SolutionTemplate template)
+    {
+      var iters = WalkTree (templatesTreeStore, TreeIter.Zero);
 
-			foreach (var iter in iters) {
-				var currentTemplate = templatesTreeStore.GetValue (iter, TemplateColumn) as SolutionTemplate;
-				if (currentTemplate == template) {
-					templatesTreeView.Selection.SelectIter (iter);
-					TreePath path = templatesTreeStore.GetPath (iter);
-					templatesTreeView.ScrollToCell (path, null, true, 1, 0);
-					break;
-				}
-			}
-		}
+      foreach (var iter in iters) {
+        var currentTemplate = templatesTreeStore.GetValue (iter, TemplateColumn) as SolutionTemplate;
+        if (currentTemplate == template) {
+          templatesTreeView.Selection.SelectIter (iter);
+          TreePath path = templatesTreeStore.GetPath (iter);
+          templatesTreeView.ScrollToCell (path, null, true, 1, 0);
+          break;
+        }
+      }
+    }
 
-		void SelectFirstTemplate ()
-		{
-			// first child of first iter
-			if (templatesTreeStore.GetIterFromString (out TreeIter iter, "0:0")) {
-				templatesTreeView.Selection.SelectIter (iter);
-			}
-		}
+    void SelectFirstTemplate ()
+    {
+      // first child of first iter
+      if (templatesTreeStore.GetIterFromString (out TreeIter iter, "0:0")) {
+        templatesTreeView.Selection.SelectIter (iter);
+      }
+    }
 
-		public async Task MoveToNextPage ()
-		{
-			if (controller.IsLastPage) {
-				try {
-					CanMoveToNextPage = false;
-					// disable all controls on this dialog to prevent users actions
-					//VBox.Sensitive = false;
-					await controller.Create ();
-				} catch {
-					// if something goes wrong, we need to enable dialog contols
-					//VBox.Sensitive = true;
-					throw;
-				} finally {
-					CanMoveToNextPage = true;
-				}
-				return;
-			}
+    public async Task MoveToNextPage ()
+    {
+      if (controller.IsLastPage) {
+        try {
+          CanMoveToNextPage = false;
+          // disable all controls on this dialog to prevent users actions
+          //VBox.Sensitive = false;
+          await controller.Create ();
+        } catch {
+          // if something goes wrong, we need to enable dialog contols
+          //VBox.Sensitive = true;
+          throw;
+        } finally {
+          CanMoveToNextPage = true;
+        }
+        return;
+      }
 
-			controller.MoveToNextPage ();
+      controller.MoveToNextPage ();
 
-			SolutionTemplate template = controller.GetSelectedTemplateForSelectedLanguage ();
-			if (template == null)
-				return;
+      SolutionTemplate template = controller.GetSelectedTemplateForSelectedLanguage ();
+      if (template == null)
+        return;
 
-			Widget widget = GetWidgetToDisplay ();
+      Widget widget = GetWidgetToDisplay ();
 
-			centreVBox.Remove (centreVBox.Children [0]);
-			widget.ShowAll ();
-			centreVBox.PackStart (widget, true, true, 0);
-			FocusWidget (widget);
+      centreVBox.Remove (centreVBox.Children [0]);
+      widget.ShowAll ();
+      centreVBox.PackStart (widget, true, true, 0);
+      FocusWidget (widget);
 
-			topBannerLabel.Text = controller.BannerText;
+      topBannerLabel.Text = controller.BannerText;
 
-			previousButton.Sensitive = controller.CanMoveToPreviousPage;
-			nextButton.Label = controller.NextButtonText;
-			CanMoveToNextPage = controller.CanMoveToNextPage;
-		}
+      previousButton.Sensitive = controller.CanMoveToPreviousPage;
+      nextButton.Label = controller.NextButtonText;
+      CanMoveToNextPage = controller.CanMoveToNextPage;
+    }
 
-		void MoveToPreviousPage ()
-		{
-			controller.MoveToPreviousPage ();
+    void MoveToPreviousPage ()
+    {
+      controller.MoveToPreviousPage ();
 
-			Widget widget = GetWidgetToDisplay ();
-			widget.Show ();
+      Widget widget = GetWidgetToDisplay ();
+      widget.Show ();
 
-			centreVBox.Remove (centreVBox.Children [0]);
-			centreVBox.PackStart (widget, true, true, 0);
-			FocusWidget (widget);
+      centreVBox.Remove (centreVBox.Children [0]);
+      centreVBox.PackStart (widget, true, true, 0);
+      FocusWidget (widget);
 
-			topBannerLabel.Text = controller.BannerText;
+      topBannerLabel.Text = controller.BannerText;
 
-			previousButton.Sensitive = controller.CanMoveToPreviousPage;
-			nextButton.Label = controller.NextButtonText;
-			CanMoveToNextPage = controller.CanMoveToNextPage;
-		}
+      previousButton.Sensitive = controller.CanMoveToPreviousPage;
+      nextButton.Label = controller.NextButtonText;
+      CanMoveToNextPage = controller.CanMoveToNextPage;
+    }
 
-		Widget GetWidgetToDisplay ()
-		{
-			if (controller.IsFirstPage) {
-				return templatesHBox;
-			} else if (controller.IsLastPage) {
-				controller.FinalConfiguration.UpdateFromParameters ();
-				projectConfigurationWidget.Load (controller.FinalConfiguration, controller.GetFinalPageControls ());
-				return projectConfigurationWidget;
-			} else {
-				return controller.CurrentWizardPage;
-			}
-		}
+    Widget GetWidgetToDisplay ()
+    {
+      if (controller.IsFirstPage) {
+        return templatesHBox;
+      } else if (controller.IsLastPage) {
+        controller.FinalConfiguration.UpdateFromParameters ();
+        projectConfigurationWidget.Load (controller.FinalConfiguration, controller.GetFinalPageControls ());
+        return projectConfigurationWidget;
+      } else {
+        return controller.CurrentWizardPage;
+      }
+    }
 
-		void FocusWidget (Widget widget)
-		{
-			var widgetToFocus = widget;
-			var commandRouter = widget as CommandRouterContainer;
-			if ((commandRouter != null) && commandRouter.Children.Any ()) {
-				widgetToFocus = commandRouter.Children [0];
-			}
+    void FocusWidget (Widget widget)
+    {
+      var widgetToFocus = widget;
+      var commandRouter = widget as CommandRouterContainer;
+      if ((commandRouter != null) && commandRouter.Children.Any ()) {
+        widgetToFocus = commandRouter.Children [0];
+      }
 
-			widgetToFocus.GrabFocus ();
-		}
+      widgetToFocus.GrabFocus ();
+    }
 
-		void TreeViewRowActivated (object o, RowActivatedArgs args)
-		{
-			if (CanMoveToNextPage && !isLastPressedKeySpace &&
-			    IsSolutionTemplateOnActivatedRow ((Gtk.TreeView)o, args))
-				MoveToNextPage ().Ignore();
-			isLastPressedKeySpace = false;
-		}
+    void TreeViewRowActivated (object o, RowActivatedArgs args)
+    {
+      if (CanMoveToNextPage && !isLastPressedKeySpace &&
+          IsSolutionTemplateOnActivatedRow ((Gtk.TreeView)o, args))
+        MoveToNextPage ().Ignore();
+      isLastPressedKeySpace = false;
+    }
 
-		bool IsSolutionTemplateOnActivatedRow (TreeView treeView, RowActivatedArgs args)
-		{
-			ITreeModel model = treeView.Model;
-			TreeIter iter;
-			if (model.GetIter (out iter, args.Path)) {
-				var template = model.GetValue (iter, TemplateColumn) as SolutionTemplate;
-				return template != null;
-			}
-			return false;
-		}
-	}
+    bool IsSolutionTemplateOnActivatedRow (TreeView treeView, RowActivatedArgs args)
+    {
+      ITreeModel model = treeView.Model;
+      TreeIter iter;
+      if (model.GetIter (out iter, args.Path)) {
+        var template = model.GetValue (iter, TemplateColumn) as SolutionTemplate;
+        return template != null;
+      }
+      return false;
+    }
+  }
 }
 

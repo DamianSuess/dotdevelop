@@ -5,7 +5,7 @@
     <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
   </PropertyGroup>
   <ImportGroup>
-	  <Import Project="test*.targets" />
-	  <Import Project="foo.targets" />
+    <Import Project="test*.targets" />
+    <Import Project="foo.targets" />
   </ImportGroup>
 </Project>

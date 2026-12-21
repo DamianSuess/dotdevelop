@@ -31,45 +31,45 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.DesignerSupport
 {
-	
-	public class ErrorInFileException : Exception
-	{
-		int line = 0;
-		int column = 0;
-		string fileName = null;
-		
-		public ErrorInFileException (DocumentLocation region, string fileName)
-		{
-			this.line = region.Line;
-			this.column = region.Column;
-			this.fileName = fileName;
-		}
-		
-		public ErrorInFileException (string fileName, int line, int column)
-		{
-			this.line = line;
-			this.column = column;
-			this.fileName = fileName;
-		}
-		
-		public int Line {
-			get { return line; }
-			set { line = value; }
-		}
+  
+  public class ErrorInFileException : Exception
+  {
+    int line = 0;
+    int column = 0;
+    string fileName = null;
+    
+    public ErrorInFileException (DocumentLocation region, string fileName)
+    {
+      this.line = region.Line;
+      this.column = region.Column;
+      this.fileName = fileName;
+    }
+    
+    public ErrorInFileException (string fileName, int line, int column)
+    {
+      this.line = line;
+      this.column = column;
+      this.fileName = fileName;
+    }
+    
+    public int Line {
+      get { return line; }
+      set { line = value; }
+    }
 
-		public int Column {
-			get { return column; }
-			set { column = value; }
-		}
+    public int Column {
+      get { return column; }
+      set { column = value; }
+    }
 
-		public string FileName {
-			get { return fileName; }
-			set { fileName = value; }
-		}
-		
-		public override string ToString ()
-		{
-			return MonoDevelop.Core.GettextCatalog.GetString ("Error in file '{0}' at line {1}, column {2}.", fileName, line, column);
-		}
-	}
+    public string FileName {
+      get { return fileName; }
+      set { fileName = value; }
+    }
+    
+    public override string ToString ()
+    {
+      return MonoDevelop.Core.GettextCatalog.GetString ("Error in file '{0}' at line {1}, column {2}.", fileName, line, column);
+    }
+  }
 }

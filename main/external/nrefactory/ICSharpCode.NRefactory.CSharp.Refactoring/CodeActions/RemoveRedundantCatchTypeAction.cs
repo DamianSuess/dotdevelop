@@ -32,49 +32,49 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
-{	
-	[ContextAction("Remove redundant type",
-	               Description = "Removes a redundant exception type specifier from catch clauses.")]
-	public class RemoveRedundantCatchTypeAction : CodeActionProvider
-	{
-		#region ICodeActionProvider implementation
-		public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var catchClause = context.GetNode<CatchClause>();
-			if (catchClause == null)
-				yield break;
-			if (catchClause.Type.IsNull)
-				yield break;
-			var exceptionType = context.ResolveType(catchClause.Type);
-			if (exceptionType != context.Compilation.FindType(typeof(Exception)))
-				yield break;
-			var syntaxTree = context.RootNode as SyntaxTree;
-			if (syntaxTree == null)
-				yield break;
-			var exceptionIdentifierRR = context.Resolve(catchClause.VariableNameToken) as LocalResolveResult;
-			if (exceptionIdentifierRR != null &&
-				IsReferenced(exceptionIdentifierRR.Variable, catchClause.Body, syntaxTree, context))
-				yield break;
-			yield return new CodeAction(context.TranslateString("Remove type specifier"), script => {
-				script.Replace(catchClause, new CatchClause() {
-					Body = catchClause.Body.Clone() as BlockStatement
-				});
-			}, catchClause.Type);
-		}
+{  
+  [ContextAction("Remove redundant type",
+                 Description = "Removes a redundant exception type specifier from catch clauses.")]
+  public class RemoveRedundantCatchTypeAction : CodeActionProvider
+  {
+    #region ICodeActionProvider implementation
+    public override System.Collections.Generic.IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var catchClause = context.GetNode<CatchClause>();
+      if (catchClause == null)
+        yield break;
+      if (catchClause.Type.IsNull)
+        yield break;
+      var exceptionType = context.ResolveType(catchClause.Type);
+      if (exceptionType != context.Compilation.FindType(typeof(Exception)))
+        yield break;
+      var syntaxTree = context.RootNode as SyntaxTree;
+      if (syntaxTree == null)
+        yield break;
+      var exceptionIdentifierRR = context.Resolve(catchClause.VariableNameToken) as LocalResolveResult;
+      if (exceptionIdentifierRR != null &&
+        IsReferenced(exceptionIdentifierRR.Variable, catchClause.Body, syntaxTree, context))
+        yield break;
+      yield return new CodeAction(context.TranslateString("Remove type specifier"), script => {
+        script.Replace(catchClause, new CatchClause() {
+          Body = catchClause.Body.Clone() as BlockStatement
+        });
+      }, catchClause.Type);
+    }
 
-		bool IsReferenced(IVariable variable, AstNode node, SyntaxTree syntaxTree, RefactoringContext context)
-		{
-			int referencesFound = 0;
-			var findRef = new FindReferences();
-			findRef.FindLocalReferences(variable, context.UnresolvedFile, syntaxTree, context.Compilation, (n, entity) => {
-				referencesFound++;
-			}, CancellationToken.None);
+    bool IsReferenced(IVariable variable, AstNode node, SyntaxTree syntaxTree, RefactoringContext context)
+    {
+      int referencesFound = 0;
+      var findRef = new FindReferences();
+      findRef.FindLocalReferences(variable, context.UnresolvedFile, syntaxTree, context.Compilation, (n, entity) => {
+        referencesFound++;
+      }, CancellationToken.None);
 
-			// One reference is the declaration, and that does not count
-			return referencesFound > 1;
-		}
+      // One reference is the declaration, and that does not count
+      return referencesFound > 1;
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

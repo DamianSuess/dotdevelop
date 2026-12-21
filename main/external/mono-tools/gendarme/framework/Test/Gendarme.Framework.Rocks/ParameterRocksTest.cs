@@ -2,7 +2,7 @@
 // Unit tests for ParameterRocksTest
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -34,34 +34,34 @@ using NUnit.Framework;
 
 namespace Test.Framework.Rocks {
 
-	[TestFixture]
-	public class ParameterRocksTest {
+  [TestFixture]
+  public class ParameterRocksTest {
 
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			type = assembly.MainModule.GetType ("Test.Framework.Rocks.ParameterRocksTest");
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      type = assembly.MainModule.GetType ("Test.Framework.Rocks.ParameterRocksTest");
+    }
 
-		public void UseParams (int a, params int [] args)
-		{
-		}
+    public void UseParams (int a, params int [] args)
+    {
+    }
 
-		[Test]
-		public void IsParams ()
-		{
-			ParameterDefinition pd = null;
-			Assert.IsFalse (pd.IsParams (), "null");
+    [Test]
+    public void IsParams ()
+    {
+      ParameterDefinition pd = null;
+      Assert.IsFalse (pd.IsParams (), "null");
 
-			MethodDefinition md = type.GetMethod ("UseParams");
-			Assert.IsFalse (md.Parameters [0].IsParams (), "0");
-			Assert.IsTrue (md.Parameters [1].IsParams (), "1");
-		}
-	}
+      MethodDefinition md = type.GetMethod ("UseParams");
+      Assert.IsFalse (md.Parameters [0].IsParams (), "0");
+      Assert.IsTrue (md.Parameters [1].IsParams (), "1");
+    }
+  }
 }
 

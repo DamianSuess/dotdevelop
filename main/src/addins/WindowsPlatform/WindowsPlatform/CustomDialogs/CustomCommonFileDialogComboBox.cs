@@ -29,55 +29,55 @@ using System.Diagnostics;
 
 namespace MonoDevelop.Platform
 {
-	public class CustomCommonFileDialogComboBox : CommonFileDialogComboBox
-	{
-		int oldCount;
+  public class CustomCommonFileDialogComboBox : CommonFileDialogComboBox
+  {
+    int oldCount;
 
-		public CustomCommonFileDialogComboBox ()
-		{
-		}
+    public CustomCommonFileDialogComboBox ()
+    {
+    }
 
-		public CustomCommonFileDialogComboBox (string name) : base (name)
-		{
-		}
+    public CustomCommonFileDialogComboBox (string name) : base (name)
+    {
+    }
 
-		internal override void Attach (IFileDialogCustomize dialog)
-		{
-			base.Attach (dialog);
+    internal override void Attach (IFileDialogCustomize dialog)
+    {
+      base.Attach (dialog);
 
-			// Keep track of old selection.
-			SelectedIndexChanged += delegate {
-				oldCount = Items.Count;
-			};
-		}
+      // Keep track of old selection.
+      SelectedIndexChanged += delegate {
+        oldCount = Items.Count;
+      };
+    }
 
-		internal void Update(IFileDialogCustomize dialog)
-		{
-			Debug.Assert(dialog != null, "CommonFileDialogComboBox.Attach: dialog parameter can not be null");
+    internal void Update(IFileDialogCustomize dialog)
+    {
+      Debug.Assert(dialog != null, "CommonFileDialogComboBox.Attach: dialog parameter can not be null");
 
-			// Remove the control items.
-			// Don't do RemoveAllControlItems. It's not implemented natively.
-			for (int index = 0; index < oldCount; ++index)
-				dialog.RemoveControlItem (Id, index);
+      // Remove the control items.
+      // Don't do RemoveAllControlItems. It's not implemented natively.
+      for (int index = 0; index < oldCount; ++index)
+        dialog.RemoveControlItem (Id, index);
 
-			// Re-add the combo box items
-			for (int index = 0; index < Items.Count; ++index) {
-				string text = Items [index].Text;
+      // Re-add the combo box items
+      for (int index = 0; index < Items.Count; ++index) {
+        string text = Items [index].Text;
 
-				dialog.AddControlItem (Id, index, text);
-			}
+        dialog.AddControlItem (Id, index, text);
+      }
 
-			// If we didn't, go select.
-			if (Enabled) {
-				SelectedIndex = 0;
-				ApplyPropertyChange ("SelectedIndex");
-			}
+      // If we didn't, go select.
+      if (Enabled) {
+        SelectedIndex = 0;
+        ApplyPropertyChange ("SelectedIndex");
+      }
 
-			oldCount = Items.Count;
+      oldCount = Items.Count;
 
-			// Sync additional properties
-			SyncUnmanagedProperties ();
-		}
-	}
+      // Sync additional properties
+      SyncUnmanagedProperties ();
+    }
+  }
 }
 

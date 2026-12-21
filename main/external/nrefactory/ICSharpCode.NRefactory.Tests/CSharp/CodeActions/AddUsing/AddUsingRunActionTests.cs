@@ -6,14 +6,14 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 {
-	[TestFixture]
-	public class AddUsingRunActionTests : ContextActionTestBase
-	{
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldInsertUsingStatement()
-		{
-			string testCode =
+  [TestFixture]
+  public class AddUsingRunActionTests : ContextActionTestBase
+  {
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldInsertUsingStatement()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	class TestClass
@@ -22,7 +22,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"using System.Collections.Generic;
 
 namespace TestNamespace
@@ -33,14 +33,14 @@ namespace TestNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddBlankLinesAfterUsings()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddBlankLinesAfterUsings()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	class TestClass
@@ -49,7 +49,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"using System.Collections.Generic;
 
 
@@ -61,15 +61,15 @@ namespace TestNamespace
 	}
 }";
 
-			formattingOptions.MinimumBlankLinesAfterUsings = 2;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.MinimumBlankLinesAfterUsings = 2;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddBlankLinesBeforeUsing()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddBlankLinesBeforeUsing()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	class TestClass
@@ -78,7 +78,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"
 
 using System.Collections.Generic;
@@ -91,15 +91,15 @@ namespace TestNamespace
 	}
 }";
 
-			formattingOptions.MinimumBlankLinesBeforeUsings = 2;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.MinimumBlankLinesBeforeUsings = 2;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddAfterExistingUsingStatements()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddAfterExistingUsingStatements()
+    {
+      string testCode =
 @"using System;
 namespace TestNamespace
 {
@@ -109,7 +109,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"using System;
 using System.Collections.Generic;
 
@@ -121,13 +121,13 @@ namespace TestNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		public void ShouldNotAddBlankLinesAfterIfTheyAreAlreadyThere()
-		{
-			string testCode =
+    [Test]
+    public void ShouldNotAddBlankLinesAfterIfTheyAreAlreadyThere()
+    {
+      string testCode =
 @"using System;
 
 namespace TestNamespace
@@ -138,7 +138,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"using System;
 using System.Collections.Generic;
 
@@ -150,13 +150,13 @@ namespace TestNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		public void ShouldLeaveAdditionalBlankLinesThatAlreadyExist()
-		{
-			string testCode =
+    [Test]
+    public void ShouldLeaveAdditionalBlankLinesThatAlreadyExist()
+    {
+      string testCode =
 @"using System;
 
 
@@ -168,7 +168,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"using System;
 using System.Collections.Generic;
 
@@ -181,14 +181,14 @@ namespace TestNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddFirstUsingAfterComments()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddFirstUsingAfterComments()
+    {
+      string testCode =
 @"// This is the file header.
 // It contains any copyright information.
 namespace TestNamespace
@@ -199,7 +199,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"// This is the file header.
 // It contains any copyright information.
 using System.Collections.Generic;
@@ -212,14 +212,14 @@ namespace TestNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldBeAbleToFixAttributeWithShortName()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldBeAbleToFixAttributeWithShortName()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	[$Serializable]
@@ -228,7 +228,7 @@ namespace TestNamespace
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"using System;
 
 namespace TestNamespace
@@ -239,8 +239,8 @@ namespace TestNamespace
 	}
 }";
 
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
-	}
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
+  }
 }
 

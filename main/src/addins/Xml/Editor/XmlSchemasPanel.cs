@@ -29,60 +29,60 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Xml.Editor
 {
-	/// <summary>
-	/// Shows the xml schemas that MonoDevelop knows about.
-	/// </summary>
-	public class XmlSchemasPanel : OptionsPanel
-	{		
-		XmlSchemasPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			widget = new XmlSchemasPanelWidget ();
-			widget.LoadUserSchemas (XmlSchemaManager.UserSchemas);
-			widget.AddFileExtensions (XmlFileAssociationManager.GetAssociations ());
-			return widget;
-		}
-		
-		public override void ApplyChanges ()
-		{
-			if (widget.IsChanged) {
-				try {
-					//need to remove then add, in case we're replacing
-					RemoveUserSchemas();
-					AddUserSchemas();
-					
-					// Update schema associations after we have added any new schemas to the schema manager.
-					foreach (string extension in widget.RemovedExtensions)
-						XmlEditorOptions.RemoveFileAssociation (extension);
-					foreach (var item in widget.GetChangedXmlFileAssociations())
-						XmlEditorOptions.SetFileAssociation (item);
-					
-				} catch (Exception ex) {
-					string msg = MonoDevelop.Core.GettextCatalog.GetString (
-					    "Schema changes could not be saved");
-					MonoDevelop.Ide.MessageService.ShowError (msg, ex);
-					return;
-				}
-			}
-		}
-	
-		// Removes the schemas from the schema manager.
-		void RemoveUserSchemas ()
-		{
-			while (widget.RemovedSchemas.Count > 0) {
-				XmlSchemaManager.RemoveUserSchema (widget.RemovedSchemas [0].NamespaceUri);
-				widget.RemovedSchemas.RemoveAt (0);
-			}
-		}
-		
-		// Adds the schemas to the schema manager.
-		void AddUserSchemas ()
-		{
-			while (widget.AddedSchemas.Count > 0) {
-				XmlSchemaManager.AddUserSchema (widget.AddedSchemas[0]);
-				widget.AddedSchemas.RemoveAt (0);
-			}
-		}
-	}
+  /// <summary>
+  /// Shows the xml schemas that MonoDevelop knows about.
+  /// </summary>
+  public class XmlSchemasPanel : OptionsPanel
+  {    
+    XmlSchemasPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      widget = new XmlSchemasPanelWidget ();
+      widget.LoadUserSchemas (XmlSchemaManager.UserSchemas);
+      widget.AddFileExtensions (XmlFileAssociationManager.GetAssociations ());
+      return widget;
+    }
+    
+    public override void ApplyChanges ()
+    {
+      if (widget.IsChanged) {
+        try {
+          //need to remove then add, in case we're replacing
+          RemoveUserSchemas();
+          AddUserSchemas();
+          
+          // Update schema associations after we have added any new schemas to the schema manager.
+          foreach (string extension in widget.RemovedExtensions)
+            XmlEditorOptions.RemoveFileAssociation (extension);
+          foreach (var item in widget.GetChangedXmlFileAssociations())
+            XmlEditorOptions.SetFileAssociation (item);
+          
+        } catch (Exception ex) {
+          string msg = MonoDevelop.Core.GettextCatalog.GetString (
+              "Schema changes could not be saved");
+          MonoDevelop.Ide.MessageService.ShowError (msg, ex);
+          return;
+        }
+      }
+    }
+  
+    // Removes the schemas from the schema manager.
+    void RemoveUserSchemas ()
+    {
+      while (widget.RemovedSchemas.Count > 0) {
+        XmlSchemaManager.RemoveUserSchema (widget.RemovedSchemas [0].NamespaceUri);
+        widget.RemovedSchemas.RemoveAt (0);
+      }
+    }
+    
+    // Adds the schemas to the schema manager.
+    void AddUserSchemas ()
+    {
+      while (widget.AddedSchemas.Count > 0) {
+        XmlSchemaManager.AddUserSchema (widget.AddedSchemas[0]);
+        widget.AddedSchemas.RemoveAt (0);
+      }
+    }
+  }
 }

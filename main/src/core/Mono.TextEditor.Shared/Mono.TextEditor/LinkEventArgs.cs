@@ -30,28 +30,28 @@ using System;
 
 namespace Mono.TextEditor
 {
-	class LinkEventArgs : System.EventArgs
-	{
-		public string Link {
-			get;
-			private set;
-		}
-		
-		public uint Button {
-			get;
-			private set;
-		}
-		
-		public Gdk.ModifierType ModifierState {
-			get;
-			private set;
-		}
-		
-		public LinkEventArgs (string link, uint button, Gdk.ModifierType modifierState)
-		{
-			this.Link = link;
-			this.Button = button;
-			this.ModifierState = modifierState;
-		}
-	}
+  class LinkEventArgs : System.EventArgs
+  {
+    public string Link {
+      get;
+      private set;
+    }
+    
+    public uint Button {
+      get;
+      private set;
+    }
+    
+    public Gdk.ModifierType ModifierState {
+      get;
+      private set;
+    }
+    
+    public LinkEventArgs (string link, uint button, Gdk.ModifierType modifierState)
+    {
+      this.Link = link;
+      this.Button = button;
+      this.ModifierState = modifierState;
+    }
+  }
 }

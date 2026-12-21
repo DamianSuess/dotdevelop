@@ -26,11 +26,11 @@
 
 namespace Xwt
 {
-	public enum GridLines
-	{
-		None,
-		Vertical,
-		Horizontal,
-		Both
-	}
+  public enum GridLines
+  {
+    None,
+    Vertical,
+    Horizontal,
+    Both
+  }
 }

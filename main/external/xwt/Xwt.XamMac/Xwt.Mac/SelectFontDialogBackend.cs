@@ -31,74 +31,74 @@ using Xwt.Drawing;
 
 namespace Xwt.Mac
 {
-	public class SelectFontDialogBackend : ISelectFontDialogBackend
-	{
-		readonly NSFontPanel fontPanel;
-		ApplicationContext context;
+  public class SelectFontDialogBackend : ISelectFontDialogBackend
+  {
+    readonly NSFontPanel fontPanel;
+    ApplicationContext context;
 
-		public SelectFontDialogBackend ()
-		{
-			fontPanel = NSFontPanel.SharedFontPanel;
-		}
+    public SelectFontDialogBackend ()
+    {
+      fontPanel = NSFontPanel.SharedFontPanel;
+    }
 
-		public void Initialize (ApplicationContext actx)
-		{
-			context = actx;
-		}
+    public void Initialize (ApplicationContext actx)
+    {
+      context = actx;
+    }
 
-		public bool Run (IWindowFrameBackend parent)
-		{
-			fontPanel.Delegate = new FontPanelDelegate ();
+    public bool Run (IWindowFrameBackend parent)
+    {
+      fontPanel.Delegate = new FontPanelDelegate ();
 
-			if (parent != null)
-			{
-				var macParent = parent as NSWindow ?? context.Toolkit.GetNativeWindow (parent) as NSWindow ?? NSApplication.SharedApplication.KeyWindow;
-				if (macParent != null && fontPanel.EffectiveAppearance.Name != macParent.EffectiveAppearance.Name)
-					fontPanel.Appearance = macParent.EffectiveAppearance;
-			}
+      if (parent != null)
+      {
+        var macParent = parent as NSWindow ?? context.Toolkit.GetNativeWindow (parent) as NSWindow ?? NSApplication.SharedApplication.KeyWindow;
+        if (macParent != null && fontPanel.EffectiveAppearance.Name != macParent.EffectiveAppearance.Name)
+          fontPanel.Appearance = macParent.EffectiveAppearance;
+      }
 
-			if (SelectedFont != null) {
-				NSFontManager.SharedFontManager.SetSelectedFont (((FontData)Toolkit.GetBackend (SelectedFont)).Font, false);
-			}
+      if (SelectedFont != null) {
+        NSFontManager.SharedFontManager.SetSelectedFont (((FontData)Toolkit.GetBackend (SelectedFont)).Font, false);
+      }
 
-			NSApplication.SharedApplication.RunModalForWindow (fontPanel);
+      NSApplication.SharedApplication.RunModalForWindow (fontPanel);
 
-			var font = NSFontPanel.SharedFontPanel.PanelConvertFont (NSFont.SystemFontOfSize (0));
-			SelectedFont = Font.FromName (FontData.FromFont (font).ToString ());
+      var font = NSFontPanel.SharedFontPanel.PanelConvertFont (NSFont.SystemFontOfSize (0));
+      SelectedFont = Font.FromName (FontData.FromFont (font).ToString ());
 
-			return true;
-		}
+      return true;
+    }
 
-		public string Title {
-			get {
-				return fontPanel.Title;
-			}
-			set {
-				fontPanel.Title = value;
-			}
-		}
+    public string Title {
+      get {
+        return fontPanel.Title;
+      }
+      set {
+        fontPanel.Title = value;
+      }
+    }
 
-		public Font SelectedFont { get; set; }
+    public Font SelectedFont { get; set; }
 
-		public string PreviewText { get; set; }
+    public string PreviewText { get; set; }
 
-		public void Dispose ()
-		{
-		}
-	}
+    public void Dispose ()
+    {
+    }
+  }
 
-	class FontPanelDelegate : NSWindowDelegate
-	{
-		[Export ("validModesForFontPanel:")]
-		NSFontPanelMode ValidModesForFontPanel (NSFontPanel panel)
-		{
-			return NSFontPanelMode.CollectionMask | NSFontPanelMode.FaceMask | NSFontPanelMode.SizeMask;
-		}
+  class FontPanelDelegate : NSWindowDelegate
+  {
+    [Export ("validModesForFontPanel:")]
+    NSFontPanelMode ValidModesForFontPanel (NSFontPanel panel)
+    {
+      return NSFontPanelMode.CollectionMask | NSFontPanelMode.FaceMask | NSFontPanelMode.SizeMask;
+    }
 
-		public override void WillClose (NSNotification notification)
-		{
-			NSApplication.SharedApplication.StopModal ();
-		}
-	}
+    public override void WillClose (NSNotification notification)
+    {
+      NSApplication.SharedApplication.StopModal ();
+    }
+  }
 }
 

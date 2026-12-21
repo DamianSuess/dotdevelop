@@ -28,9 +28,9 @@ using Xwt.Drawing;
 
 namespace Xwt.Backends
 {
-	public interface IImageCellViewFrontend: ICellViewFrontend
-	{
-		Image Image { get; }
-	}
+  public interface IImageCellViewFrontend: ICellViewFrontend
+  {
+    Image Image { get; }
+  }
 }
 

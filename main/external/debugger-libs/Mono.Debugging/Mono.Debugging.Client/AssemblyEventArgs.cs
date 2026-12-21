@@ -28,15 +28,15 @@ using System;
 
 namespace Mono.Debugging.Client
 {
-	public class AssemblyEventArgs : EventArgs
-	{
-		public AssemblyEventArgs (string location)
-		{
-			Location = location;
-		}
+  public class AssemblyEventArgs : EventArgs
+  {
+    public AssemblyEventArgs (string location)
+    {
+      Location = location;
+    }
 
-		public string Location {
-			get; private set;
-		}
-	}
+    public string Location {
+      get; private set;
+    }
+  }
 }

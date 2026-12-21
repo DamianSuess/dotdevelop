@@ -2,7 +2,7 @@
 // Unit tests for UseSuppressFinalizeOnIDisposableTypeWithFinalizerRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005-2006,2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,270 +37,270 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class UseSuppressFinalizeOnIDisposableTypeWithFinalizerTest : TypeRuleTestFixture<UseSuppressFinalizeOnIDisposableTypeWithFinalizerRule> {
+  [TestFixture]
+  public class UseSuppressFinalizeOnIDisposableTypeWithFinalizerTest : TypeRuleTestFixture<UseSuppressFinalizeOnIDisposableTypeWithFinalizerRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+    }
 
-		class NoDestructorClass {
-		}
+    class NoDestructorClass {
+    }
 
-		[Test]
-		public void NoDestructor ()
-		{
-			AssertRuleDoesNotApply<NoDestructorClass> ();
-		}
+    [Test]
+    public void NoDestructor ()
+    {
+      AssertRuleDoesNotApply<NoDestructorClass> ();
+    }
 
-		class DestructorClass {
+    class DestructorClass {
 
-			IntPtr ptr;
+      IntPtr ptr;
 
-			public DestructorClass ()
-			{
-				ptr = (IntPtr) 1;
-			}
-			
-			public IntPtr Handle {
-				get { return ptr; }
-			}
+      public DestructorClass ()
+      {
+        ptr = (IntPtr) 1;
+      }
+      
+      public IntPtr Handle {
+        get { return ptr; }
+      }
 
-			~DestructorClass ()
-			{
-				ptr = IntPtr.Zero;
-			}
-		}
+      ~DestructorClass ()
+      {
+        ptr = IntPtr.Zero;
+      }
+    }
 
-		[Test]
-		public void Destructor ()
-		{
-			AssertRuleDoesNotApply<DestructorClass> ();
-		}
+    [Test]
+    public void Destructor ()
+    {
+      AssertRuleDoesNotApply<DestructorClass> ();
+    }
 
-		class IDisposableNoDestructorWithoutSuppressFinalizeClass: IDisposable {
+    class IDisposableNoDestructorWithoutSuppressFinalizeClass: IDisposable {
 
-			public void Dispose ()
-			{
-			}
-		}
+      public void Dispose ()
+      {
+      }
+    }
 
-		[Test]
-		public void IDisposableNoDestructorWithoutSuppressFinalize ()
-		{
-			AssertRuleDoesNotApply<IDisposableNoDestructorWithoutSuppressFinalizeClass> ();
-		}
+    [Test]
+    public void IDisposableNoDestructorWithoutSuppressFinalize ()
+    {
+      AssertRuleDoesNotApply<IDisposableNoDestructorWithoutSuppressFinalizeClass> ();
+    }
 
-		class IDisposableNoDestructorWithSuppressFinalizeClass: IDisposable {
+    class IDisposableNoDestructorWithSuppressFinalizeClass: IDisposable {
 
-			public void Dispose ()
-			{
-				GC.SuppressFinalize (this);
-			}
-		}
+      public void Dispose ()
+      {
+        GC.SuppressFinalize (this);
+      }
+    }
 
-		[Test]
-		public void IDisposableNoDestructorWithSuppressFinalize ()
-		{
-			AssertRuleDoesNotApply<IDisposableNoDestructorWithSuppressFinalizeClass> ();
-		}
+    [Test]
+    public void IDisposableNoDestructorWithSuppressFinalize ()
+    {
+      AssertRuleDoesNotApply<IDisposableNoDestructorWithSuppressFinalizeClass> ();
+    }
 
-		class IDisposableDestructorWithoutSuppressFinalizeClass: IDisposable {
+    class IDisposableDestructorWithoutSuppressFinalizeClass: IDisposable {
 
-			~IDisposableDestructorWithoutSuppressFinalizeClass ()
-			{
-			}
+      ~IDisposableDestructorWithoutSuppressFinalizeClass ()
+      {
+      }
 
-			public void Dispose ()
-			{
-			}
-		}
+      public void Dispose ()
+      {
+      }
+    }
 
-		[Test]
-		public void IDisposableDestructorWithoutSuppressFinalize ()
-		{
-			AssertRuleFailure<IDisposableDestructorWithoutSuppressFinalizeClass> (1);
-		}
+    [Test]
+    public void IDisposableDestructorWithoutSuppressFinalize ()
+    {
+      AssertRuleFailure<IDisposableDestructorWithoutSuppressFinalizeClass> (1);
+    }
 
-		class IDisposableDestructorWithSuppressFinalizeClass: IDisposable {
+    class IDisposableDestructorWithSuppressFinalizeClass: IDisposable {
 
-			~IDisposableDestructorWithSuppressFinalizeClass ()
-			{
-			}
+      ~IDisposableDestructorWithSuppressFinalizeClass ()
+      {
+      }
 
-			public void Dispose ()
-			{
-				GC.SuppressFinalize (this);
-			}
-		}
+      public void Dispose ()
+      {
+        GC.SuppressFinalize (this);
+      }
+    }
 
-		[Test]
-		public void IDisposableDestructorWithSuppressFinalize ()
-		{
-			AssertRuleSuccess<IDisposableDestructorWithSuppressFinalizeClass> ();
-		}
+    [Test]
+    public void IDisposableDestructorWithSuppressFinalize ()
+    {
+      AssertRuleSuccess<IDisposableDestructorWithSuppressFinalizeClass> ();
+    }
 
-		class ExplicitIDisposableDestructorWithoutSuppressFinalizeClass: IDisposable {
+    class ExplicitIDisposableDestructorWithoutSuppressFinalizeClass: IDisposable {
 
-			~ExplicitIDisposableDestructorWithoutSuppressFinalizeClass ()
-			{
-			}
+      ~ExplicitIDisposableDestructorWithoutSuppressFinalizeClass ()
+      {
+      }
 
-			void IDisposable.Dispose ()
-			{
-			}
-		}
+      void IDisposable.Dispose ()
+      {
+      }
+    }
 
-		[Test]
-		public void ExplicitIDisposableDestructorWithoutSuppressFinalize ()
-		{
-			AssertRuleFailure<ExplicitIDisposableDestructorWithoutSuppressFinalizeClass> (1);
-		}
+    [Test]
+    public void ExplicitIDisposableDestructorWithoutSuppressFinalize ()
+    {
+      AssertRuleFailure<ExplicitIDisposableDestructorWithoutSuppressFinalizeClass> (1);
+    }
 
-		class ExplicitIDisposableDestructorWithSuppressFinalizeClass: IDisposable {
+    class ExplicitIDisposableDestructorWithSuppressFinalizeClass: IDisposable {
 
-			~ExplicitIDisposableDestructorWithSuppressFinalizeClass ()
-			{
-			}
+      ~ExplicitIDisposableDestructorWithSuppressFinalizeClass ()
+      {
+      }
 
-			void IDisposable.Dispose ()
-			{
-				GC.SuppressFinalize (this);
-			}
-		}
+      void IDisposable.Dispose ()
+      {
+        GC.SuppressFinalize (this);
+      }
+    }
 
-		[Test]
-		public void ExplicitIDisposableDestructorWithSuppressFinalize ()
-		{
-			AssertRuleSuccess<ExplicitIDisposableDestructorWithSuppressFinalizeClass> ();
-		}
+    [Test]
+    public void ExplicitIDisposableDestructorWithSuppressFinalize ()
+    {
+      AssertRuleSuccess<ExplicitIDisposableDestructorWithSuppressFinalizeClass> ();
+    }
 
-		class BothIDisposableDestructorWithoutSuppressFinalizeClass : IDisposable {
+    class BothIDisposableDestructorWithoutSuppressFinalizeClass : IDisposable {
 
-			~BothIDisposableDestructorWithoutSuppressFinalizeClass ()
-			{
-			}
+      ~BothIDisposableDestructorWithoutSuppressFinalizeClass ()
+      {
+      }
 
-			void IDisposable.Dispose ()
-			{
-			}
+      void IDisposable.Dispose ()
+      {
+      }
 
-			public void Dispose ()
-			{
-			}
-		}
+      public void Dispose ()
+      {
+      }
+    }
 
-		[Test]
-		public void BothIDisposableDestructorWithoutSuppressFinalize ()
-		{
-			AssertRuleFailure<BothIDisposableDestructorWithoutSuppressFinalizeClass> (2);
-		}
+    [Test]
+    public void BothIDisposableDestructorWithoutSuppressFinalize ()
+    {
+      AssertRuleFailure<BothIDisposableDestructorWithoutSuppressFinalizeClass> (2);
+    }
 
-		class IndirectClass : IDisposable {
+    class IndirectClass : IDisposable {
 
-			~IndirectClass ()
-			{
-			}
+      ~IndirectClass ()
+      {
+      }
 
-			void IDisposable.Dispose ()
-			{
-				Dispose ();
-			}
+      void IDisposable.Dispose ()
+      {
+        Dispose ();
+      }
 
-			public void Dispose ()
-			{
-				ReallyDispose ();
-			}
+      public void Dispose ()
+      {
+        ReallyDispose ();
+      }
 
-			void ReallyDispose ()
-			{
-				GC.SuppressFinalize (this);
-			}
-		}
+      void ReallyDispose ()
+      {
+        GC.SuppressFinalize (this);
+      }
+    }
 
-		[Test]
-		public void Indirect ()
-		{
-			AssertRuleSuccess<IndirectClass> ();
-		}
+    [Test]
+    public void Indirect ()
+    {
+      AssertRuleSuccess<IndirectClass> ();
+    }
 
-		class IndirectDeepClass : IDisposable {
+    class IndirectDeepClass : IDisposable {
 
-			~IndirectDeepClass ()
-			{
-			}
+      ~IndirectDeepClass ()
+      {
+      }
 
-			void IDisposable.Dispose ()
-			{
-				Dispose ();
-			}
+      void IDisposable.Dispose ()
+      {
+        Dispose ();
+      }
 
-			public void Dispose ()
-			{
-				AskForDisposal ();
-			}
+      public void Dispose ()
+      {
+        AskForDisposal ();
+      }
 
-			void AskForDisposal ()
-			{
-				CouldDispose ();
-			}
+      void AskForDisposal ()
+      {
+        CouldDispose ();
+      }
 
-			void CouldDispose ()
-			{
-				ReallyDispose ();
-			}
+      void CouldDispose ()
+      {
+        ReallyDispose ();
+      }
 
-			void ReallyDispose ()
-			{
-				GC.SuppressFinalize (this);
-			}
-		}
+      void ReallyDispose ()
+      {
+        GC.SuppressFinalize (this);
+      }
+    }
 
-		[Test]
-		public void IndirectDeep ()
-		{
-			// one level too deep for the explicit Dispose method
-			AssertRuleFailure<IndirectDeepClass> (1);
-		}
+    [Test]
+    public void IndirectDeep ()
+    {
+      // one level too deep for the explicit Dispose method
+      AssertRuleFailure<IndirectDeepClass> (1);
+    }
 
-		abstract class AbstractClass : IDisposable {
+    abstract class AbstractClass : IDisposable {
 
-			~AbstractClass ()
-			{
-			}
+      ~AbstractClass ()
+      {
+      }
 
-			abstract public void Dispose ();
-		}
+      abstract public void Dispose ();
+    }
 
-		[Test]
-		public void Abstract ()
-		{
-			AssertRuleSuccess<IndirectClass> ();
-		}
+    [Test]
+    public void Abstract ()
+    {
+      AssertRuleSuccess<IndirectClass> ();
+    }
 
-		class PInvokeClass : IDisposable {
+    class PInvokeClass : IDisposable {
 
-			~PInvokeClass ()
-			{
-			}
+      ~PInvokeClass ()
+      {
+      }
 
-			public void Dispose ()
-			{
-				UnmanagedDispose ();
-			}
+      public void Dispose ()
+      {
+        UnmanagedDispose ();
+      }
 
-			[DllImport ("liberty.so")]
-			static extern void UnmanagedDispose ();
-		}
+      [DllImport ("liberty.so")]
+      static extern void UnmanagedDispose ();
+    }
 
-		[Test]
-		public void PInvoke ()
-		{
-			AssertRuleFailure<PInvokeClass> (1);
-		}
-	}
+    [Test]
+    public void PInvoke ()
+    {
+      AssertRuleFailure<PInvokeClass> (1);
+    }
+  }
 }

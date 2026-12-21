@@ -4,18 +4,18 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNetCore.Commands
 {
-	sealed class PublishToFolderCommandHandler : PublishToFolderBaseCommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
+  sealed class PublishToFolderCommandHandler : PublishToFolderBaseCommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      project = IdeApp.ProjectOperations.CurrentSelectedProject as DotNetProject;
 
-			if (!ProjectSupportsFolderPublishing (project)) {
-				info.Visible = false;			
-				return;
-			}
+      if (!ProjectSupportsFolderPublishing (project)) {
+        info.Visible = false;      
+        return;
+      }
 
-			base.Update (info);
-		}
-	}
+      base.Update (info);
+    }
+  }
 }

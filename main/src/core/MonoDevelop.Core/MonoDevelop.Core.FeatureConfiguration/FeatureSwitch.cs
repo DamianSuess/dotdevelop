@@ -26,21 +26,21 @@
 
 namespace MonoDevelop.Core.FeatureConfiguration
 {
-	internal sealed class FeatureSwitch
-	{
-		public FeatureSwitch (string name, string description, bool defaultValue)
-		{
-			Name = name;
-			Description = description;
-			DefaultValue = defaultValue;
-		}
+  internal sealed class FeatureSwitch
+  {
+    public FeatureSwitch (string name, string description, bool defaultValue)
+    {
+      Name = name;
+      Description = description;
+      DefaultValue = defaultValue;
+    }
 
-		public string Name { get; }
+    public string Name { get; }
 
-		public string Description { get; }
+    public string Description { get; }
 
-		public bool DefaultValue { get; }
+    public bool DefaultValue { get; }
 
-		public bool? CurrentValue { get; set; }
-	}
+    public bool? CurrentValue { get; set; }
+  }
 }

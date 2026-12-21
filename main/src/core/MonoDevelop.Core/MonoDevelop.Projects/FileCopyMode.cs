@@ -30,15 +30,15 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	
-	public enum FileCopyMode
-	{
-		[LocalizedDescription ("Do not copy")]
-		None = 0,
-		[LocalizedDescription ("Always copy")]
-		Always,
-		[LocalizedDescription ("Copy if newer")]
-		PreserveNewest
-	}
+  
+  public enum FileCopyMode
+  {
+    [LocalizedDescription ("Do not copy")]
+    None = 0,
+    [LocalizedDescription ("Always copy")]
+    Always,
+    [LocalizedDescription ("Copy if newer")]
+    PreserveNewest
+  }
 }
 

@@ -30,195 +30,195 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateLocalVariableTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleMethodCall ()
-		{
-			string result = RunContextAction (
-				new CreateLocalVariableAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		Console.WriteLine ($foo);" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		object foo;" + Environment.NewLine +
-				"		Console.WriteLine (foo);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class CreateLocalVariableTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleMethodCall ()
+    {
+      string result = RunContextAction (
+        new CreateLocalVariableAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		Console.WriteLine ($foo);" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		object foo;" + Environment.NewLine +
+        "		Console.WriteLine (foo);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestAssignment ()
-		{
-			string result = RunContextAction (
-				new CreateLocalVariableAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$foo = 0x10;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test()]
+    public void TestAssignment ()
+    {
+      string result = RunContextAction (
+        new CreateLocalVariableAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$foo = 0x10;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		var foo = 0x10;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		var foo = 0x10;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void ExplicitTestAssignment ()
-		{
-			TestRefactoringContext.UseExplict = true;
-			string result = RunContextAction (
-				new CreateLocalVariableAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$foo = 0x10;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test()]
+    public void ExplicitTestAssignment ()
+    {
+      TestRefactoringContext.UseExplict = true;
+      string result = RunContextAction (
+        new CreateLocalVariableAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$foo = 0x10;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		int foo = 0x10;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		int foo = 0x10;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestOutParamCall ()
-		{
-			string result = RunContextAction (
-				new CreateLocalVariableAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void FooBar(out string par) {}" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		FooBar(out $foo);" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void FooBar(out string par) {}" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		string foo;" + Environment.NewLine +
-				"		FooBar(out foo);" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-
-
-		[Test()]
-		public void TestReturn ()
-		{
-			string result = RunContextAction (
-				new CreateLocalVariableAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	int Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		return $foo;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		int foo;" + Environment.NewLine +
-				"		return foo;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-
-		[Test()]
-		public void TestYieldReturn ()
-		{
-			string result = RunContextAction (
-				new CreateLocalVariableAction (),
-					"using System;" + Environment.NewLine +
-					"using System.Collections.Generic;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	IEnumerable<TestClass> Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		yield return $foo;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"using System.Collections.Generic;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	IEnumerable<TestClass> Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		TestClass foo;" + Environment.NewLine +
-				"		yield return foo;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+    [Test()]
+    public void TestOutParamCall ()
+    {
+      string result = RunContextAction (
+        new CreateLocalVariableAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void FooBar(out string par) {}" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		FooBar(out $foo);" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void FooBar(out string par) {}" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		string foo;" + Environment.NewLine +
+        "		FooBar(out foo);" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
 
-		[Test()]
-		public void TestWrongContext1()
-		{
-			// May be syntactically possible, but very unlikely.
-			TestWrongContext<CreateLocalVariableAction>(
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		$foo();" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-		}
+    [Test()]
+    public void TestReturn ()
+    {
+      string result = RunContextAction (
+        new CreateLocalVariableAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	int Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		return $foo;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		int foo;" + Environment.NewLine +
+        "		return foo;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void TestBool()
-		{
-			Test<CreateLocalVariableAction>(
+    [Test()]
+    public void TestYieldReturn ()
+    {
+      string result = RunContextAction (
+        new CreateLocalVariableAction (),
+          "using System;" + Environment.NewLine +
+          "using System.Collections.Generic;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	IEnumerable<TestClass> Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		yield return $foo;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "using System.Collections.Generic;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	IEnumerable<TestClass> Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		TestClass foo;" + Environment.NewLine +
+        "		yield return foo;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+
+
+    [Test()]
+    public void TestWrongContext1()
+    {
+      // May be syntactically possible, but very unlikely.
+      TestWrongContext<CreateLocalVariableAction>(
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		$foo();" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+    }
+
+    [Test()]
+    public void TestBool()
+    {
+      Test<CreateLocalVariableAction>(
 @"class TestClass
 {
 	void Test ()
@@ -234,12 +234,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		object o = !foo;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExtensionMethod()
-		{
-			Test<CreateLocalVariableAction>(@"static class Ext { public static void Foo(this object o, string str) {} }
+    [Test]
+    public void TestExtensionMethod()
+    {
+      Test<CreateLocalVariableAction>(@"static class Ext { public static void Foo(this object o, string str) {} }
 class Test
 {
 	public static void Main (string[] args)
@@ -255,13 +255,13 @@ class Test
 		args.Foo(foo);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestExtensionMethodStaticInvocation()
-		{
-			Test<CreateLocalVariableAction>(@"static class Ext { public static void Foo(this object o, string str) {} }
+    [Test]
+    public void TestExtensionMethodStaticInvocation()
+    {
+      Test<CreateLocalVariableAction>(@"static class Ext { public static void Foo(this object o, string str) {} }
 class Test
 {
 	public static void Main (string[] args)
@@ -277,7 +277,7 @@ class Test
 		Ext.Foo(args, foo);
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

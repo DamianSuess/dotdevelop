@@ -31,75 +31,75 @@ using NuGet.Configuration;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageSourceViewModel : ViewModelBase<PackageSourceViewModel>
-	{
-		PackageSource packageSource;
+  internal class PackageSourceViewModel : ViewModelBase<PackageSourceViewModel>
+  {
+    PackageSource packageSource;
 
-		public PackageSourceViewModel ()
-			: this (new PackageSource (""))
-		{
-		}
-		
-		public PackageSourceViewModel(PackageSource packageSource)
-		{
-			this.packageSource = packageSource.Clone ();
+    public PackageSourceViewModel ()
+      : this (new PackageSource (""))
+    {
+    }
+    
+    public PackageSourceViewModel(PackageSource packageSource)
+    {
+      this.packageSource = packageSource.Clone ();
 
-			Name = packageSource.Name;
-			UserName = packageSource.Credentials?.Username;
-			Password = packageSource.Credentials?.Password;
-			IsValid = true;
-			ValidationFailureMessage = "";
-		}
-		
-		public PackageSource GetPackageSource()
-		{
-			return new PackageSource (Source, Name, IsEnabled) {
-				Credentials = GetCredential (),
-				ProtocolVersion = packageSource.ProtocolVersion
-			};
-		}
+      Name = packageSource.Name;
+      UserName = packageSource.Credentials?.Username;
+      Password = packageSource.Credentials?.Password;
+      IsValid = true;
+      ValidationFailureMessage = "";
+    }
+    
+    public PackageSource GetPackageSource()
+    {
+      return new PackageSource (Source, Name, IsEnabled) {
+        Credentials = GetCredential (),
+        ProtocolVersion = packageSource.ProtocolVersion
+      };
+    }
 
-		PackageSourceCredential GetCredential ()
-		{
-			if (HasUserName () || HasPassword ()) {
-				return PackageSourceCredential.FromUserInput (
-					Name,
-					UserName ?? string.Empty,
-					Password ?? string.Empty,
-					storePasswordInClearText: false,
-					"" //FIXME
-				);
-			}
-			return null;
-		}
-		
-		public string Name { get; set; }
-		
-		public string Source {
-			get { return packageSource.Source; }
-			set { packageSource.Source = value; }
-		}
-		
-		public bool IsEnabled {
-			get { return packageSource.IsEnabled; }
-			set { packageSource.IsEnabled = value; }
-		}
+    PackageSourceCredential GetCredential ()
+    {
+      if (HasUserName () || HasPassword ()) {
+        return PackageSourceCredential.FromUserInput (
+          Name,
+          UserName ?? string.Empty,
+          Password ?? string.Empty,
+          storePasswordInClearText: false,
+          "" //FIXME
+        );
+      }
+      return null;
+    }
+    
+    public string Name { get; set; }
+    
+    public string Source {
+      get { return packageSource.Source; }
+      set { packageSource.Source = value; }
+    }
+    
+    public bool IsEnabled {
+      get { return packageSource.IsEnabled; }
+      set { packageSource.IsEnabled = value; }
+    }
 
-		public string UserName { get; set; }
+    public string UserName { get; set; }
 
-		public bool HasUserName ()
-		{
-			return !String.IsNullOrEmpty (UserName);
-		}
+    public bool HasUserName ()
+    {
+      return !String.IsNullOrEmpty (UserName);
+    }
 
-		public string Password { get; set; }
+    public string Password { get; set; }
 
-		public bool HasPassword ()
-		{
-			return !String.IsNullOrEmpty (Password);
-		}
+    public bool HasPassword ()
+    {
+      return !String.IsNullOrEmpty (Password);
+    }
 
-		public bool IsValid { get; set; }
-		public string ValidationFailureMessage { get; set; }
-	}
+    public bool IsValid { get; set; }
+    public string ValidationFailureMessage { get; set; }
+  }
 }

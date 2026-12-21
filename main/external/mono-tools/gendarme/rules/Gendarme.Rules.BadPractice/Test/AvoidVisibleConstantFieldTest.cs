@@ -2,7 +2,7 @@
 // Unit tests for AvoidVisibleConstantFieldRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,87 +34,87 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.BadPractice {
 
-	[TestFixture]
-	public class AvoidVisibleConstantFieldTest : TypeRuleTestFixture<AvoidVisibleConstantFieldRule> {
+  [TestFixture]
+  public class AvoidVisibleConstantFieldTest : TypeRuleTestFixture<AvoidVisibleConstantFieldRule> {
 
-		public class PublicBad {
-			public const double ZeroDouble = 0.0;			// 1
-			protected const int ZeroInteger = 0;			// 2
-			protected const ulong MaxUInt64 = UInt64.MaxValue;	// 3
+    public class PublicBad {
+      public const double ZeroDouble = 0.0;      // 1
+      protected const int ZeroInteger = 0;      // 2
+      protected const ulong MaxUInt64 = UInt64.MaxValue;  // 3
 
-			// ok, since it can only be null
-			public const object Null = null;
+      // ok, since it can only be null
+      public const object Null = null;
 
-			// not a const
-			public static readonly object ReadOnlyNullObject = null;
+      // not a const
+      public static readonly object ReadOnlyNullObject = null;
 
-			private const string Message = "Ok since it's not visible";
-		}
+      private const string Message = "Ok since it's not visible";
+    }
 
-		public class PublicGood {
-			public static readonly double ZeroDouble = 0.0;
-			public const object Null = null;
-		}
+    public class PublicGood {
+      public static readonly double ZeroDouble = 0.0;
+      public const object Null = null;
+    }
 
-		public class PublicEmpty {
-			// no fields
-		}
+    public class PublicEmpty {
+      // no fields
+    }
 
-		[Test]
-		public void PublicType ()
-		{
-			AssertRuleFailure<PublicBad> (3);
-			AssertRuleSuccess<PublicGood> ();
-			AssertRuleDoesNotApply<PublicEmpty> ();
-		}
+    [Test]
+    public void PublicType ()
+    {
+      AssertRuleFailure<PublicBad> (3);
+      AssertRuleSuccess<PublicGood> ();
+      AssertRuleDoesNotApply<PublicEmpty> ();
+    }
 
-		public class ProtectedBad {
-			public const string Message = "Oops";		// 1
+    public class ProtectedBad {
+      public const string Message = "Oops";    // 1
 
-			// ok, since it can only be null
-			public const ProtectedBad Reference = null;
+      // ok, since it can only be null
+      public const ProtectedBad Reference = null;
 
-			// not a const
-			public static readonly float Pi = 3.14f;
-		}
+      // not a const
+      public static readonly float Pi = 3.14f;
+    }
 
-		public class ProtectedGood {
-			public static readonly string Empty = String.Empty;
-			public const object Null = null;
-			protected int count = 1;
-		}
+    public class ProtectedGood {
+      public static readonly string Empty = String.Empty;
+      public const object Null = null;
+      protected int count = 1;
+    }
 
-		public class ProtectedEmpty {
-			// no fields
-		}
+    public class ProtectedEmpty {
+      // no fields
+    }
 
-		[Test]
-		public void ProtectedType ()
-		{
-			AssertRuleFailure<ProtectedBad> (1);
-			AssertRuleSuccess<ProtectedGood> ();
-			AssertRuleDoesNotApply<ProtectedEmpty> ();
-		}
+    [Test]
+    public void ProtectedType ()
+    {
+      AssertRuleFailure<ProtectedBad> (1);
+      AssertRuleSuccess<ProtectedGood> ();
+      AssertRuleDoesNotApply<ProtectedEmpty> ();
+    }
 
-		private class Private {
-			public const double ZeroDouble = 0.0;
-		}
+    private class Private {
+      public const double ZeroDouble = 0.0;
+    }
 
-		private class Internal {
-			protected const int ZeroInteger = 0;
-		}
+    private class Internal {
+      protected const int ZeroInteger = 0;
+    }
 
-		[Test]
-		public void NonVisibleType ()
-		{
-			AssertRuleDoesNotApply<Private> ();
-			AssertRuleDoesNotApply<Internal> ();
-		}
+    [Test]
+    public void NonVisibleType ()
+    {
+      AssertRuleDoesNotApply<Private> ();
+      AssertRuleDoesNotApply<Internal> ();
+    }
 
-		[Test]
-		public void Others ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-		}
-	}
+    [Test]
+    public void Others ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+    }
+  }
 }

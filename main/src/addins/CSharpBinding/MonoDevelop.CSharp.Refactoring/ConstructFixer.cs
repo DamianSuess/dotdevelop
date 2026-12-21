@@ -39,170 +39,170 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	abstract class ConstructCompleter
-	{
-		public abstract bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, MonoDevelop.Ide.Gui.Document document, int location, ref int newOffset);
+  abstract class ConstructCompleter
+  {
+    public abstract bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, MonoDevelop.Ide.Gui.Document document, int location, ref int newOffset);
 
-	}
+  }
 
-	class InvocationCompleter : ConstructCompleter
-	{
-		public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
-		{
-			foreach (var invocationExpression in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<InvocationExpressionSyntax> ()) {
-				if (invocationExpression != null) {
-					if (!invocationExpression.ArgumentList.OpenParenToken.IsMissing && invocationExpression.ArgumentList.CloseParenToken.IsMissing) {
+  class InvocationCompleter : ConstructCompleter
+  {
+    public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
+    {
+      foreach (var invocationExpression in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<InvocationExpressionSyntax> ()) {
+        if (invocationExpression != null) {
+          if (!invocationExpression.ArgumentList.OpenParenToken.IsMissing && invocationExpression.ArgumentList.CloseParenToken.IsMissing) {
 
-						var insertionOffset = invocationExpression.Span.End - 1;
+            var insertionOffset = invocationExpression.Span.End - 1;
 
-						newOffset = insertionOffset;
+            newOffset = insertionOffset;
 
-						var text = ")";
-						newOffset++;
-						var expressionStatement = invocationExpression.Parent as ExpressionStatementSyntax;
-						if (expressionStatement != null) {
-							if (expressionStatement.SemicolonToken.IsMissing)
-								text = ");";
-							newOffset++;
-						}
-						document.Editor.InsertText (insertionOffset, text);
-						return true;
-					}
+            var text = ")";
+            newOffset++;
+            var expressionStatement = invocationExpression.Parent as ExpressionStatementSyntax;
+            if (expressionStatement != null) {
+              if (expressionStatement.SemicolonToken.IsMissing)
+                text = ");";
+              newOffset++;
+            }
+            document.Editor.InsertText (insertionOffset, text);
+            return true;
+          }
 
-				}
-			}
-			return false;
-		}
-	}
-
-
-	class BreakStatementCompleter : ConstructCompleter
-	{
-		public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
-		{
-			foreach (var breakStatementSyntax in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<BreakStatementSyntax> ()) {
-				if (breakStatementSyntax.SemicolonToken.IsMissing) {
-					var insertionOffset = breakStatementSyntax.Span.End - 1;
-					newOffset = insertionOffset;
-					newOffset++;
-					document.Editor.InsertText (insertionOffset, ";");
-					return true;
-				}
-			}
-			foreach (var breakStatementSyntax in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ContinueStatementSyntax> ()) {
-				if (breakStatementSyntax.SemicolonToken.IsMissing) {
-					var insertionOffset = breakStatementSyntax.Span.End - 1;
-					newOffset = insertionOffset;
-					newOffset++;
-					document.Editor.InsertText (insertionOffset, ";");
-					return true;
-				}
-			}
-			return false;
-		}
-	}
-
-	class ExpressionStatementCompleter : ConstructCompleter
-	{
-		public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
-		{
-			foreach (var expressionStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ExpressionStatementSyntax> ()) {
-				if (expressionStatement.SemicolonToken.IsMissing) {
-					var insertionOffset = expressionStatement.Span.End - 1;
-					newOffset = insertionOffset;
-					newOffset++;
-					document.Editor.InsertText (insertionOffset, ";");
-					return true;
-				}
-			}
-			return false;
-		}
-	}
-
-	class ReturnStatementCompleter : ConstructCompleter
-	{
-		public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
-		{
-			foreach (var throwStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ReturnStatementSyntax> ()) {
-				if (throwStatement.SemicolonToken.IsMissing) {
-					var insertionOffset = throwStatement.Span.End - 1;
-					newOffset = insertionOffset;
-					newOffset++;
-					document.Editor.InsertText (insertionOffset, ";");
-					return true;
-				}
-			}
-			return false;
-		}
-	}
-
-	class YieldReturnStatementCompleter : ConstructCompleter
-	{
-		public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
-		{
-			foreach (var yieldStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<YieldStatementSyntax> ()) {
-				if (yieldStatement.SemicolonToken.IsMissing) {
-					var insertionOffset = yieldStatement.Span.End - 1;
-					newOffset = insertionOffset;
-					newOffset++;
-					document.Editor.InsertText (insertionOffset, ";");
-					return true;
-				}
-			}
-			return false;
-		}
-	}
-
-	class ThrowStatementCompleter : ConstructCompleter
-	{
-		public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
-		{
-			foreach (var throwStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ThrowStatementSyntax> ()) {
-				if (throwStatement.SemicolonToken.IsMissing) {
-					var insertionOffset = throwStatement.Span.End - 1;
-					newOffset = insertionOffset;
-					newOffset++;
-					document.Editor.InsertText (insertionOffset, ";");
-					return true;
-				}
-			}
-			return false;
-		}
-	}
+        }
+      }
+      return false;
+    }
+  }
 
 
-	public class ConstructFixer
-	{
-		static readonly ConstructCompleter [] completer = {
-			new BreakStatementCompleter (),
-			new ThrowStatementCompleter (),
-			new ReturnStatementCompleter (),
-			new YieldReturnStatementCompleter (),
+  class BreakStatementCompleter : ConstructCompleter
+  {
+    public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
+    {
+      foreach (var breakStatementSyntax in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<BreakStatementSyntax> ()) {
+        if (breakStatementSyntax.SemicolonToken.IsMissing) {
+          var insertionOffset = breakStatementSyntax.Span.End - 1;
+          newOffset = insertionOffset;
+          newOffset++;
+          document.Editor.InsertText (insertionOffset, ";");
+          return true;
+        }
+      }
+      foreach (var breakStatementSyntax in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ContinueStatementSyntax> ()) {
+        if (breakStatementSyntax.SemicolonToken.IsMissing) {
+          var insertionOffset = breakStatementSyntax.Span.End - 1;
+          newOffset = insertionOffset;
+          newOffset++;
+          document.Editor.InsertText (insertionOffset, ";");
+          return true;
+        }
+      }
+      return false;
+    }
+  }
 
-			new InvocationCompleter (),
-			new ExpressionStatementCompleter ()
-		};
+  class ExpressionStatementCompleter : ConstructCompleter
+  {
+    public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
+    {
+      foreach (var expressionStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ExpressionStatementSyntax> ()) {
+        if (expressionStatement.SemicolonToken.IsMissing) {
+          var insertionOffset = expressionStatement.Span.End - 1;
+          newOffset = insertionOffset;
+          newOffset++;
+          document.Editor.InsertText (insertionOffset, ";");
+          return true;
+        }
+      }
+      return false;
+    }
+  }
 
-		// readonly OptionSet options;
+  class ReturnStatementCompleter : ConstructCompleter
+  {
+    public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
+    {
+      foreach (var throwStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ReturnStatementSyntax> ()) {
+        if (throwStatement.SemicolonToken.IsMissing) {
+          var insertionOffset = throwStatement.Span.End - 1;
+          newOffset = insertionOffset;
+          newOffset++;
+          document.Editor.InsertText (insertionOffset, ";");
+          return true;
+        }
+      }
+      return false;
+    }
+  }
 
-		public ConstructFixer (OptionSet options)
-		{
-			// this.options = options;
-		}
+  class YieldReturnStatementCompleter : ConstructCompleter
+  {
+    public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
+    {
+      foreach (var yieldStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<YieldStatementSyntax> ()) {
+        if (yieldStatement.SemicolonToken.IsMissing) {
+          var insertionOffset = yieldStatement.Span.End - 1;
+          newOffset = insertionOffset;
+          newOffset++;
+          document.Editor.InsertText (insertionOffset, ";");
+          return true;
+        }
+      }
+      return false;
+    }
+  }
 
-		public async Task<int> TryFix (MonoDevelop.Ide.Gui.Document document, int offset, CancellationToken token)
-		{
-			int newOffset = offset;
+  class ThrowStatementCompleter : ConstructCompleter
+  {
+    public override bool TryFix (ConstructFixer fixer, SyntaxNode syntaxTree, Ide.Gui.Document document, int location, ref int newOffset)
+    {
+      foreach (var throwStatement in syntaxTree.FindToken (location).Parent.AncestorsAndSelf ().OfType<ThrowStatementSyntax> ()) {
+        if (throwStatement.SemicolonToken.IsMissing) {
+          var insertionOffset = throwStatement.Span.End - 1;
+          newOffset = insertionOffset;
+          newOffset++;
+          document.Editor.InsertText (insertionOffset, ";");
+          return true;
+        }
+      }
+      return false;
+    }
+  }
 
-			var syntaxTree = await document.DocumentContext.AnalysisDocument.GetSyntaxRootAsync (token);
 
-			foreach (var c in completer) {
-				if (c.TryFix (this, syntaxTree, document, offset, ref newOffset)) {
-					return newOffset;
-				}
-			}
-			return -1;
-		}
-	}
+  public class ConstructFixer
+  {
+    static readonly ConstructCompleter [] completer = {
+      new BreakStatementCompleter (),
+      new ThrowStatementCompleter (),
+      new ReturnStatementCompleter (),
+      new YieldReturnStatementCompleter (),
+
+      new InvocationCompleter (),
+      new ExpressionStatementCompleter ()
+    };
+
+    // readonly OptionSet options;
+
+    public ConstructFixer (OptionSet options)
+    {
+      // this.options = options;
+    }
+
+    public async Task<int> TryFix (MonoDevelop.Ide.Gui.Document document, int offset, CancellationToken token)
+    {
+      int newOffset = offset;
+
+      var syntaxTree = await document.DocumentContext.AnalysisDocument.GetSyntaxRootAsync (token);
+
+      foreach (var c in completer) {
+        if (c.TryFix (this, syntaxTree, document, offset, ref newOffset)) {
+          return newOffset;
+        }
+      }
+      return -1;
+    }
+  }
 }
 

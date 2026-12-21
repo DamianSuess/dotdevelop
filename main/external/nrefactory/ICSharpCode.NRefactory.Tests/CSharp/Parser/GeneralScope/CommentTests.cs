@@ -22,110 +22,110 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.GeneralScope
 {
-	[TestFixture]
-	public class CommentTests
-	{
-		[Test]
-		public void SimpleComment()
-		{
-			string program = @"namespace NS {
+  [TestFixture]
+  public class CommentTests
+  {
+    [Test]
+    public void SimpleComment()
+    {
+      string program = @"namespace NS {
 	// Comment
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.SingleLine, c.CommentType);
-			Assert.AreEqual(" Comment", c.Content);
-		}
-		
-		[Test]
-		public void CStyleComment()
-		{
-			string program = @"namespace NS {
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.SingleLine, c.CommentType);
+      Assert.AreEqual(" Comment", c.Content);
+    }
+    
+    [Test]
+    public void CStyleComment()
+    {
+      string program = @"namespace NS {
 	/* Comment */
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.MultiLine, c.CommentType);
-			Assert.AreEqual(" Comment ", c.Content);
-		}
-		
-		[Test]
-		public void DocumentationComment()
-		{
-			string program = @"namespace NS {
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.MultiLine, c.CommentType);
+      Assert.AreEqual(" Comment ", c.Content);
+    }
+    
+    [Test]
+    public void DocumentationComment()
+    {
+      string program = @"namespace NS {
 	/// Comment
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.Documentation, c.CommentType);
-			Assert.AreEqual(" Comment", c.Content);
-		}
-		
-		[Test, Ignore("Parser bug")]
-		public void SimpleCommentWith4Slashes()
-		{
-			string program = @"namespace NS {
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.Documentation, c.CommentType);
+      Assert.AreEqual(" Comment", c.Content);
+    }
+    
+    [Test, Ignore("Parser bug")]
+    public void SimpleCommentWith4Slashes()
+    {
+      string program = @"namespace NS {
 	//// Comment
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.SingleLine, c.CommentType);
-			Assert.AreEqual("// Comment", c.Content);
-		}
-		
-		[Test]
-		public void MultilineDocumentationComment()
-		{
-			string program = @"namespace NS {
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.SingleLine, c.CommentType);
+      Assert.AreEqual("// Comment", c.Content);
+    }
+    
+    [Test]
+    public void MultilineDocumentationComment()
+    {
+      string program = @"namespace NS {
 	/** Comment */
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.MultiLineDocumentation, c.CommentType);
-			Assert.AreEqual(" Comment ", c.Content);
-		}
-		
-		[Test]
-		public void EmptyMultilineCommnet()
-		{
-			string program = @"namespace NS {
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.MultiLineDocumentation, c.CommentType);
+      Assert.AreEqual(" Comment ", c.Content);
+    }
+    
+    [Test]
+    public void EmptyMultilineCommnet()
+    {
+      string program = @"namespace NS {
 	/**/
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.MultiLine, c.CommentType);
-			Assert.AreEqual("", c.Content);
-		}
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.MultiLine, c.CommentType);
+      Assert.AreEqual("", c.Content);
+    }
 
-		[Test]
-		public void MultilineCommentWith3Stars()
-		{
-			string program = @"namespace NS {
+    [Test]
+    public void MultilineCommentWith3Stars()
+    {
+      string program = @"namespace NS {
 	/*** Comment */
 }";
-			NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
-			var c = ns.GetChildrenByRole(Roles.Comment).Single();
-			Assert.AreEqual(CommentType.MultiLine, c.CommentType);
-			Assert.AreEqual("** Comment ", c.Content);
-		}
+      NamespaceDeclaration ns = ParseUtilCSharp.ParseGlobal<NamespaceDeclaration>(program);
+      var c = ns.GetChildrenByRole(Roles.Comment).Single();
+      Assert.AreEqual(CommentType.MultiLine, c.CommentType);
+      Assert.AreEqual("** Comment ", c.Content);
+    }
 
-		[Test]
-		public void NoEmptyComments()
-		{
-			string program = @"#if foo
+    [Test]
+    public void NoEmptyComments()
+    {
+      string program = @"#if foo
 #undef a
 #endif";
-			var parser = new CSharpParser();
-			var syntaxTree = parser.Parse(program);
-			Assert.IsFalse(parser.HasErrors, string.Join(Environment.NewLine, parser.Errors.Select(e => string.Format("{0}: {1}", e.Region.BeginLine, e.Message))));
-			var roles = syntaxTree.Children.Select(c => c.Role).ToArray();
-			Assert.AreEqual(new Role[] {
-				Roles.PreProcessorDirective,
-				Roles.NewLine,
-				Roles.PreProcessorDirective,
-				Roles.NewLine,
-				Roles.PreProcessorDirective
-			}, roles);
-		}
-	}
+      var parser = new CSharpParser();
+      var syntaxTree = parser.Parse(program);
+      Assert.IsFalse(parser.HasErrors, string.Join(Environment.NewLine, parser.Errors.Select(e => string.Format("{0}: {1}", e.Region.BeginLine, e.Message))));
+      var roles = syntaxTree.Children.Select(c => c.Role).ToArray();
+      Assert.AreEqual(new Role[] {
+        Roles.PreProcessorDirective,
+        Roles.NewLine,
+        Roles.PreProcessorDirective,
+        Roles.NewLine,
+        Roles.PreProcessorDirective
+      }, roles);
+    }
+  }
 }

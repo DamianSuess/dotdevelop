@@ -30,40 +30,40 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CSharp.UnitTests
 {
-	class CSharpNUnitSourceCodeLocationFinder : NUnitSourceCodeLocationFinder
-	{
-		public override async System.Threading.Tasks.Task<SourceCodeLocation> GetSourceCodeLocationAsync (MonoDevelop.Projects.Project project, string fixtureTypeNamespace, string fixtureTypeName, string testName, System.Threading.CancellationToken cancellationToken)
-		{
-			var ctx = await IdeApp.TypeSystemService.GetCompilationAsync (project, cancellationToken).ConfigureAwait (false);
-			var cls = ctx?.Assembly?.GetTypeByMetadataName (string.IsNullOrEmpty (fixtureTypeNamespace) ? fixtureTypeName : fixtureTypeNamespace + "." + fixtureTypeName);
-			if (cls == null)
-				return null;
-			if (cls.Name != testName) {
-				foreach (var met in cls.GetMembers (testName).OfType<IMethodSymbol> ()) {
-					var loc = met.Locations.FirstOrDefault (l => l.IsInSource);
-					return ConvertToSourceCodeLocation (loc);
-				}
+  class CSharpNUnitSourceCodeLocationFinder : NUnitSourceCodeLocationFinder
+  {
+    public override async System.Threading.Tasks.Task<SourceCodeLocation> GetSourceCodeLocationAsync (MonoDevelop.Projects.Project project, string fixtureTypeNamespace, string fixtureTypeName, string testName, System.Threading.CancellationToken cancellationToken)
+    {
+      var ctx = await IdeApp.TypeSystemService.GetCompilationAsync (project, cancellationToken).ConfigureAwait (false);
+      var cls = ctx?.Assembly?.GetTypeByMetadataName (string.IsNullOrEmpty (fixtureTypeNamespace) ? fixtureTypeName : fixtureTypeNamespace + "." + fixtureTypeName);
+      if (cls == null)
+        return null;
+      if (cls.Name != testName) {
+        foreach (var met in cls.GetMembers (testName).OfType<IMethodSymbol> ()) {
+          var loc = met.Locations.FirstOrDefault (l => l.IsInSource);
+          return ConvertToSourceCodeLocation (loc);
+        }
 
-				int idx = testName != null ? testName.IndexOf ('(') : -1;
-				if (idx > 0) {
-					testName = testName.Substring (0, idx);
-					foreach (var met in cls.GetMembers (testName).OfType<IMethodSymbol> ()) {
-						var loc = met.Locations.FirstOrDefault (l => l.IsInSource);
-						return ConvertToSourceCodeLocation (loc);
-					}
-				}
-			}
-			var classLoc = cls.Locations.FirstOrDefault (l => l.IsInSource);
-			return ConvertToSourceCodeLocation (classLoc);
-		}
+        int idx = testName != null ? testName.IndexOf ('(') : -1;
+        if (idx > 0) {
+          testName = testName.Substring (0, idx);
+          foreach (var met in cls.GetMembers (testName).OfType<IMethodSymbol> ()) {
+            var loc = met.Locations.FirstOrDefault (l => l.IsInSource);
+            return ConvertToSourceCodeLocation (loc);
+          }
+        }
+      }
+      var classLoc = cls.Locations.FirstOrDefault (l => l.IsInSource);
+      return ConvertToSourceCodeLocation (classLoc);
+    }
 
 
-		SourceCodeLocation ConvertToSourceCodeLocation (Location loc)
-		{
-			var lineSpan = loc.GetLineSpan ();
-			return new SourceCodeLocation (loc.SourceTree.FilePath, lineSpan.StartLinePosition.Line, lineSpan.StartLinePosition.Character);
-		}
+    SourceCodeLocation ConvertToSourceCodeLocation (Location loc)
+    {
+      var lineSpan = loc.GetLineSpan ();
+      return new SourceCodeLocation (loc.SourceTree.FilePath, lineSpan.StartLinePosition.Line, lineSpan.StartLinePosition.Character);
+    }
 
-	}
+  }
 }
 

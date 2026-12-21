@@ -30,113 +30,113 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class PanedBackend: ViewBackend<NSSplitView,IPanedEventSink>, IPanedBackend
-	{
-		SplitViewDelegate viewDelegate;
-		NSView view1;
-		NSView view2;
-		
-		class SplitViewDelegate: NSSplitViewDelegate
-		{
-			public PanedBackend PanedBackend;
-			
-			public override void DidResizeSubviews (NSNotification notification)
-			{
-				PanedBackend.DidResizeSubviews ();
-			}
-		}
-		
-		public PanedBackend ()
-		{
-		}
+  public class PanedBackend: ViewBackend<NSSplitView,IPanedEventSink>, IPanedBackend
+  {
+    SplitViewDelegate viewDelegate;
+    NSView view1;
+    NSView view2;
+    
+    class SplitViewDelegate: NSSplitViewDelegate
+    {
+      public PanedBackend PanedBackend;
+      
+      public override void DidResizeSubviews (NSNotification notification)
+      {
+        PanedBackend.DidResizeSubviews ();
+      }
+    }
+    
+    public PanedBackend ()
+    {
+    }
 
-		#region IPanedBackend implementation
-		public void Initialize (Orientation dir)
-		{
-			ViewObject = new CustomSplitView ();
-			if (dir == Orientation.Horizontal)
-				Widget.IsVertical = true;
-			viewDelegate = new SplitViewDelegate () { PanedBackend = this };
-			Widget.Delegate = viewDelegate;
-		}
+    #region IPanedBackend implementation
+    public void Initialize (Orientation dir)
+    {
+      ViewObject = new CustomSplitView ();
+      if (dir == Orientation.Horizontal)
+        Widget.IsVertical = true;
+      viewDelegate = new SplitViewDelegate () { PanedBackend = this };
+      Widget.Delegate = viewDelegate;
+    }
 
-		public void SetPanel (int panel, IWidgetBackend widget, bool resize, bool shrink)
-		{
-			ViewBackend view = (ViewBackend) widget;
-			var w = GetWidgetWithPlacement (view);
-			RemovePanel (panel);
-			Widget.AddSubview (w);
-			Widget.AdjustSubviews ();
-			if (panel == 1)
-				view1 = w;
-			else
-				view2 = w;
-			view.NotifyPreferredSizeChanged ();
-		}
-		
-		void DidResizeSubviews ()
-		{
-			EventSink.OnPositionChanged ();
-		}
+    public void SetPanel (int panel, IWidgetBackend widget, bool resize, bool shrink)
+    {
+      ViewBackend view = (ViewBackend) widget;
+      var w = GetWidgetWithPlacement (view);
+      RemovePanel (panel);
+      Widget.AddSubview (w);
+      Widget.AdjustSubviews ();
+      if (panel == 1)
+        view1 = w;
+      else
+        view2 = w;
+      view.NotifyPreferredSizeChanged ();
+    }
+    
+    void DidResizeSubviews ()
+    {
+      EventSink.OnPositionChanged ();
+    }
 
-		public void UpdatePanel (int panel, bool resize, bool shrink)
-		{
-		}
+    public void UpdatePanel (int panel, bool resize, bool shrink)
+    {
+    }
 
-		public void RemovePanel (int panel)
-		{
-			if (panel == 1) {
-				if (view1 != null) {
-					view1.RemoveFromSuperview ();
-					RemoveChildPlacement (view1);
-					view1 = null;
-				}
-			} else {
-				if (view2 != null) {
-					view2.RemoveFromSuperview ();
-					RemoveChildPlacement (view2);
-					view2 = null;
-				}
-			}
-		}
+    public void RemovePanel (int panel)
+    {
+      if (panel == 1) {
+        if (view1 != null) {
+          view1.RemoveFromSuperview ();
+          RemoveChildPlacement (view1);
+          view1 = null;
+        }
+      } else {
+        if (view2 != null) {
+          view2.RemoveFromSuperview ();
+          RemoveChildPlacement (view2);
+          view2 = null;
+        }
+      }
+    }
 
-		public override void ReplaceChild (NSView oldChild, NSView newChild)
-		{
-			if (view1 != null)
-				view1.RemoveFromSuperview ();
-			if (view2 != null)
-				view2.RemoveFromSuperview ();
+    public override void ReplaceChild (NSView oldChild, NSView newChild)
+    {
+      if (view1 != null)
+        view1.RemoveFromSuperview ();
+      if (view2 != null)
+        view2.RemoveFromSuperview ();
 
-			if (oldChild == view1)
-				view1 = newChild;
-			else
-				view2 = newChild;
+      if (oldChild == view1)
+        view1 = newChild;
+      else
+        view2 = newChild;
 
-			if (view1 != null)
-				Widget.AddSubview (view1);
-			if (view2 != null)
-				Widget.AddSubview (view2);
-		}
+      if (view1 != null)
+        Widget.AddSubview (view1);
+      if (view2 != null)
+        Widget.AddSubview (view2);
+    }
 
-		public double Position {
-			get {
-				return 0;
-			}
-			set {
-			}
-		}
-		#endregion
-	}
-	
-	class CustomSplitView: NSSplitView, IViewObject
-	{
-		public NSView View {
-			get {
-				return this;
-			}
-		}
+    public double Position {
+      get {
+        return 0;
+      }
+      set {
+      }
+    }
+    #endregion
+  }
+  
+  class CustomSplitView: NSSplitView, IViewObject
+  {
+    public NSView View {
+      get {
+        return this;
+      }
+    }
 
-		public ViewBackend Backend { get; set; }
-	}
+    public ViewBackend Backend { get; set; }
+  }
 }
 

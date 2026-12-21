@@ -27,125 +27,125 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ExtractFieldTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestWrongContext1 ()
-		{
-			TestWrongContext<ExtractFieldAction> (
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$foo = 2;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-		}
-		
-		[Test]
-		public void TestWrongContext2 ()
-		{
-			TestWrongContext<ExtractFieldAction> (
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	int foo;" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		$foo = 2;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-		}
+  [TestFixture]
+  public class ExtractFieldTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestWrongContext1 ()
+    {
+      TestWrongContext<ExtractFieldAction> (
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$foo = 2;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+    }
+    
+    [Test]
+    public void TestWrongContext2 ()
+    {
+      TestWrongContext<ExtractFieldAction> (
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	int foo;" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		$foo = 2;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+    }
 
-		[Test]
-		public void TestLocalInitializer()
-		{
-			string result = RunContextAction (
-				new ExtractFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		int $foo = 5;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			Console.WriteLine (result);
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int foo;" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		foo = 5;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+    [Test]
+    public void TestLocalInitializer()
+    {
+      string result = RunContextAction (
+        new ExtractFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		int $foo = 5;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      Console.WriteLine (result);
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int foo;" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		foo = 5;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test]
-		public void TestLocalDeclaration()
-		{
-			string result = RunContextAction (
-				new ExtractFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		int $foo;" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			Console.WriteLine (result);
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int foo;" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		[Test]
-		public void TestCtorParam ()
-		{
-			string result = RunContextAction (
-				new ExtractFieldAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	TestClass (int $foo)" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
+    [Test]
+    public void TestLocalDeclaration()
+    {
+      string result = RunContextAction (
+        new ExtractFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		int $foo;" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      Console.WriteLine (result);
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int foo;" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    [Test]
+    public void TestCtorParam ()
+    {
+      string result = RunContextAction (
+        new ExtractFieldAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	TestClass (int $foo)" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
 
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int foo;" + Environment.NewLine +
-				"	TestClass (int foo)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		this.foo = foo;" + Environment.NewLine +
-				"		" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int foo;" + Environment.NewLine +
+        "	TestClass (int foo)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		this.foo = foo;" + Environment.NewLine +
+        "		" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test]
-		public void TestConstructor ()
-		{
-			Test<ExtractFieldAction>(@"
+    [Test]
+    public void TestConstructor ()
+    {
+      Test<ExtractFieldAction>(@"
 class TestClass
 {
 	TestClass () {
@@ -159,12 +159,12 @@ class TestClass
 		i = 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestGetter ()
-		{
-			Test<ExtractFieldAction>(@"
+    [Test]
+    public void TestGetter ()
+    {
+      Test<ExtractFieldAction>(@"
 class TestClass
 {
 	static int X {
@@ -184,12 +184,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTypeInferenceDeclaration ()
-		{
-			Test<ExtractFieldAction> (@"
+    [Test]
+    public void TestTypeInferenceDeclaration ()
+    {
+      Test<ExtractFieldAction> (@"
 class TestClass
 {
 	void Test ()
@@ -205,12 +205,12 @@ class TestClass
 		i = 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTypeInferenceAnonymousType ()
-		{
-			TestWrongContext<ExtractFieldAction> (@"
+    [Test]
+    public void TestTypeInferenceAnonymousType ()
+    {
+      TestWrongContext<ExtractFieldAction> (@"
 class TestClass
 {
 	void Test ()
@@ -219,12 +219,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestTypeInferenceAnonymousArrayType ()
-		{
-			TestWrongContext<ExtractFieldAction> (@"
+    [Test]
+    public void TestTypeInferenceAnonymousArrayType ()
+    {
+      TestWrongContext<ExtractFieldAction> (@"
 class TestClass
 {
 	void Test ()
@@ -233,12 +233,12 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestStaticField ()
-		{
-			Test<ExtractFieldAction> (@"
+    [Test]
+    public void TestStaticField ()
+    {
+      Test<ExtractFieldAction> (@"
 class TestClass
 {
 	static void Test ()
@@ -254,7 +254,7 @@ class TestClass
 		i = 0;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

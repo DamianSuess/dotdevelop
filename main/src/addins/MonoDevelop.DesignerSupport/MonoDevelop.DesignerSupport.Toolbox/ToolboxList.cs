@@ -39,10 +39,10 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	public class ToolboxList : List<ItemToolboxNode>
-	{
-		public ToolboxList ()
-		{
-		}
-	}
+  public class ToolboxList : List<ItemToolboxNode>
+  {
+    public ToolboxList ()
+    {
+    }
+  }
 }

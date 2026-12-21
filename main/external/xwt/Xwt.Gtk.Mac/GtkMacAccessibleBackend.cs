@@ -35,186 +35,186 @@ using GtkWidget = Gtk.Widget;
 
 namespace Xwt.Gtk.Mac
 {
-	public partial class GtkMacAccessibleBackend : AccessibleBackend
-	{
-		public GtkMacAccessibleBackend ()
-		{
-		}
+  public partial class GtkMacAccessibleBackend : AccessibleBackend
+  {
+    public GtkMacAccessibleBackend ()
+    {
+    }
 
-		const string XamarinPrivateAtkCocoaNSAccessibilityKey = "xamarin-private-atkcocoa-nsaccessibility";
-		internal static INSAccessibility GetNSAccessibilityElement (GLib.Object o)
-		{
-			IntPtr handle = GtkWorkarounds.GetData (o, XamarinPrivateAtkCocoaNSAccessibilityKey);
+    const string XamarinPrivateAtkCocoaNSAccessibilityKey = "xamarin-private-atkcocoa-nsaccessibility";
+    internal static INSAccessibility GetNSAccessibilityElement (GLib.Object o)
+    {
+      IntPtr handle = GtkWorkarounds.GetData (o, XamarinPrivateAtkCocoaNSAccessibilityKey);
 
-			// The object returned could either be an NSAccessibilityElement or it might be an NSObject that implements INSAccessibility
-			return Runtime.GetNSObject<NSObject> (handle, false) as INSAccessibility;
-		}
+      // The object returned could either be an NSAccessibilityElement or it might be an NSObject that implements INSAccessibility
+      return Runtime.GetNSObject<NSObject> (handle, false) as INSAccessibility;
+    }
 
-		public override bool IsAccessible {
-			get {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return false;
-				}
-				return nsa.AccessibilityElement;
-			}
-			set {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return;
-				}
-				nsa.AccessibilityElement = value;
-			}
-		}
+    public override bool IsAccessible {
+      get {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return false;
+        }
+        return nsa.AccessibilityElement;
+      }
+      set {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return;
+        }
+        nsa.AccessibilityElement = value;
+      }
+    }
 
-		public override string Label {
-			get {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return null;
-				}
-				return nsa.AccessibilityLabel;
-			}
-			set {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return;
-				}
-				nsa.AccessibilityLabel = value;
-			}
-		}
+    public override string Label {
+      get {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return null;
+        }
+        return nsa.AccessibilityLabel;
+      }
+      set {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return;
+        }
+        nsa.AccessibilityLabel = value;
+      }
+    }
 
-		public override string RoleDescription {
-			get {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return null;
-				}
-				return nsa.AccessibilityRoleDescription;
-			}
-			set {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return;
-				}
-				nsa.AccessibilityRoleDescription = value;
-			}
-		}
+    public override string RoleDescription {
+      get {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return null;
+        }
+        return nsa.AccessibilityRoleDescription;
+      }
+      set {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return;
+        }
+        nsa.AccessibilityRoleDescription = value;
+      }
+    }
 
-		public override string Title {
-			get {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return null;
-				}
-				return nsa.AccessibilityTitle;
-			}
-			set {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return;
-				}
-				nsa.AccessibilityTitle = value;
-			}
-		}
+    public override string Title {
+      get {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return null;
+        }
+        return nsa.AccessibilityTitle;
+      }
+      set {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return;
+        }
+        nsa.AccessibilityTitle = value;
+      }
+    }
 
-		public override Widget LabelWidget
-		{
-			set
-			{
-				var nsa = GetNSAccessibilityElement(widget.Accessible);
-				if (nsa == null)
-					return;
+    public override Widget LabelWidget
+    {
+      set
+      {
+        var nsa = GetNSAccessibilityElement(widget.Accessible);
+        if (nsa == null)
+          return;
 
-				NSObject lnsa = null;
-				var label = value?.Surface?.NativeWidget;
-				if (label is NSObject)
-					lnsa = (NSObject)label;
-				else if (label is GtkWidget) {
-					lnsa = GetNSAccessibilityElement(((GtkWidget)label).Accessible) as NSObject;
-				}
+        NSObject lnsa = null;
+        var label = value?.Surface?.NativeWidget;
+        if (label is NSObject)
+          lnsa = (NSObject)label;
+        else if (label is GtkWidget) {
+          lnsa = GetNSAccessibilityElement(((GtkWidget)label).Accessible) as NSObject;
+        }
 
-				nsa.AccessibilityTitleUIElement = lnsa;
-			}
-		}
+        nsa.AccessibilityTitleUIElement = lnsa;
+      }
+    }
 
-		public override Uri Uri {
-			get {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return null;
-				}
+    public override Uri Uri {
+      get {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return null;
+        }
 
-				var url = nsa.AccessibilityUrl;
-				return new Uri (url.AbsoluteString);
-			}
-			set {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return;
-				}
+        var url = nsa.AccessibilityUrl;
+        return new Uri (url.AbsoluteString);
+      }
+      set {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return;
+        }
 
-				nsa.AccessibilityUrl = new NSUrl (value.AbsoluteUri);
-			}
-		}
+        nsa.AccessibilityUrl = new NSUrl (value.AbsoluteUri);
+      }
+    }
 
-		public override Rectangle Bounds {
-			get {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return Rectangle.Zero;
-				}
-				var r = nsa.AccessibilityFrame;
-				return new Rectangle (r.X, r.Y, r.Width, r.Height);
-			}
-			set {
-				var nsa = GetNSAccessibilityElement (widget.Accessible);
-				if (nsa == null) {
-					return;
-				}
-				nsa.AccessibilityFrame = new CGRect ((nfloat)value.X, (nfloat)value.Y, (nfloat)value.Width, (nfloat)value.Height); ;
-			}
-		}
+    public override Rectangle Bounds {
+      get {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return Rectangle.Zero;
+        }
+        var r = nsa.AccessibilityFrame;
+        return new Rectangle (r.X, r.Y, r.Width, r.Height);
+      }
+      set {
+        var nsa = GetNSAccessibilityElement (widget.Accessible);
+        if (nsa == null) {
+          return;
+        }
+        nsa.AccessibilityFrame = new CGRect ((nfloat)value.X, (nfloat)value.Y, (nfloat)value.Width, (nfloat)value.Height); ;
+      }
+    }
 
-		public override void AddChild (object nativeChild)
-		{
-			var nsa = GetNSAccessibilityElement (widget.Accessible);
-			if (nsa == null) {
-				return;
-			}
+    public override void AddChild (object nativeChild)
+    {
+      var nsa = GetNSAccessibilityElement (widget.Accessible);
+      if (nsa == null) {
+        return;
+      }
 
-			var parent = nsa as NSAccessibilityElement;
-			if (parent != null) {
-				var child = nativeChild as NSAccessibilityElement;
-				if (child == null) {
-					throw new ArgumentException ($"{nativeChild.GetType ().ToString ()} - should be NSAccessibilityElement", nameof (nativeChild));
-				}
-				parent.AccessibilityAddChildElement (child);
-			}
-		}
+      var parent = nsa as NSAccessibilityElement;
+      if (parent != null) {
+        var child = nativeChild as NSAccessibilityElement;
+        if (child == null) {
+          throw new ArgumentException ($"{nativeChild.GetType ().ToString ()} - should be NSAccessibilityElement", nameof (nativeChild));
+        }
+        parent.AccessibilityAddChildElement (child);
+      }
+    }
 
-		public override void RemoveChild (object nativeChild)
-		{
-			var nsa = GetNSAccessibilityElement (widget.Accessible);
-			if (nsa == null) {
-				return;
-			}
+    public override void RemoveChild (object nativeChild)
+    {
+      var nsa = GetNSAccessibilityElement (widget.Accessible);
+      if (nsa == null) {
+        return;
+      }
 
-			var parent = nsa as NSAccessibilityElement;
+      var parent = nsa as NSAccessibilityElement;
 
-			if (parent != null) {
-				parent.AccessibilityChildren = parent.AccessibilityChildren.Where(c => c != nativeChild).ToArray ();
-			}
-		}
+      if (parent != null) {
+        parent.AccessibilityChildren = parent.AccessibilityChildren.Where(c => c != nativeChild).ToArray ();
+      }
+    }
 
-		public override void RemoveAllChildren ()
-		{
-			var nsa = GetNSAccessibilityElement (widget.Accessible);
-			if (nsa == null) {
-				return;
-			}
+    public override void RemoveAllChildren ()
+    {
+      var nsa = GetNSAccessibilityElement (widget.Accessible);
+      if (nsa == null) {
+        return;
+      }
 
-			nsa.AccessibilityChildren = null;
-		}
-	}
+      nsa.AccessibilityChildren = null;
+    }
+  }
 }

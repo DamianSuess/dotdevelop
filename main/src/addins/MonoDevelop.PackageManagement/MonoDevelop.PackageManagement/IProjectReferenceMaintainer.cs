@@ -30,10 +30,10 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	interface IProjectReferenceMaintainer
-	{
-		IEnumerable<ProjectReference> GetReferences ();
-		Task AddReference (ProjectReference reference);
-		Task RemoveReference (ProjectReference reference);
-	}
+  interface IProjectReferenceMaintainer
+  {
+    IEnumerable<ProjectReference> GetReferences ();
+    Task AddReference (ProjectReference reference);
+    Task RemoveReference (ProjectReference reference);
+  }
 }

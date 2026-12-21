@@ -2,7 +2,7 @@
 // Unit tests for ArrayFieldsShouldNotBeReadOnlyRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -35,120 +35,120 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security {
 
-	public class HasStaticPublicReadonlyArray {
-		public static readonly string [] Array;
-	}
+  public class HasStaticPublicReadonlyArray {
+    public static readonly string [] Array;
+  }
 
-	public class HasPublicReadonlyArray {
-		public readonly string [] Array;
-	}
+  public class HasPublicReadonlyArray {
+    public readonly string [] Array;
+  }
 
-	public class HasProtectedReadonlyArray {
-		protected readonly string [] Array;
-	}
+  public class HasProtectedReadonlyArray {
+    protected readonly string [] Array;
+  }
 
-	public class HasInternalReadonlyArray {
-		internal readonly string [] Array;
-	}
+  public class HasInternalReadonlyArray {
+    internal readonly string [] Array;
+  }
 
-	public class HasPrivateReadonlyArray {
-		private readonly string [] Array;
-	}
+  public class HasPrivateReadonlyArray {
+    private readonly string [] Array;
+  }
 
-	public class HasNoReadonlyArray {
-		public readonly string NoArray;
-	}
+  public class HasNoReadonlyArray {
+    public readonly string NoArray;
+  }
 
-	public class HasPublicArray {
-		public string [] Array;
-	}
+  public class HasPublicArray {
+    public string [] Array;
+  }
 
-	public struct StructHasStaticPublicReadonlyArray {
-		public static readonly string [] Array;
-	}
+  public struct StructHasStaticPublicReadonlyArray {
+    public static readonly string [] Array;
+  }
 
-	public struct StructHasPublicReadonlyArray {
-		public readonly string [] Array;
-	}
+  public struct StructHasPublicReadonlyArray {
+    public readonly string [] Array;
+  }
 
 /* this does not compile 
-	public struct StructHasProtectedReadonlyArray {
-		protected readonly string [] Array;
-	}
+  public struct StructHasProtectedReadonlyArray {
+    protected readonly string [] Array;
+  }
 */
-	public struct StructHasInternalReadonlyArray {
-		internal readonly string [] Array;
-	}
+  public struct StructHasInternalReadonlyArray {
+    internal readonly string [] Array;
+  }
 
-	public struct StructHasPrivateReadonlyArray {
-		private readonly string [] Array;
-	}
+  public struct StructHasPrivateReadonlyArray {
+    private readonly string [] Array;
+  }
 
-	public struct StructHasNoReadonlyArray {
-		public readonly string NoArray;
-	}
+  public struct StructHasNoReadonlyArray {
+    public readonly string NoArray;
+  }
 
-	public struct StructHasPublicArray {
-		public string [] Array;
-	}
+  public struct StructHasPublicArray {
+    public string [] Array;
+  }
 
-	[TestFixture]
-	public class ArrayFieldsShouldNotBeReadOnlyTest : TypeRuleTestFixture<ArrayFieldsShouldNotBeReadOnlyRule> {
+  [TestFixture]
+  public class ArrayFieldsShouldNotBeReadOnlyTest : TypeRuleTestFixture<ArrayFieldsShouldNotBeReadOnlyRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+    }
 
-		[Test]
-		public void TestHasStaticPublicReadonlyArray ()
-		{
-			AssertRuleFailure<HasStaticPublicReadonlyArray> (1);
-			AssertRuleFailure<StructHasStaticPublicReadonlyArray> (1);
-		}
+    [Test]
+    public void TestHasStaticPublicReadonlyArray ()
+    {
+      AssertRuleFailure<HasStaticPublicReadonlyArray> (1);
+      AssertRuleFailure<StructHasStaticPublicReadonlyArray> (1);
+    }
 
-		[Test]
-		public void TestHasPublicReadonlyArray ()
-		{
-			AssertRuleFailure<HasPublicReadonlyArray> (1);
-			AssertRuleFailure<StructHasPublicReadonlyArray> (1);
-		}
+    [Test]
+    public void TestHasPublicReadonlyArray ()
+    {
+      AssertRuleFailure<HasPublicReadonlyArray> (1);
+      AssertRuleFailure<StructHasPublicReadonlyArray> (1);
+    }
 
-		[Test]
-		public void TestHasProtectedReadonlyArray ()
-		{
-			AssertRuleFailure<HasProtectedReadonlyArray> (1);
-		}
+    [Test]
+    public void TestHasProtectedReadonlyArray ()
+    {
+      AssertRuleFailure<HasProtectedReadonlyArray> (1);
+    }
 
-		[Test]
-		public void TestHasInternalReadonlyArray ()
-		{
-			AssertRuleSuccess<HasInternalReadonlyArray> ();
-			AssertRuleSuccess<StructHasInternalReadonlyArray> ();
-		}
+    [Test]
+    public void TestHasInternalReadonlyArray ()
+    {
+      AssertRuleSuccess<HasInternalReadonlyArray> ();
+      AssertRuleSuccess<StructHasInternalReadonlyArray> ();
+    }
 
-		[Test]
-		public void TestHasPrivateReadonlyArray ()
-		{
-			AssertRuleSuccess<HasPrivateReadonlyArray> ();
-			AssertRuleSuccess<StructHasPrivateReadonlyArray> ();
-		}
+    [Test]
+    public void TestHasPrivateReadonlyArray ()
+    {
+      AssertRuleSuccess<HasPrivateReadonlyArray> ();
+      AssertRuleSuccess<StructHasPrivateReadonlyArray> ();
+    }
 
-		[Test]
-		public void TestHasNoReadonlyArray ()
-		{
-			AssertRuleSuccess<HasNoReadonlyArray> ();
-			AssertRuleSuccess<StructHasNoReadonlyArray> ();
-		}
+    [Test]
+    public void TestHasNoReadonlyArray ()
+    {
+      AssertRuleSuccess<HasNoReadonlyArray> ();
+      AssertRuleSuccess<StructHasNoReadonlyArray> ();
+    }
 
-		[Test]
-		public void TestHasPublicArray ()
-		{
-			AssertRuleSuccess<HasNoReadonlyArray> ();
-			AssertRuleSuccess<StructHasNoReadonlyArray> ();
-		}
-	}
+    [Test]
+    public void TestHasPublicArray ()
+    {
+      AssertRuleSuccess<HasNoReadonlyArray> ();
+      AssertRuleSuccess<StructHasNoReadonlyArray> ();
+    }
+  }
 }

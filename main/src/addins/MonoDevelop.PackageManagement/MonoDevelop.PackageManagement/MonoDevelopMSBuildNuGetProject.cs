@@ -30,31 +30,31 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class MonoDevelopMSBuildNuGetProject : MSBuildNuGetProject, IHasDotNetProject, IHasProjectReferenceMaintainer
-	{
-		MonoDevelopMSBuildNuGetProjectSystem projectSystem;
+  class MonoDevelopMSBuildNuGetProject : MSBuildNuGetProject, IHasDotNetProject, IHasProjectReferenceMaintainer
+  {
+    MonoDevelopMSBuildNuGetProjectSystem projectSystem;
 
-		public MonoDevelopMSBuildNuGetProject (
-			MonoDevelopMSBuildNuGetProjectSystem projectSystem,
-			string folderNuGetProjectFullPath,
-			string packagesConfigFolderPath)
-			: base (projectSystem, folderNuGetProjectFullPath, packagesConfigFolderPath)
-		{
-			this.projectSystem = projectSystem;
-		}
+    public MonoDevelopMSBuildNuGetProject (
+      MonoDevelopMSBuildNuGetProjectSystem projectSystem,
+      string folderNuGetProjectFullPath,
+      string packagesConfigFolderPath)
+      : base (projectSystem, folderNuGetProjectFullPath, packagesConfigFolderPath)
+    {
+      this.projectSystem = projectSystem;
+    }
 
-		public Task SaveProject ()
-		{
-			return projectSystem.SaveProject ();
-		}
+    public Task SaveProject ()
+    {
+      return projectSystem.SaveProject ();
+    }
 
-		public IDotNetProject Project {
-			get { return projectSystem.Project; }
-		}
+    public IDotNetProject Project {
+      get { return projectSystem.Project; }
+    }
 
-		public IProjectReferenceMaintainer ProjectReferenceMaintainer {
-			get { return projectSystem.ProjectReferenceMaintainer; }
-			set { projectSystem.ProjectReferenceMaintainer = value; }
-		}
-	}
+    public IProjectReferenceMaintainer ProjectReferenceMaintainer {
+      get { return projectSystem.ProjectReferenceMaintainer; }
+      set { projectSystem.ProjectReferenceMaintainer = value; }
+    }
+  }
 }

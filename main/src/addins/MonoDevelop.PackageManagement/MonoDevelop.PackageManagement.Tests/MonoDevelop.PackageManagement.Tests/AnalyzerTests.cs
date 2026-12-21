@@ -34,35 +34,35 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class AnalyzerTests : RestoreTestBase
-	{
-		/// <summary>
-		/// Tests that SDK and non-SDK project with PackageReferences resolves the Analyzers used by the project.
-		/// </summary>
-		[Test]
-		public async Task StyleCopAnalyzer ()
-		{
-			string solutionFileName = Util.GetSampleProject ("StyleCopAnalyzer", "StyleCopAnalyzer.sln");
-			solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			CreateNuGetConfigFile (solution.BaseDirectory);
-			var netStandardProject = (DotNetProject)solution.FindProjectByName ("NetStandard");
-			var packageReferenceProject = (DotNetProject)solution.FindProjectByName ("NetFramework");
+  [TestFixture]
+  public class AnalyzerTests : RestoreTestBase
+  {
+    /// <summary>
+    /// Tests that SDK and non-SDK project with PackageReferences resolves the Analyzers used by the project.
+    /// </summary>
+    [Test]
+    public async Task StyleCopAnalyzer ()
+    {
+      string solutionFileName = Util.GetSampleProject ("StyleCopAnalyzer", "StyleCopAnalyzer.sln");
+      solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      CreateNuGetConfigFile (solution.BaseDirectory);
+      var netStandardProject = (DotNetProject)solution.FindProjectByName ("NetStandard");
+      var packageReferenceProject = (DotNetProject)solution.FindProjectByName ("NetFramework");
 
-			var process = Process.Start ("msbuild", $"/t:Restore /p:RestoreDisableParallel=true \"{solutionFileName}\"");
-			Assert.IsTrue (process.WaitForExit (120000), "Timeout restoring NuGet packages.");
-			Assert.AreEqual (0, process.ExitCode);
+      var process = Process.Start ("msbuild", $"/t:Restore /p:RestoreDisableParallel=true \"{solutionFileName}\"");
+      Assert.IsTrue (process.WaitForExit (120000), "Timeout restoring NuGet packages.");
+      Assert.AreEqual (0, process.ExitCode);
 
-			var netStandardProjectAnalyzers = await netStandardProject.GetAnalyzerFilesAsync (ConfigurationSelector.Default);
-			var packageReferenceProjectAnalyzers = await packageReferenceProject.GetAnalyzerFilesAsync (ConfigurationSelector.Default);
+      var netStandardProjectAnalyzers = await netStandardProject.GetAnalyzerFilesAsync (ConfigurationSelector.Default);
+      var packageReferenceProjectAnalyzers = await packageReferenceProject.GetAnalyzerFilesAsync (ConfigurationSelector.Default);
 
-			var netStandardProjectAnalyzerFileNames = netStandardProjectAnalyzers.Select (f => f.FileName).ToArray ();
-			var packageReferenceProjectAnalyzerFileNames = packageReferenceProjectAnalyzers.Select (f => f.FileName).ToArray ();
+      var netStandardProjectAnalyzerFileNames = netStandardProjectAnalyzers.Select (f => f.FileName).ToArray ();
+      var packageReferenceProjectAnalyzerFileNames = packageReferenceProjectAnalyzers.Select (f => f.FileName).ToArray ();
 
-			Assert.That (packageReferenceProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.dll"));
-			Assert.That (packageReferenceProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.CodeFixes.dll"));
-			Assert.That (netStandardProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.dll"));
-			Assert.That (netStandardProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.CodeFixes.dll"));
-		}
-	}
+      Assert.That (packageReferenceProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.dll"));
+      Assert.That (packageReferenceProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.CodeFixes.dll"));
+      Assert.That (netStandardProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.dll"));
+      Assert.That (netStandardProjectAnalyzerFileNames, Contains.Item ("StyleCop.Analyzers.CodeFixes.dll"));
+    }
+  }
 }

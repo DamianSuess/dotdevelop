@@ -29,37 +29,37 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal class UpdateAllPackagesInProjectHandler : PackagesCommandHandler
-	{
-		protected override void Run ()
-		{
-			try {
-				Update ();
-			} catch (Exception ex) {
-				ShowStatusBarError (ex);
-			}
-		}
+  internal class UpdateAllPackagesInProjectHandler : PackagesCommandHandler
+  {
+    protected override void Run ()
+    {
+      try {
+        Update ();
+      } catch (Exception ex) {
+        ShowStatusBarError (ex);
+      }
+    }
 
-		void Update ()
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (GetSelectedSolution ());
-			var project = GetSelectedDotNetProject ();
-			var action = new UpdateAllNuGetPackagesInProjectAction (solutionManager, project);
+    void Update ()
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (GetSelectedSolution ());
+      var project = GetSelectedDotNetProject ();
+      var action = new UpdateAllNuGetPackagesInProjectAction (solutionManager, project);
 
-			var progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInProjectMessage (new DotNetProjectProxy (project));
-			PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
-		}
+      var progressMessage = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInProjectMessage (new DotNetProjectProxy (project));
+      PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
+    }
 
-		void ShowStatusBarError (Exception ex)
-		{
-			ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInProjectMessage ();
-			PackageManagementServices.BackgroundPackageActionRunner.ShowError (message, ex);
-		}
+    void ShowStatusBarError (Exception ex)
+    {
+      ProgressMonitorStatusMessage message = ProgressMonitorStatusMessageFactory.CreateUpdatingPackagesInProjectMessage ();
+      PackageManagementServices.BackgroundPackageActionRunner.ShowError (message, ex);
+    }
 
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = CanUpdatePackagesForSelectedDotNetProject ();
-		}
-	}
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = CanUpdatePackagesForSelectedDotNetProject ();
+    }
+  }
 }
 

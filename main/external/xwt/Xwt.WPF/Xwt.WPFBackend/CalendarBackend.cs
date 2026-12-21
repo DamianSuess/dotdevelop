@@ -31,85 +31,85 @@ using WindowsCalendar = System.Windows.Controls.Calendar;
 
 namespace Xwt.WPFBackend
 {
-	public class CalendarBackend: WidgetBackend, ICalendarBackend
-	{
-		public CalendarBackend ()
-		{
-			Widget = new WindowsCalendar ();
-			Widget.DisplayMode = CalendarMode.Month;
-			Widget.IsTodayHighlighted = true;
-			Widget.SelectionMode = CalendarSelectionMode.SingleDate;
-		}
+  public class CalendarBackend: WidgetBackend, ICalendarBackend
+  {
+    public CalendarBackend ()
+    {
+      Widget = new WindowsCalendar ();
+      Widget.DisplayMode = CalendarMode.Month;
+      Widget.IsTodayHighlighted = true;
+      Widget.SelectionMode = CalendarSelectionMode.SingleDate;
+    }
 
-		protected virtual WindowsCalendar Calendar {
-			get { return (WindowsCalendar)base.Widget; }
-		}
+    protected virtual WindowsCalendar Calendar {
+      get { return (WindowsCalendar)base.Widget; }
+    }
 
-		protected new WindowsCalendar Widget {
-			get { return Calendar; }
-			set { base.Widget = value; }
-		}
+    protected new WindowsCalendar Widget {
+      get { return Calendar; }
+      set { base.Widget = value; }
+    }
 
-		protected new ICalendarEventSink EventSink {
-			get { return (ICalendarEventSink)base.EventSink; }
-		}
+    protected new ICalendarEventSink EventSink {
+      get { return (ICalendarEventSink)base.EventSink; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is CalendarEvent) {
-				if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
-					Widget.SelectedDatesChanged += HandleValueChanged;
-			}
-		}
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is CalendarEvent) {
+        if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
+          Widget.SelectedDatesChanged += HandleValueChanged;
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is CalendarEvent) {
-				if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
-					Widget.SelectedDatesChanged -= HandleValueChanged;
-			}
-		}
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is CalendarEvent) {
+        if ((CalendarEvent)eventId == CalendarEvent.ValueChanged)
+          Widget.SelectedDatesChanged -= HandleValueChanged;
+      }
+    }
 
-		public DateTime Date {
-			get {
-				return Calendar.SelectedDate ?? Calendar.DisplayDate;
-			}
-			set {
-				Calendar.DisplayDate = value;
-				Calendar.SelectedDate = value;
-			}
-		}
+    public DateTime Date {
+      get {
+        return Calendar.SelectedDate ?? Calendar.DisplayDate;
+      }
+      set {
+        Calendar.DisplayDate = value;
+        Calendar.SelectedDate = value;
+      }
+    }
 
-		public DateTime MinimumDate {
-			get {
-				return Widget.DisplayDateStart ?? DateTime.MinValue;
-			}
-			set {
-				if (Widget.SelectedDate < value) {
-					Widget.SelectedDate = value;
-				}
-				Widget.DisplayDateStart = value;
-			}
-		}
+    public DateTime MinimumDate {
+      get {
+        return Widget.DisplayDateStart ?? DateTime.MinValue;
+      }
+      set {
+        if (Widget.SelectedDate < value) {
+          Widget.SelectedDate = value;
+        }
+        Widget.DisplayDateStart = value;
+      }
+    }
 
-		public DateTime MaximumDate {
-			get {
-				return Widget.DisplayDateEnd ?? DateTime.MaxValue;
-			}
-			set {
-				if (Widget.SelectedDate > value) {
-					Widget.SelectedDate = value;
-				}
-				Widget.DisplayDateEnd = value;
-			}
-		}
+    public DateTime MaximumDate {
+      get {
+        return Widget.DisplayDateEnd ?? DateTime.MaxValue;
+      }
+      set {
+        if (Widget.SelectedDate > value) {
+          Widget.SelectedDate = value;
+        }
+        Widget.DisplayDateEnd = value;
+      }
+    }
 
-		void HandleValueChanged (object sender, EventArgs e)
-		{
-			Context.InvokeUserCode (EventSink.OnValueChanged);
-		}
-	}
+    void HandleValueChanged (object sender, EventArgs e)
+    {
+      Context.InvokeUserCode (EventSink.OnValueChanged);
+    }
+  }
 }
 

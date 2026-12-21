@@ -30,80 +30,80 @@ using NuGet.ProjectModel;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class DependencyGraphContextExtensions
-	{
-		public static void AddToCache (this DependencyGraphCacheContext context, DependencyGraphSpec dependencyGraphSpec)
-		{
-			if (context == null)
-				return;
+  static class DependencyGraphContextExtensions
+  {
+    public static void AddToCache (this DependencyGraphCacheContext context, DependencyGraphSpec dependencyGraphSpec)
+    {
+      if (context == null)
+        return;
 
-			foreach (PackageSpec packageSpec in dependencyGraphSpec.Projects) {
-				if (CanCachePackageSpec (packageSpec)) {
-					AddToCache (context, packageSpec);
-				}
-			}
-		}
+      foreach (PackageSpec packageSpec in dependencyGraphSpec.Projects) {
+        if (CanCachePackageSpec (packageSpec)) {
+          AddToCache (context, packageSpec);
+        }
+      }
+    }
 
-		static bool CanCachePackageSpec (PackageSpec packageSpec)
-		{
-			if (packageSpec.RestoreMetadata == null)
-				return false;
+    static bool CanCachePackageSpec (PackageSpec packageSpec)
+    {
+      if (packageSpec.RestoreMetadata == null)
+        return false;
 
-			ProjectStyle style = packageSpec.RestoreMetadata.ProjectStyle;
+      ProjectStyle style = packageSpec.RestoreMetadata.ProjectStyle;
 
-			return style == ProjectStyle.PackageReference ||
-				style == ProjectStyle.ProjectJson ||
-				style == ProjectStyle.DotnetCliTool ||
-				style == ProjectStyle.PackagesConfig;
-		}
+      return style == ProjectStyle.PackageReference ||
+        style == ProjectStyle.ProjectJson ||
+        style == ProjectStyle.DotnetCliTool ||
+        style == ProjectStyle.PackagesConfig;
+    }
 
-		static void AddToCache (DependencyGraphCacheContext context, PackageSpec projectPackageSpec)
-		{
-			if (IsMissingFromCache (context, projectPackageSpec)) {
-				context.PackageSpecCache.Add (
-					projectPackageSpec.RestoreMetadata.ProjectUniqueName,
-					projectPackageSpec);
-			}
-		}
+    static void AddToCache (DependencyGraphCacheContext context, PackageSpec projectPackageSpec)
+    {
+      if (IsMissingFromCache (context, projectPackageSpec)) {
+        context.PackageSpecCache.Add (
+          projectPackageSpec.RestoreMetadata.ProjectUniqueName,
+          projectPackageSpec);
+      }
+    }
 
-		static bool IsMissingFromCache (
-			DependencyGraphCacheContext context,
-			PackageSpec packageSpec)
-		{
-			PackageSpec ignore;
-			return !context.PackageSpecCache.TryGetValue (
-				packageSpec.RestoreMetadata.ProjectUniqueName,
-				out ignore);
-		}
+    static bool IsMissingFromCache (
+      DependencyGraphCacheContext context,
+      PackageSpec packageSpec)
+    {
+      PackageSpec ignore;
+      return !context.PackageSpecCache.TryGetValue (
+        packageSpec.RestoreMetadata.ProjectUniqueName,
+        out ignore);
+    }
 
-		public static PackageSpec GetExistingProjectPackageSpec (this DependencyGraphCacheContext context, string projectPath)
-		{
-			if (context == null)
-				return null;
+    public static PackageSpec GetExistingProjectPackageSpec (this DependencyGraphCacheContext context, string projectPath)
+    {
+      if (context == null)
+        return null;
 
-			if (context.PackageSpecCache.TryGetValue (projectPath, out PackageSpec packageSpec)) {
-				return packageSpec;
-			}
-			return null;
-		}
+      if (context.PackageSpecCache.TryGetValue (projectPath, out PackageSpec packageSpec)) {
+        return packageSpec;
+      }
+      return null;
+    }
 
-		public static IReadOnlyList<PackageSpec> GetExistingProjectPackageSpecs (this DependencyGraphCacheContext context, string projectPath)
-		{
-			var mainPackageSpec = GetExistingProjectPackageSpec (context, projectPath);
-			if (mainPackageSpec == null)
-				return null;
+    public static IReadOnlyList<PackageSpec> GetExistingProjectPackageSpecs (this DependencyGraphCacheContext context, string projectPath)
+    {
+      var mainPackageSpec = GetExistingProjectPackageSpec (context, projectPath);
+      if (mainPackageSpec == null)
+        return null;
 
-			var specs = new List<PackageSpec> ();
-			specs.Add (mainPackageSpec);
+      var specs = new List<PackageSpec> ();
+      specs.Add (mainPackageSpec);
 
-			// Look for DotNetCliTools.
-			foreach (var spec in context.PackageSpecCache.Values) {
-				if (spec.IsDotNetCliToolPackageSpecForProject (projectPath)) {
-					specs.Add (spec);
-				}
-			}
+      // Look for DotNetCliTools.
+      foreach (var spec in context.PackageSpecCache.Values) {
+        if (spec.IsDotNetCliToolPackageSpecForProject (projectPath)) {
+          specs.Add (spec);
+        }
+      }
 
-			return specs;
-		}
-	}
+      return specs;
+    }
+  }
 }

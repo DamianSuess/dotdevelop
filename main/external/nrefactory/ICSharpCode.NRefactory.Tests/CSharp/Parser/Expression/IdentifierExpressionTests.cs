@@ -22,93 +22,93 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class IdentifierExpressionTests
-	{
-		void CheckIdentifier(string sourceCode, string identifier)
-		{
-			IdentifierExpression ident = ParseUtilCSharp.ParseExpression<IdentifierExpression>(sourceCode);
-			Assert.AreEqual(identifier, ident.Identifier);
-		}
-		
-		[Test]
-		public void TestIdentifier()
-		{
-			CheckIdentifier("a_Bc05", "a_Bc05");
-		}
-		
-		[Test]
-		public void TestIdentifierStartingWithUnderscore()
-		{
-			CheckIdentifier("_Bc05", "_Bc05");
-		}
-		
-		[Test]
-		public void TestIdentifierStartingWithEscapeSequence()
-		{
-			CheckIdentifier(@"\u006cexer", "lexer");
-		}
-		
-		[Test]
-		public void TestIdentifierContainingEscapeSequence()
-		{
-			CheckIdentifier(@"l\U00000065xer", "lexer");
-		}
-		
-		[Test]
-		public void TestKeyWordAsIdentifier()
-		{
-			CheckIdentifier("@int", "int");
-		}
-		
-		[Test, Ignore("Mono parser bug?")]
-		public void TestKeywordWithEscapeSequenceIsIdentifier()
-		{
-			CheckIdentifier(@"i\u006et", "int");
-		}
-		
-		[Test]
-		public void TestKeyWordAsIdentifierStartingWithUnderscore()
-		{
-			CheckIdentifier("@_int", "_int");
-		}
-		
-		[Test]
-		public void GenericMethodReference()
-		{
-			IdentifierExpression ident = ParseUtilCSharp.ParseExpression<IdentifierExpression>("M<int>");
-			Assert.IsTrue(
-				new IdentifierExpression {
-					Identifier = "M" ,
-					TypeArguments = {
-						new PrimitiveType("int")
-					}
-				}.IsMatch(ident));
-		}
-		
-		[Test]
-		public void GenericMethodReference2()
-		{
-			IdentifierExpression ident = ParseUtilCSharp.ParseExpression<IdentifierExpression>("TargetMethod<string>");
-			Assert.IsTrue(
-				new IdentifierExpression {
-					Identifier = "TargetMethod" ,
-					TypeArguments = {
-						new PrimitiveType("string")
-					}
-				}.IsMatch(ident));
-		}
+  [TestFixture]
+  public class IdentifierExpressionTests
+  {
+    void CheckIdentifier(string sourceCode, string identifier)
+    {
+      IdentifierExpression ident = ParseUtilCSharp.ParseExpression<IdentifierExpression>(sourceCode);
+      Assert.AreEqual(identifier, ident.Identifier);
+    }
+    
+    [Test]
+    public void TestIdentifier()
+    {
+      CheckIdentifier("a_Bc05", "a_Bc05");
+    }
+    
+    [Test]
+    public void TestIdentifierStartingWithUnderscore()
+    {
+      CheckIdentifier("_Bc05", "_Bc05");
+    }
+    
+    [Test]
+    public void TestIdentifierStartingWithEscapeSequence()
+    {
+      CheckIdentifier(@"\u006cexer", "lexer");
+    }
+    
+    [Test]
+    public void TestIdentifierContainingEscapeSequence()
+    {
+      CheckIdentifier(@"l\U00000065xer", "lexer");
+    }
+    
+    [Test]
+    public void TestKeyWordAsIdentifier()
+    {
+      CheckIdentifier("@int", "int");
+    }
+    
+    [Test, Ignore("Mono parser bug?")]
+    public void TestKeywordWithEscapeSequenceIsIdentifier()
+    {
+      CheckIdentifier(@"i\u006et", "int");
+    }
+    
+    [Test]
+    public void TestKeyWordAsIdentifierStartingWithUnderscore()
+    {
+      CheckIdentifier("@_int", "_int");
+    }
+    
+    [Test]
+    public void GenericMethodReference()
+    {
+      IdentifierExpression ident = ParseUtilCSharp.ParseExpression<IdentifierExpression>("M<int>");
+      Assert.IsTrue(
+        new IdentifierExpression {
+          Identifier = "M" ,
+          TypeArguments = {
+            new PrimitiveType("int")
+          }
+        }.IsMatch(ident));
+    }
+    
+    [Test]
+    public void GenericMethodReference2()
+    {
+      IdentifierExpression ident = ParseUtilCSharp.ParseExpression<IdentifierExpression>("TargetMethod<string>");
+      Assert.IsTrue(
+        new IdentifierExpression {
+          Identifier = "TargetMethod" ,
+          TypeArguments = {
+            new PrimitiveType("string")
+          }
+        }.IsMatch(ident));
+    }
 
-		
-		[Test]
-		public void TestVerbatimIdentifier()
-		{
-			var tree = SyntaxTree.Parse ("class @foo {}");
-			var ident = tree.GetNodeAt<Identifier> (1, 8);
-			Assert.IsNotNull (ident);
-			Assert.IsTrue (ident.IsVerbatim);
-			Assert.AreEqual (new TextLocation (1, 7), ident.StartLocation);
-			Assert.AreEqual (new TextLocation (1, 11), ident.EndLocation);
-		}
-	}
+    
+    [Test]
+    public void TestVerbatimIdentifier()
+    {
+      var tree = SyntaxTree.Parse ("class @foo {}");
+      var ident = tree.GetNodeAt<Identifier> (1, 8);
+      Assert.IsNotNull (ident);
+      Assert.IsTrue (ident.IsVerbatim);
+      Assert.AreEqual (new TextLocation (1, 7), ident.StartLocation);
+      Assert.AreEqual (new TextLocation (1, 11), ident.EndLocation);
+    }
+  }
 }

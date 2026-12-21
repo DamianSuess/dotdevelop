@@ -37,86 +37,86 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CSharp.Parser
 {
-	sealed class TypeSystemParser : MonoDevelop.Ide.TypeSystem.TypeSystemParser
-	{
-		public override System.Threading.Tasks.Task<ParsedDocument> Parse (MonoDevelop.Ide.TypeSystem.ParseOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
-		{
-			var fileName = options.FileName;
-			var project = options.Project;
-			var result = new CSharpParsedDocument (options, fileName);
+  sealed class TypeSystemParser : MonoDevelop.Ide.TypeSystem.TypeSystemParser
+  {
+    public override System.Threading.Tasks.Task<ParsedDocument> Parse (MonoDevelop.Ide.TypeSystem.ParseOptions options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))
+    {
+      var fileName = options.FileName;
+      var project = options.Project;
+      var result = new CSharpParsedDocument (options, fileName);
 
-			if (project != null) {
-				
-				var projectFile = project.Files.GetFile (fileName);
-				if (projectFile != null && !project.IsCompileable (projectFile.FilePath))
-					result.Flags |= ParsedDocumentFlags.NonSerializable;
-			}
+      if (project != null) {
+        
+        var projectFile = project.Files.GetFile (fileName);
+        if (projectFile != null && !project.IsCompileable (projectFile.FilePath))
+          result.Flags |= ParsedDocumentFlags.NonSerializable;
+      }
 
-			if (project != null) {
-				var curDoc = options.RoslynDocument;
-				if (curDoc == null) {
-					var curProject = IdeApp.TypeSystemService.GetCodeAnalysisProject (project);
-					if (curProject != null) {
-						var documentId = IdeApp.TypeSystemService.GetDocumentId (project, fileName);
-						result.DocumentId = documentId;
-					}
-				}
-			} else {
-				var compilerArguments = GetCompilerArguments (project);
-				result.ParsedUnit = CSharpSyntaxTree.ParseText (SourceText.From (options.Content.Text), compilerArguments, fileName);
-			}
+      if (project != null) {
+        var curDoc = options.RoslynDocument;
+        if (curDoc == null) {
+          var curProject = IdeApp.TypeSystemService.GetCodeAnalysisProject (project);
+          if (curProject != null) {
+            var documentId = IdeApp.TypeSystemService.GetDocumentId (project, fileName);
+            result.DocumentId = documentId;
+          }
+        }
+      } else {
+        var compilerArguments = GetCompilerArguments (project);
+        result.ParsedUnit = CSharpSyntaxTree.ParseText (SourceText.From (options.Content.Text), compilerArguments, fileName);
+      }
 
-			DateTime time;
-			try {
-				time = System.IO.File.GetLastWriteTimeUtc (fileName);
-			} catch (Exception) {
-				time = DateTime.UtcNow;
-			}
-			result.LastWriteTimeUtc = time;
-			return Task.FromResult<ParsedDocument> (result);
-		}
+      DateTime time;
+      try {
+        time = System.IO.File.GetLastWriteTimeUtc (fileName);
+      } catch (Exception) {
+        time = DateTime.UtcNow;
+      }
+      result.LastWriteTimeUtc = time;
+      return Task.FromResult<ParsedDocument> (result);
+    }
 
-		public static CSharpParseOptions GetCompilerArguments (MonoDevelop.Projects.Project project)
-		{
-			var compilerArguments = new CSharpParseOptions ();
-	//		compilerArguments.TabSize = 1;
+    public static CSharpParseOptions GetCompilerArguments (MonoDevelop.Projects.Project project)
+    {
+      var compilerArguments = new CSharpParseOptions ();
+  //    compilerArguments.TabSize = 1;
 
-			if (project == null || MonoDevelop.Ide.IdeApp.Workspace == null) {
-				// compilerArguments.AllowUnsafeBlocks = true;
-				return compilerArguments;
-			}
+      if (project == null || MonoDevelop.Ide.IdeApp.Workspace == null) {
+        // compilerArguments.AllowUnsafeBlocks = true;
+        return compilerArguments;
+      }
 
-			var configuration = project.GetConfiguration (MonoDevelop.Ide.IdeApp.Workspace.ActiveConfiguration) as DotNetProjectConfiguration;
-			if (configuration == null)
-				return compilerArguments;
+      var configuration = project.GetConfiguration (MonoDevelop.Ide.IdeApp.Workspace.ActiveConfiguration) as DotNetProjectConfiguration;
+      if (configuration == null)
+        return compilerArguments;
 
-			compilerArguments = compilerArguments.WithPreprocessorSymbols (configuration.GetDefineSymbols ());
+      compilerArguments = compilerArguments.WithPreprocessorSymbols (configuration.GetDefineSymbols ());
 
-			var par = configuration.CompilationParameters as CSharpCompilerParameters;
-			if (par == null)
-				return compilerArguments;
+      var par = configuration.CompilationParameters as CSharpCompilerParameters;
+      if (par == null)
+        return compilerArguments;
 
-			 
-			// compilerArguments.AllowUnsafeBlocks = par.UnsafeCode;
-			compilerArguments = compilerArguments.WithLanguageVersion (par.LangVersion);
-//			compilerArguments.CheckForOverflow = par.GenerateOverflowChecks;
+       
+      // compilerArguments.AllowUnsafeBlocks = par.UnsafeCode;
+      compilerArguments = compilerArguments.WithLanguageVersion (par.LangVersion);
+//      compilerArguments.CheckForOverflow = par.GenerateOverflowChecks;
 
-//			compilerArguments.WarningLevel = par.WarningLevel;
-//			compilerArguments.TreatWarningsAsErrors = par.TreatWarningsAsErrors;
-//			if (!string.IsNullOrEmpty (par.NoWarnings)) {
-//				foreach (var warning in par.NoWarnings.Split (';', ',', ' ', '\t')) {
-//					int w;
-//					try {
-//						w = int.Parse (warning);
-//					} catch (Exception) {
-//						continue;
-//					}
-//					compilerArguments.DisabledWarnings.Add (w);
-//				}
-//			}
-			
-			return compilerArguments;
-		}
-	}
+//      compilerArguments.WarningLevel = par.WarningLevel;
+//      compilerArguments.TreatWarningsAsErrors = par.TreatWarningsAsErrors;
+//      if (!string.IsNullOrEmpty (par.NoWarnings)) {
+//        foreach (var warning in par.NoWarnings.Split (';', ',', ' ', '\t')) {
+//          int w;
+//          try {
+//            w = int.Parse (warning);
+//          } catch (Exception) {
+//            continue;
+//          }
+//          compilerArguments.DisabledWarnings.Add (w);
+//        }
+//      }
+      
+      return compilerArguments;
+    }
+  }
 }
 

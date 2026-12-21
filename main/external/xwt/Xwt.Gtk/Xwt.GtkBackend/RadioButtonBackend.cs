@@ -28,136 +28,136 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class RadioButtonBackend: WidgetBackend, IRadioButtonBackend
-	{
-		RadioGroup radioGroup;
+  public class RadioButtonBackend: WidgetBackend, IRadioButtonBackend
+  {
+    RadioGroup radioGroup;
 
-		public RadioButtonBackend ()
-		{
-		}
+    public RadioButtonBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			NeedsEventBox = false;
-			Widget = new Gtk.RadioButton ("");
-			Widget.Show ();
-		}
+    public override void Initialize ()
+    {
+      NeedsEventBox = false;
+      Widget = new Gtk.RadioButton ("");
+      Widget.Show ();
+    }
 
-		protected new Gtk.RadioButton Widget {
-			get { return (Gtk.RadioButton)base.Widget; }
-			set { base.Widget = value; }
-		}
-		
-		protected new IRadioButtonEventSink EventSink {
-			get { return (IRadioButtonEventSink)base.EventSink; }
-		}
-		
-		
-		public override object Font {
-			get {
-				return base.Font;
-			}
-			set {
-				var fd = (Pango.FontDescription) value;
-				foreach (var c in Widget.Children)
-					c.ModifyFont (fd);
-			}
-		}
+    protected new Gtk.RadioButton Widget {
+      get { return (Gtk.RadioButton)base.Widget; }
+      set { base.Widget = value; }
+    }
+    
+    protected new IRadioButtonEventSink EventSink {
+      get { return (IRadioButtonEventSink)base.EventSink; }
+    }
+    
+    
+    public override object Font {
+      get {
+        return base.Font;
+      }
+      set {
+        var fd = (Pango.FontDescription) value;
+        foreach (var c in Widget.Children)
+          c.ModifyFont (fd);
+      }
+    }
 
-		protected override void OnSetBackgroundColor (Xwt.Drawing.Color color)
-		{
-			base.OnSetBackgroundColor (color);
-			Widget.SetBackgroundColor (color);
-			Widget.SetChildBackgroundColor (color);
-			EventsRootWidget.SetBackgroundColor (color);
-		}
-		
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is RadioButtonEvent) {
-				switch ((RadioButtonEvent)eventId) {
-				case RadioButtonEvent.ActiveChanged: Widget.Toggled += HandleToggled; break;
-				case RadioButtonEvent.Clicked: Widget.Clicked += HandleClicked;; break;
-				}
-			}
-		}
+    protected override void OnSetBackgroundColor (Xwt.Drawing.Color color)
+    {
+      base.OnSetBackgroundColor (color);
+      Widget.SetBackgroundColor (color);
+      Widget.SetChildBackgroundColor (color);
+      EventsRootWidget.SetBackgroundColor (color);
+    }
+    
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is RadioButtonEvent) {
+        switch ((RadioButtonEvent)eventId) {
+        case RadioButtonEvent.ActiveChanged: Widget.Toggled += HandleToggled; break;
+        case RadioButtonEvent.Clicked: Widget.Clicked += HandleClicked;; break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			if (eventId is RadioButtonEvent) {
-				switch ((RadioButtonEvent)eventId) {
-				case RadioButtonEvent.ActiveChanged: Widget.Toggled -= HandleToggled; break;
-				case RadioButtonEvent.Clicked: Widget.Clicked -= HandleClicked;; break;
-				}
-			}
-		}
-		
-		void HandleClicked (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnClicked);
-		}
-		
-		void HandleToggled (object sender, EventArgs e)
-		{
-			ApplicationContext.InvokeUserCode (EventSink.OnToggled);
-		}
+    public override void DisableEvent (object eventId)
+    {
+      if (eventId is RadioButtonEvent) {
+        switch ((RadioButtonEvent)eventId) {
+        case RadioButtonEvent.ActiveChanged: Widget.Toggled -= HandleToggled; break;
+        case RadioButtonEvent.Clicked: Widget.Clicked -= HandleClicked;; break;
+        }
+      }
+    }
+    
+    void HandleClicked (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnClicked);
+    }
+    
+    void HandleToggled (object sender, EventArgs e)
+    {
+      ApplicationContext.InvokeUserCode (EventSink.OnToggled);
+    }
 
-		#region IRadioButtonBackend implementation
+    #region IRadioButtonBackend implementation
 
 
-		public void SetContent (IWidgetBackend widget)
-		{
-			var w = (WidgetBackend)widget;
-			if (Widget.Children.Length > 0)
-				Widget.Remove (Widget.Children [0]);
+    public void SetContent (IWidgetBackend widget)
+    {
+      var w = (WidgetBackend)widget;
+      if (Widget.Children.Length > 0)
+        Widget.Remove (Widget.Children [0]);
 
-			if (w != null)
-				Widget.Add (w.Widget);
-		}
+      if (w != null)
+        Widget.Add (w.Widget);
+    }
 
-		public void SetContent (string label)
-		{
-			Widget.Label = label;
-		}
+    public void SetContent (string label)
+    {
+      Widget.Label = label;
+    }
 
-		class RadioGroup
-		{
-			public Gtk.RadioButton Group;
-			public Gtk.RadioButton NullRadio;
-		}
+    class RadioGroup
+    {
+      public Gtk.RadioButton Group;
+      public Gtk.RadioButton NullRadio;
+    }
 
-		public object Group {
-			get {
-				if (radioGroup == null)
-					radioGroup = new RadioGroup () { Group = Widget };
-				return radioGroup;
-			}
-			set {
-				var g = (RadioGroup)value;
-				if (g != radioGroup) {
-					Widget.Group = g.Group.Group;
-					radioGroup = g;
-				}
-			}
-		}
+    public object Group {
+      get {
+        if (radioGroup == null)
+          radioGroup = new RadioGroup () { Group = Widget };
+        return radioGroup;
+      }
+      set {
+        var g = (RadioGroup)value;
+        if (g != radioGroup) {
+          Widget.Group = g.Group.Group;
+          radioGroup = g;
+        }
+      }
+    }
 
-		public bool Active {
-			get {
-				return Widget.Active;
-			}
-			set {
-				if (Widget.Active && !value) {
-					var g = (RadioGroup) Group;
-					if (g.NullRadio == null)
-						g.NullRadio = new Gtk.RadioButton (g.Group);
-					g.NullRadio.Active = true;
-				} else
-					Widget.Active = value;
-			}
-		}
+    public bool Active {
+      get {
+        return Widget.Active;
+      }
+      set {
+        if (Widget.Active && !value) {
+          var g = (RadioGroup) Group;
+          if (g.NullRadio == null)
+            g.NullRadio = new Gtk.RadioButton (g.Group);
+          g.NullRadio.Active = true;
+        } else
+          Widget.Active = value;
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

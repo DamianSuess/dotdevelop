@@ -28,50 +28,50 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.Components
 {
-	public class VPanedThin: Gtk.VPaned
-	{
-		CustomPanedHandle handle;
+  public class VPanedThin: Gtk.VPaned
+  {
+    CustomPanedHandle handle;
 
-		public VPanedThin ()
-		{
-			GtkWorkarounds.FixContainerLeak (this);
-			handle = new CustomGtkPanedHandle (this);
-		}
+    public VPanedThin ()
+    {
+      GtkWorkarounds.FixContainerLeak (this);
+      handle = new CustomGtkPanedHandle (this);
+    }
 
-		public int GrabAreaSize {
-			get { return handle.GrabAreaSize; }
-			set {
-				handle.GrabAreaSize = value;
-				QueueResize ();
-			}
-		}
+    public int GrabAreaSize {
+      get { return handle.GrabAreaSize; }
+      set {
+        handle.GrabAreaSize = value;
+        QueueResize ();
+      }
+    }
 
-		public Gtk.Widget HandleWidget {
-			get { return handle.HandleWidget; }
-			set { handle.HandleWidget = value; }
-		}
+    public Gtk.Widget HandleWidget {
+      get { return handle.HandleWidget; }
+      set { handle.HandleWidget = value; }
+    }
 
-		protected override void ForAll (bool include_internals, Gtk.Callback callback)
-		{
-			base.ForAll (include_internals, callback);
-			if (handle != null)
-				callback (handle);
-		}
+    protected override void ForAll (bool include_internals, Gtk.Callback callback)
+    {
+      base.ForAll (include_internals, callback);
+      if (handle != null)
+        callback (handle);
+    }
 
-//		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-//		{
-//			base.OnExposeEvent (evnt);
+//    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+//    {
+//      base.OnExposeEvent (evnt);
 //
-//			if (Child1 != null && Child1.Visible && Child2 != null && Child2.Visible) {
-//				var gc = new Gdk.GC (evnt.Window);
-//				gc.RgbFgColor = Styles.ThinSplitterColor.ToGdkColor ();
-//				var y = Child1.Allocation.Y + Child1.Allocation.Height;
-//				evnt.Window.DrawLine (gc, Allocation.X, y, Allocation.X + Allocation.Width, y);
-//				gc.Dispose ();
-//			}
+//      if (Child1 != null && Child1.Visible && Child2 != null && Child2.Visible) {
+//        var gc = new Gdk.GC (evnt.Window);
+//        gc.RgbFgColor = Styles.ThinSplitterColor.ToGdkColor ();
+//        var y = Child1.Allocation.Y + Child1.Allocation.Height;
+//        evnt.Window.DrawLine (gc, Allocation.X, y, Allocation.X + Allocation.Width, y);
+//        gc.Dispose ();
+//      }
 //
-//			return true;
-//		}
-	}
+//      return true;
+//    }
+  }
 }
 

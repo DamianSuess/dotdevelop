@@ -34,145 +34,145 @@ using Mono.Cecil;
 
 namespace Mono.Linker {
 
-	class AssemblyResolver : BaseAssemblyResolver {
+  class AssemblyResolver : BaseAssemblyResolver {
 
-		Hashtable _assemblies;
+    Hashtable _assemblies;
 
-		public IDictionary AssemblyCache {
-			get { return _assemblies; }
-		}
+    public IDictionary AssemblyCache {
+      get { return _assemblies; }
+    }
 
-		public AssemblyResolver ()
-		{
-			_assemblies = new Hashtable ();
-		}
+    public AssemblyResolver ()
+    {
+      _assemblies = new Hashtable ();
+    }
 
-		public override AssemblyDefinition Resolve (AssemblyNameReference name)
-		{
-			AssemblyDefinition asm = (AssemblyDefinition) _assemblies [name.Name];
-			if (asm == null) {
-				asm = base.Resolve (name);
-				_assemblies [name.Name] = asm;
-			}
+    public override AssemblyDefinition Resolve (AssemblyNameReference name)
+    {
+      AssemblyDefinition asm = (AssemblyDefinition) _assemblies [name.Name];
+      if (asm == null) {
+        asm = base.Resolve (name);
+        _assemblies [name.Name] = asm;
+      }
 
-			return asm;
-		}
+      return asm;
+    }
 
-		public TypeDefinition Resolve (TypeReference type)
-		{
-			type = type.GetElementType ();
+    public TypeDefinition Resolve (TypeReference type)
+    {
+      type = type.GetElementType ();
 
-			if (type is TypeDefinition)
-				return (TypeDefinition) type;
+      if (type is TypeDefinition)
+        return (TypeDefinition) type;
 
-			AssemblyNameReference reference = type.Scope as AssemblyNameReference;
-			if (reference != null) {
-				AssemblyDefinition assembly = Resolve (reference);
-				return assembly.MainModule.GetType (type.FullName);
-			}
+      AssemblyNameReference reference = type.Scope as AssemblyNameReference;
+      if (reference != null) {
+        AssemblyDefinition assembly = Resolve (reference);
+        return assembly.MainModule.GetType (type.FullName);
+      }
 
-			ModuleDefinition module = type.Scope as ModuleDefinition;
-			if (module != null)
-				return module.GetType (type.FullName);
+      ModuleDefinition module = type.Scope as ModuleDefinition;
+      if (module != null)
+        return module.GetType (type.FullName);
 
-			throw new NotImplementedException ();
-		}
+      throw new NotImplementedException ();
+    }
 
-		public FieldDefinition Resolve (FieldReference field)
-		{
-			TypeDefinition type = Resolve (field.DeclaringType);
-			return GetField (type.Fields, field);
-		}
+    public FieldDefinition Resolve (FieldReference field)
+    {
+      TypeDefinition type = Resolve (field.DeclaringType);
+      return GetField (type.Fields, field);
+    }
 
-		static FieldDefinition GetField (ICollection collection, FieldReference reference)
-		{
-			foreach (FieldDefinition field in collection) {
-				if (field.Name != reference.Name)
-					continue;
+    static FieldDefinition GetField (ICollection collection, FieldReference reference)
+    {
+      foreach (FieldDefinition field in collection) {
+        if (field.Name != reference.Name)
+          continue;
 
-				if (!AreSame (field.FieldType, reference.FieldType))
-					continue;
+        if (!AreSame (field.FieldType, reference.FieldType))
+          continue;
 
-				return field;
-			}
+        return field;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public MethodDefinition Resolve (MethodReference method)
-		{
-			TypeDefinition type = Resolve (method.DeclaringType);
-			method = method.GetElementMethod ();
-			return GetMethod (type, method);
-		}
+    public MethodDefinition Resolve (MethodReference method)
+    {
+      TypeDefinition type = Resolve (method.DeclaringType);
+      method = method.GetElementMethod ();
+      return GetMethod (type, method);
+    }
 
-		MethodDefinition GetMethod (TypeDefinition type, MethodReference reference)
-		{
-			while (type != null) {
-				MethodDefinition method = GetMethod (type.Methods, reference);
-				if (method == null)
-					type = Resolve (type.BaseType);
-				else
-					return method;
-			}
+    MethodDefinition GetMethod (TypeDefinition type, MethodReference reference)
+    {
+      while (type != null) {
+        MethodDefinition method = GetMethod (type.Methods, reference);
+        if (method == null)
+          type = Resolve (type.BaseType);
+        else
+          return method;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		static MethodDefinition GetMethod (ICollection collection, MethodReference reference)
-		{
-			foreach (MethodDefinition meth in collection) {
-				if (meth.Name != reference.Name)
-					continue;
+    static MethodDefinition GetMethod (ICollection collection, MethodReference reference)
+    {
+      foreach (MethodDefinition meth in collection) {
+        if (meth.Name != reference.Name)
+          continue;
 
-				if (!AreSame (meth.ReturnType, reference.ReturnType))
-					continue;
+        if (!AreSame (meth.ReturnType, reference.ReturnType))
+          continue;
 
-				if (!AreSame (meth.Parameters, reference.Parameters))
-					continue;
+        if (!AreSame (meth.Parameters, reference.Parameters))
+          continue;
 
-				return meth;
-			}
+        return meth;
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		static bool AreSame (IList<ParameterDefinition> a, IList<ParameterDefinition> b)
-		{
-			if (a.Count != b.Count)
-				return false;
+    static bool AreSame (IList<ParameterDefinition> a, IList<ParameterDefinition> b)
+    {
+      if (a.Count != b.Count)
+        return false;
 
-			if (a.Count == 0)
-				return true;
+      if (a.Count == 0)
+        return true;
 
-			for (int i = 0; i < a.Count; i++)
-				if (!AreSame (a [i].ParameterType, b [i].ParameterType))
-					return false;
+      for (int i = 0; i < a.Count; i++)
+        if (!AreSame (a [i].ParameterType, b [i].ParameterType))
+          return false;
 
-			return true;
-		}
+      return true;
+    }
 
-		static bool AreSame (TypeReference a, TypeReference b)
-		{
-			while (a is TypeSpecification || b is TypeSpecification) {
-				if (a.GetType () != b.GetType ())
-					return false;
+    static bool AreSame (TypeReference a, TypeReference b)
+    {
+      while (a is TypeSpecification || b is TypeSpecification) {
+        if (a.GetType () != b.GetType ())
+          return false;
 
-				a = ((TypeSpecification) a).ElementType;
-				b = ((TypeSpecification) b).ElementType;
-			}
+        a = ((TypeSpecification) a).ElementType;
+        b = ((TypeSpecification) b).ElementType;
+      }
 
-			if (a is GenericParameter || b is GenericParameter) {
-				if (a.GetType() != b.GetType())
-					return false;
+      if (a is GenericParameter || b is GenericParameter) {
+        if (a.GetType() != b.GetType())
+          return false;
 
-				GenericParameter pa = (GenericParameter) a;
-				GenericParameter pb = (GenericParameter) b;
+        GenericParameter pa = (GenericParameter) a;
+        GenericParameter pb = (GenericParameter) b;
 
-				return pa.Position == pb.Position;
-			}
+        return pa.Position == pb.Position;
+      }
 
-			return a.FullName == b.FullName;
-		}
-	}
+      return a.FullName == b.FullName;
+    }
+  }
 }

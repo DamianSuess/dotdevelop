@@ -28,29 +28,29 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger
 {
-	public abstract class InlineVisualizer
-	{
-		/// <summary>
-		/// Determines whether this instance can inline visualize the specified value
-		/// </summary>
-		/// <returns>
-		/// <c>true</c> if this instance can inline visualize the specified value; otherwise, <c>false</c>.
-		/// </returns>
-		/// <param name='val'>
-		/// The value
-		/// </param>
-		/// <remarks>
-		/// This method must check the value and return <c>true</c> if it is able to display that value.
-		/// Typically, this method will check the TypeName of the value.
-		/// </remarks>
-		public abstract bool CanInlineVisualize (ObjectValue val);
+  public abstract class InlineVisualizer
+  {
+    /// <summary>
+    /// Determines whether this instance can inline visualize the specified value
+    /// </summary>
+    /// <returns>
+    /// <c>true</c> if this instance can inline visualize the specified value; otherwise, <c>false</c>.
+    /// </returns>
+    /// <param name='val'>
+    /// The value
+    /// </param>
+    /// <remarks>
+    /// This method must check the value and return <c>true</c> if it is able to display that value.
+    /// Typically, this method will check the TypeName of the value.
+    /// </remarks>
+    public abstract bool CanInlineVisualize (ObjectValue val);
 
-		/// <summary>
-		/// Converts specified value into string to be displayed in debugger.
-		/// </summary>
-		/// <returns>String value representing value.</returns>
-		/// <param name="val">Value.</param>
-		public abstract string InlineVisualize (ObjectValue val);
-	}
+    /// <summary>
+    /// Converts specified value into string to be displayed in debugger.
+    /// </summary>
+    /// <returns>String value representing value.</returns>
+    /// <param name="val">Value.</param>
+    public abstract string InlineVisualize (ObjectValue val);
+  }
 }
 

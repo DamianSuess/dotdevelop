@@ -27,26 +27,26 @@ using System;
 
 namespace MonoDevelop.CodeIssues
 {
-	public class GroupingProviderEventArgs : EventArgs
-	{
-		public GroupingProviderEventArgs(IGroupingProvider provider, IGroupingProvider oldNext)
-		{
-			GroupingProvider = provider;
-			OldNext = oldNext;
-		}
+  public class GroupingProviderEventArgs : EventArgs
+  {
+    public GroupingProviderEventArgs(IGroupingProvider provider, IGroupingProvider oldNext)
+    {
+      GroupingProvider = provider;
+      OldNext = oldNext;
+    }
 
-		/// <summary>
-		/// The <see cref="IGroupingProvider"/> whose Next reference has changed.
-		/// </summary>
-		/// <value>The grouping provider.</value>
-		public IGroupingProvider GroupingProvider { get; private set; }
+    /// <summary>
+    /// The <see cref="IGroupingProvider"/> whose Next reference has changed.
+    /// </summary>
+    /// <value>The grouping provider.</value>
+    public IGroupingProvider GroupingProvider { get; private set; }
 
-		/// <summary>
-		/// The old value of the Next reference.
-		/// </summary>
-		/// <value>The old value.</value>
-		public IGroupingProvider OldNext { get; private set; }
-	}
+    /// <summary>
+    /// The old value of the Next reference.
+    /// </summary>
+    /// <value>The old value.</value>
+    public IGroupingProvider OldNext { get; private set; }
+  }
 
 }
 

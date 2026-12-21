@@ -2,7 +2,7 @@
 // OutlineNode.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -31,26 +31,26 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Razor.Parser
 {
-	class RazorOutlineNode
-	{
-		public string Name { get; set; }
-		public DocumentRegion Location { get; set; }
+  class RazorOutlineNode
+  {
+    public string Name { get; set; }
+    public DocumentRegion Location { get; set; }
 
-		public RazorOutlineNode (XElement el)
-		{
-			Name = el.Name.FullName;
-			string id = el.GetId ();
-			if (!string.IsNullOrEmpty (id))
-				Name = "<" + Name + "#" + id + ">";
-			else
-				Name = "<" + Name + ">";
+    public RazorOutlineNode (XElement el)
+    {
+      Name = el.Name.FullName;
+      string id = el.GetId ();
+      if (!string.IsNullOrEmpty (id))
+        Name = "<" + Name + "#" + id + ">";
+      else
+        Name = "<" + Name + ">";
 
-			Location = el.Region;
-		}
+      Location = el.Region;
+    }
 
-		public RazorOutlineNode (Block block)
-		{
-			Name = RazorUtils.GetShortName (block);
-		}
-	}
+    public RazorOutlineNode (Block block)
+    {
+      Name = RazorUtils.GetShortName (block);
+    }
+  }
 }

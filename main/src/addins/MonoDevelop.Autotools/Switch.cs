@@ -41,71 +41,71 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Autotools
 {
-	[Serializable]
-	public sealed class Switch
-	{
-		[ItemProperty]
-		string switchName;
-		[ItemProperty]
-		string define;
-		[ItemProperty]
-		string helpStr;
-		
-		public string Define {
-			get {
-				return define;
-			}
-		}
-		
-		public string HelpStr {
-			get {
-				return helpStr;
-			}
-		}
-		
-		public string SwitchName {
-			get {
-				return switchName;
-			}
-		}
-		
-		public Switch (string switchName,
-		               string define,
-		               string helpStr)
-		{
-			this.switchName = EspaceSwitchName (switchName);
-			this.define = EscapeSwitchDefine (define);
-			this.helpStr = helpStr;
-		}
-		
-		public Switch ()
-		{	
-		}
-		
-		public static string EspaceSwitchName (string name)
-		{
-			StringBuilder sb = new StringBuilder (name.Length);
-			foreach (char c in name) {
-				if (char.IsLetter (c))
-					sb.Append (char.ToLowerInvariant (c));
-				else if (char.IsSeparator (c) || char.IsPunctuation (c))
-					sb.Append ('-');
-			}
-			
-			return sb.ToString ();
-		}
-		
-		public static string EscapeSwitchDefine (string def)
-		{
-			StringBuilder sb = new StringBuilder (def.Length);
-			foreach (char c in def) {
-				if (char.IsLetter (c))
-					sb.Append (char.ToUpperInvariant (c));
-				else if (char.IsSeparator (c) || char.IsPunctuation (c))
-					sb.Append ('_');
-			}
-			
-			return sb.ToString ();
-		}
-	}
+  [Serializable]
+  public sealed class Switch
+  {
+    [ItemProperty]
+    string switchName;
+    [ItemProperty]
+    string define;
+    [ItemProperty]
+    string helpStr;
+    
+    public string Define {
+      get {
+        return define;
+      }
+    }
+    
+    public string HelpStr {
+      get {
+        return helpStr;
+      }
+    }
+    
+    public string SwitchName {
+      get {
+        return switchName;
+      }
+    }
+    
+    public Switch (string switchName,
+                   string define,
+                   string helpStr)
+    {
+      this.switchName = EspaceSwitchName (switchName);
+      this.define = EscapeSwitchDefine (define);
+      this.helpStr = helpStr;
+    }
+    
+    public Switch ()
+    {  
+    }
+    
+    public static string EspaceSwitchName (string name)
+    {
+      StringBuilder sb = new StringBuilder (name.Length);
+      foreach (char c in name) {
+        if (char.IsLetter (c))
+          sb.Append (char.ToLowerInvariant (c));
+        else if (char.IsSeparator (c) || char.IsPunctuation (c))
+          sb.Append ('-');
+      }
+      
+      return sb.ToString ();
+    }
+    
+    public static string EscapeSwitchDefine (string def)
+    {
+      StringBuilder sb = new StringBuilder (def.Length);
+      foreach (char c in def) {
+        if (char.IsLetter (c))
+          sb.Append (char.ToUpperInvariant (c));
+        else if (char.IsSeparator (c) || char.IsPunctuation (c))
+          sb.Append ('_');
+      }
+      
+      return sb.ToString ();
+    }
+  }
 }

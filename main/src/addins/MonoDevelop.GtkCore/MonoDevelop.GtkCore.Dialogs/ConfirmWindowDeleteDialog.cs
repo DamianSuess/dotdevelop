@@ -34,47 +34,47 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.GtkCore.Dialogs
 {
-	class ConfirmWindowDeleteDialog: IDisposable
-	{
-		#pragma warning disable 649 // never assigned
-		[Glade.Widget ("ConfirmWindowDeleteDialog")] protected Gtk.Dialog dialog;
-		[Glade.Widget] protected Gtk.Label label;
-		[Glade.Widget] protected Gtk.CheckButton checkbox;
-		#pragma warning restore 649
+  class ConfirmWindowDeleteDialog: IDisposable
+  {
+    #pragma warning disable 649 // never assigned
+    [Glade.Widget ("ConfirmWindowDeleteDialog")] protected Gtk.Dialog dialog;
+    [Glade.Widget] protected Gtk.Label label;
+    [Glade.Widget] protected Gtk.CheckButton checkbox;
+    #pragma warning restore 649
 
-		public ConfirmWindowDeleteDialog (string windowName, string fileName, Stetic.ProjectItemInfo obj)
-		{
-			XML glade = new XML (null, "gui.glade", "ConfirmWindowDeleteDialog", null);
-			glade.Autoconnect (this);
-			
-			if (obj is Stetic.WidgetInfo && ((Stetic.WidgetInfo)obj).IsWindow) {
-				label.Text = GettextCatalog.GetString ("Are you sure you want to delete the window '{0}'?", windowName);
-			} else if (obj is Stetic.WidgetInfo) {
-				label.Text = GettextCatalog.GetString ("Are you sure you want to delete the widget '{0}'?", windowName);
-			} else if (obj is Stetic.ActionGroupInfo) {
-				label.Text = GettextCatalog.GetString ("Are you sure you want to delete the action group '{0}'?", windowName);
-			} else
-				label.Text = GettextCatalog.GetString ("Are you sure you want to delete '{0}'?", windowName);
-			
-			if (fileName != null) {
-				checkbox.Label = string.Format (checkbox.Label, fileName);
-				checkbox.Active = true;
-			} else
-				checkbox.Hide ();
-		}
-		
-		public void Dispose ()
-		{
-			dialog.Dispose ();
-		}
-		
-		public int Run ()
-		{
-			return MessageService.ShowCustomDialog (dialog);
-		}
-		
-		public bool DeleteFile {
-			get { return checkbox.Active; }
-		}
-	}	
+    public ConfirmWindowDeleteDialog (string windowName, string fileName, Stetic.ProjectItemInfo obj)
+    {
+      XML glade = new XML (null, "gui.glade", "ConfirmWindowDeleteDialog", null);
+      glade.Autoconnect (this);
+      
+      if (obj is Stetic.WidgetInfo && ((Stetic.WidgetInfo)obj).IsWindow) {
+        label.Text = GettextCatalog.GetString ("Are you sure you want to delete the window '{0}'?", windowName);
+      } else if (obj is Stetic.WidgetInfo) {
+        label.Text = GettextCatalog.GetString ("Are you sure you want to delete the widget '{0}'?", windowName);
+      } else if (obj is Stetic.ActionGroupInfo) {
+        label.Text = GettextCatalog.GetString ("Are you sure you want to delete the action group '{0}'?", windowName);
+      } else
+        label.Text = GettextCatalog.GetString ("Are you sure you want to delete '{0}'?", windowName);
+      
+      if (fileName != null) {
+        checkbox.Label = string.Format (checkbox.Label, fileName);
+        checkbox.Active = true;
+      } else
+        checkbox.Hide ();
+    }
+    
+    public void Dispose ()
+    {
+      dialog.Dispose ();
+    }
+    
+    public int Run ()
+    {
+      return MessageService.ShowCustomDialog (dialog);
+    }
+    
+    public bool DeleteFile {
+      get { return checkbox.Active; }
+    }
+  }  
 }

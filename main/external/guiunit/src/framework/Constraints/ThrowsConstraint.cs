@@ -236,25 +236,25 @@ namespace NUnit.Framework.Constraints
         }
     }
 #else
-	internal class ObjectInvocationDescriptor : IInvocationDescriptor
-	{
-		private readonly ActualValueDelegate _del;
+  internal class ObjectInvocationDescriptor : IInvocationDescriptor
+  {
+    private readonly ActualValueDelegate _del;
 
-		public ObjectInvocationDescriptor(ActualValueDelegate del)
-		{
-			_del = del;
-		}
+    public ObjectInvocationDescriptor(ActualValueDelegate del)
+    {
+      _del = del;
+    }
 
-		public object Invoke()
-		{
-			return _del();
-		}
+    public object Invoke()
+    {
+      return _del();
+    }
 
-		public Delegate Delegate
-		{
-			get { return _del; }
-		}
-	}
+    public Delegate Delegate
+    {
+      get { return _del; }
+    }
+  }
 #endif
 
     internal interface IInvocationDescriptor

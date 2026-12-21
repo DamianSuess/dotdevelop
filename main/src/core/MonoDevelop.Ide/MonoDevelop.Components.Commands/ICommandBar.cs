@@ -28,10 +28,10 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public interface ICommandBar
-	{
-		void Update (object activeTarget);
-		void SetEnabled (bool enabled);
-	}
+  public interface ICommandBar
+  {
+    void Update (object activeTarget);
+    void SetEnabled (bool enabled);
+  }
 }
 

@@ -29,58 +29,58 @@ using Xwt.Accessibility;
 
 namespace Xwt.Backends
 {
-	public interface IAccessibleBackend : IBackend
-	{
-		void Initialize (IWidgetBackend parentWidget, IAccessibleEventSink eventSink);
+  public interface IAccessibleBackend : IBackend
+  {
+    void Initialize (IWidgetBackend parentWidget, IAccessibleEventSink eventSink);
 
-		void Initialize (IPopoverBackend parentPopover, IAccessibleEventSink eventSink);
+    void Initialize (IPopoverBackend parentPopover, IAccessibleEventSink eventSink);
 
-		void Initialize (IMenuBackend parentMenu, IAccessibleEventSink eventSink);
-		void Initialize (IMenuItemBackend parentMenuItem, IAccessibleEventSink eventSink);
+    void Initialize (IMenuBackend parentMenu, IAccessibleEventSink eventSink);
+    void Initialize (IMenuItemBackend parentMenuItem, IAccessibleEventSink eventSink);
 
-		void Initialize (object parentWidget, IAccessibleEventSink eventSink);
+    void Initialize (object parentWidget, IAccessibleEventSink eventSink);
 
-		bool IsAccessible { get; set; }
+    bool IsAccessible { get; set; }
 
-		string Identifier { get; set; }
+    string Identifier { get; set; }
 
-		string Label { get; set; }
+    string Label { get; set; }
 
-		Widget LabelWidget { set; }
+    Widget LabelWidget { set; }
 
-		string Title { get; set; }
+    string Title { get; set; }
 
-		string Description { get; set; }
+    string Description { get; set; }
 
-		string Value { get; set; }
+    string Value { get; set; }
 
-		Uri Uri { get; set; }
+    Uri Uri { get; set; }
 
-		Rectangle Bounds { get; set; }
+    Rectangle Bounds { get; set; }
 
-		Role Role { get; set; }
+    Role Role { get; set; }
 
-		string RoleDescription { get; set; }
+    string RoleDescription { get; set; }
 
-		void AddChild (object nativeChild);
-		void RemoveChild (object nativeChild);
-		void RemoveAllChildren ();
-		IEnumerable<object> GetChildren ();
+    void AddChild (object nativeChild);
+    void RemoveChild (object nativeChild);
+    void RemoveAllChildren ();
+    IEnumerable<object> GetChildren ();
 
-		void MakeAnnouncement (string message, bool polite = false);
-		bool AccessibilityInUse { get; }
-		event EventHandler AccessibilityInUseChanged;
-	}
+    void MakeAnnouncement (string message, bool polite = false);
+    bool AccessibilityInUse { get; }
+    event EventHandler AccessibilityInUseChanged;
+  }
 
-	public interface IAccessibleEventSink
-	{
-		bool OnPress ();
-		//void OnPerformAccessibleAction (AccessibleActionEventArgs args);
-	}
+  public interface IAccessibleEventSink
+  {
+    bool OnPress ();
+    //void OnPerformAccessibleAction (AccessibleActionEventArgs args);
+  }
 
-	public enum AccessibleEvent
-	{
-		Press,
-		//PerformAction,
-	}
+  public enum AccessibleEvent
+  {
+    Press,
+    //PerformAction,
+  }
 }

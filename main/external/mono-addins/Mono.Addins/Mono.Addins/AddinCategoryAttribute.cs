@@ -27,27 +27,27 @@ using System;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Addin category attribute.
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=false)]
-	public class AddinCategoryAttribute: Attribute
-	{
-		/// <summary>
-		/// Initializes the attribute
-		/// </summary>
-		/// <param name="category">
-		/// The category to which the add-in belongs
-		/// </param>
-		public AddinCategoryAttribute (string category)
-		{
-			this.Category = category;
-		}
+  /// <summary>
+  /// Addin category attribute.
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=false)]
+  public class AddinCategoryAttribute: Attribute
+  {
+    /// <summary>
+    /// Initializes the attribute
+    /// </summary>
+    /// <param name="category">
+    /// The category to which the add-in belongs
+    /// </param>
+    public AddinCategoryAttribute (string category)
+    {
+      this.Category = category;
+    }
 
-		/// <summary>
-		/// The category to which the add-in belongs
-		/// </summary>
-		public string Category { get; set; }
-	}
+    /// <summary>
+    /// The category to which the add-in belongs
+    /// </summary>
+    public string Category { get; set; }
+  }
 }
 

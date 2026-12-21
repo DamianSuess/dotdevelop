@@ -28,37 +28,37 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class TestableTemplateWizard : TemplateWizard
-	{
-		public List<WizardPage> Pages = new List<WizardPage> ();
+  public class TestableTemplateWizard : TemplateWizard
+  {
+    public List<WizardPage> Pages = new List<WizardPage> ();
 
-		public TestableWizardPage AddWizardPage ()
-		{
-			var page = new TestableWizardPage ();
-			Pages.Add (page);
-			page.PageNumber = Pages.Count;
-			return page;
-		}
+    public TestableWizardPage AddWizardPage ()
+    {
+      var page = new TestableWizardPage ();
+      Pages.Add (page);
+      page.PageNumber = Pages.Count;
+      return page;
+    }
 
-		public int LastPageRequested;
+    public int LastPageRequested;
 
-		public override WizardPage GetPage (int pageNumber)
-		{
-			LastPageRequested = pageNumber;
+    public override WizardPage GetPage (int pageNumber)
+    {
+      LastPageRequested = pageNumber;
 
-			if (pageNumber <= TotalPages) {
-				return Pages [pageNumber - 1];
-			}
-			return null;
-		}
+      if (pageNumber <= TotalPages) {
+        return Pages [pageNumber - 1];
+      }
+      return null;
+    }
 
-		public override int TotalPages {
-			get { return Pages.Count; }
-		}
+    public override int TotalPages {
+      get { return Pages.Count; }
+    }
 
-		public override string Id {
-			get { return "TestWizard"; }
-		}
-	}
+    public override string Id {
+      get { return "TestWizard"; }
+    }
+  }
 }
 

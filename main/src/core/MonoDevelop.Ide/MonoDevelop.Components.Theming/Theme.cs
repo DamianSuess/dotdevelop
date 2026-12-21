@@ -34,219 +34,219 @@ using Cairo;
 
 namespace MonoDevelop.Components.Theming
 {
-	public enum SortType
-	{
-		None,
-		Ascending,
-		Descending
-	}
+  public enum SortType
+  {
+    None,
+    Ascending,
+    Descending
+  }
 
-	abstract class Theme
-	{
-		private static Cairo.Color black = new Cairo.Color (0, 0, 0);
-		private Stack<ThemeContext> contexts = new Stack<ThemeContext> ();
-		private GtkColors colors;
+  abstract class Theme
+  {
+    private static Cairo.Color black = new Cairo.Color (0, 0, 0);
+    private Stack<ThemeContext> contexts = new Stack<ThemeContext> ();
+    private GtkColors colors;
 
-		private Cairo.Color selection_fill;
-		private Cairo.Color selection_stroke;
+    private Cairo.Color selection_fill;
+    private Cairo.Color selection_stroke;
 
-		private Cairo.Color view_fill;
-		private Cairo.Color view_fill_transparent;
+    private Cairo.Color view_fill;
+    private Cairo.Color view_fill_transparent;
 
-		public GtkColors Colors {
-			get { return colors; }
-		}
+    public GtkColors Colors {
+      get { return colors; }
+    }
 
-		public Theme (Widget widget) : this(widget, new GtkColors ())
-		{
-		}
+    public Theme (Widget widget) : this(widget, new GtkColors ())
+    {
+    }
 
-		public Theme (Widget widget, GtkColors colors)
-		{
-			this.colors = colors;
-			this.colors.Refreshed += delegate { OnColorsRefreshed (); };
-			this.colors.Widget = widget;
-			
-			PushContext ();
-		}
+    public Theme (Widget widget, GtkColors colors)
+    {
+      this.colors = colors;
+      this.colors.Refreshed += delegate { OnColorsRefreshed (); };
+      this.colors.Widget = widget;
+      
+      PushContext ();
+    }
 
-		protected virtual void OnColorsRefreshed ()
-		{
-			selection_fill = colors.GetWidgetColor (GtkColorClass.Dark, StateType.Active);
-			selection_stroke = colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected);
-			
-			view_fill = colors.GetWidgetColor (GtkColorClass.Base, StateType.Normal);
-			view_fill_transparent = view_fill;
-			view_fill_transparent.A = 0;
-		}
+    protected virtual void OnColorsRefreshed ()
+    {
+      selection_fill = colors.GetWidgetColor (GtkColorClass.Dark, StateType.Active);
+      selection_stroke = colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected);
+      
+      view_fill = colors.GetWidgetColor (GtkColorClass.Base, StateType.Normal);
+      view_fill_transparent = view_fill;
+      view_fill_transparent.A = 0;
+    }
 
-		#region Drawing
+    #region Drawing
 
-		public abstract void DrawPie (double fraction);
+    public abstract void DrawPie (double fraction);
 
-		public abstract void DrawArrow (Cairo.Context cr, Gdk.Rectangle alloc, SortType type);
+    public abstract void DrawArrow (Cairo.Context cr, Gdk.Rectangle alloc, SortType type);
 
-		public void DrawFrame (Cairo.Context cr, Gdk.Rectangle alloc, bool baseColor)
-		{
-			DrawFrameBackground (cr, alloc, baseColor);
-			DrawFrameBorder (cr, alloc);
-		}
+    public void DrawFrame (Cairo.Context cr, Gdk.Rectangle alloc, bool baseColor)
+    {
+      DrawFrameBackground (cr, alloc, baseColor);
+      DrawFrameBorder (cr, alloc);
+    }
 
-		public void DrawFrame (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color)
-		{
-			DrawFrameBackground (cr, alloc, color);
-			DrawFrameBorder (cr, alloc);
-		}
+    public void DrawFrame (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color)
+    {
+      DrawFrameBackground (cr, alloc, color);
+      DrawFrameBorder (cr, alloc);
+    }
 
-		public void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, bool baseColor)
-		{
-			DrawFrameBackground (cr, alloc, baseColor ? colors.GetWidgetColor (GtkColorClass.Base, StateType.Normal) : colors.GetWidgetColor (GtkColorClass.Background, StateType.Normal));
-		}
+    public void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, bool baseColor)
+    {
+      DrawFrameBackground (cr, alloc, baseColor ? colors.GetWidgetColor (GtkColorClass.Base, StateType.Normal) : colors.GetWidgetColor (GtkColorClass.Background, StateType.Normal));
+    }
 
-		public void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color)
-		{
-			DrawFrameBackground (cr, alloc, color, null);
-		}
+    public void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color)
+    {
+      DrawFrameBackground (cr, alloc, color, null);
+    }
 
-		public void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Pattern pattern)
-		{
-			DrawFrameBackground (cr, alloc, black, pattern);
-		}
+    public void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Pattern pattern)
+    {
+      DrawFrameBackground (cr, alloc, black, pattern);
+    }
 
-		public abstract void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color, Cairo.Pattern pattern);
+    public abstract void DrawFrameBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color, Cairo.Pattern pattern);
 
-		public abstract void DrawFrameBorder (Cairo.Context cr, Gdk.Rectangle alloc);
+    public abstract void DrawFrameBorder (Cairo.Context cr, Gdk.Rectangle alloc);
 
-		public abstract void DrawFrameBorderFocused (Cairo.Context cr, Gdk.Rectangle alloc);
+    public abstract void DrawFrameBorderFocused (Cairo.Context cr, Gdk.Rectangle alloc);
 
-		public abstract void DrawHeaderBackground (Cairo.Context cr, Gdk.Rectangle alloc);
+    public abstract void DrawHeaderBackground (Cairo.Context cr, Gdk.Rectangle alloc);
 
-		public abstract void DrawColumnHeaderFocus (Cairo.Context cr, Gdk.Rectangle alloc);
+    public abstract void DrawColumnHeaderFocus (Cairo.Context cr, Gdk.Rectangle alloc);
 
-		public abstract void DrawHeaderSeparator (Cairo.Context cr, Gdk.Rectangle alloc, int x);
+    public abstract void DrawHeaderSeparator (Cairo.Context cr, Gdk.Rectangle alloc, int x);
 
-		public void DrawListBackground (Cairo.Context cr, Gdk.Rectangle alloc, bool baseColor)
-		{
-			DrawListBackground (cr, alloc, baseColor ? colors.GetWidgetColor (GtkColorClass.Base, StateType.Normal) : colors.GetWidgetColor (GtkColorClass.Background, StateType.Normal));
-		}
+    public void DrawListBackground (Cairo.Context cr, Gdk.Rectangle alloc, bool baseColor)
+    {
+      DrawListBackground (cr, alloc, baseColor ? colors.GetWidgetColor (GtkColorClass.Base, StateType.Normal) : colors.GetWidgetColor (GtkColorClass.Background, StateType.Normal));
+    }
 
-		public abstract void DrawListBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color);
+    public abstract void DrawListBackground (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color);
 
-		public void DrawColumnHighlight (Cairo.Context cr, double cellWidth, double cellHeight)
-		{
-			Gdk.Rectangle alloc = new Gdk.Rectangle ();
-			alloc.Width = (int)cellWidth;
-			alloc.Height = (int)cellHeight;
-			DrawColumnHighlight (cr, alloc);
-		}
+    public void DrawColumnHighlight (Cairo.Context cr, double cellWidth, double cellHeight)
+    {
+      Gdk.Rectangle alloc = new Gdk.Rectangle ();
+      alloc.Width = (int)cellWidth;
+      alloc.Height = (int)cellHeight;
+      DrawColumnHighlight (cr, alloc);
+    }
 
-		public void DrawColumnHighlight (Cairo.Context cr, Gdk.Rectangle alloc)
-		{
-			DrawColumnHighlight (cr, alloc, colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected));
-		}
+    public void DrawColumnHighlight (Cairo.Context cr, Gdk.Rectangle alloc)
+    {
+      DrawColumnHighlight (cr, alloc, colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected));
+    }
 
-		public abstract void DrawColumnHighlight (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color);
+    public abstract void DrawColumnHighlight (Cairo.Context cr, Gdk.Rectangle alloc, Cairo.Color color);
 
-		public void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height)
-		{
-			DrawRowSelection (cr, x, y, width, height, true);
-		}
+    public void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height)
+    {
+      DrawRowSelection (cr, x, y, width, height, true);
+    }
 
-		public void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height, bool filled)
-		{
-			DrawRowSelection (cr, x, y, width, height, filled, true, colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected), CairoCorners.All);
-		}
+    public void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height, bool filled)
+    {
+      DrawRowSelection (cr, x, y, width, height, filled, true, colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected), CairoCorners.All);
+    }
 
-		public void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height, bool filled, bool stroked, Cairo.Color color)
-		{
-			DrawRowSelection (cr, x, y, width, height, filled, stroked, color, CairoCorners.All);
-		}
+    public void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height, bool filled, bool stroked, Cairo.Color color)
+    {
+      DrawRowSelection (cr, x, y, width, height, filled, stroked, color, CairoCorners.All);
+    }
 
-		public void DrawRowCursor (Cairo.Context cr, int x, int y, int width, int height)
-		{
-			DrawRowCursor (cr, x, y, width, height, colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected));
-		}
+    public void DrawRowCursor (Cairo.Context cr, int x, int y, int width, int height)
+    {
+      DrawRowCursor (cr, x, y, width, height, colors.GetWidgetColor (GtkColorClass.Background, StateType.Selected));
+    }
 
-		public void DrawRowCursor (Cairo.Context cr, int x, int y, int width, int height, Cairo.Color color)
-		{
-			DrawRowCursor (cr, x, y, width, height, color, CairoCorners.All);
-		}
+    public void DrawRowCursor (Cairo.Context cr, int x, int y, int width, int height, Cairo.Color color)
+    {
+      DrawRowCursor (cr, x, y, width, height, color, CairoCorners.All);
+    }
 
-		public abstract void DrawRowCursor (Cairo.Context cr, int x, int y, int width, int height, Cairo.Color color, CairoCorners corners);
+    public abstract void DrawRowCursor (Cairo.Context cr, int x, int y, int width, int height, Cairo.Color color, CairoCorners corners);
 
-		public abstract void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height, bool filled, bool stroked, Cairo.Color color, CairoCorners corners);
+    public abstract void DrawRowSelection (Cairo.Context cr, int x, int y, int width, int height, bool filled, bool stroked, Cairo.Color color, CairoCorners corners);
 
-		public abstract void DrawRowRule (Cairo.Context cr, int x, int y, int width, int height);
+    public abstract void DrawRowRule (Cairo.Context cr, int x, int y, int width, int height);
 
-		public Cairo.Color ViewFill {
-			get { return view_fill; }
-		}
+    public Cairo.Color ViewFill {
+      get { return view_fill; }
+    }
 
-		public Cairo.Color ViewFillTransparent {
-			get { return view_fill_transparent; }
-		}
+    public Cairo.Color ViewFillTransparent {
+      get { return view_fill_transparent; }
+    }
 
-		public Cairo.Color SelectionFill {
-			get { return selection_fill; }
-		}
+    public Cairo.Color SelectionFill {
+      get { return selection_fill; }
+    }
 
-		public Cairo.Color SelectionStroke {
-			get { return selection_stroke; }
-		}
+    public Cairo.Color SelectionStroke {
+      get { return selection_stroke; }
+    }
 
-		public virtual int BorderWidth {
-			get { return 1; }
-		}
+    public virtual int BorderWidth {
+      get { return 1; }
+    }
 
-		public virtual int InnerBorderWidth {
-			get { return 4; }
-		}
+    public virtual int InnerBorderWidth {
+      get { return 4; }
+    }
 
-		public int TotalBorderWidth {
-			get { return BorderWidth + InnerBorderWidth; }
-		}
+    public int TotalBorderWidth {
+      get { return BorderWidth + InnerBorderWidth; }
+    }
 
-		#endregion
+    #endregion
 
-		#region Contexts
+    #region Contexts
 
-		public void PushContext ()
-		{
-			PushContext (new ThemeContext ());
-		}
+    public void PushContext ()
+    {
+      PushContext (new ThemeContext ());
+    }
 
-		public void PushContext (ThemeContext context)
-		{
-			lock (this) {
-				contexts.Push (context);
-			}
-		}
+    public void PushContext (ThemeContext context)
+    {
+      lock (this) {
+        contexts.Push (context);
+      }
+    }
 
-		public ThemeContext PopContext ()
-		{
-			lock (this) {
-				return contexts.Pop ();
-			}
-		}
+    public ThemeContext PopContext ()
+    {
+      lock (this) {
+        return contexts.Pop ();
+      }
+    }
 
-		public ThemeContext Context {
-			get {
-				lock (this) {
-					return contexts.Peek ();
-				}
-			}
-		}
+    public ThemeContext Context {
+      get {
+        lock (this) {
+          return contexts.Peek ();
+        }
+      }
+    }
 
-		#endregion
+    #endregion
 
-		#region Static Utilities
+    #region Static Utilities
 
-		public static double Clamp (double min, double max, double value)
-		{
-			return Math.Max (min, Math.Min (max, value));
-		}
-		
-		#endregion
-		
-	}
+    public static double Clamp (double min, double max, double value)
+    {
+      return Math.Max (min, Math.Min (max, value));
+    }
+    
+    #endregion
+    
+  }
 }

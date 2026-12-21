@@ -35,178 +35,178 @@ using MonoDevelop.Core;
 
 namespace Mono.TextEditor.Theatrics
 {
-	internal enum AnimationState
-	{
-		Coming,
-		Idle,
-		IntendingToGo,
-		Going
-	}
+  internal enum AnimationState
+  {
+    Coming,
+    Idle,
+    IntendingToGo,
+    Going
+  }
 
-	internal class AnimatedWidget : Container
-	{
-		public event EventHandler WidgetDestroyed;
+  internal class AnimatedWidget : Container
+  {
+    public event EventHandler WidgetDestroyed;
 
-		public Widget Widget;
-		public Easing Easing;
-		public Blocking Blocking;
-		public AnimationState AnimationState;
-		public uint Duration;
-		public double Bias = 1.0;
-		public int Width;
-		public int Height;
-		public int StartPadding;
-		public int EndPadding;
+    public Widget Widget;
+    public Easing Easing;
+    public Blocking Blocking;
+    public AnimationState AnimationState;
+    public uint Duration;
+    public double Bias = 1.0;
+    public int Width;
+    public int Height;
+    public int StartPadding;
+    public int EndPadding;
 
-		public LinkedListNode<AnimatedWidget> Node;
+    public LinkedListNode<AnimatedWidget> Node;
 
-		private readonly bool horizontal;
-		private double percent;
-		private Rectangle widget_alloc;
-//		private Pixmap canvas;
+    private readonly bool horizontal;
+    private double percent;
+    private Rectangle widget_alloc;
+//    private Pixmap canvas;
 
-		public AnimatedWidget (Widget widget, uint duration, Easing easing, Blocking blocking, bool horizontal)
-		{
-			GtkWorkarounds.FixContainerLeak (this);
-			
-			this.horizontal = horizontal;
-			Widget = widget;
-			Duration = duration;
-			Easing = easing;
-			Blocking = blocking;
-			AnimationState = AnimationState.Coming;
-			
-			Widget.Parent = this;
-			Widget.Destroyed += OnWidgetDestroyed;
-			ShowAll ();
-		}
+    public AnimatedWidget (Widget widget, uint duration, Easing easing, Blocking blocking, bool horizontal)
+    {
+      GtkWorkarounds.FixContainerLeak (this);
+      
+      this.horizontal = horizontal;
+      Widget = widget;
+      Duration = duration;
+      Easing = easing;
+      Blocking = blocking;
+      AnimationState = AnimationState.Coming;
+      
+      Widget.Parent = this;
+      Widget.Destroyed += OnWidgetDestroyed;
+      ShowAll ();
+    }
 
-		public double Percent {
-			get { return percent; }
-			set {
-				percent = value * Bias;
-				QueueResizeNoRedraw ();
-			}
-		}
+    public double Percent {
+      get { return percent; }
+      set {
+        percent = value * Bias;
+        QueueResizeNoRedraw ();
+      }
+    }
 
-		private void OnWidgetDestroyed (object sender, EventArgs args)
-		{
-			if (!IsRealized) {
-				return;
-			}
-			
-//			canvas = new Pixmap (GdkWindow, widget_alloc.Width, widget_alloc.Height);
-//			if (Platform.IsMac) {
-//				//FIXME: quick hack to make less ugly on Mac, because Mac GTK doesn't yet support offscreen drawing
-//				canvas.DrawRectangle (Style.BackgroundGC (State), true, 0, 0, widget_alloc.Width, widget_alloc.Height);
-//			} else {
-//				canvas.DrawDrawable (Style.BackgroundGC (State), GdkWindow, widget_alloc.X, widget_alloc.Y, 0, 0, widget_alloc.Width, widget_alloc.Height);
-//			}
-			
-			if (AnimationState != AnimationState.Going) {
-				WidgetDestroyed (this, args);
-			}
-		}
+    private void OnWidgetDestroyed (object sender, EventArgs args)
+    {
+      if (!IsRealized) {
+        return;
+      }
+      
+//      canvas = new Pixmap (GdkWindow, widget_alloc.Width, widget_alloc.Height);
+//      if (Platform.IsMac) {
+//        //FIXME: quick hack to make less ugly on Mac, because Mac GTK doesn't yet support offscreen drawing
+//        canvas.DrawRectangle (Style.BackgroundGC (State), true, 0, 0, widget_alloc.Width, widget_alloc.Height);
+//      } else {
+//        canvas.DrawDrawable (Style.BackgroundGC (State), GdkWindow, widget_alloc.X, widget_alloc.Y, 0, 0, widget_alloc.Width, widget_alloc.Height);
+//      }
+      
+      if (AnimationState != AnimationState.Going) {
+        WidgetDestroyed (this, args);
+      }
+    }
 
-		#region Overrides
+    #region Overrides
 
-		protected override void OnRemoved (Widget widget)
-		{
-			if (widget == Widget) {
-				widget.Unparent ();
-				Widget = null;
-			}
-		}
+    protected override void OnRemoved (Widget widget)
+    {
+      if (widget == Widget) {
+        widget.Unparent ();
+        Widget = null;
+      }
+    }
 
-		protected override void OnRealized ()
-		{
-			this.IsRealized = true;
-			
-			Gdk.WindowAttr attributes = new Gdk.WindowAttr ();
-			attributes.WindowType = Gdk.WindowType.Child;
-//			attributes.Wclass = Gdk.WindowClass.InputOutput;
-			attributes.EventMask = (int)Gdk.EventMask.ExposureMask;
-			var childWindow = new Gdk.Window (Parent.GdkWindow, attributes, 0);
-			// gtk_widget_set_window takes ownership of a reference until unrealize.
-			_ = childWindow.OwnedHandle;
-			Window = childWindow;
-			GdkWindow.UserData = Handle;
-			//GdkWindow.Background = Style.Background (State);
-			Style.Attach (GdkWindow);
-		}
+    protected override void OnRealized ()
+    {
+      this.IsRealized = true;
+      
+      Gdk.WindowAttr attributes = new Gdk.WindowAttr ();
+      attributes.WindowType = Gdk.WindowType.Child;
+//      attributes.Wclass = Gdk.WindowClass.InputOutput;
+      attributes.EventMask = (int)Gdk.EventMask.ExposureMask;
+      var childWindow = new Gdk.Window (Parent.GdkWindow, attributes, 0);
+      // gtk_widget_set_window takes ownership of a reference until unrealize.
+      _ = childWindow.OwnedHandle;
+      Window = childWindow;
+      GdkWindow.UserData = Handle;
+      //GdkWindow.Background = Style.Background (State);
+      Style.Attach (GdkWindow);
+    }
 
-		protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
-		{
-			if (Widget != null) {
-				Requisition req = Widget.SizeRequest ();
-				widget_alloc.Width = req.Width;
-			}
+    protected override void OnGetPreferredWidth (out int minimum_width, out int natural_width)
+    {
+      if (Widget != null) {
+        Requisition req = Widget.SizeRequest ();
+        widget_alloc.Width = req.Width;
+      }
 
-			if (horizontal) {
-				Width = Choreographer.PixelCompose (percent, widget_alloc.Width + StartPadding + EndPadding, Easing);
-			} else {
-				Width = widget_alloc.Width;
-			}
-			minimum_width = natural_width = Width;
-		}
+      if (horizontal) {
+        Width = Choreographer.PixelCompose (percent, widget_alloc.Width + StartPadding + EndPadding, Easing);
+      } else {
+        Width = widget_alloc.Width;
+      }
+      minimum_width = natural_width = Width;
+    }
 
-		protected override void OnGetPreferredHeight (out int minimum_height, out int natural_height)
-		{
-			if (Widget != null) {
-				Requisition req = Widget.SizeRequest ();
-				widget_alloc.Height = req.Height;
-			}
-			
-			if (horizontal) {
-				Height = widget_alloc.Height;
-			} else {
-				Height = Choreographer.PixelCompose (percent, widget_alloc.Height + StartPadding + EndPadding, Easing);
-			}
-			minimum_height = natural_height = Height;
-		}
+    protected override void OnGetPreferredHeight (out int minimum_height, out int natural_height)
+    {
+      if (Widget != null) {
+        Requisition req = Widget.SizeRequest ();
+        widget_alloc.Height = req.Height;
+      }
+      
+      if (horizontal) {
+        Height = widget_alloc.Height;
+      } else {
+        Height = Choreographer.PixelCompose (percent, widget_alloc.Height + StartPadding + EndPadding, Easing);
+      }
+      minimum_height = natural_height = Height;
+    }
 
-		protected override void OnSizeAllocated (Rectangle allocation)
-		{
-			base.OnSizeAllocated (allocation);
-			if (Widget != null) {
-				if (horizontal) {
-					widget_alloc.Height = allocation.Height;
-					widget_alloc.X = StartPadding;
-					if (Blocking == Blocking.Downstage) {
-						widget_alloc.X += allocation.Width - widget_alloc.Width;
-					}
-				} else {
-					widget_alloc.Width = allocation.Width;
-					widget_alloc.Y = StartPadding;
-					if (Blocking == Blocking.Downstage) {
-						widget_alloc.Y = allocation.Height - widget_alloc.Height;
-					}
-				}
-				
-				if (widget_alloc.Height > 0 && widget_alloc.Width > 0) {
-					Widget.SizeAllocate (widget_alloc);
-				}
-			}
-		}
+    protected override void OnSizeAllocated (Rectangle allocation)
+    {
+      base.OnSizeAllocated (allocation);
+      if (Widget != null) {
+        if (horizontal) {
+          widget_alloc.Height = allocation.Height;
+          widget_alloc.X = StartPadding;
+          if (Blocking == Blocking.Downstage) {
+            widget_alloc.X += allocation.Width - widget_alloc.Width;
+          }
+        } else {
+          widget_alloc.Width = allocation.Width;
+          widget_alloc.Y = StartPadding;
+          if (Blocking == Blocking.Downstage) {
+            widget_alloc.Y = allocation.Height - widget_alloc.Height;
+          }
+        }
+        
+        if (widget_alloc.Height > 0 && widget_alloc.Width > 0) {
+          Widget.SizeAllocate (widget_alloc);
+        }
+      }
+    }
 
-//		protected override bool OnExposeEvent (EventExpose evnt)
-//		{
-//			if (canvas != null) {
-//				GdkWindow.DrawDrawable (Style.BackgroundGC (State), canvas, 0, 0, widget_alloc.X, widget_alloc.Y, widget_alloc.Width, widget_alloc.Height);
-//				return true;
-//			}
+//    protected override bool OnExposeEvent (EventExpose evnt)
+//    {
+//      if (canvas != null) {
+//        GdkWindow.DrawDrawable (Style.BackgroundGC (State), canvas, 0, 0, widget_alloc.X, widget_alloc.Y, widget_alloc.Width, widget_alloc.Height);
+//        return true;
+//      }
 //
-//			return base.OnExposeEvent (evnt);
-//		}
+//      return base.OnExposeEvent (evnt);
+//    }
 
-		protected override void ForAll (bool include_internals, Callback callback)
-		{
-			if (Widget != null) {
-				callback (Widget);
-			}
-		}
-		
-		#endregion
-		
-	}
+    protected override void ForAll (bool include_internals, Callback callback)
+    {
+      if (Widget != null) {
+        callback (Widget);
+      }
+    }
+    
+    #endregion
+    
+  }
 }

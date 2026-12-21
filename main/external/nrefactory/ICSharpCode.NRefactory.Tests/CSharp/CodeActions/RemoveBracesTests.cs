@@ -29,101 +29,101 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class RemoveBracesTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleBraces()
-		{
-			string result = RunContextAction(
-				new RemoveBracesAction(),
-				"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	void Test ()" + Environment.NewLine +
-					"	{" + Environment.NewLine +
-					"		if (true) ${" + Environment.NewLine +
-					"			;" + Environment.NewLine +
-					"		}" + Environment.NewLine +
-					"	}" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual(
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		if (true)" + Environment.NewLine +
-				"			;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class RemoveBracesTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleBraces()
+    {
+      string result = RunContextAction(
+        new RemoveBracesAction(),
+        "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	void Test ()" + Environment.NewLine +
+          "	{" + Environment.NewLine +
+          "		if (true) ${" + Environment.NewLine +
+          "			;" + Environment.NewLine +
+          "		}" + Environment.NewLine +
+          "	}" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual(
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		if (true)" + Environment.NewLine +
+        "			;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test]
-		public void TestTryCatch()
-		{
-			TestWrongContext<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestTryCatch()
+    {
+      TestWrongContext<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
 		try ${ ; } catch (Exception) { ; }
 	}
 }");
-		}
-		
-		[Test]
-		public void TestTryCatchCatch()
-		{
-			TestWrongContext<RemoveBracesAction>(@"class TestClass
+    }
+    
+    [Test]
+    public void TestTryCatchCatch()
+    {
+      TestWrongContext<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
 		try { ; } catch (Exception) ${ ; }
 	}
 }");
-		}
-		
-		[Test]
-		public void TestTryCatchFinally()
-		{
-			TestWrongContext<RemoveBracesAction>(@"class TestClass
+    }
+    
+    [Test]
+    public void TestTryCatchFinally()
+    {
+      TestWrongContext<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
 		try { ; } catch (Exception) { ; } finally ${ ; }
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestSwitchCatch()
-		{
-			TestWrongContext<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestSwitchCatch()
+    {
+      TestWrongContext<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
 		switch (foo	) ${ default: break;}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodDeclaration()
-		{
-			TestWrongContext<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestMethodDeclaration()
+    {
+      TestWrongContext<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	${
 		;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromIf()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromIf()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -139,12 +139,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromElse()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromElse()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -164,12 +164,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""World"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromDoWhile()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromDoWhile()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -186,12 +186,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		while (true);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromForeach()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromForeach()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -207,12 +207,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""Hello"");
 	}
 }");
-		}
-	
-		[Test]
-		public void TestRemoveBracesFromFor()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    }
+  
+    [Test]
+    public void TestRemoveBracesFromFor()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -228,12 +228,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromLock()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromLock()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -249,12 +249,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromUsing()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromUsing()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -270,12 +270,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveBracesFromWhile()
-		{
-			Test<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestRemoveBracesFromWhile()
+    {
+      Test<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -291,12 +291,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 			Console.WriteLine (""Hello"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullNode()
-		{
-			TestWrongContext<RemoveBracesAction>(@"class TestClass
+    [Test]
+    public void TestNullNode()
+    {
+      TestWrongContext<RemoveBracesAction>(@"class TestClass
 {
 	void Test ()
 	{
@@ -308,7 +308,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 
         $          
 ");
-		}
-	}
+    }
+  }
 }
 

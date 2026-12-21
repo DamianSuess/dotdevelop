@@ -10,9 +10,9 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
 {
     using System.Diagnostics.SymbolStore;
 
-	using System.Runtime.InteropServices;
-	using System;
-	using System.Text;
+  using System.Runtime.InteropServices;
+  using System;
+  using System.Text;
     
     [
         ComImport,

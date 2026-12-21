@@ -29,13 +29,13 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class MacKeyboardHandler: KeyboardHandler
-	{
-		public override ModifierKeys CurrentModifiers {
-			get {
-				return NSEvent.CurrentModifierFlags.ToXwtValue ();
-			}
-		}
-	}
+  public class MacKeyboardHandler: KeyboardHandler
+  {
+    public override ModifierKeys CurrentModifiers {
+      get {
+        return NSEvent.CurrentModifierFlags.ToXwtValue ();
+      }
+    }
+  }
 }
 

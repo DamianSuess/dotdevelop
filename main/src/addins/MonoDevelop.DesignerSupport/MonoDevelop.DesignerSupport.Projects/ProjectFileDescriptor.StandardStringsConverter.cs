@@ -26,49 +26,49 @@ using System.ComponentModel;
 
 namespace MonoDevelop.DesignerSupport
 {
-	partial class ProjectFileDescriptor
-	{
-		abstract class StandardStringsConverter : TypeConverter
-		{
-			public override bool GetStandardValuesSupported (ITypeDescriptorContext context)
-			{
-				return true;
-			}
+  partial class ProjectFileDescriptor
+  {
+    abstract class StandardStringsConverter : TypeConverter
+    {
+      public override bool GetStandardValuesSupported (ITypeDescriptorContext context)
+      {
+        return true;
+      }
 
-			public override bool CanConvertFrom (ITypeDescriptorContext context, Type sourceType)
-			{
-				return sourceType == typeof (string) || base.CanConvertFrom (context, sourceType);
-			}
+      public override bool CanConvertFrom (ITypeDescriptorContext context, Type sourceType)
+      {
+        return sourceType == typeof (string) || base.CanConvertFrom (context, sourceType);
+      }
 
-			public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
-			{
-				return destinationType == typeof (string) || base.CanConvertTo (context, destinationType);
-			}
+      public override bool CanConvertTo (ITypeDescriptorContext context, Type destinationType)
+      {
+        return destinationType == typeof (string) || base.CanConvertTo (context, destinationType);
+      }
 
-			public override object ConvertFrom (ITypeDescriptorContext context,
-												System.Globalization.CultureInfo culture, object value)
-			{
-				if (value != null && value is string)
-					return value;
-				else
-					return base.ConvertFrom (context, culture, value);
-			}
+      public override object ConvertFrom (ITypeDescriptorContext context,
+                        System.Globalization.CultureInfo culture, object value)
+      {
+        if (value != null && value is string)
+          return value;
+        else
+          return base.ConvertFrom (context, culture, value);
+      }
 
-			public override object ConvertTo (ITypeDescriptorContext context, System.Globalization.CultureInfo culture,
-											  object value, Type destinationType)
-			{
-				if (value != null && (destinationType == typeof (string)))
-					return value;
-				else
-					return base.ConvertTo (context, culture, value, destinationType);
-			}
+      public override object ConvertTo (ITypeDescriptorContext context, System.Globalization.CultureInfo culture,
+                        object value, Type destinationType)
+      {
+        if (value != null && (destinationType == typeof (string)))
+          return value;
+        else
+          return base.ConvertTo (context, culture, value, destinationType);
+      }
 
-			public override StandardValuesCollection GetStandardValues (ITypeDescriptorContext context)
-			{
-				return new StandardValuesCollection (GetStandardStrings (context));
-			}
+      public override StandardValuesCollection GetStandardValues (ITypeDescriptorContext context)
+      {
+        return new StandardValuesCollection (GetStandardStrings (context));
+      }
 
-			public abstract System.Collections.ICollection GetStandardStrings (ITypeDescriptorContext context);
-		}
-	}
+      public abstract System.Collections.ICollection GetStandardStrings (ITypeDescriptorContext context);
+    }
+  }
 }

@@ -29,43 +29,43 @@ using MonoDevelop.Ide.Updater;
 
 namespace MonoDevelop.Ide
 {
-	public abstract class ProductInformationProvider : ISystemInformationProvider
-	{
-		/// <summary>
-		/// Application ID used by the updater. Usually a GUID.
-		/// </summary>
-		public virtual string ApplicationId { get { return GetUpdateInfo ()?.AppId; } }
+  public abstract class ProductInformationProvider : ISystemInformationProvider
+  {
+    /// <summary>
+    /// Application ID used by the updater. Usually a GUID.
+    /// </summary>
+    public virtual string ApplicationId { get { return GetUpdateInfo ()?.AppId; } }
 
-		public abstract string Title { get; }
+    public abstract string Title { get; }
 
-		public virtual string Description => GettextCatalog.GetString("Version: {0}", Version);
+    public virtual string Description => GettextCatalog.GetString("Version: {0}", Version);
 
-		/// <summary>
-		/// Human readable version number
-		/// </summary>
-		public abstract string Version { get; }
+    /// <summary>
+    /// Human readable version number
+    /// </summary>
+    public abstract string Version { get; }
 
-		/// <summary>
-		/// Path to the updateinfo file.
-		/// </summary>
-		/// <remarks>Relative paths may be specified here. Relative paths need to be relative to the bundle root.</remarks>
-		protected virtual FilePath UpdateInfoFile { get; }
+    /// <summary>
+    /// Path to the updateinfo file.
+    /// </summary>
+    /// <remarks>Relative paths may be specified here. Relative paths need to be relative to the bundle root.</remarks>
+    protected virtual FilePath UpdateInfoFile { get; }
 
-		public virtual UpdateInfo GetUpdateInfo ()
-		{
-			var absolutePath = UpdateInfoFile;
-			if (absolutePath != null && !absolutePath.IsAbsolute) {
+    public virtual UpdateInfo GetUpdateInfo ()
+    {
+      var absolutePath = UpdateInfoFile;
+      if (absolutePath != null && !absolutePath.IsAbsolute) {
 #if MAC
-				// relative paths are relative to the bundle root
-				FilePath bundlePath = Foundation.NSBundle.MainBundle.BundlePath;
-				absolutePath = bundlePath.Combine (UpdateInfoFile);
+        // relative paths are relative to the bundle root
+        FilePath bundlePath = Foundation.NSBundle.MainBundle.BundlePath;
+        absolutePath = bundlePath.Combine (UpdateInfoFile);
 #endif
-			}
+      }
 
-			if (File.Exists (absolutePath))
-				return UpdateInfo.FromFile (absolutePath);
+      if (File.Exists (absolutePath))
+        return UpdateInfo.FromFile (absolutePath);
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

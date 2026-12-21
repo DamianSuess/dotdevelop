@@ -27,16 +27,16 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	/// <summary>
-	/// A data node that represents a value that has been deleted.
-	/// </summary>
-	[Serializable]
-	public class DataDeletedNode: DataNode
-	{
-		public DataDeletedNode (string name)
-		{
-			Name = name;
-		}
-	}
+  /// <summary>
+  /// A data node that represents a value that has been deleted.
+  /// </summary>
+  [Serializable]
+  public class DataDeletedNode: DataNode
+  {
+    public DataDeletedNode (string name)
+    {
+      Name = name;
+    }
+  }
 }
 

@@ -32,72 +32,72 @@ using System.Collections.Generic;
 
 namespace Xwt.GtkBackend
 {
-	public static class MessageService
-	{
-		public static Gtk.Window RootWindow { get; set; }
-		
-		/// <summary>
-		/// Places, runs and destroys a transient dialog.
-		/// </summary>
-		public static int ShowCustomDialog (Gtk.Dialog dialog)
-		{
-			return ShowCustomDialog (dialog, null);
-		}
-		
-		public static int ShowCustomDialog (Gtk.Dialog dialog, Gtk.Window parent)
-		{
-			try {
-				return RunCustomDialog (dialog, parent);
-			} finally {
-				if (dialog != null)
+  public static class MessageService
+  {
+    public static Gtk.Window RootWindow { get; set; }
+    
+    /// <summary>
+    /// Places, runs and destroys a transient dialog.
+    /// </summary>
+    public static int ShowCustomDialog (Gtk.Dialog dialog)
+    {
+      return ShowCustomDialog (dialog, null);
+    }
+    
+    public static int ShowCustomDialog (Gtk.Dialog dialog, Gtk.Window parent)
+    {
+      try {
+        return RunCustomDialog (dialog, parent);
+      } finally {
+        if (dialog != null)
 #if XWT_GTK3
-					dialog.Dispose ();
-#else			
-					dialog.Destroy ();
+          dialog.Dispose ();
+#else      
+          dialog.Destroy ();
 #endif
-			}
-		}
-		
-		public static int RunCustomDialog (Gtk.Dialog dialog)
-		{
-			return RunCustomDialog (dialog, null);
-		}
-		
-		/// <summary>
-		/// Places and runs a transient dialog. Does not destroy it, so values can be retrieved from its widgets.
-		/// </summary>
-		public static int RunCustomDialog (Gtk.Dialog dialog, Gtk.Window parent)
-		{
-			if (parent == null) {
-				if (dialog.TransientFor != null)
-					parent = dialog.TransientFor;
-				else
-					parent = GetDefaultParent (dialog);
-			}
-			dialog.TransientFor = parent;
-			dialog.DestroyWithParent = true;
-			return GtkWorkarounds.RunDialogWithNotification (dialog);
-		}
-		
-		//make sure modal children are parented on top of other modal children
-		static Gtk.Window GetDefaultParent (Gtk.Window child)
-		{
-			if (child.Modal) {
-				return GetDefaultModalParent ();
-			} else {
-				return RootWindow;
-			}
-		}
-		
-		/// <summary>
-		/// Gets a default parent for modal dialogs.
-		/// </summary>
-		public static Gtk.Window GetDefaultModalParent ()
-		{
-			foreach (Gtk.Window w in Gtk.Window.ListToplevels ())
-				if (w.Visible && w.HasToplevelFocus && w.Modal)
-					return w;
-			return RootWindow;
-		}
-	}
+      }
+    }
+    
+    public static int RunCustomDialog (Gtk.Dialog dialog)
+    {
+      return RunCustomDialog (dialog, null);
+    }
+    
+    /// <summary>
+    /// Places and runs a transient dialog. Does not destroy it, so values can be retrieved from its widgets.
+    /// </summary>
+    public static int RunCustomDialog (Gtk.Dialog dialog, Gtk.Window parent)
+    {
+      if (parent == null) {
+        if (dialog.TransientFor != null)
+          parent = dialog.TransientFor;
+        else
+          parent = GetDefaultParent (dialog);
+      }
+      dialog.TransientFor = parent;
+      dialog.DestroyWithParent = true;
+      return GtkWorkarounds.RunDialogWithNotification (dialog);
+    }
+    
+    //make sure modal children are parented on top of other modal children
+    static Gtk.Window GetDefaultParent (Gtk.Window child)
+    {
+      if (child.Modal) {
+        return GetDefaultModalParent ();
+      } else {
+        return RootWindow;
+      }
+    }
+    
+    /// <summary>
+    /// Gets a default parent for modal dialogs.
+    /// </summary>
+    public static Gtk.Window GetDefaultModalParent ()
+    {
+      foreach (Gtk.Window w in Gtk.Window.ListToplevels ())
+        if (w.Visible && w.HasToplevelFocus && w.Modal)
+          return w;
+      return RootWindow;
+    }
+  }
 }

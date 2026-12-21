@@ -49,87 +49,87 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	[TestFixture]
-	class CSharpFindReferencesProviderTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  class CSharpFindReferencesProviderTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		async Task<List<SearchResult>> GatherReferences (string input, Func<MonoDevelop.Projects.Project, Task<IEnumerable<SearchResult>>> findRefsCallback)
-		{
-			using (var testCase = await SetupTestCase (input)) {
-				var doc = testCase.Document;
+    async Task<List<SearchResult>> GatherReferences (string input, Func<MonoDevelop.Projects.Project, Task<IEnumerable<SearchResult>>> findRefsCallback)
+    {
+      using (var testCase = await SetupTestCase (input)) {
+        var doc = testCase.Document;
 
-				await doc.DocumentContext.UpdateParseDocument ();
-				return (await findRefsCallback (testCase.Project)).ToList ();
-			}
-		}
+        await doc.DocumentContext.UpdateParseDocument ();
+        return (await findRefsCallback (testCase.Project)).ToList ();
+      }
+    }
 
-		class MockSearchProgressMonitor : SearchProgressMonitor
-		{
-			internal ConcurrentBag<SearchResult> Results = new ConcurrentBag<SearchResult> ();
-			protected override void OnReportResults (IEnumerable<SearchResult> results)
-			{
-				foreach (var result in results)
-					ReportResult (result);
-			}
+    class MockSearchProgressMonitor : SearchProgressMonitor
+    {
+      internal ConcurrentBag<SearchResult> Results = new ConcurrentBag<SearchResult> ();
+      protected override void OnReportResults (IEnumerable<SearchResult> results)
+      {
+        foreach (var result in results)
+          ReportResult (result);
+      }
 
-			protected override void OnReportResult (SearchResult result)
-			{
-				Results.Add (result);
-			}
-		}
+      protected override void OnReportResult (SearchResult result)
+      {
+        Results.Add (result);
+      }
+    }
 
-		[Test]
-		public async Task TestFindReferences ()
-		{
-			var refs = await GatherReferences (@"class FooBar {}", async project => {
-				var provider = new CSharpFindReferencesProvider ();
-				var monitor = new MockSearchProgressMonitor ();
-				await provider.FindReferences ("T:FooBar", project, monitor);
-				return monitor.Results;
-			});
-			Assert.AreEqual (1, refs.Count);
-		}
+    [Test]
+    public async Task TestFindReferences ()
+    {
+      var refs = await GatherReferences (@"class FooBar {}", async project => {
+        var provider = new CSharpFindReferencesProvider ();
+        var monitor = new MockSearchProgressMonitor ();
+        await provider.FindReferences ("T:FooBar", project, monitor);
+        return monitor.Results;
+      });
+      Assert.AreEqual (1, refs.Count);
+    }
 
-		[Test]
-		public async Task TestFindAllReferences ()
-		{
-			var refs = await GatherReferences (@"class FooBar {  
+    [Test]
+    public async Task TestFindAllReferences ()
+    {
+      var refs = await GatherReferences (@"class FooBar {  
 public void Foo() {}
 public void Foo(int i) {}
 public void Foo(string s) {}
 public void Foo(int i, int j) {}
  }", async project => {
-				var provider = new CSharpFindReferencesProvider ();
-				var monitor = new MockSearchProgressMonitor ();
-				await provider.FindAllReferences ("M:FooBar.Foo", project, monitor);
-				return monitor.Results;
-			});
-			Assert.AreEqual (4, refs.Count);
-		}
+        var provider = new CSharpFindReferencesProvider ();
+        var monitor = new MockSearchProgressMonitor ();
+        await provider.FindAllReferences ("M:FooBar.Foo", project, monitor);
+        return monitor.Results;
+      });
+      Assert.AreEqual (4, refs.Count);
+    }
 
-		/// <summary>
-		/// Bug 58060 - [VSFeedback Ticket] #454760 - "Find References" fails leaving an error in the log
-		/// </summary>
-		[Test]
-		public async Task TestBug58060 ()
-		{
-			var refs = await GatherReferences (@"class FooBar { FooBar fb; }", async project => {
-				var provider = new CSharpFindReferencesProvider ();
-				var monitor = new MockSearchProgressMonitor ();
-				await provider.FindAllReferences ("T:FooBar", project, monitor);
-				return monitor.Results;
-			});
-			Assert.AreEqual (2, refs.Count);
-		}
+    /// <summary>
+    /// Bug 58060 - [VSFeedback Ticket] #454760 - "Find References" fails leaving an error in the log
+    /// </summary>
+    [Test]
+    public async Task TestBug58060 ()
+    {
+      var refs = await GatherReferences (@"class FooBar { FooBar fb; }", async project => {
+        var provider = new CSharpFindReferencesProvider ();
+        var monitor = new MockSearchProgressMonitor ();
+        await provider.FindAllReferences ("T:FooBar", project, monitor);
+        return monitor.Results;
+      });
+      Assert.AreEqual (2, refs.Count);
+    }
 
-		/// <summary>
-		/// Bug 591385: [Feedback] Visual Studio Mac Community, find reference stops working in some classes.
-		/// </summary>
-		[Test]
-		public async Task TestBug591385 ()
-		{
-			var refs = await GatherReferences (@"
+    /// <summary>
+    /// Bug 591385: [Feedback] Visual Studio Mac Community, find reference stops working in some classes.
+    /// </summary>
+    [Test]
+    public async Task TestBug591385 ()
+    {
+      var refs = await GatherReferences (@"
 public class RefBug {
     public int xxx;
     public void Meth() { xxx++; }
@@ -142,21 +142,21 @@ public class RefBug2
 }
 
 ", async project => {
-				var provider = new CSharpFindReferencesProvider ();
-				var monitor = new MockSearchProgressMonitor ();
-				await provider.FindAllReferences ("F:RefBug2.xxx", project, monitor);
-				return monitor.Results;
-			});
-			Assert.AreEqual (2, refs.Count);
-		}
+        var provider = new CSharpFindReferencesProvider ();
+        var monitor = new MockSearchProgressMonitor ();
+        await provider.FindAllReferences ("F:RefBug2.xxx", project, monitor);
+        return monitor.Results;
+      });
+      Assert.AreEqual (2, refs.Count);
+    }
 
-		/// <summary>
-		/// Right-click -> FindReferences when used in an interface, returns too many useless results #4709
-		/// </summary>
-		[Test]
-		public async Task TestIssue4709 ()
-		{
-			string testCode = @"
+    /// <summary>
+    /// Right-click -> FindReferences when used in an interface, returns too many useless results #4709
+    /// </summary>
+    [Test]
+    public async Task TestIssue4709 ()
+    {
+      string testCode = @"
 public interface ITest {
 }
 
@@ -169,21 +169,21 @@ public class Test : ITest
 }
 
 ";
-			var refs = await GatherReferences (testCode, async project => {
-				var provider = new CSharpFindReferencesProvider ();
-				var monitor = new MockSearchProgressMonitor ();
-				await provider.FindReferences ("T:ITest", project, monitor);
-				return monitor.Results;
-			});
-			Assert.AreEqual (2, refs.Count);
+      var refs = await GatherReferences (testCode, async project => {
+        var provider = new CSharpFindReferencesProvider ();
+        var monitor = new MockSearchProgressMonitor ();
+        await provider.FindReferences ("T:ITest", project, monitor);
+        return monitor.Results;
+      });
+      Assert.AreEqual (2, refs.Count);
 
-			refs = await GatherReferences (testCode, async project => {
-				var provider = new CSharpFindReferencesProvider ();
-				var monitor = new MockSearchProgressMonitor ();
-				await provider.FindAllReferences ("T:ITest", project, monitor);
-				return monitor.Results;
-			});
-			Assert.AreEqual (4, refs.Count);
-		}
-	}
+      refs = await GatherReferences (testCode, async project => {
+        var provider = new CSharpFindReferencesProvider ();
+        var monitor = new MockSearchProgressMonitor ();
+        await provider.FindAllReferences ("T:ITest", project, monitor);
+        return monitor.Results;
+      });
+      Assert.AreEqual (4, refs.Count);
+    }
+  }
 }

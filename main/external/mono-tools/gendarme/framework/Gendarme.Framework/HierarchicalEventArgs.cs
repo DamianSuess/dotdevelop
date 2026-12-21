@@ -2,7 +2,7 @@
 // Gendarme.Framework.HierarchicalEventArgs
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -31,50 +31,50 @@ using Mono.Cecil;
 
 namespace Gendarme.Framework {
 
-	abstract public class HierarchicalEventArgs : EventArgs {
+  abstract public class HierarchicalEventArgs : EventArgs {
 
-		private AssemblyDefinition assembly;
-		private ModuleDefinition module;
-		private TypeDefinition type;
-		private MethodDefinition method;
+    private AssemblyDefinition assembly;
+    private ModuleDefinition module;
+    private TypeDefinition type;
+    private MethodDefinition method;
 
 
-		public AssemblyDefinition CurrentAssembly {
-			get { return assembly; }
-			set {
-				if (value != assembly) {
-					assembly = value;
-					module = null;
-					type = null;
-					method = null;
-				}
-			}
-		}
+    public AssemblyDefinition CurrentAssembly {
+      get { return assembly; }
+      set {
+        if (value != assembly) {
+          assembly = value;
+          module = null;
+          type = null;
+          method = null;
+        }
+      }
+    }
 
-		public ModuleDefinition CurrentModule {
-			get { return module; }
-			set {
-				if (value != module) {
-					module = value;
-					type = null;
-					method = null;
-				}
-			}
-		}
+    public ModuleDefinition CurrentModule {
+      get { return module; }
+      set {
+        if (value != module) {
+          module = value;
+          type = null;
+          method = null;
+        }
+      }
+    }
 
-		public TypeDefinition CurrentType {
-			get { return type; }
-			set {
-				if (value != type) {
-					type = value;
-					method = null;
-				}
-			}
-		}
+    public TypeDefinition CurrentType {
+      get { return type; }
+      set {
+        if (value != type) {
+          type = value;
+          method = null;
+        }
+      }
+    }
 
-		public MethodDefinition CurrentMethod {
-			get { return method; }
-			set { method = value; }
-		}
-	}
+    public MethodDefinition CurrentMethod {
+      get { return method; }
+      set { method = value; }
+    }
+  }
 }

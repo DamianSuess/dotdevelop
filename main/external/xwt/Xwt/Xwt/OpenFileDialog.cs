@@ -28,16 +28,16 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof(IOpenFileDialogBackend))]
-	public class OpenFileDialog: FileDialog
-	{
-		public OpenFileDialog ()
-		{
-		}
-		
-		public OpenFileDialog (string title): base (title)
-		{
-		}
-	}
+  [BackendType (typeof(IOpenFileDialogBackend))]
+  public class OpenFileDialog: FileDialog
+  {
+    public OpenFileDialog ()
+    {
+    }
+    
+    public OpenFileDialog (string title): base (title)
+    {
+    }
+  }
 }
 

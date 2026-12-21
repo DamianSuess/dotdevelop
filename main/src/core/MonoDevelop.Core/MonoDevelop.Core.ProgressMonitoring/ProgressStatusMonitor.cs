@@ -31,70 +31,70 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.ProgressMonitoring
 {
-	public class ProgressStatusMonitor: MarshalByRefObject, IProgressStatus, IDisposable
-	{
-		ProgressMonitor monitor;
-		int step;
-		int logLevel;
-		bool canceled;
-		
-		public ProgressStatusMonitor (ProgressMonitor monitor): this (monitor, 1)
-		{
-		}
-		
-		public ProgressStatusMonitor (ProgressMonitor monitor, int logLevel)
-		{
-			this.logLevel = logLevel;
-			this.monitor = monitor;
-			monitor.BeginTask ("", 100);
-		}
-		
-		public void SetMessage (string msg)
-		{
-			monitor.EndTask ();
-			monitor.BeginTask (msg, 100 - step);
-		}
-		
-		public void SetProgress (double progress)
-		{
-			int ns = (int) (progress * 100);
-			monitor.Step (ns - step);
-			step = ns;
-		}
-		
-		public void Log (string msg)
-		{
-			monitor.Log.WriteLine (msg);
-		}
-		
-		public void ReportWarning (string message)
-		{
-			monitor.ReportWarning (message);
-		}
-		
-		public void ReportError (string message, Exception exception)
-		{
-			monitor.ReportError (message, exception);
-		}
-		
-		public bool IsCanceled {
-			get { return monitor.CancellationToken.IsCancellationRequested || canceled; }
-		}
-		
-		public int LogLevel {
-			get { return logLevel; }
-			set { logLevel = value; }
-		}
-		
-		public void Cancel ()
-		{
-			canceled = true;
-		}
-		
-		public void Dispose ()
-		{
-			monitor.EndTask ();
-		}
-	}
+  public class ProgressStatusMonitor: MarshalByRefObject, IProgressStatus, IDisposable
+  {
+    ProgressMonitor monitor;
+    int step;
+    int logLevel;
+    bool canceled;
+    
+    public ProgressStatusMonitor (ProgressMonitor monitor): this (monitor, 1)
+    {
+    }
+    
+    public ProgressStatusMonitor (ProgressMonitor monitor, int logLevel)
+    {
+      this.logLevel = logLevel;
+      this.monitor = monitor;
+      monitor.BeginTask ("", 100);
+    }
+    
+    public void SetMessage (string msg)
+    {
+      monitor.EndTask ();
+      monitor.BeginTask (msg, 100 - step);
+    }
+    
+    public void SetProgress (double progress)
+    {
+      int ns = (int) (progress * 100);
+      monitor.Step (ns - step);
+      step = ns;
+    }
+    
+    public void Log (string msg)
+    {
+      monitor.Log.WriteLine (msg);
+    }
+    
+    public void ReportWarning (string message)
+    {
+      monitor.ReportWarning (message);
+    }
+    
+    public void ReportError (string message, Exception exception)
+    {
+      monitor.ReportError (message, exception);
+    }
+    
+    public bool IsCanceled {
+      get { return monitor.CancellationToken.IsCancellationRequested || canceled; }
+    }
+    
+    public int LogLevel {
+      get { return logLevel; }
+      set { logLevel = value; }
+    }
+    
+    public void Cancel ()
+    {
+      canceled = true;
+    }
+    
+    public void Dispose ()
+    {
+      monitor.EndTask ();
+    }
+  }
 }
 

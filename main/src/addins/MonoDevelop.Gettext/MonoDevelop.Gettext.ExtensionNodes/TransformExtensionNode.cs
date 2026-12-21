@@ -30,34 +30,34 @@ using Mono.Addins;
 
 namespace MonoDevelop.Gettext
 {
-	[ExtensionNode ("Transform", Description="Specifies a regular expression to use to transform extracted strings.")]
-	class TransformExtensionNode: ExtensionNode
-	{
-		[NodeAttribute ("regex", Required=true, Description="Regular expression")]
-		string regexValue = null;
-		
-		[NodeAttribute ("value", Required=true, Description="Substitution text")]
-		string replaceValue = null;
-		
-		[NodeAttribute ("regexOptions", Description="RegexOptions flags separated by '|'")]
-		string regexOptions = null;
-		
-		public string RegexValue {
-			get {
-				return regexValue;
-			}
-		}
+  [ExtensionNode ("Transform", Description="Specifies a regular expression to use to transform extracted strings.")]
+  class TransformExtensionNode: ExtensionNode
+  {
+    [NodeAttribute ("regex", Required=true, Description="Regular expression")]
+    string regexValue = null;
+    
+    [NodeAttribute ("value", Required=true, Description="Substitution text")]
+    string replaceValue = null;
+    
+    [NodeAttribute ("regexOptions", Description="RegexOptions flags separated by '|'")]
+    string regexOptions = null;
+    
+    public string RegexValue {
+      get {
+        return regexValue;
+      }
+    }
 
-		public string ReplaceValue {
-			get {
-				return replaceValue;
-			}
-		}
-		
-		public string RegexOptions {
-			get {
-				return regexOptions;
-			}
-		}
-	}
+    public string ReplaceValue {
+      get {
+        return replaceValue;
+      }
+    }
+    
+    public string RegexOptions {
+      get {
+        return regexOptions;
+      }
+    }
+  }
 }

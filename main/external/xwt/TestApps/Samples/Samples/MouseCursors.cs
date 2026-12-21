@@ -30,35 +30,35 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class MouseCursors: VBox
-	{
-		public MouseCursors ()
-		{
-			PackStart (new Label ("Move the mouse over the labels \nto see the cursors:"));
-			var cursorTypes = typeof (CursorType).GetFields (BindingFlags.Public | BindingFlags.Static);
-			var perRow = 6;
+  public class MouseCursors: VBox
+  {
+    public MouseCursors ()
+    {
+      PackStart (new Label ("Move the mouse over the labels \nto see the cursors:"));
+      var cursorTypes = typeof (CursorType).GetFields (BindingFlags.Public | BindingFlags.Static);
+      var perRow = 6;
 
-			HBox row = null;
-			for (var i = 0; i < cursorTypes.Length; i++) {
-				if (cursorTypes [i].FieldType != typeof (CursorType))
-					continue;
+      HBox row = null;
+      for (var i = 0; i < cursorTypes.Length; i++) {
+        if (cursorTypes [i].FieldType != typeof (CursorType))
+          continue;
 
-				if ((i % perRow) == 0) {
-					if (row != null)
-						PackStart (row);
-					row = new HBox ();
-				}
+        if ((i % perRow) == 0) {
+          if (row != null)
+            PackStart (row);
+          row = new HBox ();
+        }
 
-				var cursor = (CursorType)cursorTypes [i].GetValue (typeof(CursorType));
-				var label = new Label (cursorTypes [i].Name);
-				label.BackgroundColor = Colors.White;
-				label.Cursor = cursor;
+        var cursor = (CursorType)cursorTypes [i].GetValue (typeof(CursorType));
+        var label = new Label (cursorTypes [i].Name);
+        label.BackgroundColor = Colors.White;
+        label.Cursor = cursor;
 
-				row.PackStart (label);
-			}
-			if (row != null)
-				PackStart (row);
-		}
-	}
+        row.PackStart (label);
+      }
+      if (row != null)
+        PackStart (row);
+    }
+  }
 }
 

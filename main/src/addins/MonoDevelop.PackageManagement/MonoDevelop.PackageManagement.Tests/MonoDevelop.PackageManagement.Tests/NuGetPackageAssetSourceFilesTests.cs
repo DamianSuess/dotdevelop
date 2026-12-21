@@ -34,36 +34,36 @@ using System.Linq;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class NuGetPackageAssetSourceFilesTests : RestoreTestBase
-	{
-		/// <summary>
-		/// The LibLog NuGet package has .cs.pp content files that are pre-processed and the
-		/// generated .cs files are implicitly included in the project. This test ensures that
-		/// these generated files are available to the type system when Project.GetSourceFilesAsync
-		/// is called. 
-		/// </summary>
-		[Test]
-		public async Task NetCoreAndPackageReferenceProjectWithLibLogPackage ()
-		{
-			string solutionFileName = Util.GetSampleProject ("NuGetPackageAssetFiles", "NuGetPackageAssetFiles.sln");
-			solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			CreateNuGetConfigFile (solution.BaseDirectory);
-			var netStandardProject = (DotNetProject)solution.FindProjectByName ("NetStandardProject");
-			var packageReferenceProject = (DotNetProject)solution.FindProjectByName ("NetFrameworkProject");
+  [TestFixture]
+  public class NuGetPackageAssetSourceFilesTests : RestoreTestBase
+  {
+    /// <summary>
+    /// The LibLog NuGet package has .cs.pp content files that are pre-processed and the
+    /// generated .cs files are implicitly included in the project. This test ensures that
+    /// these generated files are available to the type system when Project.GetSourceFilesAsync
+    /// is called. 
+    /// </summary>
+    [Test]
+    public async Task NetCoreAndPackageReferenceProjectWithLibLogPackage ()
+    {
+      string solutionFileName = Util.GetSampleProject ("NuGetPackageAssetFiles", "NuGetPackageAssetFiles.sln");
+      solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      CreateNuGetConfigFile (solution.BaseDirectory);
+      var netStandardProject = (DotNetProject)solution.FindProjectByName ("NetStandardProject");
+      var packageReferenceProject = (DotNetProject)solution.FindProjectByName ("NetFrameworkProject");
 
-			var process = Process.Start ("msbuild", $"/t:Restore /p:RestoreDisableParallel=true \"{solutionFileName}\"");
-			Assert.IsTrue (process.WaitForExit (120000), "Timeout restoring NuGet packages.");
-			Assert.AreEqual (0, process.ExitCode);
+      var process = Process.Start ("msbuild", $"/t:Restore /p:RestoreDisableParallel=true \"{solutionFileName}\"");
+      Assert.IsTrue (process.WaitForExit (120000), "Timeout restoring NuGet packages.");
+      Assert.AreEqual (0, process.ExitCode);
 
-			var netStandardProjectSourceFiles = await netStandardProject.GetSourceFilesAsync (ConfigurationSelector.Default);
-			var packageReferenceProjectSourceFiles = await packageReferenceProject.GetSourceFilesAsync (ConfigurationSelector.Default);
+      var netStandardProjectSourceFiles = await netStandardProject.GetSourceFilesAsync (ConfigurationSelector.Default);
+      var packageReferenceProjectSourceFiles = await packageReferenceProject.GetSourceFilesAsync (ConfigurationSelector.Default);
 
-			var libLogExceptionFileFromNetCoreProject = netStandardProjectSourceFiles.FirstOrDefault (f => f.FilePath.FileName == "LibLogException.cs");
-			var libLogExceptionFileFromPackageReferenceProject = packageReferenceProjectSourceFiles.FirstOrDefault (f => f.FilePath.FileName == "LibLogException.cs");
+      var libLogExceptionFileFromNetCoreProject = netStandardProjectSourceFiles.FirstOrDefault (f => f.FilePath.FileName == "LibLogException.cs");
+      var libLogExceptionFileFromPackageReferenceProject = packageReferenceProjectSourceFiles.FirstOrDefault (f => f.FilePath.FileName == "LibLogException.cs");
 
-			Assert.IsNotNull (libLogExceptionFileFromNetCoreProject);
-			Assert.IsNotNull (libLogExceptionFileFromPackageReferenceProject);
-		}
-	}
+      Assert.IsNotNull (libLogExceptionFileFromNetCoreProject);
+      Assert.IsNotNull (libLogExceptionFileFromPackageReferenceProject);
+    }
+  }
 }

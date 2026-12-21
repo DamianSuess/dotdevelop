@@ -28,11 +28,11 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Soft
 {
-	[TestFixture]
-	public class SdbCodeCompletionTests : CodeCompletionTests
-	{
-		public SdbCodeCompletionTests () : base ("Mono.Debugger.Soft")
-		{
-		}
-	}
+  [TestFixture]
+  public class SdbCodeCompletionTests : CodeCompletionTests
+  {
+    public SdbCodeCompletionTests () : base ("Mono.Debugger.Soft")
+    {
+    }
+  }
 }

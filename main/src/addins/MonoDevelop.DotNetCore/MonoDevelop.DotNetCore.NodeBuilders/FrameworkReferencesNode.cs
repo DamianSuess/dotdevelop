@@ -33,84 +33,84 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class FrameworkReferencesNode
-	{
-		public static readonly string NodeName = "FrameworkReferences";
+  class FrameworkReferencesNode
+  {
+    public static readonly string NodeName = "FrameworkReferences";
 
-		public FrameworkReferencesNode (DependenciesNode parentNode)
-		{
-			ParentNode = parentNode;
-		}
+    public FrameworkReferencesNode (DependenciesNode parentNode)
+    {
+      ParentNode = parentNode;
+    }
 
-		public FrameworkReferencesNode (TargetFrameworkNode frameworkNode)
-		{
-			FrameworkNode = frameworkNode;
-			ParentNode = frameworkNode.DependenciesNode;
-		}
+    public FrameworkReferencesNode (TargetFrameworkNode frameworkNode)
+    {
+      FrameworkNode = frameworkNode;
+      ParentNode = frameworkNode.DependenciesNode;
+    }
 
-		internal DotNetProject Project {
-			get { return ParentNode.Project; }
-		}
+    internal DotNetProject Project {
+      get { return ParentNode.Project; }
+    }
 
-		internal TargetFrameworkNode FrameworkNode { get; private set; }
+    internal TargetFrameworkNode FrameworkNode { get; private set; }
 
-		internal DependenciesNode ParentNode { get; private set; }
+    internal DependenciesNode ParentNode { get; private set; }
 
-		public string GetLabel ()
-		{
-			return GettextCatalog.GetString ("Frameworks");
-		}
+    public string GetLabel ()
+    {
+      return GettextCatalog.GetString ("Frameworks");
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			return string.Empty;
-		}
+    public string GetSecondaryLabel ()
+    {
+      return string.Empty;
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public bool LoadedReferences {
-			get { return ParentNode.FrameworkReferencesCache.LoadedReferences; }
-		}
+    public bool LoadedReferences {
+      get { return ParentNode.FrameworkReferencesCache.LoadedReferences; }
+    }
 
-		public bool HasChildNodes ()
-		{
-			return GetChildNodes ().Any ();
-		}
+    public bool HasChildNodes ()
+    {
+      return GetChildNodes ().Any ();
+    }
 
-		public IEnumerable<FrameworkReferenceNode> GetChildNodes ()
-		{
-			if (ParentNode.FrameworkReferencesCache.LoadedReferences) {
-				return ParentNode.FrameworkReferencesCache.GetFrameworkReferenceNodes (GetTargetFrameworkMoniker ());
-			} else {
-				return GetDefaultNodes ();
-			}
-		}
+    public IEnumerable<FrameworkReferenceNode> GetChildNodes ()
+    {
+      if (ParentNode.FrameworkReferencesCache.LoadedReferences) {
+        return ParentNode.FrameworkReferencesCache.GetFrameworkReferenceNodes (GetTargetFrameworkMoniker ());
+      } else {
+        return GetDefaultNodes ();
+      }
+    }
 
-		/// <summary>
-		/// Returns a FrameworkReference node for the project whilst the framework references are still loading.
-		/// </summary>
-		public IEnumerable<FrameworkReferenceNode> GetDefaultNodes ()
-		{
-			return GetDefaultNodes (GetTargetFrameworkMoniker ());
-		}
+    /// <summary>
+    /// Returns a FrameworkReference node for the project whilst the framework references are still loading.
+    /// </summary>
+    public IEnumerable<FrameworkReferenceNode> GetDefaultNodes ()
+    {
+      return GetDefaultNodes (GetTargetFrameworkMoniker ());
+    }
 
-		TargetFrameworkMoniker GetTargetFrameworkMoniker ()
-		{
-			return FrameworkNode?.GetTargetFrameworkMoniker () ?? Project.TargetFramework.Id;
-		}
+    TargetFrameworkMoniker GetTargetFrameworkMoniker ()
+    {
+      return FrameworkNode?.GetTargetFrameworkMoniker () ?? Project.TargetFramework.Id;
+    }
 
-		IEnumerable<FrameworkReferenceNode> GetDefaultNodes (TargetFrameworkMoniker targetFramework)
-		{
-			if (targetFramework.IsNetCoreApp ())
-				yield return new FrameworkReferenceNode ("Microsoft.NETCore.App");
-			else if (targetFramework.IsNetStandard ())
-				yield return new FrameworkReferenceNode ("NETStandard.Library");
-		}
-	}
+    IEnumerable<FrameworkReferenceNode> GetDefaultNodes (TargetFrameworkMoniker targetFramework)
+    {
+      if (targetFramework.IsNetCoreApp ())
+        yield return new FrameworkReferenceNode ("Microsoft.NETCore.App");
+      else if (targetFramework.IsNetStandard ())
+        yield return new FrameworkReferenceNode ("NETStandard.Library");
+    }
+  }
 }

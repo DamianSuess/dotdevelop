@@ -2,7 +2,7 @@
 // RazorPageInfo.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -33,37 +33,37 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.AspNet.Razor
 {
-	public class RazorPageInfo
-	{
-		public IEnumerable<Error> Errors { get; set; }
-		public IEnumerable<FoldingRegion> FoldingRegions { get; set; }
-		public IEnumerable<Comment> Comments { get; set; }
-		public GeneratorResults GeneratorResults { get; set; }
-		public Block RazorRoot { get { return GeneratorResults.Document; } }
-		public XDocument HtmlRoot { get; set; }
-		public IEnumerable<Span> Spans { get; set; }
-		public string DocType { get; set; }
-		public RazorHostKind HostKind { get; set; }
+  public class RazorPageInfo
+  {
+    public IEnumerable<Error> Errors { get; set; }
+    public IEnumerable<FoldingRegion> FoldingRegions { get; set; }
+    public IEnumerable<Comment> Comments { get; set; }
+    public GeneratorResults GeneratorResults { get; set; }
+    public Block RazorRoot { get { return GeneratorResults.Document; } }
+    public XDocument HtmlRoot { get; set; }
+    public IEnumerable<Span> Spans { get; set; }
+    public string DocType { get; set; }
+    public RazorHostKind HostKind { get; set; }
 
-		public RazorPageInfo ()
-		{
-			// TODO: extract doctype from view or layout page
-			DocType = "<!DOCTYPE html>";
-		}
-	}
+    public RazorPageInfo ()
+    {
+      // TODO: extract doctype from view or layout page
+      DocType = "<!DOCTYPE html>";
+    }
+  }
 
-	public class RazorCSharpPageInfo : RazorPageInfo
-	{
-		public SyntaxTree CSharpSyntaxTree { get; set; }
-		public ParsedDocument ParsedDocument { get; set; }
-		public Microsoft.CodeAnalysis.Document AnalysisDocument { get; set; }
-		public string CSharpCode { get; set; }
-	}
+  public class RazorCSharpPageInfo : RazorPageInfo
+  {
+    public SyntaxTree CSharpSyntaxTree { get; set; }
+    public ParsedDocument ParsedDocument { get; set; }
+    public Microsoft.CodeAnalysis.Document AnalysisDocument { get; set; }
+    public string CSharpCode { get; set; }
+  }
 
-	public enum RazorHostKind
-	{
-		Template,
-		WebPage,
-		WebCode
-	}
+  public enum RazorHostKind
+  {
+    Template,
+    WebPage,
+    WebCode
+  }
 }

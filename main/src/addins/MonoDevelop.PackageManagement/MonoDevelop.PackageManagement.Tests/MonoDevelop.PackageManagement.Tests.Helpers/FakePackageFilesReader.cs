@@ -31,57 +31,57 @@ using NuGet.Packaging;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakePackageFilesReader : IPackageFilesReader
-	{
-		public void Dispose ()
-		{
-		}
+  class FakePackageFilesReader : IPackageFilesReader
+  {
+    public void Dispose ()
+    {
+    }
 
-		public List<FrameworkSpecificGroup> BuildItems = new List<FrameworkSpecificGroup> ();
+    public List<FrameworkSpecificGroup> BuildItems = new List<FrameworkSpecificGroup> ();
 
-		public IEnumerable<FrameworkSpecificGroup> GetBuildItems ()
-		{
-			return BuildItems;
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetBuildItems ()
+    {
+      return BuildItems;
+    }
 
-		public List<FrameworkSpecificGroup> ContentItems = new List<FrameworkSpecificGroup> ();
+    public List<FrameworkSpecificGroup> ContentItems = new List<FrameworkSpecificGroup> ();
 
-		public IEnumerable<FrameworkSpecificGroup> GetContentItems ()
-		{
-			return ContentItems;
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetContentItems ()
+    {
+      return ContentItems;
+    }
 
-		public List<FrameworkSpecificGroup> FrameworkItems = new List<FrameworkSpecificGroup> ();
+    public List<FrameworkSpecificGroup> FrameworkItems = new List<FrameworkSpecificGroup> ();
 
-		public IEnumerable<FrameworkSpecificGroup> GetFrameworkItems ()
-		{
-			return FrameworkItems;
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetFrameworkItems ()
+    {
+      return FrameworkItems;
+    }
 
-		public List<FrameworkSpecificGroup> LibItems = new List<FrameworkSpecificGroup> ();
+    public List<FrameworkSpecificGroup> LibItems = new List<FrameworkSpecificGroup> ();
 
-		public IEnumerable<FrameworkSpecificGroup> GetLibItems ()
-		{
-			return LibItems;
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetLibItems ()
+    {
+      return LibItems;
+    }
 
-		public IEnumerable<PackageDependencyGroup> GetPackageDependencies ()
-		{
-			throw new NotImplementedException ();
-		}
+    public IEnumerable<PackageDependencyGroup> GetPackageDependencies ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public List<FrameworkSpecificGroup> ReferenceItems = new List<FrameworkSpecificGroup> ();
+    public List<FrameworkSpecificGroup> ReferenceItems = new List<FrameworkSpecificGroup> ();
 
-		public IEnumerable<FrameworkSpecificGroup> GetReferenceItems ()
-		{
-			return ReferenceItems;
-		}
+    public IEnumerable<FrameworkSpecificGroup> GetReferenceItems ()
+    {
+      return ReferenceItems;
+    }
 
-		public List<FrameworkSpecificGroup> ToolItems = new List<FrameworkSpecificGroup> ();
+    public List<FrameworkSpecificGroup> ToolItems = new List<FrameworkSpecificGroup> ();
 
-		public IEnumerable<FrameworkSpecificGroup> GetToolItems ()
-		{
-			return ToolItems;
-		}
-	}
+    public IEnumerable<FrameworkSpecificGroup> GetToolItems ()
+    {
+      return ToolItems;
+    }
+  }
 }

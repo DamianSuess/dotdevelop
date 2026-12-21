@@ -31,66 +31,66 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	abstract class AspMvcProjectFlavor : AspNetAppProjectFlavor
-	{
-		protected override SolutionItemConfiguration OnCreateConfiguration (string name, ConfigurationKind kind)
-		{
-			var conf = new AspMvcProjectConfiguration (name);
-			conf.CopyFrom (base.OnCreateConfiguration (name, kind));
-			return conf;
-		}
+  abstract class AspMvcProjectFlavor : AspNetAppProjectFlavor
+  {
+    protected override SolutionItemConfiguration OnCreateConfiguration (string name, ConfigurationKind kind)
+    {
+      var conf = new AspMvcProjectConfiguration (name);
+      conf.CopyFrom (base.OnCreateConfiguration (name, kind));
+      return conf;
+    }
 
-		protected override bool OnGetSupportsFramework (MonoDevelop.Core.Assemblies.TargetFramework framework)
-		{
-			return framework.CanReferenceAssembliesTargetingFramework (MonoDevelop.Core.Assemblies.TargetFrameworkMoniker.NET_3_5);
-		}
+    protected override bool OnGetSupportsFramework (MonoDevelop.Core.Assemblies.TargetFramework framework)
+    {
+      return framework.CanReferenceAssembliesTargetingFramework (MonoDevelop.Core.Assemblies.TargetFrameworkMoniker.NET_3_5);
+    }
 
-		public override bool IsAspMvcProject {
-			get {
-				return true;
-			}
-		}
-	}
+    public override bool IsAspMvcProject {
+      get {
+        return true;
+      }
+    }
+  }
 
-	class AspMvc1ProjectFlavor : AspMvcProjectFlavor
-	{
-		protected override string GetDefaultAspNetMvcVersion ()
-		{
-			return "1.0.0.0";
-		}
-	}
+  class AspMvc1ProjectFlavor : AspMvcProjectFlavor
+  {
+    protected override string GetDefaultAspNetMvcVersion ()
+    {
+      return "1.0.0.0";
+    }
+  }
 
-	class AspMvc2ProjectFlavor : AspMvcProjectFlavor
-	{
-		protected override string GetDefaultAspNetMvcVersion ()
-		{
-			return "2.0.0.0";
-		}
-	}
+  class AspMvc2ProjectFlavor : AspMvcProjectFlavor
+  {
+    protected override string GetDefaultAspNetMvcVersion ()
+    {
+      return "2.0.0.0";
+    }
+  }
 
-	class AspMvc3ProjectFlavor : AspMvcProjectFlavor
-	{
-		protected override bool OnGetSupportsFramework (MonoDevelop.Core.Assemblies.TargetFramework framework)
-		{
-			return framework.CanReferenceAssembliesTargetingFramework (MonoDevelop.Core.Assemblies.TargetFrameworkMoniker.NET_4_0);
-		}
+  class AspMvc3ProjectFlavor : AspMvcProjectFlavor
+  {
+    protected override bool OnGetSupportsFramework (MonoDevelop.Core.Assemblies.TargetFramework framework)
+    {
+      return framework.CanReferenceAssembliesTargetingFramework (MonoDevelop.Core.Assemblies.TargetFrameworkMoniker.NET_4_0);
+    }
 
-		protected override string GetDefaultAspNetMvcVersion ()
-		{
-			return "3.0.0.0";
-		}
-	}
+    protected override string GetDefaultAspNetMvcVersion ()
+    {
+      return "3.0.0.0";
+    }
+  }
 
-	class AspMvc4ProjectFlavor : AspMvcProjectFlavor
-	{
-		protected override bool OnGetSupportsFramework (MonoDevelop.Core.Assemblies.TargetFramework framework)
-		{
-			return framework.CanReferenceAssembliesTargetingFramework (MonoDevelop.Core.Assemblies.TargetFrameworkMoniker.NET_4_0);
-		}
+  class AspMvc4ProjectFlavor : AspMvcProjectFlavor
+  {
+    protected override bool OnGetSupportsFramework (MonoDevelop.Core.Assemblies.TargetFramework framework)
+    {
+      return framework.CanReferenceAssembliesTargetingFramework (MonoDevelop.Core.Assemblies.TargetFrameworkMoniker.NET_4_0);
+    }
 
-		protected override string GetDefaultAspNetMvcVersion ()
-		{
-			return "4.0.0.0";
-		}
-	}
+    protected override string GetDefaultAspNetMvcVersion ()
+    {
+      return "4.0.0.0";
+    }
+  }
 }

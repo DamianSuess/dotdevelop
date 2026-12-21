@@ -26,8 +26,8 @@
 
 namespace Xwt.Backends
 {
-	public interface IPopupWindowBackend : IWindowBackend
-	{
-		void Initialize (IWindowFrameEventSink sink, PopupWindow.PopupType type);
-	}
+  public interface IPopupWindowBackend : IWindowBackend
+  {
+    void Initialize (IWindowFrameEventSink sink, PopupWindow.PopupType type);
+  }
 }

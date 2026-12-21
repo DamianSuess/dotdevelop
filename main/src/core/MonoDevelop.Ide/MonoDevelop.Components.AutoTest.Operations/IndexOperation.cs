@@ -28,30 +28,30 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class IndexOperation : Operation
-	{
-		int Index;
+  public class IndexOperation : Operation
+  {
+    int Index;
 
-		public IndexOperation (int index)
-		{
-			Index = index;
-		}
+    public IndexOperation (int index)
+    {
+      Index = index;
+    }
 
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			if (Index > resultSet.Count) {
-				return null;
-			}
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      if (Index > resultSet.Count) {
+        return null;
+      }
 
-			List<AppResult> newResults = new List<AppResult> ();
-			newResults.Add (resultSet [Index]);
-			return newResults;
-		}
+      List<AppResult> newResults = new List<AppResult> ();
+      newResults.Add (resultSet [Index]);
+      return newResults;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("Index ({0})", Index);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("Index ({0})", Index);
+    }
+  }
 }
 

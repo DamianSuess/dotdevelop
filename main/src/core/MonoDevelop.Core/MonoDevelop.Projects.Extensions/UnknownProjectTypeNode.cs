@@ -30,97 +30,97 @@ using System.Linq;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	class UnknownProjectTypeNode: ExtensionNode
-	{
-		#pragma warning disable 649
+  class UnknownProjectTypeNode: ExtensionNode
+  {
+    #pragma warning disable 649
 
-		[NodeAttribute ("_instructions", Localizable=true)]
-		string instructions;
+    [NodeAttribute ("_instructions", Localizable=true)]
+    string instructions;
 
-		[NodeAttribute ("guid", Required = true)]
-		public string Guid { get; set; }
-		
-		[NodeAttribute ("name", Required = true)]
-		public string Name { get; set; }
+    [NodeAttribute ("guid", Required = true)]
+    public string Guid { get; set; }
+    
+    [NodeAttribute ("name", Required = true)]
+    public string Name { get; set; }
 
-		[NodeAttribute ("addin")]
-		string requiresAddin { get; set; }
+    [NodeAttribute ("addin")]
+    string requiresAddin { get; set; }
 
-		[NodeAttribute ("platforms")]
-		string requiresPlatform { get; set; }
+    [NodeAttribute ("platforms")]
+    string requiresPlatform { get; set; }
 
-		[NodeAttribute ("product")]
-		string requiresProduct { get; set; }
+    [NodeAttribute ("product")]
+    string requiresProduct { get; set; }
 
-		[NodeAttribute ("loadFiles", "If true, MonoDevelop will show the project files in the solution pad")]
-		bool loadFiles = true;
+    [NodeAttribute ("loadFiles", "If true, MonoDevelop will show the project files in the solution pad")]
+    bool loadFiles = true;
 
-		[NodeAttribute ("extension", "Extension of the project file")]
-		string extension = "";
+    [NodeAttribute ("extension", "Extension of the project file")]
+    string extension = "";
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public bool IsSolvable {
-			get {
-				return requiresProduct != null || requiresAddin != null;
-			}
-		}
+    public bool IsSolvable {
+      get {
+        return requiresProduct != null || requiresAddin != null;
+      }
+    }
 
-		public bool LoadFiles {
-			get { return loadFiles; }
-		}
+    public bool LoadFiles {
+      get { return loadFiles; }
+    }
 
-		public string Extension {
-			get {
-				return this.extension;
-			}
-		}
+    public string Extension {
+      get {
+        return this.extension;
+      }
+    }
 
-		public bool MatchesGuid (string guid)
-		{
-			return Guid.IndexOf (guid, StringComparison.OrdinalIgnoreCase) != -1;
-		}
+    public bool MatchesGuid (string guid)
+    {
+      return Guid.IndexOf (guid, StringComparison.OrdinalIgnoreCase) != -1;
+    }
 
-		public string GetInstructions ()
-		{
-			if (instructions != null) {
-				return BrandingService.BrandApplicationName (instructions);
-			}
+    public string GetInstructions ()
+    {
+      if (instructions != null) {
+        return BrandingService.BrandApplicationName (instructions);
+      }
 
-			if (requiresPlatform != null) {
-				string[] platID;
-				string platName;
-				if (Platform.IsMac) {
-					platID = new[] { "mac" };
-					platName = "OS X";
-				} else if (Platform.IsWindows) {
-					platID = new[] { "win32", "windows", "win" };
-					platName = "Windows";
-				} else {
-					platID = new [] { "linux" };
-					platName = "Linux";
-				}
-				var plats = requiresPlatform.Split (';');
-				if (!plats.Any (a => platID.Any (b => string.Equals (a, b, StringComparison.OrdinalIgnoreCase)))) {
-					var msg = GettextCatalog.GetString ("This project type is not supported by MonoDevelop on {0}.", platName);
-					return BrandingService.BrandApplicationName (msg);
-				}
-			}
+      if (requiresPlatform != null) {
+        string[] platID;
+        string platName;
+        if (Platform.IsMac) {
+          platID = new[] { "mac" };
+          platName = "OS X";
+        } else if (Platform.IsWindows) {
+          platID = new[] { "win32", "windows", "win" };
+          platName = "Windows";
+        } else {
+          platID = new [] { "linux" };
+          platName = "Linux";
+        }
+        var plats = requiresPlatform.Split (';');
+        if (!plats.Any (a => platID.Any (b => string.Equals (a, b, StringComparison.OrdinalIgnoreCase)))) {
+          var msg = GettextCatalog.GetString ("This project type is not supported by MonoDevelop on {0}.", platName);
+          return BrandingService.BrandApplicationName (msg);
+        }
+      }
 
-			if (!string.IsNullOrEmpty (requiresProduct)) {
-				return GettextCatalog.GetString ("This project type requires {0} to be installed.", requiresProduct);
-			}
+      if (!string.IsNullOrEmpty (requiresProduct)) {
+        return GettextCatalog.GetString ("This project type requires {0} to be installed.", requiresProduct);
+      }
 
-			if (!string.IsNullOrEmpty (requiresAddin)) {
-				return GettextCatalog.GetString ("The {0} extension is not installed.", requiresAddin);
-			}
+      if (!string.IsNullOrEmpty (requiresAddin)) {
+        return GettextCatalog.GetString ("The {0} extension is not installed.", requiresAddin);
+      }
 
-			if (!string.IsNullOrEmpty (instructions)) {
-				return BrandingService.BrandApplicationName (Addin.Localizer.GetString (instructions));
-			}
+      if (!string.IsNullOrEmpty (instructions)) {
+        return BrandingService.BrandApplicationName (Addin.Localizer.GetString (instructions));
+      }
 
-			return BrandingService.BrandApplicationLongName (GettextCatalog.GetString ("This project type is not supported by MonoDevelop."));
-		}
-	}
+      return BrandingService.BrandApplicationLongName (GettextCatalog.GetString ("This project type is not supported by MonoDevelop."));
+    }
+  }
 }
 

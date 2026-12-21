@@ -28,15 +28,15 @@ using NuGet.ProjectModel;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class PackageSpecExtensions
-	{
-		public static bool IsDotNetCliToolPackageSpecForProject (this PackageSpec spec, string projectPath)
-		{
-			if (spec.RestoreMetadata == null)
-				return false;
+  static class PackageSpecExtensions
+  {
+    public static bool IsDotNetCliToolPackageSpecForProject (this PackageSpec spec, string projectPath)
+    {
+      if (spec.RestoreMetadata == null)
+        return false;
 
-			return spec.RestoreMetadata.ProjectStyle == ProjectStyle.DotnetCliTool &&
-				spec.RestoreMetadata.ProjectPath == projectPath;
-		}
-	}
+      return spec.RestoreMetadata.ProjectStyle == ProjectStyle.DotnetCliTool &&
+        spec.RestoreMetadata.ProjectPath == projectPath;
+    }
+  }
 }

@@ -34,211 +34,211 @@ using Mono.Debugging.Backend;
 
 namespace Mono.Debugging.Evaluation
 {
-	public class ExceptionInfoSource
-	{
-		EvaluationContext ctx;
+  public class ExceptionInfoSource
+  {
+    EvaluationContext ctx;
 
-		public ExceptionInfoSource (EvaluationContext ctx, ValueReference exception)
-		{
-			Exception = exception;
-			this.ctx = ctx;
-		}
+    public ExceptionInfoSource (EvaluationContext ctx, ValueReference exception)
+    {
+      Exception = exception;
+      this.ctx = ctx;
+    }
 
-		public ValueReference Exception {
-			get; private set;
-		}
+    public ValueReference Exception {
+      get; private set;
+    }
 
-		public ObjectValue CreateObjectValue (bool withTimeout, EvaluationOptions options)
-		{
-			options = options.Clone ();
-			options.EllipsizeStrings = false;
-			options.AllowTargetInvoke = true;
-			ctx = ctx.WithOptions (options);
-			string type = ctx.Adapter.GetValueTypeName (ctx, Exception.ObjectValue);
+    public ObjectValue CreateObjectValue (bool withTimeout, EvaluationOptions options)
+    {
+      options = options.Clone ();
+      options.EllipsizeStrings = false;
+      options.AllowTargetInvoke = true;
+      ctx = ctx.WithOptions (options);
+      string type = ctx.Adapter.GetValueTypeName (ctx, Exception.ObjectValue);
 
-			var excInstance = Exception.CreateObjectValue (withTimeout, options);
-			excInstance.Name = "Instance";
+      var excInstance = Exception.CreateObjectValue (withTimeout, options);
+      excInstance.Name = "Instance";
 
-			ObjectValue messageValue = null;
-			ObjectValue helpLinkValue = null;
-			var exceptionType = ctx.Adapter.GetValueType (ctx, Exception.Value);
+      ObjectValue messageValue = null;
+      ObjectValue helpLinkValue = null;
+      var exceptionType = ctx.Adapter.GetValueType (ctx, Exception.Value);
 
-			// Get the message
+      // Get the message
 
-			if (withTimeout) {
-				messageValue = ctx.Adapter.CreateObjectValueAsync ("Message", ObjectValueFlags.None, delegate {
-					var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "Message");
-					if (mref != null) {
-						string val = (string)mref.ObjectValue;
-						return ObjectValue.CreatePrimitive (null, new ObjectPath ("Message"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
-					}
+      if (withTimeout) {
+        messageValue = ctx.Adapter.CreateObjectValueAsync ("Message", ObjectValueFlags.None, delegate {
+          var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "Message");
+          if (mref != null) {
+            string val = (string)mref.ObjectValue;
+            return ObjectValue.CreatePrimitive (null, new ObjectPath ("Message"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
+          }
 
-					return ObjectValue.CreateUnknown ("Message");
-				});
-			} else {
-				var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "Message");
-				if (mref != null) {
-					string val = (string)mref.ObjectValue;
-					messageValue = ObjectValue.CreatePrimitive (null, new ObjectPath ("Message"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
-				}
-			}
+          return ObjectValue.CreateUnknown ("Message");
+        });
+      } else {
+        var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "Message");
+        if (mref != null) {
+          string val = (string)mref.ObjectValue;
+          messageValue = ObjectValue.CreatePrimitive (null, new ObjectPath ("Message"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
+        }
+      }
 
-			if (messageValue == null)
-				messageValue = ObjectValue.CreateUnknown ("Message");
+      if (messageValue == null)
+        messageValue = ObjectValue.CreateUnknown ("Message");
 
-			messageValue.Name = "Message";
+      messageValue.Name = "Message";
 
-			// Get the help link
+      // Get the help link
 
-			if (withTimeout) {
-				helpLinkValue = ctx.Adapter.CreateObjectValueAsync ("HelpLink", ObjectValueFlags.None, delegate {
-					var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "HelpLink");
-					if (mref != null) {
-						string val = (string)mref.ObjectValue;
-						return ObjectValue.CreatePrimitive (null, new ObjectPath ("HelpLink"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
-					}
+      if (withTimeout) {
+        helpLinkValue = ctx.Adapter.CreateObjectValueAsync ("HelpLink", ObjectValueFlags.None, delegate {
+          var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "HelpLink");
+          if (mref != null) {
+            string val = (string)mref.ObjectValue;
+            return ObjectValue.CreatePrimitive (null, new ObjectPath ("HelpLink"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
+          }
 
-					return ObjectValue.CreateUnknown ("HelpLink");
-				});
-			} else {
-				var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "HelpLink");
-				if (mref != null) {
-					string val = (string)mref.ObjectValue;
-					helpLinkValue = ObjectValue.CreatePrimitive (null, new ObjectPath ("HelpLink"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
-				}
-			}
+          return ObjectValue.CreateUnknown ("HelpLink");
+        });
+      } else {
+        var mref = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "HelpLink");
+        if (mref != null) {
+          string val = (string)mref.ObjectValue;
+          helpLinkValue = ObjectValue.CreatePrimitive (null, new ObjectPath ("HelpLink"), "string", new EvaluationResult (val), ObjectValueFlags.Literal);
+        }
+      }
 
-			if (helpLinkValue == null)
-				helpLinkValue = ObjectValue.CreateUnknown ("HelpLink");
+      if (helpLinkValue == null)
+        helpLinkValue = ObjectValue.CreateUnknown ("HelpLink");
 
-			helpLinkValue.Name = "HelpLink";
+      helpLinkValue.Name = "HelpLink";
 
-			// Inner exception
+      // Inner exception
 
-			ObjectValue childExceptionValue = null;
+      ObjectValue childExceptionValue = null;
 
-			if (withTimeout) {
-				childExceptionValue = ctx.Adapter.CreateObjectValueAsync ("InnerException", ObjectValueFlags.None, delegate {
-					var inner = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "InnerException");
-					if (inner != null && !ctx.Adapter.IsNull (ctx, inner.Value)) {
-						//Console.WriteLine ("pp got child:" + type);
-						var innerSource = new ExceptionInfoSource (ctx, inner);
-						var res = innerSource.CreateObjectValue (false, options);
-						return res;
-					}
+      if (withTimeout) {
+        childExceptionValue = ctx.Adapter.CreateObjectValueAsync ("InnerException", ObjectValueFlags.None, delegate {
+          var inner = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "InnerException");
+          if (inner != null && !ctx.Adapter.IsNull (ctx, inner.Value)) {
+            //Console.WriteLine ("pp got child:" + type);
+            var innerSource = new ExceptionInfoSource (ctx, inner);
+            var res = innerSource.CreateObjectValue (false, options);
+            return res;
+          }
 
-					return ObjectValue.CreateUnknown ("InnerException");
-				});
-			} else {
-				var inner = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "InnerException");
-				if (inner != null && !ctx.Adapter.IsNull (ctx, inner.Value)) {
-					//Console.WriteLine ("pp got child:" + type);
-					var innerSource = new ExceptionInfoSource (ctx, inner);
-					childExceptionValue = innerSource.CreateObjectValue (false, options);
-					childExceptionValue.Name = "InnerException";
-				}
-			}
+          return ObjectValue.CreateUnknown ("InnerException");
+        });
+      } else {
+        var inner = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "InnerException");
+        if (inner != null && !ctx.Adapter.IsNull (ctx, inner.Value)) {
+          //Console.WriteLine ("pp got child:" + type);
+          var innerSource = new ExceptionInfoSource (ctx, inner);
+          childExceptionValue = innerSource.CreateObjectValue (false, options);
+          childExceptionValue.Name = "InnerException";
+        }
+      }
 
-			if (childExceptionValue == null)
-				childExceptionValue = ObjectValue.CreateUnknown ("InnerException");
+      if (childExceptionValue == null)
+        childExceptionValue = ObjectValue.CreateUnknown ("InnerException");
 
-			// Inner exceptions in case of AgregatedException
+      // Inner exceptions in case of AgregatedException
 
-			ObjectValue childExceptionsValue = null;
-			ObjectEvaluatorDelegate getInnerExceptionsDelegate = delegate {
-				var inner = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "InnerExceptions");
-				if (inner != null && !ctx.Adapter.IsNull (ctx, inner.Value)) {
-					var obj = inner.GetValue (ctx);
-					var objType = ctx.Adapter.GetValueType (ctx, obj);
-					var count = (int)ctx.Adapter.GetMember(ctx, null, obj, "Count").ObjectValue;
-					var childrenList = new List<ObjectValue>();
-					for (int i = 0; i < count; i++) {
-						childrenList.Add (new ExceptionInfoSource(ctx, ctx.Adapter.GetIndexerReference(ctx, obj, objType, new object[] { ctx.Adapter.CreateValue(ctx, i) })).CreateObjectValue (withTimeout, ctx.Options));
-					}
-					return ObjectValue.CreateObject (null, new ObjectPath("InnerExceptions"), "", "", ObjectValueFlags.None, childrenList.ToArray ());
-				}
+      ObjectValue childExceptionsValue = null;
+      ObjectEvaluatorDelegate getInnerExceptionsDelegate = delegate {
+        var inner = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "InnerExceptions");
+        if (inner != null && !ctx.Adapter.IsNull (ctx, inner.Value)) {
+          var obj = inner.GetValue (ctx);
+          var objType = ctx.Adapter.GetValueType (ctx, obj);
+          var count = (int)ctx.Adapter.GetMember(ctx, null, obj, "Count").ObjectValue;
+          var childrenList = new List<ObjectValue>();
+          for (int i = 0; i < count; i++) {
+            childrenList.Add (new ExceptionInfoSource(ctx, ctx.Adapter.GetIndexerReference(ctx, obj, objType, new object[] { ctx.Adapter.CreateValue(ctx, i) })).CreateObjectValue (withTimeout, ctx.Options));
+          }
+          return ObjectValue.CreateObject (null, new ObjectPath("InnerExceptions"), "", "", ObjectValueFlags.None, childrenList.ToArray ());
+        }
 
-				return ObjectValue.CreateUnknown ("InnerExceptions");
-			};
-			if (withTimeout) {
-				childExceptionsValue = ctx.Adapter.CreateObjectValueAsync ("InnerExceptions", ObjectValueFlags.None, getInnerExceptionsDelegate);
-			} else {
-				childExceptionsValue = getInnerExceptionsDelegate ();
-			}
+        return ObjectValue.CreateUnknown ("InnerExceptions");
+      };
+      if (withTimeout) {
+        childExceptionsValue = ctx.Adapter.CreateObjectValueAsync ("InnerExceptions", ObjectValueFlags.None, getInnerExceptionsDelegate);
+      } else {
+        childExceptionsValue = getInnerExceptionsDelegate ();
+      }
 
-			if (childExceptionsValue == null)
-				childExceptionsValue = ObjectValue.CreateUnknown ("InnerExceptions");
+      if (childExceptionsValue == null)
+        childExceptionsValue = ObjectValue.CreateUnknown ("InnerExceptions");
 
-			// Stack trace
+      // Stack trace
 
-			ObjectValue stackTraceValue;
-			if (withTimeout) {
-				stackTraceValue = ctx.Adapter.CreateObjectValueAsync ("StackTrace", ObjectValueFlags.None, delegate {
-					var stackTrace = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "StackTrace");
-					if (stackTrace == null)
-						return ObjectValue.CreateUnknown ("StackTrace");
-					return GetStackTrace (stackTrace.ObjectValue as string);
-				});
-			} else {
-				var stackTrace = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "StackTrace");
-				if (stackTrace == null)
-					return ObjectValue.CreateUnknown ("StackTrace");
-				stackTraceValue = GetStackTrace (stackTrace.ObjectValue as string);
-			}
+      ObjectValue stackTraceValue;
+      if (withTimeout) {
+        stackTraceValue = ctx.Adapter.CreateObjectValueAsync ("StackTrace", ObjectValueFlags.None, delegate {
+          var stackTrace = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "StackTrace");
+          if (stackTrace == null)
+            return ObjectValue.CreateUnknown ("StackTrace");
+          return GetStackTrace (stackTrace.ObjectValue as string);
+        });
+      } else {
+        var stackTrace = ctx.Adapter.GetMember (ctx, Exception, exceptionType, Exception.Value, "StackTrace");
+        if (stackTrace == null)
+          return ObjectValue.CreateUnknown ("StackTrace");
+        stackTraceValue = GetStackTrace (stackTrace.ObjectValue as string);
+      }
 
-			var children = new ObjectValue [] { excInstance, messageValue, helpLinkValue, stackTraceValue, childExceptionValue, childExceptionsValue };
+      var children = new ObjectValue [] { excInstance, messageValue, helpLinkValue, stackTraceValue, childExceptionValue, childExceptionsValue };
 
-			return ObjectValue.CreateObject (null, new ObjectPath ("InnerException"), type, "", ObjectValueFlags.None, children);
-		}
+      return ObjectValue.CreateObject (null, new ObjectPath ("InnerException"), type, "", ObjectValueFlags.None, children);
+    }
 
-		public static ObjectValue GetStackTrace (string trace)
-		{
-			if (trace == null)
-				return ObjectValue.CreateUnknown ("StackTrace");
+    public static ObjectValue GetStackTrace (string trace)
+    {
+      if (trace == null)
+        return ObjectValue.CreateUnknown ("StackTrace");
 
-			var regex = new Regex ("at (?<MethodName>.*) in (?<FileName>.*):(?<LineNumber>\\d+)(,(?<Column>\\d+))?");
-			var regexLine = new Regex ("at (?<MethodName>.*) in (?<FileName>.*):line (?<LineNumber>\\d+)(,(?<Column>\\d+))?");
-			var frames = new List<ObjectValue> ();
+      var regex = new Regex ("at (?<MethodName>.*) in (?<FileName>.*):(?<LineNumber>\\d+)(,(?<Column>\\d+))?");
+      var regexLine = new Regex ("at (?<MethodName>.*) in (?<FileName>.*):line (?<LineNumber>\\d+)(,(?<Column>\\d+))?");
+      var frames = new List<ObjectValue> ();
 
-			foreach (var sframe in trace.Split ('\n')) {
-				string text = sframe.Trim (' ', '\r', '\t', '"');
-				string file = "";
-				int column = 0;
-				int line = 0;
+      foreach (var sframe in trace.Split ('\n')) {
+        string text = sframe.Trim (' ', '\r', '\t', '"');
+        string file = "";
+        int column = 0;
+        int line = 0;
 
-				if (text.Length == 0)
-					continue;
-				//Ignore entries like "--- End of stack trace from previous location where exception was thrown ---"
-				if (text.StartsWith ("---", StringComparison.Ordinal))
-					continue;
+        if (text.Length == 0)
+          continue;
+        //Ignore entries like "--- End of stack trace from previous location where exception was thrown ---"
+        if (text.StartsWith ("---", StringComparison.Ordinal))
+          continue;
 
-				var match = regex.Match (text);
-				if (match.Success) {
-					text = match.Groups ["MethodName"].ToString ();
-					file = match.Groups ["FileName"].ToString ();
-					int.TryParse (match.Groups ["LineNumber"].ToString (), out line);
-					int.TryParse (match.Groups ["Column"].ToString (), out column);
-				} else {
-					match = regexLine.Match (text);
-					if (match.Success) {
-						text = match.Groups ["MethodName"].ToString ();
-						file = match.Groups ["FileName"].ToString ();
-						int.TryParse (match.Groups ["LineNumber"].ToString (), out line);
-						int.TryParse (match.Groups ["Column"].ToString (), out column);
-					}
-				}
+        var match = regex.Match (text);
+        if (match.Success) {
+          text = match.Groups ["MethodName"].ToString ();
+          file = match.Groups ["FileName"].ToString ();
+          int.TryParse (match.Groups ["LineNumber"].ToString (), out line);
+          int.TryParse (match.Groups ["Column"].ToString (), out column);
+        } else {
+          match = regexLine.Match (text);
+          if (match.Success) {
+            text = match.Groups ["MethodName"].ToString ();
+            file = match.Groups ["FileName"].ToString ();
+            int.TryParse (match.Groups ["LineNumber"].ToString (), out line);
+            int.TryParse (match.Groups ["Column"].ToString (), out column);
+          }
+        }
 
-				var fileVal = ObjectValue.CreatePrimitive (null, new ObjectPath ("File"), "", new EvaluationResult (file), ObjectValueFlags.None);
-				var lineVal = ObjectValue.CreatePrimitive (null, new ObjectPath ("Line"), "", new EvaluationResult (line.ToString ()), ObjectValueFlags.None);
-				var colVal = ObjectValue.CreatePrimitive (null, new ObjectPath ("Column"), "", new EvaluationResult (column.ToString ()), ObjectValueFlags.None);
-				var children = new ObjectValue [] { fileVal, lineVal, colVal };
+        var fileVal = ObjectValue.CreatePrimitive (null, new ObjectPath ("File"), "", new EvaluationResult (file), ObjectValueFlags.None);
+        var lineVal = ObjectValue.CreatePrimitive (null, new ObjectPath ("Line"), "", new EvaluationResult (line.ToString ()), ObjectValueFlags.None);
+        var colVal = ObjectValue.CreatePrimitive (null, new ObjectPath ("Column"), "", new EvaluationResult (column.ToString ()), ObjectValueFlags.None);
+        var children = new ObjectValue [] { fileVal, lineVal, colVal };
 
-				var frame = ObjectValue.CreateObject (null, new ObjectPath (), "", new EvaluationResult (text), ObjectValueFlags.None, children);
-				frames.Add (frame);
-			}
+        var frame = ObjectValue.CreateObject (null, new ObjectPath (), "", new EvaluationResult (text), ObjectValueFlags.None, children);
+        frames.Add (frame);
+      }
 
-			return ObjectValue.CreateArray (null, new ObjectPath ("StackTrace"), "", frames.Count, ObjectValueFlags.None, frames.ToArray ());
-		}
-	}
+      return ObjectValue.CreateArray (null, new ObjectPath ("StackTrace"), "", frames.Count, ObjectValueFlags.None, frames.ToArray ());
+    }
+  }
 }
 

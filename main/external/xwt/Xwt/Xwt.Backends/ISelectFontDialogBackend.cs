@@ -27,49 +27,49 @@ using Xwt.Drawing;
 
 namespace Xwt.Backends
 {
-	public interface ISelectFontDialogBackend
-	{
-		void Initialize(ApplicationContext context);
+  public interface ISelectFontDialogBackend
+  {
+    void Initialize(ApplicationContext context);
 
-		/// <summary>
-		/// Gets or sets the title of the dialog
-		/// </summary>
-		string Title { get; set; }
+    /// <summary>
+    /// Gets or sets the title of the dialog
+    /// </summary>
+    string Title { get; set; }
 
-		/// <summary>
-		/// Gets or sets the selected font
-		/// </summary>
-		Font SelectedFont { get; set; }
+    /// <summary>
+    /// Gets or sets the selected font
+    /// </summary>
+    Font SelectedFont { get; set; }
 
-		/// <summary>
-		/// Gets or sets the text used for the font preview.
-		/// </summary>
-		/// <value>The preview text.</value>
-		string PreviewText { get; set; }
+    /// <summary>
+    /// Gets or sets the text used for the font preview.
+    /// </summary>
+    /// <value>The preview text.</value>
+    string PreviewText { get; set; }
 
-		/// <summary>
-		/// Runs the dialog, allowing the user to select a font
-		/// </summary>
-		/// <param name='parent'>
-		/// Parent window (the dialog will be modal to this window). It can be null.
-		/// </param>
-		/// <param name='title'>
-		/// Title of the dialog
-		/// </param>
-		/// <returns>
-		/// <c>true</c> if the user clicked OK, <c>false</c> otherwise
-		/// </returns>
-		/// <remarks>
-		/// The Run method will always be called once (and only once).
-		/// The dialog must be shown in modal mode. The method returns when the user clicks on
-		/// OK or Cancel. The dialog must be already closed when this method returns.
-		/// </remarks>
-		bool Run (IWindowFrameBackend parent);
+    /// <summary>
+    /// Runs the dialog, allowing the user to select a font
+    /// </summary>
+    /// <param name='parent'>
+    /// Parent window (the dialog will be modal to this window). It can be null.
+    /// </param>
+    /// <param name='title'>
+    /// Title of the dialog
+    /// </param>
+    /// <returns>
+    /// <c>true</c> if the user clicked OK, <c>false</c> otherwise
+    /// </returns>
+    /// <remarks>
+    /// The Run method will always be called once (and only once).
+    /// The dialog must be shown in modal mode. The method returns when the user clicks on
+    /// OK or Cancel. The dialog must be already closed when this method returns.
+    /// </remarks>
+    bool Run (IWindowFrameBackend parent);
 
-		/// <summary>
-		/// Frees native resources
-		/// </summary>
-		void Dispose ();	
-	}
+    /// <summary>
+    /// Frees native resources
+    /// </summary>
+    void Dispose ();  
+  }
 }
 

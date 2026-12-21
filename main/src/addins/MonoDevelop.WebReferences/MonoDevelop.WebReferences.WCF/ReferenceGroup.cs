@@ -31,45 +31,45 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.WebReferences.WCF
 {
-	[XmlRoot(Namespace = "urn:schemas-microsoft-com:xml-wcfservicemap")]
-	public class ReferenceGroup
-	{
-		ClientOptions options = new ClientOptions ();
-		readonly List<MetadataSource> sources = new List<MetadataSource> ();
-		readonly List<MetadataFile> metadata = new List<MetadataFile> ();
-		
-		[XmlAttribute]
-		public string ID { get; set; }
-		
-		public ClientOptions ClientOptions {
-			get { return options; }
-			set { options = value; }
-		}
-		
-		public List<MetadataSource> MetadataSources {
-			get { return sources; }
-		}
-		
-		public List<MetadataFile> Metadata {
-			get { return metadata; }
-		}
-		
-		public void Save (string file)
-		{
-			XmlSerializer ser = new XmlSerializer (typeof(ReferenceGroup));
-			XmlWriterSettings settings = new XmlWriterSettings ();
-			settings.Indent = true;
-			using (XmlWriter w = XmlWriter.Create (file, settings)) {
-				ser.Serialize (w, this);
-			}
-		}
-		
-		public static ReferenceGroup Read (string file)
-		{
-			using (StreamReader sr = new StreamReader (file)) {
-				XmlSerializer ser = new XmlSerializer (typeof (ReferenceGroup));
-				return (ReferenceGroup) ser.Deserialize (sr);
-			}
-		}
-	}
+  [XmlRoot(Namespace = "urn:schemas-microsoft-com:xml-wcfservicemap")]
+  public class ReferenceGroup
+  {
+    ClientOptions options = new ClientOptions ();
+    readonly List<MetadataSource> sources = new List<MetadataSource> ();
+    readonly List<MetadataFile> metadata = new List<MetadataFile> ();
+    
+    [XmlAttribute]
+    public string ID { get; set; }
+    
+    public ClientOptions ClientOptions {
+      get { return options; }
+      set { options = value; }
+    }
+    
+    public List<MetadataSource> MetadataSources {
+      get { return sources; }
+    }
+    
+    public List<MetadataFile> Metadata {
+      get { return metadata; }
+    }
+    
+    public void Save (string file)
+    {
+      XmlSerializer ser = new XmlSerializer (typeof(ReferenceGroup));
+      XmlWriterSettings settings = new XmlWriterSettings ();
+      settings.Indent = true;
+      using (XmlWriter w = XmlWriter.Create (file, settings)) {
+        ser.Serialize (w, this);
+      }
+    }
+    
+    public static ReferenceGroup Read (string file)
+    {
+      using (StreamReader sr = new StreamReader (file)) {
+        XmlSerializer ser = new XmlSerializer (typeof (ReferenceGroup));
+        return (ReferenceGroup) ser.Deserialize (sr);
+      }
+    }
+  }
 }

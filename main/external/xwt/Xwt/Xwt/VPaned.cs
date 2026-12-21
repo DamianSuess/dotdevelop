@@ -28,11 +28,11 @@ using System;
 
 namespace Xwt
 {
-	public class VPaned: Paned
-	{
-		public VPaned (): base (Xwt.Backends.Orientation.Vertical)
-		{
-		}
-	}
+  public class VPaned: Paned
+  {
+    public VPaned (): base (Xwt.Backends.Orientation.Vertical)
+    {
+    }
+  }
 }
 

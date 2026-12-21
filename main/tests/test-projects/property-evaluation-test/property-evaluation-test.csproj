@@ -22,10 +22,10 @@
     <Imported>no</Imported>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(CCC)' == 'yes' ">
-  	<DDD>yes_value</DDD>
+    <DDD>yes_value</DDD>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(CCC)' == 'no' ">
-  	<DDD>no_value</DDD>
+    <DDD>no_value</DDD>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
     <DebugSymbols>true</DebugSymbols>

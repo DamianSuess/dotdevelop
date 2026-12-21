@@ -31,54 +31,54 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[ExtensionNodeChild (typeof(OptionsDialogSection))]
-	[ExtensionNodeChild (typeof(OptionsPanelNode))]
-	[ExtensionNode ("Section")]
-	class OptionsDialogSection: OptionsPanelNode, ICloneable
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNodeChild (typeof(OptionsDialogSection))]
+  [ExtensionNodeChild (typeof(OptionsPanelNode))]
+  [ExtensionNode ("Section")]
+  class OptionsDialogSection: OptionsPanelNode, ICloneable
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute]
-		string icon;
-		
-		[NodeAttribute]
-		string headerImageResource;
+    [NodeAttribute]
+    string icon;
+    
+    [NodeAttribute]
+    string headerImageResource;
 
-		[NodeAttribute]
-		string headerFillerImageResource;
+    [NodeAttribute]
+    string headerFillerImageResource;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public OptionsDialogSection ()
-		{
-		}
-		
-		public OptionsDialogSection (Type panelType): base (panelType)
-		{
-		}
-		
-		public IconId Icon {
-			get => icon;
-			set => icon = value;
-		}
+    public OptionsDialogSection ()
+    {
+    }
+    
+    public OptionsDialogSection (Type panelType): base (panelType)
+    {
+    }
+    
+    public IconId Icon {
+      get => icon;
+      set => icon = value;
+    }
 
-		public Xwt.Drawing.Image HeaderImage { get; set; }
+    public Xwt.Drawing.Image HeaderImage { get; set; }
 
-		public Xwt.Drawing.Image HeaderFillerImageResource { get; set; }
+    public Xwt.Drawing.Image HeaderFillerImageResource { get; set; }
 
-		protected override void Read (NodeElement elem)
-		{
-			base.Read (elem);
-			if (headerImageResource != null)
-				HeaderImage = Addin.GetImageResource (headerImageResource);
-			if (headerFillerImageResource != null)
-				HeaderFillerImageResource = Addin.GetImageResource (headerFillerImageResource);
-		}
-		
-		public object Clone ()
-		{
-			return MemberwiseClone ();
-		}
-	}
+    protected override void Read (NodeElement elem)
+    {
+      base.Read (elem);
+      if (headerImageResource != null)
+        HeaderImage = Addin.GetImageResource (headerImageResource);
+      if (headerFillerImageResource != null)
+        HeaderFillerImageResource = Addin.GetImageResource (headerFillerImageResource);
+    }
+    
+    public object Clone ()
+    {
+      return MemberwiseClone ();
+    }
+  }
 }

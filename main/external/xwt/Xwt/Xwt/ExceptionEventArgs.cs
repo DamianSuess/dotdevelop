@@ -27,22 +27,22 @@ using System;
 
 namespace Xwt
 {
-	public sealed class ExceptionEventArgs : EventArgs
-	{
-		public ExceptionEventArgs (Exception exception)
-		{
-			this.exception = exception;
-		}
+  public sealed class ExceptionEventArgs : EventArgs
+  {
+    public ExceptionEventArgs (Exception exception)
+    {
+      this.exception = exception;
+    }
 
-		public Exception ErrorException
-		{
-			get
-			{
-				return exception;
-			}
-		}
+    public Exception ErrorException
+    {
+      get
+      {
+        return exception;
+      }
+    }
 
-		private readonly Exception exception;
-	}
+    private readonly Exception exception;
+  }
 }
 

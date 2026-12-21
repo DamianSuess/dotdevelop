@@ -37,44 +37,44 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class HttpClientFactory
-	{
-		static public HttpClient CreateHttpClient (Uri uri, ICredentialService credentialService)
-		{
-			return CreateHttpClient (new PackageSource (uri.ToString ()), credentialService);
-		}
+  static class HttpClientFactory
+  {
+    static public HttpClient CreateHttpClient (Uri uri, ICredentialService credentialService)
+    {
+      return CreateHttpClient (new PackageSource (uri.ToString ()), credentialService);
+    }
 
-		static public HttpClient CreateHttpClient (PackageSource packageSource, ICredentialService credentialService)
-		{
-			var httpClient = new HttpClient (CreateHttpMessageHandler (packageSource, credentialService));
-			UserAgent.SetUserAgent (httpClient);
-			SetAcceptLanguage (httpClient);
+    static public HttpClient CreateHttpClient (PackageSource packageSource, ICredentialService credentialService)
+    {
+      var httpClient = new HttpClient (CreateHttpMessageHandler (packageSource, credentialService));
+      UserAgent.SetUserAgent (httpClient);
+      SetAcceptLanguage (httpClient);
 
-			return httpClient;
-		}
+      return httpClient;
+    }
 
-		static void SetAcceptLanguage (HttpClient httpClient)
-		{
-			string acceptLanguage = CultureInfo.CurrentUICulture.ToString ();
-			if (!string.IsNullOrEmpty (acceptLanguage)) {
-				httpClient.DefaultRequestHeaders.AcceptLanguage.ParseAdd (acceptLanguage);
-			}
-		}
+    static void SetAcceptLanguage (HttpClient httpClient)
+    {
+      string acceptLanguage = CultureInfo.CurrentUICulture.ToString ();
+      if (!string.IsNullOrEmpty (acceptLanguage)) {
+        httpClient.DefaultRequestHeaders.AcceptLanguage.ParseAdd (acceptLanguage);
+      }
+    }
 
-		static HttpMessageHandler CreateHttpMessageHandler (PackageSource packageSource, ICredentialService credentialService)
-		{
-			HttpHandlerResourceV3 resource = MonoDevelopHttpHandlerResourceV3Provider.CreateResource (packageSource, credentialService, nonInteractive: true);
-			return resource.MessageHandler;
-		}
+    static HttpMessageHandler CreateHttpMessageHandler (PackageSource packageSource, ICredentialService credentialService)
+    {
+      HttpHandlerResourceV3 resource = MonoDevelopHttpHandlerResourceV3Provider.CreateResource (packageSource, credentialService, nonInteractive: true);
+      return resource.MessageHandler;
+    }
 
-		public static ICredentialService CreateNonInteractiveCredentialService ()
-		{
-			var existingCredentialService = HttpHandlerResourceV3Extensions.GetCustomCredentialService ();
-			if (existingCredentialService != null) {
-				return existingCredentialService.CreateNonInteractive ();
-			}
-			var lazyProvider = AsyncLazy.New (() => Enumerable.Empty<ICredentialProvider> ());
-			return new CredentialService (lazyProvider, nonInteractive: true, handlesDefaultCredentials: false);
-		}
-	}
+    public static ICredentialService CreateNonInteractiveCredentialService ()
+    {
+      var existingCredentialService = HttpHandlerResourceV3Extensions.GetCustomCredentialService ();
+      if (existingCredentialService != null) {
+        return existingCredentialService.CreateNonInteractive ();
+      }
+      var lazyProvider = AsyncLazy.New (() => Enumerable.Empty<ICredentialProvider> ());
+      return new CredentialService (lazyProvider, nonInteractive: true, handlesDefaultCredentials: false);
+    }
+  }
 }

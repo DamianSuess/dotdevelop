@@ -2,7 +2,7 @@
 // Unit tests for MarkAssemblyWithCLSCompliantRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,52 +36,52 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class MarkAssemblyWithCLSCompliantTest : AssemblyRuleTestFixture<MarkAssemblyWithCLSCompliantRule> {
+  [TestFixture]
+  public class MarkAssemblyWithCLSCompliantTest : AssemblyRuleTestFixture<MarkAssemblyWithCLSCompliantRule> {
 
-		private AssemblyDefinition assembly;
-		private CustomAttribute comvisible;
-		private CustomAttribute clscompliant;
+    private AssemblyDefinition assembly;
+    private CustomAttribute comvisible;
+    private CustomAttribute clscompliant;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("CLSCompliant", new Version ()), "CLSCompliant", ModuleKind.Dll);
-			comvisible = new CustomAttribute (DefinitionLoader.GetMethodDefinition<ComVisibleAttribute> (".ctor"));
-			clscompliant = new CustomAttribute (DefinitionLoader.GetMethodDefinition<CLSCompliantAttribute> (".ctor"));
-			Runner.Engines.Subscribe ("Gendarme.Framework.Engines.SuppressMessageEngine");
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      assembly = AssemblyDefinition.CreateAssembly (new AssemblyNameDefinition ("CLSCompliant", new Version ()), "CLSCompliant", ModuleKind.Dll);
+      comvisible = new CustomAttribute (DefinitionLoader.GetMethodDefinition<ComVisibleAttribute> (".ctor"));
+      clscompliant = new CustomAttribute (DefinitionLoader.GetMethodDefinition<CLSCompliantAttribute> (".ctor"));
+      Runner.Engines.Subscribe ("Gendarme.Framework.Engines.SuppressMessageEngine");
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no attribute
-			assembly.CustomAttributes.Clear ();
-			AssertRuleDoesNotApply (assembly);
-		}
-		
-		[Test]
-		public void Good ()
-		{
-			assembly.CustomAttributes.Clear ();
-			assembly.CustomAttributes.Add (clscompliant);
-			AssertRuleSuccess (assembly);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no attribute
+      assembly.CustomAttributes.Clear ();
+      AssertRuleDoesNotApply (assembly);
+    }
+    
+    [Test]
+    public void Good ()
+    {
+      assembly.CustomAttributes.Clear ();
+      assembly.CustomAttributes.Add (clscompliant);
+      AssertRuleSuccess (assembly);
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			assembly.CustomAttributes.Clear ();
-			assembly.CustomAttributes.Add (comvisible);
-			AssertRuleFailure (assembly, 1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      assembly.CustomAttributes.Clear ();
+      assembly.CustomAttributes.Add (comvisible);
+      AssertRuleFailure (assembly, 1);
+    }
 
-		[Test]
-		public void FxCop_GloballySuppressed ()
-		{
-			AssemblyDefinition assembly = DefinitionLoader.GetAssemblyDefinition (this.GetType ());
-			// see GlobalSuppressions.cs
-			AssertRuleDoesNotApply (assembly);
-		}
-	}
+    [Test]
+    public void FxCop_GloballySuppressed ()
+    {
+      AssemblyDefinition assembly = DefinitionLoader.GetAssemblyDefinition (this.GetType ());
+      // see GlobalSuppressions.cs
+      AssertRuleDoesNotApply (assembly);
+    }
+  }
 }

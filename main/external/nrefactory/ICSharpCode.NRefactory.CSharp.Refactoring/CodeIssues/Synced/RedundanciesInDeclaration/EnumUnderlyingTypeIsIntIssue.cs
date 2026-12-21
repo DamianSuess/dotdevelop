@@ -30,70 +30,70 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Underlying type of enum is int",
-	                  Description = "The default underlying type of enums is int, so defining it explicitly is redundant.",
-	                  Category = IssueCategories.RedundanciesInDeclarations,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "EnumUnderlyingTypeIsInt")]
-	public class EnumUnderlyingTypeIsIntIssue : CodeIssueProvider
-	{
-		public override IEnumerable<CodeIssue> GetIssues(BaseRefactoringContext context, string subIssue)
-		{
-			return new GatherVisitor(context).GetIssues();
-		}
+  [IssueDescription("Underlying type of enum is int",
+                    Description = "The default underlying type of enums is int, so defining it explicitly is redundant.",
+                    Category = IssueCategories.RedundanciesInDeclarations,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "EnumUnderlyingTypeIsInt")]
+  public class EnumUnderlyingTypeIsIntIssue : CodeIssueProvider
+  {
+    public override IEnumerable<CodeIssue> GetIssues(BaseRefactoringContext context, string subIssue)
+    {
+      return new GatherVisitor(context).GetIssues();
+    }
 
-		class GatherVisitor : GatherVisitorBase<EnumUnderlyingTypeIsIntIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context)
-				: base(context)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<EnumUnderlyingTypeIsIntIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context)
+        : base(context)
+      {
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				switch (typeDeclaration.ClassType) {
-					case ClassType.Class:
-					case ClassType.Struct:
-						//Visit nested types
-						base.VisitTypeDeclaration(typeDeclaration);
-						return;
-					case ClassType.Interface:
-						return;
-				}
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        switch (typeDeclaration.ClassType) {
+          case ClassType.Class:
+          case ClassType.Struct:
+            //Visit nested types
+            base.VisitTypeDeclaration(typeDeclaration);
+            return;
+          case ClassType.Interface:
+            return;
+        }
 
-				var underlyingType = typeDeclaration.BaseTypes.FirstOrDefault();
+        var underlyingType = typeDeclaration.BaseTypes.FirstOrDefault();
 
-				if (underlyingType != null && ctx.ResolveType(underlyingType).FullName == "System.Int32") {
-					var colonToken = typeDeclaration.ColonToken;
-					var startLocation = colonToken.StartLocation;
-					var endLocation = underlyingType.EndLocation;
+        if (underlyingType != null && ctx.ResolveType(underlyingType).FullName == "System.Int32") {
+          var colonToken = typeDeclaration.ColonToken;
+          var startLocation = colonToken.StartLocation;
+          var endLocation = underlyingType.EndLocation;
 
-					AddIssue(new CodeIssue(startLocation,
-					         endLocation,
-					         ctx.TranslateString("Default underlying type of enums is already int"),
-					         ctx.TranslateString("Remove redundant ': int'"),
-					         script =>
-					{
-						script.ChangeBaseTypes(typeDeclaration, Enumerable.Empty<AstType>());
-						}) { IssueMarker = IssueMarker.GrayOut });
-				}
-			}
+          AddIssue(new CodeIssue(startLocation,
+                   endLocation,
+                   ctx.TranslateString("Default underlying type of enums is already int"),
+                   ctx.TranslateString("Remove redundant ': int'"),
+                   script =>
+          {
+            script.ChangeBaseTypes(typeDeclaration, Enumerable.Empty<AstType>());
+            }) { IssueMarker = IssueMarker.GrayOut });
+        }
+      }
 
-			CodeAction GetFixAction(TypeDeclaration typeDeclaration, TextLocation start, TextLocation end)
-			{
-				return new CodeAction(ctx.TranslateString("Remove redundant underlying type"),
-				                      script => {
+      CodeAction GetFixAction(TypeDeclaration typeDeclaration, TextLocation start, TextLocation end)
+      {
+        return new CodeAction(ctx.TranslateString("Remove redundant underlying type"),
+                              script => {
 
-					script.ChangeBaseTypes(typeDeclaration, Enumerable.Empty<AstType>());
+          script.ChangeBaseTypes(typeDeclaration, Enumerable.Empty<AstType>());
 
-				}, start, end);
-			}
+        }, start, end);
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				//No need to visit statements
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        //No need to visit statements
+      }
+    }
+  }
 }
 

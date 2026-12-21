@@ -35,43 +35,43 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CSharp.ClassOutline
 {
-	/// <summary>
-	/// Provides a priority list of the groups that items in the class outline can be grouped in.
-	/// </summary>
-	/// <remarks>
-	/// The user can sort the list with button presses and thereby change the order of groups
-	/// in the outline, while grouping is active.
-	/// </remarks>
-	partial class OutlineSortingPreferencesDialog : Dialog
-	{
-		OutlineSettings settings;
-		
-		public OutlineSortingPreferencesDialog (OutlineSettings settings)
-		{
-			this.Build ();
+  /// <summary>
+  /// Provides a priority list of the groups that items in the class outline can be grouped in.
+  /// </summary>
+  /// <remarks>
+  /// The user can sort the list with button presses and thereby change the order of groups
+  /// in the outline, while grouping is active.
+  /// </remarks>
+  partial class OutlineSortingPreferencesDialog : Dialog
+  {
+    OutlineSettings settings;
+    
+    public OutlineSortingPreferencesDialog (OutlineSettings settings)
+    {
+      this.Build ();
 
-			priorityList.Model = new ListStore (typeof (string), typeof (string));
-			priorityList.AppendColumn ("", new CellRendererText (), "text", 1);
-			
-			priorityList.Model.Clear ();
-			foreach (string g in settings.GroupOrder) {
-				priorityList.Model.AppendValues (g, OutlineSettings.GetGroupName (g));
-			}
-			
-			this.settings = settings;
-		}
-		
-		public void SaveSettings ()
-		{
-			TreeIter iter;
-			if (priorityList.Model.GetIterFirst (out iter)) {
-				var order = new List<string> ();
-				do {
-					order.Add ((string) priorityList.Model.GetValue (iter, 0));
-				} while (priorityList.Model.IterNext (ref iter));
-				settings.GroupOrder = order.ToArray (); 
-			}
-			settings.Save ();
-		}
-	}
+      priorityList.Model = new ListStore (typeof (string), typeof (string));
+      priorityList.AppendColumn ("", new CellRendererText (), "text", 1);
+      
+      priorityList.Model.Clear ();
+      foreach (string g in settings.GroupOrder) {
+        priorityList.Model.AppendValues (g, OutlineSettings.GetGroupName (g));
+      }
+      
+      this.settings = settings;
+    }
+    
+    public void SaveSettings ()
+    {
+      TreeIter iter;
+      if (priorityList.Model.GetIterFirst (out iter)) {
+        var order = new List<string> ();
+        do {
+          order.Add ((string) priorityList.Model.GetValue (iter, 0));
+        } while (priorityList.Model.IterNext (ref iter));
+        settings.GroupOrder = order.ToArray (); 
+      }
+      settings.Save ();
+    }
+  }
 }

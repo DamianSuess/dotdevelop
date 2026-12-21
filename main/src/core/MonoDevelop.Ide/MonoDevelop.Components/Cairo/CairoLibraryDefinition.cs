@@ -29,50 +29,50 @@ using System.Linq;
 
 namespace MonoDevelop.Components
 {
-	/// <summary>
-	/// A class containing definitions for the cairo library api's.
-	/// </summary>
-	public static class CairoLibraryDefinition
-	{
-		static readonly PlatformID currentOS;
-		static readonly string linuxCairoLib = "libcairo.so.2";
-		static readonly string winCairoLib = "libcairo-2.dll";
-		static readonly string macOsCairoLib = "libcairo.2.dylib";
+  /// <summary>
+  /// A class containing definitions for the cairo library api's.
+  /// </summary>
+  public static class CairoLibraryDefinition
+  {
+    static readonly PlatformID currentOS;
+    static readonly string linuxCairoLib = "libcairo.so.2";
+    static readonly string winCairoLib = "libcairo-2.dll";
+    static readonly string macOsCairoLib = "libcairo.2.dylib";
 
-		static readonly Dictionary<PlatformID, string> libraries
-			= new Dictionary<PlatformID, string> (){
-				{ PlatformID.Unix, linuxCairoLib },
-				{ PlatformID.Win32NT, winCairoLib },
-				{ PlatformID.Win32S, winCairoLib },
-				{ PlatformID.Win32Windows, winCairoLib },
-				{ PlatformID.WinCE, winCairoLib },
-				{PlatformID.MacOSX, macOsCairoLib}
-			};
+    static readonly Dictionary<PlatformID, string> libraries
+      = new Dictionary<PlatformID, string> (){
+        { PlatformID.Unix, linuxCairoLib },
+        { PlatformID.Win32NT, winCairoLib },
+        { PlatformID.Win32S, winCairoLib },
+        { PlatformID.Win32Windows, winCairoLib },
+        { PlatformID.WinCE, winCairoLib },
+        {PlatformID.MacOSX, macOsCairoLib}
+      };
 
-		static CairoLibraryDefinition ()
-		{
-			currentOS = Environment.OSVersion.Platform;
-			Library = libraries.First (lib => lib.Key == currentOS).Value;
-		}
+    static CairoLibraryDefinition ()
+    {
+      currentOS = Environment.OSVersion.Platform;
+      Library = libraries.First (lib => lib.Key == currentOS).Value;
+    }
 
-		/// <summary>
-		/// Gets the name of the library to be loaded.
-		/// </summary>
-		public static readonly string Library;
+    /// <summary>
+    /// Gets the name of the library to be loaded.
+    /// </summary>
+    public static readonly string Library;
 
-		/// <summary>
-		/// Contains the method names defined in the library.
-		/// </summary>
-		public static class API
-		{
-			public static readonly string PushGroup = "cairo_push_group";
-			public static readonly string PopGroup = "cairo_pop_group";
-			public static readonly string PopGroupToSource = "cairo_pop_group_to_source";
-			public static readonly string GetSource = "cairo_get_source";
-			public static readonly string PatternSetExtend = "cairo_pattern_set_extend";
-			public static readonly string QuartzSurfaceCreate = "cairo_quartz_surface_create";
-			public static readonly string QuartzSurfaceGetCGContext = "cairo_quartz_surface_get_cg_context";
-			public static readonly string GetTarget = "cairo_get_target";
-		}
-	}
+    /// <summary>
+    /// Contains the method names defined in the library.
+    /// </summary>
+    public static class API
+    {
+      public static readonly string PushGroup = "cairo_push_group";
+      public static readonly string PopGroup = "cairo_pop_group";
+      public static readonly string PopGroupToSource = "cairo_pop_group_to_source";
+      public static readonly string GetSource = "cairo_get_source";
+      public static readonly string PatternSetExtend = "cairo_pattern_set_extend";
+      public static readonly string QuartzSurfaceCreate = "cairo_quartz_surface_create";
+      public static readonly string QuartzSurfaceGetCGContext = "cairo_quartz_surface_get_cg_context";
+      public static readonly string GetTarget = "cairo_get_target";
+    }
+  }
 }

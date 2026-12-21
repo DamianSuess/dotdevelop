@@ -32,71 +32,71 @@ using System;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	/// <summary>
-	/// This class represents the view model for a <see cref="CodeStyleOption{T}"/>
-	/// that binds to the codestyle options UI.
-	/// </summary>
-	internal class BooleanCodeStyleOptionViewModel : AbstractCodeStyleOptionViewModel
-	{
-		private readonly string _truePreview;
-		private readonly string _falsePreview;
+  /// <summary>
+  /// This class represents the view model for a <see cref="CodeStyleOption{T}"/>
+  /// that binds to the codestyle options UI.
+  /// </summary>
+  internal class BooleanCodeStyleOptionViewModel : AbstractCodeStyleOptionViewModel
+  {
+    private readonly string _truePreview;
+    private readonly string _falsePreview;
 
-		private CodeStylePreference _selectedPreference;
-		private NotificationOptionViewModel _selectedNotificationPreference;
+    private CodeStylePreference _selectedPreference;
+    private NotificationOptionViewModel _selectedNotificationPreference;
 
-		public BooleanCodeStyleOptionViewModel (
-			IOption option,
-			string description,
-			string truePreview,
-			string falsePreview,
-			AbstractOptionPreviewViewModel info,
-			OptionSet options,
-			string groupName,
-			List<CodeStylePreference> preferences = null,
-			List<NotificationOptionViewModel> notificationPreferences = null)
-			: base (option, description, info, options, groupName, preferences, notificationPreferences)
-		{
-			_truePreview = truePreview;
-			_falsePreview = falsePreview;
+    public BooleanCodeStyleOptionViewModel (
+      IOption option,
+      string description,
+      string truePreview,
+      string falsePreview,
+      AbstractOptionPreviewViewModel info,
+      OptionSet options,
+      string groupName,
+      List<CodeStylePreference> preferences = null,
+      List<NotificationOptionViewModel> notificationPreferences = null)
+      : base (option, description, info, options, groupName, preferences, notificationPreferences)
+    {
+      _truePreview = truePreview;
+      _falsePreview = falsePreview;
 
-			var optionValue = GetOptionOrDefault (options, option, info.Language);
-			if (!(optionValue is CodeStyleOption<bool> codeStyleOption))
-				throw new InvalidOperationException (optionValue + " is no CodeStyleOption<bool>. Queried option: " + option);
-			_selectedPreference = Preferences.Single (c => c.IsChecked == codeStyleOption.Value);
+      var optionValue = GetOptionOrDefault (options, option, info.Language);
+      if (!(optionValue is CodeStyleOption<bool> codeStyleOption))
+        throw new InvalidOperationException (optionValue + " is no CodeStyleOption<bool>. Queried option: " + option);
+      _selectedPreference = Preferences.Single (c => c.IsChecked == codeStyleOption.Value);
 
-			var notificationViewModel = NotificationPreferences.Single (i => i.Notification.Severity == codeStyleOption.Notification.Severity);
-			_selectedNotificationPreference = NotificationPreferences.Single (p => p.Notification.Severity == notificationViewModel.Notification.Severity);
+      var notificationViewModel = NotificationPreferences.Single (i => i.Notification.Severity == codeStyleOption.Notification.Severity);
+      _selectedNotificationPreference = NotificationPreferences.Single (p => p.Notification.Severity == notificationViewModel.Notification.Severity);
 
-			NotifyPropertyChanged (nameof (SelectedPreference));
-			NotifyPropertyChanged (nameof (SelectedNotificationPreference));
-		}
+      NotifyPropertyChanged (nameof (SelectedPreference));
+      NotifyPropertyChanged (nameof (SelectedNotificationPreference));
+    }
 
-		internal static object GetOptionOrDefault (OptionSet options, IOption option, string language)
-		{
-			return options.GetOption (new OptionKey (option, option.IsPerLanguage ? language : null)) ?? option.DefaultValue;
-		}
+    internal static object GetOptionOrDefault (OptionSet options, IOption option, string language)
+    {
+      return options.GetOption (new OptionKey (option, option.IsPerLanguage ? language : null)) ?? option.DefaultValue;
+    }
 
-		public override CodeStylePreference SelectedPreference {
-			get => _selectedPreference;
+    public override CodeStylePreference SelectedPreference {
+      get => _selectedPreference;
 
-			set {
-				if (SetProperty (ref _selectedPreference, value)) {
-					Info.SetOptionAndUpdatePreview (new CodeStyleOption<bool> (_selectedPreference.IsChecked, _selectedNotificationPreference.Notification), Option, GetPreview ());
-				}
-			}
-		}
+      set {
+        if (SetProperty (ref _selectedPreference, value)) {
+          Info.SetOptionAndUpdatePreview (new CodeStyleOption<bool> (_selectedPreference.IsChecked, _selectedNotificationPreference.Notification), Option, GetPreview ());
+        }
+      }
+    }
 
-		public override NotificationOptionViewModel SelectedNotificationPreference {
-			get => _selectedNotificationPreference;
+    public override NotificationOptionViewModel SelectedNotificationPreference {
+      get => _selectedNotificationPreference;
 
-			set {
-				if (SetProperty (ref _selectedNotificationPreference, value)) {
-					Info.SetOptionAndUpdatePreview (new CodeStyleOption<bool> (_selectedPreference.IsChecked, _selectedNotificationPreference.Notification), Option, GetPreview ());
-				}
-			}
-		}
+      set {
+        if (SetProperty (ref _selectedNotificationPreference, value)) {
+          Info.SetOptionAndUpdatePreview (new CodeStyleOption<bool> (_selectedPreference.IsChecked, _selectedNotificationPreference.Notification), Option, GetPreview ());
+        }
+      }
+    }
 
-		public override string GetPreview ()
-			=> SelectedPreference.IsChecked ? _truePreview : _falsePreview;
-	}
+    public override string GetPreview ()
+      => SelectedPreference.IsChecked ? _truePreview : _falsePreview;
+  }
 }

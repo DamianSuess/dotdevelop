@@ -28,42 +28,42 @@ using System;
 
 namespace Xwt
 {
-	public interface IDataField
-	{
-		int Index { get; }
-		Type FieldType { get; }
-	}
-	
-	public interface IDataField<T>: IDataField
-	{
-	}
+  public interface IDataField
+  {
+    int Index { get; }
+    Type FieldType { get; }
+  }
+  
+  public interface IDataField<T>: IDataField
+  {
+  }
 
-	internal interface IDataFieldInternal
-	{
-		void SetIndex (int index);
-	}
-	
-	public class DataField<T>: IDataField<T>, IDataFieldInternal
-	{
-		public DataField ()
-		{
-			Index = -1;
-		}
-		
-		public DataField (int index)
-		{
-			Index = index;
-		}
-		
-		public int Index { get; private set; }
+  internal interface IDataFieldInternal
+  {
+    void SetIndex (int index);
+  }
+  
+  public class DataField<T>: IDataField<T>, IDataFieldInternal
+  {
+    public DataField ()
+    {
+      Index = -1;
+    }
+    
+    public DataField (int index)
+    {
+      Index = index;
+    }
+    
+    public int Index { get; private set; }
 
-		void IDataFieldInternal.SetIndex (int index)
-		{
-			Index = index;
-		}
-		
-		public virtual Type FieldType {
-			get { return typeof(T); }
-		}
-	}
+    void IDataFieldInternal.SetIndex (int index)
+    {
+      Index = index;
+    }
+    
+    public virtual Type FieldType {
+      get { return typeof(T); }
+    }
+  }
 }

@@ -30,19 +30,19 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	
-	public class LoadingProgressChangedEventArgs
-	{
-		float progress;
-		
-		public LoadingProgressChangedEventArgs (float progress)
-		{
-			this.progress = progress;
-		}
-		
-		public float Progress {
-			get { return progress; }
-		}
-	}
+  
+  
+  public class LoadingProgressChangedEventArgs
+  {
+    float progress;
+    
+    public LoadingProgressChangedEventArgs (float progress)
+    {
+      this.progress = progress;
+    }
+    
+    public float Progress {
+      get { return progress; }
+    }
+  }
 }

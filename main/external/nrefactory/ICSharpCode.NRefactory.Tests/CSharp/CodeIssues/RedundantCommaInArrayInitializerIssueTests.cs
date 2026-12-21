@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantCommaInArrayInitializerIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantCommaInArrayInitializerIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 		var a = new int[] { 1, 2, };
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -52,13 +52,13 @@ class TestClass
 		var a = new int[] { 1, 2 };
 	}
 }";
-			Test<RedundantCommaInArrayInitializerIssue> (input, 1, output);
-		}
+      Test<RedundantCommaInArrayInitializerIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestArrayInitializerDescription ()
-		{
-			var input = @"
+    [Test]
+    public void TestArrayInitializerDescription ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -66,15 +66,15 @@ class TestClass
 		var a = new int[] { 1, 2, };
 	}
 }";
-			TestRefactoringContext ctx;
-			var issues = GetIssues (new RedundantCommaInArrayInitializerIssue (), input, out ctx);
-			Assert.AreEqual (issues.Count, 1);
-		}
+      TestRefactoringContext ctx;
+      var issues = GetIssues (new RedundantCommaInArrayInitializerIssue (), input, out ctx);
+      Assert.AreEqual (issues.Count, 1);
+    }
 
-		[Test]
-		public void TestObjectInitializerDescription ()
-		{
-			var input = @"
+    [Test]
+    public void TestObjectInitializerDescription ()
+    {
+      var input = @"
 class TestClass
 {
 	int Prop { get; set; }
@@ -83,10 +83,10 @@ class TestClass
 		var a = new TestClass { Prop = 1, };
 	}
 }";
-			TestRefactoringContext ctx;
-			var issues = GetIssues (new RedundantCommaInArrayInitializerIssue (), input, out ctx);
-			Assert.AreEqual (issues.Count, 1);
-		}
+      TestRefactoringContext ctx;
+      var issues = GetIssues (new RedundantCommaInArrayInitializerIssue (), input, out ctx);
+      Assert.AreEqual (issues.Count, 1);
+    }
 
         [Test]
         public void TestCollectionInitializerDescrition()
@@ -118,5 +118,5 @@ class TestClass
 }";
             TestWrongContext<RedundantCommaInArrayInitializerIssue>(input);
         }
-	}
+  }
 }

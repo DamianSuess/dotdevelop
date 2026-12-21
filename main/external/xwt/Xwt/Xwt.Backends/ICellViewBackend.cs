@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICellViewBackend: IBackend
-	{
-		Rectangle CellBounds { get; }
-		Rectangle BackgroundBounds { get; }
-		bool Selected { get; }
-		bool HasFocus { get; }
-	}
+  public interface ICellViewBackend: IBackend
+  {
+    Rectangle CellBounds { get; }
+    Rectangle BackgroundBounds { get; }
+    bool Selected { get; }
+    bool HasFocus { get; }
+  }
 }
 

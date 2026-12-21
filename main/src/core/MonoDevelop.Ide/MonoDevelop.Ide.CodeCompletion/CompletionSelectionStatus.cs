@@ -27,19 +27,19 @@ using System;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	public class CompletionSelectionStatus
-	{
-		public static readonly CompletionSelectionStatus Empty = new CompletionSelectionStatus (-1);
-		public int Index { get; }
-		public bool? IsSelected { get; }
-		public bool? IsUnique { get; }
+  public class CompletionSelectionStatus
+  {
+    public static readonly CompletionSelectionStatus Empty = new CompletionSelectionStatus (-1);
+    public int Index { get; }
+    public bool? IsSelected { get; }
+    public bool? IsUnique { get; }
 
-		public CompletionSelectionStatus (int index, bool? isSelected = null, bool? isUnique = null)
-		{
-			Index = index;
-			IsSelected = isSelected;
-			IsUnique = isUnique;
-		}
+    public CompletionSelectionStatus (int index, bool? isSelected = null, bool? isUnique = null)
+    {
+      Index = index;
+      IsSelected = isSelected;
+      IsUnique = isUnique;
+    }
 
-	}
+  }
 }

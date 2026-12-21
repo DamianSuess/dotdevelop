@@ -31,27 +31,27 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.VBNetBinding
 {
-	public class ProjectOptionsPanel: ItemOptionsPanel
-	{
-		ProjectOptionsPanelWidget widget;
-		
-		public ProjectOptionsPanel ()
-		{
-		}
-		
-		public override Control CreatePanelWidget ()
-		{
-			return (widget = new ProjectOptionsPanelWidget (ConfiguredProject));
-		}
-		
-		public override void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			base.Initialize (dialog, dataObject);
-		}
-		
-		public override void ApplyChanges ()
-		{
- 			widget.StorePanelContents ();
-		}
-	}
+  public class ProjectOptionsPanel: ItemOptionsPanel
+  {
+    ProjectOptionsPanelWidget widget;
+    
+    public ProjectOptionsPanel ()
+    {
+    }
+    
+    public override Control CreatePanelWidget ()
+    {
+      return (widget = new ProjectOptionsPanelWidget (ConfiguredProject));
+    }
+    
+    public override void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      base.Initialize (dialog, dataObject);
+    }
+    
+    public override void ApplyChanges ()
+    {
+       widget.StorePanelContents ();
+    }
+  }
 }

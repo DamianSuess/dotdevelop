@@ -33,209 +33,209 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class UninstallNuGetPackageActionTests
-	{
-		TestableUninstallNuGetPackageAction action;
-		FakeSolutionManager solutionManager;
-		FakeDotNetProject project;
-		FakeNuGetProject nugetProject;
-		FakeNuGetPackageManager packageManager;
+  [TestFixture]
+  public class UninstallNuGetPackageActionTests
+  {
+    TestableUninstallNuGetPackageAction action;
+    FakeSolutionManager solutionManager;
+    FakeDotNetProject project;
+    FakeNuGetProject nugetProject;
+    FakeNuGetPackageManager packageManager;
 
-		void CreateAction (string packageId = "Test")
-		{
-			project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
-			project.Name = "MyProject";
-			solutionManager = new FakeSolutionManager ();
-			nugetProject = new FakeNuGetProject (project);
-			solutionManager.NuGetProjects[project] = nugetProject;
+    void CreateAction (string packageId = "Test")
+    {
+      project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
+      project.Name = "MyProject";
+      solutionManager = new FakeSolutionManager ();
+      nugetProject = new FakeNuGetProject (project);
+      solutionManager.NuGetProjects[project] = nugetProject;
 
-			action = new TestableUninstallNuGetPackageAction (
-				solutionManager,
-				project);
+      action = new TestableUninstallNuGetPackageAction (
+        solutionManager,
+        project);
 
-			packageManager = action.PackageManager;
+      packageManager = action.PackageManager;
 
-			action.PackageId = packageId;
-		}
+      action.PackageId = packageId;
+    }
 
-		void AddUninstallPackageIntoProjectAction (string packageId, string version)
-		{
-			var projectAction = new FakeNuGetProjectAction (packageId, version, NuGetProjectActionType.Uninstall);
-			packageManager.UninstallActions.Add (projectAction);
-		}
+    void AddUninstallPackageIntoProjectAction (string packageId, string version)
+    {
+      var projectAction = new FakeNuGetProjectAction (packageId, version, NuGetProjectActionType.Uninstall);
+      packageManager.UninstallActions.Add (projectAction);
+    }
 
-		void ThrowPackageNotFoundExceptionOnPreviewingUninstall (string errorMessage)
-		{
-			packageManager.BeforePreviewUninstallPackagesAsync = () => {
-				throw new ArgumentException (errorMessage);
-			};
-		}
+    void ThrowPackageNotFoundExceptionOnPreviewingUninstall (string errorMessage)
+    {
+      packageManager.BeforePreviewUninstallPackagesAsync = () => {
+        throw new ArgumentException (errorMessage);
+      };
+    }
 
-		[Test]
-		public void Execute_PackageIdIsSet_ActionsResolvedFromNuGetPackageManager ()
-		{
-			CreateAction ("Test");
+    [Test]
+    public void Execute_PackageIdIsSet_ActionsResolvedFromNuGetPackageManager ()
+    {
+      CreateAction ("Test");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (nugetProject, packageManager.PreviewUninstallProject);
-			Assert.AreEqual ("Test", packageManager.PreviewUninstallPackageId);
-			Assert.AreEqual (action.ProjectContext, packageManager.PreviewUninstallProjectContext);
-			Assert.IsFalse (packageManager.PreviewUninstallContext.ForceRemove);
-			Assert.IsFalse (packageManager.PreviewUninstallContext.RemoveDependencies);
-		}
+      Assert.AreEqual (nugetProject, packageManager.PreviewUninstallProject);
+      Assert.AreEqual ("Test", packageManager.PreviewUninstallPackageId);
+      Assert.AreEqual (action.ProjectContext, packageManager.PreviewUninstallProjectContext);
+      Assert.IsFalse (packageManager.PreviewUninstallContext.ForceRemove);
+      Assert.IsFalse (packageManager.PreviewUninstallContext.RemoveDependencies);
+    }
 
-		[Test]
-		public void Execute_PackageIdAndVersionIsSet_ActionsAvailableForInstrumentation ()
-		{
-			CreateAction ();
-			AddUninstallPackageIntoProjectAction ("Test", "1.2");
+    [Test]
+    public void Execute_PackageIdAndVersionIsSet_ActionsAvailableForInstrumentation ()
+    {
+      CreateAction ();
+      AddUninstallPackageIntoProjectAction ("Test", "1.2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (action.GetNuGetProjectActions(), packageManager.UninstallActions);
-		}
+      Assert.AreEqual (action.GetNuGetProjectActions(), packageManager.UninstallActions);
+    }
 
-		[Test]
-		public void Execute_PackageIdAndVersionIsSet_InstallsPackageUsingResolvedActions ()
-		{
-			CreateAction ("Test");
-			AddUninstallPackageIntoProjectAction ("Test", "1.2");
+    [Test]
+    public void Execute_PackageIdAndVersionIsSet_InstallsPackageUsingResolvedActions ()
+    {
+      CreateAction ("Test");
+      AddUninstallPackageIntoProjectAction ("Test", "1.2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (packageManager.UninstallActions, packageManager.ExecutedActions);
-			Assert.AreEqual (nugetProject, packageManager.ExecutedNuGetProject);
-			Assert.AreEqual (action.ProjectContext, packageManager.ExecutedProjectContext);
-		}
+      Assert.AreEqual (packageManager.UninstallActions, packageManager.ExecutedActions);
+      Assert.AreEqual (nugetProject, packageManager.ExecutedNuGetProject);
+      Assert.AreEqual (action.ProjectContext, packageManager.ExecutedProjectContext);
+    }
 
-		[Test]
-		public void Execute_ForceRemoveIsTrue_PackageIsForcefullyRemoved ()
-		{
-			CreateAction ("Test");
-			action.ForceRemove = true;
+    [Test]
+    public void Execute_ForceRemoveIsTrue_PackageIsForcefullyRemoved ()
+    {
+      CreateAction ("Test");
+      action.ForceRemove = true;
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.IsTrue (packageManager.PreviewUninstallContext.ForceRemove);
-		}
+      Assert.IsTrue (packageManager.PreviewUninstallContext.ForceRemove);
+    }
 
-		[Test]
-		public void ForceRemove_NewInstance_IsFalseByDefault ()
-		{
-			CreateAction ("Test");
+    [Test]
+    public void ForceRemove_NewInstance_IsFalseByDefault ()
+    {
+      CreateAction ("Test");
 
-			Assert.IsFalse (action.ForceRemove);
-		}
+      Assert.IsFalse (action.ForceRemove);
+    }
 
-		[Test]
-		public void Execute_NuGetProjectIsBuildIntegratedProject_OnAfterExecuteActionsIsCalled ()
-		{
-			CreateAction ("Test");
-			AddUninstallPackageIntoProjectAction ("Test", "1.2");
+    [Test]
+    public void Execute_NuGetProjectIsBuildIntegratedProject_OnAfterExecuteActionsIsCalled ()
+    {
+      CreateAction ("Test");
+      AddUninstallPackageIntoProjectAction ("Test", "1.2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (packageManager.UninstallActions, nugetProject.ActionsPassedToOnAfterExecuteActions);
-		}
+      Assert.AreEqual (packageManager.UninstallActions, nugetProject.ActionsPassedToOnAfterExecuteActions);
+    }
 
-		[Test]
-		public void Execute_NuGetProjectIsBuildIntegratedProject_PostProcessingIsRun ()
-		{
-			CreateAction ("Test");
+    [Test]
+    public void Execute_NuGetProjectIsBuildIntegratedProject_PostProcessingIsRun ()
+    {
+      CreateAction ("Test");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (action.ProjectContext, nugetProject.PostProcessProjectContext);
-		}
+      Assert.AreEqual (action.ProjectContext, nugetProject.PostProcessProjectContext);
+    }
 
-		[Test]
-		public void Execute_NuGetProjectIsBuildIntegratedProject_OnBeforeUninstallIsCalled ()
-		{
-			CreateAction ("Test");
-			AddUninstallPackageIntoProjectAction ("Test", "1.2");
+    [Test]
+    public void Execute_NuGetProjectIsBuildIntegratedProject_OnBeforeUninstallIsCalled ()
+    {
+      CreateAction ("Test");
+      AddUninstallPackageIntoProjectAction ("Test", "1.2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (packageManager.UninstallActions, nugetProject.ActionsPassedToOnBeforeUninstall);
-		}
+      Assert.AreEqual (packageManager.UninstallActions, nugetProject.ActionsPassedToOnBeforeUninstall);
+    }
 
-		[Test]
-		public void Execute_RemoveDependenciesIsTrue_PackageDependenciesAreRemoved ()
-		{
-			CreateAction ("Test");
-			action.RemoveDependencies = true;
+    [Test]
+    public void Execute_RemoveDependenciesIsTrue_PackageDependenciesAreRemoved ()
+    {
+      CreateAction ("Test");
+      action.RemoveDependencies = true;
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.IsTrue (packageManager.PreviewUninstallContext.RemoveDependencies);
-		}
+      Assert.IsTrue (packageManager.PreviewUninstallContext.RemoveDependencies);
+    }
 
-		[Test]
-		public void RemoveDependencies_NewInstance_IsFalseByDefault ()
-		{
-			CreateAction ("Test");
+    [Test]
+    public void RemoveDependencies_NewInstance_IsFalseByDefault ()
+    {
+      CreateAction ("Test");
 
-			Assert.IsFalse (action.RemoveDependencies);
-		}
+      Assert.IsFalse (action.RemoveDependencies);
+    }
 
-		[Test]
-		public void IsErrorWhenPackageNotInstalled_NewInstance_IsTrueByDefault ()
-		{
-			CreateAction ();
+    [Test]
+    public void IsErrorWhenPackageNotInstalled_NewInstance_IsTrueByDefault ()
+    {
+      CreateAction ();
 
-			Assert.IsTrue (action.IsErrorWhenPackageNotInstalled);
-		}
+      Assert.IsTrue (action.IsErrorWhenPackageNotInstalled);
+    }
 
-		[Test]
-		public void Execute_PackageNotInstalledAndErrorWhenPackageNotInstalledIsTrue_ExceptionThrown ()
-		{
-			CreateAction ("Test");
-			action.IsErrorWhenPackageNotInstalled = true;
-			ThrowPackageNotFoundExceptionOnPreviewingUninstall ("Error message");
+    [Test]
+    public void Execute_PackageNotInstalledAndErrorWhenPackageNotInstalledIsTrue_ExceptionThrown ()
+    {
+      CreateAction ("Test");
+      action.IsErrorWhenPackageNotInstalled = true;
+      ThrowPackageNotFoundExceptionOnPreviewingUninstall ("Error message");
 
-			var ex = Assert.Throws<AggregateException> (() => action.Execute ());
-			var argumentException = ex.GetBaseException () as ArgumentException;
+      var ex = Assert.Throws<AggregateException> (() => action.Execute ());
+      var argumentException = ex.GetBaseException () as ArgumentException;
 
-			Assert.AreEqual ("Error message", argumentException.Message);
-		}
+      Assert.AreEqual ("Error message", argumentException.Message);
+    }
 
-		[Test]
-		public void Execute_PackageNotInstalledAndErrorWhenPackageNotInstalledIsFalse_WarningReported ()
-		{
-			CreateAction ("Test");
-			action.IsErrorWhenPackageNotInstalled = false;
-			ThrowPackageNotFoundExceptionOnPreviewingUninstall ("Error message");
+    [Test]
+    public void Execute_PackageNotInstalledAndErrorWhenPackageNotInstalledIsFalse_WarningReported ()
+    {
+      CreateAction ("Test");
+      action.IsErrorWhenPackageNotInstalled = false;
+      ThrowPackageNotFoundExceptionOnPreviewingUninstall ("Error message");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual ("Package 'Test' has already been uninstalled from project 'MyProject'", action.ProjectContext.LastMessageLogged);
-			Assert.AreEqual (MessageLevel.Info, action.ProjectContext.LastLogLevel);
-		}
+      Assert.AreEqual ("Package 'Test' has already been uninstalled from project 'MyProject'", action.ProjectContext.LastMessageLogged);
+      Assert.AreEqual (MessageLevel.Info, action.ProjectContext.LastLogLevel);
+    }
 
-		[Test]
-		public void Execute_PackageInstalledAndErrorWhenPackageNotInstalledIsFalse_InstallsPackageUsingResolvedActions ()
-		{
-			CreateAction ("Test");
-			action.IsErrorWhenPackageNotInstalled = false;
-			nugetProject.AddPackageReference ("Test", "1.2");
-			AddUninstallPackageIntoProjectAction ("Test", "1.2");
+    [Test]
+    public void Execute_PackageInstalledAndErrorWhenPackageNotInstalledIsFalse_InstallsPackageUsingResolvedActions ()
+    {
+      CreateAction ("Test");
+      action.IsErrorWhenPackageNotInstalled = false;
+      nugetProject.AddPackageReference ("Test", "1.2");
+      AddUninstallPackageIntoProjectAction ("Test", "1.2");
 
-			action.Execute ();
+      action.Execute ();
 
-			Assert.AreEqual (packageManager.UninstallActions, packageManager.ExecutedActions);
-			Assert.AreEqual (nugetProject, packageManager.ExecutedNuGetProject);
-			Assert.AreEqual (action.ProjectContext, packageManager.ExecutedProjectContext);
-		}
+      Assert.AreEqual (packageManager.UninstallActions, packageManager.ExecutedActions);
+      Assert.AreEqual (nugetProject, packageManager.ExecutedNuGetProject);
+      Assert.AreEqual (action.ProjectContext, packageManager.ExecutedProjectContext);
+    }
 
-		[Test]
-		public void GetNuGetProjectActions_NotExecuted_ReturnsEmptyList ()
-		{
-			CreateAction ("Test");
+    [Test]
+    public void GetNuGetProjectActions_NotExecuted_ReturnsEmptyList ()
+    {
+      CreateAction ("Test");
 
-			Assert.AreEqual (0, action.GetNuGetProjectActions ().Count ());
-		}
-	}
+      Assert.AreEqual (0, action.GetNuGetProjectActions ().Count ());
+    }
+  }
 }
 

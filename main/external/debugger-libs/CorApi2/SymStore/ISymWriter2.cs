@@ -11,8 +11,8 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
     using System.Diagnostics.SymbolStore;
 
     
-	using System;
-	using System.Text;
+  using System;
+  using System.Text;
     using System.Reflection;
     using System.Runtime.InteropServices;
     using System.Runtime.InteropServices.ComTypes;

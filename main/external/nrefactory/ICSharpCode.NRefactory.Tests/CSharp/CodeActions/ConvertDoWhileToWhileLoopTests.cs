@@ -28,43 +28,43 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {/* TOOD: Enable - it's not possible to compile this file on mono 3.0.7 due to an internal compiler error.
-	[TestFixture]
-	public class ConvertDoWhileToWhileLoopTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimple()
-		{
-			Test<ConvertDoWhileToWhileLoopAction>(@"
+  [TestFixture]
+  public class ConvertDoWhileToWhileLoopTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimple()
+    {
+      Test<ConvertDoWhileToWhileLoopAction>(@"
 class Foo {
-	void TestMethod() {
-		int x = 1;
-		$do
-			x++;
-		while (x != 1);
-	}
+  void TestMethod() {
+    int x = 1;
+    $do
+      x++;
+    while (x != 1);
+  }
 }", @"
 class Foo {
-	void TestMethod() {
-		int x = 1;
-		while (x != 1)
-			x++;
-	}
+  void TestMethod() {
+    int x = 1;
+    while (x != 1)
+      x++;
+  }
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledInContent()
-		{
-			TestWrongContext<ConvertDoWhileToWhileLoopAction>(@"
+    [Test]
+    public void TestDisabledInContent()
+    {
+      TestWrongContext<ConvertDoWhileToWhileLoopAction>(@"
 class Foo {
-	void TestMethod() {
-		int x = 1;
-		do
-			$x++;
-		while (x != 1);
-	}
+  void TestMethod() {
+    int x = 1;
+    do
+      $x++;
+    while (x != 1);
+  }
 }");
-		}
-	}*/
+    }
+  }*/
 }
 

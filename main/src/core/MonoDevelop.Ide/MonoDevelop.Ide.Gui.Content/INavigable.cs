@@ -31,11 +31,11 @@ using MonoDevelop.Ide.Navigation;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	
-	public interface INavigable
-	{
-		
-		NavigationPoint BuildNavigationPoint ();
-		
-	}
+  
+  public interface INavigable
+  {
+    
+    NavigationPoint BuildNavigationPoint ();
+    
+  }
 }

@@ -28,19 +28,19 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	[SetUpFixture]
-	public class Setup
-	{
-		[SetUp]
-		public void SetUp ()
-		{
-			Xwt.Application.Initialize ("Xwt.GtkBackend.GtkEngine, Xwt.Gtk, Version=1.0.0.0");
-		}
+  [SetUpFixture]
+  public class Setup
+  {
+    [SetUp]
+    public void SetUp ()
+    {
+      Xwt.Application.Initialize ("Xwt.GtkBackend.GtkEngine, Xwt.Gtk, Version=1.0.0.0");
+    }
 
-		[TearDown]
-		public void Cleanup ()
-		{
-		}
-	}
+    [TearDown]
+    public void Cleanup ()
+    {
+    }
+  }
 }
 

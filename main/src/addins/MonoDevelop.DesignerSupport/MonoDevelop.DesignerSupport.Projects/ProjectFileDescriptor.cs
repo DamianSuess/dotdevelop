@@ -35,112 +35,112 @@ using System.Linq;
 
 namespace MonoDevelop.DesignerSupport
 {
-	partial class ProjectFileDescriptor : CustomDescriptor, IDisposable
-	{
-		ProjectFile file;
-		Project project;
+  partial class ProjectFileDescriptor : CustomDescriptor, IDisposable
+  {
+    ProjectFile file;
+    Project project;
 
-		public ProjectFileDescriptor (ProjectFile file)
-		{
-			this.file = file;
-			project = file.Project;
-			if (project != null) {
-				project.FilePropertyChangedInProject += OnFilePropertyChangedInProject;
-			}
-		}
+    public ProjectFileDescriptor (ProjectFile file)
+    {
+      this.file = file;
+      project = file.Project;
+      if (project != null) {
+        project.FilePropertyChangedInProject += OnFilePropertyChangedInProject;
+      }
+    }
 
-		void OnFilePropertyChangedInProject (object sender, ProjectFileEventArgs args)
-		{
-			var pad = IdeApp.Workbench.GetPad <IPropertyPad> ();
-			if (pad == null)
-				return;
+    void OnFilePropertyChangedInProject (object sender, ProjectFileEventArgs args)
+    {
+      var pad = IdeApp.Workbench.GetPad <IPropertyPad> ();
+      if (pad == null)
+        return;
 
-			var propertyPad = (IPropertyPad)pad.Content;
-			if (propertyPad.IsGridEditing)
-				return;
+      var propertyPad = (IPropertyPad)pad.Content;
+      if (propertyPad.IsGridEditing)
+        return;
 
-			if (args.Any (arg => arg.ProjectFile == file))
-				propertyPad.PopulateGrid (saveEditSession: false);
-		}
+      if (args.Any (arg => arg.ProjectFile == file))
+        propertyPad.PopulateGrid (saveEditSession: false);
+    }
 
-		void IDisposable.Dispose ()
-		{
-			if (project != null) {
-				project.FilePropertyChangedInProject -= OnFilePropertyChangedInProject;
-				project = null;
-			}
-		}
+    void IDisposable.Dispose ()
+    {
+      if (project != null) {
+        project.FilePropertyChangedInProject -= OnFilePropertyChangedInProject;
+        project = null;
+      }
+    }
 
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Name")]
-		[LocalizedDescription ("Name of the file.")]
-		public string Name {
-			get { return System.IO.Path.GetFileName (file.Name); }
-		}
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Name")]
+    [LocalizedDescription ("Name of the file.")]
+    public string Name {
+      get { return System.IO.Path.GetFileName (file.Name); }
+    }
 
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Path")]
-		[LocalizedDescription ("Full path of the file.")]
-		public string Path {
-			get { return file.FilePath; }
-		}
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Path")]
+    [LocalizedDescription ("Full path of the file.")]
+    public string Path {
+      get { return file.FilePath; }
+    }
 
-		[LocalizedCategory ("Misc")]
-		[LocalizedDisplayName ("Type")]
-		[LocalizedDescription ("Type of the file.")]
-		public string FileType {
-			get {
-				string type = IdeServices.DesktopService.GetMimeTypeForUri (file.Name);
-				return IdeServices.DesktopService.GetMimeTypeDescription (type);
-			}
-		}
+    [LocalizedCategory ("Misc")]
+    [LocalizedDisplayName ("Type")]
+    [LocalizedDescription ("Type of the file.")]
+    public string FileType {
+      get {
+        string type = IdeServices.DesktopService.GetMimeTypeForUri (file.Name);
+        return IdeServices.DesktopService.GetMimeTypeDescription (type);
+      }
+    }
 
-		[LocalizedCategory ("Build")]
-		[LocalizedDisplayName ("Build action")]
-		[LocalizedDescription ("Action to perform when building this file.")]
-		[TypeConverter (typeof (BuildActionStringsConverter))]
-		[RefreshProperties(RefreshProperties.All)]
-		public string BuildAction {
-			get { return file.BuildAction; }
-			set { file.BuildAction = value; }
-		}
+    [LocalizedCategory ("Build")]
+    [LocalizedDisplayName ("Build action")]
+    [LocalizedDescription ("Action to perform when building this file.")]
+    [TypeConverter (typeof (BuildActionStringsConverter))]
+    [RefreshProperties(RefreshProperties.All)]
+    public string BuildAction {
+      get { return file.BuildAction; }
+      set { file.BuildAction = value; }
+    }
 
-		[LocalizedCategory ("Build")]
-		[LocalizedDisplayName ("Resource ID")]
-		[LocalizedDescription ("Identifier of the embedded resource.")]
-		public string ResourceId {
-			get { return file.ResourceId; }
-			set { file.ResourceId = value; }
-		}
+    [LocalizedCategory ("Build")]
+    [LocalizedDisplayName ("Resource ID")]
+    [LocalizedDescription ("Identifier of the embedded resource.")]
+    public string ResourceId {
+      get { return file.ResourceId; }
+      set { file.ResourceId = value; }
+    }
 
-		[LocalizedCategory ("Build")]
-		[LocalizedDisplayName ("Copy to output directory")]
-		[LocalizedDescription ("Whether to copy the file to the project's output directory when the project is built.")]
-		public FileCopyMode CopyToOutputDirectory {
-			get { return file.CopyToOutputDirectory; }
-			set { file.CopyToOutputDirectory = value; }
-		}
+    [LocalizedCategory ("Build")]
+    [LocalizedDisplayName ("Copy to output directory")]
+    [LocalizedDescription ("Whether to copy the file to the project's output directory when the project is built.")]
+    public FileCopyMode CopyToOutputDirectory {
+      get { return file.CopyToOutputDirectory; }
+      set { file.CopyToOutputDirectory = value; }
+    }
 
-		[LocalizedCategory ("Build")]
-		[LocalizedDisplayName ("Custom Tool")]
-		[LocalizedDescription ("The ID of a custom code generator.")]
-		[TypeConverter (typeof (CustomToolStringsConverter))]
-		public string Generator {
-			get { return file.Generator; }
-			set { file.Generator = value; }
-		}
+    [LocalizedCategory ("Build")]
+    [LocalizedDisplayName ("Custom Tool")]
+    [LocalizedDescription ("The ID of a custom code generator.")]
+    [TypeConverter (typeof (CustomToolStringsConverter))]
+    public string Generator {
+      get { return file.Generator; }
+      set { file.Generator = value; }
+    }
 
-		[LocalizedCategory ("Build")]
-		[LocalizedDisplayName ("Custom Tool Namespace")]
-		[LocalizedDescription ("Overrides the namespace in which the custom code generator should generate code.")]
-		public string CustomToolNamespace {
-			get { return file.CustomToolNamespace; }
-			set { file.CustomToolNamespace = value; }
-		}
+    [LocalizedCategory ("Build")]
+    [LocalizedDisplayName ("Custom Tool Namespace")]
+    [LocalizedDescription ("Overrides the namespace in which the custom code generator should generate code.")]
+    public string CustomToolNamespace {
+      get { return file.CustomToolNamespace; }
+      set { file.CustomToolNamespace = value; }
+    }
 
-		protected override bool IsReadOnly (string propertyName)
-		{
-			return false;
-		}
-	}
+    protected override bool IsReadOnly (string propertyName)
+    {
+      return false;
+    }
+  }
 }

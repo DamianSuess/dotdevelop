@@ -31,67 +31,67 @@ using System.Collections;
 
 namespace MonoDevelop.Core.Serialization
 {
-	internal class ArrayListHandler: ICollectionHandler
-	{
-		public static ArrayListHandler Instance = new ArrayListHandler ();
-		
-		public Type GetItemType ()
-		{
-			return typeof(object);
-		}
-		
-		public bool CanCreateInstance {
-			get { return true; }
-		}
-		
-		public object CreateCollection (out object position, int size)
-		{
-			position = 0;
-			if (size != -1) return new ArrayList (size);
-			else return new ArrayList ();
-		}
-		
-		public void ResetCollection (object collection, out object position, int size)
-		{
-			position = 0;
-		}
-		
-		public void AddItem (ref object collection, ref object position, object item)
-		{
-			((ArrayList) collection).Add (item);
-			position = (int)position + 1;
-		}
-		
-		public void SetItem (object collection, object position, object item)
-		{
-			((ArrayList) collection) [(int)position] = item;
-		}
-		
-		public void FinishCreation (ref object collection, object position)
-		{
-		}
-		
-		public bool IsEmpty (object collection)
-		{
-			return collection == null || ((ArrayList)collection).Count == 0;
-		}
-		
-		public object GetInitialPosition (object collection)
-		{
-			return -1;
-		}
-		
-		public bool MoveNextItem (object collection, ref object position)
-		{
-			int i = (int) position;
-			position = ++i;
-			ArrayList ar = (ArrayList) collection;
-			return i < ar.Count; 
-		}
-		
-		public object GetCurrentItem (object collection, object position)
-		{
-			return ((ArrayList)collection) [(int)position];
-		}
-	}
+  internal class ArrayListHandler: ICollectionHandler
+  {
+    public static ArrayListHandler Instance = new ArrayListHandler ();
+    
+    public Type GetItemType ()
+    {
+      return typeof(object);
+    }
+    
+    public bool CanCreateInstance {
+      get { return true; }
+    }
+    
+    public object CreateCollection (out object position, int size)
+    {
+      position = 0;
+      if (size != -1) return new ArrayList (size);
+      else return new ArrayList ();
+    }
+    
+    public void ResetCollection (object collection, out object position, int size)
+    {
+      position = 0;
+    }
+    
+    public void AddItem (ref object collection, ref object position, object item)
+    {
+      ((ArrayList) collection).Add (item);
+      position = (int)position + 1;
+    }
+    
+    public void SetItem (object collection, object position, object item)
+    {
+      ((ArrayList) collection) [(int)position] = item;
+    }
+    
+    public void FinishCreation (ref object collection, object position)
+    {
+    }
+    
+    public bool IsEmpty (object collection)
+    {
+      return collection == null || ((ArrayList)collection).Count == 0;
+    }
+    
+    public object GetInitialPosition (object collection)
+    {
+      return -1;
+    }
+    
+    public bool MoveNextItem (object collection, ref object position)
+    {
+      int i = (int) position;
+      position = ++i;
+      ArrayList ar = (ArrayList) collection;
+      return i < ar.Count; 
+    }
+    
+    public object GetCurrentItem (object collection, object position)
+    {
+      return ((ArrayList)collection) [(int)position];
+    }
+  }
 }

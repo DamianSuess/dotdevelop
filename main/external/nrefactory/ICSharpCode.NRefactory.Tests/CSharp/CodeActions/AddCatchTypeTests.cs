@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	public class AddCatchTypeTests : ContextActionTestBase
-	{
+  public class AddCatchTypeTests : ContextActionTestBase
+  {
 
-		[Test]
-		public void HandlesBasicCase()
-		{
-			Test<AddCatchTypeAction>(@"
+    [Test]
+    public void HandlesBasicCase()
+    {
+      Test<AddCatchTypeAction>(@"
 class TestClass
 {
 	public void F()
@@ -54,13 +54,13 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		[Ignore("Needs whitespace ast nodes")]
-		public void PreservesWhitespaceInBody()
-		{
-			Test<AddCatchTypeAction>(@"
+    [Test]
+    [Ignore("Needs whitespace ast nodes")]
+    public void PreservesWhitespaceInBody()
+    {
+      Test<AddCatchTypeAction>(@"
 class TestClass
 {
 	public void F()
@@ -83,12 +83,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void DoesNotUseRedundantNamespace()
-		{
-			Test<AddCatchTypeAction>(@"
+    [Test]
+    public void DoesNotUseRedundantNamespace()
+    {
+      Test<AddCatchTypeAction>(@"
 using System;
 class TestClass
 {
@@ -110,12 +110,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void DoesNotMatchCatchesWithType()
-		{
-			TestWrongContext<AddCatchTypeAction>(@"
+    [Test]
+    public void DoesNotMatchCatchesWithType()
+    {
+      TestWrongContext<AddCatchTypeAction>(@"
 using System;
 class TestClass
 {
@@ -127,6 +127,6 @@ class TestClass
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

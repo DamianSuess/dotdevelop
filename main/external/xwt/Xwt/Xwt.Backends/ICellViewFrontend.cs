@@ -28,31 +28,31 @@ using Xwt.Accessibility;
 
 namespace Xwt.Backends
 {
-	public interface ICellViewFrontend
-	{
-		void AttachBackend (Widget container, ICellViewBackend backend);
-		void DetachBackend ();
-		ICellViewEventSink Load (ICellDataSource dataSource);
-		void Unload ();
-		bool Visible { get; }
-		bool Expands { get; }
-		AccessibleFields AccessibleFields { get; }
-	}
+  public interface ICellViewFrontend
+  {
+    void AttachBackend (Widget container, ICellViewBackend backend);
+    void DetachBackend ();
+    ICellViewEventSink Load (ICellDataSource dataSource);
+    void Unload ();
+    bool Visible { get; }
+    bool Expands { get; }
+    AccessibleFields AccessibleFields { get; }
+  }
 
-	public interface ICellViewProvider
-	{
-		ICellViewBackend CreateBackend (CellView cellView);
-	}
+  public interface ICellViewProvider
+  {
+    ICellViewBackend CreateBackend (CellView cellView);
+  }
 
-	public interface ICellViewEventSink
-	{
-		void OnKeyPressed (KeyEventArgs args);
-		void OnKeyReleased (KeyEventArgs args);
-		void OnMouseEntered ();
-		void OnMouseExited ();
-		void OnMouseMoved (MouseMovedEventArgs args);
-		void OnButtonPressed (ButtonEventArgs args);
-		void OnButtonReleased (ButtonEventArgs args);
-	}
+  public interface ICellViewEventSink
+  {
+    void OnKeyPressed (KeyEventArgs args);
+    void OnKeyReleased (KeyEventArgs args);
+    void OnMouseEntered ();
+    void OnMouseExited ();
+    void OnMouseMoved (MouseMovedEventArgs args);
+    void OnButtonPressed (ButtonEventArgs args);
+    void OnButtonReleased (ButtonEventArgs args);
+  }
 }
 

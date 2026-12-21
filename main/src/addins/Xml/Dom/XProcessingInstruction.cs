@@ -27,16 +27,16 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public class XProcessingInstruction : XNode
-	{
-		public XProcessingInstruction (DocumentLocation start) : base (start) {}
-		public XProcessingInstruction (DocumentRegion region) : base (region) {}
+  public class XProcessingInstruction : XNode
+  {
+    public XProcessingInstruction (DocumentLocation start) : base (start) {}
+    public XProcessingInstruction (DocumentRegion region) : base (region) {}
 
-		protected XProcessingInstruction () {}
-		protected override XObject NewInstance () { return new XProcessingInstruction (); }
+    protected XProcessingInstruction () {}
+    protected override XObject NewInstance () { return new XProcessingInstruction (); }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<? ?>"; }
-		}
-	}
+    public override string FriendlyPathRepresentation {
+      get { return "<? ?>"; }
+    }
+  }
 }

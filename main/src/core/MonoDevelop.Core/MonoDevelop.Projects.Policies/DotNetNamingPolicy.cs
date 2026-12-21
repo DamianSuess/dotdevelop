@@ -32,47 +32,47 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Projects.Policies
 {
-	[PolicyType ("Namespace and resource naming")]
-	[DataItem ("DotNetNamingPolicy")]
-	public class DotNetNamingPolicy : IEquatable<DotNetNamingPolicy>
-	{
-		public DotNetNamingPolicy ()
-		{
-			this.ResourceNamePolicy = ResourceNamePolicy.FileFormatDefault;
-		}
-		
-		public DotNetNamingPolicy (DirectoryNamespaceAssociation association, ResourceNamePolicy resourceNamePolicy)
-		{
-			this.DirectoryNamespaceAssociation = association;
-			this.ResourceNamePolicy = resourceNamePolicy;
-		}
-		
-		[ItemProperty]
-		public DirectoryNamespaceAssociation DirectoryNamespaceAssociation { get; private set; }
-		
-		[ItemProperty]
-		public ResourceNamePolicy ResourceNamePolicy { get; private set; }
-		
-		public bool Equals (DotNetNamingPolicy other)
-		{
-			return other != null && other.DirectoryNamespaceAssociation == DirectoryNamespaceAssociation
-				&& other.ResourceNamePolicy == ResourceNamePolicy;
-		}
-	}
-	
-	public enum DirectoryNamespaceAssociation
-	{
-		None = 0,
-		Flat,
-		Hierarchical,
-		PrefixedFlat,
-		PrefixedHierarchical
-	}
-	
-	public enum ResourceNamePolicy
-	{
-		FileFormatDefault,
-		FileName,
-		MSBuild
-	}
+  [PolicyType ("Namespace and resource naming")]
+  [DataItem ("DotNetNamingPolicy")]
+  public class DotNetNamingPolicy : IEquatable<DotNetNamingPolicy>
+  {
+    public DotNetNamingPolicy ()
+    {
+      this.ResourceNamePolicy = ResourceNamePolicy.FileFormatDefault;
+    }
+    
+    public DotNetNamingPolicy (DirectoryNamespaceAssociation association, ResourceNamePolicy resourceNamePolicy)
+    {
+      this.DirectoryNamespaceAssociation = association;
+      this.ResourceNamePolicy = resourceNamePolicy;
+    }
+    
+    [ItemProperty]
+    public DirectoryNamespaceAssociation DirectoryNamespaceAssociation { get; private set; }
+    
+    [ItemProperty]
+    public ResourceNamePolicy ResourceNamePolicy { get; private set; }
+    
+    public bool Equals (DotNetNamingPolicy other)
+    {
+      return other != null && other.DirectoryNamespaceAssociation == DirectoryNamespaceAssociation
+        && other.ResourceNamePolicy == ResourceNamePolicy;
+    }
+  }
+  
+  public enum DirectoryNamespaceAssociation
+  {
+    None = 0,
+    Flat,
+    Hierarchical,
+    PrefixedFlat,
+    PrefixedHierarchical
+  }
+  
+  public enum ResourceNamePolicy
+  {
+    FileFormatDefault,
+    FileName,
+    MSBuild
+  }
 }

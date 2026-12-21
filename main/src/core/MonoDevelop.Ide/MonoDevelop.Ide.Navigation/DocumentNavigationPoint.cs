@@ -35,121 +35,121 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Navigation
 {
-	public class DocumentNavigationPoint : NavigationPoint
-	{
-		Document doc;
+  public class DocumentNavigationPoint : NavigationPoint
+  {
+    Document doc;
 
-		public Document Document {
-			get {
-				return doc;
-			}
-		}
+    public Document Document {
+      get {
+        return doc;
+      }
+    }
 
-		FilePath fileName;
-		string project;
-		
-		bool isDocument;
+    FilePath fileName;
+    string project;
+    
+    bool isDocument;
 
-		public DocumentNavigationPoint (Document doc)
-		{
-			isDocument = true;
-			SetDocument (doc);
-		}
+    public DocumentNavigationPoint (Document doc)
+    {
+      isDocument = true;
+      SetDocument (doc);
+    }
 
-		protected void SetDocument (Document doc)
-		{
-			this.doc = doc;
-			doc.Closed += HandleClosed;
-		}
+    protected void SetDocument (Document doc)
+    {
+      this.doc = doc;
+      doc.Closed += HandleClosed;
+    }
 
-		public DocumentNavigationPoint (FilePath fileName)
-		{
-			this.fileName = fileName;
-		}
-		
-		public override void Dispose ()
-		{
-			if (doc != null) {
-				doc.Closed -= HandleClosed;
-				doc = null;
-			}
-			base.Dispose ();
-		}
+    public DocumentNavigationPoint (FilePath fileName)
+    {
+      this.fileName = fileName;
+    }
+    
+    public override void Dispose ()
+    {
+      if (doc != null) {
+        doc.Closed -= HandleClosed;
+        doc = null;
+      }
+      base.Dispose ();
+    }
 
-		protected virtual void OnDocumentClosing ()
-		{
-		}
+    protected virtual void OnDocumentClosing ()
+    {
+    }
 
-		void HandleClosed (object sender, EventArgs e)
-		{
-			OnDocumentClosing ();
-			fileName = doc.FileName;
-			project = doc.Owner is SolutionItem item ? item.ItemId : null;
-			if (fileName == FilePath.Null) {
-				// If the document is not a file, dispose the navigation point because the document can't be reopened
-				Dispose ();
-			} else {
-				doc.Closed -= HandleClosed;
-				doc = null;
-			}
-		}
-		
-		public FilePath FileName {
-			get { return doc != null? doc.FileName : fileName; }
-		}
+    void HandleClosed (object sender, EventArgs e)
+    {
+      OnDocumentClosing ();
+      fileName = doc.FileName;
+      project = doc.Owner is SolutionItem item ? item.ItemId : null;
+      if (fileName == FilePath.Null) {
+        // If the document is not a file, dispose the navigation point because the document can't be reopened
+        Dispose ();
+      } else {
+        doc.Closed -= HandleClosed;
+        doc = null;
+      }
+    }
+    
+    public FilePath FileName {
+      get { return doc != null? doc.FileName : fileName; }
+    }
 
-		public override Task<Document> ShowDocument ()
-		{
-			return DoShow ();
-		}
-		
-		protected virtual async Task<Document> DoShow ()
-		{
-			if (doc != null) {
-				doc.Select ();
-				return doc;
-			}
-			MonoDevelop.Projects.Project p = null;
-			foreach (var curP in IdeApp.ProjectOperations.CurrentSelectedSolution.GetAllProjects ()) {
-				if (curP.ItemId == project) {
-					p = curP;
-					break;
-				}
-			}
+    public override Task<Document> ShowDocument ()
+    {
+      return DoShow ();
+    }
+    
+    protected virtual async Task<Document> DoShow ()
+    {
+      if (doc != null) {
+        doc.Select ();
+        return doc;
+      }
+      MonoDevelop.Projects.Project p = null;
+      foreach (var curP in IdeApp.ProjectOperations.CurrentSelectedSolution.GetAllProjects ()) {
+        if (curP.ItemId == project) {
+          p = curP;
+          break;
+        }
+      }
 
-			//in case the document was reopened we want to set again
-			var document = await IdeApp.Workbench.OpenDocument (new FileOpenInformation (fileName, p, true));
-			if (isDocument) {
-				SetDocument (document);
-			}
+      //in case the document was reopened we want to set again
+      var document = await IdeApp.Workbench.OpenDocument (new FileOpenInformation (fileName, p, true));
+      if (isDocument) {
+        SetDocument (document);
+      }
 
-			return document;
-		}
-		
-		public override string DisplayName {
-			get {
-				return System.IO.Path.GetFileName (doc != null? doc.Name : (string) fileName);
-			}
-		}
-		
-		public override bool Equals (object o)
-		{
-			DocumentNavigationPoint dp = o as DocumentNavigationPoint;
-			return dp != null && ((doc != null && doc == dp.doc) || (FileName != FilePath.Null && FileName == dp.FileName));
-		}
-		
-		public override int GetHashCode ()
-		{
-			return (FileName != FilePath.Null ? FileName.GetHashCode () : 0) + (doc != null ? doc.GetHashCode () : 0);
-		}
-		
-		internal bool HandleRenameEvent (string oldName, string newName)
-		{
-			if (doc == null && oldName == fileName) {
-				fileName = newName;
-				return true;
-			}
-			return false;
-		}
-	}
+      return document;
+    }
+    
+    public override string DisplayName {
+      get {
+        return System.IO.Path.GetFileName (doc != null? doc.Name : (string) fileName);
+      }
+    }
+    
+    public override bool Equals (object o)
+    {
+      DocumentNavigationPoint dp = o as DocumentNavigationPoint;
+      return dp != null && ((doc != null && doc == dp.doc) || (FileName != FilePath.Null && FileName == dp.FileName));
+    }
+    
+    public override int GetHashCode ()
+    {
+      return (FileName != FilePath.Null ? FileName.GetHashCode () : 0) + (doc != null ? doc.GetHashCode () : 0);
+    }
+    
+    internal bool HandleRenameEvent (string oldName, string newName)
+    {
+      if (doc == null && oldName == fileName) {
+        fileName = newName;
+        return true;
+      }
+      return false;
+    }
+  }
 }

@@ -7,30 +7,30 @@ using System.Windows.Markup;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	internal class PreviewTemplateSelector
-		: DataTemplateSelector
-	{
-		public List<DataTemplate> Templates
-		{
-			get;
-		} = new List<DataTemplate> ();
+  internal class PreviewTemplateSelector
+    : DataTemplateSelector
+  {
+    public List<DataTemplate> Templates
+    {
+      get;
+    } = new List<DataTemplate> ();
 
-		public DataTemplate FallbackTemplate
-		{
-			get;
-			set;
-		}
+    public DataTemplate FallbackTemplate
+    {
+      get;
+      set;
+    }
 
-		public override DataTemplate SelectTemplate (object item, DependencyObject container)
-		{
-			if (item != null) {
-				Type itemType = item.GetType ();
-				DataTemplate template = Templates.FirstOrDefault (t => ((Type)t.DataType).IsAssignableFrom (itemType));
-				if (template != null)
-					return template;
-			}
+    public override DataTemplate SelectTemplate (object item, DependencyObject container)
+    {
+      if (item != null) {
+        Type itemType = item.GetType ();
+        DataTemplate template = Templates.FirstOrDefault (t => ((Type)t.DataType).IsAssignableFrom (itemType));
+        if (template != null)
+          return template;
+      }
 
-			return FallbackTemplate ?? base.SelectTemplate (item, container);
-		}
-	}
+      return FallbackTemplate ?? base.SelectTemplate (item, container);
+    }
+  }
 }

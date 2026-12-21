@@ -31,29 +31,29 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide
 {
-	static class TaskUtil
-	{
-		public static Task<T> Default<T>()
-		{
-			return EmptyTask<T>.Instance;
-		}
+  static class TaskUtil
+  {
+    public static Task<T> Default<T>()
+    {
+      return EmptyTask<T>.Instance;
+    }
 
-		public static Task<IEnumerable<T>> EmptyEnumerable<T>()
-		{
-			return EmptyTask<T>.EmptyEnumerable;
-		}
+    public static Task<IEnumerable<T>> EmptyEnumerable<T>()
+    {
+      return EmptyTask<T>.EmptyEnumerable;
+    }
 
-		static class EmptyTask<T>
-		{
-			public static readonly Task<T> Instance = Task.FromResult<T>(default(T));
-			public static readonly Task<IEnumerable<T>> EmptyEnumerable = Task.FromResult<IEnumerable<T>>(new T[0]);
-		}
+    static class EmptyTask<T>
+    {
+      public static readonly Task<T> Instance = Task.FromResult<T>(default(T));
+      public static readonly Task<IEnumerable<T>> EmptyEnumerable = Task.FromResult<IEnumerable<T>>(new T[0]);
+    }
 
-		public static T WaitAndGetResult<T> (this Task<T> task, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			task.Wait (cancellationToken);
-			return task.Result;
-		}
-	}
+    public static T WaitAndGetResult<T> (this Task<T> task, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      task.Wait (cancellationToken);
+      return task.Result;
+    }
+  }
 }
 

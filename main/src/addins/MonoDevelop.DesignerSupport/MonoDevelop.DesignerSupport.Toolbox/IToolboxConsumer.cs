@@ -34,34 +34,34 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	public interface IToolboxConsumer
-	{
-		//This is run when an item is activated from the toolbox service.
-		void ConsumeItem (ItemToolboxNode item);
-		
-		// The table of targets that the drag will support
-		Gtk.TargetEntry[] DragTargets { get; }
-		
-		// Called when an item is dragged
-		void DragItem (ItemToolboxNode item, Gtk.Widget source, Gdk.DragContext ctx);
-		
-		//Toolbox service uses this to filter toolbox items.
-		System.ComponentModel.ToolboxItemFilterAttribute[] ToolboxFilterAttributes {
-			get;
-		}
-		
-		//Used if ToolboxItemFilterAttribute demands ToolboxItemFilterType.Custom
-		//If not expecting it, should just return false
-		bool CustomFilterSupports (ItemToolboxNode item);
-		
-		// Returns the item domain to show by default in the component selector dialog
-		// when this consumer is active.
-		string DefaultItemDomain { get; }
-	}
-	
-	//allows consumer to fully override all filtering
-	public interface ICustomFilteringToolboxConsumer : IToolboxConsumer
-	{
-		bool SupportsItem (ItemToolboxNode item);
-	}
+  public interface IToolboxConsumer
+  {
+    //This is run when an item is activated from the toolbox service.
+    void ConsumeItem (ItemToolboxNode item);
+    
+    // The table of targets that the drag will support
+    Gtk.TargetEntry[] DragTargets { get; }
+    
+    // Called when an item is dragged
+    void DragItem (ItemToolboxNode item, Gtk.Widget source, Gdk.DragContext ctx);
+    
+    //Toolbox service uses this to filter toolbox items.
+    System.ComponentModel.ToolboxItemFilterAttribute[] ToolboxFilterAttributes {
+      get;
+    }
+    
+    //Used if ToolboxItemFilterAttribute demands ToolboxItemFilterType.Custom
+    //If not expecting it, should just return false
+    bool CustomFilterSupports (ItemToolboxNode item);
+    
+    // Returns the item domain to show by default in the component selector dialog
+    // when this consumer is active.
+    string DefaultItemDomain { get; }
+  }
+  
+  //allows consumer to fully override all filtering
+  public interface ICustomFilteringToolboxConsumer : IToolboxConsumer
+  {
+    bool SupportsItem (ItemToolboxNode item);
+  }
 }

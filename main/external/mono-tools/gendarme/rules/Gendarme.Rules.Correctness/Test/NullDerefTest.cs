@@ -2,7 +2,7 @@
 // Unit tests for NullDerefRule rule
 //
 // Authors:
-//	Jesse Jones <jesjones@mindspring.com>
+//  Jesse Jones <jesjones@mindspring.com>
 //
 // Copyright (C) 2008 Jesse Jones
 //
@@ -44,166 +44,166 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Correctness {
 
-	[TestFixture]
-	public class NullDerefTest : MethodRuleTestFixture<NullDerefRule> {
+  [TestFixture]
+  public class NullDerefTest : MethodRuleTestFixture<NullDerefRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		public class GoodCases {
-			public List<int> CreateListAll (int c)
-			{
-				List<int> result = null;         
-				
-				if (c == 0)
-					result = new List<int> ();
-				else 
-					result = new List<int> (c);
-			
-				result.Add (1);
-				
-				return result;
-			}
-	
-			public List<int> CreateListIf (int c)	// this was a false positive with FAILURE4
-			{
-				List<int> result = null;         
-				
-				if (c == 0)
-					result = new List<int> ();
-				else if (c > 0)
-					result = new List<int> (c);
-			
-				if (result != null)	
-					result.Add (1);
-				
-				return result;
-			}
-	
-			public List<int> CreateListIf2 (int c)
-			{
-				List<int> result = null;         
-				
-				if (c == 0)
-					result = new List<int> ();
-				else if (c > 0)
-					result = new List<int> (c);
-			
-				if (null != result)	
-					result.Add (1);
-				
-				return result;
-			}
-	
-			public List<int> CreateListThrow (int c)
-			{
-				List<int> result = null;         
-				
-				if (c == 0)
-					result = new List<int> ();
-				else if (c > 0)
-					result = new List<int> (c);
-			
-				if (result == null)	
-					throw new ArgumentException ("c can't be negative!");
-				
-				result.Add (1);
-				
-				return result;
-			}
-	
-			public List<int> CreateListThrow2 (int c)
-			{
-				List<int> result = null;         
-				
-				if (c == 0)
-					result = new List<int> ();
-				else if (c > 0)
-					result = new List<int> (c);
-			
-				if (null == result)	
-					throw new ArgumentException ("c can't be negative!");
-				
-				result.Add (1);
-				
-				return result;
-			}
+    public class GoodCases {
+      public List<int> CreateListAll (int c)
+      {
+        List<int> result = null;         
+        
+        if (c == 0)
+          result = new List<int> ();
+        else 
+          result = new List<int> (c);
+      
+        result.Add (1);
+        
+        return result;
+      }
+  
+      public List<int> CreateListIf (int c)  // this was a false positive with FAILURE4
+      {
+        List<int> result = null;         
+        
+        if (c == 0)
+          result = new List<int> ();
+        else if (c > 0)
+          result = new List<int> (c);
+      
+        if (result != null)  
+          result.Add (1);
+        
+        return result;
+      }
+  
+      public List<int> CreateListIf2 (int c)
+      {
+        List<int> result = null;         
+        
+        if (c == 0)
+          result = new List<int> ();
+        else if (c > 0)
+          result = new List<int> (c);
+      
+        if (null != result)  
+          result.Add (1);
+        
+        return result;
+      }
+  
+      public List<int> CreateListThrow (int c)
+      {
+        List<int> result = null;         
+        
+        if (c == 0)
+          result = new List<int> ();
+        else if (c > 0)
+          result = new List<int> (c);
+      
+        if (result == null)  
+          throw new ArgumentException ("c can't be negative!");
+        
+        result.Add (1);
+        
+        return result;
+      }
+  
+      public List<int> CreateListThrow2 (int c)
+      {
+        List<int> result = null;         
+        
+        if (c == 0)
+          result = new List<int> ();
+        else if (c > 0)
+          result = new List<int> (c);
+      
+        if (null == result)  
+          throw new ArgumentException ("c can't be negative!");
+        
+        result.Add (1);
+        
+        return result;
+      }
 
-			byte AddFiles (string name)		// this fails without the EmptyStack fix
-			{
-				if (String.IsNullOrEmpty (name))
-					return 0;
-	
-				if (name.StartsWith ("@", StringComparison.OrdinalIgnoreCase)) {
-					// note: recursive (can contains @, masks and filenames)
-					using (StreamReader sr = File.OpenText (name.Substring (1))) {
-						while (sr.Peek () >= 0) {
-							AddFiles (sr.ReadLine ());
-						}
-					}
-				} else if (name.IndexOfAny (new char [] { '*', '?' }) >= 0) {
-					string dirname = Path.GetDirectoryName (name);
-					if (dirname.Length == 0)
-						dirname = "."; // assume current directory
-					string [] files = Directory.GetFiles (dirname, Path.GetFileName (name));
-					foreach (string file in files) {
-						AddAssembly (file);
-					}
-				} else {
-					AddAssembly (name);
-				}
-				return 0;
-			}
+      byte AddFiles (string name)    // this fails without the EmptyStack fix
+      {
+        if (String.IsNullOrEmpty (name))
+          return 0;
+  
+        if (name.StartsWith ("@", StringComparison.OrdinalIgnoreCase)) {
+          // note: recursive (can contains @, masks and filenames)
+          using (StreamReader sr = File.OpenText (name.Substring (1))) {
+            while (sr.Peek () >= 0) {
+              AddFiles (sr.ReadLine ());
+            }
+          }
+        } else if (name.IndexOfAny (new char [] { '*', '?' }) >= 0) {
+          string dirname = Path.GetDirectoryName (name);
+          if (dirname.Length == 0)
+            dirname = "."; // assume current directory
+          string [] files = Directory.GetFiles (dirname, Path.GetFileName (name));
+          foreach (string file in files) {
+            AddAssembly (file);
+          }
+        } else {
+          AddAssembly (name);
+        }
+        return 0;
+      }
 
-			void AddAssembly (string filename)
-			{
-			}
+      void AddAssembly (string filename)
+      {
+      }
 
-			void Using ()
-			{
-				using (Stream stream = new FileStream ("gendarme.xsd", FileMode.Create)) {
-					using (XmlReader reader = XmlReader.Create ("foo")) {
-						while (reader.Read ()){}
-					}
-				}
-			}
-			
-			void TryGetValue (Dictionary<string, object> d)
-			{
-				object o;
-				if (d.TryGetValue ("hmm", out o))
-					Console.WriteLine (o.ToString ());
-			}
-		}
-		
-		public class BadCases {
-			public List<int> CreateList (int c)
-			{
-				List<int> result = null;         
-				
-				if (c == 0)
-					result = new List<int> ();
-				else if (c > 0)
-					Console.WriteLine ("len = {0}", result.Count);
-			
-				result.Add (1);		
-				
-				return result;
-			}
-		}
-		
-		[Test]
-		public void Test ()
-		{
-//			Runner.VerbosityLevel = 3;
-			
-//			AssertRuleSuccess<GoodCases> ("AddFiles");
-			AssertRuleSuccess<GoodCases> ();
-			AssertRuleFailure<BadCases> ("CreateList");
-		}
-	}
+      void Using ()
+      {
+        using (Stream stream = new FileStream ("gendarme.xsd", FileMode.Create)) {
+          using (XmlReader reader = XmlReader.Create ("foo")) {
+            while (reader.Read ()){}
+          }
+        }
+      }
+      
+      void TryGetValue (Dictionary<string, object> d)
+      {
+        object o;
+        if (d.TryGetValue ("hmm", out o))
+          Console.WriteLine (o.ToString ());
+      }
+    }
+    
+    public class BadCases {
+      public List<int> CreateList (int c)
+      {
+        List<int> result = null;         
+        
+        if (c == 0)
+          result = new List<int> ();
+        else if (c > 0)
+          Console.WriteLine ("len = {0}", result.Count);
+      
+        result.Add (1);    
+        
+        return result;
+      }
+    }
+    
+    [Test]
+    public void Test ()
+    {
+//      Runner.VerbosityLevel = 3;
+      
+//      AssertRuleSuccess<GoodCases> ("AddFiles");
+      AssertRuleSuccess<GoodCases> ();
+      AssertRuleFailure<BadCases> ("CreateList");
+    }
+  }
 }

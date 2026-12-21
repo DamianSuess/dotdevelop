@@ -29,17 +29,17 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.PackageManagement
 {
-	class PackageRestoreTask : IDisposable
-	{
-		public PackageRestoreTask (Task task)
-		{
-			PackageManagementMSBuildExtension.PackageRestoreTask = task;
-		}
+  class PackageRestoreTask : IDisposable
+  {
+    public PackageRestoreTask (Task task)
+    {
+      PackageManagementMSBuildExtension.PackageRestoreTask = task;
+    }
 
-		public void Dispose ()
-		{
-			PackageManagementMSBuildExtension.PackageRestoreTask = null;
-		}
-	}
+    public void Dispose ()
+    {
+      PackageManagementMSBuildExtension.PackageRestoreTask = null;
+    }
+  }
 }
 

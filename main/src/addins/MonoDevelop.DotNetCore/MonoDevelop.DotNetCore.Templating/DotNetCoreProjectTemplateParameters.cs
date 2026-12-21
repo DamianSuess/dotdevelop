@@ -32,55 +32,55 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.DotNetCore.Templating
 {
-	class AuthenticationParameter
-	{
-		static readonly string [] supportedParameters = new string [] { "None", "Individual" };
+  class AuthenticationParameter
+  {
+    static readonly string [] supportedParameters = new string [] { "None", "Individual" };
 
-		public static readonly string ParameterName = "auth";
+    public static readonly string ParameterName = "auth";
 
-		public string Name { get; }
+    public string Name { get; }
 
-		public string Description => Name switch
-		{
-			"None" => GettextCatalog.GetString ("No Authentication"),
-			"Individual" => GettextCatalog.GetString ("Individual Authentication (in\u2013app)"),
-			_ => throw new ArgumentException ("Invalid auth parameter"),
-		};
+    public string Description => Name switch
+    {
+      "None" => GettextCatalog.GetString ("No Authentication"),
+      "Individual" => GettextCatalog.GetString ("Individual Authentication (in\u2013app)"),
+      _ => throw new ArgumentException ("Invalid auth parameter"),
+    };
 
-		public string Information => Name switch
-		{
-			"None" => GettextCatalog.GetString ("Select this option for applications that do not require any authentication."),
-			"Individual" => GettextCatalog.GetString ("Select this option to create a project that includes a local user account store."),
-			_ => throw new ArgumentException ("Invalid auth parameter"),
-		};
+    public string Information => Name switch
+    {
+      "None" => GettextCatalog.GetString ("Select this option for applications that do not require any authentication."),
+      "Individual" => GettextCatalog.GetString ("Select this option to create a project that includes a local user account store."),
+      _ => throw new ArgumentException ("Invalid auth parameter"),
+    };
 
-		public AuthenticationParameter (string name)
-		{
-			Name = name;
-		}
+    public AuthenticationParameter (string name)
+    {
+      Name = name;
+    }
 
-		public static IReadOnlyList<AuthenticationParameter> CreateSupportedParameterList (IReadOnlyDictionary<string, string> parameterChoices)
-		{
-			var filteredList = parameterChoices.Where (choice => supportedParameters.Contains (choice.Key))
-				.Select (parameter => new AuthenticationParameter (parameter.Key))
-				.ToList ();
+    public static IReadOnlyList<AuthenticationParameter> CreateSupportedParameterList (IReadOnlyDictionary<string, string> parameterChoices)
+    {
+      var filteredList = parameterChoices.Where (choice => supportedParameters.Contains (choice.Key))
+        .Select (parameter => new AuthenticationParameter (parameter.Key))
+        .ToList ();
 
-			return (filteredList.Count == 1 && filteredList.First ().Name == "None") ? new List<AuthenticationParameter> () : filteredList;
-		}
-	}
+      return (filteredList.Count == 1 && filteredList.First ().Name == "None") ? new List<AuthenticationParameter> () : filteredList;
+    }
+  }
 
-	class DotNetCoreProjectTemplateParameters
-	{
-		public static IReadOnlyList<AuthenticationParameter> GetAuthenticationParameters (string templateId)
-		{
-			if (IdeServices.TemplatingService.GetSolutionTemplate (templateId) is MicrosoftTemplateEngineSolutionTemplate template) {
-				if (template.IsSupportedParameter (AuthenticationParameter.ParameterName)) {
-					var parameterChoices = template.GetParameterChoices (AuthenticationParameter.ParameterName);
-					return AuthenticationParameter.CreateSupportedParameterList (parameterChoices);
-				}
-			}
+  class DotNetCoreProjectTemplateParameters
+  {
+    public static IReadOnlyList<AuthenticationParameter> GetAuthenticationParameters (string templateId)
+    {
+      if (IdeServices.TemplatingService.GetSolutionTemplate (templateId) is MicrosoftTemplateEngineSolutionTemplate template) {
+        if (template.IsSupportedParameter (AuthenticationParameter.ParameterName)) {
+          var parameterChoices = template.GetParameterChoices (AuthenticationParameter.ParameterName);
+          return AuthenticationParameter.CreateSupportedParameterList (parameterChoices);
+        }
+      }
 
-			return new List<AuthenticationParameter> ();
-		}
-	}
+      return new List<AuthenticationParameter> ();
+    }
+  }
 }

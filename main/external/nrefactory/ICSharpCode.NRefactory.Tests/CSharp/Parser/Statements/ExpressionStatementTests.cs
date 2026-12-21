@@ -21,21 +21,21 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Statements
 {
-	[TestFixture]
-	public class ExpressionStatementTests
-	{
-		[Test]
-		public void StatementExpressionTest()
-		{
-			ExpressionStatement stmtExprStmt = ParseUtilCSharp.ParseStatement<ExpressionStatement>("a = my.Obj.PropCall;");
-			Assert.IsTrue(stmtExprStmt.Expression is AssignmentExpression);
-		}
-		
-		[Test]
-		public void StatementExpressionTest1()
-		{
-			ExpressionStatement stmtExprStmt = ParseUtilCSharp.ParseStatement<ExpressionStatement>("yield.yield();");
-			Assert.IsTrue(stmtExprStmt.Expression is InvocationExpression);
-		}
-	}
+  [TestFixture]
+  public class ExpressionStatementTests
+  {
+    [Test]
+    public void StatementExpressionTest()
+    {
+      ExpressionStatement stmtExprStmt = ParseUtilCSharp.ParseStatement<ExpressionStatement>("a = my.Obj.PropCall;");
+      Assert.IsTrue(stmtExprStmt.Expression is AssignmentExpression);
+    }
+    
+    [Test]
+    public void StatementExpressionTest1()
+    {
+      ExpressionStatement stmtExprStmt = ParseUtilCSharp.ParseStatement<ExpressionStatement>("yield.yield();");
+      Assert.IsTrue(stmtExprStmt.Expression is InvocationExpression);
+    }
+  }
 }

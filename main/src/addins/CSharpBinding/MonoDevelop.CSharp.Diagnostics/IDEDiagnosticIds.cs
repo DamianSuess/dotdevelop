@@ -27,9 +27,9 @@ using System;
 
 namespace MonoDevelop.CSharp.Diagnostics
 {
-	static class IDEDiagnosticIds
-	{
-		public const string MonoTODODiagnosticDiagnosticId = "XS0001";
-	}
+  static class IDEDiagnosticIds
+  {
+    public const string MonoTODODiagnosticDiagnosticId = "XS0001";
+  }
 }
 

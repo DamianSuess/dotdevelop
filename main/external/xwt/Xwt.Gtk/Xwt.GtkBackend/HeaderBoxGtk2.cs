@@ -28,27 +28,27 @@ using Gtk;
 
 namespace Xwt.GtkBackend
 {
-	public class HeaderBoxGtk : Bin
-	{
-		public HeaderBoxGtk ()
-		{
-		}
+  public class HeaderBoxGtk : Bin
+  {
+    public HeaderBoxGtk ()
+    {
+    }
 
-		public HeaderBoxGtk (IntPtr p): base (p)
-		{
-		}
+    public HeaderBoxGtk (IntPtr p): base (p)
+    {
+    }
 
-		protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-		{
-			using (var cr = Gdk.CairoHelper.Create (GdkWindow))
-				OnDrawn (cr, Allocation);
-			bool res = base.OnExposeEvent (evnt);
-			return res;
-		}
+    protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+    {
+      using (var cr = Gdk.CairoHelper.Create (GdkWindow))
+        OnDrawn (cr, Allocation);
+      bool res = base.OnExposeEvent (evnt);
+      return res;
+    }
 
-		protected virtual void OnDrawn (Cairo.Context cr, Gdk.Rectangle allocation)
-		{
-		}
-	}
+    protected virtual void OnDrawn (Cairo.Context cr, Gdk.Rectangle allocation)
+    {
+    }
+  }
 }
 

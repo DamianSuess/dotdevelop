@@ -2,7 +2,7 @@
 // Gendarme.Framework.Rocks.ParameterRocks
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -30,16 +30,16 @@ using Mono.Cecil;
 
 namespace Gendarme.Framework.Rocks {
 
-	public static class ParameterRocks {
+  public static class ParameterRocks {
 
-		/// <summary>
-		/// Check if the parameter represents a list of parameters (<c>params</c> keyword in C#)
-		/// </summary>
-		/// <param name="self">The ParameterDefinition on which the extension method can be called.</param>
-		/// <returns>True if the parameter represents a list of parameters, false otherwise.</returns>
-		public static bool IsParams (this ParameterDefinition self)
-		{
-			return self.HasAttribute ("System", "ParamArrayAttribute");
-		}
-	}
+    /// <summary>
+    /// Check if the parameter represents a list of parameters (<c>params</c> keyword in C#)
+    /// </summary>
+    /// <param name="self">The ParameterDefinition on which the extension method can be called.</param>
+    /// <returns>True if the parameter represents a list of parameters, false otherwise.</returns>
+    public static bool IsParams (this ParameterDefinition self)
+    {
+      return self.HasAttribute ("System", "ParamArrayAttribute");
+    }
+  }
 }

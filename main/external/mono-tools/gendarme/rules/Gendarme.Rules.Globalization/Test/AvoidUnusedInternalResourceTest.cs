@@ -2,7 +2,7 @@
 // Unit tests for AvoidUnusedInternalResourceRule
 //
 // Authors:
-//	Antoine Vandecreme <ant.vand@gmail.com>
+//  Antoine Vandecreme <ant.vand@gmail.com>
 //
 // Copyright (C) 2011 Antoine Vandecreme
 //
@@ -37,41 +37,41 @@ using Mono.Cecil;
 
 namespace Tests.Rules.Globalization {
 
-	[TestFixture]
-	public sealed class AvoidUnusedInternalResourceTest : MethodRuleTestFixture<AvoidUnusedInternalResourceRule> {
+  [TestFixture]
+  public sealed class AvoidUnusedInternalResourceTest : MethodRuleTestFixture<AvoidUnusedInternalResourceRule> {
 
-		public class CallingClass {
-			private void Call ()
-			{
-				Console.WriteLine (InternalResource.CalledString);
-				Console.WriteLine (PublicResource.CalledString);
+    public class CallingClass {
+      private void Call ()
+      {
+        Console.WriteLine (InternalResource.CalledString);
+        Console.WriteLine (PublicResource.CalledString);
 
-				Console.WriteLine (InternalResource.ImageUsed.Size);
-			}
-		}
+        Console.WriteLine (InternalResource.ImageUsed.Size);
+      }
+    }
 
-		[Test]
-		public void InternalResources ()
-		{
-			AssertRuleSuccess<InternalResource> ("get_CalledString");
-			AssertRuleFailure<InternalResource> ("get_UncalledString");
+    [Test]
+    public void InternalResources ()
+    {
+      AssertRuleSuccess<InternalResource> ("get_CalledString");
+      AssertRuleFailure<InternalResource> ("get_UncalledString");
 
-			AssertRuleSuccess<InternalResource> ("get_ImageUsed");
-			AssertRuleFailure<InternalResource> ("get_ImageUnused");
-		}
+      AssertRuleSuccess<InternalResource> ("get_ImageUsed");
+      AssertRuleFailure<InternalResource> ("get_ImageUnused");
+    }
 
-		[Test]
-		public void PublicResources ()
-		{
-			AssertRuleDoesNotApply<PublicResource> ("get_CalledString");
-			AssertRuleDoesNotApply<PublicResource> ("get_UncalledString");
-		}
+    [Test]
+    public void PublicResources ()
+    {
+      AssertRuleDoesNotApply<PublicResource> ("get_CalledString");
+      AssertRuleDoesNotApply<PublicResource> ("get_UncalledString");
+    }
 
-		[Test]
-		public void NotResources ()
-		{
-			AssertRuleDoesNotApply<CallingClass> ("Call");
-		}
-	}
+    [Test]
+    public void NotResources ()
+    {
+      AssertRuleDoesNotApply<CallingClass> ("Call");
+    }
+  }
 
 }

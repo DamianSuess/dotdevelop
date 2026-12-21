@@ -21,13 +21,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class ThisReferenceExpressionTests
-	{
-		[Test]
-		public void TestMethod()
-		{
-			ParseUtilCSharp.ParseExpression<ThisReferenceExpression>("this");
-		}
-	}
+  [TestFixture]
+  public class ThisReferenceExpressionTests
+  {
+    [Test]
+    public void TestMethod()
+    {
+      ParseUtilCSharp.ParseExpression<ThisReferenceExpression>("this");
+    }
+  }
 }

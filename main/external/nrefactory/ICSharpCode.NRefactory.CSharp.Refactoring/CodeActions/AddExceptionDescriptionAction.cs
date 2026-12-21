@@ -31,54 +31,54 @@ using ICSharpCode.NRefactory.Documentation;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Add an exception description to the xml documentation",
-	               Description = "Add an exception description to the xml documentation")]
-	public class AddExceptionDescriptionAction : SpecializedCodeAction<ThrowStatement>
-	{
-		static AstNode SearchInsertionNode (AstNode entity)
-		{
-			AstNode result = entity;
-			while (result != null && (result.Role == Roles.Comment || result.Role == Roles.NewLine || result.Role == Roles.Whitespace))
-				result = result.NextSibling;
-			return result;
-		}
+  [ContextAction("Add an exception description to the xml documentation",
+                 Description = "Add an exception description to the xml documentation")]
+  public class AddExceptionDescriptionAction : SpecializedCodeAction<ThrowStatement>
+  {
+    static AstNode SearchInsertionNode (AstNode entity)
+    {
+      AstNode result = entity;
+      while (result != null && (result.Role == Roles.Comment || result.Role == Roles.NewLine || result.Role == Roles.Whitespace))
+        result = result.NextSibling;
+      return result;
+    }
 
-		protected override CodeAction GetAction (RefactoringContext context, ThrowStatement node)
-		{
-			var entity = node.GetParent<EntityDeclaration> ();
-			if (entity == null)
-				return null;
-			var rr = context.Resolve (entity) as MemberResolveResult;
-			if (rr == null || rr.IsError)
-				return null;
-			var expr = context.Resolve (node.Expression);
-			if (expr == null || expr.IsError || expr.Type.GetDefinition () == null)
-				return null;
+    protected override CodeAction GetAction (RefactoringContext context, ThrowStatement node)
+    {
+      var entity = node.GetParent<EntityDeclaration> ();
+      if (entity == null)
+        return null;
+      var rr = context.Resolve (entity) as MemberResolveResult;
+      if (rr == null || rr.IsError)
+        return null;
+      var expr = context.Resolve (node.Expression);
+      if (expr == null || expr.IsError || expr.Type.GetDefinition () == null)
+        return null;
 
-			var docElement = XmlDocumentationElement.Get (rr.Member);
-			if (docElement == null || docElement.Children.Count == 0)
-				return null;
-			foreach (var de in docElement.Children) {
-				if (de.Name == "exception") {
-					if (de.ReferencedEntity == expr.Type)
-						return null;
-				}
-			}
+      var docElement = XmlDocumentationElement.Get (rr.Member);
+      if (docElement == null || docElement.Children.Count == 0)
+        return null;
+      foreach (var de in docElement.Children) {
+        if (de.Name == "exception") {
+          if (de.ReferencedEntity == expr.Type)
+            return null;
+        }
+      }
 
-			return new CodeAction (
-				context.TranslateString ("Add exception to xml documentation"),
-				script => {
-					var startText = string.Format (" <exception cref=\"{0}\">", expr.Type.GetDefinition ().GetIdString ());
-					var comment = new Comment (startText +"</exception>", CommentType.Documentation);
-					script.InsertBefore (
-						SearchInsertionNode (entity.FirstChild) ?? entity, 
-						comment
-					);
-					script.Select (script.GetSegment (comment).Offset + ("///" + startText).Length, 0);
-				},
-				node
-			);
-		}
-	}
+      return new CodeAction (
+        context.TranslateString ("Add exception to xml documentation"),
+        script => {
+          var startText = string.Format (" <exception cref=\"{0}\">", expr.Type.GetDefinition ().GetIdString ());
+          var comment = new Comment (startText +"</exception>", CommentType.Documentation);
+          script.InsertBefore (
+            SearchInsertionNode (entity.FirstChild) ?? entity, 
+            comment
+          );
+          script.Select (script.GetSegment (comment).Offset + ("///" + startText).Length, 0);
+        },
+        node
+      );
+    }
+  }
 }
 

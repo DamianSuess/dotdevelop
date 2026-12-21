@@ -29,35 +29,35 @@ using MonoDevelop.Core;
 
 namespace UserInterfaceTests
 {
-	public static class IdeQuery
-	{
-		readonly static Func<AppQuery, AppQuery> _macRunButton = c => c.Marked ("MonoDevelop.MacIntegration.MainToolbar.RunButton");
+  public static class IdeQuery
+  {
+    readonly static Func<AppQuery, AppQuery> _macRunButton = c => c.Marked ("MonoDevelop.MacIntegration.MainToolbar.RunButton");
 
-		public static Func<AppQuery, AppQuery> RunButton
-		{
-			get {
-				if (Platform.IsMac)
-					return _macRunButton;
-				throw new NotImplementedException ("Run Button is not implemented for Windows");
-			}
-		}
+    public static Func<AppQuery, AppQuery> RunButton
+    {
+      get {
+        if (Platform.IsMac)
+          return _macRunButton;
+        throw new NotImplementedException ("Run Button is not implemented for Windows");
+      }
+    }
 
-		public static Func<AppQuery, AppQuery> DefaultWorkbench { get; } = c => c.Window ().Marked ("MonoDevelop.Ide.Gui.DefaultWorkbench");
+    public static Func<AppQuery, AppQuery> DefaultWorkbench { get; } = c => c.Window ().Marked ("MonoDevelop.Ide.Gui.DefaultWorkbench");
 
-		public static Func<AppQuery, AppQuery> NewFileDialog { get; } = c => c.Window ().Marked ("MonoDevelop.Ide.Projects.NewFileDialog");
+    public static Func<AppQuery, AppQuery> NewFileDialog { get; } = c => c.Window ().Marked ("MonoDevelop.Ide.Projects.NewFileDialog");
 
-		public static Func<AppQuery, AppQuery> GitConfigurationDialog { get; } = c => c.Window ().Marked ("MonoDevelop.VersionControl.Git.GitConfigurationDialog");
+    public static Func<AppQuery, AppQuery> GitConfigurationDialog { get; } = c => c.Window ().Marked ("MonoDevelop.VersionControl.Git.GitConfigurationDialog");
 
-		public static Func<AppQuery, AppQuery> EditRemoteDialog { get; } = c => c.Window ().Marked ("MonoDevelop.VersionControl.Git.EditRemoteDialog");
+    public static Func<AppQuery, AppQuery> EditRemoteDialog { get; } = c => c.Window ().Marked ("MonoDevelop.VersionControl.Git.EditRemoteDialog");
 
-		public static Func<AppQuery, AppQuery> EditBranchDialog { get; } = c => c.Window ().Marked ("MonoDevelop.VersionControl.Git.EditBranchDialog");
+    public static Func<AppQuery, AppQuery> EditBranchDialog { get; } = c => c.Window ().Marked ("MonoDevelop.VersionControl.Git.EditBranchDialog");
 
-		// TODO: Implement this for the cocoa editor, as we aren't going through a TextArea.
-		public static Func<AppQuery, AppQuery> TextArea { get; } = c => c.Window ().Children ().Marked ("Mono.TextEditor.TextArea");
+    // TODO: Implement this for the cocoa editor, as we aren't going through a TextArea.
+    public static Func<AppQuery, AppQuery> TextArea { get; } = c => c.Window ().Children ().Marked ("Mono.TextEditor.TextArea");
 
-		public static Func<AppQuery, AppQuery> TextAreaForFile (string fileName) => c => TextArea (c).Property ("FileName", fileName);
+    public static Func<AppQuery, AppQuery> TextAreaForFile (string fileName) => c => TextArea (c).Property ("FileName", fileName);
 
-		public static Func<AppQuery, AppQuery> XamarinUpdate { get; } = c => c.Marked ("Visual Studio Update");
-	}
+    public static Func<AppQuery, AppQuery> XamarinUpdate { get; } = c => c.Marked ("Visual Studio Update");
+  }
 }
 

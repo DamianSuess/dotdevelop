@@ -29,32 +29,32 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.DocFood.Options
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class RulesPanelWidget : Gtk.Bin
-	{
-//		DocConfig config;
-		
-		public RulesPanelWidget (DocConfig config)
-		{
-//			this.config = config;
-			this.Build ();
-		}
-	}
-	
-	class RulesPanel : OptionsPanel
-	{
-		RulesPanelWidget panel;
-		
-		public override Control CreatePanelWidget ()
-		{
-			panel = new RulesPanelWidget (DocConfig.Instance);
-			return panel;
-		}
-		
-		public override void ApplyChanges ()
-		{
-		//	panel.Store ();
-		}
-	}
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class RulesPanelWidget : Gtk.Bin
+  {
+//    DocConfig config;
+    
+    public RulesPanelWidget (DocConfig config)
+    {
+//      this.config = config;
+      this.Build ();
+    }
+  }
+  
+  class RulesPanel : OptionsPanel
+  {
+    RulesPanelWidget panel;
+    
+    public override Control CreatePanelWidget ()
+    {
+      panel = new RulesPanelWidget (DocConfig.Instance);
+      return panel;
+    }
+    
+    public override void ApplyChanges ()
+    {
+    //  panel.Store ();
+    }
+  }
 }
 

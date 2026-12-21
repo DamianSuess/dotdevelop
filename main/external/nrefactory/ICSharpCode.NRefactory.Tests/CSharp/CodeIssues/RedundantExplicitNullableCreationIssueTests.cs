@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantExplicitNullableCreationIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariableCreation()
-		{
-			Test<RedundantExplicitNullableCreationIssue>(@"
+  [TestFixture]
+  public class RedundantExplicitNullableCreationIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariableCreation()
+    {
+      Test<RedundantExplicitNullableCreationIssue>(@"
 class FooBar
 {
 	void Test()
@@ -53,12 +53,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestLongForm()
-		{
-			Test<RedundantExplicitNullableCreationIssue>(@"
+    [Test]
+    public void TestLongForm()
+    {
+      Test<RedundantExplicitNullableCreationIssue>(@"
 class FooBar
 {
 	void Test()
@@ -75,12 +75,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantExplicitNullableCreationIssue>(@"
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantExplicitNullableCreationIssue>(@"
 class FooBar
 {
 	void Test()
@@ -89,12 +89,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantExplicitNullableCreationIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantExplicitNullableCreationIssue>(@"
 class FooBar
 {
 	void Test()
@@ -104,7 +104,7 @@ class FooBar
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

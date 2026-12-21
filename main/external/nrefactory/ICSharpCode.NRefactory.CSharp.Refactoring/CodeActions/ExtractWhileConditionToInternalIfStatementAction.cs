@@ -32,37 +32,37 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Extract field", Description = "Extracts a field from a local variable declaration.")]
-	public class ExtractWhileConditionToInternalIfStatementAction : SpecializedCodeAction<WhileStatement>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, WhileStatement node)
-		{
-			if (!node.WhileToken.Contains(context.Location))
-				return null;
+  [ContextAction("Extract field", Description = "Extracts a field from a local variable declaration.")]
+  public class ExtractWhileConditionToInternalIfStatementAction : SpecializedCodeAction<WhileStatement>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, WhileStatement node)
+    {
+      if (!node.WhileToken.Contains(context.Location))
+        return null;
 
-			return new CodeAction(
-				context.TranslateString("Extract condition to internal 'if' statement"),
-				script => {
-					script.Replace(node.Condition, new PrimitiveExpression(true));
-					var ifStmt = new IfElseStatement(
-						CSharpUtil.InvertCondition(node.Condition),
-						new BreakStatement()
-					);
+      return new CodeAction(
+        context.TranslateString("Extract condition to internal 'if' statement"),
+        script => {
+          script.Replace(node.Condition, new PrimitiveExpression(true));
+          var ifStmt = new IfElseStatement(
+            CSharpUtil.InvertCondition(node.Condition),
+            new BreakStatement()
+          );
 
-					var block = node.EmbeddedStatement as BlockStatement;
-					if (block != null) {
-						script.InsertAfter(block.LBraceToken, ifStmt);
-					} else {
-						var blockStatement = new BlockStatement {
-							ifStmt
-						};
-						if (!(node.EmbeddedStatement is EmptyStatement))
-							blockStatement.Statements.Add(node.EmbeddedStatement.Clone());
-						script.Replace(node.EmbeddedStatement, blockStatement);
-					}
-				},
-				node
-			);
-		}
-	}
+          var block = node.EmbeddedStatement as BlockStatement;
+          if (block != null) {
+            script.InsertAfter(block.LBraceToken, ifStmt);
+          } else {
+            var blockStatement = new BlockStatement {
+              ifStmt
+            };
+            if (!(node.EmbeddedStatement is EmptyStatement))
+              blockStatement.Statements.Add(node.EmbeddedStatement.Clone());
+            script.Replace(node.EmbeddedStatement, blockStatement);
+          }
+        },
+        node
+      );
+    }
+  }
 }

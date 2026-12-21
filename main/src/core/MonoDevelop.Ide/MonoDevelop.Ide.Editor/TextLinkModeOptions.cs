@@ -28,47 +28,47 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public enum TextLinkPurpose
-	{
-		Unknown,
-		Rename
-	}
+  public enum TextLinkPurpose
+  {
+    Unknown,
+    Rename
+  }
 
-	/// <summary>
-	/// This class contains information the editor needs to initiate the text link mode.
-	/// </summary>
-	public sealed class TextLinkModeOptions
-	{
-		/// <summary>
-		/// The text links. Note that this property will change to IReadOnlyList in future versions.
-		/// </summary>
-		public IList<TextLink> Links { 
-			get;
-			private set;
-		}
+  /// <summary>
+  /// This class contains information the editor needs to initiate the text link mode.
+  /// </summary>
+  public sealed class TextLinkModeOptions
+  {
+    /// <summary>
+    /// The text links. Note that this property will change to IReadOnlyList in future versions.
+    /// </summary>
+    public IList<TextLink> Links { 
+      get;
+      private set;
+    }
 
-		/// <summary>
-		/// That's the action that is started after the text link mode ended.
-		/// This may be null (in that case no action is started). 
-		/// </summary>
-		public Action<TextLinkModeEventArgs> ModeExitedAction {
-			get;
-			private set;
-		}
+    /// <summary>
+    /// That's the action that is started after the text link mode ended.
+    /// This may be null (in that case no action is started). 
+    /// </summary>
+    public Action<TextLinkModeEventArgs> ModeExitedAction {
+      get;
+      private set;
+    }
 
-		public TextLinkPurpose TextLinkPurpose { get; set; }
+    public TextLinkPurpose TextLinkPurpose { get; set; }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="MonoDevelop.Ide.Editor.TextLinkModeOptions"/> class.
-		/// </summary>
-		/// <param name="links">The text links. </param>
-		/// <param name="modeExitedAction">That's the action that is started after the text link mode ended.</param>
-		public TextLinkModeOptions (IList<TextLink> links, Action<TextLinkModeEventArgs> modeExitedAction = null)
-		{
-			if (links == null)
-				throw new ArgumentNullException ("links");
-			Links = links;
-			ModeExitedAction = modeExitedAction;
-		}
-	}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MonoDevelop.Ide.Editor.TextLinkModeOptions"/> class.
+    /// </summary>
+    /// <param name="links">The text links. </param>
+    /// <param name="modeExitedAction">That's the action that is started after the text link mode ended.</param>
+    public TextLinkModeOptions (IList<TextLink> links, Action<TextLinkModeEventArgs> modeExitedAction = null)
+    {
+      if (links == null)
+        throw new ArgumentNullException ("links");
+      Links = links;
+      ModeExitedAction = modeExitedAction;
+    }
+  }
 }

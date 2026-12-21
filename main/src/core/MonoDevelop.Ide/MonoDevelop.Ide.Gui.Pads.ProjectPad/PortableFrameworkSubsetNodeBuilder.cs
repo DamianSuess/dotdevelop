@@ -33,61 +33,61 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	class PortableFrameworkSubset
-	{
-		public DotNetProject Project { get; private set; }
+  class PortableFrameworkSubset
+  {
+    public DotNetProject Project { get; private set; }
 
-		public PortableFrameworkSubset (DotNetProject project)
-		{
-			this.Project = project;
-		}
-	}
+    public PortableFrameworkSubset (DotNetProject project)
+    {
+      this.Project = project;
+    }
+  }
 
-	class PortableFrameworkSubsetNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof (PortableFrameworkSubset); }
-		}
+  class PortableFrameworkSubsetNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof (PortableFrameworkSubset); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ".NET Portable Subset";
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ".NET Portable Subset";
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo node)
-		{
-			base.BuildNode (treeBuilder, dataObject, node);
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo node)
+    {
+      base.BuildNode (treeBuilder, dataObject, node);
 
-			var project = ((PortableFrameworkSubset) dataObject).Project;
-			node.Label = GLib.Markup.EscapeText (GettextCatalog.GetString (".NET Portable Subset"));
-			if (!project.TargetRuntime.IsInstalled (project.TargetFramework))
-				node.Label = "<span color='red'>" + node.Label + "</span>";
+      var project = ((PortableFrameworkSubset) dataObject).Project;
+      node.Label = GLib.Markup.EscapeText (GettextCatalog.GetString (".NET Portable Subset"));
+      if (!project.TargetRuntime.IsInstalled (project.TargetFramework))
+        node.Label = "<span color='red'>" + node.Label + "</span>";
 
-			node.Icon = Context.GetIcon ("md-reference-package");
-		}
+      node.Icon = Context.GetIcon ("md-reference-package");
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var project = ((PortableFrameworkSubset) dataObject).Project;
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var project = ((PortableFrameworkSubset) dataObject).Project;
 
-			if (!project.TargetRuntime.IsInstalled (project.TargetFramework)) {
-				string msg = GettextCatalog.GetString ("Framework not installed: {0}", project.TargetFramework.Id);
-				treeBuilder.AddChild (new TreeViewItem (msg, Stock.Warning));
-			}
+      if (!project.TargetRuntime.IsInstalled (project.TargetFramework)) {
+        string msg = GettextCatalog.GetString ("Framework not installed: {0}", project.TargetFramework.Id);
+        treeBuilder.AddChild (new TreeViewItem (msg, Stock.Warning));
+      }
 
-			treeBuilder.AddChildren (project.TargetRuntime.AssemblyContext.GetAssemblies (project.TargetFramework)
-									 .Where (asm => asm.Package.IsFrameworkPackage && asm.Name != "mscorlib")
-									 .Select (asm => new ImplicitFrameworkAssemblyReference (asm)));
-		}
+      treeBuilder.AddChildren (project.TargetRuntime.AssemblyContext.GetAssemblies (project.TargetFramework)
+                   .Where (asm => asm.Package.IsFrameworkPackage && asm.Name != "mscorlib")
+                   .Select (asm => new ImplicitFrameworkAssemblyReference (asm)));
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -1000;
-		}
-	}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -1000;
+    }
+  }
 }

@@ -31,25 +31,25 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IBackgroundPackageActionRunner
-	{
-		IEnumerable<IInstallNuGetPackageAction> PendingInstallActions { get; }
-		IEnumerable<IInstallNuGetPackageAction> PendingInstallActionsForProject (DotNetProject project);
-		PendingPackageActionsInformation GetPendingActionsInfo ();
+  internal interface IBackgroundPackageActionRunner
+  {
+    IEnumerable<IInstallNuGetPackageAction> PendingInstallActions { get; }
+    IEnumerable<IInstallNuGetPackageAction> PendingInstallActionsForProject (DotNetProject project);
+    PendingPackageActionsInformation GetPendingActionsInfo ();
 
-		void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action);
-		void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action, bool clearConsole);
-		void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions);
-		void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole);
-		Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions);
-		Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole);
+    void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action);
+    void Run (ProgressMonitorStatusMessage progressMessage, IPackageAction action, bool clearConsole);
+    void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions);
+    void Run (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole);
+    Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions);
+    Task RunAsync (ProgressMonitorStatusMessage progressMessage, IEnumerable<IPackageAction> actions, bool clearConsole);
 
-		void Cancel ();
+    void Cancel ();
 
-		void ShowError (ProgressMonitorStatusMessage progressMessage, Exception exception);
-		void ShowError (ProgressMonitorStatusMessage progressMessage, string message);
+    void ShowError (ProgressMonitorStatusMessage progressMessage, Exception exception);
+    void ShowError (ProgressMonitorStatusMessage progressMessage, string message);
 
-		bool IsRunning { get; }
-	}
+    bool IsRunning { get; }
+  }
 }
 

@@ -32,39 +32,39 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting
 {
-	public abstract class NUnitSourceCodeLocationFinder
-	{
-		static List<NUnitSourceCodeLocationFinder> locationFinder = new List<NUnitSourceCodeLocationFinder> ();
+  public abstract class NUnitSourceCodeLocationFinder
+  {
+    static List<NUnitSourceCodeLocationFinder> locationFinder = new List<NUnitSourceCodeLocationFinder> ();
 
-		static NUnitSourceCodeLocationFinder ()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/UnitTesting/NUnitSourceCodeLocationFinder", delegate(object sender, ExtensionNodeEventArgs args) {
-				var provider  = (NUnitSourceCodeLocationFinder) args.ExtensionObject;
-				switch (args.Change) {
-				case ExtensionChange.Add:
-					locationFinder.Add (provider);
-					break;
-				case ExtensionChange.Remove:
-					locationFinder.Remove (provider);
-					break;
-				}
-			});
-		}
+    static NUnitSourceCodeLocationFinder ()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/UnitTesting/NUnitSourceCodeLocationFinder", delegate(object sender, ExtensionNodeEventArgs args) {
+        var provider  = (NUnitSourceCodeLocationFinder) args.ExtensionObject;
+        switch (args.Change) {
+        case ExtensionChange.Add:
+          locationFinder.Add (provider);
+          break;
+        case ExtensionChange.Remove:
+          locationFinder.Remove (provider);
+          break;
+        }
+      });
+    }
 
-		public static async Task<SourceCodeLocation> TryGetSourceCodeLocationAsync (Project project, string fixtureTypeNamespace, string fixtureTypeName, string testName, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			foreach (var finder in locationFinder) {
-				var result = await finder.GetSourceCodeLocationAsync (project, fixtureTypeNamespace, fixtureTypeName, testName, cancellationToken).ConfigureAwait (false);
-				if (result != null)
-					return result;
-			}
-			return null;
-		}
-
-
-		public abstract Task<SourceCodeLocation> GetSourceCodeLocationAsync (Project project, string fixtureTypeNamespace, string fixtureTypeName, string testName, CancellationToken cancellationToken = default(CancellationToken));
+    public static async Task<SourceCodeLocation> TryGetSourceCodeLocationAsync (Project project, string fixtureTypeNamespace, string fixtureTypeName, string testName, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      foreach (var finder in locationFinder) {
+        var result = await finder.GetSourceCodeLocationAsync (project, fixtureTypeNamespace, fixtureTypeName, testName, cancellationToken).ConfigureAwait (false);
+        if (result != null)
+          return result;
+      }
+      return null;
+    }
 
 
-	}
+    public abstract Task<SourceCodeLocation> GetSourceCodeLocationAsync (Project project, string fixtureTypeNamespace, string fixtureTypeName, string testName, CancellationToken cancellationToken = default(CancellationToken));
+
+
+  }
 }
 

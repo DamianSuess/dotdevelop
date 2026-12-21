@@ -31,171 +31,171 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class ProjectTemplateCategorizer
-	{
-		List<TemplateCategory> categories;
-		TemplateCategory defaultCategory;
-		Dictionary<string, TemplateCategory> mappedCategories = new Dictionary<string, TemplateCategory> ();
-		Predicate<SolutionTemplate> templateMatch;
-		bool removedEmptyCategories;
+  class ProjectTemplateCategorizer
+  {
+    List<TemplateCategory> categories;
+    TemplateCategory defaultCategory;
+    Dictionary<string, TemplateCategory> mappedCategories = new Dictionary<string, TemplateCategory> ();
+    Predicate<SolutionTemplate> templateMatch;
+    bool removedEmptyCategories;
 
-		public static readonly Predicate<SolutionTemplate> MatchNewProjectTemplates = template => template.IsMatch (SolutionTemplateVisibility.NewProject);
-		public static readonly Predicate<SolutionTemplate> MatchNewSolutionTemplates = template => template.IsMatch (SolutionTemplateVisibility.NewSolution);
+    public static readonly Predicate<SolutionTemplate> MatchNewProjectTemplates = template => template.IsMatch (SolutionTemplateVisibility.NewProject);
+    public static readonly Predicate<SolutionTemplate> MatchNewSolutionTemplates = template => template.IsMatch (SolutionTemplateVisibility.NewSolution);
 
-		public ProjectTemplateCategorizer (IEnumerable<TemplateCategory> categories, Predicate<SolutionTemplate> templateMatch)
-		{
-			this.categories = categories.Select (category => category.Clone ()).ToList ();
-			this.templateMatch = templateMatch;
-			PopulateMappedCategories ();
-			defaultCategory = GetDefaultCategory ();
-		}
+    public ProjectTemplateCategorizer (IEnumerable<TemplateCategory> categories, Predicate<SolutionTemplate> templateMatch)
+    {
+      this.categories = categories.Select (category => category.Clone ()).ToList ();
+      this.templateMatch = templateMatch;
+      PopulateMappedCategories ();
+      defaultCategory = GetDefaultCategory ();
+    }
 
-		void PopulateMappedCategories ()
-		{
-			foreach (TemplateCategory topLevelCategory in categories) {
-				foreach (TemplateCategory secondLevelCategory in topLevelCategory.Categories) {
-					foreach (TemplateCategory thirdLevelCategory in secondLevelCategory.Categories) {
-						if (!String.IsNullOrEmpty (thirdLevelCategory.MappedCategories)) {
-							AddMappedCategory (thirdLevelCategory);
-						}
-					}
-				}
-			}
-		}
+    void PopulateMappedCategories ()
+    {
+      foreach (TemplateCategory topLevelCategory in categories) {
+        foreach (TemplateCategory secondLevelCategory in topLevelCategory.Categories) {
+          foreach (TemplateCategory thirdLevelCategory in secondLevelCategory.Categories) {
+            if (!String.IsNullOrEmpty (thirdLevelCategory.MappedCategories)) {
+              AddMappedCategory (thirdLevelCategory);
+            }
+          }
+        }
+      }
+    }
 
-		void AddMappedCategory (TemplateCategory category)
-		{
-			foreach (string mappedCategory in category.MappedCategories.Split (new [] { ';' }, StringSplitOptions.RemoveEmptyEntries)) {
-				mappedCategories.Add (mappedCategory, category);
-			}
-		}
+    void AddMappedCategory (TemplateCategory category)
+    {
+      foreach (string mappedCategory in category.MappedCategories.Split (new [] { ';' }, StringSplitOptions.RemoveEmptyEntries)) {
+        mappedCategories.Add (mappedCategory, category);
+      }
+    }
 
-		TemplateCategory GetDefaultCategory ()
-		{
-			foreach (TemplateCategory topLevelCategory in categories) {
-				foreach (TemplateCategory secondLevelCategory in topLevelCategory.Categories) {
-					foreach (TemplateCategory thirdLevelCategory in secondLevelCategory.Categories) {
-						if (thirdLevelCategory.IsDefault) {
-							return thirdLevelCategory;
-						}
-					}
-				}
-			}
+    TemplateCategory GetDefaultCategory ()
+    {
+      foreach (TemplateCategory topLevelCategory in categories) {
+        foreach (TemplateCategory secondLevelCategory in topLevelCategory.Categories) {
+          foreach (TemplateCategory thirdLevelCategory in secondLevelCategory.Categories) {
+            if (thirdLevelCategory.IsDefault) {
+              return thirdLevelCategory;
+            }
+          }
+        }
+      }
 
-			return null;
-		}
+      return null;
+    }
 
-		public IEnumerable<TemplateCategory> GetCategorizedTemplates ()
-		{
-			if (!removedEmptyCategories) {
-				RemoveEmptyCategories ();
-				removedEmptyCategories = true;
-			}
+    public IEnumerable<TemplateCategory> GetCategorizedTemplates ()
+    {
+      if (!removedEmptyCategories) {
+        RemoveEmptyCategories ();
+        removedEmptyCategories = true;
+      }
 
-			return categories;
-		}
+      return categories;
+    }
 
-		/// <summary>
-		/// The template's existing groups are cleared before being categorized.
-		/// This allows the templating provider to cache the templates and prevents
-		/// the list of groups associated with the template from increasing every
-		/// time the New Project dialog is opened.
-		/// </summary>
-		public void CategorizeTemplates (IEnumerable<SolutionTemplate> templates)
-		{
-			foreach (SolutionTemplate template in GetFilteredTemplates (templates)) {
-				template.ClearGroupedTemplates ();
-				TemplateCategory category = GetCategory (template);
-				if (category != null) {
-					category.AddTemplate (template);
-				} else {
-					LogNoCategoryMatch (template);
-				}
-			}
-		}
+    /// <summary>
+    /// The template's existing groups are cleared before being categorized.
+    /// This allows the templating provider to cache the templates and prevents
+    /// the list of groups associated with the template from increasing every
+    /// time the New Project dialog is opened.
+    /// </summary>
+    public void CategorizeTemplates (IEnumerable<SolutionTemplate> templates)
+    {
+      foreach (SolutionTemplate template in GetFilteredTemplates (templates)) {
+        template.ClearGroupedTemplates ();
+        TemplateCategory category = GetCategory (template);
+        if (category != null) {
+          category.AddTemplate (template);
+        } else {
+          LogNoCategoryMatch (template);
+        }
+      }
+    }
 
-		IEnumerable<SolutionTemplate> GetFilteredTemplates (IEnumerable<SolutionTemplate> templates)
-		{
-			return templates.Where (template => templateMatch (template));
-		}
+    IEnumerable<SolutionTemplate> GetFilteredTemplates (IEnumerable<SolutionTemplate> templates)
+    {
+      return templates.Where (template => templateMatch (template));
+    }
 
-		TemplateCategory GetCategory (SolutionTemplate template)
-		{
-			TemplateCategory match = GetCategory (template, categories);
+    TemplateCategory GetCategory (SolutionTemplate template)
+    {
+      TemplateCategory match = GetCategory (template, categories);
 
-			if (match != null) {
-				return match;
-			} else if (defaultCategory != null) {
-				LogUsingDefaultCategory (template);
+      if (match != null) {
+        return match;
+      } else if (defaultCategory != null) {
+        LogUsingDefaultCategory (template);
 
-				return defaultCategory;
-			}
-			return null;
-		}
+        return defaultCategory;
+      }
+      return null;
+    }
 
-		TemplateCategory GetCategory (SolutionTemplate template, IEnumerable<TemplateCategory> currentCategories)
-		{
-			TemplateCategory match = null;
+    TemplateCategory GetCategory (SolutionTemplate template, IEnumerable<TemplateCategory> currentCategories)
+    {
+      TemplateCategory match = null;
 
-			match = GetMappedCategory (template);
-			if (match != null) {
-				return match;
-			}
+      match = GetMappedCategory (template);
+      if (match != null) {
+        return match;
+      }
 
-			var path = new TemplateCategoryPath (template.Category);
-			foreach (string part in path.GetParts ()) {
-				match = currentCategories.FirstOrDefault (category => category.IsMatch (part));
+      var path = new TemplateCategoryPath (template.Category);
+      foreach (string part in path.GetParts ()) {
+        match = currentCategories.FirstOrDefault (category => category.IsMatch (part));
 
-				if (match != null) {
-					currentCategories = match.Categories;
-				} else {
-					return null;
-				}
-			}
+        if (match != null) {
+          currentCategories = match.Categories;
+        } else {
+          return null;
+        }
+      }
 
-			return match;
-		}
+      return match;
+    }
 
-		TemplateCategory GetMappedCategory (SolutionTemplate template)
-		{
-			TemplateCategory category = null;
-			if (mappedCategories.TryGetValue (template.Category, out category)) {
-				return category;
-			}
-			return null;
-		}
+    TemplateCategory GetMappedCategory (SolutionTemplate template)
+    {
+      TemplateCategory category = null;
+      if (mappedCategories.TryGetValue (template.Category, out category)) {
+        return category;
+      }
+      return null;
+    }
 
-		void LogUsingDefaultCategory (SolutionTemplate template)
-		{
-			string message = String.Format (
-				"Invalid category using default category. Template id='{0}', category='{1}'.",
-				template.Id,
-				template.Category);
-			LogWarning (message);
-		}
+    void LogUsingDefaultCategory (SolutionTemplate template)
+    {
+      string message = String.Format (
+        "Invalid category using default category. Template id='{0}', category='{1}'.",
+        template.Id,
+        template.Category);
+      LogWarning (message);
+    }
 
-		void LogNoCategoryMatch (SolutionTemplate template)
-		{
-			string message = String.Format (
-				"Invalid category. Template id='{0}', category='{1}'.",
-				template.Id,
-				template.Category);
-			LogWarning (message);
-		}
+    void LogNoCategoryMatch (SolutionTemplate template)
+    {
+      string message = String.Format (
+        "Invalid category. Template id='{0}', category='{1}'.",
+        template.Id,
+        template.Category);
+      LogWarning (message);
+    }
 
-		protected virtual void LogWarning (string message)
-		{
-			LoggingService.LogWarning (message);
-		}
+    protected virtual void LogWarning (string message)
+    {
+      LoggingService.LogWarning (message);
+    }
 
-		void RemoveEmptyCategories ()
-		{
-			foreach (TemplateCategory topLevelCategory in categories) {
-				topLevelCategory.RemoveEmptyCategories ();
-			}
+    void RemoveEmptyCategories ()
+    {
+      foreach (TemplateCategory topLevelCategory in categories) {
+        topLevelCategory.RemoveEmptyCategories ();
+      }
 
-			categories.RemoveAll (category => !category.HasChildren ());
-		}
-	}
+      categories.RemoveAll (category => !category.HasChildren ());
+    }
+  }
 }
 

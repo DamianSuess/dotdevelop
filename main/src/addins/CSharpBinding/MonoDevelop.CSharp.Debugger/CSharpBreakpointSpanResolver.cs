@@ -37,23 +37,23 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.CSharp.Debugger
 {
-	[ExportDocumentControllerExtension (MimeType = "text/x-csharp")]
-	class CSharpBreakpointSpanResolver : DocumentControllerExtension, IBreakpointSpanResolver
-	{
-		public override Task<bool> SupportsController (DocumentController controller)
-		{
-			return Task.FromResult (controller.GetContent<ITextBuffer> () != null);
-		}
+  [ExportDocumentControllerExtension (MimeType = "text/x-csharp")]
+  class CSharpBreakpointSpanResolver : DocumentControllerExtension, IBreakpointSpanResolver
+  {
+    public override Task<bool> SupportsController (DocumentController controller)
+    {
+      return Task.FromResult (controller.GetContent<ITextBuffer> () != null);
+    }
 
-		public async Task<Span> GetBreakpointSpanAsync (ITextBuffer buffer, int position, CancellationToken cancellationToken)
-		{
-			var document = buffer.AsTextContainer ()?.GetOpenDocumentInCurrentContext ();
-			var tree = document != null ? await document.GetSyntaxTreeAsync (cancellationToken) : null;
+    public async Task<Span> GetBreakpointSpanAsync (ITextBuffer buffer, int position, CancellationToken cancellationToken)
+    {
+      var document = buffer.AsTextContainer ()?.GetOpenDocumentInCurrentContext ();
+      var tree = document != null ? await document.GetSyntaxTreeAsync (cancellationToken) : null;
 
-			if (tree != null && BreakpointSpans.TryGetBreakpointSpan (tree, Math.Max (0, Math.Min (position, tree.Length - 1)), cancellationToken, out var span))
-				return new Span (span.Start, span.Length);
+      if (tree != null && BreakpointSpans.TryGetBreakpointSpan (tree, Math.Max (0, Math.Min (position, tree.Length - 1)), cancellationToken, out var span))
+        return new Span (span.Start, span.Length);
 
-			return buffer.CurrentSnapshot.GetLineFromPosition (Math.Max (0, Math.Min (position, buffer.CurrentSnapshot.Length - 1))).Extent.Span;
-		}
-	}
+      return buffer.CurrentSnapshot.GetLineFromPosition (Math.Max (0, Math.Min (position, buffer.CurrentSnapshot.Length - 1))).Extent.Span;
+    }
+  }
 }

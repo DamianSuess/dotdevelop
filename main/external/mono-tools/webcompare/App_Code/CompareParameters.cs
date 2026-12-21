@@ -35,61 +35,61 @@ using System.Web;
 using GuiCompare;
 
 public class CompareParameters {
-	public CompareParameters (NameValueCollection nvc)
-	{
-		Assembly = nvc ["assembly"] ?? "mscorlib";
-		InfoDir  = nvc ["reference"] ?? "3.5";
-		profile = nvc ["profile"] ?? "2.0";
-		detail_level = nvc ["detail_level"] ?? "normal";
-		Validate (profile);
-		BinDir = "binary/" + profile;
-	}
+  public CompareParameters (NameValueCollection nvc)
+  {
+    Assembly = nvc ["assembly"] ?? "mscorlib";
+    InfoDir  = nvc ["reference"] ?? "3.5";
+    profile = nvc ["profile"] ?? "2.0";
+    detail_level = nvc ["detail_level"] ?? "normal";
+    Validate (profile);
+    BinDir = "binary/" + profile;
+  }
 
-	public DateTime GetAssemblyTime ()
-	{
-		return new FileInfo (DllFile).LastWriteTimeUtc;
-	}
+  public DateTime GetAssemblyTime ()
+  {
+    return new FileInfo (DllFile).LastWriteTimeUtc;
+  }
 
-	static void Validate (string s)
-	{
-		if (s.IndexOf ("..") != -1 || s.IndexOf ('/') != -1 || s.IndexOf ('%') != -1 || s.IndexOf (' ') != -1)
-			throw new Exception (String.Format ("Invalid parameter: {0}", s));
-	}
+  static void Validate (string s)
+  {
+    if (s.IndexOf ("..") != -1 || s.IndexOf ('/') != -1 || s.IndexOf ('%') != -1 || s.IndexOf (' ') != -1)
+      throw new Exception (String.Format ("Invalid parameter: {0}", s));
+  }
 
-	string profile;
-	public string Profile {
-		get { return profile; }
-	}
+  string profile;
+  public string Profile {
+    get { return profile; }
+  }
 
-	string detail_level;
-	public string DetailLevel {
-		get { return detail_level; }
-	}
+  string detail_level;
+  public string DetailLevel {
+    get { return detail_level; }
+  }
 
-	string assembly;
-	public string Assembly { 
-		get { return assembly; }
-		private set { 
-			Validate (value);
-			assembly = value;
-		}
-	}
+  string assembly;
+  public string Assembly { 
+    get { return assembly; }
+    private set { 
+      Validate (value);
+      assembly = value;
+    }
+  }
 
-	string infodir;
-	public string InfoDir { 
-		get { return infodir; }
-		private set { 
-			Validate (value);
-			infodir = value;
-		}
-	}
+  string infodir;
+  public string InfoDir { 
+    get { return infodir; }
+    private set { 
+      Validate (value);
+      infodir = value;
+    }
+  }
 
-	public string BinDir {  get; private set; } 
+  public string BinDir {  get; private set; } 
 
-	string DllFile {
-	       	get {
-	       		return Path.Combine (HttpRuntime.AppDomainAppPath, Path.Combine (BinDir, Assembly) + ".dll");
-		}
-	}
+  string DllFile {
+           get {
+             return Path.Combine (HttpRuntime.AppDomainAppPath, Path.Combine (BinDir, Assembly) + ".dll");
+    }
+  }
 }
 

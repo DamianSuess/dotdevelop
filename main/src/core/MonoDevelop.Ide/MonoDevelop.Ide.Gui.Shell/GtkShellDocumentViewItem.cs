@@ -38,228 +38,228 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	class GtkShellDocumentViewItem : EventBox, IShellDocumentViewItem, ICommandDelegator
-	{
-		CancellationTokenSource cancellationTokenSource = new CancellationTokenSource ();
-		object delegatedCommandTarget;
-		Task loadTask;
-		bool subscribedWindowsEvents;
-		bool destroyed;
+  class GtkShellDocumentViewItem : EventBox, IShellDocumentViewItem, ICommandDelegator
+  {
+    CancellationTokenSource cancellationTokenSource = new CancellationTokenSource ();
+    object delegatedCommandTarget;
+    Task loadTask;
+    bool subscribedWindowsEvents;
+    bool destroyed;
 
-		public GtkShellDocumentViewItem ()
-		{
-			Accessible.SetShouldIgnore (true);
-			Events |= EventMask.FocusChangeMask;
-		}
+    public GtkShellDocumentViewItem ()
+    {
+      Accessible.SetShouldIgnore (true);
+      Events |= EventMask.FocusChangeMask;
+    }
 
-		public event EventHandler GotFocus;
-		public event EventHandler LostFocus;
+    public event EventHandler GotFocus;
+    public event EventHandler LostFocus;
 
-		public bool Loaded { get; private set; }
+    public bool Loaded { get; private set; }
 
-		public DocumentView Item { get; set; }
+    public DocumentView Item { get; set; }
 
-		public void SetTitle (string label, Xwt.Drawing.Image icon, string accessibilityDescription)
-		{
-			Title = label;
-			Icon = icon;
-			AccessibilityDescription = accessibilityDescription;
-			ParentContainer?.SetViewTitle (this, label, icon, accessibilityDescription);
-		}
+    public void SetTitle (string label, Xwt.Drawing.Image icon, string accessibilityDescription)
+    {
+      Title = label;
+      Icon = icon;
+      AccessibilityDescription = accessibilityDescription;
+      ParentContainer?.SetViewTitle (this, label, icon, accessibilityDescription);
+    }
 
-		public GtkShellDocumentViewContainer ParentContainer { get; set; }
+    public GtkShellDocumentViewContainer ParentContainer { get; set; }
 
-		public string Title { get; set; }
-		public Xwt.Drawing.Image Icon { get; set; }
-		public string AccessibilityDescription { get; set; }
+    public string Title { get; set; }
+    public Xwt.Drawing.Image Icon { get; set; }
+    public string AccessibilityDescription { get; set; }
 
-		protected override void OnRealized ()
-		{
-			base.OnRealized ();
+    protected override void OnRealized ()
+    {
+      base.OnRealized ();
 
-			var token = cancellationTokenSource.Token;
-			Application.Invoke ((s,a) => {
-				// Don't execute Load inside the OnRealized handler, since Load can trigger events or async continuations that
-				// can end having an effect on the current widget, and that may cause weird behaviors of GTK.
-				if (!destroyed && !token.IsCancellationRequested) {
-					Load (token).Ignore ();
-					SubscribeWindowEvents ();
-				}
-			});
-		}
+      var token = cancellationTokenSource.Token;
+      Application.Invoke ((s,a) => {
+        // Don't execute Load inside the OnRealized handler, since Load can trigger events or async continuations that
+        // can end having an effect on the current widget, and that may cause weird behaviors of GTK.
+        if (!destroyed && !token.IsCancellationRequested) {
+          Load (token).Ignore ();
+          SubscribeWindowEvents ();
+        }
+      });
+    }
 
-		protected override void OnDestroyed ()
-		{
-			destroyed = true;
-			if (cancellationTokenSource != null) {
-				cancellationTokenSource.Cancel ();
-				cancellationTokenSource.Dispose ();
-				cancellationTokenSource = null;
-			}
+    protected override void OnDestroyed ()
+    {
+      destroyed = true;
+      if (cancellationTokenSource != null) {
+        cancellationTokenSource.Cancel ();
+        cancellationTokenSource.Dispose ();
+        cancellationTokenSource = null;
+      }
 
-			focusLostTimeout?.Dispose ();
-			focusLostTimeout = null;
-			base.OnDestroyed ();
-		}
+      focusLostTimeout?.Dispose ();
+      focusLostTimeout = null;
+      base.OnDestroyed ();
+    }
 
-		public Task Load ()
-		{
-			return Load (cancellationTokenSource.Token);
-		}
+    public Task Load ()
+    {
+      return Load (cancellationTokenSource.Token);
+    }
 
-		public Task Load (CancellationToken cancellationToken)
-		{
-			if (loadTask == null) {
-				var cs = new TaskCompletionSource<bool> ();
-				loadTask = cs.Task;
-				OnLoad (cancellationToken).ContinueWith (t => {
-					if (t.IsFaulted)
-						LoggingService.LogError ("View failed to load", t.Exception);
-					cs.SetResult (true);
-				});
-			}
-			return loadTask;
-		}
+    public Task Load (CancellationToken cancellationToken)
+    {
+      if (loadTask == null) {
+        var cs = new TaskCompletionSource<bool> ();
+        loadTask = cs.Task;
+        OnLoad (cancellationToken).ContinueWith (t => {
+          if (t.IsFaulted)
+            LoggingService.LogError ("View failed to load", t.Exception);
+          cs.SetResult (true);
+        });
+      }
+      return loadTask;
+    }
 
-		protected virtual Task OnLoad (CancellationToken cancellationToken)
-		{
-			return Task.CompletedTask;
-		}
+    protected virtual Task OnLoad (CancellationToken cancellationToken)
+    {
+      return Task.CompletedTask;
+    }
 
-		public void SetDelegatedCommandTarget (object target)
-		{
-			delegatedCommandTarget = target;
-		}
+    public void SetDelegatedCommandTarget (object target)
+    {
+      delegatedCommandTarget = target;
+    }
 
-		public object GetDelegatedCommandTarget ()
-		{
-			return delegatedCommandTarget;
-		}
+    public object GetDelegatedCommandTarget ()
+    {
+      return delegatedCommandTarget;
+    }
 
-		void IShellDocumentViewItem.Dispose ()
-		{
-			DetachFromView ();
-			Destroy ();
-		}
+    void IShellDocumentViewItem.Dispose ()
+    {
+      DetachFromView ();
+      Destroy ();
+    }
 
-		public virtual void DetachFromView ()
-		{
-			UnsubscribeWindowEvents ();
+    public virtual void DetachFromView ()
+    {
+      UnsubscribeWindowEvents ();
 
-			Item?.DetachFromView ();
-			Item = null;
-		}
+      Item?.DetachFromView ();
+      Item = null;
+    }
 
-		bool hasFocus;
-		bool hasFocusInWindow;
-		IDisposable focusLostTimeout;
-		static readonly WeakReference<GtkShellDocumentViewItem> lastViewFocused = new WeakReference<GtkShellDocumentViewItem> (null);
+    bool hasFocus;
+    bool hasFocusInWindow;
+    IDisposable focusLostTimeout;
+    static readonly WeakReference<GtkShellDocumentViewItem> lastViewFocused = new WeakReference<GtkShellDocumentViewItem> (null);
 
-		protected override void OnFocusChildSet (Widget widget)
-		{
-			if (widget != null) {
+    protected override void OnFocusChildSet (Widget widget)
+    {
+      if (widget != null) {
 
-				hasFocusInWindow = true;
+        hasFocusInWindow = true;
 
-				// Cancel any pending focus lose notification
+        // Cancel any pending focus lose notification
 
-				if (focusLostTimeout != null) {
-					focusLostTimeout.Dispose ();
-					focusLostTimeout = null;
-				}
+        if (focusLostTimeout != null) {
+          focusLostTimeout.Dispose ();
+          focusLostTimeout = null;
+        }
 
-				// Check if any other view currently has the focus and notify that the focus has been lost.
-				// The focus lose would be detected anyway, but we explicitly notify it here because
-				// focus lose notification is a bit delayed, and here we have a chance to be more immediate
-				// in notifying it
+        // Check if any other view currently has the focus and notify that the focus has been lost.
+        // The focus lose would be detected anyway, but we explicitly notify it here because
+        // focus lose notification is a bit delayed, and here we have a chance to be more immediate
+        // in notifying it
 
-				GtkShellDocumentViewItem last;
-				if (lastViewFocused.TryGetTarget (out last) && last != this && !IsChildView (last) && last.Item != null)
-					last.NotifyLostFocus ();
-				
-				NotifyGotFocus ();
+        GtkShellDocumentViewItem last;
+        if (lastViewFocused.TryGetTarget (out last) && last != this && !IsChildView (last) && last.Item != null)
+          last.NotifyLostFocus ();
+        
+        NotifyGotFocus ();
 
-			} else {
+      } else {
 
-				hasFocusInWindow = false;
+        hasFocusInWindow = false;
 
-				// Don't notify the lose of focus immediately. When switching between child widgets we
-				// we receive a OnFocusChildSet with widget=null for the child that is losing the focus
-				// followed by another call with the new child
+        // Don't notify the lose of focus immediately. When switching between child widgets we
+        // we receive a OnFocusChildSet with widget=null for the child that is losing the focus
+        // followed by another call with the new child
 
-				if (focusLostTimeout == null) {
-					focusLostTimeout = Xwt.Application.TimeoutInvoke (100, () => {
-						if (!destroyed)
-							NotifyLostFocus ();
-						return false;
-					});
-				}
+        if (focusLostTimeout == null) {
+          focusLostTimeout = Xwt.Application.TimeoutInvoke (100, () => {
+            if (!destroyed)
+              NotifyLostFocus ();
+            return false;
+          });
+        }
 
-			}
-			base.OnFocusChildSet (widget);
-		}
+      }
+      base.OnFocusChildSet (widget);
+    }
 
-		bool IsChildView (Gtk.Widget view)
-		{
-			return view.Parent == this || (view.Parent != null && IsChildView (view.Parent));
-		}
+    bool IsChildView (Gtk.Widget view)
+    {
+      return view.Parent == this || (view.Parent != null && IsChildView (view.Parent));
+    }
 
-		void NotifyLostFocus ()
-		{
-			if (hasFocus) {
-				hasFocus = false;
-				LostFocus?.Invoke (this, EventArgs.Empty);
-			}
-		}
+    void NotifyLostFocus ()
+    {
+      if (hasFocus) {
+        hasFocus = false;
+        LostFocus?.Invoke (this, EventArgs.Empty);
+      }
+    }
 
-		void NotifyGotFocus ()
-		{
-			if (!hasFocus) {
-				hasFocus = true;
-				lastViewFocused.SetTarget (this);
-				GotFocus?.Invoke (this, EventArgs.Empty);
-			}
-		}
+    void NotifyGotFocus ()
+    {
+      if (!hasFocus) {
+        hasFocus = true;
+        lastViewFocused.SetTarget (this);
+        GotFocus?.Invoke (this, EventArgs.Empty);
+      }
+    }
 
-		Gtk.Window subscribedWindow;
+    Gtk.Window subscribedWindow;
 
-		void SubscribeWindowEvents ()
-		{
-			var topLevel = Toplevel as Gtk.Window;
-			if (topLevel == subscribedWindow)
-				return;
+    void SubscribeWindowEvents ()
+    {
+      var topLevel = Toplevel as Gtk.Window;
+      if (topLevel == subscribedWindow)
+        return;
 
-			UnsubscribeWindowEvents ();
+      UnsubscribeWindowEvents ();
 
-			subscribedWindow = topLevel;
-			if (subscribedWindow != null) {
-				subscribedWindow.FocusInEvent += SubscribedWindow_FocusInEvent;
-				subscribedWindow.FocusOutEvent += SubscribedWindow_FocusOutEvent;
-			}
-		}
+      subscribedWindow = topLevel;
+      if (subscribedWindow != null) {
+        subscribedWindow.FocusInEvent += SubscribedWindow_FocusInEvent;
+        subscribedWindow.FocusOutEvent += SubscribedWindow_FocusOutEvent;
+      }
+    }
 
-		void UnsubscribeWindowEvents ()
-		{
-			if (subscribedWindow != null) {
-				subscribedWindow.FocusInEvent -= SubscribedWindow_FocusInEvent;
-				subscribedWindow.FocusOutEvent -= SubscribedWindow_FocusOutEvent;
-				subscribedWindow = null;
-			}
-		}
+    void UnsubscribeWindowEvents ()
+    {
+      if (subscribedWindow != null) {
+        subscribedWindow.FocusInEvent -= SubscribedWindow_FocusInEvent;
+        subscribedWindow.FocusOutEvent -= SubscribedWindow_FocusOutEvent;
+        subscribedWindow = null;
+      }
+    }
 
-		private void SubscribedWindow_FocusInEvent (object o, FocusInEventArgs args)
-		{
-			if (hasFocusInWindow)
-				NotifyGotFocus ();
-		}
+    private void SubscribedWindow_FocusInEvent (object o, FocusInEventArgs args)
+    {
+      if (hasFocusInWindow)
+        NotifyGotFocus ();
+    }
 
-		private void SubscribedWindow_FocusOutEvent (object o, FocusOutEventArgs args)
-		{
-			NotifyLostFocus ();
-		}
+    private void SubscribedWindow_FocusOutEvent (object o, FocusOutEventArgs args)
+    {
+      NotifyLostFocus ();
+    }
 
-		public void GrabViewFocus ()
-		{
-		}
-	}
+    public void GrabViewFocus ()
+    {
+    }
+  }
 }

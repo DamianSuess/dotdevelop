@@ -29,23 +29,23 @@ using System.Collections.Generic;
 
 namespace Mono.TextEditor.PopupWindow
 {
-	interface IListDataProvider<T>
-	{
-		int Count {
-			get; 
-		}
-		
-		T this[int index] { 
-			get;
-		}
-		
-		Xwt.Drawing.Image GetIcon (int index);
-		string GetText (int index);
-	}
-	
-	interface IMarkupListDataProvider<T> : IListDataProvider<T>
-	{
-		bool HasMarkup (int index);
-		string GetMarkup (int index);
-	}
+  interface IListDataProvider<T>
+  {
+    int Count {
+      get; 
+    }
+    
+    T this[int index] { 
+      get;
+    }
+    
+    Xwt.Drawing.Image GetIcon (int index);
+    string GetText (int index);
+  }
+  
+  interface IMarkupListDataProvider<T> : IListDataProvider<T>
+  {
+    bool HasMarkup (int index);
+    string GetMarkup (int index);
+  }
 }

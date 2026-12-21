@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class NonReadonlyReferencedInGetHashCodeTetsts : InspectionActionTestBase
-	{
-		
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"using System;
+  [TestFixture]
+  public class NonReadonlyReferencedInGetHashCodeTetsts : InspectionActionTestBase
+  {
+    
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"using System;
 public class TestClass1
 {
 	public int a = 1;
@@ -54,15 +54,15 @@ public class TestClass2
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"using System;
 public class TestClass1
 {
 	public int a = 1;
@@ -79,15 +79,15 @@ public class TestClass2
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(2, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase3()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(2, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase3()
+    {
+      var input = @"using System;
 public class TestClass1
 {
 	public int a = 1;
@@ -104,15 +104,15 @@ public class TestClass2
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase4()
-		{
-			var input = @"public class Test1
+      TestRefactoringContext context;
+      var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase4()
+    {
+      var input = @"public class Test1
 {
 	public int a = 1;
 }
@@ -143,16 +143,16 @@ public class Test3
 	}
 }
 ";
-			TestRefactoringContext context;
-			var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(11, issues.Count);
-		}
-		
-		
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"using System;
+      TestRefactoringContext context;
+      var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(11, issues.Count);
+    }
+    
+    
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -176,10 +176,10 @@ namespace resharper_test
 	}
 }
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-	}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new NonReadonlyReferencedInGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
+  }
 }

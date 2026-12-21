@@ -39,151 +39,151 @@ using UI = Gtk.Builder.ObjectAttribute;
 
 namespace Mono.Addins.GuiGtk3
 {
-	internal class AddinInstallerDialog : Gtk.Dialog, IProgressStatus
-	{
-		//From UI File
-		[UI] Label addinList;
-		[UI] ProgressBar progressBar;
-		[UI] Button buttonCancel;
-		[UI] Button buttonOk;
+  internal class AddinInstallerDialog : Gtk.Dialog, IProgressStatus
+  {
+    //From UI File
+    [UI] Label addinList;
+    [UI] ProgressBar progressBar;
+    [UI] Button buttonCancel;
+    [UI] Button buttonOk;
 
-		PackageCollection entries = new PackageCollection ();
-		string[] addinIds;
-		bool addinsNotFound;
-		string errMessage;
-		SetupService setup;
-		
-		public AddinInstallerDialog (AddinRegistry reg, string message, string[] addinIds,
-		                             Builder builder, IntPtr handle): base (handle)
-		{
-			builder.Autoconnect (this);
-			
-			this.addinIds = addinIds;
-			setup = new SetupService (reg);
+    PackageCollection entries = new PackageCollection ();
+    string[] addinIds;
+    bool addinsNotFound;
+    string errMessage;
+    SetupService setup;
+    
+    public AddinInstallerDialog (AddinRegistry reg, string message, string[] addinIds,
+                                 Builder builder, IntPtr handle): base (handle)
+    {
+      builder.Autoconnect (this);
+      
+      this.addinIds = addinIds;
+      setup = new SetupService (reg);
 
-			if (!CheckAddins (true))
-				UpdateRepos ();
-		}
-		
-		bool CheckAddins (bool updating)
-		{
-			string txt = "";
-			entries.Clear ();
-			bool addinsNotFound = false;
-			foreach (string id in addinIds) {
-				string name = Addin.GetIdName (id);
-				string version = Addin.GetIdVersion (id);
-				AddinRepositoryEntry[] ares = setup.Repositories.GetAvailableAddin (name, version);
-				if (ares.Length == 0) {
-					addinsNotFound = true;
-					if (updating)
-						txt += "<span foreground='grey'><b>" + name + " " + version + "</b> (searching extension packages)</span>\n";
-					else
-						txt += "<span foreground='red'><b>" + name + " " + version + "</b> (not found)</span>\n";
-				} else {
-					entries.Add (Package.FromRepository (ares[0]));
-					txt += "<b>" + ares[0].Addin.Name + " " + ares[0].Addin.Version + "</b>\n";
-				}
-			}
-			PackageCollection toUninstall;
-			DependencyCollection unresolved;
-			if (!setup.ResolveDependencies (this, entries, out toUninstall, out unresolved)) {
-				foreach (Dependency dep in unresolved) {
-					txt += "<span foreground='red'><b>" + dep.Name + "</b> (not found)</span>\n";
-				}
-				addinsNotFound = true;
-			}
-			addinList.Markup = txt;
-			return !addinsNotFound;
-		}
-		
-		void UpdateRepos ()
-		{
-			progressBar.Show ();
-			setup.Repositories.UpdateAllRepositories (this);
-			progressBar.Hide ();
-			addinsNotFound = CheckAddins (false);
-			if (errMessage != null) {
-				Services.ShowError (null, errMessage, this, true);
-				errMessage = null;
-			}
-		}
-		
-		public int LogLevel {
-			get {
-				return 1;
-			}
-		}
+      if (!CheckAddins (true))
+        UpdateRepos ();
+    }
+    
+    bool CheckAddins (bool updating)
+    {
+      string txt = "";
+      entries.Clear ();
+      bool addinsNotFound = false;
+      foreach (string id in addinIds) {
+        string name = Addin.GetIdName (id);
+        string version = Addin.GetIdVersion (id);
+        AddinRepositoryEntry[] ares = setup.Repositories.GetAvailableAddin (name, version);
+        if (ares.Length == 0) {
+          addinsNotFound = true;
+          if (updating)
+            txt += "<span foreground='grey'><b>" + name + " " + version + "</b> (searching extension packages)</span>\n";
+          else
+            txt += "<span foreground='red'><b>" + name + " " + version + "</b> (not found)</span>\n";
+        } else {
+          entries.Add (Package.FromRepository (ares[0]));
+          txt += "<b>" + ares[0].Addin.Name + " " + ares[0].Addin.Version + "</b>\n";
+        }
+      }
+      PackageCollection toUninstall;
+      DependencyCollection unresolved;
+      if (!setup.ResolveDependencies (this, entries, out toUninstall, out unresolved)) {
+        foreach (Dependency dep in unresolved) {
+          txt += "<span foreground='red'><b>" + dep.Name + "</b> (not found)</span>\n";
+        }
+        addinsNotFound = true;
+      }
+      addinList.Markup = txt;
+      return !addinsNotFound;
+    }
+    
+    void UpdateRepos ()
+    {
+      progressBar.Show ();
+      setup.Repositories.UpdateAllRepositories (this);
+      progressBar.Hide ();
+      addinsNotFound = CheckAddins (false);
+      if (errMessage != null) {
+        Services.ShowError (null, errMessage, this, true);
+        errMessage = null;
+      }
+    }
+    
+    public int LogLevel {
+      get {
+        return 1;
+      }
+    }
 
-		public bool IsCanceled {
-			get {
-				return false;
-			}
-		}
+    public bool IsCanceled {
+      get {
+        return false;
+      }
+    }
 
-		public bool AddinsNotFound {
-			get {
-				return addinsNotFound;
-			}
-		}
+    public bool AddinsNotFound {
+      get {
+        return addinsNotFound;
+      }
+    }
 
-		public string ErrMessage {
-			get {
-				return errMessage;
-			}
-		}
+    public string ErrMessage {
+      get {
+        return errMessage;
+      }
+    }
 
-		public void SetMessage (string msg)
-		{
-			progressBar.Text = msg;
-			while (Gtk.Application.EventsPending ())
-				Gtk.Application.RunIteration ();
-		}
-			       
-		public void SetProgress (double progress)
-		{
-			progressBar.Fraction = progress;
-			while (Gtk.Application.EventsPending ())
-				Gtk.Application.RunIteration ();
-		}
+    public void SetMessage (string msg)
+    {
+      progressBar.Text = msg;
+      while (Gtk.Application.EventsPending ())
+        Gtk.Application.RunIteration ();
+    }
+             
+    public void SetProgress (double progress)
+    {
+      progressBar.Fraction = progress;
+      while (Gtk.Application.EventsPending ())
+        Gtk.Application.RunIteration ();
+    }
 
-		public void Log (string msg)
-		{
-		}
+    public void Log (string msg)
+    {
+    }
 
-		public void ReportWarning (string message)
-		{
-		}
+    public void ReportWarning (string message)
+    {
+    }
 
-		public void ReportError (string message, System.Exception exception)
-		{
-			errMessage = message;
-		}
+    public void ReportError (string message, System.Exception exception)
+    {
+      errMessage = message;
+    }
 
-		public void Cancel ()
-		{
-		}
+    public void Cancel ()
+    {
+    }
 
-		protected virtual void OnButtonOkClicked (object sender, System.EventArgs e)
-		{
-			if (addinsNotFound) {
-				errMessage = Catalog.GetString ("Some of the required extension packages were not found");
-				Respond (Gtk.ResponseType.Ok);
-			}
-			else {
-				errMessage = null;
-				progressBar.Show ();
-				progressBar.Fraction = 0;
-				progressBar.Text = "";
-				bool res = setup.Install (this, entries);
-				if (!res) {
-					buttonCancel.Sensitive = buttonOk.Sensitive = false;
-					if (errMessage == null)
-						errMessage = Catalog.GetString ("Installation failed");
-					Services.ShowError (null, errMessage, this, true);
-				}
-			}
-			Respond (Gtk.ResponseType.Ok);
-		}
-	}
+    protected virtual void OnButtonOkClicked (object sender, System.EventArgs e)
+    {
+      if (addinsNotFound) {
+        errMessage = Catalog.GetString ("Some of the required extension packages were not found");
+        Respond (Gtk.ResponseType.Ok);
+      }
+      else {
+        errMessage = null;
+        progressBar.Show ();
+        progressBar.Fraction = 0;
+        progressBar.Text = "";
+        bool res = setup.Install (this, entries);
+        if (!res) {
+          buttonCancel.Sensitive = buttonOk.Sensitive = false;
+          if (errMessage == null)
+            errMessage = Catalog.GetString ("Installation failed");
+          Services.ShowError (null, errMessage, this, true);
+        }
+      }
+      Respond (Gtk.ResponseType.Ok);
+    }
+  }
 }

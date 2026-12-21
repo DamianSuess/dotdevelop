@@ -52,44 +52,44 @@ using MonoDevelop.Ide.Composition;
 namespace MonoDevelop.VBNet
 {
 #pragma warning disable CS0618 // Type or member is obsolete
-	class VBNetTextEditorExtension : TextEditorExtension
-	{
-		ISyntaxHighlighting fallbackHighlighting;
+  class VBNetTextEditorExtension : TextEditorExtension
+  {
+    ISyntaxHighlighting fallbackHighlighting;
 
-		protected override void Initialize ()
-		{
-			fallbackHighlighting = Editor.SyntaxHighlighting;
-			UpdateHighlighting ();
-			DocumentContext.AnalysisDocumentChanged += HandleAnalysisDocumentChanged;
-		}
+    protected override void Initialize ()
+    {
+      fallbackHighlighting = Editor.SyntaxHighlighting;
+      UpdateHighlighting ();
+      DocumentContext.AnalysisDocumentChanged += HandleAnalysisDocumentChanged;
+    }
 
-		void HandleAnalysisDocumentChanged (object sender, EventArgs args)
-		{
-			Runtime.RunInMainThread (delegate {
-				UpdateHighlighting ();
-			});
-		}
+    void HandleAnalysisDocumentChanged (object sender, EventArgs args)
+    {
+      Runtime.RunInMainThread (delegate {
+        UpdateHighlighting ();
+      });
+    }
 
-		void UpdateHighlighting ()
-		{
-			if (DocumentContext?.AnalysisDocument == null) {
-				if (Editor.SyntaxHighlighting != fallbackHighlighting)
-					Editor.SyntaxHighlighting = fallbackHighlighting;
-				return;
-			}
-			var old = Editor.SyntaxHighlighting as TagBasedSyntaxHighlighting;
-			if (old == null) {
-				Editor.SyntaxHighlighting = CompositionManager.Instance.GetExportedValue<ITagBasedSyntaxHighlightingFactory> ().CreateSyntaxHighlighting (Editor.TextView, "source.vb");
-			}
-		}
+    void UpdateHighlighting ()
+    {
+      if (DocumentContext?.AnalysisDocument == null) {
+        if (Editor.SyntaxHighlighting != fallbackHighlighting)
+          Editor.SyntaxHighlighting = fallbackHighlighting;
+        return;
+      }
+      var old = Editor.SyntaxHighlighting as TagBasedSyntaxHighlighting;
+      if (old == null) {
+        Editor.SyntaxHighlighting = CompositionManager.Instance.GetExportedValue<ITagBasedSyntaxHighlightingFactory> ().CreateSyntaxHighlighting (Editor.TextView, "source.vb");
+      }
+    }
 
-		public override void Dispose ()
-		{
-			DocumentContext.AnalysisDocumentChanged -= HandleAnalysisDocumentChanged;
-			Editor.SyntaxHighlighting = fallbackHighlighting;
-			base.Dispose ();
-		}
-	}
+    public override void Dispose ()
+    {
+      DocumentContext.AnalysisDocumentChanged -= HandleAnalysisDocumentChanged;
+      Editor.SyntaxHighlighting = fallbackHighlighting;
+      base.Dispose ();
+    }
+  }
 #pragma warning restore CS0618 // Type or member is obsolete
 
 }

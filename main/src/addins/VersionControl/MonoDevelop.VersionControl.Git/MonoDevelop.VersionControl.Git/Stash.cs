@@ -28,18 +28,18 @@ using LibGit2Sharp;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	public static class StashCollectionExtensions
-	{
-		internal static void Remove (this StashCollection sc, Stash stash)
-		{
-			int i = 0;
-			foreach (var s in sc) {
-				if (s.FriendlyName == stash.FriendlyName) {
-					sc.Remove (i);
-					break;
-				}
-				++i;
-			}
-		}
-	}
+  public static class StashCollectionExtensions
+  {
+    internal static void Remove (this StashCollection sc, Stash stash)
+    {
+      int i = 0;
+      foreach (var s in sc) {
+        if (s.FriendlyName == stash.FriendlyName) {
+          sc.Remove (i);
+          break;
+        }
+        ++i;
+      }
+    }
+  }
 }

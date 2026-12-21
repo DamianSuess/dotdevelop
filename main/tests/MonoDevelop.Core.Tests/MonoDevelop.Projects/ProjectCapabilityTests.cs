@@ -35,210 +35,210 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class ProjectCapabilityTests : TestBase
-	{
-		CustomCapabilityNode capaNode;
-		string testAddinAssemblyPath;
+  [TestFixture]
+  public class ProjectCapabilityTests : TestBase
+  {
+    CustomCapabilityNode capaNode;
+    string testAddinAssemblyPath;
 
-		[TestFixtureSetUp]
-		public void SetUp ()
-		{
-			capaNode = new CustomCapabilityNode ();
-			WorkspaceObject.RegisterCustomExtension (capaNode);
+    [TestFixtureSetUp]
+    public void SetUp ()
+    {
+      capaNode = new CustomCapabilityNode ();
+      WorkspaceObject.RegisterCustomExtension (capaNode);
 
-			// Register test addin.
-			if (!Directory.Exists (AddinManager.Registry.DefaultAddinsFolder))
-				Directory.CreateDirectory (AddinManager.Registry.DefaultAddinsFolder);
+      // Register test addin.
+      if (!Directory.Exists (AddinManager.Registry.DefaultAddinsFolder))
+        Directory.CreateDirectory (AddinManager.Registry.DefaultAddinsFolder);
 
-			var thisDir = Path.GetDirectoryName (GetType ().Assembly.Location);
-			string testAddinBuildPath = Path.Combine (thisDir, "MonoDevelop.Core.Tests.Addin.dll");
-			testAddinAssemblyPath = Path.Combine (AddinManager.Registry.DefaultAddinsFolder, "MonoDevelop.Core.Tests.Addin.dll");
-			File.Copy (testAddinBuildPath, testAddinAssemblyPath);
-			AddinManager.Registry.Update (null);
-		}
-	
-		[TestFixtureTearDown]
-		public void Teardown ()
-		{
-			WorkspaceObject.UnregisterCustomExtension (capaNode);
+      var thisDir = Path.GetDirectoryName (GetType ().Assembly.Location);
+      string testAddinBuildPath = Path.Combine (thisDir, "MonoDevelop.Core.Tests.Addin.dll");
+      testAddinAssemblyPath = Path.Combine (AddinManager.Registry.DefaultAddinsFolder, "MonoDevelop.Core.Tests.Addin.dll");
+      File.Copy (testAddinBuildPath, testAddinAssemblyPath);
+      AddinManager.Registry.Update (null);
+    }
+  
+    [TestFixtureTearDown]
+    public void Teardown ()
+    {
+      WorkspaceObject.UnregisterCustomExtension (capaNode);
 
-			// Unregister test addin.
-			File.Delete (testAddinAssemblyPath);
-			AddinManager.Registry.Update (null);
-		}
+      // Unregister test addin.
+      File.Delete (testAddinAssemblyPath);
+      AddinManager.Registry.Update (null);
+    }
 
-		List<string> defaultCapabilities;
-		async Task<IEnumerable<string>> GetDefaultCapabilities ()
-		{
-			if (defaultCapabilities == null) {
-				string f = Util.GetSampleProject ("console-project", "ConsoleProject", "ConsoleProject.csproj");
-				var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), f);
-				defaultCapabilities = item.GetProjectCapabilities ().ToList ();
-			}
-			return defaultCapabilities;
-		}
+    List<string> defaultCapabilities;
+    async Task<IEnumerable<string>> GetDefaultCapabilities ()
+    {
+      if (defaultCapabilities == null) {
+        string f = Util.GetSampleProject ("console-project", "ConsoleProject", "ConsoleProject.csproj");
+        var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), f);
+        defaultCapabilities = item.GetProjectCapabilities ().ToList ();
+      }
+      return defaultCapabilities;
+    }
 
-		[Test ()]
-		public async Task LoadCapability ()
-		{
-			string solFile = Util.GetSampleProject ("project-capability-tests", "ConsoleProject.csproj");
-			var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), solFile);
+    [Test ()]
+    public async Task LoadCapability ()
+    {
+      string solFile = Util.GetSampleProject ("project-capability-tests", "ConsoleProject.csproj");
+      var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), solFile);
 
-			var defaultCaps = await GetDefaultCapabilities ();
+      var defaultCaps = await GetDefaultCapabilities ();
 
-			Assert.AreEqual (new [] { "Zero" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
+      Assert.AreEqual (new [] { "Zero" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
 
-			item.Dispose ();
-		}
+      item.Dispose ();
+    }
 
-		[Test ()]
-		public async Task ActivateDeactivateCapability ()
-		{
-			string solFile = Util.GetSampleProject ("project-capability-tests", "ConsoleProject.csproj");
-			var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), solFile);
+    [Test ()]
+    public async Task ActivateDeactivateCapability ()
+    {
+      string solFile = Util.GetSampleProject ("project-capability-tests", "ConsoleProject.csproj");
+      var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), solFile);
 
-			var defaultCaps = await GetDefaultCapabilities ();
+      var defaultCaps = await GetDefaultCapabilities ();
 
-			Assert.AreEqual (new [] { "Zero" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
-			var ext = item.GetFlavor<CustomCapabilityExtension> ();
-			Assert.IsNull (ext);
+      Assert.AreEqual (new [] { "Zero" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
+      var ext = item.GetFlavor<CustomCapabilityExtension> ();
+      Assert.IsNull (ext);
 
-			// Now activate "One" capability
+      // Now activate "One" capability
 
-			bool capabilitiesChanged = false;
-			item.ProjectCapabilitiesChanged += (sender, e) => capabilitiesChanged = true;
-		
-			var import = item.MSBuildProject.AddNewImport ("extra1.targets");
-			await item.ReevaluateProject (Util.GetMonitor ());
+      bool capabilitiesChanged = false;
+      item.ProjectCapabilitiesChanged += (sender, e) => capabilitiesChanged = true;
+    
+      var import = item.MSBuildProject.AddNewImport ("extra1.targets");
+      await item.ReevaluateProject (Util.GetMonitor ());
 
-			Assert.IsTrue (capabilitiesChanged);
-			Assert.AreEqual (new [] { "Zero", "One" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
+      Assert.IsTrue (capabilitiesChanged);
+      Assert.AreEqual (new [] { "Zero", "One" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
 
-			ext = item.GetFlavor<CustomCapabilityExtension> ();
-			Assert.IsNotNull (ext);
+      ext = item.GetFlavor<CustomCapabilityExtension> ();
+      Assert.IsNotNull (ext);
 
-			capabilitiesChanged = false;
-			item.MSBuildProject.RemoveImport (import);
-			await item.ReevaluateProject (Util.GetMonitor ());
+      capabilitiesChanged = false;
+      item.MSBuildProject.RemoveImport (import);
+      await item.ReevaluateProject (Util.GetMonitor ());
 
-			Assert.IsTrue (capabilitiesChanged);
-			Assert.AreEqual (new [] { "Zero" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
-			ext = item.GetFlavor<CustomCapabilityExtension> ();
-			Assert.IsNull (ext);
+      Assert.IsTrue (capabilitiesChanged);
+      Assert.AreEqual (new [] { "Zero" }, item.GetProjectCapabilities ().Except (defaultCaps).ToArray ());
+      ext = item.GetFlavor<CustomCapabilityExtension> ();
+      Assert.IsNull (ext);
 
-			item.Dispose ();
-		}
+      item.Dispose ();
+    }
 
-		[Test]
-		public async Task AppliesTo_ActivateDeactivateCapability ()
-		{
-			string solFile = Util.GetSampleProject ("project-capability-tests", "ConsoleProject.csproj");
-			var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), solFile);
+    [Test]
+    public async Task AppliesTo_ActivateDeactivateCapability ()
+    {
+      string solFile = Util.GetSampleProject ("project-capability-tests", "ConsoleProject.csproj");
+      var item = (Project)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), solFile);
 
-			string projectExtension = "TestCapabilityProjectExtension";
-			Func<ProjectExtension, bool> isMatch = f => f.GetType ().Name == projectExtension;
-			var ext = item.GetFlavors ().FirstOrDefault (isMatch);
-			Assert.IsNull (ext);
+      string projectExtension = "TestCapabilityProjectExtension";
+      Func<ProjectExtension, bool> isMatch = f => f.GetType ().Name == projectExtension;
+      var ext = item.GetFlavors ().FirstOrDefault (isMatch);
+      Assert.IsNull (ext);
 
-			// Now activate "TestCapability"
-			var import = item.MSBuildProject.AddNewImport ("testcapability.targets");
-			await item.ReevaluateProject (Util.GetMonitor ());
+      // Now activate "TestCapability"
+      var import = item.MSBuildProject.AddNewImport ("testcapability.targets");
+      await item.ReevaluateProject (Util.GetMonitor ());
 
-			ext = item.GetFlavors ().FirstOrDefault (isMatch);
-			Assert.IsNotNull (ext);
+      ext = item.GetFlavors ().FirstOrDefault (isMatch);
+      Assert.IsNotNull (ext);
 
-			item.MSBuildProject.RemoveImport (import);
-			await item.ReevaluateProject (Util.GetMonitor ());
+      item.MSBuildProject.RemoveImport (import);
+      await item.ReevaluateProject (Util.GetMonitor ());
 
-			ext = item.GetFlavors ().FirstOrDefault (isMatch);
-			Assert.IsNull (ext);
+      ext = item.GetFlavors ().FirstOrDefault (isMatch);
+      Assert.IsNull (ext);
 
-			item.Dispose ();
-		}
+      item.Dispose ();
+    }
 
-		[Test]
-		public async Task SolutionStartupItemChangedAfterReevaluation ()
-		{
-			var node = new TestCapabilityNode ();
-			WorkspaceObject.RegisterCustomExtension (node);
+    [Test]
+    public async Task SolutionStartupItemChangedAfterReevaluation ()
+    {
+      var node = new TestCapabilityNode ();
+      WorkspaceObject.RegisterCustomExtension (node);
 
-			try {
-				string solFile = Util.GetSampleProject ("project-capability-tests", "Library", "Library.sln");
-				var solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
-				var item = solution.GetAllProjects ().Single ();
+      try {
+        string solFile = Util.GetSampleProject ("project-capability-tests", "Library", "Library.sln");
+        var solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile);
+        var item = solution.GetAllProjects ().Single ();
 
-				string projectExtension = "TestCapabilityExtension";
-				Func<ProjectExtension, bool> isMatch = f => f.GetType ().Name == projectExtension;
-				var ext = item.GetFlavors ().FirstOrDefault (isMatch);
-				Assert.IsNull (ext);
+        string projectExtension = "TestCapabilityExtension";
+        Func<ProjectExtension, bool> isMatch = f => f.GetType ().Name == projectExtension;
+        var ext = item.GetFlavors ().FirstOrDefault (isMatch);
+        Assert.IsNull (ext);
 
-				// Library project is the only project in the solution so the startup item
-				// should be null.
-				Assert.IsNull (solution.StartupItem);
+        // Library project is the only project in the solution so the startup item
+        // should be null.
+        Assert.IsNull (solution.StartupItem);
 
-				// Now activate "TestCapability" capability which enables the project to
-				// support execution.
-				var import = item.MSBuildProject.AddNewImport ("testcapability.targets");
-				await item.ReevaluateProject (Util.GetMonitor ());
+        // Now activate "TestCapability" capability which enables the project to
+        // support execution.
+        var import = item.MSBuildProject.AddNewImport ("testcapability.targets");
+        await item.ReevaluateProject (Util.GetMonitor ());
 
-				ext = item.GetFlavors ().FirstOrDefault (isMatch);
-				Assert.IsNotNull (ext);
+        ext = item.GetFlavors ().FirstOrDefault (isMatch);
+        Assert.IsNotNull (ext);
 
-				// Startup item is not set for the solution.
-				Assert.AreEqual (item, solution.StartupItem);
+        // Startup item is not set for the solution.
+        Assert.AreEqual (item, solution.StartupItem);
 
-				item.MSBuildProject.RemoveImport (import);
-				await item.ReevaluateProject (Util.GetMonitor ());
+        item.MSBuildProject.RemoveImport (import);
+        await item.ReevaluateProject (Util.GetMonitor ());
 
-				ext = item.GetFlavors ().FirstOrDefault (isMatch);
-				Assert.IsNull (ext);
+        ext = item.GetFlavors ().FirstOrDefault (isMatch);
+        Assert.IsNull (ext);
 
-				// Startup item is now set to null since no project can be executed.
-				Assert.IsNull (solution.StartupItem);
+        // Startup item is now set to null since no project can be executed.
+        Assert.IsNull (solution.StartupItem);
 
-				item.Dispose ();
-			} finally {
-				WorkspaceObject.UnregisterCustomExtension (node);
-			}
-		}
-	}
+        item.Dispose ();
+      } finally {
+        WorkspaceObject.UnregisterCustomExtension (node);
+      }
+    }
+  }
 
-	class CustomCapabilityNode : SolutionItemExtensionNode
-	{
-		public CustomCapabilityNode ()
-		{
-			ProjectCapability = "One | Two";
-		}
+  class CustomCapabilityNode : SolutionItemExtensionNode
+  {
+    public CustomCapabilityNode ()
+    {
+      ProjectCapability = "One | Two";
+    }
 
-		public override object CreateInstance ()
-		{
-			return new CustomCapabilityExtension ();
-		}
-	}
+    public override object CreateInstance ()
+    {
+      return new CustomCapabilityExtension ();
+    }
+  }
 
-	class CustomCapabilityExtension : ProjectExtension
-	{
-	}
+  class CustomCapabilityExtension : ProjectExtension
+  {
+  }
 
-	class TestCapabilityNode : SolutionItemExtensionNode
-	{
-		public TestCapabilityNode ()
-		{
-			ProjectCapability = "TestCapability";
-		}
+  class TestCapabilityNode : SolutionItemExtensionNode
+  {
+    public TestCapabilityNode ()
+    {
+      ProjectCapability = "TestCapability";
+    }
 
-		public override object CreateInstance ()
-		{
-			return new TestCapabilityExtension ();
-		}
-	}
+    public override object CreateInstance ()
+    {
+      return new TestCapabilityExtension ();
+    }
+  }
 
-	class TestCapabilityExtension : ProjectExtension
-	{
-		protected internal override ProjectFeatures OnGetSupportedFeatures ()
-		{
-			return ProjectFeatures.Execute;
-		}
-	}
+  class TestCapabilityExtension : ProjectExtension
+  {
+    protected internal override ProjectFeatures OnGetSupportedFeatures ()
+    {
+      return ProjectFeatures.Execute;
+    }
+  }
 }

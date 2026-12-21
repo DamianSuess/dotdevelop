@@ -34,32 +34,32 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.CSharpBinding
 {
-	[TestFixture]
-	public class MonodevelopWorkspaceTests : TestBase
-	{
-		[Test]
-		public async Task TestLoadingSolution()
-		{
-			string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
-			using (var sol = (Projects.Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile)) {
-				await TypeSystemServiceTestExtensions.LoadSolution (sol);
-				var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (sol.GetAllProjects ().First ());
-				var programType = compilation.GetTypeByMetadataName ("ConsoleProject.Program");
-				Assert.IsNotNull (programType);
+  [TestFixture]
+  public class MonodevelopWorkspaceTests : TestBase
+  {
+    [Test]
+    public async Task TestLoadingSolution()
+    {
+      string solFile = Util.GetSampleProject ("console-project", "ConsoleProject.sln");
+      using (var sol = (Projects.Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile)) {
+        await TypeSystemServiceTestExtensions.LoadSolution (sol);
+        var compilation = await IdeApp.TypeSystemService.GetCompilationAsync (sol.GetAllProjects ().First ());
+        var programType = compilation.GetTypeByMetadataName ("ConsoleProject.Program");
+        Assert.IsNotNull (programType);
 
-				TypeSystemServiceTestExtensions.UnloadSolution (sol);
-			}
-		}
+        TypeSystemServiceTestExtensions.UnloadSolution (sol);
+      }
+    }
 
-		[Test]
-		public async Task TestLoadingSolutionWithUnsupportedType()
-		{
-			string solFile = Util.GetSampleProject ("unsupported-project-roundtrip", "TestApp.WinPhone.sln");
-			using (var sol = (Projects.Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile)) {
-				await TypeSystemServiceTestExtensions.LoadSolution (sol);
-				TypeSystemServiceTestExtensions.UnloadSolution (sol);
-			}
-		}
-	}
+    [Test]
+    public async Task TestLoadingSolutionWithUnsupportedType()
+    {
+      string solFile = Util.GetSampleProject ("unsupported-project-roundtrip", "TestApp.WinPhone.sln");
+      using (var sol = (Projects.Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile)) {
+        await TypeSystemServiceTestExtensions.LoadSolution (sol);
+        TypeSystemServiceTestExtensions.UnloadSolution (sol);
+      }
+    }
+  }
 }
 

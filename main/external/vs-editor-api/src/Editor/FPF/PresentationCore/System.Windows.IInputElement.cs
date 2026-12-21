@@ -1,6 +1,6 @@
 namespace System.Windows
 {
-	public  interface IInputElement 
-	{
-	}
+  public  interface IInputElement 
+  {
+  }
 }

@@ -37,96 +37,96 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace MonoDevelop.CSharp.Navigation
 {
-	class FindImplementingMembersHandler : CommandHandler
-	{
-		protected async override Task UpdateAsync (CommandInfo info, CancellationToken cancelToken)
-		{
-			var sym = await GetNamedTypeAtCaret (IdeApp.Workbench.ActiveDocument);
-			info.Enabled = TryGetInterfaceType (sym, out var interfaceType, out var implementingType);
-			info.Bypass = !info.Enabled;
-		}
+  class FindImplementingMembersHandler : CommandHandler
+  {
+    protected async override Task UpdateAsync (CommandInfo info, CancellationToken cancelToken)
+    {
+      var sym = await GetNamedTypeAtCaret (IdeApp.Workbench.ActiveDocument);
+      info.Enabled = TryGetInterfaceType (sym, out var interfaceType, out var implementingType);
+      info.Bypass = !info.Enabled;
+    }
 
-		protected async override void Run ()
-		{
-			var metadata = Counters.CreateNavigateToMetadata ("ImplementingMembers");
-			using (var timer = Counters.NavigateTo.BeginTiming (metadata)) {
-				var doc = IdeApp.Workbench.ActiveDocument;
-				var sym = await GetNamedTypeAtCaret (doc);
-				if (sym == null) {
-					metadata.SetUserFault ();
-					return;
-				}
+    protected async override void Run ()
+    {
+      var metadata = Counters.CreateNavigateToMetadata ("ImplementingMembers");
+      using (var timer = Counters.NavigateTo.BeginTiming (metadata)) {
+        var doc = IdeApp.Workbench.ActiveDocument;
+        var sym = await GetNamedTypeAtCaret (doc);
+        if (sym == null) {
+          metadata.SetUserFault ();
+          return;
+        }
 
-				using (var source = new CancellationTokenSource ()) {
-					try {
-						await FindImplementingSymbols (await doc.GetCompilationAsync (), sym, source);
-						metadata.SetResult (true);
-					} finally {
-						metadata.UpdateUserCancellation (source.Token);
-					}
-				}
-			}
-		}
+        using (var source = new CancellationTokenSource ()) {
+          try {
+            await FindImplementingSymbols (await doc.GetCompilationAsync (), sym, source);
+            metadata.SetResult (true);
+          } finally {
+            metadata.UpdateUserCancellation (source.Token);
+          }
+        }
+      }
+    }
 
-		static async Task<RefactoringSymbolInfo> GetNamedTypeAtCaret (Ide.Gui.Document doc)
-		{
-			if (doc == null || doc.Editor == null)
-				return null;
-			var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor);
+    static async Task<RefactoringSymbolInfo> GetNamedTypeAtCaret (Ide.Gui.Document doc)
+    {
+      if (doc == null || doc.Editor == null)
+        return null;
+      var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor);
 
-			if (info.Node?.Parent.IsKind (SyntaxKind.SimpleBaseType) != true)
-				return null;
+      if (info.Node?.Parent.IsKind (SyntaxKind.SimpleBaseType) != true)
+        return null;
 
-			return info;
-		}
+      return info;
+    }
 
-		Task FindImplementingSymbols (Compilation compilation, RefactoringSymbolInfo info, CancellationTokenSource cancellationTokenSource)
-		{
-			if (!TryGetInterfaceType (info, out var interfaceType, out var implementingType))
-				return Task.CompletedTask;
+    Task FindImplementingSymbols (Compilation compilation, RefactoringSymbolInfo info, CancellationTokenSource cancellationTokenSource)
+    {
+      if (!TryGetInterfaceType (info, out var interfaceType, out var implementingType))
+        return Task.CompletedTask;
 
-			return Task.Run (delegate {
-				var searchMonitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true);
-				using (var monitor = searchMonitor.WithCancellationSource (cancellationTokenSource)) {
-					foreach (var interfaceMember in interfaceType.GetMembers ()) {
-						if (monitor.CancellationToken.IsCancellationRequested)
-							return;
-						var impl = implementingType.FindImplementationForInterfaceMember (interfaceMember);
-						if (impl == null)
-							continue;
-						var loc = impl.Locations.First ();
-						searchMonitor.ReportResult (new MemberReference (impl, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
-					}
-					foreach (var iFace in interfaceType.AllInterfaces) {
+      return Task.Run (delegate {
+        var searchMonitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true);
+        using (var monitor = searchMonitor.WithCancellationSource (cancellationTokenSource)) {
+          foreach (var interfaceMember in interfaceType.GetMembers ()) {
+            if (monitor.CancellationToken.IsCancellationRequested)
+              return;
+            var impl = implementingType.FindImplementationForInterfaceMember (interfaceMember);
+            if (impl == null)
+              continue;
+            var loc = impl.Locations.First ();
+            searchMonitor.ReportResult (new MemberReference (impl, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
+          }
+          foreach (var iFace in interfaceType.AllInterfaces) {
 
-						foreach (var interfaceMember in iFace.GetMembers ()) {
-							if (monitor.CancellationToken.IsCancellationRequested)
-								return;
+            foreach (var interfaceMember in iFace.GetMembers ()) {
+              if (monitor.CancellationToken.IsCancellationRequested)
+                return;
 
-							var impl = implementingType.FindImplementationForInterfaceMember (interfaceMember);
-							if (impl == null)
-								continue;
-							var loc = impl.Locations.First ();
-							searchMonitor.ReportResult (new MemberReference (impl, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
-						}
-					}
+              var impl = implementingType.FindImplementationForInterfaceMember (interfaceMember);
+              if (impl == null)
+                continue;
+              var loc = impl.Locations.First ();
+              searchMonitor.ReportResult (new MemberReference (impl, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
+            }
+          }
 
-				}
-			});
-		}
+        }
+      });
+    }
 
-		static bool TryGetInterfaceType (RefactoringSymbolInfo sym, out ITypeSymbol interfaceType, out INamedTypeSymbol implementingType)
-		{
-			interfaceType = null;
-			implementingType = null;
-			if (sym == null)
-				return false;
-			interfaceType = sym.Symbol as ITypeSymbol;
-			var parentTypeNode = sym.Node?.Parent?.Parent?.Parent;
-			if (parentTypeNode == null || interfaceType.TypeKind != TypeKind.Interface)
-				return false;
-			implementingType = sym.Model.GetDeclaredSymbol (parentTypeNode) as INamedTypeSymbol;
-			return implementingType != null;
-		}
-	}
+    static bool TryGetInterfaceType (RefactoringSymbolInfo sym, out ITypeSymbol interfaceType, out INamedTypeSymbol implementingType)
+    {
+      interfaceType = null;
+      implementingType = null;
+      if (sym == null)
+        return false;
+      interfaceType = sym.Symbol as ITypeSymbol;
+      var parentTypeNode = sym.Node?.Parent?.Parent?.Parent;
+      if (parentTypeNode == null || interfaceType.TypeKind != TypeKind.Interface)
+        return false;
+      implementingType = sym.Model.GetDeclaredSymbol (parentTypeNode) as INamedTypeSymbol;
+      return implementingType != null;
+    }
+  }
 }

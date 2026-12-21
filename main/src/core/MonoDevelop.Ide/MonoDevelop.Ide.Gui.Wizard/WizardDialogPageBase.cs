@@ -30,119 +30,119 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.Ide.Gui.Wizard
 {
-	public abstract class WizardDialogPageBase : IWizardDialogPage
-	{
-		bool canGoBack, canGoNext;
-		string pageTitle, pageSubtitle, nextButtonLabel;
-		Image pageIcon;
-		Control pageControl;
-		Control rightSideWidget;
+  public abstract class WizardDialogPageBase : IWizardDialogPage
+  {
+    bool canGoBack, canGoNext;
+    string pageTitle, pageSubtitle, nextButtonLabel;
+    Image pageIcon;
+    Control pageControl;
+    Control rightSideWidget;
 
-		public WizardDialogPageBase ()
-		{
-			canGoBack = canGoNext = true;
-		}
+    public WizardDialogPageBase ()
+    {
+      canGoBack = canGoNext = true;
+    }
 
-		public bool CanGoBack {
-			get { return canGoBack; }
-			protected set {
-				canGoBack = value;
-				OnPropertyChanged (nameof (CanGoBack));
-			}
-		}
+    public bool CanGoBack {
+      get { return canGoBack; }
+      protected set {
+        canGoBack = value;
+        OnPropertyChanged (nameof (CanGoBack));
+      }
+    }
 
-		public bool CanGoNext {
-			get { return canGoNext; }
-			protected set {
-				canGoNext = value;
-				OnPropertyChanged (nameof (CanGoNext));
-			}
-		}
+    public bool CanGoNext {
+      get { return canGoNext; }
+      protected set {
+        canGoNext = value;
+        OnPropertyChanged (nameof (CanGoNext));
+      }
+    }
 
-		public string PageTitle {
-			get { return pageTitle; }
-			protected set {
-				pageTitle = value;
-				OnPropertyChanged (nameof (PageTitle));
-			}
-		}
+    public string PageTitle {
+      get { return pageTitle; }
+      protected set {
+        pageTitle = value;
+        OnPropertyChanged (nameof (PageTitle));
+      }
+    }
 
-		public string PageSubtitle {
-			get { return pageSubtitle; }
-			protected set {
-				pageSubtitle = value;
-				OnPropertyChanged (nameof (PageSubtitle));
-			}
-		}
+    public string PageSubtitle {
+      get { return pageSubtitle; }
+      protected set {
+        pageSubtitle = value;
+        OnPropertyChanged (nameof (PageSubtitle));
+      }
+    }
 
-		public string NextButtonLabel {
-			get { return nextButtonLabel; }
-			protected set {
-				nextButtonLabel = value;
-				OnPropertyChanged (nameof (NextButtonLabel));
-			}
-		}
+    public string NextButtonLabel {
+      get { return nextButtonLabel; }
+      protected set {
+        nextButtonLabel = value;
+        OnPropertyChanged (nameof (NextButtonLabel));
+      }
+    }
 
-		public Image PageIcon {
-			get { return pageIcon; }
-			protected set {
-				pageIcon = value;
-				OnPropertyChanged (nameof (PageIcon));
-			}
-		}
+    public Image PageIcon {
+      get { return pageIcon; }
+      protected set {
+        pageIcon = value;
+        OnPropertyChanged (nameof (PageIcon));
+      }
+    }
 
-		public Control GetControl ()
-		{
-			if (pageControl == null)
-				pageControl = CreateControl ();
-			return pageControl;
-		}
+    public Control GetControl ()
+    {
+      if (pageControl == null)
+        pageControl = CreateControl ();
+      return pageControl;
+    }
 
-		public Control GetRightSideWidget ()
-		{
-			if (rightSideWidget == null)
-				rightSideWidget = CreateRightSideWidget ();
-			return rightSideWidget;
-		}
+    public Control GetRightSideWidget ()
+    {
+      if (rightSideWidget == null)
+        rightSideWidget = CreateRightSideWidget ();
+      return rightSideWidget;
+    }
 
-		protected abstract Control CreateControl ();
+    protected abstract Control CreateControl ();
 
-		protected virtual Control CreateRightSideWidget ()
-		{
-			return null;
-		}
+    protected virtual Control CreateRightSideWidget ()
+    {
+      return null;
+    }
 
-		public event PropertyChangedEventHandler PropertyChanged;
+    public event PropertyChangedEventHandler PropertyChanged;
 
-		protected virtual void OnPropertyChanged (string propertyName)
-		{
-			PropertyChanged?.Invoke (this, new System.ComponentModel.PropertyChangedEventArgs (propertyName));
-		}
+    protected virtual void OnPropertyChanged (string propertyName)
+    {
+      PropertyChanged?.Invoke (this, new System.ComponentModel.PropertyChangedEventArgs (propertyName));
+    }
 
-		#region IDisposable Support
-		private bool disposedValue = false;
+    #region IDisposable Support
+    private bool disposedValue = false;
 
-		protected virtual void Dispose (bool disposing)
-		{
-			if (!disposedValue) {
-				if (disposing) {
-					if (pageControl != null)
-						pageControl.Dispose ();
-					if (rightSideWidget != null)
-						rightSideWidget.Dispose ();
-				}
+    protected virtual void Dispose (bool disposing)
+    {
+      if (!disposedValue) {
+        if (disposing) {
+          if (pageControl != null)
+            pageControl.Dispose ();
+          if (rightSideWidget != null)
+            rightSideWidget.Dispose ();
+        }
 
-				pageControl = null;
-				rightSideWidget = null;
+        pageControl = null;
+        rightSideWidget = null;
 
-				disposedValue = true;
-			}
-		}
+        disposedValue = true;
+      }
+    }
 
-		public void Dispose ()
-		{
-			Dispose (true);
-		}
-		#endregion
-	}
+    public void Dispose ()
+    {
+      Dispose (true);
+    }
+    #endregion
+  }
 }

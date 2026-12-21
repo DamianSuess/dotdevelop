@@ -30,56 +30,56 @@ using NuGet.PackageManagement.UI;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableManagePackagesSearchResultViewModel : ManagePackagesSearchResultViewModel
-	{
-		public FakeDotNetProject Project;
-		public FakeSolutionManager SolutionManager;
+  class TestableManagePackagesSearchResultViewModel : ManagePackagesSearchResultViewModel
+  {
+    public FakeDotNetProject Project;
+    public FakeSolutionManager SolutionManager;
 
-		public TestableManagePackagesSearchResultViewModel (
-			PackageItemListViewModel viewModel)
-			: this (
-				new FakeSolutionManager (),
-				new FakeDotNetProject (),
-				viewModel)
-		{
-		}
+    public TestableManagePackagesSearchResultViewModel (
+      PackageItemListViewModel viewModel)
+      : this (
+        new FakeSolutionManager (),
+        new FakeDotNetProject (),
+        viewModel)
+    {
+    }
 
-		public TestableManagePackagesSearchResultViewModel (
-			TestableManagePackagesViewModel parent,
-			PackageItemListViewModel viewModel)
-			: base (parent, viewModel)
-		{
-		}
+    public TestableManagePackagesSearchResultViewModel (
+      TestableManagePackagesViewModel parent,
+      PackageItemListViewModel viewModel)
+      : base (parent, viewModel)
+    {
+    }
 
-		public TestableManagePackagesSearchResultViewModel (
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject project,
-			PackageItemListViewModel viewModel)
-			: this (
-				new TestableManagePackagesViewModel (solutionManager, project),
-				viewModel)
-		{
-			SolutionManager = solutionManager;
-			Project = project;
-		}
+    public TestableManagePackagesSearchResultViewModel (
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject project,
+      PackageItemListViewModel viewModel)
+      : this (
+        new TestableManagePackagesViewModel (solutionManager, project),
+        viewModel)
+    {
+      SolutionManager = solutionManager;
+      Project = project;
+    }
 
-		public Task LoadPackageMetadataTask;
+    public Task LoadPackageMetadataTask;
 
-		protected override Task LoadPackageMetadataFromPackageDetailModelAsync (
-			IPackageMetadataProvider metadataProvider,
-			CancellationToken cancellationToken)
-		{
-			LoadPackageMetadataTask = base.LoadPackageMetadataFromPackageDetailModelAsync (metadataProvider, cancellationToken);
-			return LoadPackageMetadataTask;
-		}
+    protected override Task LoadPackageMetadataFromPackageDetailModelAsync (
+      IPackageMetadataProvider metadataProvider,
+      CancellationToken cancellationToken)
+    {
+      LoadPackageMetadataTask = base.LoadPackageMetadataFromPackageDetailModelAsync (metadataProvider, cancellationToken);
+      return LoadPackageMetadataTask;
+    }
 
-		public Task ReadVersionsTask;
+    public Task ReadVersionsTask;
 
-		protected override Task ReadVersions (CancellationToken cancellationToken)
-		{
-			ReadVersionsTask = base.ReadVersions (cancellationToken);
-			return ReadVersionsTask;
-		}
-	}
+    protected override Task ReadVersions (CancellationToken cancellationToken)
+    {
+      ReadVersionsTask = base.ReadVersions (cancellationToken);
+      return ReadVersionsTask;
+    }
+  }
 }
 

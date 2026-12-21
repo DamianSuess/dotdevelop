@@ -29,7 +29,7 @@ using System;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class AsyncDispatchAttribute: Attribute
-	{
-	}
+  public class AsyncDispatchAttribute: Attribute
+  {
+  }
 }

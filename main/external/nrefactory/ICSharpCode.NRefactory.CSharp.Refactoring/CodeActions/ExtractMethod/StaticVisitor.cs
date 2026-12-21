@@ -31,55 +31,55 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring.ExtractMethod
 {
-	class StaticVisitor : DepthFirstAstVisitor
-	{
-		readonly BaseRefactoringContext context;
-		public bool UsesNonStaticMember = false;
+  class StaticVisitor : DepthFirstAstVisitor
+  {
+    readonly BaseRefactoringContext context;
+    public bool UsesNonStaticMember = false;
 
-		StaticVisitor(BaseRefactoringContext context)
-		{
-			this.context = context;
-		}
-		
-		
-		public static bool UsesNotStaticMember(BaseRefactoringContext context, AstNode node)
-		{
-			var visitor = new StaticVisitor(context);
-			node.AcceptVisitor(visitor);
-			return visitor.UsesNonStaticMember;
-		}
+    StaticVisitor(BaseRefactoringContext context)
+    {
+      this.context = context;
+    }
+    
+    
+    public static bool UsesNotStaticMember(BaseRefactoringContext context, AstNode node)
+    {
+      var visitor = new StaticVisitor(context);
+      node.AcceptVisitor(visitor);
+      return visitor.UsesNonStaticMember;
+    }
 
-		protected override void VisitChildren(AstNode node)
-		{
-			if (UsesNonStaticMember)
-				return;
-			base.VisitChildren(node);
-		}
+    protected override void VisitChildren(AstNode node)
+    {
+      if (UsesNonStaticMember)
+        return;
+      base.VisitChildren(node);
+    }
 
-		public override void VisitThisReferenceExpression(ThisReferenceExpression thisReferenceExpression)
-		{
-			UsesNonStaticMember = true;
-			base.VisitThisReferenceExpression(thisReferenceExpression);
-		}
+    public override void VisitThisReferenceExpression(ThisReferenceExpression thisReferenceExpression)
+    {
+      UsesNonStaticMember = true;
+      base.VisitThisReferenceExpression(thisReferenceExpression);
+    }
 
-		public override void VisitBaseReferenceExpression(BaseReferenceExpression baseReferenceExpression)
-		{
-			UsesNonStaticMember = true;
-			base.VisitBaseReferenceExpression(baseReferenceExpression);
-		}
+    public override void VisitBaseReferenceExpression(BaseReferenceExpression baseReferenceExpression)
+    {
+      UsesNonStaticMember = true;
+      base.VisitBaseReferenceExpression(baseReferenceExpression);
+    }
 
-		public override void VisitIdentifierExpression(IdentifierExpression identifierExpression)
-		{
-			var resolveResult = context.Resolve(identifierExpression);
-			if (resolveResult is MemberResolveResult) {
-				var memberResult = (MemberResolveResult)resolveResult;
-				if (!memberResult.Member.IsStatic)
-					UsesNonStaticMember = true;
-			} else if (resolveResult is MethodGroupResolveResult) {
-				var methodGroupResolveResult = (MethodGroupResolveResult)resolveResult;
-				if (methodGroupResolveResult.Methods.Any(m => !m.IsStatic))
-					UsesNonStaticMember = true;
-			}
-		}
-	}
+    public override void VisitIdentifierExpression(IdentifierExpression identifierExpression)
+    {
+      var resolveResult = context.Resolve(identifierExpression);
+      if (resolveResult is MemberResolveResult) {
+        var memberResult = (MemberResolveResult)resolveResult;
+        if (!memberResult.Member.IsStatic)
+          UsesNonStaticMember = true;
+      } else if (resolveResult is MethodGroupResolveResult) {
+        var methodGroupResolveResult = (MethodGroupResolveResult)resolveResult;
+        if (methodGroupResolveResult.Methods.Any(m => !m.IsStatic))
+          UsesNonStaticMember = true;
+      }
+    }
+  }
 }

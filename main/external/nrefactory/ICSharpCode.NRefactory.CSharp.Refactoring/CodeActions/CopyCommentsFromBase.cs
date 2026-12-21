@@ -28,42 +28,42 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	///  Copies documented comments from base to overriding methods.
-	/// </summary>
-	using System;
-	using System.Collections.Generic;
-	
-	[ContextAction("Copy comments from base", Description = "Copies documented comments from base to overriding methods.")]
-	public class CopyCommentsFromBase: SpecializedCodeAction <MethodDeclaration>
-	{
-		protected override CodeAction GetAction(RefactoringContext context, MethodDeclaration node)
-		{
-			if (node == null || !node.HasModifier(Modifiers.Override))
-				return null;
-			if (!node.NameToken.Contains(context.Location))
-				return null;
-			
-			IMethod resolvedMember = (IMethod)(context.Resolve(node) as MemberResolveResult).Member;
-			
-			if (resolvedMember == null)
-				return null;
-			
-			IMethod originalMember = (IMethod)InheritanceHelper.GetBaseMember(resolvedMember);
-		
-			if (originalMember == null || originalMember.Documentation == null)
-				return null;
-			string comments = originalMember.Documentation.ToString();
-			
-			if (string.IsNullOrEmpty(comments))
-				return null;
-			
-			string[] lines = comments.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
-			return new CodeAction(context.TranslateString("Copy comments from base"), script => {
-				foreach (string co in lines) {
-					script.InsertBefore(node, new Comment(co, CommentType.Documentation));
-				}
-			}, node.NameToken);
-		}
-	}
+  /// <summary>
+  ///  Copies documented comments from base to overriding methods.
+  /// </summary>
+  using System;
+  using System.Collections.Generic;
+  
+  [ContextAction("Copy comments from base", Description = "Copies documented comments from base to overriding methods.")]
+  public class CopyCommentsFromBase: SpecializedCodeAction <MethodDeclaration>
+  {
+    protected override CodeAction GetAction(RefactoringContext context, MethodDeclaration node)
+    {
+      if (node == null || !node.HasModifier(Modifiers.Override))
+        return null;
+      if (!node.NameToken.Contains(context.Location))
+        return null;
+      
+      IMethod resolvedMember = (IMethod)(context.Resolve(node) as MemberResolveResult).Member;
+      
+      if (resolvedMember == null)
+        return null;
+      
+      IMethod originalMember = (IMethod)InheritanceHelper.GetBaseMember(resolvedMember);
+    
+      if (originalMember == null || originalMember.Documentation == null)
+        return null;
+      string comments = originalMember.Documentation.ToString();
+      
+      if (string.IsNullOrEmpty(comments))
+        return null;
+      
+      string[] lines = comments.Split(new string[] { Environment.NewLine }, StringSplitOptions.None);
+      return new CodeAction(context.TranslateString("Copy comments from base"), script => {
+        foreach (string co in lines) {
+          script.InsertBefore(node, new Comment(co, CommentType.Documentation));
+        }
+      }, node.NameToken);
+    }
+  }
 }

@@ -41,149 +41,149 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui.Pads.ProjectPad
 {
-	class UnknownEntryNodeBuilder: TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(UnknownSolutionItem); }
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof(UnknownEntryCommandHandler); }
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			UnknownSolutionItem entry = (UnknownSolutionItem) dataObject;
-			
-			if (entry is UnloadedSolutionItem) {
-				nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.Project);
-				Xwt.Drawing.Image gicon = Context.GetComposedIcon (nodeInfo.Icon, "fade");
-				if (gicon == null) {
-					gicon = nodeInfo.Icon.WithAlpha (0.5);
-					Context.CacheComposedIcon (nodeInfo.Icon, "fade", gicon);
-				}
-				nodeInfo.Icon = gicon;
-				nodeInfo.Label = GettextCatalog.GetString ("{0} <span size='small'>(Unavailable)</span>", GLib.Markup.EscapeText (entry.Name));
-				nodeInfo.DisabledStyle = true;
-			}
-			else if (entry.LoadError.Length > 0) {
-				nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.Project).WithAlpha (0.5);
-				nodeInfo.Label = entry.Name;
-				nodeInfo.StatusSeverity = TaskSeverity.Error;
-				nodeInfo.StatusMessage = GettextCatalog.GetString ("Load failed: ") + entry.LoadError;
-				nodeInfo.DisabledStyle = true;
-			} else {
-				nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.Project);
-				var gicon = Context.GetComposedIcon (nodeInfo.Icon, "fade");
-				if (gicon == null) {
-					gicon = nodeInfo.Icon.WithAlpha (0.5);
-					Context.CacheComposedIcon (nodeInfo.Icon, "fade", gicon);
-				}
-				nodeInfo.Icon = gicon;
-				nodeInfo.Label = GLib.Markup.EscapeText (entry.Name);
-			}
-		}
+  class UnknownEntryNodeBuilder: TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(UnknownSolutionItem); }
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof(UnknownEntryCommandHandler); }
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      UnknownSolutionItem entry = (UnknownSolutionItem) dataObject;
+      
+      if (entry is UnloadedSolutionItem) {
+        nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.Project);
+        Xwt.Drawing.Image gicon = Context.GetComposedIcon (nodeInfo.Icon, "fade");
+        if (gicon == null) {
+          gicon = nodeInfo.Icon.WithAlpha (0.5);
+          Context.CacheComposedIcon (nodeInfo.Icon, "fade", gicon);
+        }
+        nodeInfo.Icon = gicon;
+        nodeInfo.Label = GettextCatalog.GetString ("{0} <span size='small'>(Unavailable)</span>", GLib.Markup.EscapeText (entry.Name));
+        nodeInfo.DisabledStyle = true;
+      }
+      else if (entry.LoadError.Length > 0) {
+        nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.Project).WithAlpha (0.5);
+        nodeInfo.Label = entry.Name;
+        nodeInfo.StatusSeverity = TaskSeverity.Error;
+        nodeInfo.StatusMessage = GettextCatalog.GetString ("Load failed: ") + entry.LoadError;
+        nodeInfo.DisabledStyle = true;
+      } else {
+        nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.Project);
+        var gicon = Context.GetComposedIcon (nodeInfo.Icon, "fade");
+        if (gicon == null) {
+          gicon = nodeInfo.Icon.WithAlpha (0.5);
+          Context.CacheComposedIcon (nodeInfo.Icon, "fade", gicon);
+        }
+        nodeInfo.Icon = gicon;
+        nodeInfo.Label = GLib.Markup.EscapeText (entry.Name);
+      }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((UnknownSolutionItem)dataObject).Name;
-		}
-	}
-	
-	public class UnknownEntryCommandHandler: NodeCommandHandler
-	{
-		[CommandHandler (ProjectCommands.Reload)]
-		[AllowMultiSelection]
-		public async void OnReload ()
-		{
-			var solutions = new HashSet<Solution> ();
-			Task task = Task.CompletedTask;
-			using (ProgressMonitor m = IdeApp.Workbench.ProgressMonitors.GetProjectLoadProgressMonitor (true)) {
-				m.BeginTask (null, CurrentNodes.Length);
-				foreach (ITreeNavigator node in CurrentNodes) {
-					UnknownSolutionItem entry = (UnknownSolutionItem) node.DataItem;
-					if (!entry.Enabled) {
-						entry.Enabled = true;
-						solutions.Add (entry.ParentSolution);
-					}
-					var am = m.BeginAsyncStep (1);
-					var t = entry.ParentFolder.ReloadItem (am, entry).ContinueWith (ta => {
-						am.Dispose ();
-					});
-					task = Task.WhenAll (task, t);
-				}
-				m.EndTask ();
-			}
-			await task;
-			await IdeApp.ProjectOperations.SaveAsync (solutions);
-		}
-		
-		[CommandUpdateHandler (ProjectCommands.Reload)]
-		public void OnUpdateReload (CommandInfo info)
-		{
-			foreach (ITreeNavigator node in CurrentNodes) {
-				UnknownSolutionItem entry = (UnknownSolutionItem) node.DataItem;
-				if (entry.ParentFolder == null) {
-					info.Enabled = false;
-					return;
-				}
-			}
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((UnknownSolutionItem)dataObject).Name;
+    }
+  }
+  
+  public class UnknownEntryCommandHandler: NodeCommandHandler
+  {
+    [CommandHandler (ProjectCommands.Reload)]
+    [AllowMultiSelection]
+    public async void OnReload ()
+    {
+      var solutions = new HashSet<Solution> ();
+      Task task = Task.CompletedTask;
+      using (ProgressMonitor m = IdeApp.Workbench.ProgressMonitors.GetProjectLoadProgressMonitor (true)) {
+        m.BeginTask (null, CurrentNodes.Length);
+        foreach (ITreeNavigator node in CurrentNodes) {
+          UnknownSolutionItem entry = (UnknownSolutionItem) node.DataItem;
+          if (!entry.Enabled) {
+            entry.Enabled = true;
+            solutions.Add (entry.ParentSolution);
+          }
+          var am = m.BeginAsyncStep (1);
+          var t = entry.ParentFolder.ReloadItem (am, entry).ContinueWith (ta => {
+            am.Dispose ();
+          });
+          task = Task.WhenAll (task, t);
+        }
+        m.EndTask ();
+      }
+      await task;
+      await IdeApp.ProjectOperations.SaveAsync (solutions);
+    }
+    
+    [CommandUpdateHandler (ProjectCommands.Reload)]
+    public void OnUpdateReload (CommandInfo info)
+    {
+      foreach (ITreeNavigator node in CurrentNodes) {
+        UnknownSolutionItem entry = (UnknownSolutionItem) node.DataItem;
+        if (entry.ParentFolder == null) {
+          info.Enabled = false;
+          return;
+        }
+      }
+    }
 
-		[CommandHandler (ProjectCommands.Unload)]
-		[AllowMultiSelection]
-		public void OnUnload ()
-		{
-			HashSet<Solution> solutions = new HashSet<Solution> ();
-			using (ProgressMonitor m = IdeApp.Workbench.ProgressMonitors.GetProjectLoadProgressMonitor (true)) {
-				m.BeginTask (null, CurrentNodes.Length);
-				foreach (ITreeNavigator nav in CurrentNodes) {
-					UnknownSolutionItem p = (UnknownSolutionItem) nav.DataItem;
-					solutions.Add (p.ParentSolution);
-					p.Enabled = false;
-					p.ParentFolder.ReloadItem (m, p);
-					m.Step (1);
-				}
-				m.EndTask ();
-			}
-			IdeApp.ProjectOperations.SaveAsync (solutions);
-		}
+    [CommandHandler (ProjectCommands.Unload)]
+    [AllowMultiSelection]
+    public void OnUnload ()
+    {
+      HashSet<Solution> solutions = new HashSet<Solution> ();
+      using (ProgressMonitor m = IdeApp.Workbench.ProgressMonitors.GetProjectLoadProgressMonitor (true)) {
+        m.BeginTask (null, CurrentNodes.Length);
+        foreach (ITreeNavigator nav in CurrentNodes) {
+          UnknownSolutionItem p = (UnknownSolutionItem) nav.DataItem;
+          solutions.Add (p.ParentSolution);
+          p.Enabled = false;
+          p.ParentFolder.ReloadItem (m, p);
+          m.Step (1);
+        }
+        m.EndTask ();
+      }
+      IdeApp.ProjectOperations.SaveAsync (solutions);
+    }
 
-		[CommandUpdateHandler (ProjectCommands.Unload)]
-		public void OnUpdateUnload (CommandInfo info)
-		{
-			info.Enabled = CurrentNodes.All (nav => ((UnknownSolutionItem)nav.DataItem).Enabled);
-		}
+    [CommandUpdateHandler (ProjectCommands.Unload)]
+    public void OnUpdateUnload (CommandInfo info)
+    {
+      info.Enabled = CurrentNodes.All (nav => ((UnknownSolutionItem)nav.DataItem).Enabled);
+    }
 
-		[CommandHandler (ProjectCommands.EditSolutionItem)]
-		public void OnEditUnknownSolutionItem ()
-		{
-			UnknownSolutionItem si = (UnknownSolutionItem) CurrentNode.DataItem;
-			IdeApp.Workbench.OpenDocument (si.FileName, project: null);
-		}
+    [CommandHandler (ProjectCommands.EditSolutionItem)]
+    public void OnEditUnknownSolutionItem ()
+    {
+      UnknownSolutionItem si = (UnknownSolutionItem) CurrentNode.DataItem;
+      IdeApp.Workbench.OpenDocument (si.FileName, project: null);
+    }
 
-		[CommandUpdateHandler (ProjectCommands.EditSolutionItem)]
-		public void OnEditUnknownSolutionItemUpdate (CommandInfo info)
-		{
-			var si = (UnknownSolutionItem) CurrentNode.DataItem;
-			info.Visible = !IdeApp.Workbench.Documents.Any (d => d.FileName == si.FileName);
-		}
-		
-		public override void DeleteItem ()
-		{
-			UnknownSolutionItem item = (UnknownSolutionItem) CurrentNode.DataItem;
-			SolutionFolder cmb = item.ParentFolder;
-			if (cmb == null)
-				return;
-			
-			bool yes = MessageService.Confirm (GettextCatalog.GetString (
-				"Do you really want to remove project '{0}' from solution '{1}'", item.FileName, cmb.Name), AlertButton.Remove);
+    [CommandUpdateHandler (ProjectCommands.EditSolutionItem)]
+    public void OnEditUnknownSolutionItemUpdate (CommandInfo info)
+    {
+      var si = (UnknownSolutionItem) CurrentNode.DataItem;
+      info.Visible = !IdeApp.Workbench.Documents.Any (d => d.FileName == si.FileName);
+    }
+    
+    public override void DeleteItem ()
+    {
+      UnknownSolutionItem item = (UnknownSolutionItem) CurrentNode.DataItem;
+      SolutionFolder cmb = item.ParentFolder;
+      if (cmb == null)
+        return;
+      
+      bool yes = MessageService.Confirm (GettextCatalog.GetString (
+        "Do you really want to remove project '{0}' from solution '{1}'", item.FileName, cmb.Name), AlertButton.Remove);
 
-			if (yes) {
-				cmb.Items.Remove (item);
-				item.Dispose ();
-				IdeApp.ProjectOperations.SaveAsync (cmb.ParentSolution);
-			}
-		}
-	}
+      if (yes) {
+        cmb.Items.Remove (item);
+        item.Dispose ();
+        IdeApp.ProjectOperations.SaveAsync (cmb.ParentSolution);
+      }
+    }
+  }
 }

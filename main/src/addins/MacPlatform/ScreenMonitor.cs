@@ -32,70 +32,70 @@ using Foundation;
 
 namespace MonoDevelop.MacIntegration
 {
-	public static class ScreenMonitor
-	{
-		// Maps NSScreens to the coordinates they have in GdkScreen space.
-		//
-		// [ Monitor1: 1024x800 ] [ Laptop: 2046x1600 ] | [ Monitor2: 1024x800]
-		//
-		// In Cocoa the main screen is 0,0 and all other screens are given coordinates relative
-		// to that screen, so in this example Laptop would be the main screen and the screenspace coordinates are
-		// relative to it.
-		// Monitor1: -1024, 0
-		// Laptop: 0, 0
-		// Monitor2: 2046, 0
-		//
-		// But GdkScreen is different, it creates a giant rectangle encompassing all the screens
-		// and coordinates in that screenspace are relative to the top left corner
-		// Monitor1: 0, 0
-		// Laptop: 1024, 0
-		// Monitor2: 3070, 0
-		//
-		static Dictionary<NSScreen, CGPoint> screenToGdk = null;
+  public static class ScreenMonitor
+  {
+    // Maps NSScreens to the coordinates they have in GdkScreen space.
+    //
+    // [ Monitor1: 1024x800 ] [ Laptop: 2046x1600 ] | [ Monitor2: 1024x800]
+    //
+    // In Cocoa the main screen is 0,0 and all other screens are given coordinates relative
+    // to that screen, so in this example Laptop would be the main screen and the screenspace coordinates are
+    // relative to it.
+    // Monitor1: -1024, 0
+    // Laptop: 0, 0
+    // Monitor2: 2046, 0
+    //
+    // But GdkScreen is different, it creates a giant rectangle encompassing all the screens
+    // and coordinates in that screenspace are relative to the top left corner
+    // Monitor1: 0, 0
+    // Laptop: 1024, 0
+    // Monitor2: 3070, 0
+    //
+    static Dictionary<NSScreen, CGPoint> screenToGdk = null;
 
-		static ScreenMonitor ()
-		{
-			screenToGdk = UpdateScreenLayout ();
-			NSNotificationCenter.DefaultCenter.AddObserver (NSApplication.DidChangeScreenParametersNotification, (obj) => {
-				screenToGdk = UpdateScreenLayout ();
-			});
-		}
+    static ScreenMonitor ()
+    {
+      screenToGdk = UpdateScreenLayout ();
+      NSNotificationCenter.DefaultCenter.AddObserver (NSApplication.DidChangeScreenParametersNotification, (obj) => {
+        screenToGdk = UpdateScreenLayout ();
+      });
+    }
 
-		public static CGPoint GdkPointForNSScreen (NSScreen screen)
-		{
-			return screenToGdk [screen];
-		}
+    public static CGPoint GdkPointForNSScreen (NSScreen screen)
+    {
+      return screenToGdk [screen];
+    }
 
-		static Dictionary<NSScreen, CGPoint> UpdateScreenLayout ()
-		{
-			var screenMap = new Dictionary<NSScreen, CGPoint> ();
+    static Dictionary<NSScreen, CGPoint> UpdateScreenLayout ()
+    {
+      var screenMap = new Dictionary<NSScreen, CGPoint> ();
 
-			var screens = NSScreen.Screens;
-			if (screens == null) {
-				return screenMap;
-			}
+      var screens = NSScreen.Screens;
+      if (screens == null) {
+        return screenMap;
+      }
 
-			nfloat lowestLeft = 0.0f, highestBottom = 0.0f;
-			foreach (var screen in screens) {
-				if (screen.Frame.Left < lowestLeft) {
-					lowestLeft = screen.Frame.Left;
-				}
+      nfloat lowestLeft = 0.0f, highestBottom = 0.0f;
+      foreach (var screen in screens) {
+        if (screen.Frame.Left < lowestLeft) {
+          lowestLeft = screen.Frame.Left;
+        }
 
-				if (screen.Frame.Bottom > highestBottom) {
-					highestBottom = screen.Frame.Bottom;
-				}
-			}
+        if (screen.Frame.Bottom > highestBottom) {
+          highestBottom = screen.Frame.Bottom;
+        }
+      }
 
-			// Now we know that the GdkScreen origin is lowestLeft,highestBottom in NSScreen space
-			screens = NSScreen.Screens;
-			foreach (var screen in screens) {
-				var gdkOrigin = new CGPoint (screen.Frame.Left - lowestLeft, highestBottom - screen.Frame.Bottom);
+      // Now we know that the GdkScreen origin is lowestLeft,highestBottom in NSScreen space
+      screens = NSScreen.Screens;
+      foreach (var screen in screens) {
+        var gdkOrigin = new CGPoint (screen.Frame.Left - lowestLeft, highestBottom - screen.Frame.Bottom);
 
-				screenMap [screen] = gdkOrigin;
-			}
+        screenMap [screen] = gdkOrigin;
+      }
 
-			return screenMap;
-		}
-	}
+      return screenMap;
+    }
+  }
 }
 

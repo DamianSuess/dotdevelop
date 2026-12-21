@@ -32,13 +32,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0152DuplicateCaseLabelValueIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestConstants()
-		{
-			TestIssue<CS0152DuplicateCaseLabelValueIssue>(@"
+  [TestFixture]
+  public class CS0152DuplicateCaseLabelValueIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestConstants()
+    {
+      TestIssue<CS0152DuplicateCaseLabelValueIssue>(@"
 class Test
 {
 	const int foo = 1;
@@ -58,14 +58,14 @@ class Test
 		}
 	}
 }", 2);
-		}
+    }
 
 
 
-		[Test]
-		public void TestInts()
-		{
-			TestIssue<CS0152DuplicateCaseLabelValueIssue>(@"
+    [Test]
+    public void TestInts()
+    {
+      TestIssue<CS0152DuplicateCaseLabelValueIssue>(@"
 class Test
 {
 	void TestMethod (int i = 0)
@@ -83,12 +83,12 @@ class Test
 		}
 	}
 }", 3);
-		}
+    }
 
-		[Test]
-		public void TestStrings()
-		{
-			TestIssue<CS0152DuplicateCaseLabelValueIssue>(@"
+    [Test]
+    public void TestStrings()
+    {
+      TestIssue<CS0152DuplicateCaseLabelValueIssue>(@"
 class Test
 {
 	void TestMethod (string i = 0)
@@ -106,12 +106,12 @@ class Test
 		}
 	}
 }", 3);
-		}
+    }
 
-		[Test]
-		public void TestNoIssue()
-		{
-			TestWrongContext<CS0152DuplicateCaseLabelValueIssue>(@"
+    [Test]
+    public void TestNoIssue()
+    {
+      TestWrongContext<CS0152DuplicateCaseLabelValueIssue>(@"
 class Test
 {
 	void TestMethod (int i = 0)
@@ -130,7 +130,7 @@ class Test
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

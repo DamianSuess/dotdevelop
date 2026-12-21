@@ -29,25 +29,25 @@ using System;
 
 namespace CompletionDbTest
 {
-	[Obsolete]
-	public partial class PartialTest
-	{
-		public string Field1;
-		public string Property1 { get { return ""; } }
-		public event EventHandler Event1;
-		public void Method1 () { }
-		public class Inner1 {
-		}
-	}
+  [Obsolete]
+  public partial class PartialTest
+  {
+    public string Field1;
+    public string Property1 { get { return ""; } }
+    public event EventHandler Event1;
+    public void Method1 () { }
+    public class Inner1 {
+    }
+  }
 
-	[Serializable]
-	public partial class PartialTest: ICloneable
-	{
-		public string Field2;
-		public string Property2 { get { return ""; } }
-		public event EventHandler Event2;
-		public void Method2 () { }
-		public class Inner2 {
-		}
-	}
+  [Serializable]
+  public partial class PartialTest: ICloneable
+  {
+    public string Field2;
+    public string Property2 { get { return ""; } }
+    public event EventHandler Event2;
+    public void Method2 () { }
+    public class Inner2 {
+    }
+  }
 }

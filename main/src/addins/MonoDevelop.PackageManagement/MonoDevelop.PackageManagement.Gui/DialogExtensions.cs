@@ -30,13 +30,13 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class DialogExtensions
-	{
-		public static Command ShowWithParent (this Dialog dialog)
-		{
-			WindowFrame parent = Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
-			return dialog.Run (parent);
-		}
-	}
+  internal static class DialogExtensions
+  {
+    public static Command ShowWithParent (this Dialog dialog)
+    {
+      WindowFrame parent = Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
+      return dialog.Run (parent);
+    }
+  }
 }
 

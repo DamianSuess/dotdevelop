@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertForToWhileActionTests  : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleFor ()
-		{
-			Test<ConvertForToWhileAction>(@"
+  [TestFixture]
+  public class ConvertForToWhileActionTests  : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleFor ()
+    {
+      Test<ConvertForToWhileAction>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -58,12 +58,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMissingInitializer ()
-		{
-			Test<ConvertForToWhileAction>(@"
+    [Test]
+    public void TestMissingInitializer ()
+    {
+      Test<ConvertForToWhileAction>(@"
 class Test
 {
 	void Foo ()
@@ -85,12 +85,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMissingCondition ()
-		{
-			Test<ConvertForToWhileAction>(@"
+    [Test]
+    public void TestMissingCondition ()
+    {
+      Test<ConvertForToWhileAction>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -113,12 +113,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInfiniteLoop ()
-		{
-			Test<ConvertForToWhileAction>(@"
+    [Test]
+    public void TestInfiniteLoop ()
+    {
+      Test<ConvertForToWhileAction>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -139,12 +139,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMultipleInitializersAndIterators ()
-		{
-			Test<ConvertForToWhileAction>(@"
+    [Test]
+    public void TestMultipleInitializersAndIterators ()
+    {
+      Test<ConvertForToWhileAction>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -169,8 +169,8 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

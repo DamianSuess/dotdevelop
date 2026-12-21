@@ -30,26 +30,26 @@ using Mono.Debugging.Client;
 namespace Mono.Debugging.Backend
 {
 
-	[Serializable]
-	public class EvaluationResult
-	{
-		public EvaluationResult (string value)
-		{
-			Value = value;
-		}
-		
-		public EvaluationResult (string value, string displayValue)
-		{
-			Value = value;
-			DisplayValue = displayValue;
-		}
-		
-		public string Value { get; private set; }
-		public string DisplayValue { get; private set; }
-		
-		public override string ToString ()
-		{
-			return Value;
-		}
-	}
+  [Serializable]
+  public class EvaluationResult
+  {
+    public EvaluationResult (string value)
+    {
+      Value = value;
+    }
+    
+    public EvaluationResult (string value, string displayValue)
+    {
+      Value = value;
+      DisplayValue = displayValue;
+    }
+    
+    public string Value { get; private set; }
+    public string DisplayValue { get; private set; }
+    
+    public override string ToString ()
+    {
+      return Value;
+    }
+  }
 }

@@ -38,83 +38,83 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class NamespaceBuilder : AssemblyBrowserTypeNodeBuilder, IAssemblyBrowserNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(NamespaceData); }
-		}
-		
-		public NamespaceBuilder (AssemblyBrowserWidget widget) : base (widget)
-		{
-			
-		}
-		
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			try {
-				if (thisNode == null || otherNode == null)
-					return -1;
-				var e1 = thisNode.DataItem as NamespaceData;
-				var e2 = otherNode.DataItem as NamespaceData;
-				
-				if (e1 == null && e2 == null)
-					return 0;
-				if (e1 == null)
-					return 1;
-				if (e2 == null)
-					return -1;
-				
-				return string.Compare (e1.Name, e2.Name, StringComparison.Ordinal);
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception in assembly browser sort function.", e);
-				return -1;
-			}
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			NamespaceData ns = (NamespaceData)dataObject;
-			return ns.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			NamespaceData ns = (NamespaceData)dataObject;
-			nodeInfo.Label = GLib.Markup.EscapeText (ns.Name);
-			nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.NameSpace);
-		}
-		
-		public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
-		{
-			NamespaceData ns = (NamespaceData)dataObject;
+  class NamespaceBuilder : AssemblyBrowserTypeNodeBuilder, IAssemblyBrowserNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(NamespaceData); }
+    }
+    
+    public NamespaceBuilder (AssemblyBrowserWidget widget) : base (widget)
+    {
+      
+    }
+    
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      try {
+        if (thisNode == null || otherNode == null)
+          return -1;
+        var e1 = thisNode.DataItem as NamespaceData;
+        var e2 = otherNode.DataItem as NamespaceData;
+        
+        if (e1 == null && e2 == null)
+          return 0;
+        if (e1 == null)
+          return 1;
+        if (e2 == null)
+          return -1;
+        
+        return string.Compare (e1.Name, e2.Name, StringComparison.Ordinal);
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception in assembly browser sort function.", e);
+        return -1;
+      }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      NamespaceData ns = (NamespaceData)dataObject;
+      return ns.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      NamespaceData ns = (NamespaceData)dataObject;
+      nodeInfo.Label = GLib.Markup.EscapeText (ns.Name);
+      nodeInfo.Icon = Context.GetIcon (MonoDevelop.Ide.Gui.Stock.NameSpace);
+    }
+    
+    public override void BuildChildNodes (ITreeBuilder ctx, object dataObject)
+    {
+      NamespaceData ns = (NamespaceData)dataObject;
 
-			IEnumerable<object> result = ns.Types;
-			if (Widget.PublicApiOnly)
-				result = result.Where (x => NamespaceData.IsPublic (x));
+      IEnumerable<object> result = ns.Types;
+      if (Widget.PublicApiOnly)
+        result = result.Where (x => NamespaceData.IsPublic (x));
 
-			ctx.AddChildren (result);
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
-		
-		#region IAssemblyBrowserNodeBuilder
+      ctx.AddChildren (result);
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
+    
+    #region IAssemblyBrowserNodeBuilder
 
-		public Task<List<ReferenceSegment>> DisassembleAsync (TextEditor data, ITreeNavigator navigator)
-		{
-		//	bool publicOnly = Widget.PublicApiOnly;
-			NamespaceData ns = (NamespaceData)navigator.DataItem;
-			
-			data.Text = "// " + ns.Name;
-			return EmptyReferenceSegmentTask;
-		}
-		
-		public Task<List<ReferenceSegment>> DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
-		{
-			return DisassembleAsync (data, navigator);
-		}
-		#endregion
-	}
+    public Task<List<ReferenceSegment>> DisassembleAsync (TextEditor data, ITreeNavigator navigator)
+    {
+    //  bool publicOnly = Widget.PublicApiOnly;
+      NamespaceData ns = (NamespaceData)navigator.DataItem;
+      
+      data.Text = "// " + ns.Name;
+      return EmptyReferenceSegmentTask;
+    }
+    
+    public Task<List<ReferenceSegment>> DecompileAsync (TextEditor data, ITreeNavigator navigator, DecompileFlags flags)
+    {
+      return DisassembleAsync (data, navigator);
+    }
+    #endregion
+  }
 }

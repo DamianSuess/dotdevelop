@@ -30,111 +30,111 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Call to static member via a derived class",
-	                   Description = "Suggests using the class declaring a static function when calling it.",
-	                   Category = IssueCategories.PracticesAndImprovements,
-	                   Severity = Severity.Warning,
+  [IssueDescription("Call to static member via a derived class",
+                     Description = "Suggests using the class declaring a static function when calling it.",
+                     Category = IssueCategories.PracticesAndImprovements,
+                     Severity = Severity.Warning,
                        AnalysisDisableKeyword = "AccessToStaticMemberViaDerivedType")]
-	public class AccessToStaticMemberViaDerivedTypeIssue : GatherVisitorCodeIssueProvider
-	{
+  public class AccessToStaticMemberViaDerivedTypeIssue : GatherVisitorCodeIssueProvider
+  {
 
-		#region ICodeIssueProvider implementation
+    #region ICodeIssueProvider implementation
 
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<AccessToStaticMemberViaDerivedTypeIssue>
-		{
-			readonly BaseRefactoringContext context;
+    class GatherVisitor : GatherVisitorBase<AccessToStaticMemberViaDerivedTypeIssue>
+    {
+      readonly BaseRefactoringContext context;
 
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-				this.context = context;
-			}
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+        this.context = context;
+      }
 
-			public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
-			{
-				base.VisitMemberReferenceExpression(memberReferenceExpression);
-				if (memberReferenceExpression == null || memberReferenceExpression.Target is ThisReferenceExpression)
-					// Call within current class scope using 'this' or 'base'
-					return;
-				var memberResolveResult = context.Resolve(memberReferenceExpression) as MemberResolveResult;
-				if (memberResolveResult == null)
-					return;
-				if (!memberResolveResult.Member.IsStatic)
-					return;
-				HandleMember(memberReferenceExpression, memberReferenceExpression.Target, memberResolveResult.Member, memberResolveResult.TargetResult);
-			}
+      public override void VisitMemberReferenceExpression(MemberReferenceExpression memberReferenceExpression)
+      {
+        base.VisitMemberReferenceExpression(memberReferenceExpression);
+        if (memberReferenceExpression == null || memberReferenceExpression.Target is ThisReferenceExpression)
+          // Call within current class scope using 'this' or 'base'
+          return;
+        var memberResolveResult = context.Resolve(memberReferenceExpression) as MemberResolveResult;
+        if (memberResolveResult == null)
+          return;
+        if (!memberResolveResult.Member.IsStatic)
+          return;
+        HandleMember(memberReferenceExpression, memberReferenceExpression.Target, memberResolveResult.Member, memberResolveResult.TargetResult);
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				if (invocationExpression.Target is IdentifierExpression)
-					// Call within current class scope without 'this' or 'base'
-					return;
-				var memberReference = invocationExpression.Target as MemberReferenceExpression;
-				if (memberReference == null || memberReference.Target is ThisReferenceExpression)
-					// Call within current class scope using 'this' or 'base'
-					return;
-				var invocationResolveResult = context.Resolve(invocationExpression) as InvocationResolveResult;
-				if (invocationResolveResult == null)
-					return;
-				HandleMember(invocationExpression, memberReference.Target, invocationResolveResult.Member, invocationResolveResult.TargetResult);
-			}
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        if (invocationExpression.Target is IdentifierExpression)
+          // Call within current class scope without 'this' or 'base'
+          return;
+        var memberReference = invocationExpression.Target as MemberReferenceExpression;
+        if (memberReference == null || memberReference.Target is ThisReferenceExpression)
+          // Call within current class scope using 'this' or 'base'
+          return;
+        var invocationResolveResult = context.Resolve(invocationExpression) as InvocationResolveResult;
+        if (invocationResolveResult == null)
+          return;
+        HandleMember(invocationExpression, memberReference.Target, invocationResolveResult.Member, invocationResolveResult.TargetResult);
+      }
 
-			void HandleMember(Expression issueAnchor, Expression targetExpression, IMember member, ResolveResult targetResolveResult)
-			{
-				var typeResolveResult = targetResolveResult as TypeResolveResult;
-				if (typeResolveResult == null)
-					return;
-				if (!member.IsStatic)
-					return;
-				if (typeResolveResult.Type.Equals(member.DeclaringType))
-					return;
-				// check whether member.DeclaringType contains the original type
-				// (curiously recurring template pattern)
-				var v = new ContainsTypeVisitor(typeResolveResult.Type.GetDefinition());
-				member.DeclaringType.AcceptVisitor(v);
-				if (v.IsContained)
-					return;
-				AddIssue(new CodeIssue(issueAnchor, context.TranslateString("Static method invoked via derived type"),
-					GetAction(context, targetExpression, member)));
-			}
+      void HandleMember(Expression issueAnchor, Expression targetExpression, IMember member, ResolveResult targetResolveResult)
+      {
+        var typeResolveResult = targetResolveResult as TypeResolveResult;
+        if (typeResolveResult == null)
+          return;
+        if (!member.IsStatic)
+          return;
+        if (typeResolveResult.Type.Equals(member.DeclaringType))
+          return;
+        // check whether member.DeclaringType contains the original type
+        // (curiously recurring template pattern)
+        var v = new ContainsTypeVisitor(typeResolveResult.Type.GetDefinition());
+        member.DeclaringType.AcceptVisitor(v);
+        if (v.IsContained)
+          return;
+        AddIssue(new CodeIssue(issueAnchor, context.TranslateString("Static method invoked via derived type"),
+          GetAction(context, targetExpression, member)));
+      }
 
-			CodeAction GetAction(BaseRefactoringContext context, Expression targetExpression,
-			                     IMember member)
-			{
-				var builder = context.CreateTypeSystemAstBuilder(targetExpression);
-				var newType = builder.ConvertType(member.DeclaringType);
-				string description = string.Format("{0} '{1}'", context.TranslateString("Use base qualifier"), newType.ToString());
-				return new CodeAction(description, script => {
-					script.Replace(targetExpression, newType);
-				}, targetExpression);
-			}
+      CodeAction GetAction(BaseRefactoringContext context, Expression targetExpression,
+                           IMember member)
+      {
+        var builder = context.CreateTypeSystemAstBuilder(targetExpression);
+        var newType = builder.ConvertType(member.DeclaringType);
+        string description = string.Format("{0} '{1}'", context.TranslateString("Use base qualifier"), newType.ToString());
+        return new CodeAction(description, script => {
+          script.Replace(targetExpression, newType);
+        }, targetExpression);
+      }
 
-			sealed class ContainsTypeVisitor : TypeVisitor
-			{
-				readonly ITypeDefinition searchedType;
-				internal bool IsContained;
+      sealed class ContainsTypeVisitor : TypeVisitor
+      {
+        readonly ITypeDefinition searchedType;
+        internal bool IsContained;
 
-				public ContainsTypeVisitor(ITypeDefinition searchedType)
-				{
-					this.searchedType = searchedType;
-				}
+        public ContainsTypeVisitor(ITypeDefinition searchedType)
+        {
+          this.searchedType = searchedType;
+        }
 
-				public override IType VisitTypeDefinition(ITypeDefinition type)
-				{
-					if (type.Equals(searchedType))
-						IsContained = true;
-					return base.VisitTypeDefinition(type);
-				}
-			}
-		}
+        public override IType VisitTypeDefinition(ITypeDefinition type)
+        {
+          if (type.Equals(searchedType))
+            IsContained = true;
+          return base.VisitTypeDefinition(type);
+        }
+      }
+    }
 
-		#endregion
+    #endregion
 
-	}
+  }
 }
 

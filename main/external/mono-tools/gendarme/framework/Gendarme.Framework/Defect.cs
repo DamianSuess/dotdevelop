@@ -2,7 +2,7 @@
 // Gendarme.Framework.Defect
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,88 +34,88 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Framework {
 
-	public class Defect {
+  public class Defect {
 
-		private string source;
+    private string source;
 
-		public Defect (IRule rule, IMetadataTokenProvider target, IMetadataTokenProvider location, Severity severity, Confidence confidence, string text)
-		{
-			if (rule == null)
-				throw new ArgumentNullException ("rule");
-			if (target == null)
-				throw new ArgumentNullException ("target");
-			if (location == null)
-				throw new ArgumentNullException ("location");
+    public Defect (IRule rule, IMetadataTokenProvider target, IMetadataTokenProvider location, Severity severity, Confidence confidence, string text)
+    {
+      if (rule == null)
+        throw new ArgumentNullException ("rule");
+      if (target == null)
+        throw new ArgumentNullException ("target");
+      if (location == null)
+        throw new ArgumentNullException ("location");
 
-			Rule = rule;
-			Target = target;
-			Location = location;
-			Confidence = confidence;
-			Severity = severity;
-			Text = text;
-		}
+      Rule = rule;
+      Target = target;
+      Location = location;
+      Confidence = confidence;
+      Severity = severity;
+      Text = text;
+    }
 
-		public Defect (IRule rule, IMetadataTokenProvider target, IMetadataTokenProvider location, Severity severity, Confidence confidence)
-			: this (rule, target, location, severity, confidence, String.Empty)
-		{
-		}
+    public Defect (IRule rule, IMetadataTokenProvider target, IMetadataTokenProvider location, Severity severity, Confidence confidence)
+      : this (rule, target, location, severity, confidence, String.Empty)
+    {
+    }
 
-		public Defect (IRule rule, IMetadataTokenProvider target, MethodDefinition location, Instruction ins, Severity severity, Confidence confidence, string text)
-			: this (rule, target, location, severity, confidence, text)
-		{
-			Instruction = ins;
-		}
+    public Defect (IRule rule, IMetadataTokenProvider target, MethodDefinition location, Instruction ins, Severity severity, Confidence confidence, string text)
+      : this (rule, target, location, severity, confidence, text)
+    {
+      Instruction = ins;
+    }
 
-		public Defect (IRule rule, IMetadataTokenProvider target, MethodDefinition location, Instruction ins, Severity severity, Confidence confidence)
-			: this (rule, target, location, ins, severity, confidence, String.Empty)
-		{
-		}
+    public Defect (IRule rule, IMetadataTokenProvider target, MethodDefinition location, Instruction ins, Severity severity, Confidence confidence)
+      : this (rule, target, location, ins, severity, confidence, String.Empty)
+    {
+    }
 
-		public AssemblyDefinition Assembly {
-			get { return Target.GetAssembly (); }
-		}
+    public AssemblyDefinition Assembly {
+      get { return Target.GetAssembly (); }
+    }
 
-		public Confidence Confidence {
-			get;
-			private set;
-		}
+    public Confidence Confidence {
+      get;
+      private set;
+    }
 
-		public Instruction Instruction {
-			get;
-			private set;
-		}
+    public Instruction Instruction {
+      get;
+      private set;
+    }
 
-		public IMetadataTokenProvider Location {
-			get;
-			private set;
-		}
+    public IMetadataTokenProvider Location {
+      get;
+      private set;
+    }
 
-		public IRule Rule {
-			get;
-			private set;
-		}
+    public IRule Rule {
+      get;
+      private set;
+    }
 
-		public Severity Severity {
-			get;
-			private set;
-		}
+    public Severity Severity {
+      get;
+      private set;
+    }
 
-		public string Source {
-			get {
-				if (source == null)
-					source = Symbols.GetSource (this);
-				return source;
-			}
-		}
+    public string Source {
+      get {
+        if (source == null)
+          source = Symbols.GetSource (this);
+        return source;
+      }
+    }
 
-		public IMetadataTokenProvider Target {
-			get;
-			private set;
-		}
+    public IMetadataTokenProvider Target {
+      get;
+      private set;
+    }
 
-		public string Text {
-			get;
-			private set;
-		}
-	}
+    public string Text {
+      get;
+      private set;
+    }
+  }
 }

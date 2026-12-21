@@ -28,62 +28,62 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Add another accessor to a property declaration that has only one.
-	/// </summary>
-	[ContextAction("Add another accessor", Description = "Adds second accessor to a property.")]
-	public class AddAnotherAccessorAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var pdecl = context.GetNode<PropertyDeclaration> ();
-			if (pdecl == null || !pdecl.Getter.IsNull && !pdecl.Setter.IsNull || !pdecl.NameToken.Contains(context.Location)) { 
-				yield break;
-			}
+  /// <summary>
+  /// Add another accessor to a property declaration that has only one.
+  /// </summary>
+  [ContextAction("Add another accessor", Description = "Adds second accessor to a property.")]
+  public class AddAnotherAccessorAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var pdecl = context.GetNode<PropertyDeclaration> ();
+      if (pdecl == null || !pdecl.Getter.IsNull && !pdecl.Setter.IsNull || !pdecl.NameToken.Contains(context.Location)) { 
+        yield break;
+      }
 
-			var type = pdecl.Parent as TypeDeclaration;
-			if (type != null && type.ClassType == ClassType.Interface) {
-				yield break;
-			}
-			yield return new CodeAction (pdecl.Setter.IsNull ? context.TranslateString("Add setter") : context.TranslateString("Add getter"), script => {
-				Statement accessorStatement = null;
-			
-				var accessor = new Accessor ();
-				if (!pdecl.Getter.IsNull && !pdecl.Getter.Body.IsNull || !pdecl.Setter.IsNull && !pdecl.Setter.Body.IsNull) {
-					accessorStatement = BuildAccessorStatement(context, pdecl);
-					accessor.Body = new BlockStatement { accessorStatement };
-				}
+      var type = pdecl.Parent as TypeDeclaration;
+      if (type != null && type.ClassType == ClassType.Interface) {
+        yield break;
+      }
+      yield return new CodeAction (pdecl.Setter.IsNull ? context.TranslateString("Add setter") : context.TranslateString("Add getter"), script => {
+        Statement accessorStatement = null;
+      
+        var accessor = new Accessor ();
+        if (!pdecl.Getter.IsNull && !pdecl.Getter.Body.IsNull || !pdecl.Setter.IsNull && !pdecl.Setter.Body.IsNull) {
+          accessorStatement = BuildAccessorStatement(context, pdecl);
+          accessor.Body = new BlockStatement { accessorStatement };
+        }
 
-				accessor.Role = pdecl.Setter.IsNull ? PropertyDeclaration.SetterRole : PropertyDeclaration.GetterRole;
+        accessor.Role = pdecl.Setter.IsNull ? PropertyDeclaration.SetterRole : PropertyDeclaration.GetterRole;
 
-				if (pdecl.Setter.IsNull && !pdecl.Getter.IsNull) {
-					script.InsertAfter(pdecl.Getter, accessor);
-				} else if (pdecl.Getter.IsNull && !pdecl.Setter.IsNull) {
-					script.InsertBefore(pdecl.Setter, accessor);
-				} else {
-					script.InsertBefore(pdecl.Getter, accessor);
-				}
-				script.FormatText(pdecl);
-				if (accessorStatement != null)
-					script.Select(accessorStatement);
-			}, pdecl.NameToken);
-		}
-		
-		static Statement BuildAccessorStatement (RefactoringContext context, PropertyDeclaration pdecl)
-		{
-			if (pdecl.Setter.IsNull && !pdecl.Getter.IsNull) {
-				var field = RemoveBackingStoreAction.ScanGetter (context, pdecl);
-				if (field != null && !field.IsReadOnly && !field.IsConst) 
-					return new AssignmentExpression (new IdentifierExpression (field.Name), AssignmentOperatorType.Assign, new IdentifierExpression ("value"));
-			}
-			
-			if (!pdecl.Setter.IsNull && pdecl.Getter.IsNull) {
-				var field = RemoveBackingStoreAction.ScanSetter (context, pdecl);
-				if (field != null) 
-					return new ReturnStatement (new IdentifierExpression (field.Name));
-			}
-			
-			return new ThrowStatement (new ObjectCreateExpression (context.CreateShortType ("System", "NotImplementedException")));
-		}
-	}
+        if (pdecl.Setter.IsNull && !pdecl.Getter.IsNull) {
+          script.InsertAfter(pdecl.Getter, accessor);
+        } else if (pdecl.Getter.IsNull && !pdecl.Setter.IsNull) {
+          script.InsertBefore(pdecl.Setter, accessor);
+        } else {
+          script.InsertBefore(pdecl.Getter, accessor);
+        }
+        script.FormatText(pdecl);
+        if (accessorStatement != null)
+          script.Select(accessorStatement);
+      }, pdecl.NameToken);
+    }
+    
+    static Statement BuildAccessorStatement (RefactoringContext context, PropertyDeclaration pdecl)
+    {
+      if (pdecl.Setter.IsNull && !pdecl.Getter.IsNull) {
+        var field = RemoveBackingStoreAction.ScanGetter (context, pdecl);
+        if (field != null && !field.IsReadOnly && !field.IsConst) 
+          return new AssignmentExpression (new IdentifierExpression (field.Name), AssignmentOperatorType.Assign, new IdentifierExpression ("value"));
+      }
+      
+      if (!pdecl.Setter.IsNull && pdecl.Getter.IsNull) {
+        var field = RemoveBackingStoreAction.ScanSetter (context, pdecl);
+        if (field != null) 
+          return new ReturnStatement (new IdentifierExpression (field.Name));
+      }
+      
+      return new ThrowStatement (new ObjectCreateExpression (context.CreateShortType ("System", "NotImplementedException")));
+    }
+  }
 }

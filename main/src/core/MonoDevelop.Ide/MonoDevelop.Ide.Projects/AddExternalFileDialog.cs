@@ -28,72 +28,72 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects
 {
-	internal partial class AddExternalFileDialog : Gtk.Dialog
-	{
-		public AddExternalFileDialog (string file)
-		{
-			MonoDevelop.Components.IdeTheme.ApplyTheme (this);
-//			HasSeparator = true;
-			this.Build ();
-			radioCopy.Active = true;
-			labelTitle.Markup = string.Format (labelTitle.Text, "<b>" + GLib.Markup.EscapeText (file) + "</b>");
-			Resizable = false;
-			buttonOk.GrabFocus ();
-		}
-		
-		public void ShowKeepOption (string dir)
-		{
-			radioKeep.Show();
-			string here = "." + System.IO.Path.DirectorySeparatorChar;
-			if (!dir.StartsWith (here))
-				dir = here + dir;
-			labelKeep.Markup = string.Format (labelKeep.LabelProp, dir);
-			radioKeep.Active = true;
-		}
+  internal partial class AddExternalFileDialog : Gtk.Dialog
+  {
+    public AddExternalFileDialog (string file)
+    {
+      MonoDevelop.Components.IdeTheme.ApplyTheme (this);
+//      HasSeparator = true;
+      this.Build ();
+      radioCopy.Active = true;
+      labelTitle.Markup = string.Format (labelTitle.Text, "<b>" + GLib.Markup.EscapeText (file) + "</b>");
+      Resizable = false;
+      buttonOk.GrabFocus ();
+    }
+    
+    public void ShowKeepOption (string dir)
+    {
+      radioKeep.Show();
+      string here = "." + System.IO.Path.DirectorySeparatorChar;
+      if (!dir.StartsWith (here))
+        dir = here + dir;
+      labelKeep.Markup = string.Format (labelKeep.LabelProp, dir);
+      radioKeep.Active = true;
+    }
 
-		public void DisableLinkOption ()
-		{
-			radioLink.Hide ();
-		}
-		
-		public bool ShowApplyAll {
-			get { return checkApplyAll.Visible; }
-			set { checkApplyAll.Visible = value; }
-		}
-		
-		public AddAction SelectedAction {
-			get {
-				if (radioCopy.Active)
-					return AddAction.Copy;
-				else if (radioMove.Active)
-					return AddAction.Move;
-				else if (radioLink.Active)
-					return AddAction.Link;
-				else
-					return AddAction.Keep;
-			}
-			set {
-				switch (value) {
-				case AddAction.Copy: radioCopy.Active = true; break;
-				case AddAction.Move: radioMove.Active = true; break;
-				case AddAction.Link: radioLink.Active = true; break;
-				case AddAction.Keep: radioKeep.Active = true; break;
-				}
-			}
-		}
-		
-		public bool ApplyToAll {
-			get { return checkApplyAll.Active; }
-			set { checkApplyAll.Active = value; }
-		}
-	}
-	
-	enum AddAction
-	{
-		Copy,
-		Move,
-		Link,
-		Keep
-	}
+    public void DisableLinkOption ()
+    {
+      radioLink.Hide ();
+    }
+    
+    public bool ShowApplyAll {
+      get { return checkApplyAll.Visible; }
+      set { checkApplyAll.Visible = value; }
+    }
+    
+    public AddAction SelectedAction {
+      get {
+        if (radioCopy.Active)
+          return AddAction.Copy;
+        else if (radioMove.Active)
+          return AddAction.Move;
+        else if (radioLink.Active)
+          return AddAction.Link;
+        else
+          return AddAction.Keep;
+      }
+      set {
+        switch (value) {
+        case AddAction.Copy: radioCopy.Active = true; break;
+        case AddAction.Move: radioMove.Active = true; break;
+        case AddAction.Link: radioLink.Active = true; break;
+        case AddAction.Keep: radioKeep.Active = true; break;
+        }
+      }
+    }
+    
+    public bool ApplyToAll {
+      get { return checkApplyAll.Active; }
+      set { checkApplyAll.Active = value; }
+    }
+  }
+  
+  enum AddAction
+  {
+    Copy,
+    Move,
+    Link,
+    Keep
+  }
 }
 

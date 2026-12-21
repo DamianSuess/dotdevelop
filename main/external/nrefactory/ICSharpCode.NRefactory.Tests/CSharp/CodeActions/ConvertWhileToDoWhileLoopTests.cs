@@ -30,12 +30,12 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertWhileToDoWhileLoopTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimple() {
-			Test<ConvertWhileToDoWhileLoopAction>(@"
+  [TestFixture]
+  public class ConvertWhileToDoWhileLoopTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimple() {
+      Test<ConvertWhileToDoWhileLoopAction>(@"
 class Foo {
 	void Bar(int x) {
 		$while (x > 0) x++;
@@ -48,11 +48,11 @@ class Foo {
 		while (x > 0);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBlock() {
-			Test<ConvertWhileToDoWhileLoopAction>(@"
+    [Test]
+    public void TestBlock() {
+      Test<ConvertWhileToDoWhileLoopAction>(@"
 class Foo {
 	void Bar(int x) {
 		$while (x > 0) { x++; }
@@ -65,16 +65,16 @@ class Foo {
 		} while (x > 0);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledOutOfToken() {
-			TestWrongContext<ConvertWhileToDoWhileLoopAction>(@"
+    [Test]
+    public void TestDisabledOutOfToken() {
+      TestWrongContext<ConvertWhileToDoWhileLoopAction>(@"
 class Foo {
 	void Bar(int x) {
 		while (x > 0) $x++;
 	}
 }");
-		}
-	}
+    }
+  }
 }

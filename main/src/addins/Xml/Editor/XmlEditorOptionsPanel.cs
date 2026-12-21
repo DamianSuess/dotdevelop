@@ -29,27 +29,27 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Xml.Editor
 {
-	/// <summary>
-	/// Configuration settings for the xml editor.
-	/// </summary>
-	class XmlEditorOptionsPanel : OptionsPanel
-	{
-		XmlEditorOptionsPanelWidget widget;
-		
-		public override Control CreatePanelWidget ()
-		{
-			widget = new XmlEditorOptionsPanelWidget();
-			widget.AutoCompleteElements = XmlEditorOptions.AutoCompleteElements;
-			widget.AutoInsertFragments = XmlEditorOptions.AutoInsertFragments;
-			widget.ShowSchemaAnnotation = XmlEditorOptions.ShowSchemaAnnotation;
-			return widget;
-		}
-		
-		public override void ApplyChanges ()
-		{
-			XmlEditorOptions.AutoCompleteElements = widget.AutoCompleteElements;
-			XmlEditorOptions.AutoInsertFragments = widget.AutoInsertFragments;
-			XmlEditorOptions.ShowSchemaAnnotation = widget.ShowSchemaAnnotation;
-		}
-	}
+  /// <summary>
+  /// Configuration settings for the xml editor.
+  /// </summary>
+  class XmlEditorOptionsPanel : OptionsPanel
+  {
+    XmlEditorOptionsPanelWidget widget;
+    
+    public override Control CreatePanelWidget ()
+    {
+      widget = new XmlEditorOptionsPanelWidget();
+      widget.AutoCompleteElements = XmlEditorOptions.AutoCompleteElements;
+      widget.AutoInsertFragments = XmlEditorOptions.AutoInsertFragments;
+      widget.ShowSchemaAnnotation = XmlEditorOptions.ShowSchemaAnnotation;
+      return widget;
+    }
+    
+    public override void ApplyChanges ()
+    {
+      XmlEditorOptions.AutoCompleteElements = widget.AutoCompleteElements;
+      XmlEditorOptions.AutoInsertFragments = widget.AutoInsertFragments;
+      XmlEditorOptions.ShowSchemaAnnotation = widget.ShowSchemaAnnotation;
+    }
+  }
 }

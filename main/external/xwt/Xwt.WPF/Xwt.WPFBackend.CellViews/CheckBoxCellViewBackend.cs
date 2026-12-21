@@ -32,67 +32,67 @@ using SWC = System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	class CheckBoxCellViewBackend: CellViewBackend
-	{
-		public override void OnInitialize (CellView cellView, FrameworkElementFactory factory)
-		{
-			factory.AddHandler (CheckBoxCell.ToggleEvent, new RoutedEventHandler (HandleToggled));
-			base.OnInitialize (cellView, factory);
-		}
+  class CheckBoxCellViewBackend: CellViewBackend
+  {
+    public override void OnInitialize (CellView cellView, FrameworkElementFactory factory)
+    {
+      factory.AddHandler (CheckBoxCell.ToggleEvent, new RoutedEventHandler (HandleToggled));
+      base.OnInitialize (cellView, factory);
+    }
 
-		void HandleToggled(object sender, RoutedEventArgs e)
-		{
-			var view = (ICheckBoxCellViewFrontend) CellView;
-			Load(sender as FrameworkElement);
-			SetCurrentEventRow ();
-			e.Handled = view.RaiseToggled ();
-		}
-	}
+    void HandleToggled(object sender, RoutedEventArgs e)
+    {
+      var view = (ICheckBoxCellViewFrontend) CellView;
+      Load(sender as FrameworkElement);
+      SetCurrentEventRow ();
+      e.Handled = view.RaiseToggled ();
+    }
+  }
 
-	class CheckBoxCell : SWC.CheckBox
-	{
-		public static readonly RoutedEvent ToggleEvent = EventManager.RegisterRoutedEvent ("Toggle", RoutingStrategy.Bubble, typeof (RoutedEventHandler), typeof (ToggleButton));
+  class CheckBoxCell : SWC.CheckBox
+  {
+    public static readonly RoutedEvent ToggleEvent = EventManager.RegisterRoutedEvent ("Toggle", RoutingStrategy.Bubble, typeof (RoutedEventHandler), typeof (ToggleButton));
 
-		public event RoutedEventHandler Toggle {
-			add { AddHandler (ToggleEvent, value); }
-			remove { RemoveHandler (ToggleEvent, value); }
-		}
+    public event RoutedEventHandler Toggle {
+      add { AddHandler (ToggleEvent, value); }
+      remove { RemoveHandler (ToggleEvent, value); }
+    }
 
-		protected virtual void OnToggle (RoutedEventArgs e)
-		{
-			RaiseEvent (e);
-		}
+    protected virtual void OnToggle (RoutedEventArgs e)
+    {
+      RaiseEvent (e);
+    }
 
-		protected override void OnToggle ()
-		{
-			var args = new RoutedEventArgs (ToggleEvent);
-			OnToggle (args);
-			if (!args.Handled)
-				base.OnToggle ();
-		}
-	}
+    protected override void OnToggle ()
+    {
+      var args = new RoutedEventArgs (ToggleEvent);
+      OnToggle (args);
+      if (!args.Handled)
+        base.OnToggle ();
+    }
+  }
 
-	class CheckBoxStateToBoolConverter : IValueConverter
-	{
-		public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			var svalue = value as CheckBoxState?;
-			switch (svalue) {
-			case CheckBoxState.On:
-				return true;
-			case CheckBoxState.Off:
-				return false;
-			}
-			return null;
-		}
+  class CheckBoxStateToBoolConverter : IValueConverter
+  {
+    public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      var svalue = value as CheckBoxState?;
+      switch (svalue) {
+      case CheckBoxState.On:
+        return true;
+      case CheckBoxState.Off:
+        return false;
+      }
+      return null;
+    }
 
-		public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			var bvalue = value as bool?;
-			if (!bvalue.HasValue)
-				return CheckBoxState.Mixed;
-			return bvalue.Value ? CheckBoxState.On : CheckBoxState.Off;
-		}
-	}
+    public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      var bvalue = value as bool?;
+      if (!bvalue.HasValue)
+        return CheckBoxState.Mixed;
+      return bvalue.Value ? CheckBoxState.On : CheckBoxState.Off;
+    }
+  }
 }
 

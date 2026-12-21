@@ -28,11 +28,11 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="An image.")]
-	internal class ImageCodon : ExtensionNode
-	{
-		[NodeAttribute ("resource", "Name of the resource where the image is stored.")]
-		public string Resource { get; private set; }
-	}
+  [ExtensionNode (Description="An image.")]
+  internal class ImageCodon : ExtensionNode
+  {
+    [NodeAttribute ("resource", "Name of the resource where the image is stored.")]
+    public string Resource { get; private set; }
+  }
 }
 

@@ -29,99 +29,99 @@ using System.IO;
 
 namespace MonoDevelop.AspNet.Execution
 {
-	
-	/// <summary>
-	/// This is used to watch for a specific lines in a textwriter. It wraps an (optional) real writer,
-	/// parses lines, and raises events.
-	/// </summary>
-	class LineInterceptingTextWriter : TextWriter
-	{
-		readonly TextWriter innerWriter;
-		System.Text.StringBuilder sb = new System.Text.StringBuilder ();
-		Action onNewLine;
-		bool prevCharWasCR;
-		
-		public LineInterceptingTextWriter (TextWriter innerWriter, Action onNewLine)
-		{
-			this.innerWriter = innerWriter;
-			this.onNewLine = onNewLine;
-			this.MaxLineLength = 256;
-		}
-		
-		public bool FinishedIntercepting {
-			get {
-				return sb == null;
-			}
-			set {
-				if (value)
-					sb = null;
-			}
-		}
-		
-		/// <summary>
-		/// The number of lines that have been captured.
-		/// </summary>
-		public int LineCount { get; private set; }
-		
-		/// <summary>
-		/// The maximum number of characters that will be captured per line.
-		/// </summary>
-		public int MaxLineLength { get; private set; }
-		
-		public string GetLine ()
-		{
-			return sb.ToString ();
-		}
-		
-		public override void Write (char value)
-		{
-			if (innerWriter != null)
-				innerWriter.Write (value);
-		}
-		
-		//the ProcessWrapper only feeds output to this method
-		public override void Write (string value)
-		{
-			if (sb != null) {
-				for (int i = 0; i < value.Length; i++) {
-					char c = value[i];
-					if (c == '\n' || c == '\r') {
-						if (!prevCharWasCR || c == '\r') {
-							LineCount++;
-							if (sb != null && sb.Length > 0)
-								onNewLine ();
-							if (sb != null)
-								sb.Length = 0;
-						}
-					} else if (sb != null && sb.Length < MaxLineLength) {
-						sb.Append (c);
-					}
-					prevCharWasCR = c == '\r';
-				}
-			}
-			if (innerWriter != null)
-				innerWriter.Write (value);
-		}
-		
-		public override void Flush ()
-		{
-			if (innerWriter != null)
-				innerWriter.Flush ();
-		}
-		
-		public override void Close ()
-		{
-			base.Close ();
-			if (innerWriter != null)
-				innerWriter.Close ();
-		}
-		
-		public override System.Text.Encoding Encoding {
-			get {
-				if (innerWriter != null)
-					return innerWriter.Encoding;
-				return System.Text.Encoding.Default;
-			}
-		}
-	}
+  
+  /// <summary>
+  /// This is used to watch for a specific lines in a textwriter. It wraps an (optional) real writer,
+  /// parses lines, and raises events.
+  /// </summary>
+  class LineInterceptingTextWriter : TextWriter
+  {
+    readonly TextWriter innerWriter;
+    System.Text.StringBuilder sb = new System.Text.StringBuilder ();
+    Action onNewLine;
+    bool prevCharWasCR;
+    
+    public LineInterceptingTextWriter (TextWriter innerWriter, Action onNewLine)
+    {
+      this.innerWriter = innerWriter;
+      this.onNewLine = onNewLine;
+      this.MaxLineLength = 256;
+    }
+    
+    public bool FinishedIntercepting {
+      get {
+        return sb == null;
+      }
+      set {
+        if (value)
+          sb = null;
+      }
+    }
+    
+    /// <summary>
+    /// The number of lines that have been captured.
+    /// </summary>
+    public int LineCount { get; private set; }
+    
+    /// <summary>
+    /// The maximum number of characters that will be captured per line.
+    /// </summary>
+    public int MaxLineLength { get; private set; }
+    
+    public string GetLine ()
+    {
+      return sb.ToString ();
+    }
+    
+    public override void Write (char value)
+    {
+      if (innerWriter != null)
+        innerWriter.Write (value);
+    }
+    
+    //the ProcessWrapper only feeds output to this method
+    public override void Write (string value)
+    {
+      if (sb != null) {
+        for (int i = 0; i < value.Length; i++) {
+          char c = value[i];
+          if (c == '\n' || c == '\r') {
+            if (!prevCharWasCR || c == '\r') {
+              LineCount++;
+              if (sb != null && sb.Length > 0)
+                onNewLine ();
+              if (sb != null)
+                sb.Length = 0;
+            }
+          } else if (sb != null && sb.Length < MaxLineLength) {
+            sb.Append (c);
+          }
+          prevCharWasCR = c == '\r';
+        }
+      }
+      if (innerWriter != null)
+        innerWriter.Write (value);
+    }
+    
+    public override void Flush ()
+    {
+      if (innerWriter != null)
+        innerWriter.Flush ();
+    }
+    
+    public override void Close ()
+    {
+      base.Close ();
+      if (innerWriter != null)
+        innerWriter.Close ();
+    }
+    
+    public override System.Text.Encoding Encoding {
+      get {
+        if (innerWriter != null)
+          return innerWriter.Encoding;
+        return System.Text.Encoding.Default;
+      }
+    }
+  }
 }

@@ -30,24 +30,24 @@ using MonoDevelop.Projects.Extensions;
 
 namespace MonoDevelop.Core
 {
-	public abstract class ProjectLoadProgressMonitor : ProgressMonitor
-	{
-		public MonoDevelop.Projects.Solution CurrentSolution { get; set; }
-		public abstract MigrationType ShouldMigrateProject ();
+  public abstract class ProjectLoadProgressMonitor : ProgressMonitor
+  {
+    public MonoDevelop.Projects.Solution CurrentSolution { get; set; }
+    public abstract MigrationType ShouldMigrateProject ();
 
-		public ProjectLoadProgressMonitor ()
-		{
-		}
+    public ProjectLoadProgressMonitor ()
+    {
+    }
 
-		public ProjectLoadProgressMonitor (SynchronizationContext context): base (context)
-		{
-		}
+    public ProjectLoadProgressMonitor (SynchronizationContext context): base (context)
+    {
+    }
 
-		protected override void OnDispose (bool disposing)
-		{
-			CurrentSolution = null;
-			base.OnDispose (disposing);
-		}
-	}
+    protected override void OnDispose (bool disposing)
+    {
+      CurrentSolution = null;
+      base.OnDispose (disposing);
+    }
+  }
 }
 

@@ -30,73 +30,73 @@ using System.Linq;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	public class MSBuildChoose: MSBuildElement
-	{
-		internal override void ReadChildElement (MSBuildXmlReader reader)
-		{
-			MSBuildChooseOption op = null;
-			switch (reader.LocalName) {
-				case "When": op = new MSBuildChooseOption (); break;
-				case "Otherwise": op = new MSBuildChooseOption (true); break;
-			}
-			if (op != null) {
-				op.ParentNode = this;
-				op.Read (reader);
-				ChildNodes = ChildNodes.Add (op);
-			} else
-				base.ReadChildElement (reader);
-		}
+  public class MSBuildChoose: MSBuildElement
+  {
+    internal override void ReadChildElement (MSBuildXmlReader reader)
+    {
+      MSBuildChooseOption op = null;
+      switch (reader.LocalName) {
+        case "When": op = new MSBuildChooseOption (); break;
+        case "Otherwise": op = new MSBuildChooseOption (true); break;
+      }
+      if (op != null) {
+        op.ParentNode = this;
+        op.Read (reader);
+        ChildNodes = ChildNodes.Add (op);
+      } else
+        base.ReadChildElement (reader);
+    }
 
-		internal override string GetElementName ()
-		{
-			return "Choose";
-		}
+    internal override string GetElementName ()
+    {
+      return "Choose";
+    }
 
-		internal IEnumerable<MSBuildChooseOption> GetOptions ()
-		{
-			return ChildNodes.OfType<MSBuildChooseOption> ();
-		}
-	}
+    internal IEnumerable<MSBuildChooseOption> GetOptions ()
+    {
+      return ChildNodes.OfType<MSBuildChooseOption> ();
+    }
+  }
 
-	public class MSBuildChooseOption: MSBuildElement
-	{
-		public MSBuildChooseOption ()
-		{
-		}
+  public class MSBuildChooseOption: MSBuildElement
+  {
+    public MSBuildChooseOption ()
+    {
+    }
 
-		public MSBuildChooseOption (bool isOtherwise)
-		{
-			IsOtherwise = isOtherwise;
-		}
+    public MSBuildChooseOption (bool isOtherwise)
+    {
+      IsOtherwise = isOtherwise;
+    }
 
-		public bool IsOtherwise {
-			get; private set;
-		}
+    public bool IsOtherwise {
+      get; private set;
+    }
 
-		internal override void ReadChildElement (MSBuildXmlReader reader)
-		{
-			MSBuildObject ob = null;
-			switch (reader.LocalName) {
-				case "ItemGroup": ob = new MSBuildItemGroup (); break;
-				case "PropertyGroup": ob = new MSBuildPropertyGroup (); break;
-				case "ImportGroup": ob = new MSBuildImportGroup (); break;
-				case "Choose": ob = new MSBuildChoose (); break;
-				default: ob = new MSBuildXmlElement (); break;
-			}
-			ob.ParentNode = this;
-			ob.Read (reader);
-			ChildNodes = ChildNodes.Add (ob);
-		}
+    internal override void ReadChildElement (MSBuildXmlReader reader)
+    {
+      MSBuildObject ob = null;
+      switch (reader.LocalName) {
+        case "ItemGroup": ob = new MSBuildItemGroup (); break;
+        case "PropertyGroup": ob = new MSBuildPropertyGroup (); break;
+        case "ImportGroup": ob = new MSBuildImportGroup (); break;
+        case "Choose": ob = new MSBuildChoose (); break;
+        default: ob = new MSBuildXmlElement (); break;
+      }
+      ob.ParentNode = this;
+      ob.Read (reader);
+      ChildNodes = ChildNodes.Add (ob);
+    }
 
-		internal override string GetElementName ()
-		{
-			return IsOtherwise ? "Otherwise" : "When";
-		}
+    internal override string GetElementName ()
+    {
+      return IsOtherwise ? "Otherwise" : "When";
+    }
 
-		public IEnumerable<MSBuildObject> GetAllObjects ()
-		{
-			return ChildNodes.OfType<MSBuildObject> ();
-		}
-	}
+    public IEnumerable<MSBuildObject> GetAllObjects ()
+    {
+      return ChildNodes.OfType<MSBuildObject> ();
+    }
+  }
 }
 

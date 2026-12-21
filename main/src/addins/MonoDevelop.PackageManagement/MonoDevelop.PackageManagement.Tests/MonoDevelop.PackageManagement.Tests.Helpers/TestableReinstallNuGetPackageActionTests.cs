@@ -29,69 +29,69 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableReinstallNuGetPackageAction : ReinstallNuGetPackageAction
-	{
-		public FakeNuGetProjectContext ProjectContext;
-		public PackageManagementEvents PackageManagementEvents;
-		public FakeFileRemover FileRemover = new FakeFileRemover ();
-		public TestableInstallNuGetPackageAction InstallAction;
-		public TestableUninstallNuGetPackageAction UninstallAction;
+  class TestableReinstallNuGetPackageAction : ReinstallNuGetPackageAction
+  {
+    public FakeNuGetProjectContext ProjectContext;
+    public PackageManagementEvents PackageManagementEvents;
+    public FakeFileRemover FileRemover = new FakeFileRemover ();
+    public TestableInstallNuGetPackageAction InstallAction;
+    public TestableUninstallNuGetPackageAction UninstallAction;
 
-		public TestableReinstallNuGetPackageAction (
-			FakeDotNetProject project,
-			FakeSolutionManager solutionManager)
-			: this (
-				project,
-				solutionManager,
-				new FakeNuGetProjectContext (),
-				new PackageManagementEvents ())
-		{
-		}
+    public TestableReinstallNuGetPackageAction (
+      FakeDotNetProject project,
+      FakeSolutionManager solutionManager)
+      : this (
+        project,
+        solutionManager,
+        new FakeNuGetProjectContext (),
+        new PackageManagementEvents ())
+    {
+    }
 
-		public TestableReinstallNuGetPackageAction (
-			FakeDotNetProject dotNetProject,
-			FakeSolutionManager solutionManager,
-			FakeNuGetProjectContext projectContext,
-			PackageManagementEvents packageManagementEvents)
-			: base (
-				dotNetProject,
-				solutionManager,
-				projectContext,
-				packageManagementEvents)
-		{
-			ProjectContext = projectContext;
+    public TestableReinstallNuGetPackageAction (
+      FakeDotNetProject dotNetProject,
+      FakeSolutionManager solutionManager,
+      FakeNuGetProjectContext projectContext,
+      PackageManagementEvents packageManagementEvents)
+      : base (
+        dotNetProject,
+        solutionManager,
+        projectContext,
+        packageManagementEvents)
+    {
+      ProjectContext = projectContext;
 
-			PackageManagementEvents = packageManagementEvents;
-		}
+      PackageManagementEvents = packageManagementEvents;
+    }
 
-		protected override IFileRemover GetFileRemover ()
-		{
-			return FileRemover;
-		}
+    protected override IFileRemover GetFileRemover ()
+    {
+      return FileRemover;
+    }
 
-		protected override InstallNuGetPackageAction CreateInstallAction (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject project,
-			IEnumerable<SourceRepository> repositories)
-		{
-			InstallAction = new TestableInstallNuGetPackageAction (
-				repositories,
-				(FakeSolutionManager)solutionManager,
-				(FakeDotNetProject)project);
+    protected override InstallNuGetPackageAction CreateInstallAction (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject project,
+      IEnumerable<SourceRepository> repositories)
+    {
+      InstallAction = new TestableInstallNuGetPackageAction (
+        repositories,
+        (FakeSolutionManager)solutionManager,
+        (FakeDotNetProject)project);
 
-			return InstallAction;
-		}
+      return InstallAction;
+    }
 
-		protected override UninstallNuGetPackageAction CreateUninstallAction (
-			IMonoDevelopSolutionManager solutionManager,
-			IDotNetProject project)
-		{
-			UninstallAction = new TestableUninstallNuGetPackageAction (
-				(FakeSolutionManager)solutionManager,
-				(FakeDotNetProject)project);
+    protected override UninstallNuGetPackageAction CreateUninstallAction (
+      IMonoDevelopSolutionManager solutionManager,
+      IDotNetProject project)
+    {
+      UninstallAction = new TestableUninstallNuGetPackageAction (
+        (FakeSolutionManager)solutionManager,
+        (FakeDotNetProject)project);
 
-			return UninstallAction;
-		}
-	}
+      return UninstallAction;
+    }
+  }
 }
 

@@ -28,15 +28,15 @@ using System;
 
 namespace MonoDevelop.Core.LogReporting
 {
-	public class CrashEventArgs : EventArgs
-	{
-		public string CrashLogPath {
-			get; private set;
-		}
-		
-		public CrashEventArgs (string crashLogPath)
-		{
-			CrashLogPath = crashLogPath;
-		}
-	}
+  public class CrashEventArgs : EventArgs
+  {
+    public string CrashLogPath {
+      get; private set;
+    }
+    
+    public CrashEventArgs (string crashLogPath)
+    {
+      CrashLogPath = crashLogPath;
+    }
+  }
 }

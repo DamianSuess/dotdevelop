@@ -27,15 +27,15 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	class DotNetCommandFactory: ICommandFactory
-	{
-		public ProcessExecutionCommand CreateCommand (string file)
-		{
-			if (file.EndsWith (".exe", StringComparison.OrdinalIgnoreCase) || file.EndsWith (".dll", StringComparison.OrdinalIgnoreCase))
-				return new DotNetExecutionCommand (file);
-			else
-				return null;
-		}
-	}
+  class DotNetCommandFactory: ICommandFactory
+  {
+    public ProcessExecutionCommand CreateCommand (string file)
+    {
+      if (file.EndsWith (".exe", StringComparison.OrdinalIgnoreCase) || file.EndsWith (".dll", StringComparison.OrdinalIgnoreCase))
+        return new DotNetExecutionCommand (file);
+      else
+        return null;
+    }
+  }
 }
 

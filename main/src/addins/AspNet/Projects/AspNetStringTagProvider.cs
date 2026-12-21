@@ -30,27 +30,27 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.AspNet.Projects
 {
-	[Mono.Addins.Extension]
-	class AspNetStringTagProvider : StringTagProvider<AspNetAppProjectFlavor>
-	{
-		public override IEnumerable<StringTagDescription> GetTags ()
-		{
-			yield return new StringTagDescription ("UsesAspNetMvc", "Whether the project uses ASP.NET MVC");
-			yield return new StringTagDescription ("UsesAspNetWebForms", "Whether the project uses ASP.NET Web Forms");
-			yield return new StringTagDescription ("UsesAspNetWebApi", "Whether the project uses ASP.NET Web API");
-		}
+  [Mono.Addins.Extension]
+  class AspNetStringTagProvider : StringTagProvider<AspNetAppProjectFlavor>
+  {
+    public override IEnumerable<StringTagDescription> GetTags ()
+    {
+      yield return new StringTagDescription ("UsesAspNetMvc", "Whether the project uses ASP.NET MVC");
+      yield return new StringTagDescription ("UsesAspNetWebForms", "Whether the project uses ASP.NET Web Forms");
+      yield return new StringTagDescription ("UsesAspNetWebApi", "Whether the project uses ASP.NET Web API");
+    }
 
-		public override object GetTagValue (AspNetAppProjectFlavor instance, string tag)
-		{
-			switch (tag) {
-			case "USESASPNETMVC":
-				return instance.IsAspMvcProject;
-			case "USESASPNETWEBFORMS":
-				return instance.IsAspWebFormsProject;
-			case "USESASPNETWEBAPI":
-				return instance.IsAspWebApiProject;
-			}
-			throw new InvalidOperationException ();
-		}
-	}
+    public override object GetTagValue (AspNetAppProjectFlavor instance, string tag)
+    {
+      switch (tag) {
+      case "USESASPNETMVC":
+        return instance.IsAspMvcProject;
+      case "USESASPNETWEBFORMS":
+        return instance.IsAspWebFormsProject;
+      case "USESASPNETWEBAPI":
+        return instance.IsAspWebApiProject;
+      }
+      throw new InvalidOperationException ();
+    }
+  }
 }

@@ -38,48 +38,48 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public class ClassData
-	{
-		ITypeSymbol cls;
-		Project project;
+  public class ClassData
+  {
+    ITypeSymbol cls;
+    Project project;
 
-		public ClassData (Project p, ITypeSymbol c)
-		{
-			cls = c;
-			project = p;
-		}
+    public ClassData (Project p, ITypeSymbol c)
+    {
+      cls = c;
+      project = p;
+    }
 
-		public ITypeSymbol Class {
-			get { return cls; }
-		}
+    public ITypeSymbol Class {
+      get { return cls; }
+    }
 
-		public Project Project {
-			get { return project; }
-		}
+    public Project Project {
+      get { return project; }
+    }
 
-		internal void UpdateFrom (ClassData cd)
-		{
-			cls = cd.cls;
-			project = cd.project;
-		}
+    internal void UpdateFrom (ClassData cd)
+    {
+      cls = cd.cls;
+      project = cd.project;
+    }
 
-		public override bool Equals (object ob)
-		{
-			ClassData other = ob as ClassData;
-			return (other != null && cls.GetFullName () == other.cls.GetFullName () &&
-					project == other.project);
-		}
+    public override bool Equals (object ob)
+    {
+      ClassData other = ob as ClassData;
+      return (other != null && cls.GetFullName () == other.cls.GetFullName () &&
+          project == other.project);
+    }
 
-		public override int GetHashCode ()
-		{
-			if (project == null)
-				return cls.GetFullName ().GetHashCode ();
-			return (cls.GetFullName () + project.Name).GetHashCode ();
-		}
+    public override int GetHashCode ()
+    {
+      if (project == null)
+        return cls.GetFullName ().GetHashCode ();
+      return (cls.GetFullName () + project.Name).GetHashCode ();
+    }
 
-		public override string ToString ()
-		{
-			return base.ToString () + " [" + cls.GetFullName () + ", " + (project != null ? project.Name : "null") + "]";
-		}
-	}
+    public override string ToString ()
+    {
+      return base.ToString () + " [" + cls.GetFullName () + ", " + (project != null ? project.Name : "null") + "]";
+    }
+  }
 }

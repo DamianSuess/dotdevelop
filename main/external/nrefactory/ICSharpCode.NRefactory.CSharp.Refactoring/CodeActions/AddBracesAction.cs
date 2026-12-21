@@ -30,28 +30,28 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Add braces", Description = "Removes redundant braces around a statement.")]
-	public class AddBracesAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			string keyword;
-			Statement embeddedStatement;
-//			BlockStatement block;
+  [ContextAction("Add braces", Description = "Removes redundant braces around a statement.")]
+  public class AddBracesAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      string keyword;
+      Statement embeddedStatement;
+//      BlockStatement block;
 
-			var curNode = context.GetNode();
-			if (!RemoveBracesAction.IsSpecialNode(curNode, out keyword, out embeddedStatement))
-				yield break;
-			if (embeddedStatement is BlockStatement)
-				yield break;
-			yield return new CodeAction (
-				string.Format(context.TranslateString("Add braces to '{0}'"), keyword),
-				script => {
-					script.Replace(embeddedStatement, new BlockStatement { embeddedStatement.Clone() });
-				}, 
-				curNode
-			);
-		}
-	}
+      var curNode = context.GetNode();
+      if (!RemoveBracesAction.IsSpecialNode(curNode, out keyword, out embeddedStatement))
+        yield break;
+      if (embeddedStatement is BlockStatement)
+        yield break;
+      yield return new CodeAction (
+        string.Format(context.TranslateString("Add braces to '{0}'"), keyword),
+        script => {
+          script.Replace(embeddedStatement, new BlockStatement { embeddedStatement.Clone() });
+        }, 
+        curNode
+      );
+    }
+  }
 }
 

@@ -30,33 +30,33 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ChangeAccessModifierTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestNoEnumMember()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+  [TestFixture]
+  public class ChangeAccessModifierTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestNoEnumMember()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 enum Test
 {
 	$Foo
 }");
-		}
+    }
 
-		[Test]
-		public void TestNoInterfaceMember()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestNoInterfaceMember()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 interface Test
 {
 	void $Foo ();
 }");
-		}
+    }
 
-		[Test]
-		public void TestNoExplicitInterfaceImplementationMember()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestNoExplicitInterfaceImplementationMember()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 interface Test
 {
 	void Foo ();
@@ -65,12 +65,12 @@ class TestClass : Test
 {
 	void $Test.Foo () {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNoOverrideMember()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestNoOverrideMember()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 class TestClass : Test
 {
 	public override string $ToString()
@@ -79,24 +79,24 @@ class TestClass : Test
 	}
 		
 }");
-		}
+    }
 
-		[Test]
-		public void TestType ()
-		{
-			Test<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestType ()
+    {
+      Test<ChangeAccessModifierAction>(@"
 class $Foo
 {
 }", @"
 public class Foo
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodToProtected ()
-		{
-			Test<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestMethodToProtected ()
+    {
+      Test<ChangeAccessModifierAction>(@"
 class Foo
 {
 	void $Bar ()
@@ -109,12 +109,12 @@ class Foo
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPrivateMethodToProtected ()
-		{
-			Test<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestPrivateMethodToProtected ()
+    {
+      Test<ChangeAccessModifierAction>(@"
 class Foo
 {
 	$private void Bar ()
@@ -127,12 +127,12 @@ class Foo
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodToProtectedInternal ()
-		{
-			Test<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestMethodToProtectedInternal ()
+    {
+      Test<ChangeAccessModifierAction>(@"
 class Foo
 {
 	void $Bar ()
@@ -145,12 +145,12 @@ class Foo
 	{
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void TestAccessor ()
-		{
-			Test<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestAccessor ()
+    {
+      Test<ChangeAccessModifierAction>(@"
 class Foo
 {
 	public int Bar
@@ -165,12 +165,12 @@ class Foo
 		get; private set;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestStrictAccessor ()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestStrictAccessor ()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 class Foo
 {
 	private int Bar
@@ -178,12 +178,12 @@ class Foo
 		get; $set;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestChangeAccessor ()
-		{
-			Test<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestChangeAccessor ()
+    {
+      Test<ChangeAccessModifierAction>(@"
 class Foo
 {
 	public int Bar
@@ -198,32 +198,32 @@ class Foo
 		get; protected set;
 	}
 }");
-		}
-	
-		[Test]
-		public void TestReturnTypeWrongContext()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+    }
+  
+    [Test]
+    public void TestReturnTypeWrongContext()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 class Test
 {
 	public $void Foo () {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWrongModiferContext()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"
+    [Test]
+    public void TestWrongModiferContext()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"
 class Test
 {
 	public $virtual void Foo () {}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMethodImplementingInterface()
-		{
-			TestWrongContext<ChangeAccessModifierAction>(@"using System;
+    [Test]
+    public void TestMethodImplementingInterface()
+    {
+      TestWrongContext<ChangeAccessModifierAction>(@"using System;
 
 class BaseClass : IDisposable
 {
@@ -231,9 +231,9 @@ class BaseClass : IDisposable
 	{
 	}
 }");
-		}
+    }
 
 
-	}
+  }
 }
 

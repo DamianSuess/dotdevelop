@@ -36,117 +36,117 @@ using System.IO;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	interface IEditorThemeProvider
-	{
-		string Name { get; }
-		EditorTheme GetEditorTheme ();
-	}
+  interface IEditorThemeProvider
+  {
+    string Name { get; }
+    EditorTheme GetEditorTheme ();
+  }
 
-	enum EditorThemeFormat
-	{
-		XamarinStudio,
-		VisualStudio,
-		TextMate,
-		TextMateJson
-	}
+  enum EditorThemeFormat
+  {
+    XamarinStudio,
+    VisualStudio,
+    TextMate,
+    TextMateJson
+  }
 
-	abstract class AbstractThemeProvider : IEditorThemeProvider
-	{
-		readonly Func<IStreamProvider> getStreamProvider;
-		public string Name { get; }
+  abstract class AbstractThemeProvider : IEditorThemeProvider
+  {
+    readonly Func<IStreamProvider> getStreamProvider;
+    public string Name { get; }
 
-		AbstractThemeProvider (string name, Func<IStreamProvider> getStreamProvider)
-		{
-			this.Name = name;
-			this.getStreamProvider = getStreamProvider;
-		}
+    AbstractThemeProvider (string name, Func<IStreamProvider> getStreamProvider)
+    {
+      this.Name = name;
+      this.getStreamProvider = getStreamProvider;
+    }
 
-		protected abstract EditorTheme LoadTheme (Stream stream);
+    protected abstract EditorTheme LoadTheme (Stream stream);
 
-		EditorTheme theme;
+    EditorTheme theme;
 
-		static HashSet<string> faultedThemes = new HashSet<string> ();
+    static HashSet<string> faultedThemes = new HashSet<string> ();
 
-		public EditorTheme GetEditorTheme ()
-		{
-			if (theme != null)
-				return theme;
-			try {
-				using (var stream = getStreamProvider ().Open ()) {
-					theme = LoadTheme (stream);
-				}
-				return theme;
-			} catch (Exception e) {
-				if (faultedThemes.Add (Name)) {
-					MessageService.ShowError (GettextCatalog.GetString ("Error while loading theme: {0}", Name), e);
-					LoggingService.LogError ("Error while loading theme :" + Name, e);
-				}
-				return null;
-			}
-		}
-		public static IEditorThemeProvider CreateProvider (EditorThemeFormat format, string name, Func<IStreamProvider> getStreamProvider)
-		{
-			switch (format) {
-			case EditorThemeFormat.XamarinStudio:
-				return new XamarinStudioFormatThemeProvider (name, getStreamProvider);
-			case EditorThemeFormat.VisualStudio:
-				return new VisualStudioThemeProvider (name, getStreamProvider);
-			case EditorThemeFormat.TextMate:
-				return new TextMateThemeProvider (name, getStreamProvider);
-			default:
-				throw new InvalidOperationException ("Unknown editor theme format " + format);
-			}
-		}
+    public EditorTheme GetEditorTheme ()
+    {
+      if (theme != null)
+        return theme;
+      try {
+        using (var stream = getStreamProvider ().Open ()) {
+          theme = LoadTheme (stream);
+        }
+        return theme;
+      } catch (Exception e) {
+        if (faultedThemes.Add (Name)) {
+          MessageService.ShowError (GettextCatalog.GetString ("Error while loading theme: {0}", Name), e);
+          LoggingService.LogError ("Error while loading theme :" + Name, e);
+        }
+        return null;
+      }
+    }
+    public static IEditorThemeProvider CreateProvider (EditorThemeFormat format, string name, Func<IStreamProvider> getStreamProvider)
+    {
+      switch (format) {
+      case EditorThemeFormat.XamarinStudio:
+        return new XamarinStudioFormatThemeProvider (name, getStreamProvider);
+      case EditorThemeFormat.VisualStudio:
+        return new VisualStudioThemeProvider (name, getStreamProvider);
+      case EditorThemeFormat.TextMate:
+        return new TextMateThemeProvider (name, getStreamProvider);
+      default:
+        throw new InvalidOperationException ("Unknown editor theme format " + format);
+      }
+    }
 
-		#region Format implementations
+    #region Format implementations
 
-		class XamarinStudioFormatThemeProvider : AbstractThemeProvider
-		{
-			public XamarinStudioFormatThemeProvider (string name, Func<IStreamProvider> getStreamProvider) : base (name, getStreamProvider)
-			{
-			}
+    class XamarinStudioFormatThemeProvider : AbstractThemeProvider
+    {
+      public XamarinStudioFormatThemeProvider (string name, Func<IStreamProvider> getStreamProvider) : base (name, getStreamProvider)
+      {
+      }
 
-			protected override EditorTheme LoadTheme (Stream stream) => OldFormat.ImportColorScheme (stream);
-		}
+      protected override EditorTheme LoadTheme (Stream stream) => OldFormat.ImportColorScheme (stream);
+    }
 
-		class TextMateThemeProvider : AbstractThemeProvider
-		{
-			public TextMateThemeProvider (string name, Func<IStreamProvider> getStreamProvider) : base (name, getStreamProvider)
-			{
-			}
+    class TextMateThemeProvider : AbstractThemeProvider
+    {
+      public TextMateThemeProvider (string name, Func<IStreamProvider> getStreamProvider) : base (name, getStreamProvider)
+      {
+      }
 
-			protected override EditorTheme LoadTheme (Stream stream) => TextMateFormat.LoadEditorTheme (stream);
-		}
+      protected override EditorTheme LoadTheme (Stream stream) => TextMateFormat.LoadEditorTheme (stream);
+    }
 
-		class VisualStudioThemeProvider : AbstractThemeProvider
-		{
-			string file;
+    class VisualStudioThemeProvider : AbstractThemeProvider
+    {
+      string file;
 
-			public VisualStudioThemeProvider (string file, Func<IStreamProvider> getStreamProvider) : base (System.IO.Path.GetFileNameWithoutExtension (file), getStreamProvider)
-			{
-				this.file = file;
-			}
+      public VisualStudioThemeProvider (string file, Func<IStreamProvider> getStreamProvider) : base (System.IO.Path.GetFileNameWithoutExtension (file), getStreamProvider)
+      {
+        this.file = file;
+      }
 
-			protected override EditorTheme LoadTheme (Stream stream)
-			{
-				try {
-					return OldFormat.ImportVsSetting (Name, stream);
-				} catch (StyleImportException e) {
-					switch (e.Reason) {
-					case StyleImportException.ImportFailReason.Unknown:
-						LoggingService.LogWarning ("Unknown error in theme file : " + file, e);
-						break;
-					case StyleImportException.ImportFailReason.NoValidColorsFound:
-						LoggingService.LogWarning ("No colors defined in vssettings : " + file, e);
-						break;
-					}
-					return null;
-				} catch (Exception e) {
-					LoggingService.LogWarning ("Invalid theme : " + file, e);
-					return null;
-				}
-			}
-		}
-		#endregion
-	}
+      protected override EditorTheme LoadTheme (Stream stream)
+      {
+        try {
+          return OldFormat.ImportVsSetting (Name, stream);
+        } catch (StyleImportException e) {
+          switch (e.Reason) {
+          case StyleImportException.ImportFailReason.Unknown:
+            LoggingService.LogWarning ("Unknown error in theme file : " + file, e);
+            break;
+          case StyleImportException.ImportFailReason.NoValidColorsFound:
+            LoggingService.LogWarning ("No colors defined in vssettings : " + file, e);
+            break;
+          }
+          return null;
+        } catch (Exception e) {
+          LoggingService.LogWarning ("Invalid theme : " + file, e);
+          return null;
+        }
+      }
+    }
+    #endregion
+  }
 }

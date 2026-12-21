@@ -33,13 +33,13 @@ using MonoDevelop.Projects.Text;
 namespace MonoDevelop.Ide.TextEditing
 {
 
-	public enum VerticalAlignment
-	{
-		LineTop,
-		LineBottom,
-		LineCenter,
-		AboveLine,
-		BelowLine
-	}
-	
-	}
+  public enum VerticalAlignment
+  {
+    LineTop,
+    LineBottom,
+    LineCenter,
+    AboveLine,
+    BelowLine
+  }
+  
+  }

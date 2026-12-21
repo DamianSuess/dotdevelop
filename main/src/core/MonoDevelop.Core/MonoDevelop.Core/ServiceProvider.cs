@@ -30,32 +30,32 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	/// <summary>
-	/// Defines a mechanism for retrieving a service object
-	/// </summary>
-	public abstract class ServiceProvider
-	{
-		/// <summary>
-		/// Returns the service of the provided type, creating and initializing it if necessary
-		/// </summary>
-		/// <returns>The service.</returns>
-		/// <typeparam name="T">The type of the service being requested</typeparam>
-		public abstract Task<T> GetService<T> () where T:class;
+  /// <summary>
+  /// Defines a mechanism for retrieving a service object
+  /// </summary>
+  public abstract class ServiceProvider
+  {
+    /// <summary>
+    /// Returns the service of the provided type, creating and initializing it if necessary
+    /// </summary>
+    /// <returns>The service.</returns>
+    /// <typeparam name="T">The type of the service being requested</typeparam>
+    public abstract Task<T> GetService<T> () where T:class;
 
-		/// <summary>
-		/// Returns the service of the provided type if it has been initialized, null otherwise
-		/// </summary>
-		/// <returns>The service.</returns>
-		/// <typeparam name="T">The type of the service being requested</typeparam>
-		public abstract T PeekService<T> () where T : class;
+    /// <summary>
+    /// Returns the service of the provided type if it has been initialized, null otherwise
+    /// </summary>
+    /// <returns>The service.</returns>
+    /// <typeparam name="T">The type of the service being requested</typeparam>
+    public abstract T PeekService<T> () where T : class;
 
-		/// <summary>
-		/// Executes an action when a service is initialized
-		/// </summary>
-		/// <param name="action">Action to run</param>
-		/// <typeparam name="T">Service type</typeparam>
-		/// <returns>A registration object that can be disposed to unregister the callback</returns>
-		/// <remarks>This method does not cause the initialization of the service.</remarks>
-		public abstract IDisposable WhenServiceInitialized<T> (Action<T> action) where T : class;
-	}
+    /// <summary>
+    /// Executes an action when a service is initialized
+    /// </summary>
+    /// <param name="action">Action to run</param>
+    /// <typeparam name="T">Service type</typeparam>
+    /// <returns>A registration object that can be disposed to unregister the callback</returns>
+    /// <remarks>This method does not cause the initialization of the service.</remarks>
+    public abstract IDisposable WhenServiceInitialized<T> (Action<T> action) where T : class;
+  }
 }

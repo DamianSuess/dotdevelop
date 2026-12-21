@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantArgumentDefaultValueIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+  [TestFixture]
+  public class RedundantArgumentDefaultValueIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22)
@@ -54,13 +54,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestNamedArgument()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void TestNamedArgument()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22)
@@ -77,12 +77,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestMultipleRemoveFirst()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void TestMultipleRemoveFirst()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22, int test = 3)
@@ -101,12 +101,12 @@ class Test
 	}
 }
 ", 0);
-		}
+    }
 
-		[Test]
-		public void TestMultipleRemoveSecond()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void TestMultipleRemoveSecond()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22, int test = 3)
@@ -125,12 +125,12 @@ class Test
 	}
 }
 ", 1);
-		}
-	
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantArgumentDefaultValueIssue>(@"
+    }
+  
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22)
@@ -138,12 +138,12 @@ class Test
 		Bar (21);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase2()
-		{
-			TestWrongContext<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void TestInvalidCase2()
+    {
+      TestWrongContext<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22, int bar = 3)
@@ -151,12 +151,12 @@ class Test
 		Bar (22, 4);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public void Bar (int foo = 22)
@@ -167,12 +167,12 @@ class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestConstructor()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    }
+  
+    [Test]
+    public void TestConstructor()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public Test (int a, int b, int c = 4711)
@@ -189,12 +189,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestIndexer()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void TestIndexer()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class Test
 { 
 	public int this [int a, int b = 2] {
@@ -213,12 +213,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void SimpleCase()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void SimpleCase()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	void Foo(string a1 = ""a1"")
@@ -241,12 +241,12 @@ class TestClass
 		Foo ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ChecksConstructors()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void ChecksConstructors()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	public TestClass(string a1 = ""a1"")
@@ -269,12 +269,12 @@ class TestClass
 		var foo = new TestClass ();
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void IgnoresAllParametersPreceedingANeededOne()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void IgnoresAllParametersPreceedingANeededOne()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	void Foo(string a1 = ""a1"", string a2 = ""a2"", string a3 = ""a3"")
@@ -297,12 +297,12 @@ class TestClass
 		Foo (""a1"", ""Another string"");
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ChecksParametersIfParamsAreUnused()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Test]
+    public void ChecksParametersIfParamsAreUnused()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	void Foo(string a1 = ""a1"", string a2 = ""a2"", string a3 = ""a3"", params string[] extraStrings)
@@ -325,12 +325,12 @@ class TestClass
 		Foo ();
 	}
 }", 0);
-		}
+    }
 
-		[Test]
-		public void IgnoresIfParamsAreUsed()
-		{
-			var input = @"
+    [Test]
+    public void IgnoresIfParamsAreUsed()
+    {
+      var input = @"
 class TestClass
 {
 	void Foo(string a1 = ""a1"", string a2 = ""a2"", string a3 = ""a3"", params string[] extraStrings)
@@ -342,16 +342,16 @@ class TestClass
 		Foo (""a1"", ""a2"", ""a3"", ""extraString"");
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantArgumentDefaultValueIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantArgumentDefaultValueIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Ignore("Fixme")]
-		[Test]
-		public void NamedArgument()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Ignore("Fixme")]
+    [Test]
+    public void NamedArgument()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	void Foo(string a1 = ""a1"", string a2 = ""a2"")
@@ -374,13 +374,13 @@ class TestClass
 		Foo ();
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme")]
-		[Test]
-		public void DoesNotStopAtDifferingNamedParameters()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Ignore("Fixme")]
+    [Test]
+    public void DoesNotStopAtDifferingNamedParameters()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	void Foo(string a1 = ""a1"", string a2 = ""a2"", string a3 = ""a3"")
@@ -403,13 +403,13 @@ class TestClass
 		Foo (a3: ""non-default"");
 	}
 }");
-		}
+    }
 
-		[Ignore("Fixme")]
-		[Test]
-		public void DoesNotStopAtNamedParamsArray()
-		{
-			Test<RedundantArgumentDefaultValueIssue>(@"
+    [Ignore("Fixme")]
+    [Test]
+    public void DoesNotStopAtNamedParamsArray()
+    {
+      Test<RedundantArgumentDefaultValueIssue>(@"
 class TestClass
 {
 	void Foo(string a1 = ""a1"", string a2 = ""a2"", params string[] extras)
@@ -434,8 +434,8 @@ class TestClass
 });
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

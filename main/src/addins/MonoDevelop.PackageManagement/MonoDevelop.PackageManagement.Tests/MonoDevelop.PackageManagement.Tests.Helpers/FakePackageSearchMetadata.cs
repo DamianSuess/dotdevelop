@@ -34,65 +34,65 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakePackageSearchMetadata : IPackageSearchMetadata
-	{
-		public string Authors { get; set; }
+  public class FakePackageSearchMetadata : IPackageSearchMetadata
+  {
+    public string Authors { get; set; }
 
-		public List<PackageDependencyGroup> DependencySetsList = new List<PackageDependencyGroup> ();
+    public List<PackageDependencyGroup> DependencySetsList = new List<PackageDependencyGroup> ();
 
-		public IEnumerable<PackageDependencyGroup> DependencySets {
-			get { return DependencySetsList; }
-		}
+    public IEnumerable<PackageDependencyGroup> DependencySets {
+      get { return DependencySetsList; }
+    }
 
-		public string Description { get; set; }
+    public string Description { get; set; }
 
-		public long? DownloadCount { get; set; }
+    public long? DownloadCount { get; set; }
 
-		public Uri IconUrl { get; set; }
+    public Uri IconUrl { get; set; }
 
-		public PackageIdentity Identity { get; set; }
+    public PackageIdentity Identity { get; set; }
 
-		public Uri LicenseUrl { get; set; }
+    public Uri LicenseUrl { get; set; }
 
-		public string Owners { get; set; }
+    public string Owners { get; set; }
 
-		public Uri ProjectUrl { get; set; }
+    public Uri ProjectUrl { get; set; }
 
-		public Uri ReadmeUrl { get; }       // Added for release 5.8.0
+    public Uri ReadmeUrl { get; }       // Added for release 5.8.0
 
-		public DateTimeOffset? Published { get; set; }
+    public DateTimeOffset? Published { get; set; }
 
-		public Uri ReportAbuseUrl { get; set; }
+    public Uri ReportAbuseUrl { get; set; }
 
-		public bool RequireLicenseAcceptance { get; set; }
+    public bool RequireLicenseAcceptance { get; set; }
 
-		public string Summary { get; set; }
+    public string Summary { get; set; }
 
-		public string Tags { get; set; }
+    public string Tags { get; set; }
 
-		public string Title { get; set; }
+    public string Title { get; set; }
 
-		public bool IsListed { get; set; }
+    public bool IsListed { get; set; }
 
-		public bool PrefixReserved { get; set; }
+    public bool PrefixReserved { get; set; }
 
-		public LicenseMetadata LicenseMetadata { get; set; }
+    public LicenseMetadata LicenseMetadata { get; set; }
 
-		public Uri PackageDetailsUrl { get; set; }
+    public Uri PackageDetailsUrl { get; set; }
 
-		public Task<IEnumerable<VersionInfo>> GetVersionsAsync ()
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<IEnumerable<VersionInfo>> GetVersionsAsync ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Task<PackageDeprecationMetadata> GetDeprecationMetadataAsync ()
-		{
-			throw new NotImplementedException ();
-		}
-	
-		public IEnumerable<PackageVulnerabilityMetadata> Vulnerabilities { get; }	// Added for release 5.8.0
+    public Task<PackageDeprecationMetadata> GetDeprecationMetadataAsync ()
+    {
+      throw new NotImplementedException ();
+    }
+  
+    public IEnumerable<PackageVulnerabilityMetadata> Vulnerabilities { get; }  // Added for release 5.8.0
 
 
-	}
+  }
 }
 

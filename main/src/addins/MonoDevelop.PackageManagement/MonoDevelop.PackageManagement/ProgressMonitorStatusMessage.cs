@@ -28,48 +28,48 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProgressMonitorStatusMessage
-	{
-		string success;
-		string error;
-		string warning;
+  internal class ProgressMonitorStatusMessage
+  {
+    string success;
+    string error;
+    string warning;
 
-		public ProgressMonitorStatusMessage (string status, string success, string error, string warning)
-		{
-			Status = status;
-			this.success = success;
-			this.error = error;
-			this.warning = warning;
-		}
+    public ProgressMonitorStatusMessage (string status, string success, string error, string warning)
+    {
+      Status = status;
+      this.success = success;
+      this.error = error;
+      this.warning = warning;
+    }
 
-		public string Status { get; private set; }
+    public string Status { get; private set; }
 
-		public string Success {
-			get { return GetSuccessMessage (); }
-		}
+    public string Success {
+      get { return GetSuccessMessage (); }
+    }
 
-		public string Error {
-			get { return GetErrorMessage (); }
-		}
+    public string Error {
+      get { return GetErrorMessage (); }
+    }
 
-		public string Warning {
-			get { return GetWarningMessage (); }
-		}
+    public string Warning {
+      get { return GetWarningMessage (); }
+    }
 
-		protected virtual string GetSuccessMessage ()
-		{
-			return success;
-		}
+    protected virtual string GetSuccessMessage ()
+    {
+      return success;
+    }
 
-		protected virtual string GetErrorMessage ()
-		{
-			return error;
-		}
+    protected virtual string GetErrorMessage ()
+    {
+      return error;
+    }
 
-		protected virtual string GetWarningMessage ()
-		{
-			return warning;
-		}
-	}
+    protected virtual string GetWarningMessage ()
+    {
+      return warning;
+    }
+  }
 }
 

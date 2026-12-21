@@ -2,8 +2,8 @@
 // Unit tests for CompareWithEmptyStringEfficientlyRule
 //
 // Authors:
-//	Nidhi Rawal <sonu2404@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Nidhi Rawal <sonu2404@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (c) <2007> Nidhi Rawal
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -37,244 +37,244 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Performance {
 
-	[TestFixture]
-	public class CompareWithEmptyStringEfficientlyTest : MethodRuleTestFixture<CompareWithEmptyStringEfficientlyRule> {
+  [TestFixture]
+  public class CompareWithEmptyStringEfficientlyTest : MethodRuleTestFixture<CompareWithEmptyStringEfficientlyRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// has no body
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// has no call to other methods
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // has no body
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // has no call to other methods
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public class UsingStringEquals {
-			string s = "";
-			public static void Main (string [] args)
-			{
-				UsingStringEquals u = new UsingStringEquals ();
-				if (u.s.Equals ("")) {
-				}
-			}
-		}
+    public class UsingStringEquals {
+      string s = "";
+      public static void Main (string [] args)
+      {
+        UsingStringEquals u = new UsingStringEquals ();
+        if (u.s.Equals ("")) {
+        }
+      }
+    }
 
-		public class UsingStringEqualsEmpty {
-			string s = "";
-			public static void Main (string [] args)
-			{
-				UsingStringEqualsEmpty u = new UsingStringEqualsEmpty ();
-				if (u.s.Equals (String.Empty)) {
-				}
-			}
-		}
+    public class UsingStringEqualsEmpty {
+      string s = "";
+      public static void Main (string [] args)
+      {
+        UsingStringEqualsEmpty u = new UsingStringEqualsEmpty ();
+        if (u.s.Equals (String.Empty)) {
+        }
+      }
+    }
 
-		public class UsingStringLength {
-			string s = "";
-			public static void Main (string [] args)
-			{
-				UsingStringLength u = new UsingStringLength ();
-				if (u.s.Length == 0) {
-				}
-			}
-		}
+    public class UsingStringLength {
+      string s = "";
+      public static void Main (string [] args)
+      {
+        UsingStringLength u = new UsingStringLength ();
+        if (u.s.Length == 0) {
+        }
+      }
+    }
 
-		public class UsingEqualsWithNonStringArg {
-			int i = 0;
-			public static void Main (string [] args)
-			{
-				UsingEqualsWithNonStringArg u = new UsingEqualsWithNonStringArg ();
-				if (u.i.Equals (1)) {
-				}
-			}
-		}
+    public class UsingEqualsWithNonStringArg {
+      int i = 0;
+      public static void Main (string [] args)
+      {
+        UsingEqualsWithNonStringArg u = new UsingEqualsWithNonStringArg ();
+        if (u.i.Equals (1)) {
+        }
+      }
+    }
 
-		public class AnotherUseOfEqualsWithEmptyString {
-			string s = "abc";
-			public static void Main (string [] args)
-			{
-				AnotherUseOfEqualsWithEmptyString a = new AnotherUseOfEqualsWithEmptyString ();
-				bool b = a.s.Equals ("");
-			}
-		}
+    public class AnotherUseOfEqualsWithEmptyString {
+      string s = "abc";
+      public static void Main (string [] args)
+      {
+        AnotherUseOfEqualsWithEmptyString a = new AnotherUseOfEqualsWithEmptyString ();
+        bool b = a.s.Equals ("");
+      }
+    }
 
-		public class AnotherUseOfEqualsWithStringEmpty {
-			string s = "abc";
-			public static void Main (string [] args)
-			{
-				AnotherUseOfEqualsWithStringEmpty a = new AnotherUseOfEqualsWithStringEmpty ();
-				bool b = a.s.Equals (String.Empty);
-			}
-		}
+    public class AnotherUseOfEqualsWithStringEmpty {
+      string s = "abc";
+      public static void Main (string [] args)
+      {
+        AnotherUseOfEqualsWithStringEmpty a = new AnotherUseOfEqualsWithStringEmpty ();
+        bool b = a.s.Equals (String.Empty);
+      }
+    }
 
-		public class OneMoreUseOfEqualsWithEmptyString {
-			string s = "";
-			public static void Main (string [] args)
-			{
-				OneMoreUseOfEqualsWithEmptyString o = new OneMoreUseOfEqualsWithEmptyString ();
-				if (o.s.Equals ("")) {
-					bool b = o.s.Equals ("");
-				}
-			}
-		}
+    public class OneMoreUseOfEqualsWithEmptyString {
+      string s = "";
+      public static void Main (string [] args)
+      {
+        OneMoreUseOfEqualsWithEmptyString o = new OneMoreUseOfEqualsWithEmptyString ();
+        if (o.s.Equals ("")) {
+          bool b = o.s.Equals ("");
+        }
+      }
+    }
 
-		public class UsingEqualsWithNonEmptyString {
-			string s = "";
-			public static void Main (string [] args)
-			{
-				UsingEqualsWithNonEmptyString u = new UsingEqualsWithNonEmptyString ();
-				if (u.s.Equals ("abc")) {
-				}
-			}
-		}
+    public class UsingEqualsWithNonEmptyString {
+      string s = "";
+      public static void Main (string [] args)
+      {
+        UsingEqualsWithNonEmptyString u = new UsingEqualsWithNonEmptyString ();
+        if (u.s.Equals ("abc")) {
+        }
+      }
+    }
 
-		[Test]
-		public void MainComparingStrings ()
-		{
-			AssertRuleFailure<UsingStringEquals> ("Main");
-			AssertRuleFailure<UsingStringEqualsEmpty> ("Main");
-			
-			AssertRuleSuccess<UsingStringLength> ("Main");
-			AssertRuleSuccess<UsingEqualsWithNonStringArg> ("Main");
+    [Test]
+    public void MainComparingStrings ()
+    {
+      AssertRuleFailure<UsingStringEquals> ("Main");
+      AssertRuleFailure<UsingStringEqualsEmpty> ("Main");
+      
+      AssertRuleSuccess<UsingStringLength> ("Main");
+      AssertRuleSuccess<UsingEqualsWithNonStringArg> ("Main");
 
-			AssertRuleFailure<AnotherUseOfEqualsWithEmptyString> ("Main");
-			AssertRuleFailure<AnotherUseOfEqualsWithStringEmpty> ("Main");
-			AssertRuleFailure<OneMoreUseOfEqualsWithEmptyString> ("Main");
-			AssertRuleSuccess<UsingEqualsWithNonEmptyString> ("Main");
-		}
+      AssertRuleFailure<AnotherUseOfEqualsWithEmptyString> ("Main");
+      AssertRuleFailure<AnotherUseOfEqualsWithStringEmpty> ("Main");
+      AssertRuleFailure<OneMoreUseOfEqualsWithEmptyString> ("Main");
+      AssertRuleSuccess<UsingEqualsWithNonEmptyString> ("Main");
+    }
 
 
-		public bool WrapperLiteral (string s)
-		{
-			return s.Equals ("");
-		}
+    public bool WrapperLiteral (string s)
+    {
+      return s.Equals ("");
+    }
 
-		public bool WrapperEmpty (string s)
-		{
-			return s.Equals (String.Empty);
-		}
+    public bool WrapperEmpty (string s)
+    {
+      return s.Equals (String.Empty);
+    }
 
-		[Test]
-		public void WrapperEqualsString ()
-		{
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperLiteral");
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperEmpty");
-		}
+    [Test]
+    public void WrapperEqualsString ()
+    {
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperLiteral");
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperEmpty");
+    }
 
-		public bool WrapperObjectLiteral (string s)
-		{
-			return s.Equals ((object) String.Empty);
-		}
+    public bool WrapperObjectLiteral (string s)
+    {
+      return s.Equals ((object) String.Empty);
+    }
 
-		public bool WrapperObjectEmpty (string s)
-		{
-			return s.Equals ((object) "");
-		}
+    public bool WrapperObjectEmpty (string s)
+    {
+      return s.Equals ((object) "");
+    }
 
-		[Test]
-		public void WrapperEqualsObject ()
-		{
-			// [g]mcs emit a "callvirt System.Boolean System.String::Equals(System.Object)"
-			// while csc emits "callvirt System.Boolean System.Object::Equals(System.Object)"
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperObjectLiteral");
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperObjectEmpty");
-		}
+    [Test]
+    public void WrapperEqualsObject ()
+    {
+      // [g]mcs emit a "callvirt System.Boolean System.String::Equals(System.Object)"
+      // while csc emits "callvirt System.Boolean System.Object::Equals(System.Object)"
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperObjectLiteral");
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("WrapperObjectEmpty");
+    }
 
-		public bool OperatorEqualsLiteral (string s)
-		{
-			return (s == "");
-		}
+    public bool OperatorEqualsLiteral (string s)
+    {
+      return (s == "");
+    }
 
-		public bool OperatorEqualsStringEmpty (string s)
-		{
-			return (s == String.Empty);
-		}
+    public bool OperatorEqualsStringEmpty (string s)
+    {
+      return (s == String.Empty);
+    }
 
-		public bool OperatorInequalsLiteral (string s)
-		{
-			return (s != "");
-		}
+    public bool OperatorInequalsLiteral (string s)
+    {
+      return (s != "");
+    }
 
-		public bool OperatorInequalsStringEmpty (string s)
-		{
-			return (s != String.Empty);
-		}
+    public bool OperatorInequalsStringEmpty (string s)
+    {
+      return (s != String.Empty);
+    }
 
-		public bool OperatorEqualsString (string s)
-		{
-			return (s == "gendarme");
-		}
+    public bool OperatorEqualsString (string s)
+    {
+      return (s == "gendarme");
+    }
 
-		public bool OperatorInequalsString (string s)
-		{
-			return (s != "gendarme");
-		}
+    public bool OperatorInequalsString (string s)
+    {
+      return (s != "gendarme");
+    }
 
-		[Test]
-		public void Operators ()
-		{
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorEqualsLiteral");
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorEqualsStringEmpty");
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorInequalsLiteral");
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorInequalsStringEmpty");
+    [Test]
+    public void Operators ()
+    {
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorEqualsLiteral");
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorEqualsStringEmpty");
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorInequalsLiteral");
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("OperatorInequalsStringEmpty");
 
-			AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("OperatorEqualsString");
-			AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("OperatorInequalsString");
-		}
+      AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("OperatorEqualsString");
+      AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("OperatorInequalsString");
+    }
 
-		public bool TwoParameters ()
-		{
-			return Object.Equals ("", String.Empty);
-		}
+    public bool TwoParameters ()
+    {
+      return Object.Equals ("", String.Empty);
+    }
 
-		static string static_string;
-		string instance_string;
+    static string static_string;
+    string instance_string;
 
-		public bool Fields ()
-		{
-			return ("".Equals (static_string) || String.Empty.Equals (instance_string));
-		}
+    public bool Fields ()
+    {
+      return ("".Equals (static_string) || String.Empty.Equals (instance_string));
+    }
 
-		public bool NewobjAndEquality ()
-		{
-			DateTime dt = new DateTime ();
-			return dt == DateTime.UtcNow;
-		}
+    public bool NewobjAndEquality ()
+    {
+      DateTime dt = new DateTime ();
+      return dt == DateTime.UtcNow;
+    }
 
-		[Test]
-		public void BetterCoverage ()
-		{
-			AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("TwoParameters");
-			AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("Fields");
-			AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("NewobjAndEquality");
-		}
+    [Test]
+    public void BetterCoverage ()
+    {
+      AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("TwoParameters");
+      AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("Fields");
+      AssertRuleSuccess<CompareWithEmptyStringEfficientlyTest> ("NewobjAndEquality");
+    }
 
-		static bool CheckString (string val)
-		{
-			return (val.Length % 2 == 0);
-		}
+    static bool CheckString (string val)
+    {
+      return (val.Length % 2 == 0);
+    }
 
-		static void ThrowValidationException (string a, string b, string c)
-		{
-		}
+    static void ThrowValidationException (string a, string b, string c)
+    {
+    }
 
-		// from mcs/class/System.Web/System.Web/HttpRequest.cs
-		static void ValidateNameValueCollection (string name, NameValueCollection coll)
-		{
-			if (coll == null)
-				return;
+    // from mcs/class/System.Web/System.Web/HttpRequest.cs
+    static void ValidateNameValueCollection (string name, NameValueCollection coll)
+    {
+      if (coll == null)
+        return;
 
-			foreach (string key in coll.Keys) {
-				string val = coll [key];
-				if (val != null && val != "" && CheckString (val))
-					ThrowValidationException (name, key, val);
-			}
-		}
+      foreach (string key in coll.Keys) {
+        string val = coll [key];
+        if (val != null && val != "" && CheckString (val))
+          ThrowValidationException (name, key, val);
+      }
+    }
 
-		[Test]
-		public void MultipleChecks ()
-		{
-			AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("ValidateNameValueCollection", 1);
-		}
-	}
+    [Test]
+    public void MultipleChecks ()
+    {
+      AssertRuleFailure<CompareWithEmptyStringEfficientlyTest> ("ValidateNameValueCollection", 1);
+    }
+  }
 }

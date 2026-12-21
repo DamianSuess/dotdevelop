@@ -28,8 +28,8 @@
 
 namespace MonoDevelop.Xml.Dom
 {
-	public interface IAttributedXObject : INamedXObject
-	{
-		XAttributeCollection Attributes { get; }
-	}
+  public interface IAttributedXObject : INamedXObject
+  {
+    XAttributeCollection Attributes { get; }
+  }
 }

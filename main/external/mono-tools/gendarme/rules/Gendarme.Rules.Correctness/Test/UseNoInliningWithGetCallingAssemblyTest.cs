@@ -2,7 +2,7 @@
 // Unit tests for UseNoInliningWithGetCallingAssemblyRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,33 +38,33 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Correctness {
 
-	[TestFixture]
-	public class UseNoInliningWithGetCallingAssemblyTest : MethodRuleTestFixture<UseNoInliningWithGetCallingAssemblyRule> {
+  [TestFixture]
+  public class UseNoInliningWithGetCallingAssemblyTest : MethodRuleTestFixture<UseNoInliningWithGetCallingAssemblyRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public void Bad ()
-		{
-			Console.WriteLine (Assembly.GetCallingAssembly ().Location);
-		}
+    public void Bad ()
+    {
+      Console.WriteLine (Assembly.GetCallingAssembly ().Location);
+    }
 
-		[MethodImpl (MethodImplOptions.NoInlining)]
-		public void Good ()
-		{
-			Console.WriteLine (Assembly.GetCallingAssembly ().Location);
-		}
+    [MethodImpl (MethodImplOptions.NoInlining)]
+    public void Good ()
+    {
+      Console.WriteLine (Assembly.GetCallingAssembly ().Location);
+    }
 
-		[Test]
-		public void GetCallingAssembly ()
-		{
-			AssertRuleFailure<UseNoInliningWithGetCallingAssemblyTest> ("Bad");
-			AssertRuleSuccess<UseNoInliningWithGetCallingAssemblyTest> ("Good");
-		}
-	}
+    [Test]
+    public void GetCallingAssembly ()
+    {
+      AssertRuleFailure<UseNoInliningWithGetCallingAssemblyTest> ("Bad");
+      AssertRuleSuccess<UseNoInliningWithGetCallingAssemblyTest> ("Good");
+    }
+  }
 }
 

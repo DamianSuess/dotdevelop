@@ -2,7 +2,7 @@
 // Unit Tests for AvoidOverloadsInComVisibleInterfacesRule
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 //
 // Copyright (C) 2010 N Lum
 //
@@ -35,88 +35,88 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Interoperability.Com {
 
-	/** pass */
-	[ComVisible (true)]
-	public interface ComVisibleInterfaceGood {
-		void SomeMethod(int Value);
-		void SomeMethodWithValues(int ValueOne, int ValueTwo);
-	}
-	[ComVisible (true)]
-	public interface ComVisibleInterfaceGood2 {
-		void SomeMethod(int Value);
-		[ComVisible (false)]
-		void SomeMethod(int ValueOne, int ValueTwo);
-	}
+  /** pass */
+  [ComVisible (true)]
+  public interface ComVisibleInterfaceGood {
+    void SomeMethod(int Value);
+    void SomeMethodWithValues(int ValueOne, int ValueTwo);
+  }
+  [ComVisible (true)]
+  public interface ComVisibleInterfaceGood2 {
+    void SomeMethod(int Value);
+    [ComVisible (false)]
+    void SomeMethod(int ValueOne, int ValueTwo);
+  }
 
-	/** does not apply */
-	[ComVisible (false)]
-	public interface NonComVisibleInterface {
-		void SomeMethod();
-		void SomeMethod(int IAmOverloaded);
-	}
+  /** does not apply */
+  [ComVisible (false)]
+  public interface NonComVisibleInterface {
+    void SomeMethod();
+    void SomeMethod(int IAmOverloaded);
+  }
 
-	[ComVisible (true)]
-	public interface ComVisibleInterfaceNoMethods {
-	}
+  [ComVisible (true)]
+  public interface ComVisibleInterfaceNoMethods {
+  }
 
-	[ComVisible (true)]
-	internal interface ComVisibleInterfaceInternal {
-		void SomeMethod(int Value);
-		void SomeMethod(int ValueOne, int ValueTwo);
-	}
+  [ComVisible (true)]
+  internal interface ComVisibleInterfaceInternal {
+    void SomeMethod(int Value);
+    void SomeMethod(int ValueOne, int ValueTwo);
+  }
 
-	/** fail */
-	[ComVisible (true)]
-	public interface ComVisibleInterfaceBad {
-		void SomeMethod(int Value);
-		void SomeMethod(int ValueOne, int ValueTwo);
-	}
-	[ComVisible (true)]
-	public interface ComVisibleInterfaceBad2 {
-		void SomeMethod(int Value);
-		void SomeMethod(int ValueOne, int ValueTwo);
-		void SomeMethod(int ValueOne, int ValueTwo, int ValueThree);
-		void SomeMethodOther(int Value);
-		void SomeMethodOther(int ValueOne, int ValueTwo);
-	}
+  /** fail */
+  [ComVisible (true)]
+  public interface ComVisibleInterfaceBad {
+    void SomeMethod(int Value);
+    void SomeMethod(int ValueOne, int ValueTwo);
+  }
+  [ComVisible (true)]
+  public interface ComVisibleInterfaceBad2 {
+    void SomeMethod(int Value);
+    void SomeMethod(int ValueOne, int ValueTwo);
+    void SomeMethod(int ValueOne, int ValueTwo, int ValueThree);
+    void SomeMethodOther(int Value);
+    void SomeMethodOther(int ValueOne, int ValueTwo);
+  }
 
-	[TestFixture]
-	public class AvoidOverloadsInComVisibleInterfacesTest : TypeRuleTestFixture<AvoidOverloadsInComVisibleInterfacesRule> {
+  [TestFixture]
+  public class AvoidOverloadsInComVisibleInterfacesTest : TypeRuleTestFixture<AvoidOverloadsInComVisibleInterfacesRule> {
 
-		[Test]
-		public void DoesNotApply()
-		{
-			// Interface with no methods.
-			AssertRuleDoesNotApply<ComVisibleInterfaceNoMethods> ();
+    [Test]
+    public void DoesNotApply()
+    {
+      // Interface with no methods.
+      AssertRuleDoesNotApply<ComVisibleInterfaceNoMethods> ();
 
-			// Internal interface.
-			AssertRuleDoesNotApply<ComVisibleInterfaceInternal> ();
+      // Internal interface.
+      AssertRuleDoesNotApply<ComVisibleInterfaceInternal> ();
 
-			// Non-interface.
-			AssertRuleDoesNotApply<ComVisibleGood> ();
+      // Non-interface.
+      AssertRuleDoesNotApply<ComVisibleGood> ();
 
-			// Non ComVisible interface.
-			AssertRuleDoesNotApply<NonComVisibleInterface> ();
-		}
+      // Non ComVisible interface.
+      AssertRuleDoesNotApply<NonComVisibleInterface> ();
+    }
 
-		[Test]
-		public void Good()
-		{
-			// ComVisible interface with no method overloading.
-			AssertRuleSuccess<ComVisibleInterfaceGood> ();
+    [Test]
+    public void Good()
+    {
+      // ComVisible interface with no method overloading.
+      AssertRuleSuccess<ComVisibleInterfaceGood> ();
 
-			// ComVisible interface with non-ComVisible overload
-			AssertRuleSuccess<ComVisibleInterfaceGood2> ();
-		}
+      // ComVisible interface with non-ComVisible overload
+      AssertRuleSuccess<ComVisibleInterfaceGood2> ();
+    }
 
-		[Test]
-		public void Bad()
-		{
-			// ComVisible interface with overloaded methods.
-			AssertRuleFailure<ComVisibleInterfaceBad> (1);
+    [Test]
+    public void Bad()
+    {
+      // ComVisible interface with overloaded methods.
+      AssertRuleFailure<ComVisibleInterfaceBad> (1);
 
-			// ComVisible interface with many overloaded methods.
-			AssertRuleFailure<ComVisibleInterfaceBad2> (3);
-		}
-	}
+      // ComVisible interface with many overloaded methods.
+      AssertRuleFailure<ComVisibleInterfaceBad2> (3);
+    }
+  }
 }

@@ -31,55 +31,55 @@ using Mono.MHex.Rendering;
 
 namespace Mono.MHex.Data
 {
-	abstract class UpdateRequest
-	{
-		public abstract void AddRedraw (HexEditor editor);
-	}
-	
-	class LineUpdateRequest : UpdateRequest
-	{
-		public long Line {
-			get;
-			set;
-		}
-		
-		public LineUpdateRequest (long line)
-		{
-			this.Line = line;
-		}
-		
-		public override void AddRedraw (HexEditor editor)
-		{
-			editor.RepaintArea (0, (int)(Line * editor.LineHeight - editor.HexEditorData.VAdjustment.Value), editor.Bounds.Width, editor.LineHeight);
-		}
-	}
-	
-	class MarginLineUpdateRequest : UpdateRequest
-	{
-		public Type MarginType {
-			get;
-			set;
-		}
-		public long Line {
-			get;
-			set;
-		}
-		
-		public MarginLineUpdateRequest (Type marginType, long line)
-		{
-			this.MarginType = marginType;
-			this.Line = line;
-		}
-		
-		public override void AddRedraw (HexEditor editor)
-		{
-			Margin margin = editor.Margins.FirstOrDefault (m => m.GetType () == MarginType);
-			if (margin != null)
-				editor.RepaintMarginArea (margin, 
-				                          margin.XOffset, 
-				                          (int)(Line * editor.LineHeight - editor.HexEditorData.VAdjustment.Value), 
-				                          margin.Width, 
-				                          editor.LineHeight);
-		}
-	}
+  abstract class UpdateRequest
+  {
+    public abstract void AddRedraw (HexEditor editor);
+  }
+  
+  class LineUpdateRequest : UpdateRequest
+  {
+    public long Line {
+      get;
+      set;
+    }
+    
+    public LineUpdateRequest (long line)
+    {
+      this.Line = line;
+    }
+    
+    public override void AddRedraw (HexEditor editor)
+    {
+      editor.RepaintArea (0, (int)(Line * editor.LineHeight - editor.HexEditorData.VAdjustment.Value), editor.Bounds.Width, editor.LineHeight);
+    }
+  }
+  
+  class MarginLineUpdateRequest : UpdateRequest
+  {
+    public Type MarginType {
+      get;
+      set;
+    }
+    public long Line {
+      get;
+      set;
+    }
+    
+    public MarginLineUpdateRequest (Type marginType, long line)
+    {
+      this.MarginType = marginType;
+      this.Line = line;
+    }
+    
+    public override void AddRedraw (HexEditor editor)
+    {
+      Margin margin = editor.Margins.FirstOrDefault (m => m.GetType () == MarginType);
+      if (margin != null)
+        editor.RepaintMarginArea (margin, 
+                                  margin.XOffset, 
+                                  (int)(Line * editor.LineHeight - editor.HexEditorData.VAdjustment.Value), 
+                                  margin.Width, 
+                                  editor.LineHeight);
+    }
+  }
 }

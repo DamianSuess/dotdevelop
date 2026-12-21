@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class BaseMemberHasParamsIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			Test<BaseMemberHasParamsIssue>(@"class FooBar
+  [TestFixture]
+  public class BaseMemberHasParamsIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      Test<BaseMemberHasParamsIssue>(@"class FooBar
 {
 	public virtual void Foo(string fmt, params object[] args)
 	{
@@ -64,12 +64,12 @@ class FooBar2 : FooBar
 		System.Console.WriteLine(fmt, args);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValidCase ()
-		{
-			TestWrongContext<BaseMemberHasParamsIssue>(@"class FooBar
+    [Test]
+    public void TestValidCase ()
+    {
+      TestWrongContext<BaseMemberHasParamsIssue>(@"class FooBar
 {
 	public virtual void Foo(string fmt, params object[] args)
 	{
@@ -83,14 +83,14 @@ class FooBar2 : FooBar
 		System.Console.WriteLine(fmt, args);
 	}
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<BaseMemberHasParamsIssue>(@"class FooBar
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<BaseMemberHasParamsIssue>(@"class FooBar
 {
 	public virtual void Foo(string fmt, params object[] args)
 	{
@@ -105,7 +105,7 @@ class FooBar2 : FooBar
 		System.Console.WriteLine(fmt, args);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

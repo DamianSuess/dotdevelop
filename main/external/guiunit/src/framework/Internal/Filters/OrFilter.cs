@@ -29,83 +29,83 @@ using NUnit.Framework.Api;
 
 namespace NUnit.Framework.Internal.Filters
 {
-	/// <summary>
-	/// Combines multiple filters so that a test must pass one 
-	/// of them in order to pass this filter.
-	/// </summary>
-	[Serializable]
-	public class OrFilter : TestFilter
-	{
+  /// <summary>
+  /// Combines multiple filters so that a test must pass one 
+  /// of them in order to pass this filter.
+  /// </summary>
+  [Serializable]
+  public class OrFilter : TestFilter
+  {
 #if CLR_2_0 || CLR_4_0
-		private List<ITestFilter> filters = new List<ITestFilter>();
+    private List<ITestFilter> filters = new List<ITestFilter>();
 #else
         private System.Collections.ArrayList filters = new System.Collections.ArrayList();
 #endif
 
-		/// <summary>
-		/// Constructs an empty OrFilter
-		/// </summary>
-		public OrFilter() { }
+    /// <summary>
+    /// Constructs an empty OrFilter
+    /// </summary>
+    public OrFilter() { }
 
-		/// <summary>
-		/// Constructs an AndFilter from an array of filters
-		/// </summary>
-		/// <param name="filters"></param>
-		public OrFilter( params ITestFilter[] filters )
-		{
-			this.filters.AddRange( filters );
-		}
+    /// <summary>
+    /// Constructs an AndFilter from an array of filters
+    /// </summary>
+    /// <param name="filters"></param>
+    public OrFilter( params ITestFilter[] filters )
+    {
+      this.filters.AddRange( filters );
+    }
 
-		/// <summary>
-		/// Adds a filter to the list of filters
-		/// </summary>
-		/// <param name="filter">The filter to be added</param>
-		public void Add( ITestFilter filter )
-		{
-			this.filters.Add( filter );
-		}
+    /// <summary>
+    /// Adds a filter to the list of filters
+    /// </summary>
+    /// <param name="filter">The filter to be added</param>
+    public void Add( ITestFilter filter )
+    {
+      this.filters.Add( filter );
+    }
 
-		/// <summary>
-		/// Return an array of the composing filters
-		/// </summary>
-		public ITestFilter[] Filters
-		{
-			get
-			{
+    /// <summary>
+    /// Return an array of the composing filters
+    /// </summary>
+    public ITestFilter[] Filters
+    {
+      get
+      {
 #if CLR_2_0 || CLR_4_0
                 return filters.ToArray();
 #else
-				return (ITestFilter[])filters.ToArray(typeof(ITestFilter));
+        return (ITestFilter[])filters.ToArray(typeof(ITestFilter));
 #endif
-			}
-		}
+      }
+    }
 
-		/// <summary>
-		/// Checks whether the OrFilter is matched by a test
-		/// </summary>
-		/// <param name="test">The test to be matched</param>
-		/// <returns>True if any of the component filters pass, otherwise false</returns>
-		public override bool Pass( ITest test )
-		{
-			foreach( ITestFilter filter in filters )
-				if ( filter.Pass( test ) )
-					return true;
+    /// <summary>
+    /// Checks whether the OrFilter is matched by a test
+    /// </summary>
+    /// <param name="test">The test to be matched</param>
+    /// <returns>True if any of the component filters pass, otherwise false</returns>
+    public override bool Pass( ITest test )
+    {
+      foreach( ITestFilter filter in filters )
+        if ( filter.Pass( test ) )
+          return true;
 
-			return false;
-		}
+      return false;
+    }
 
-		/// <summary>
-		/// Checks whether the OrFilter is matched by a test
-		/// </summary>
-		/// <param name="test">The test to be matched</param>
-		/// <returns>True if any of the component filters match, otherwise false</returns>
-		public override bool Match( ITest test )
-		{
-			foreach( TestFilter filter in filters )
-				if ( filter.Match( test ) )
-					return true;
+    /// <summary>
+    /// Checks whether the OrFilter is matched by a test
+    /// </summary>
+    /// <param name="test">The test to be matched</param>
+    /// <returns>True if any of the component filters match, otherwise false</returns>
+    public override bool Match( ITest test )
+    {
+      foreach( TestFilter filter in filters )
+        if ( filter.Match( test ) )
+          return true;
 
-			return false;
-		}
-	}
+      return false;
+    }
+  }
 }

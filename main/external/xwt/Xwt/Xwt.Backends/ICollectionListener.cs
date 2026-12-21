@@ -27,10 +27,10 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ICollectionListener
-	{
-		void ItemAdded (object collection, object item);
-		void ItemRemoved (object collection, object item);
-	}
+  public interface ICollectionListener
+  {
+    void ItemAdded (object collection, object item);
+    void ItemRemoved (object collection, object item);
+  }
 }
 

@@ -2,8 +2,8 @@
 // ResultWriter base class
 //
 // Authors:
-//	Christian Birkl <christian.birkl@gmail.com>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Christian Birkl <christian.birkl@gmail.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2006 Christian Birkl
 // Copyright (C) 2006, 2008 Novell, Inc (http://www.novell.com)
@@ -34,66 +34,66 @@ using Gendarme.Framework;
 
 namespace Gendarme {
 
-	abstract public class ResultWriter : IDisposable {
+  abstract public class ResultWriter : IDisposable {
 
-		private bool disposed;
+    private bool disposed;
 
-		protected ResultWriter (IRunner runner, string fileName)
-		{
-			Runner = runner;
-			FileName = fileName;
-		}
+    protected ResultWriter (IRunner runner, string fileName)
+    {
+      Runner = runner;
+      FileName = fileName;
+    }
 
-		[ThreadModel (ThreadModel.SingleThread)]
-		~ResultWriter ()
-		{
-			if (!disposed)
-				Dispose (false);
-		}
+    [ThreadModel (ThreadModel.SingleThread)]
+    ~ResultWriter ()
+    {
+      if (!disposed)
+        Dispose (false);
+    }
 
-		protected IRunner Runner {
-			get;
-			private set;
-		}
+    protected IRunner Runner {
+      get;
+      private set;
+    }
 
-		protected string FileName {
-			get;
-			set;
-		}
+    protected string FileName {
+      get;
+      set;
+    }
 
-		protected virtual void Start ()
-		{
-		}
+    protected virtual void Start ()
+    {
+    }
 
-		protected virtual void Write ()
-		{
-		}
+    protected virtual void Write ()
+    {
+    }
 
-		protected virtual void Finish ()
-		{
-		}
+    protected virtual void Finish ()
+    {
+    }
 
-		public void Report ()
-		{
-			if (disposed)
-				throw new ObjectDisposedException (GetType ().Name);
-			
-			Start ();
-			Write ();
-			Finish ();
-		}
+    public void Report ()
+    {
+      if (disposed)
+        throw new ObjectDisposedException (GetType ().Name);
+      
+      Start ();
+      Write ();
+      Finish ();
+    }
 
-		public void Dispose ()
-		{
-			if (!disposed) {
-				Dispose (true);
-				GC.SuppressFinalize (this);
-				
-				disposed = true;
-			}
-		}
+    public void Dispose ()
+    {
+      if (!disposed) {
+        Dispose (true);
+        GC.SuppressFinalize (this);
+        
+        disposed = true;
+      }
+    }
 
-		[ThreadModel (ThreadModel.SingleThread)]
-		protected abstract void Dispose (bool disposing);
-	}
+    [ThreadModel (ThreadModel.SingleThread)]
+    protected abstract void Dispose (bool disposing);
+  }
 }

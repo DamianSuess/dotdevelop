@@ -11,22 +11,22 @@ using NuGet.Protocol;
 
 namespace MonoDevelop.PackageManagement
 {
-	class MonoDevelopServerWarningLogHandler : DelegatingHandler
-	{
-		public MonoDevelopServerWarningLogHandler (HttpMessageHandler innerHandler)
-			: base (innerHandler)
-		{
-		}
+  class MonoDevelopServerWarningLogHandler : DelegatingHandler
+  {
+    public MonoDevelopServerWarningLogHandler (HttpMessageHandler innerHandler)
+      : base (innerHandler)
+    {
+    }
 
-		protected override async Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken cancellationToken)
-		{
-			var configuration = request.GetOrCreateConfiguration ();
+    protected override async Task<HttpResponseMessage> SendAsync (HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+      var configuration = request.GetOrCreateConfiguration ();
 
-			var response = await base.SendAsync (request, cancellationToken).ConfigureAwait (false);
+      var response = await base.SendAsync (request, cancellationToken).ConfigureAwait (false);
 
-			response.LogServerWarning (configuration.Logger);
+      response.LogServerWarning (configuration.Logger);
 
-			return response;
-		}
-	}
+      return response;
+    }
+  }
 }

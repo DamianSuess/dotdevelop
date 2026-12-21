@@ -39,57 +39,57 @@ using ICSharpCode.NRefactory6.CSharp;
 
 namespace MonoDevelop.GtkCore.Dialogs
 {
-	public class SelectRenamedClassDialog: IDisposable
-	{
-		[Glade.Widget ("SelectRenamedClassDialog")] protected Gtk.Dialog dialog;
-		[Glade.Widget] protected Gtk.TreeView treeClasses;
-		ListStore store;
-		
-		public SelectRenamedClassDialog (IEnumerable<INamedTypeSymbol> classes)
-		{
-			XML glade = new XML (null, "gui.glade", "SelectRenamedClassDialog", null);
-			glade.Autoconnect (this);
-			
-			store = new ListStore (typeof(Xwt.Drawing.Image), typeof(string));
-			treeClasses.Model = store;
-			
-			TreeViewColumn column = new TreeViewColumn ();
-		
-			var pr = new CellRendererImage ();
-			column.PackStart (pr, false);
-			column.AddAttribute (pr, "image", 0);
-			
-			CellRendererText crt = new CellRendererText ();
-			column.PackStart (crt, true);
-			column.AddAttribute (crt, "text", 1);
+  public class SelectRenamedClassDialog: IDisposable
+  {
+    [Glade.Widget ("SelectRenamedClassDialog")] protected Gtk.Dialog dialog;
+    [Glade.Widget] protected Gtk.TreeView treeClasses;
+    ListStore store;
+    
+    public SelectRenamedClassDialog (IEnumerable<INamedTypeSymbol> classes)
+    {
+      XML glade = new XML (null, "gui.glade", "SelectRenamedClassDialog", null);
+      glade.Autoconnect (this);
+      
+      store = new ListStore (typeof(Xwt.Drawing.Image), typeof(string));
+      treeClasses.Model = store;
+      
+      TreeViewColumn column = new TreeViewColumn ();
+    
+      var pr = new CellRendererImage ();
+      column.PackStart (pr, false);
+      column.AddAttribute (pr, "image", 0);
+      
+      CellRendererText crt = new CellRendererText ();
+      column.PackStart (crt, true);
+      column.AddAttribute (crt, "text", 1);
 
-			treeClasses.AppendColumn (column);
-			
-			foreach (var cls in classes) {
-				var pic = ImageService.GetIcon (cls.GetStockIcon ());
-				store.AppendValues (pic, cls.GetFullName ());
-			}
-		}
-		
-		public bool Run ()
-		{
-			return MessageService.ShowCustomDialog (dialog) == (int) ResponseType.Ok;
-		}
-		
-		public string SelectedClass {
-			get {
-				Gtk.TreeModel foo;
-				Gtk.TreeIter iter;
-				if (!treeClasses.Selection.GetSelected (out foo, out iter))
-					return null;
-				return (string) store.GetValue (iter, 1);
-			}
-		}
-		
-		public void Dispose ()
-		{
-			dialog.Dispose ();
-		}
-	}
-	
+      treeClasses.AppendColumn (column);
+      
+      foreach (var cls in classes) {
+        var pic = ImageService.GetIcon (cls.GetStockIcon ());
+        store.AppendValues (pic, cls.GetFullName ());
+      }
+    }
+    
+    public bool Run ()
+    {
+      return MessageService.ShowCustomDialog (dialog) == (int) ResponseType.Ok;
+    }
+    
+    public string SelectedClass {
+      get {
+        Gtk.TreeModel foo;
+        Gtk.TreeIter iter;
+        if (!treeClasses.Selection.GetSelected (out foo, out iter))
+          return null;
+        return (string) store.GetValue (iter, 1);
+      }
+    }
+    
+    public void Dispose ()
+    {
+      dialog.Dispose ();
+    }
+  }
+  
 }

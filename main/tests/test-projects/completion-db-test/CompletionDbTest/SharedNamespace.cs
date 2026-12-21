@@ -27,11 +27,11 @@
 
 namespace SharedNamespace1
 {
-	public class A
-	{
-	}
+  public class A
+  {
+  }
 
-	public class B
-	{
-	}
+  public class B
+  {
+  }
 }

@@ -34,18 +34,18 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.RoslynServices
 {
-	[ExportWorkspaceService (typeof (ITextBufferSupportsFeatureService), ServiceLayer.Host), Shared]
-	internal sealed class MonoDevelopDocumentSupportsFeatureService : ITextBufferSupportsFeatureService
-	{
-		public bool SupportsCodeFixes (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
-		public bool SupportsNavigationToAnyPosition (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
-		public bool SupportsRefactorings (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
-		public bool SupportsRename (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
+  [ExportWorkspaceService (typeof (ITextBufferSupportsFeatureService), ServiceLayer.Host), Shared]
+  internal sealed class MonoDevelopDocumentSupportsFeatureService : ITextBufferSupportsFeatureService
+  {
+    public bool SupportsCodeFixes (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
+    public bool SupportsNavigationToAnyPosition (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
+    public bool SupportsRefactorings (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
+    public bool SupportsRename (ITextBuffer textBuffer) => !IsContainedBuffer (textBuffer);
 
-		static bool IsContainedBuffer (ITextBuffer textBuffer)
-		{
-			if (textBuffer == null) return false;
-			return textBuffer.Properties.ContainsProperty (typeof (IMonoDevelopHostDocument));
-		}
-	}
+    static bool IsContainedBuffer (ITextBuffer textBuffer)
+    {
+      if (textBuffer == null) return false;
+      return textBuffer.Properties.ContainsProperty (typeof (IMonoDevelopHostDocument));
+    }
+  }
 }

@@ -35,31 +35,31 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	[ExtensionNode (Description="A type name.")]
-	internal class DataTypeCodon: ExtensionNode
-	{
-		[NodeAttribute ("class", false)]
-		string typeName = null;
-		
-		[NodeAttribute ("type", false)]
-		string typeName2 = null;
-		
-		[NodeAttribute ("name")]
-		string itemName = null;
-		
-		public Type Class {
-			get { return Addin.GetType (TypeName, true); }
-		}
+  [ExtensionNode (Description="A type name.")]
+  internal class DataTypeCodon: ExtensionNode
+  {
+    [NodeAttribute ("class", false)]
+    string typeName = null;
+    
+    [NodeAttribute ("type", false)]
+    string typeName2 = null;
+    
+    [NodeAttribute ("name")]
+    string itemName = null;
+    
+    public Type Class {
+      get { return Addin.GetType (TypeName, true); }
+    }
 
-		public string TypeName {
-			get {
-				return typeName ?? typeName2;
-			}
-		}
-		
-		public string ItemName {
-			get {
-				return itemName; }
-		}
-	}
+    public string TypeName {
+      get {
+        return typeName ?? typeName2;
+      }
+    }
+    
+    public string ItemName {
+      get {
+        return itemName; }
+    }
+  }
 }

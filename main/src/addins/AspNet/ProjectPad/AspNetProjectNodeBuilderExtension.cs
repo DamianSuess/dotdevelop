@@ -33,15 +33,15 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNet.ProjectPad
 {
-	class AspNetProjectNodeBuilderExtension: NodeBuilderExtension
-	{
-		public override bool CanBuildNode (Type dataType)
-		{
-			return typeof(DotNetProject).IsAssignableFrom (dataType);
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof (AspNetProjectNodeCommandHandler); }
-		}
-	}
+  class AspNetProjectNodeBuilderExtension: NodeBuilderExtension
+  {
+    public override bool CanBuildNode (Type dataType)
+    {
+      return typeof(DotNetProject).IsAssignableFrom (dataType);
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof (AspNetProjectNodeCommandHandler); }
+    }
+  }
 }

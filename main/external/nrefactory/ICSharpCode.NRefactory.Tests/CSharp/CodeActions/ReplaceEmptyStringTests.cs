@@ -29,32 +29,32 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ReplaceEmptyStringTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleString()
-		{
-			string result = RunContextAction (
-				new ReplaceEmptyStringAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		string str = $\"\";" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test ()" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		string str = string.Empty;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-	}
+  [TestFixture]
+  public class ReplaceEmptyStringTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleString()
+    {
+      string result = RunContextAction (
+        new ReplaceEmptyStringAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		string str = $\"\";" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test ()" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		string str = string.Empty;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+  }
 }
 

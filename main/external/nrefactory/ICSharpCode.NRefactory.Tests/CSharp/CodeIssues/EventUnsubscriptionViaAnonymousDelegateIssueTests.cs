@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class EventUnsubscriptionViaAnonymousDelegateIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestDelegateCase ()
-		{
-			const string usingSystemClassFooPublicEventEventHandlerFooVoidTestFooDelegate = @"using System;
+  [TestFixture]
+  public class EventUnsubscriptionViaAnonymousDelegateIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestDelegateCase ()
+    {
+      const string usingSystemClassFooPublicEventEventHandlerFooVoidTestFooDelegate = @"using System;
 
 class Bar
 {
@@ -48,16 +48,16 @@ class Bar
 		Foo -= delegate { };
 	}
 }";
-			string input = usingSystemClassFooPublicEventEventHandlerFooVoidTestFooDelegate;
-			TestRefactoringContext context;
-			var issues = GetIssues (new EventUnsubscriptionViaAnonymousDelegateIssue(), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      string input = usingSystemClassFooPublicEventEventHandlerFooVoidTestFooDelegate;
+      TestRefactoringContext context;
+      var issues = GetIssues (new EventUnsubscriptionViaAnonymousDelegateIssue(), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
-		[Test]
-		public void TestLambdaCase ()
-		{
-			string input = @"using System;
+    [Test]
+    public void TestLambdaCase ()
+    {
+      string input = @"using System;
 
 class Bar
 {
@@ -68,15 +68,15 @@ class Bar
 		Foo -= (s ,e) => { };
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new EventUnsubscriptionViaAnonymousDelegateIssue(), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new EventUnsubscriptionViaAnonymousDelegateIssue(), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			string input = @"using System;
+    [Test]
+    public void TestDisable ()
+    {
+      string input = @"using System;
 
 class Bar
 {
@@ -88,12 +88,12 @@ class Bar
 		Foo -= delegate { };
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues (new EventUnsubscriptionViaAnonymousDelegateIssue(), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues (new EventUnsubscriptionViaAnonymousDelegateIssue(), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
 
 
-	}
+  }
 }
 

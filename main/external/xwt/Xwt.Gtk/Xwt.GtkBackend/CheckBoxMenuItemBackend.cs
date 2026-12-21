@@ -28,11 +28,11 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class CheckBoxMenuItemBackend: MenuItemBackend, ICheckBoxMenuItemBackend
-	{
-		public CheckBoxMenuItemBackend (): base (new Gtk.CheckMenuItem (""))
-		{
-		}
-	}
+  public class CheckBoxMenuItemBackend: MenuItemBackend, ICheckBoxMenuItemBackend
+  {
+    public CheckBoxMenuItemBackend (): base (new Gtk.CheckMenuItem (""))
+    {
+    }
+  }
 }
 

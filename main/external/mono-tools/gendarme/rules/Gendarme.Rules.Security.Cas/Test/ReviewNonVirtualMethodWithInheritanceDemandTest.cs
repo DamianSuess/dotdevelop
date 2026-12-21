@@ -2,7 +2,7 @@
 // Unit tests for ReviewNonVirtualMethodWithInheritanceDemandRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005-2006,2008 Novell, Inc (http://www.novell.com)
 //
@@ -42,127 +42,127 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Security.Cas {
 
-	[TestFixture]
-	public class ReviewNonVirtualMethodWithInheritanceDemandTest {
+  [TestFixture]
+  public class ReviewNonVirtualMethodWithInheritanceDemandTest {
 
-		public abstract class AbstractMethodsClass {
+    public abstract class AbstractMethodsClass {
 
-			[SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
-			public abstract void Abstract ();
-		}
+      [SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
+      public abstract void Abstract ();
+    }
 
-		public class VirtualMethodsClass: AbstractMethodsClass  {
+    public class VirtualMethodsClass: AbstractMethodsClass  {
 
-			public override void Abstract ()
-			{
-			}
+      public override void Abstract ()
+      {
+      }
 
-			[SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
-			public virtual void Virtual ()
-			{
-			}
-		}
+      [SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
+      public virtual void Virtual ()
+      {
+      }
+    }
 
-		public class NoVirtualMethodsClass {
+    public class NoVirtualMethodsClass {
 
-			[SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
-			public void Method ()
-			{
-			}
+      [SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
+      public void Method ()
+      {
+      }
 
-			[SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
-			static public void StaticMethod ()
-			{
-			}
-		}
+      [SecurityPermission (SSP.SecurityAction.InheritanceDemand, ControlAppDomain = true)]
+      static public void StaticMethod ()
+      {
+      }
+    }
 
-		public abstract class NotInheritanceDemandClass {
+    public abstract class NotInheritanceDemandClass {
 
-			[SecurityPermission (SSP.SecurityAction.LinkDemand, ControlAppDomain = true)]
-			public abstract void Asbtract ();
+      [SecurityPermission (SSP.SecurityAction.LinkDemand, ControlAppDomain = true)]
+      public abstract void Asbtract ();
 
-			[SecurityPermission (SSP.SecurityAction.Demand, ControlAppDomain = true)]
-			public virtual void Virtual ()
-			{
-			}
+      [SecurityPermission (SSP.SecurityAction.Demand, ControlAppDomain = true)]
+      public virtual void Virtual ()
+      {
+      }
 
-			[SecurityPermission (SSP.SecurityAction.LinkDemand, ControlAppDomain = true)]
-			public void Method ()
-			{
-			}
+      [SecurityPermission (SSP.SecurityAction.LinkDemand, ControlAppDomain = true)]
+      public void Method ()
+      {
+      }
 
-			[SecurityPermission (SSP.SecurityAction.Demand, ControlAppDomain = true)]
-			static public void StaticMethod ()
-			{
-			}
-		}
+      [SecurityPermission (SSP.SecurityAction.Demand, ControlAppDomain = true)]
+      static public void StaticMethod ()
+      {
+      }
+    }
 
-		private IMethodRule rule;
-		private TestRunner runner;
-		private AssemblyDefinition assembly;
+    private IMethodRule rule;
+    private TestRunner runner;
+    private AssemblyDefinition assembly;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			rule = new ReviewNonVirtualMethodWithInheritanceDemandRule ();
-			runner = new TestRunner (rule);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      rule = new ReviewNonVirtualMethodWithInheritanceDemandRule ();
+      runner = new TestRunner (rule);
+    }
 
-		private TypeDefinition GetTest (string name)
-		{
-			string fullname = "Test.Rules.Security.Cas.ReviewNonVirtualMethodWithInheritanceDemandTest/" + name;
-			return assembly.MainModule.GetType (fullname);
-		}
+    private TypeDefinition GetTest (string name)
+    {
+      string fullname = "Test.Rules.Security.Cas.ReviewNonVirtualMethodWithInheritanceDemandTest/" + name;
+      return assembly.MainModule.GetType (fullname);
+    }
 
-		[Test]
-		public void AbstractMethods ()
-		{
-			TypeDefinition type = GetTest ("AbstractMethodsClass");
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.IsConstructor)
-					continue;
-				Assert.AreEqual (RuleResult.Success, runner.CheckMethod (method), method.ToString ());
-			}
-		}
+    [Test]
+    public void AbstractMethods ()
+    {
+      TypeDefinition type = GetTest ("AbstractMethodsClass");
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.IsConstructor)
+          continue;
+        Assert.AreEqual (RuleResult.Success, runner.CheckMethod (method), method.ToString ());
+      }
+    }
 
-		[Test]
-		public void VirtualMethods ()
-		{
-			TypeDefinition type = GetTest ("VirtualMethodsClass");
-			foreach (MethodDefinition method in type.Methods) {
-				switch (method.Name) {
-				case "Abstract":
-					Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckMethod (method), method.Name);
-					break;
-				case "Virtual":
-					Assert.AreEqual (RuleResult.Success, runner.CheckMethod (method), method.Name);
-					break;
-				}
-			}
-		}
+    [Test]
+    public void VirtualMethods ()
+    {
+      TypeDefinition type = GetTest ("VirtualMethodsClass");
+      foreach (MethodDefinition method in type.Methods) {
+        switch (method.Name) {
+        case "Abstract":
+          Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckMethod (method), method.Name);
+          break;
+        case "Virtual":
+          Assert.AreEqual (RuleResult.Success, runner.CheckMethod (method), method.Name);
+          break;
+        }
+      }
+    }
 
-		[Test]
-		public void NoVirtualMethods ()
-		{
-			TypeDefinition type = GetTest ("NoVirtualMethodsClass");
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.IsConstructor)
-					continue;
-				Assert.AreEqual (RuleResult.Failure, runner.CheckMethod (method), method.ToString ());
-			}
-		}
+    [Test]
+    public void NoVirtualMethods ()
+    {
+      TypeDefinition type = GetTest ("NoVirtualMethodsClass");
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.IsConstructor)
+          continue;
+        Assert.AreEqual (RuleResult.Failure, runner.CheckMethod (method), method.ToString ());
+      }
+    }
 
-		[Test]
-		public void NotInheritanceDemand ()
-		{
-			TypeDefinition type = GetTest ("NotInheritanceDemandClass");
-			foreach (MethodDefinition method in type.Methods) {
-				if (method.IsConstructor)
-					continue;
-				Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckMethod (method), method.ToString ());
-			}
-		}
-	}
+    [Test]
+    public void NotInheritanceDemand ()
+    {
+      TypeDefinition type = GetTest ("NotInheritanceDemandClass");
+      foreach (MethodDefinition method in type.Methods) {
+        if (method.IsConstructor)
+          continue;
+        Assert.AreEqual (RuleResult.DoesNotApply, runner.CheckMethod (method), method.ToString ());
+      }
+    }
+  }
 }

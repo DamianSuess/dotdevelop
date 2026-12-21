@@ -30,8 +30,8 @@ using System.Collections;
 
 namespace MonoDevelop.Components.Commands
 {
-	public interface IMultiCastCommandRouter
-	{
-		IEnumerable GetCommandTargets ();
-	}
+  public interface IMultiCastCommandRouter
+  {
+    IEnumerable GetCommandTargets ();
+  }
 }

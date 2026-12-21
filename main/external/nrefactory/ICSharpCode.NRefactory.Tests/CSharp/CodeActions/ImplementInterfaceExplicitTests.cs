@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ImplementInterfaceExplicitTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleInterface()
-		{
-			Test<ImplementInterfaceExplicitAction>(@"using System;
+  [TestFixture]
+  public class ImplementInterfaceExplicitTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleInterface()
+    {
+      Test<ImplementInterfaceExplicitAction>(@"using System;
 class Foo : $IDisposable
 {
 }
@@ -50,12 +50,12 @@ class Foo : IDisposable
 	#endregion
 }
 ");
-		}
-		
-		[Test]
-		public void NestedInterfaceInGenericClass()
-		{
-			Test<ImplementInterfaceExplicitAction>(@"using System;
+    }
+    
+    [Test]
+    public void NestedInterfaceInGenericClass()
+    {
+      Test<ImplementInterfaceExplicitAction>(@"using System;
 class TestClass<T> {
 	public interface INestedInterface { T Prop { get; } }
 }
@@ -77,13 +77,13 @@ class TargetClass : TestClass<string>.INestedInterface
 	#endregion
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestConstraints()
-		{
-			Test<ImplementInterfaceExplicitAction>(@"class NSObject
+    [Test]
+    public void TestConstraints()
+    {
+      Test<ImplementInterfaceExplicitAction>(@"class NSObject
 {
 }
 
@@ -114,8 +114,8 @@ class B : A
 	#endregion
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

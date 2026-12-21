@@ -31,15 +31,15 @@ using System.Threading;
 
 namespace MonoDevelop.UnitTesting
 {
-	public interface ITestProgressMonitor
-	{
-		void BeginTest (UnitTest test);
-		void EndTest (UnitTest test, UnitTestResult result);
-		void ReportRuntimeError (string message, Exception exception);
-		void WriteGlobalLog (string message);
-		CancellationToken CancellationToken { get; }
-	}
-	
-	public delegate void TestHandler ();
+  public interface ITestProgressMonitor
+  {
+    void BeginTest (UnitTest test);
+    void EndTest (UnitTest test, UnitTestResult result);
+    void ReportRuntimeError (string message, Exception exception);
+    void WriteGlobalLog (string message);
+    CancellationToken CancellationToken { get; }
+  }
+  
+  public delegate void TestHandler ();
 }
 

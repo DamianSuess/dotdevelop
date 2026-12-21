@@ -2,7 +2,7 @@
 // Unit tests for ConsiderUsingStaticTypeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008, 2011 Novell, Inc (http://www.novell.com)
 //
@@ -39,122 +39,122 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class ConsiderUsingStaticTypeTest : TypeRuleTestFixture<ConsiderUsingStaticTypeRule> {
+  [TestFixture]
+  public class ConsiderUsingStaticTypeTest : TypeRuleTestFixture<ConsiderUsingStaticTypeRule> {
 
-		[Test]
-		public void SkipOnNonClassesTest ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void SkipOnNonClassesTest ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		static class StaticClass {
+    static class StaticClass {
 
-			static void Show ()
-			{
-				Console.WriteLine ("hello");
-			}
-		}
+      static void Show ()
+      {
+        Console.WriteLine ("hello");
+      }
+    }
 
-		[Test]
-		public void SuccessOnStaticClassTest ()
-		{
-			TypeDefinition type = DefinitionLoader.GetTypeDefinition (typeof (ConsiderUsingStaticTypeTest).Assembly, "Test.Rules.Design.ConsiderUsingStaticTypeTest/StaticClass");
-			AssertRuleSuccess (type);
-		}
+    [Test]
+    public void SuccessOnStaticClassTest ()
+    {
+      TypeDefinition type = DefinitionLoader.GetTypeDefinition (typeof (ConsiderUsingStaticTypeTest).Assembly, "Test.Rules.Design.ConsiderUsingStaticTypeTest/StaticClass");
+      AssertRuleSuccess (type);
+    }
 
-		class CouldBeStaticClass {
+    class CouldBeStaticClass {
 
-			static void Show ()
-			{
-				Console.WriteLine ("hello");
-			}
-		}
+      static void Show ()
+      {
+        Console.WriteLine ("hello");
+      }
+    }
 
-		[Test]
-		public void FailOnCouldBeStaticClassTest ()
-		{
-			AssertRuleFailure<CouldBeStaticClass> (1);
-		}
+    [Test]
+    public void FailOnCouldBeStaticClassTest ()
+    {
+      AssertRuleFailure<CouldBeStaticClass> (1);
+    }
 
-		public class EmptyClass {
-			// this creates a public ctor
-		}
+    public class EmptyClass {
+      // this creates a public ctor
+    }
 
-		[Test]
-		public void EmptyClassHasDefaultPublicInstanceCtor ()
-		{
-			AssertRuleFailure<EmptyClass> ();
-		}
+    [Test]
+    public void EmptyClassHasDefaultPublicInstanceCtor ()
+    {
+      AssertRuleFailure<EmptyClass> ();
+    }
 
-		//You cannot do this class static
-		//This is the same testcase that EventArgs inheritance
-		public class InheritAddingStatic : EmptyClass {
-			static private int x;
+    //You cannot do this class static
+    //This is the same testcase that EventArgs inheritance
+    public class InheritAddingStatic : EmptyClass {
+      static private int x;
 
-			static public void Show ()
-			{
-				Console.WriteLine (x);
-			}
-		}
+      static public void Show ()
+      {
+        Console.WriteLine (x);
+      }
+    }
 
-		public class InheritAddingInstance : EmptyClass {
+    public class InheritAddingInstance : EmptyClass {
 
-			string Message = "Hello";
+      string Message = "Hello";
 
-			public void Display ()
-			{
-				Console.WriteLine (Message);
-			}
-		}
-		
-		[Test]
-		public void SkipOnInheritanceTest ()
-		{
-			AssertRuleDoesNotApply<InheritAddingStatic> ();
-			AssertRuleDoesNotApply<InheritAddingInstance> ();
-		}
+      public void Display ()
+      {
+        Console.WriteLine (Message);
+      }
+    }
+    
+    [Test]
+    public void SkipOnInheritanceTest ()
+    {
+      AssertRuleDoesNotApply<InheritAddingStatic> ();
+      AssertRuleDoesNotApply<InheritAddingInstance> ();
+    }
 
-		public class ClassWithOnlyFields {
-			int x;
-			char c;
-		}
+    public class ClassWithOnlyFields {
+      int x;
+      char c;
+    }
 
-		[Test]
-		public void SuccessOnClassWithOnlyFieldsTest ()
-		{
-			AssertRuleSuccess<ClassWithOnlyFields> ();
-		}
+    [Test]
+    public void SuccessOnClassWithOnlyFieldsTest ()
+    {
+      AssertRuleSuccess<ClassWithOnlyFields> ();
+    }
 
-		public class ClassWithOnlyMethods {
-			public void MakeStuff ()
-			{
-			}
-		}
+    public class ClassWithOnlyMethods {
+      public void MakeStuff ()
+      {
+      }
+    }
 
-		[Test]
-		public void SuccessOnClassWithOnlyMethodsTest ()
-		{
-			AssertRuleSuccess<ClassWithOnlyMethods> ();
-		}
+    [Test]
+    public void SuccessOnClassWithOnlyMethodsTest ()
+    {
+      AssertRuleSuccess<ClassWithOnlyMethods> ();
+    }
 
-		public class ClassWithNonDefaultConstructor {
-			public ClassWithNonDefaultConstructor (int x)
-			{
-			}
+    public class ClassWithNonDefaultConstructor {
+      public ClassWithNonDefaultConstructor (int x)
+      {
+      }
 
-			static void Show ()
-			{
-				Console.WriteLine ("hello");
-			}
-		}
+      static void Show ()
+      {
+        Console.WriteLine ("hello");
+      }
+    }
 
-		[Test]
-		public void NonDefaultConstructor ()
-		{
-			AssertRuleSuccess<ClassWithNonDefaultConstructor> ();
-		}
-	}
+    [Test]
+    public void NonDefaultConstructor ()
+    {
+      AssertRuleSuccess<ClassWithNonDefaultConstructor> ();
+    }
+  }
 }

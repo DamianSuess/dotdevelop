@@ -35,67 +35,67 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.SourceEditor
 {
-	/// <summary>
-	/// The File registry handles events that are affecting all open source views to allow the 
-	/// operations to 'do action on all'/'ignore action on all'. (think of 50 files that needs to be reloaded)
-	/// </summary>
-	static class FileRegistry
-	{
-		#region EOL markers
-		public static bool HasMultipleIncorrectEolMarkers {
-			get {
-				int count = 0;
-				foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
-					count++;
-					if (count > 1)
-						return true;
-				}
-				return false;
-			}
-		}
+  /// <summary>
+  /// The File registry handles events that are affecting all open source views to allow the 
+  /// operations to 'do action on all'/'ignore action on all'. (think of 50 files that needs to be reloaded)
+  /// </summary>
+  static class FileRegistry
+  {
+    #region EOL markers
+    public static bool HasMultipleIncorrectEolMarkers {
+      get {
+        int count = 0;
+        foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
+          count++;
+          if (count > 1)
+            return true;
+        }
+        return false;
+      }
+    }
 
-		public static void ConvertLineEndingsInAllFiles ()
-		{
-			DefaultSourceEditorOptions.Instance.LineEndingConversion = LineEndingConversion.ConvertAlways;
-			foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
-				view.SourceEditorWidget.ConvertLineEndings ();
-				view.SourceEditorWidget.RemoveMessageBar ();
-				view.DocumentController.ShowNotification = false;
-				view.DocumentController.Save ();
-			}
-		}
+    public static void ConvertLineEndingsInAllFiles ()
+    {
+      DefaultSourceEditorOptions.Instance.LineEndingConversion = LineEndingConversion.ConvertAlways;
+      foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
+        view.SourceEditorWidget.ConvertLineEndings ();
+        view.SourceEditorWidget.RemoveMessageBar ();
+        view.DocumentController.ShowNotification = false;
+        view.DocumentController.Save ();
+      }
+    }
 
-		public static void IgnoreLineEndingsInAllFiles ()
-		{
-			DefaultSourceEditorOptions.Instance.LineEndingConversion = LineEndingConversion.LeaveAsIs;
+    public static void IgnoreLineEndingsInAllFiles ()
+    {
+      DefaultSourceEditorOptions.Instance.LineEndingConversion = LineEndingConversion.LeaveAsIs;
 
-			foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
-				view.SourceEditorWidget.UseIncorrectMarkers = true;
-				view.SourceEditorWidget.RemoveMessageBar ();
-				view.DocumentController.ShowNotification = false;
-				view.DocumentController.Save ();
-			}
-		}
+      foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
+        view.SourceEditorWidget.UseIncorrectMarkers = true;
+        view.SourceEditorWidget.RemoveMessageBar ();
+        view.DocumentController.ShowNotification = false;
+        view.DocumentController.Save ();
+      }
+    }
 
-		public static void UpdateEolMessages ()
-		{
-			var multiple = HasMultipleIncorrectEolMarkers;
-			foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
-				view.SourceEditorWidget.UpdateEolMarkerMessage (multiple);
-			}
-		}
-		#endregion
+    public static void UpdateEolMessages ()
+    {
+      var multiple = HasMultipleIncorrectEolMarkers;
+      foreach (var view in EnumerateViewsWithIncorrectEolMarkers ()) {
+        view.SourceEditorWidget.UpdateEolMarkerMessage (multiple);
+      }
+    }
+    #endregion
 
-		static IEnumerable<SourceEditorView> EnumerateViewsWithIncorrectEolMarkers ()
-		{
-			foreach (var doc in DocumentRegistry.OpenFiles) {
-				if (DocumentRegistry.SkipView (doc))
-					continue;
-				var view = doc.GetContent<SourceEditorView> ();
-				if (view?.SourceEditorWidget == null || !view.SourceEditorWidget.HasIncorrectEolMarker)
-					continue;
-				yield return view;
-			}
-		}
-	}
+    static IEnumerable<SourceEditorView> EnumerateViewsWithIncorrectEolMarkers ()
+    {
+      foreach (var doc in DocumentRegistry.OpenFiles) {
+        if (DocumentRegistry.SkipView (doc))
+          continue;
+        var view = doc.GetContent<SourceEditorView> ();
+        if (view?.SourceEditorWidget == null || !view.SourceEditorWidget.HasIncorrectEolMarker)
+          continue;
+        yield return view;
+      }
+    }
+  }
 }

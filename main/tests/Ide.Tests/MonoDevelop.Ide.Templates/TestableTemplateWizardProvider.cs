@@ -26,14 +26,14 @@
 
 namespace MonoDevelop.Ide.Templates
 {
-	class TestableTemplateWizardProvider : TemplateWizardProvider
-	{
-		public TestableTemplateWizard Wizard = new TestableTemplateWizard ();
+  class TestableTemplateWizardProvider : TemplateWizardProvider
+  {
+    public TestableTemplateWizard Wizard = new TestableTemplateWizard ();
 
-		protected override TemplateWizard GetWizard (string id)
-		{
-			return Wizard;
-		}
-	}
+    protected override TemplateWizard GetWizard (string id)
+    {
+      return Wizard;
+    }
+  }
 }
 

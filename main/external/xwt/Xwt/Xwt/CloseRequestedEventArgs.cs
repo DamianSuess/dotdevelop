@@ -28,14 +28,14 @@ using System;
 
 namespace Xwt
 {
-	public sealed class CloseRequestedEventArgs : EventArgs
-	{
-		public CloseRequestedEventArgs ()
-		{
-			AllowClose = true;
-		}
+  public sealed class CloseRequestedEventArgs : EventArgs
+  {
+    public CloseRequestedEventArgs ()
+    {
+      AllowClose = true;
+    }
 
-		public bool AllowClose { get; set; }
-	}
+    public bool AllowClose { get; set; }
+  }
 }
 

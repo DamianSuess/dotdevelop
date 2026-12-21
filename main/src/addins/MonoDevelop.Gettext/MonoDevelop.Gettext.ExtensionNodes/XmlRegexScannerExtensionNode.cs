@@ -30,14 +30,14 @@ using Mono.Addins;
 
 namespace MonoDevelop.Gettext.ExtensionNodes
 {
-	[ExtensionNode ("XmlRegexScanner", Description="Specifies an xml file scanner which can extract strings to be translated using regular expressions.")]
-	class XmlRegexScannerExtensionNode: RegexScannerExtensionNode
-	{
-		public override object CreateInstance ()
-		{
-			RegexFileScanner rs = (RegexFileScanner) base.CreateInstance ();
-			rs.AddExcludeRegex ("<!--(?:.|\n)*?-->", null);
-			return rs;
-		}
-	}
+  [ExtensionNode ("XmlRegexScanner", Description="Specifies an xml file scanner which can extract strings to be translated using regular expressions.")]
+  class XmlRegexScannerExtensionNode: RegexScannerExtensionNode
+  {
+    public override object CreateInstance ()
+    {
+      RegexFileScanner rs = (RegexFileScanner) base.CreateInstance ();
+      rs.AddExcludeRegex ("<!--(?:.|\n)*?-->", null);
+      return rs;
+    }
+  }
 }

@@ -50,25 +50,25 @@ using MonoDevelop.CSharp.Formatting;
 
 namespace MonoDevelop.CSharp.Completion
 {
-	class CSharpCompletionData  : RoslynCompletionData
-	{
-		Lazy<CompletionProvider> provider;
+  class CSharpCompletionData  : RoslynCompletionData
+  {
+    Lazy<CompletionProvider> provider;
 
-		public override CompletionProvider Provider => provider.Value;
-		protected override string MimeType => CSharpFormatter.MimeType;
+    public override CompletionProvider Provider => provider.Value;
+    protected override string MimeType => CSharpFormatter.MimeType;
 
 
-		public CSharpCompletionData (Microsoft.CodeAnalysis.Document document, ITextSnapshot triggerSnapshot, CompletionService completionService, CompletionItem completionItem) : base (document, triggerSnapshot, completionService, completionItem)
-		{
-			provider = new Lazy<CompletionProvider> (delegate {
-				return ((CSharpCompletionService)completionService).GetProvider (CompletionItem);
-			});
-		}
+    public CSharpCompletionData (Microsoft.CodeAnalysis.Document document, ITextSnapshot triggerSnapshot, CompletionService completionService, CompletionItem completionItem) : base (document, triggerSnapshot, completionService, completionItem)
+    {
+      provider = new Lazy<CompletionProvider> (delegate {
+        return ((CSharpCompletionService)completionService).GetProvider (CompletionItem);
+      });
+    }
 
-		public override bool MuteCharacter (char keyChar, string partialWord)
-		{
-			return false;
-		}
+    public override bool MuteCharacter (char keyChar, string partialWord)
+    {
+      return false;
+    }
 
-	}
+  }
 }

@@ -72,8 +72,8 @@ namespace MonoDevelop.Core
 
         internal string Add(char[] chars, int start, int len)
         {
-			var span = chars.AsSpan (start, len);
-			var hashCode = Hash.GetFNVHashCode(chars, start, len);
+      var span = chars.AsSpan (start, len);
+      var hashCode = Hash.GetFNVHashCode(chars, start, len);
 
             // capture array to avoid extra range checks
             var arr = _localTable;
@@ -537,32 +537,32 @@ namespace MonoDevelop.Core
             return AddSharedSlow(hashCode, chars);
         }
 
-		internal static string AddShared (string chars)
-		{
-			var hashCode = Hash.GetFNVHashCode (chars);
+    internal static string AddShared (string chars)
+    {
+      var hashCode = Hash.GetFNVHashCode (chars);
 
-			string shared = FindSharedEntry (chars, hashCode);
-			if (shared != null) {
-				return shared;
-			}
+      string shared = FindSharedEntry (chars, hashCode);
+      if (shared != null) {
+        return shared;
+      }
 
-			AddSharedSlow (hashCode, chars);
-			return chars;
-		}
+      AddSharedSlow (hashCode, chars);
+      return chars;
+    }
 
-		internal static string AddShared (string chars, int start, int len)
-		{
-			var hashCode = Hash.GetFNVHashCode (chars, start, len);
+    internal static string AddShared (string chars, int start, int len)
+    {
+      var hashCode = Hash.GetFNVHashCode (chars, start, len);
 
-			string shared = FindSharedEntry (chars, start, len, hashCode);
-			if (shared != null) {
-				return shared;
-			}
+      string shared = FindSharedEntry (chars, start, len, hashCode);
+      if (shared != null) {
+        return shared;
+      }
 
-			string text = chars.Substring (start, len);
-			AddSharedSlow (hashCode, text);
-			return text;
-		}
+      string text = chars.Substring (start, len);
+      AddSharedSlow (hashCode, text);
+      return text;
+    }
 
         private static string AddSharedSlow(int hashCode, StringBuilder builder)
         {
@@ -590,18 +590,18 @@ namespace MonoDevelop.Core
 
         private static unsafe string AddSharedSlow(int hashCode, ReadOnlySpan<byte> utf8Bytes, bool isAscii)
         {
-			string text;
+      string text;
 
-			unsafe {
-				fixed (byte* bytes = &utf8Bytes.GetPinnableReference ()) {
-					text = Encoding.UTF8.GetString (bytes, utf8Bytes.Length);
-				}
-			}
+      unsafe {
+        fixed (byte* bytes = &utf8Bytes.GetPinnableReference ()) {
+          text = Encoding.UTF8.GetString (bytes, utf8Bytes.Length);
+        }
+      }
 
-			// Don't add non-ascii strings to table. The hashCode we have here is not correct and we won't find them again.
-			// Non-ascii in UTF8-encoded parts of metadata (the only use of this at the moment) is assumed to be rare in 
-			// practice. If that turns out to be wrong, we could decode to pooled memory and rehash here.
-			if (isAscii)
+      // Don't add non-ascii strings to table. The hashCode we have here is not correct and we won't find them again.
+      // Non-ascii in UTF8-encoded parts of metadata (the only use of this at the moment) is assumed to be rare in 
+      // practice. If that turns out to be wrong, we could decode to pooled memory and rehash here.
+      if (isAscii)
             {
                 AddSharedSlow(hashCode, text);
             }
@@ -725,6 +725,6 @@ namespace MonoDevelop.Core
         }
 
         internal static bool TextEquals(string array, ReadOnlySpan<char> text)
-			=> text.Equals (array.AsSpan (), StringComparison.Ordinal);
+      => text.Equals (array.AsSpan (), StringComparison.Ordinal);
     }
 }

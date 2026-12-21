@@ -30,22 +30,22 @@ using System;
 
 namespace MonoDevelop.Ide.Gui.Content
 {
-	public interface ISplittable
-	{
-		bool EnableSplitHorizontally {
-			get;
-		}
-		bool EnableSplitVertically {
-			get;
-		}
-		bool EnableUnsplit {
-			get;
-		}
-		
-		void SplitHorizontally ();
-		void SplitVertically ();
-		void Unsplit ();
-		
-		void SwitchWindow ();
-	}
+  public interface ISplittable
+  {
+    bool EnableSplitHorizontally {
+      get;
+    }
+    bool EnableSplitVertically {
+      get;
+    }
+    bool EnableUnsplit {
+      get;
+    }
+    
+    void SplitHorizontally ();
+    void SplitVertically ();
+    void Unsplit ();
+    
+    void SwitchWindow ();
+  }
 }

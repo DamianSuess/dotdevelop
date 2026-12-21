@@ -31,13 +31,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0659OverrideEqualsWithoutGetHashCodeTests : InspectionActionTestBase
-	{
-		[Test]
-		public void WithoutGetHashCode()
-		{
-			var input = @"
+  [TestFixture]
+  public class CS0659OverrideEqualsWithoutGetHashCodeTests : InspectionActionTestBase
+  {
+    [Test]
+    public void WithoutGetHashCode()
+    {
+      var input = @"
 namespace application
 {
 	public class BaseClass
@@ -48,7 +48,7 @@ namespace application
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 namespace application
 {
 	public class BaseClass
@@ -63,13 +63,13 @@ namespace application
 		}
 	}
 }";
-			Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, output);
-		}
+      Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, output);
+    }
 
-		[Test]
-		public void WithoutEquals()
-		{
-			var input = @"
+    [Test]
+    public void WithoutEquals()
+    {
+      var input = @"
 
 namespace application
 {
@@ -81,13 +81,13 @@ namespace application
 		}
 	}
 }";
-			Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
-		}
+      Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
+    }
 
-		[Test]
-		public void PatialClass()
-		{
-			var input = @"
+    [Test]
+    public void PatialClass()
+    {
+      var input = @"
 namespace application
 {
 	public partial class BaseClass
@@ -106,13 +106,13 @@ namespace application
 	}
 }";
 
-			Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
-		}
+      Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
+    }
 
-		[Test]
-		public void WithGetHashCode()
-		{
-			var input = @"
+    [Test]
+    public void WithGetHashCode()
+    {
+      var input = @"
 namespace application
 {
 	public class Program
@@ -127,13 +127,13 @@ namespace application
 		}
 	}
 }";
-			Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
-		}
+      Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
+    }
 
-		[Test]
-		public void ResharperDisable()
-		{
-			var input = @"
+    [Test]
+    public void ResharperDisable()
+    {
+      var input = @"
 namespace application
 {
 	public class Program
@@ -146,13 +146,13 @@ namespace application
 //Resharper restore CSharpWarnings::CS0659
 	}
 }";
-			Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
-		}
+      Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
+    }
 
-		[Test]
-		public void TestPragmaSuppression()
-		{
-			var input = @"
+    [Test]
+    public void TestPragmaSuppression()
+    {
+      var input = @"
 namespace application
 {
 	public class Program
@@ -165,7 +165,7 @@ namespace application
 #pragma warning restore 0659
 	}
 }";
-			Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
-		}
-	}
+      Test<CS0659ClassOverrideEqualsWithoutGetHashCode>(input, 0);
+    }
+  }
 }

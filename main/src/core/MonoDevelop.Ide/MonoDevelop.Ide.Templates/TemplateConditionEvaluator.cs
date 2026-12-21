@@ -30,31 +30,31 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.Ide.Templates
 {
-	static class TemplateConditionEvaluator
-	{
-		public static bool EvaluateCondition (IStringTagModel model, string condition)
-		{
-			if (string.IsNullOrWhiteSpace (condition))
-				return true;
+  static class TemplateConditionEvaluator
+  {
+    public static bool EvaluateCondition (IStringTagModel model, string condition)
+    {
+      if (string.IsNullOrWhiteSpace (condition))
+        return true;
 
-			condition = condition.Trim ();
+      condition = condition.Trim ();
 
-			string parameter = GetNotConditionParameterName (condition);
-			if (parameter != null) {
-				return !model.GetBoolValue (parameter);
-			}
+      string parameter = GetNotConditionParameterName (condition);
+      if (parameter != null) {
+        return !model.GetBoolValue (parameter);
+      }
 
-			return model.GetBoolValue (condition);
-		}
+      return model.GetBoolValue (condition);
+    }
 
-		static string GetNotConditionParameterName (string createCondition)
-		{
-			if (createCondition.StartsWith ("!", StringComparison.Ordinal)) {
-				return createCondition.Substring (1).TrimStart ();
-			}
+    static string GetNotConditionParameterName (string createCondition)
+    {
+      if (createCondition.StartsWith ("!", StringComparison.Ordinal)) {
+        return createCondition.Substring (1).TrimStart ();
+      }
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }
 

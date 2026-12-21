@@ -28,33 +28,33 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Add type to general catch clause",
-	               Description = "Adds an exception type specifier to general catch clauses.")]
-	public class AddCatchTypeAction : CodeActionProvider
-	{
-		#region ICodeActionProvider implementation
+  [ContextAction("Add type to general catch clause",
+                 Description = "Adds an exception type specifier to general catch clauses.")]
+  public class AddCatchTypeAction : CodeActionProvider
+  {
+    #region ICodeActionProvider implementation
 
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var catchClause = context.GetNode<CatchClause>();
-			if (catchClause == null)
-				yield break;
-			if (!catchClause.Type.IsNull)
-				yield break;
-			yield return new CodeAction(context.TranslateString("Add type specifier"), script => {
-				var newType = context.CreateShortType("System", "Exception");
-				var namingHelper = new NamingHelper(context);
-				var newIdentifier = Identifier.Create(namingHelper.GenerateVariableName(newType, "e"));
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var catchClause = context.GetNode<CatchClause>();
+      if (catchClause == null)
+        yield break;
+      if (!catchClause.Type.IsNull)
+        yield break;
+      yield return new CodeAction(context.TranslateString("Add type specifier"), script => {
+        var newType = context.CreateShortType("System", "Exception");
+        var namingHelper = new NamingHelper(context);
+        var newIdentifier = Identifier.Create(namingHelper.GenerateVariableName(newType, "e"));
 
-				script.Replace(catchClause, new CatchClause {
-					Type = newType,
-					VariableNameToken = newIdentifier,
-					Body = catchClause.Body.Clone() as BlockStatement
-				});
-				script.Select(newType);
-			}, catchClause);
-		}
+        script.Replace(catchClause, new CatchClause {
+          Type = newType,
+          VariableNameToken = newIdentifier,
+          Body = catchClause.Body.Clone() as BlockStatement
+        });
+        script.Select(newType);
+      }, catchClause);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.PreferXmlAbstractionsRule
 //
 // Authors:
-//	Cedric Vivier  <cedricv@neonux.com>
+//  Cedric Vivier  <cedricv@neonux.com>
 //
 // Copyright (C) 2009 Cedric Vivier
 //
@@ -34,115 +34,115 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule fires if an externally visible method or property uses an <c>XmlDocument</c>, 
-	/// <c>XPathDocument</c> or <c>XmlNode</c> argument. The problem with this is that it ties 
-	/// your API to a specific implementation so it is difficult to change later. Instead use 
-	/// abstract types like <c>IXPathNavigable</c>, <c>XmlReader</c>, <c>XmlWriter</c>, or subtypes
-	/// of <c>XmlNode</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example (property):
-	/// <code>
-	/// public class Application {
-	///	public XmlDocument UserData {
-	///		get {
-	///			return userData;
-	///		}
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (property):
-	/// <code>
-	/// public class Application {
-	///	public IXPathNavigable UserData {
-	///		get {
-	///			return userData;
-	///		}
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Bad example (method parameter):
-	/// <code>
-	/// public class Application {
-	///	public bool IsValidUserData (XmlDocument userData) 
-	///	{
-	///		/* implementation */
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (method parameter):
-	/// <code>
-	/// public class Application {
-	///	public bool IsValidUserData (XmlReader userData) 
-	///	{
-	///		/* implementation */
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.6</remarks>
+  /// <summary>
+  /// This rule fires if an externally visible method or property uses an <c>XmlDocument</c>, 
+  /// <c>XPathDocument</c> or <c>XmlNode</c> argument. The problem with this is that it ties 
+  /// your API to a specific implementation so it is difficult to change later. Instead use 
+  /// abstract types like <c>IXPathNavigable</c>, <c>XmlReader</c>, <c>XmlWriter</c>, or subtypes
+  /// of <c>XmlNode</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example (property):
+  /// <code>
+  /// public class Application {
+  ///  public XmlDocument UserData {
+  ///    get {
+  ///      return userData;
+  ///    }
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (property):
+  /// <code>
+  /// public class Application {
+  ///  public IXPathNavigable UserData {
+  ///    get {
+  ///      return userData;
+  ///    }
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Bad example (method parameter):
+  /// <code>
+  /// public class Application {
+  ///  public bool IsValidUserData (XmlDocument userData) 
+  ///  {
+  ///    /* implementation */
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (method parameter):
+  /// <code>
+  /// public class Application {
+  ///  public bool IsValidUserData (XmlReader userData) 
+  ///  {
+  ///    /* implementation */
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.6</remarks>
 
-	[Problem ("This visible method uses XmlDocument, XPathDocument or XmlNode in its signature. This makes changing the implementation more difficult than it should be.")]
-	[Solution ("Use IXPathNavigable, XmlReader, XmlWriter, or a subtype of XmlNode instead.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1059:MembersShouldNotExposeCertainConcreteTypes")]
-	public class PreferXmlAbstractionsRule : Rule, IMethodRule {
+  [Problem ("This visible method uses XmlDocument, XPathDocument or XmlNode in its signature. This makes changing the implementation more difficult than it should be.")]
+  [Solution ("Use IXPathNavigable, XmlReader, XmlWriter, or a subtype of XmlNode instead.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1059:MembersShouldNotExposeCertainConcreteTypes")]
+  public class PreferXmlAbstractionsRule : Rule, IMethodRule {
 
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
-				foreach (AssemblyNameReference name in e.CurrentModule.AssemblyReferences) {
-					if (name.Name == "System.Xml") {
-						Active = true;
-						return;
-					}
-				}
-				Active = false; //no System.Xml assembly reference has been found
-			};
-		}
+      Runner.AnalyzeModule += delegate (object o, RunnerEventArgs e) {
+        foreach (AssemblyNameReference name in e.CurrentModule.AssemblyReferences) {
+          if (name.Name == "System.Xml") {
+            Active = true;
+            return;
+          }
+        }
+        Active = false; //no System.Xml assembly reference has been found
+      };
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.IsVisible ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.IsVisible ())
+        return RuleResult.DoesNotApply;
 
-			MethodReturnType mrt = method.MethodReturnType;
-			if (IsSpecificXmlType (mrt.ReturnType))
-				Runner.Report (mrt, GetSeverity (method), Confidence.High);
+      MethodReturnType mrt = method.MethodReturnType;
+      if (IsSpecificXmlType (mrt.ReturnType))
+        Runner.Report (mrt, GetSeverity (method), Confidence.High);
 
-			if (method.HasParameters) {
-				foreach (ParameterDefinition parameter in method.Parameters) {
-					if (parameter.IsOut)
-						continue; //out params already have their rule
+      if (method.HasParameters) {
+        foreach (ParameterDefinition parameter in method.Parameters) {
+          if (parameter.IsOut)
+            continue; //out params already have their rule
 
-					if (IsSpecificXmlType (parameter.ParameterType))
-						Runner.Report (parameter, GetSeverity (method), Confidence.High);
-				}
-			}
+          if (IsSpecificXmlType (parameter.ParameterType))
+            Runner.Report (parameter, GetSeverity (method), Confidence.High);
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
+      return Runner.CurrentRuleResult;
+    }
 
-		static bool IsSpecificXmlType (TypeReference type)
-		{
-			if (type.Namespace == "System.Xml") {
-				string name = type.Name;
-				return ((name == "XmlDocument") || (name == "XmlNode"));
-			}
-			return type.IsNamed ("System.Xml.XPath", "XPathDocument");
-		}
+    static bool IsSpecificXmlType (TypeReference type)
+    {
+      if (type.Namespace == "System.Xml") {
+        string name = type.Name;
+        return ((name == "XmlDocument") || (name == "XmlNode"));
+      }
+      return type.IsNamed ("System.Xml.XPath", "XPathDocument");
+    }
 
-		static Severity GetSeverity (MethodDefinition method)
-		{
-			return method.IsPublic ? Severity.Medium : Severity.Low;
-		}
-	}
+    static Severity GetSeverity (MethodDefinition method)
+    {
+      return method.IsPublic ? Severity.Medium : Severity.Low;
+    }
+  }
 }

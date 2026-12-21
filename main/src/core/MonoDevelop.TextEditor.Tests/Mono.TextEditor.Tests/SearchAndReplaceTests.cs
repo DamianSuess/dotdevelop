@@ -29,21 +29,21 @@ using Gtk;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	class SearchAndReplaceTests : TextEditorTestBase
-	{
-		/// <summary>
-		/// Bug 14716 - Search and replace All doesn't
-		/// </summary>
-		[Test()]
-		public void TestBug14716 ()
-		{
-			var data = new TextEditorData ();
-			data.Document.Text = "using System;\nusing System.Linq;\nusing System.Collections.Generic;\n";
-			data.SearchEngine = new RegexSearchEngine ();
-			data.SearchEngine.SearchRequest.SearchPattern = "u.i.g";
-			data.SearchReplaceAll ("bar");
-			Assert.AreEqual ("bar System;\nbar System.Linq;\nbar System.Collections.Generic;\n", data.Document.Text );
-		}
-	}
+  [TestFixture]
+  class SearchAndReplaceTests : TextEditorTestBase
+  {
+    /// <summary>
+    /// Bug 14716 - Search and replace All doesn't
+    /// </summary>
+    [Test()]
+    public void TestBug14716 ()
+    {
+      var data = new TextEditorData ();
+      data.Document.Text = "using System;\nusing System.Linq;\nusing System.Collections.Generic;\n";
+      data.SearchEngine = new RegexSearchEngine ();
+      data.SearchEngine.SearchRequest.SearchPattern = "u.i.g";
+      data.SearchReplaceAll ("bar");
+      Assert.AreEqual ("bar System;\nbar System.Linq;\nbar System.Collections.Generic;\n", data.Document.Text );
+    }
+  }
 }

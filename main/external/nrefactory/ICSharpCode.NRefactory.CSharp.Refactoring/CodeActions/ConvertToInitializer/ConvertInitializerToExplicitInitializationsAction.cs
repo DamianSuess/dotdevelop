@@ -29,179 +29,179 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[ContextAction("Convert to explicit initializers",
-	               Description = "Converts an object or collection initializer to explicit initializations.")]
-	public class ConvertInitializerToExplicitInitializationsAction : CodeActionProvider
-	{
-		#region ICodeActionProvider implementation
+  [ContextAction("Convert to explicit initializers",
+                 Description = "Converts an object or collection initializer to explicit initializations.")]
+  public class ConvertInitializerToExplicitInitializationsAction : CodeActionProvider
+  {
+    #region ICodeActionProvider implementation
 
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var codeAction = GetActionForVariableInitializer(context);
-			if (codeAction != null) {
-				yield return codeAction;
-				yield break;
-			}
-			codeAction = GetActionForAssignmentExpression(context);
-			if (codeAction != null) {
-				yield return codeAction;
-				yield break;
-			}
-		}
-		
-		public CodeAction GetActionForVariableInitializer(RefactoringContext context)
-		{
-			var variableInitializer = context.GetNode<VariableInitializer>();
-			if (variableInitializer == null)
-				return null;
-			var declaration = variableInitializer.Parent as VariableDeclarationStatement;
-			if (declaration == null)
-				return null;
-			if (variableInitializer.Initializer.IsNull)
-				return null;
-			var objectCreateExpression = variableInitializer.Initializer as ObjectCreateExpression;
-			if (objectCreateExpression == null)
-				return null;
-			var converter = new InitializerConversionVisitor(context);
-			Expression finalExpression;
-			var statements = converter.ConvertInitializer(objectCreateExpression, out finalExpression);
-			if (statements.Count > 0) {
-				return new CodeAction(context.TranslateString("Convert to explicit initializers"), script => {
-					foreach (var statement in statements) {
-						script.InsertBefore(declaration, statement);
-					}
-					script.Replace(variableInitializer.Initializer, finalExpression);
-				}, variableInitializer);
-			}
-			return null;
-		}
-		
-		public CodeAction GetActionForAssignmentExpression(RefactoringContext context)
-		{
-			var assignmentExpression = context.GetNode<AssignmentExpression>();
-			if (assignmentExpression == null)
-				return null;
-			var expressionStatement = assignmentExpression.Parent as ExpressionStatement;
-			if (expressionStatement == null)
-				return null;
-			var objectCreateExpression = assignmentExpression.Right as ObjectCreateExpression;
-			if (objectCreateExpression == null)
-				return null;
-			var converter = new InitializerConversionVisitor(context);
-			Expression finalExpression;
-			var statements = converter.ConvertInitializer(objectCreateExpression, out finalExpression);
-			if (statements.Count > 0) {
-				return new CodeAction(context.TranslateString("Convert to explicit initializers"), script => {
-					foreach (var statement in statements) {
-						script.InsertBefore(expressionStatement, statement);
-					}
-					script.Replace(assignmentExpression.Right, finalExpression);
-				}, assignmentExpression);
-			}
-			return null;
-		}
-		#endregion
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var codeAction = GetActionForVariableInitializer(context);
+      if (codeAction != null) {
+        yield return codeAction;
+        yield break;
+      }
+      codeAction = GetActionForAssignmentExpression(context);
+      if (codeAction != null) {
+        yield return codeAction;
+        yield break;
+      }
+    }
+    
+    public CodeAction GetActionForVariableInitializer(RefactoringContext context)
+    {
+      var variableInitializer = context.GetNode<VariableInitializer>();
+      if (variableInitializer == null)
+        return null;
+      var declaration = variableInitializer.Parent as VariableDeclarationStatement;
+      if (declaration == null)
+        return null;
+      if (variableInitializer.Initializer.IsNull)
+        return null;
+      var objectCreateExpression = variableInitializer.Initializer as ObjectCreateExpression;
+      if (objectCreateExpression == null)
+        return null;
+      var converter = new InitializerConversionVisitor(context);
+      Expression finalExpression;
+      var statements = converter.ConvertInitializer(objectCreateExpression, out finalExpression);
+      if (statements.Count > 0) {
+        return new CodeAction(context.TranslateString("Convert to explicit initializers"), script => {
+          foreach (var statement in statements) {
+            script.InsertBefore(declaration, statement);
+          }
+          script.Replace(variableInitializer.Initializer, finalExpression);
+        }, variableInitializer);
+      }
+      return null;
+    }
+    
+    public CodeAction GetActionForAssignmentExpression(RefactoringContext context)
+    {
+      var assignmentExpression = context.GetNode<AssignmentExpression>();
+      if (assignmentExpression == null)
+        return null;
+      var expressionStatement = assignmentExpression.Parent as ExpressionStatement;
+      if (expressionStatement == null)
+        return null;
+      var objectCreateExpression = assignmentExpression.Right as ObjectCreateExpression;
+      if (objectCreateExpression == null)
+        return null;
+      var converter = new InitializerConversionVisitor(context);
+      Expression finalExpression;
+      var statements = converter.ConvertInitializer(objectCreateExpression, out finalExpression);
+      if (statements.Count > 0) {
+        return new CodeAction(context.TranslateString("Convert to explicit initializers"), script => {
+          foreach (var statement in statements) {
+            script.InsertBefore(expressionStatement, statement);
+          }
+          script.Replace(assignmentExpression.Right, finalExpression);
+        }, assignmentExpression);
+      }
+      return null;
+    }
+    #endregion
 
-		class InitializerConversionVisitor : DepthFirstAstVisitor<Expression, Expression>
-		{
-			RefactoringContext context;
-			IList<Statement> statements;
-			NamingHelper namingHelper;
+    class InitializerConversionVisitor : DepthFirstAstVisitor<Expression, Expression>
+    {
+      RefactoringContext context;
+      IList<Statement> statements;
+      NamingHelper namingHelper;
 
-			public InitializerConversionVisitor(RefactoringContext context)
-			{
-				this.context = context;
-				namingHelper = new NamingHelper(context);
-			}
+      public InitializerConversionVisitor(RefactoringContext context)
+      {
+        this.context = context;
+        namingHelper = new NamingHelper(context);
+      }
 
-			AstType GetDeclarationType(AstType type)
-			{
-				AstType declarationType;
-				if (context.UseExplicitTypes) {
-					declarationType = type.Clone();
-				} else {
-					declarationType = new SimpleType("var");
-				}
-				return declarationType;
-			}
+      AstType GetDeclarationType(AstType type)
+      {
+        AstType declarationType;
+        if (context.UseExplicitTypes) {
+          declarationType = type.Clone();
+        } else {
+          declarationType = new SimpleType("var");
+        }
+        return declarationType;
+      }
 
-			public IList<Statement> ConvertInitializer(ObjectCreateExpression initializer, out Expression finalExpression)
-			{
-				statements = new List<Statement>();
+      public IList<Statement> ConvertInitializer(ObjectCreateExpression initializer, out Expression finalExpression)
+      {
+        statements = new List<Statement>();
 
-				finalExpression = initializer.AcceptVisitor(this, null);
+        finalExpression = initializer.AcceptVisitor(this, null);
 
-				return statements;
-			}
+        return statements;
+      }
 
-			public override Expression VisitObjectCreateExpression(ObjectCreateExpression objectCreateExpression, Expression data)
-			{
-				var creationType = objectCreateExpression.Type.Clone();
+      public override Expression VisitObjectCreateExpression(ObjectCreateExpression objectCreateExpression, Expression data)
+      {
+        var creationType = objectCreateExpression.Type.Clone();
 
-				var parameters = objectCreateExpression.Arguments.Select(arg => arg.Clone());
-				var newCreation = new ObjectCreateExpression(creationType, parameters);
-				if (objectCreateExpression.Initializer.IsNull) {
-					return newCreation;
-				} else {
-					AstType declarationType = GetDeclarationType(objectCreateExpression.Type);
-					var name = namingHelper.GenerateVariableName(objectCreateExpression.Type);
-					var variableInitializer = new VariableDeclarationStatement(declarationType, name, newCreation);
-					statements.Add(variableInitializer);
+        var parameters = objectCreateExpression.Arguments.Select(arg => arg.Clone());
+        var newCreation = new ObjectCreateExpression(creationType, parameters);
+        if (objectCreateExpression.Initializer.IsNull) {
+          return newCreation;
+        } else {
+          AstType declarationType = GetDeclarationType(objectCreateExpression.Type);
+          var name = namingHelper.GenerateVariableName(objectCreateExpression.Type);
+          var variableInitializer = new VariableDeclarationStatement(declarationType, name, newCreation);
+          statements.Add(variableInitializer);
 
-					var identifier = new IdentifierExpression(name);
-					base.VisitObjectCreateExpression(objectCreateExpression, identifier);
+          var identifier = new IdentifierExpression(name);
+          base.VisitObjectCreateExpression(objectCreateExpression, identifier);
 
-					return identifier;
-				}
-			}
+          return identifier;
+        }
+      }
 
-			public override Expression VisitArrayInitializerExpression(ArrayInitializerExpression arrayInitializerExpression, Expression data)
-			{
-				if (!(arrayInitializerExpression.Parent is ArrayInitializerExpression)) {
-					return base.VisitArrayInitializerExpression(arrayInitializerExpression, data);
-				}
-				// this a tuple in a collection initializer
-				var arguments = arrayInitializerExpression.Elements.Select(element => element.AcceptVisitor(this, null).Clone());
-				var method = new MemberReferenceExpression {
-					Target = data.Clone(),
-					MemberName = "Add"
-				};
-				statements.Add(new InvocationExpression(method, arguments));
+      public override Expression VisitArrayInitializerExpression(ArrayInitializerExpression arrayInitializerExpression, Expression data)
+      {
+        if (!(arrayInitializerExpression.Parent is ArrayInitializerExpression)) {
+          return base.VisitArrayInitializerExpression(arrayInitializerExpression, data);
+        }
+        // this a tuple in a collection initializer
+        var arguments = arrayInitializerExpression.Elements.Select(element => element.AcceptVisitor(this, null).Clone());
+        var method = new MemberReferenceExpression {
+          Target = data.Clone(),
+          MemberName = "Add"
+        };
+        statements.Add(new InvocationExpression(method, arguments));
 
-				return null;
-			}
+        return null;
+      }
 
-			public override Expression VisitNamedExpression(NamedExpression namedExpression, Expression data)
-			{
-				var member = new MemberReferenceExpression {
-					Target = data.Clone(),
-					MemberName = namedExpression.Name
-				};
-				var expression = namedExpression.Expression.AcceptVisitor(this, member);
-				if (expression != null) {
-					var statement = new ExpressionStatement {
-						Expression = new AssignmentExpression {
-							Left = member,
-							Right = expression.Clone()
-						}
-					};
-					statements.Add(statement);
-				}
+      public override Expression VisitNamedExpression(NamedExpression namedExpression, Expression data)
+      {
+        var member = new MemberReferenceExpression {
+          Target = data.Clone(),
+          MemberName = namedExpression.Name
+        };
+        var expression = namedExpression.Expression.AcceptVisitor(this, member);
+        if (expression != null) {
+          var statement = new ExpressionStatement {
+            Expression = new AssignmentExpression {
+              Left = member,
+              Right = expression.Clone()
+            }
+          };
+          statements.Add(statement);
+        }
 
-				return null;
-			}
+        return null;
+      }
 
-			protected override Expression VisitChildren(AstNode node, Expression data)
-			{
-				// Most expressions should just be used as-is, and
-				// a) need not be visited
-				// b) only return themselves
-				if (node is Expression && !(node is ObjectCreateExpression || node is ArrayInitializerExpression || node is NamedExpression)){
-					return (Expression)node;
-				}
-				return base.VisitChildren(node, data);
-			}
-		}
-	}
+      protected override Expression VisitChildren(AstNode node, Expression data)
+      {
+        // Most expressions should just be used as-is, and
+        // a) need not be visited
+        // b) only return themselves
+        if (node is Expression && !(node is ObjectCreateExpression || node is ArrayInitializerExpression || node is NamedExpression)){
+          return (Expression)node;
+        }
+        return base.VisitChildren(node, data);
+      }
+    }
+  }
 }
 

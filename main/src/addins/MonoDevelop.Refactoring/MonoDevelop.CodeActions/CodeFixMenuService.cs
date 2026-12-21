@@ -52,356 +52,356 @@ using MonoDevelop.AnalysisCore;
 
 namespace MonoDevelop.CodeActions
 {
-	[Obsolete ("Old editor")]
-	internal static class CodeFixMenuService
-	{
-		public static CodeFixMenu CreateFixMenu (Ide.Editor.TextEditor editor, CodeActionContainer fixes, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			var menu = new CodeFixMenu ();
+  [Obsolete ("Old editor")]
+  internal static class CodeFixMenuService
+  {
+    public static CodeFixMenu CreateFixMenu (Ide.Editor.TextEditor editor, CodeActionContainer fixes, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      var menu = new CodeFixMenu ();
 
-			if (editor.DocumentContext.AnalysisDocument == null) {
-				return menu;
-			}
+      if (editor.DocumentContext.AnalysisDocument == null) {
+        return menu;
+      }
 
-			var options = ((MonoDevelopWorkspaceDiagnosticAnalyzerProviderService)Ide.Composition.CompositionManager.Instance.GetExportedValue<IWorkspaceDiagnosticAnalyzerProviderService> ()).GetOptionsAsync ().Result;
-			int mnemonic = 1;
+      var options = ((MonoDevelopWorkspaceDiagnosticAnalyzerProviderService)Ide.Composition.CompositionManager.Instance.GetExportedValue<IWorkspaceDiagnosticAnalyzerProviderService> ()).GetOptionsAsync ().Result;
+      int mnemonic = 1;
 
-			var suppressLabel = GettextCatalog.GetString ("_Suppress");
-			var suppressMenu = new CodeFixMenu (suppressLabel);
+      var suppressLabel = GettextCatalog.GetString ("_Suppress");
+      var suppressMenu = new CodeFixMenu (suppressLabel);
 
-			var fixAllLabel = GettextCatalog.GetString ("_Fix all");
-			var fixAllMenu = new CodeFixMenu (fixAllLabel);
+      var fixAllLabel = GettextCatalog.GetString ("_Fix all");
+      var fixAllMenu = new CodeFixMenu (fixAllLabel);
 
-			var configureLabel = GettextCatalog.GetString ("_Options");
-			var configureMenu = new CodeFixMenu (configureLabel);
-			var fixAllTasks = new List<Task<CodeAction>> ();
+      var configureLabel = GettextCatalog.GetString ("_Options");
+      var configureMenu = new CodeFixMenu (configureLabel);
+      var fixAllTasks = new List<Task<CodeAction>> ();
 
-			foreach (var cfa in fixes.CodeFixActions) {
-				var scopes = cfa.SupportedScopes;
+      foreach (var cfa in fixes.CodeFixActions) {
+        var scopes = cfa.SupportedScopes;
 
-				// FIXME: No global undo yet to support fixall in project/solution
-				var state = scopes.Contains (FixAllScope.Document) ? cfa.FixAllState : null;
+        // FIXME: No global undo yet to support fixall in project/solution
+        var state = scopes.Contains (FixAllScope.Document) ? cfa.FixAllState : null;
 
-				foreach (var fix in cfa.Fixes) {
-					var diag = fix.PrimaryDiagnostic;
-					if (options.TryGetDiagnosticDescriptor (diag.Id, out var descriptor) && !diag.Descriptor.IsEnabledByDefault)
-						continue;
-					
-					bool isSuppress = fix.Action is TopLevelSuppressionCodeAction;
+        foreach (var fix in cfa.Fixes) {
+          var diag = fix.PrimaryDiagnostic;
+          if (options.TryGetDiagnosticDescriptor (diag.Id, out var descriptor) && !diag.Descriptor.IsEnabledByDefault)
+            continue;
+          
+          bool isSuppress = fix.Action is TopLevelSuppressionCodeAction;
 
-					CodeFixMenu fixMenu;
-					FixAllState fixState;
-					if (isSuppress) {
-						fixMenu = suppressMenu;
-						fixState = null;
-					} else {
-						fixMenu = menu;
-						fixState = state;
-					}
+          CodeFixMenu fixMenu;
+          FixAllState fixState;
+          if (isSuppress) {
+            fixMenu = suppressMenu;
+            fixState = null;
+          } else {
+            fixMenu = menu;
+            fixState = state;
+          }
 
-					AddFixMenuItem (editor, fixMenu, fixAllMenu, ref mnemonic, fix.Action, fixState, cancellationToken);
-				}
-			}
+          AddFixMenuItem (editor, fixMenu, fixAllMenu, ref mnemonic, fix.Action, fixState, cancellationToken);
+        }
+      }
 
-			bool first = true;
-			foreach (var refactoring in fixes.CodeRefactoringActions) {
-				if (options.TryGetRefactoringDescriptor (refactoring.GetType (), out var descriptor) && !descriptor.IsEnabled)
-					continue;
+      bool first = true;
+      foreach (var refactoring in fixes.CodeRefactoringActions) {
+        if (options.TryGetRefactoringDescriptor (refactoring.GetType (), out var descriptor) && !descriptor.IsEnabled)
+          continue;
 
-				if (first) {
-					if (menu.Items.Count > 0)
-						menu.Add (CodeFixMenuEntry.Separator);
-					first = false;
-				}
+        if (first) {
+          if (menu.Items.Count > 0)
+            menu.Add (CodeFixMenuEntry.Separator);
+          first = false;
+        }
 
-				foreach (var codeAction in refactoring.CodeActions) {
-					AddFixMenuItem (editor, menu, null, ref mnemonic, codeAction.action, null, cancellationToken);
-				}
-			}
+        foreach (var codeAction in refactoring.CodeActions) {
+          AddFixMenuItem (editor, menu, null, ref mnemonic, codeAction.action, null, cancellationToken);
+        }
+      }
 
-			first = true;
+      first = true;
 
-			AddMenuWithSeparatorIfNeeded (fixAllMenu, menu, ref first);
-			AddMenuWithSeparatorIfNeeded (suppressMenu, menu, ref first);
-			AddMenuWithSeparatorIfNeeded (configureMenu, menu, ref first);
+      AddMenuWithSeparatorIfNeeded (fixAllMenu, menu, ref first);
+      AddMenuWithSeparatorIfNeeded (suppressMenu, menu, ref first);
+      AddMenuWithSeparatorIfNeeded (configureMenu, menu, ref first);
 
-			if (!AnalysisOptions.AnalysisEnabled) {
-				if (first)
-					menu.Add (CodeFixMenuEntry.Separator);
+      if (!AnalysisOptions.AnalysisEnabled) {
+        if (first)
+          menu.Add (CodeFixMenuEntry.Separator);
 
-				var enableLabel = GettextCatalog.GetString ("Enable Source Analysis");
-				menu.Add (new CodeFixMenuEntry (enableLabel, enableAction));
-				first = false;
-			}
+        var enableLabel = GettextCatalog.GetString ("Enable Source Analysis");
+        menu.Add (new CodeFixMenuEntry (enableLabel, enableAction));
+        first = false;
+      }
 
-			return menu;
+      return menu;
 
-			void enableAction () => AnalysisOptions.AnalysisEnabled.Value = true;
-		}
+      void enableAction () => AnalysisOptions.AnalysisEnabled.Value = true;
+    }
 
-		static void AddMenuWithSeparatorIfNeeded (CodeFixMenu toAdd, CodeFixMenu into, ref bool first)
-		{
-			if (toAdd.Items.Count == 0)
-				return;
-			
-			if (first)
-				into.Add (CodeFixMenuEntry.Separator);
-			into.Add (toAdd);
-			first = false;
-		}
+    static void AddMenuWithSeparatorIfNeeded (CodeFixMenu toAdd, CodeFixMenu into, ref bool first)
+    {
+      if (toAdd.Items.Count == 0)
+        return;
+      
+      if (first)
+        into.Add (CodeFixMenuEntry.Separator);
+      into.Add (toAdd);
+      first = false;
+    }
 
-		static bool DescriptorHasTag (DiagnosticDescriptor desc, string tag)
-		{
-			return desc.CustomTags.Any (c => CultureInfo.InvariantCulture.CompareInfo.Compare (c, tag) == 0);
-		}
+    static bool DescriptorHasTag (DiagnosticDescriptor desc, string tag)
+    {
+      return desc.CustomTags.Any (c => CultureInfo.InvariantCulture.CompareInfo.Compare (c, tag) == 0);
+    }
 
-		static CodeFixMenuEntry CreateFixMenuEntry (Ide.Editor.TextEditor editor, CodeAction fix, ref int mnemonic)
-		{
-			var label = mnemonic < 0 ? fix.Title : CreateLabel (fix.Title, ref mnemonic);
-			var item = new CodeFixMenuEntry (label, async delegate {
-				await new ContextActionRunner (editor, fix).Run ();
-			});
+    static CodeFixMenuEntry CreateFixMenuEntry (Ide.Editor.TextEditor editor, CodeAction fix, ref int mnemonic)
+    {
+      var label = mnemonic < 0 ? fix.Title : CreateLabel (fix.Title, ref mnemonic);
+      var item = new CodeFixMenuEntry (label, async delegate {
+        await new ContextActionRunner (editor, fix).Run ();
+      });
 
-			item.ShowPreviewTooltip = delegate (Xwt.Rectangle rect) {
-				RefactoringPreviewTooltipWindow.ShowPreviewTooltip (editor, fix, rect);
-			};
+      item.ShowPreviewTooltip = delegate (Xwt.Rectangle rect) {
+        RefactoringPreviewTooltipWindow.ShowPreviewTooltip (editor, fix, rect);
+      };
 
-			return item;
-		}
+      return item;
+    }
 
-		static CodeFixMenuEntry CreateFixAllMenuEntry (Ide.Editor.TextEditor editor, FixAllState fixState, ref int mnemonic, CancellationToken token)
-		{
-			var provider = fixState?.FixAllProvider;
-			if (provider == null)
-				return null;
+    static CodeFixMenuEntry CreateFixAllMenuEntry (Ide.Editor.TextEditor editor, FixAllState fixState, ref int mnemonic, CancellationToken token)
+    {
+      var provider = fixState?.FixAllProvider;
+      if (provider == null)
+        return null;
 
-			var doc = editor.DocumentContext;
-			var workspace = doc?.RoslynWorkspace;
-			if (workspace == null)
-				return null;
+      var doc = editor.DocumentContext;
+      var workspace = doc?.RoslynWorkspace;
+      if (workspace == null)
+        return null;
 
-			var title = fixState.GetDefaultFixAllTitle ();
-			var label = mnemonic < 0 ? title : CreateLabel (title, ref mnemonic);
+      var title = fixState.GetDefaultFixAllTitle ();
+      var label = mnemonic < 0 ? title : CreateLabel (title, ref mnemonic);
 
-			var item = new CodeFixMenuEntry (label, async delegate {
+      var item = new CodeFixMenuEntry (label, async delegate {
 
-				// Task.Run here so we don't end up binding the whole document on popping the menu, also there is no cancellation token support
+        // Task.Run here so we don't end up binding the whole document on popping the menu, also there is no cancellation token support
 
-				Microsoft.CodeAnalysis.Text.TextChange[] result = await Task.Run (async () => {
-					var context = fixState.CreateFixAllContext (new RoslynProgressTracker (), token);
-					var fix = await provider.GetFixAsync (context);
+        Microsoft.CodeAnalysis.Text.TextChange[] result = await Task.Run (async () => {
+          var context = fixState.CreateFixAllContext (new RoslynProgressTracker (), token);
+          var fix = await provider.GetFixAsync (context);
 
-					var previewOperations = await fix.GetPreviewOperationsAsync (token);
-					return await Runtime.RunInMainThread (() => {
-						var engine = Xwt.Toolkit.CurrentEngine; // NativeEngine
-						return engine.Invoke (async () => {
-							using (var dialog = new FixAllPreviewDialog (string.Join (", ", fixState.DiagnosticIds), doc.Name, fixState.Scope, previewOperations, editor)) {
-								await dialog.InitializeEditor ();
-								var parent = Xwt.Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
-								var changes = dialog.Run (parent) == Xwt.Command.Apply ? dialog.GetApplicableChanges ().ToArray () : Array.Empty<Microsoft.CodeAnalysis.Text.TextChange> ();
-								return changes;
-							}
-						});
-					});
-				});
+          var previewOperations = await fix.GetPreviewOperationsAsync (token);
+          return await Runtime.RunInMainThread (() => {
+            var engine = Xwt.Toolkit.CurrentEngine; // NativeEngine
+            return engine.Invoke (async () => {
+              using (var dialog = new FixAllPreviewDialog (string.Join (", ", fixState.DiagnosticIds), doc.Name, fixState.Scope, previewOperations, editor)) {
+                await dialog.InitializeEditor ();
+                var parent = Xwt.Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
+                var changes = dialog.Run (parent) == Xwt.Command.Apply ? dialog.GetApplicableChanges ().ToArray () : Array.Empty<Microsoft.CodeAnalysis.Text.TextChange> ();
+                return changes;
+              }
+            });
+          });
+        });
 
-				if (result.Length == 0)
-					return;
+        if (result.Length == 0)
+          return;
 
-				editor.ApplyTextChanges (result);
-			});
+        editor.ApplyTextChanges (result);
+      });
 
-			return item;
-		}
+      return item;
+    }
 
-		static void AddFixMenuItem (Ide.Editor.TextEditor editor, CodeFixMenu menu, CodeFixMenu fixAllMenu, ref int mnemonic, CodeAction fix, FixAllState fixState, CancellationToken token)
-		{
-			if (fix is CodeAction.CodeActionWithNestedActions nested) {
-				// Inline code actions if they are, otherwise add a nested fix menu
-				if (nested.IsInlinable) {
-					int actionCount = nested.NestedCodeActions.Length;
-					foreach (var nestedFix in nested.NestedCodeActions) {
-						var nestedFixState = actionCount > 1 && nestedFix.EquivalenceKey == null ? null : fixState;
+    static void AddFixMenuItem (Ide.Editor.TextEditor editor, CodeFixMenu menu, CodeFixMenu fixAllMenu, ref int mnemonic, CodeAction fix, FixAllState fixState, CancellationToken token)
+    {
+      if (fix is CodeAction.CodeActionWithNestedActions nested) {
+        // Inline code actions if they are, otherwise add a nested fix menu
+        if (nested.IsInlinable) {
+          int actionCount = nested.NestedCodeActions.Length;
+          foreach (var nestedFix in nested.NestedCodeActions) {
+            var nestedFixState = actionCount > 1 && nestedFix.EquivalenceKey == null ? null : fixState;
 
-						AddFixMenuItem (editor, menu, fixAllMenu, ref mnemonic, nestedFix, nestedFixState, token);
-					}
-					return;
-				}
+            AddFixMenuItem (editor, menu, fixAllMenu, ref mnemonic, nestedFix, nestedFixState, token);
+          }
+          return;
+        }
 
-				if (nested.NestedCodeActions.Length > 0)
-					AddNestedFixMenu (editor, menu, fixAllMenu, nested, fixState, token);
-				return;
-			}
+        if (nested.NestedCodeActions.Length > 0)
+          AddNestedFixMenu (editor, menu, fixAllMenu, nested, fixState, token);
+        return;
+      }
 
-			menu.Add (CreateFixMenuEntry (editor, fix, ref mnemonic));
+      menu.Add (CreateFixMenuEntry (editor, fix, ref mnemonic));
 
-			// TODO: Add support for more than doc when we have global undo.
-			fixState = fixState?.WithScopeAndEquivalenceKey (FixAllScope.Document, fix.EquivalenceKey);
-			var fixAllMenuEntry = CreateFixAllMenuEntry (editor, fixState, ref mnemonic, token);
-			if (fixAllMenuEntry != null) {
-				fixAllMenu.Add (new CodeFixMenuEntry (fix.Message, null));
-				fixAllMenu.Add (fixAllMenuEntry);
-			}
-		}
+      // TODO: Add support for more than doc when we have global undo.
+      fixState = fixState?.WithScopeAndEquivalenceKey (FixAllScope.Document, fix.EquivalenceKey);
+      var fixAllMenuEntry = CreateFixAllMenuEntry (editor, fixState, ref mnemonic, token);
+      if (fixAllMenuEntry != null) {
+        fixAllMenu.Add (new CodeFixMenuEntry (fix.Message, null));
+        fixAllMenu.Add (fixAllMenuEntry);
+      }
+    }
 
-		static void AddNestedFixMenu (Ide.Editor.TextEditor editor, CodeFixMenu menu, CodeFixMenu fixAllMenu, CodeAction.CodeActionWithNestedActions fixes, FixAllState fixState, CancellationToken token)
-		{
-			int subMnemonic = 0;
-			var subMenu = new CodeFixMenu (fixes.Title);
-			foreach (var fix in fixes.NestedCodeActions) {
-				AddFixMenuItem (editor, subMenu, fixAllMenu, ref subMnemonic, fix, fixState, token);
-			}
-			menu.Add (subMenu);
-		}
+    static void AddNestedFixMenu (Ide.Editor.TextEditor editor, CodeFixMenu menu, CodeFixMenu fixAllMenu, CodeAction.CodeActionWithNestedActions fixes, FixAllState fixState, CancellationToken token)
+    {
+      int subMnemonic = 0;
+      var subMenu = new CodeFixMenu (fixes.Title);
+      foreach (var fix in fixes.NestedCodeActions) {
+        AddFixMenuItem (editor, subMenu, fixAllMenu, ref subMnemonic, fix, fixState, token);
+      }
+      menu.Add (subMenu);
+    }
 
-		static string CreateLabel (string title, ref int mnemonic)
-		{
-			var escapedLabel = title.Replace ("_", "__");
+    static string CreateLabel (string title, ref int mnemonic)
+    {
+      var escapedLabel = title.Replace ("_", "__");
 #if MAC
-			return escapedLabel;
+      return escapedLabel;
 #else
-			return (mnemonic <= 10) ? "_" + mnemonic++ % 10 + " \u2013 " + escapedLabel : "  " + escapedLabel;
+      return (mnemonic <= 10) ? "_" + mnemonic++ % 10 + " \u2013 " + escapedLabel : "  " + escapedLabel;
 #endif
-		}
+    }
 
-		internal class ContextActionRunner
-		{
-			readonly CodeAction act;
-			readonly Ide.Editor.TextEditor editor;
-			DocumentContext documentContext;
+    internal class ContextActionRunner
+    {
+      readonly CodeAction act;
+      readonly Ide.Editor.TextEditor editor;
+      DocumentContext documentContext;
 
-			public ContextActionRunner (Ide.Editor.TextEditor editor, CodeAction act)
-			{
-				this.editor = editor;
-				this.act = act;
-				documentContext = editor.DocumentContext;
-			}
+      public ContextActionRunner (Ide.Editor.TextEditor editor, CodeAction act)
+      {
+        this.editor = editor;
+        this.act = act;
+        documentContext = editor.DocumentContext;
+      }
 
-			public async Task Run ()
-			{
-				var token = default (CancellationToken);
+      public async Task Run ()
+      {
+        var token = default (CancellationToken);
 
-				var oldSolution = documentContext.AnalysisDocument.Project.Solution;
-				var updatedSolution = oldSolution;
-				using (var undo = editor.OpenUndoGroup ()) {
-					foreach (var operation in await act.GetOperationsAsync (token)) {
-						var applyChanges = operation as ApplyChangesOperation;
-						if (applyChanges == null) {
-							operation.TryApply (documentContext.RoslynWorkspace, new RoslynProgressTracker (), token);
-							continue;
-						}
-						if (updatedSolution == oldSolution) {
-							updatedSolution = applyChanges.ChangedSolution;
-						}
-						operation.TryApply (documentContext.RoslynWorkspace, new RoslynProgressTracker (), token);
-					}
-				}
-				await TryStartRenameSession (documentContext.RoslynWorkspace, oldSolution, updatedSolution, token);
-			}
+        var oldSolution = documentContext.AnalysisDocument.Project.Solution;
+        var updatedSolution = oldSolution;
+        using (var undo = editor.OpenUndoGroup ()) {
+          foreach (var operation in await act.GetOperationsAsync (token)) {
+            var applyChanges = operation as ApplyChangesOperation;
+            if (applyChanges == null) {
+              operation.TryApply (documentContext.RoslynWorkspace, new RoslynProgressTracker (), token);
+              continue;
+            }
+            if (updatedSolution == oldSolution) {
+              updatedSolution = applyChanges.ChangedSolution;
+            }
+            operation.TryApply (documentContext.RoslynWorkspace, new RoslynProgressTracker (), token);
+          }
+        }
+        await TryStartRenameSession (documentContext.RoslynWorkspace, oldSolution, updatedSolution, token);
+      }
 
-			static IEnumerable<DocumentId> GetChangedDocuments (Solution newSolution, Solution oldSolution)
-			{
-				if (newSolution != null) {
-					var solutionChanges = newSolution.GetChanges (oldSolution);
-					foreach (var projectChanges in solutionChanges.GetProjectChanges ()) {
-						foreach (var documentId in projectChanges.GetChangedDocuments ()) {
-							yield return documentId;
-						}
-					}
-				}
-			}
+      static IEnumerable<DocumentId> GetChangedDocuments (Solution newSolution, Solution oldSolution)
+      {
+        if (newSolution != null) {
+          var solutionChanges = newSolution.GetChanges (oldSolution);
+          foreach (var projectChanges in solutionChanges.GetProjectChanges ()) {
+            foreach (var documentId in projectChanges.GetChangedDocuments ()) {
+              yield return documentId;
+            }
+          }
+        }
+      }
 
-			async Task TryStartRenameSession (Workspace workspace, Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
-			{
-				var changedDocuments = GetChangedDocuments (newSolution, oldSolution);
-				foreach (var documentId in changedDocuments) {
-					var document = newSolution.GetDocument (documentId);
-					var root = await document.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
-					SyntaxToken? renameTokenOpt = root.GetAnnotatedNodesAndTokens (RenameAnnotation.Kind)
-													  .Where (s => s.IsToken)
-													  .Select (s => s.AsToken ())
-													  .Cast<SyntaxToken?> ()
-													  .FirstOrDefault ();
-					if (renameTokenOpt.HasValue) {
-						var latestDocument = workspace.CurrentSolution.GetDocument (documentId);
-						var latestModel = await latestDocument.GetSemanticModelAsync (cancellationToken).ConfigureAwait (false);
-						var latestRoot = await latestDocument.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
-						await Runtime.RunInMainThread (async delegate {
-							try {
-								var node = latestRoot.FindNode (renameTokenOpt.Value.Parent.Span, false, false);
-								if (node == null)
-									return;
-								var info = latestModel.GetSymbolInfo (node);
-								var sym = info.Symbol ?? latestModel.GetDeclaredSymbol (node);
-								if (sym != null) {
-									await new Refactoring.Rename.RenameRefactoring ().Rename (sym);
-								} else {
-									var links = new List<TextLink> ();
-									var link = new TextLink ("name");
-									link.AddLink (new TextSegment (node.Span.Start, node.Span.Length));
-									links.Add (link);
-									var oldVersion = editor.Version;
-									editor.StartTextLinkMode (new TextLinkModeOptions (links, (arg) => {
-										//If user cancel renaming revert changes
-										if (!arg.Success) {
-											var textChanges = editor.Version.GetChangesTo (oldVersion).ToList ();
-											foreach (var change in textChanges) {
-												foreach (var v in change.TextChanges.Reverse ()) {
-													editor.ReplaceText (v.Offset, v.RemovalLength, v.InsertedText);
-												}
-											}
-										}
-									}) { TextLinkPurpose = TextLinkPurpose.Rename });
-								}
-							} catch (Exception ex) {
-								LoggingService.LogError ("Error while renaming " + renameTokenOpt.Value.Parent, ex);
-							}
-						});
-						return;
-					}
-				}
-			}
-		}
-	}
+      async Task TryStartRenameSession (Workspace workspace, Solution oldSolution, Solution newSolution, CancellationToken cancellationToken)
+      {
+        var changedDocuments = GetChangedDocuments (newSolution, oldSolution);
+        foreach (var documentId in changedDocuments) {
+          var document = newSolution.GetDocument (documentId);
+          var root = await document.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
+          SyntaxToken? renameTokenOpt = root.GetAnnotatedNodesAndTokens (RenameAnnotation.Kind)
+                            .Where (s => s.IsToken)
+                            .Select (s => s.AsToken ())
+                            .Cast<SyntaxToken?> ()
+                            .FirstOrDefault ();
+          if (renameTokenOpt.HasValue) {
+            var latestDocument = workspace.CurrentSolution.GetDocument (documentId);
+            var latestModel = await latestDocument.GetSemanticModelAsync (cancellationToken).ConfigureAwait (false);
+            var latestRoot = await latestDocument.GetSyntaxRootAsync (cancellationToken).ConfigureAwait (false);
+            await Runtime.RunInMainThread (async delegate {
+              try {
+                var node = latestRoot.FindNode (renameTokenOpt.Value.Parent.Span, false, false);
+                if (node == null)
+                  return;
+                var info = latestModel.GetSymbolInfo (node);
+                var sym = info.Symbol ?? latestModel.GetDeclaredSymbol (node);
+                if (sym != null) {
+                  await new Refactoring.Rename.RenameRefactoring ().Rename (sym);
+                } else {
+                  var links = new List<TextLink> ();
+                  var link = new TextLink ("name");
+                  link.AddLink (new TextSegment (node.Span.Start, node.Span.Length));
+                  links.Add (link);
+                  var oldVersion = editor.Version;
+                  editor.StartTextLinkMode (new TextLinkModeOptions (links, (arg) => {
+                    //If user cancel renaming revert changes
+                    if (!arg.Success) {
+                      var textChanges = editor.Version.GetChangesTo (oldVersion).ToList ();
+                      foreach (var change in textChanges) {
+                        foreach (var v in change.TextChanges.Reverse ()) {
+                          editor.ReplaceText (v.Offset, v.RemovalLength, v.InsertedText);
+                        }
+                      }
+                    }
+                  }) { TextLinkPurpose = TextLinkPurpose.Rename });
+                }
+              } catch (Exception ex) {
+                LoggingService.LogError ("Error while renaming " + renameTokenOpt.Value.Parent, ex);
+              }
+            });
+            return;
+          }
+        }
+      }
+    }
+  }
 
-	internal class CodeFixMenuEntry
-	{
-		public static readonly CodeFixMenuEntry Separator = new CodeFixMenuEntry ("-", null);
-		public readonly string Label;
+  internal class CodeFixMenuEntry
+  {
+    public static readonly CodeFixMenuEntry Separator = new CodeFixMenuEntry ("-", null);
+    public readonly string Label;
 
-		public readonly Action Action;
-		public Action<Xwt.Rectangle> ShowPreviewTooltip;
+    public readonly Action Action;
+    public Action<Xwt.Rectangle> ShowPreviewTooltip;
 
-		public CodeFixMenuEntry (string label, Action action)
-		{
-			Label = label;
-			Action = action;
-		}
-	}
+    public CodeFixMenuEntry (string label, Action action)
+    {
+      Label = label;
+      Action = action;
+    }
+  }
 
-	internal class CodeFixMenu : CodeFixMenuEntry
-	{
-		readonly List<CodeFixMenuEntry> items = new List<CodeFixMenuEntry> ();
+  internal class CodeFixMenu : CodeFixMenuEntry
+  {
+    readonly List<CodeFixMenuEntry> items = new List<CodeFixMenuEntry> ();
 
-		public IReadOnlyList<CodeFixMenuEntry> Items {
-			get {
-				return items;
-			}
-		}
+    public IReadOnlyList<CodeFixMenuEntry> Items {
+      get {
+        return items;
+      }
+    }
 
-		public CodeFixMenu () : base (null, null)
-		{
-		}
+    public CodeFixMenu () : base (null, null)
+    {
+    }
 
-		public CodeFixMenu (string label) : base (label, null)
-		{
-		}
+    public CodeFixMenu (string label) : base (label, null)
+    {
+    }
 
-		public void Add (CodeFixMenuEntry entry)
-		{
-			items.Add (entry);
-		}
+    public void Add (CodeFixMenuEntry entry)
+    {
+      items.Add (entry);
+    }
 
-		public object MotionNotifyEvent { get; set; }
-	}
+    public object MotionNotifyEvent { get; set; }
+  }
 }

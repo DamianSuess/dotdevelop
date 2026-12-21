@@ -18,7 +18,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
     ///    </para>
     /// </devdoc>
     [ Serializable() ]
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     class RegexCompilationInfo { 
         private String           pattern;
         private RegexOptions     options;
@@ -87,9 +87,9 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
                 if (value == null) {
                     throw new ArgumentNullException(nameof(value));
                 }
-				
+        
                 if (value.Length == 0) {
-                	throw new ArgumentException("value");					
+                  throw new ArgumentException("value");          
                 }
 
                 name = value;

@@ -33,60 +33,60 @@ using UnitTests;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class MultiTargetProjectTests : TestBase
-	{
-		/// <summary>
-		/// Need to keep the original short name formats for the target frameworks. These are used when running MSBuild
-		/// targets so the conditions are correctly evaluated.
-		/// </summary>
-		[Test]
-		public async Task TargetFrameworkMonikers_DifferentShortNameFormats ()
-		{
-			FilePath projectFile = Util.GetSampleProject ("multi-target", "short-name-formats.csproj");
-			CreateNuGetConfigFile (projectFile.ParentDirectory);
-			NuGetRestore (projectFile);
+  [TestFixture]
+  public class MultiTargetProjectTests : TestBase
+  {
+    /// <summary>
+    /// Need to keep the original short name formats for the target frameworks. These are used when running MSBuild
+    /// targets so the conditions are correctly evaluated.
+    /// </summary>
+    [Test]
+    public async Task TargetFrameworkMonikers_DifferentShortNameFormats ()
+    {
+      FilePath projectFile = Util.GetSampleProject ("multi-target", "short-name-formats.csproj");
+      CreateNuGetConfigFile (projectFile.ParentDirectory);
+      NuGetRestore (projectFile);
 
-			using (var project = (DotNetProject)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile)) {
+      using (var project = (DotNetProject)await Services.ProjectService.ReadSolutionItem (Util.GetMonitor (), projectFile)) {
 
-				var netcore = project.TargetFrameworkMonikers [0];
-				var netstandard = project.TargetFrameworkMonikers [1];
-				var netframework = project.TargetFrameworkMonikers [2];
-				var netstandardMixedCase = project.TargetFrameworkMonikers [3];
+        var netcore = project.TargetFrameworkMonikers [0];
+        var netstandard = project.TargetFrameworkMonikers [1];
+        var netframework = project.TargetFrameworkMonikers [2];
+        var netstandardMixedCase = project.TargetFrameworkMonikers [3];
 
-				Assert.AreEqual (".NETCoreApp,Version=v1.1", netcore.ToString ());
-				Assert.AreEqual (".NETStandard,Version=v1.0", netstandard.ToString ());
-				Assert.AreEqual (".NETFramework,Version=v4.7.2", netframework.ToString ());
-				Assert.AreEqual (".NETStandard,Version=v1.2", netstandardMixedCase.ToString ());
-				Assert.AreEqual ("netcoreapp1.1", netcore.ShortName);
-				Assert.AreEqual ("netstandard10", netstandard.ShortName);
-				Assert.AreEqual ("net472", netframework.ShortName);
-				Assert.AreEqual ("NETStandard12", netstandardMixedCase.ShortName);
-			}
-		}
+        Assert.AreEqual (".NETCoreApp,Version=v1.1", netcore.ToString ());
+        Assert.AreEqual (".NETStandard,Version=v1.0", netstandard.ToString ());
+        Assert.AreEqual (".NETFramework,Version=v4.7.2", netframework.ToString ());
+        Assert.AreEqual (".NETStandard,Version=v1.2", netstandardMixedCase.ToString ());
+        Assert.AreEqual ("netcoreapp1.1", netcore.ShortName);
+        Assert.AreEqual ("netstandard10", netstandard.ShortName);
+        Assert.AreEqual ("net472", netframework.ShortName);
+        Assert.AreEqual ("NETStandard12", netstandardMixedCase.ShortName);
+      }
+    }
 
-		static void NuGetRestore (FilePath file)
-		{
-			Util.RunMSBuild ($"/t:Restore /p:RestoreDisableParallel=true \"{file}\"");
-		}
+    static void NuGetRestore (FilePath file)
+    {
+      Util.RunMSBuild ($"/t:Restore /p:RestoreDisableParallel=true \"{file}\"");
+    }
 
-		/// <summary>
-		/// Clear all other package sources and just use the main NuGet package source when
-		/// restoring the packages for the project tests.
-		/// </summary>
-		static void CreateNuGetConfigFile (FilePath directory)
-		{
-			var fileName = directory.Combine ("NuGet.Config");
+    /// <summary>
+    /// Clear all other package sources and just use the main NuGet package source when
+    /// restoring the packages for the project tests.
+    /// </summary>
+    static void CreateNuGetConfigFile (FilePath directory)
+    {
+      var fileName = directory.Combine ("NuGet.Config");
 
-			string xml =
-				"<configuration>\r\n" +
-				"  <packageSources>\r\n" +
-				"    <clear />\r\n" +
-				"    <add key=\"NuGet v3 Official\" value=\"https://api.nuget.org/v3/index.json\" />\r\n" +
-				"  </packageSources>\r\n" +
-				"</configuration>";
+      string xml =
+        "<configuration>\r\n" +
+        "  <packageSources>\r\n" +
+        "    <clear />\r\n" +
+        "    <add key=\"NuGet v3 Official\" value=\"https://api.nuget.org/v3/index.json\" />\r\n" +
+        "  </packageSources>\r\n" +
+        "</configuration>";
 
-			File.WriteAllText (fileName, xml);
-		}
-	}
+      File.WriteAllText (fileName, xml);
+    }
+  }
 }

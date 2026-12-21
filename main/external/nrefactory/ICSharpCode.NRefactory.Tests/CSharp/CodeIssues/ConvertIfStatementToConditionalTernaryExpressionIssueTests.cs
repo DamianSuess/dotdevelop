@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertIfStatementToConditionalTernaryExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestIfElse ()
-		{
-			TestIssue<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+  [TestFixture]
+  public class ConvertIfStatementToConditionalTernaryExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestIfElse ()
+    {
+      TestIssue<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	static int Bar (int x)
 	{
@@ -48,12 +48,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipComplexCondition ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipComplexCondition ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	static int Bar (int x)
 	{
@@ -66,12 +66,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipIfElseIf ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipIfElseIf ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	static int Bar (int x)
 	{
@@ -85,12 +85,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipComplexTrueExpression ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipComplexTrueExpression ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	static int Bar (int x)
 	{
@@ -103,12 +103,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipComplexFalseExpression ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipComplexFalseExpression ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	static int Bar (int x)
 	{
@@ -122,12 +122,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	static int Bar (int x)
 	{
@@ -140,12 +140,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		return result;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestSkipAnnoyingCase1 ()
-		{
-			TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
+    [Test]
+    public void TestSkipAnnoyingCase1 ()
+    {
+      TestWrongContext<ConvertIfStatementToConditionalTernaryExpressionIssue>(@"class Foo
 {
 	int Bar(string example)
 	{
@@ -156,9 +156,9 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }");
-		}
-		
+    }
+    
 
-	}
+  }
 }
 

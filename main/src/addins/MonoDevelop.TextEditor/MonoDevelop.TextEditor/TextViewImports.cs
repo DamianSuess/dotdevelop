@@ -36,51 +36,51 @@ using Microsoft.VisualStudio.Text.Outlining;
 
 namespace MonoDevelop.TextEditor
 {
-	abstract class TextViewImports
-	{
-		[Import]
-		public ITextDocumentFactoryService TextDocumentFactoryService { get; set; }
+  abstract class TextViewImports
+  {
+    [Import]
+    public ITextDocumentFactoryService TextDocumentFactoryService { get; set; }
 
-		[Import]
-		public ITextBufferFactoryService TextBufferFactoryService { get; set; }
+    [Import]
+    public ITextBufferFactoryService TextBufferFactoryService { get; set; }
 
-		[Import]
-		public IFileToContentTypeService FileToContentTypeService { get; set; }
+    [Import]
+    public IFileToContentTypeService FileToContentTypeService { get; set; }
 
-		[Import]
-		public IContentTypeRegistryService ContentTypeRegistryService { get; set; }
+    [Import]
+    public IContentTypeRegistryService ContentTypeRegistryService { get; set; }
 
-		[ImportMany]
-		public List<Lazy<ITextViewModelProvider, IContentTypeAndTextViewRoleMetadata>> TextViewModelProviders { get; set; }
+    [ImportMany]
+    public List<Lazy<ITextViewModelProvider, IContentTypeAndTextViewRoleMetadata>> TextViewModelProviders { get; set; }
 
-		[ImportMany]
-		public List<Lazy<IProjectionBufferProvider>> ProjectionBufferProviders { get; set; }
+    [ImportMany]
+    public List<Lazy<IProjectionBufferProvider>> ProjectionBufferProviders { get; set; }
 
-		[Import]
-		public IGuardedOperations GuardedOperations { get; set; }
+    [Import]
+    public IGuardedOperations GuardedOperations { get; set; }
 
-		[Import]
-		internal IEditorOptionsFactoryService EditorOptionsFactoryService { get; set; }
+    [Import]
+    internal IEditorOptionsFactoryService EditorOptionsFactoryService { get; set; }
 
-		[Import]
-		internal IEditorCommandHandlerServiceFactory EditorCommandHandlerServiceFactory { get; set; }
+    [Import]
+    internal IEditorCommandHandlerServiceFactory EditorCommandHandlerServiceFactory { get; set; }
 
-		[Import]
-		internal IEditorOperationsFactoryService EditorOperationsProvider { get; set; }
+    [Import]
+    internal IEditorOperationsFactoryService EditorOperationsProvider { get; set; }
 
-		[Import]
-		internal EditorContentProviderService EditorContentProviderService { get; set; }
+    [Import]
+    internal EditorContentProviderService EditorContentProviderService { get; set; }
 
-		[Import]
-		internal IEditorFormatMapService EditorFormatMapService { get; set; }
+    [Import]
+    internal IEditorFormatMapService EditorFormatMapService { get; set; }
 
-		[Import(AllowDefault = true)]
-		internal IFindPresenterFactory FindPresenterFactory { get; set; }
+    [Import(AllowDefault = true)]
+    internal IFindPresenterFactory FindPresenterFactory { get; set; }
 
-		[Import(AllowDefault = true)]
-		internal IInfoBarPresenterFactory InfoBarPresenterFactory { get; set; }
+    [Import(AllowDefault = true)]
+    internal IInfoBarPresenterFactory InfoBarPresenterFactory { get; set; }
 
-		[Import]
-		internal IOutliningManagerService OutliningManagerService { get; set; }
-	}
+    [Import]
+    internal IOutliningManagerService OutliningManagerService { get; set; }
+  }
 }

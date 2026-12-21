@@ -34,157 +34,157 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests
 {
-	[TestFixture]
-	public class DebuggerSessionTests
-	{
-		TestDebuggerSession session;
+  [TestFixture]
+  public class DebuggerSessionTests
+  {
+    TestDebuggerSession session;
 
-		[TestFixtureSetUp]
-		public virtual void SetUp ()
-		{
-			session = new TestDebuggerSession ();
-		}
+    [TestFixtureSetUp]
+    public virtual void SetUp ()
+    {
+      session = new TestDebuggerSession ();
+    }
 
-		[TestFixtureTearDown]
-		public virtual void TearDown ()
-		{
-			session.Dispose ();
-		}
+    [TestFixtureTearDown]
+    public virtual void TearDown ()
+    {
+      session.Dispose ();
+    }
 
-		[Test]
+    [Test]
 #pragma warning disable VSTHRD200 // Use "Async" suffix for async methods
-		public async Task WhenQueryigBreakpoints_ThenDoNotDeadlockDispatchedMethods()
+    public async Task WhenQueryigBreakpoints_ThenDoNotDeadlockDispatchedMethods()
 #pragma warning restore VSTHRD200 // Use "Async" suffix for async methods
-		{
-			// thread 1 cancels debugging, which triggers hot reload to clear breakpoints 
-			// thread 2 dispatches the OnExit method which is call via Dispatch and uses the same lock
+    {
+      // thread 1 cancels debugging, which triggers hot reload to clear breakpoints 
+      // thread 2 dispatches the OnExit method which is call via Dispatch and uses the same lock
 
-			var thread1 = new TaskCompletionSource<bool> ();
-			Task thread2 = null;
+      var thread1 = new TaskCompletionSource<bool> ();
+      Task thread2 = null;
 
-			session.HandleOnExit = () => {
-				// we are on a background thread via session.Dispatch
-				thread2 = Task.Run (() => {
-					var bk = session.Breakpoints;
-					thread1.TrySetResult (true);
-				});
+      session.HandleOnExit = () => {
+        // we are on a background thread via session.Dispatch
+        thread2 = Task.Run (() => {
+          var bk = session.Breakpoints;
+          thread1.TrySetResult (true);
+        });
 
-				// mimic the cause of the deadlock by waiting here for a while
-				// we don't really want to deadlock, just long enough that we should have
-				// completed the call to breakpoints first.
-				Thread.Sleep (1000);
+        // mimic the cause of the deadlock by waiting here for a while
+        // we don't really want to deadlock, just long enough that we should have
+        // completed the call to breakpoints first.
+        Thread.Sleep (1000);
 
-				thread1.TrySetResult (false);
-			};
+        thread1.TrySetResult (false);
+      };
 
-			session.Exit ();
+      session.Exit ();
 
-			var result= await thread1.Task;
-			await thread2;
+      var result= await thread1.Task;
+      await thread2;
 
-			Assert.IsTrue (result, "the call to get breakpoints should have completed first");
-		}
+      Assert.IsTrue (result, "the call to get breakpoints should have completed first");
+    }
 
-		class TestDebuggerSession : DebuggerSession
-		{
-			public Action HandleOnExit;
+    class TestDebuggerSession : DebuggerSession
+    {
+      public Action HandleOnExit;
 
-			protected override void OnAttachToProcess (long processId)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnAttachToProcess (long processId)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnContinue ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnContinue ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnDetach ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnDetach ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnEnableBreakEvent (BreakEventInfo eventInfo, bool enable)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnEnableBreakEvent (BreakEventInfo eventInfo, bool enable)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnExit ()
-			{
-				// this is called in dispatch
-				HandleOnExit?.Invoke ();
-				//throw new NotImplementedException ();
-			}
+      protected override void OnExit ()
+      {
+        // this is called in dispatch
+        HandleOnExit?.Invoke ();
+        //throw new NotImplementedException ();
+      }
 
-			protected override void OnFinish ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnFinish ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override ProcessInfo [] OnGetProcesses ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override ProcessInfo [] OnGetProcesses ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override Backtrace OnGetThreadBacktrace (long processId, long threadId)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override Backtrace OnGetThreadBacktrace (long processId, long threadId)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override ThreadInfo [] OnGetThreads (long processId)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override ThreadInfo [] OnGetThreads (long processId)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override BreakEventInfo OnInsertBreakEvent (BreakEvent breakEvent)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override BreakEventInfo OnInsertBreakEvent (BreakEvent breakEvent)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnNextInstruction ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnNextInstruction ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnNextLine ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnNextLine ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnRemoveBreakEvent (BreakEventInfo eventInfo)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnRemoveBreakEvent (BreakEventInfo eventInfo)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnRun (DebuggerStartInfo startInfo)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnRun (DebuggerStartInfo startInfo)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnSetActiveThread (long processId, long threadId)
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnSetActiveThread (long processId, long threadId)
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnStepInstruction ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnStepInstruction ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnStepLine ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnStepLine ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnStop ()
-			{
-				throw new NotImplementedException ();
-			}
+      protected override void OnStop ()
+      {
+        throw new NotImplementedException ();
+      }
 
-			protected override void OnUpdateBreakEvent (BreakEventInfo eventInfo)
-			{
-				throw new NotImplementedException ();
-			}
-		}
-	}
+      protected override void OnUpdateBreakEvent (BreakEventInfo eventInfo)
+      {
+        throw new NotImplementedException ();
+      }
+    }
+  }
 }

@@ -35,304 +35,304 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	internal class SdiWorkspaceWindow : EventBox, IWorkbenchWindow, ICommandDelegatorRouter
-	{
-		DefaultWorkbench workbench;
-		DocumentController controller;
-		GtkShellDocumentViewItem view;
-		DockNotebookTab tab;
-		DockNotebook tabControl;
+  internal class SdiWorkspaceWindow : EventBox, IWorkbenchWindow, ICommandDelegatorRouter
+  {
+    DefaultWorkbench workbench;
+    DocumentController controller;
+    GtkShellDocumentViewItem view;
+    DockNotebookTab tab;
+    DockNotebook tabControl;
 
-		string titleHolder = "";
+    string titleHolder = "";
 
-		bool showNotification;
+    bool showNotification;
 
-		public event EventHandler CloseRequested;
-		public event EventHandler<NotebookChangeEventArgs> NotebookChanged;
-		public event EventHandler TitleChanged;
+    public event EventHandler CloseRequested;
+    public event EventHandler<NotebookChangeEventArgs> NotebookChanged;
+    public event EventHandler TitleChanged;
 
-		public DockNotebook TabControl {
-			get {
-				return this.tabControl;
-			}
-		}
+    public DockNotebook TabControl {
+      get {
+        return this.tabControl;
+      }
+    }
 
-		public DocumentController DocumentController {
-			get {
-				return controller;
-			}
-		}
+    public DocumentController DocumentController {
+      get {
+        return controller;
+      }
+    }
 
-		public DockNotebookTab DockNotebookTab {
-			get {
-				return tab;
-			}
-		}
+    public DockNotebookTab DockNotebookTab {
+      get {
+        return tab;
+      }
+    }
 
-		public SdiWorkspaceWindow (DefaultWorkbench workbench, DocumentController controller, DockNotebook tabControl, DockNotebookTab tabLabel) : base ()
-		{
-			this.workbench = workbench;
-			this.tabControl = tabControl;
-			this.controller = controller;
-			this.tab = tabLabel;
+    public SdiWorkspaceWindow (DefaultWorkbench workbench, DocumentController controller, DockNotebook tabControl, DockNotebookTab tabLabel) : base ()
+    {
+      this.workbench = workbench;
+      this.tabControl = tabControl;
+      this.controller = controller;
+      this.tab = tabLabel;
 
-			// The previous WorkbenchWindow property assignement may end with a call to AttachViewContent,
-			// which will add the content control to the subview notebook. In that case, we don't need to add it to box
-			controller.DocumentTitleChanged += SetTitleEvent;
-			controller.HasUnsavedChangesChanged += HandleDirtyChanged;
+      // The previous WorkbenchWindow property assignement may end with a call to AttachViewContent,
+      // which will add the content control to the subview notebook. In that case, we don't need to add it to box
+      controller.DocumentTitleChanged += SetTitleEvent;
+      controller.HasUnsavedChangesChanged += HandleDirtyChanged;
 
-			SetTitleEvent ();
-		}
+      SetTitleEvent ();
+    }
 
-		public void SetRootView (IShellDocumentViewItem view)
-		{
-			this.view = (GtkShellDocumentViewItem) view;
-			if (Child != null)
-				Remove (Child);
-			if (view != null) {
-				var widget = (Gtk.Widget)view;
-				widget.Show ();
-				Add (widget);
-			}
-		}
+    public void SetRootView (IShellDocumentViewItem view)
+    {
+      this.view = (GtkShellDocumentViewItem) view;
+      if (Child != null)
+        Remove (Child);
+      if (view != null) {
+        var widget = (Gtk.Widget)view;
+        widget.Show ();
+        Add (widget);
+      }
+    }
 
-		public IShellDocumentViewContent CreateViewContent ()
-		{
-			return new GtkShellDocumentViewContent ();
-		}
+    public IShellDocumentViewContent CreateViewContent ()
+    {
+      return new GtkShellDocumentViewContent ();
+    }
 
-		public IShellDocumentViewContainer CreateViewContainer ()
-		{
-			return new GtkShellDocumentViewContainer ();
-		}
+    public IShellDocumentViewContainer CreateViewContainer ()
+    {
+      return new GtkShellDocumentViewContainer ();
+    }
 
-		internal void SetDockNotebook (DockNotebook tabControl, DockNotebookTab tabLabel)
-		{
-			var oldNotebook = tabControl;
-			this.tabControl = tabControl;
-			this.tab = tabLabel;
-			SetTitleEvent ();
-			SetDockNotebookTabTitle ();
+    internal void SetDockNotebook (DockNotebook tabControl, DockNotebookTab tabLabel)
+    {
+      var oldNotebook = tabControl;
+      this.tabControl = tabControl;
+      this.tab = tabLabel;
+      SetTitleEvent ();
+      SetDockNotebookTabTitle ();
 
-			if (oldNotebook != tabControl)
-				NotebookChanged?.Invoke (this, new NotebookChangeEventArgs { OldNotebook = oldNotebook, NewNotebook = tabControl });
-		}
+      if (oldNotebook != tabControl)
+        NotebookChanged?.Invoke (this, new NotebookChangeEventArgs { OldNotebook = oldNotebook, NewNotebook = tabControl });
+    }
 
-		void HandleDirtyChanged (object sender, EventArgs e)
-		{
-			OnTitleChanged (null);
-		}
+    void HandleDirtyChanged (object sender, EventArgs e)
+    {
+      OnTitleChanged (null);
+    }
 
-		Document document;
-		public Document Document {
-			get {
-				return document;
-			}
-			set {
-				document = value;
-			}
-		}
-		
-		protected override bool OnWidgetEvent (Gdk.Event evt)
-		{
-			if (evt.Type == Gdk.EventType.ButtonRelease)
-				DockNotebook.ActiveNotebook = (SdiDragNotebook)Parent.Parent;
+    Document document;
+    public Document Document {
+      get {
+        return document;
+      }
+      set {
+        document = value;
+      }
+    }
+    
+    protected override bool OnWidgetEvent (Gdk.Event evt)
+    {
+      if (evt.Type == Gdk.EventType.ButtonRelease)
+        DockNotebook.ActiveNotebook = (SdiDragNotebook)Parent.Parent;
 
-			return base.OnWidgetEvent (evt);
-		}
+      return base.OnWidgetEvent (evt);
+    }
 
-		public bool ShowNotification {
-			get {
-				return showNotification;
-			}
-			set {
-				if (showNotification != value) {
-					showNotification = value;
-					OnTitleChanged (null);
-				}
-			}
-		}
+    public bool ShowNotification {
+      get {
+        return showNotification;
+      }
+      set {
+        if (showNotification != value) {
+          showNotification = value;
+          OnTitleChanged (null);
+        }
+      }
+    }
 
-		public string Title {
-			get {
-				return titleHolder;
-			}
-			set {
-				titleHolder = value;
-				OnTitleChanged (null);
-			}
-		}
+    public string Title {
+      get {
+        return titleHolder;
+      }
+      set {
+        titleHolder = value;
+        OnTitleChanged (null);
+      }
+    }
 
-		public void OnDeactivated ()
-		{
-		}
+    public void OnDeactivated ()
+    {
+    }
 
-		public void OnActivated ()
-		{
-		}
+    public void OnActivated ()
+    {
+    }
 
-		public void SelectWindow ()
-		{
-			var window = tabControl.Toplevel as Gtk.Window;
-			if (window != null) {
-				if (window is DockWindow) {
-					IdeServices.DesktopService.GrabDesktopFocus (window);
-				}
+    public void SelectWindow ()
+    {
+      var window = tabControl.Toplevel as Gtk.Window;
+      if (window != null) {
+        if (window is DockWindow) {
+          IdeServices.DesktopService.GrabDesktopFocus (window);
+        }
 
-				// Focusing the main window so hide all the autohide pads
-				workbench.DockFrame.MinimizeAllAutohidden ();
+        // Focusing the main window so hide all the autohide pads
+        workbench.DockFrame.MinimizeAllAutohidden ();
 
 #if MAC
-				AppKit.NSWindow nswindow = MonoDevelop.Components.Mac.GtkMacInterop.GetNSWindow (window);
-				if (nswindow != null) {
-					// Don't change the first responder if the current one is already a child of the content view
-					if (!(nswindow.FirstResponder is AppKit.NSView view) || !view.IsDescendantOf (nswindow.ContentView))
-						nswindow.MakeFirstResponder (nswindow.ContentView);
-					nswindow.MakeKeyAndOrderFront (nswindow);
-				}
+        AppKit.NSWindow nswindow = MonoDevelop.Components.Mac.GtkMacInterop.GetNSWindow (window);
+        if (nswindow != null) {
+          // Don't change the first responder if the current one is already a child of the content view
+          if (!(nswindow.FirstResponder is AppKit.NSView view) || !view.IsDescendantOf (nswindow.ContentView))
+            nswindow.MakeFirstResponder (nswindow.ContentView);
+          nswindow.MakeKeyAndOrderFront (nswindow);
+        }
 #endif
-			}
+      }
 
-			// The tab change must be done now to ensure that the content is created
-			// before exiting this method.
-			tabControl.CurrentTabIndex = tab.Index;
+      // The tab change must be done now to ensure that the content is created
+      // before exiting this method.
+      tabControl.CurrentTabIndex = tab.Index;
 
-			// Focus the tab in the next iteration since presenting the window may take some time
-			Application.Invoke ((o, args) => {
-				DockNotebook.ActiveNotebook = tabControl;
-				if (view != null)
-					view.Load ().Ignore ();
-			});
-		}
+      // Focus the tab in the next iteration since presenting the window may take some time
+      Application.Invoke ((o, args) => {
+        DockNotebook.ActiveNotebook = tabControl;
+        if (view != null)
+          view.Load ().Ignore ();
+      });
+    }
 
-		public bool ContentVisible => TabControl.CurrentTab?.Content == this;
+    public bool ContentVisible => TabControl.CurrentTab?.Content == this;
 
-		public bool CanMoveToNextNotebook ()
-		{
-			return TabControl.GetNextNotebook () != null || (TabControl.Container.AllowRightInsert && TabControl.TabCount > 1);
-		}
+    public bool CanMoveToNextNotebook ()
+    {
+      return TabControl.GetNextNotebook () != null || (TabControl.Container.AllowRightInsert && TabControl.TabCount > 1);
+    }
 
-		public bool CanMoveToPreviousNotebook ()
-		{
-			return TabControl.GetPreviousNotebook () != null || (TabControl.Container.AllowLeftInsert && TabControl.TabCount > 1);
-		}
+    public bool CanMoveToPreviousNotebook ()
+    {
+      return TabControl.GetPreviousNotebook () != null || (TabControl.Container.AllowLeftInsert && TabControl.TabCount > 1);
+    }
 
-		public void MoveToNextNotebook ()
-		{
-			var nextNotebook = TabControl.GetNextNotebook ();
-			if (nextNotebook == null) {
-				if (TabControl.Container.AllowRightInsert) {
-					TabControl.RemoveTab (tab.Index, true);
-					TabControl.Container.InsertRight (this);
-					SelectWindow ();
-				}
-				return;
-			}
+    public void MoveToNextNotebook ()
+    {
+      var nextNotebook = TabControl.GetNextNotebook ();
+      if (nextNotebook == null) {
+        if (TabControl.Container.AllowRightInsert) {
+          TabControl.RemoveTab (tab.Index, true);
+          TabControl.Container.InsertRight (this);
+          SelectWindow ();
+        }
+        return;
+      }
 
-			TabControl.RemoveTab (tab.Index, true);
-			var newTab = nextNotebook.AddTab ();
-			newTab.Content = this;
-			SetDockNotebook (nextNotebook, newTab);
-			SelectWindow ();
-		}
+      TabControl.RemoveTab (tab.Index, true);
+      var newTab = nextNotebook.AddTab ();
+      newTab.Content = this;
+      SetDockNotebook (nextNotebook, newTab);
+      SelectWindow ();
+    }
 
-		public void MoveToPreviousNotebook ()
-		{
-			var nextNotebook = TabControl.GetPreviousNotebook ();
-			if (nextNotebook == null) {
-				if (TabControl.Container.AllowLeftInsert) {
-					TabControl.RemoveTab (tab.Index, true);
-					TabControl.Container.InsertLeft (this);
-					SelectWindow ();
-				}
-				return;
-			}
+    public void MoveToPreviousNotebook ()
+    {
+      var nextNotebook = TabControl.GetPreviousNotebook ();
+      if (nextNotebook == null) {
+        if (TabControl.Container.AllowLeftInsert) {
+          TabControl.RemoveTab (tab.Index, true);
+          TabControl.Container.InsertLeft (this);
+          SelectWindow ();
+        }
+        return;
+      }
 
-			TabControl.RemoveTab (tab.Index, true);
-			var newTab = nextNotebook.AddTab ();
-			newTab.Content = this;
-			SetDockNotebook (nextNotebook, newTab);
-			SelectWindow ();
-		}
+      TabControl.RemoveTab (tab.Index, true);
+      var newTab = nextNotebook.AddTab ();
+      newTab.Content = this;
+      SetDockNotebook (nextNotebook, newTab);
+      SelectWindow ();
+    }
 
-		public object ViewCommandHandler { get; set; }
+    public object ViewCommandHandler { get; set; }
 
-		IShellNotebook IWorkbenchWindow.Notebook => tabControl;
+    IShellNotebook IWorkbenchWindow.Notebook => tabControl;
 
-		public void SetTitleEvent (object sender, EventArgs e)
-		{
-			SetTitleEvent ();
-		}
+    public void SetTitleEvent (object sender, EventArgs e)
+    {
+      SetTitleEvent ();
+    }
 
-		void SetTitleEvent ()
-		{
-			if (controller == null)
-				return;
+    void SetTitleEvent ()
+    {
+      if (controller == null)
+        return;
 
-			var newTitle = controller.DocumentTitle;
+      var newTitle = controller.DocumentTitle;
 
-			if (newTitle != Title)
-				Title = newTitle;
-		}
+      if (newTitle != Title)
+        Title = newTitle;
+    }
 
-		public void RequestClose ()
-		{
-			CloseRequested?.Invoke (this, EventArgs.Empty);
-		}
+    public void RequestClose ()
+    {
+      CloseRequested?.Invoke (this, EventArgs.Empty);
+    }
 
-		public void Close ()
-		{
-			view?.DetachFromView ();
-			Destroy ();
-		}
+    public void Close ()
+    {
+      view?.DetachFromView ();
+      Destroy ();
+    }
 
-		protected override void OnDestroyed ()
-		{
-			controller.DocumentTitleChanged -= SetTitleEvent;
-			controller.HasUnsavedChangesChanged -= HandleDirtyChanged;
+    protected override void OnDestroyed ()
+    {
+      controller.DocumentTitleChanged -= SetTitleEvent;
+      controller.HasUnsavedChangesChanged -= HandleDirtyChanged;
 
-			document = null;
-			base.OnDestroyed ();
-		}
+      document = null;
+      base.OnDestroyed ();
+    }
 
-		object ICommandDelegatorRouter.GetNextCommandTarget ()
-		{
-			return Parent;
-		}
-		
-		object ICommandDelegatorRouter.GetDelegatedCommandTarget ()
-		{
-			// If command checks are flowing through this view, it means the view's notebook
-			// is the active notebook.
-			if (!(Toplevel is Gtk.Window))
-				return Document;
+    object ICommandDelegatorRouter.GetNextCommandTarget ()
+    {
+      return Parent;
+    }
+    
+    object ICommandDelegatorRouter.GetDelegatedCommandTarget ()
+    {
+      // If command checks are flowing through this view, it means the view's notebook
+      // is the active notebook.
+      if (!(Toplevel is Gtk.Window))
+        return Document;
 
-			if (((Gtk.Window)Toplevel).HasToplevelFocus)
-				DockNotebook.ActiveNotebook = (SdiDragNotebook)Parent.Parent;
+      if (((Gtk.Window)Toplevel).HasToplevelFocus)
+        DockNotebook.ActiveNotebook = (SdiDragNotebook)Parent.Parent;
 
-			return Document;
-		}
+      return Document;
+    }
 
-		void SetDockNotebookTabTitle ()
-		{
-			tab.Text = Title;
-			tab.Notify = showNotification;
-			tab.Dirty = controller.HasUnsavedChanges;
-			if (!string.IsNullOrEmpty (controller.DocumentTitle)) {
-				if (controller is FileDocumentController fileDocumentController)
-					tab.Tooltip = fileDocumentController.FilePath;
-				else
-					tab.Tooltip = controller.DocumentTitle;
-			}
-			tab.Icon = controller.DocumentIcon?.WithSize (IconSize.Menu);
-		}
-		
-		void OnTitleChanged(EventArgs e)
-		{
-			SetDockNotebookTabTitle ();
-			if (TitleChanged != null) {
-				TitleChanged(this, e);
-			}
-		}
-	}
+    void SetDockNotebookTabTitle ()
+    {
+      tab.Text = Title;
+      tab.Notify = showNotification;
+      tab.Dirty = controller.HasUnsavedChanges;
+      if (!string.IsNullOrEmpty (controller.DocumentTitle)) {
+        if (controller is FileDocumentController fileDocumentController)
+          tab.Tooltip = fileDocumentController.FilePath;
+        else
+          tab.Tooltip = controller.DocumentTitle;
+      }
+      tab.Icon = controller.DocumentIcon?.WithSize (IconSize.Menu);
+    }
+    
+    void OnTitleChanged(EventArgs e)
+    {
+      SetDockNotebookTabTitle ();
+      if (TitleChanged != null) {
+        TitleChanged(this, e);
+      }
+    }
+  }
 }

@@ -31,64 +31,64 @@ using NUnit.Framework;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture()]
-	public class UndoRedoTests
-	{
-		static TextEditorData Create (string content)
-		{
-			return new TextEditorData (new TextDocument (content));
-		}
+  [TestFixture()]
+  public class UndoRedoTests
+  {
+    static TextEditorData Create (string content)
+    {
+      return new TextEditorData (new TextDocument (content));
+    }
 
-		[Test()]
-		public void TestSimpleUndo ()
-		{
-			TextEditorData data = Create ("Hello");
-			Assert.IsFalse (data.Document.CanUndo);
-			data.Caret.Offset = data.Document.Length;
-			data.InsertAtCaret ("World");
-			Assert.IsTrue (data.Document.CanUndo);
-			data.Document.Undo ();
-			Assert.IsFalse (data.Document.CanUndo);
-			Assert.AreEqual (data.Document.Text, "Hello");
-			Assert.AreEqual (data.Document.Length, data.Caret.Offset);
-		}
-		
-		[Test()]
-		public void TestSimpleRedo ()
-		{
-			TextEditorData data = Create ("Hello");
-			Assert.IsFalse (data.Document.CanUndo);
-			data.Caret.Offset = data.Document.Length;
-			data.InsertAtCaret ("World");
-			Assert.AreEqual (data.Caret.Offset, data.Document.Length);
-			Assert.IsTrue (data.Document.CanUndo);
-			data.Document.Undo ();
-			Assert.IsFalse (data.Document.CanUndo);
-			data.Document.Redo ();
-			Assert.IsTrue (data.Document.CanUndo);
-			
-			Assert.AreEqual (data.Document.Text, "HelloWorld");
-			Assert.AreEqual (data.Document.Length, data.Caret.Offset);
-		}
+    [Test()]
+    public void TestSimpleUndo ()
+    {
+      TextEditorData data = Create ("Hello");
+      Assert.IsFalse (data.Document.CanUndo);
+      data.Caret.Offset = data.Document.Length;
+      data.InsertAtCaret ("World");
+      Assert.IsTrue (data.Document.CanUndo);
+      data.Document.Undo ();
+      Assert.IsFalse (data.Document.CanUndo);
+      Assert.AreEqual (data.Document.Text, "Hello");
+      Assert.AreEqual (data.Document.Length, data.Caret.Offset);
+    }
+    
+    [Test()]
+    public void TestSimpleRedo ()
+    {
+      TextEditorData data = Create ("Hello");
+      Assert.IsFalse (data.Document.CanUndo);
+      data.Caret.Offset = data.Document.Length;
+      data.InsertAtCaret ("World");
+      Assert.AreEqual (data.Caret.Offset, data.Document.Length);
+      Assert.IsTrue (data.Document.CanUndo);
+      data.Document.Undo ();
+      Assert.IsFalse (data.Document.CanUndo);
+      data.Document.Redo ();
+      Assert.IsTrue (data.Document.CanUndo);
+      
+      Assert.AreEqual (data.Document.Text, "HelloWorld");
+      Assert.AreEqual (data.Document.Length, data.Caret.Offset);
+    }
 
-		/// <summary>
-		/// VSTS 633531: File save sometimes not working
-		/// </summary>
-		[Test]
-		public void TestVSTS633531 ()
-		{
-			TextEditorData data = Create ("Hello");
-			data.Caret.Offset = data.Document.Length;
-			data.InsertAtCaret ("a");
-			data.Document.OptimizeTypedUndo ();
-			data.Document.SetNotDirtyState ();
-			Assert.IsFalse (data.Document.IsDirty);
+    /// <summary>
+    /// VSTS 633531: File save sometimes not working
+    /// </summary>
+    [Test]
+    public void TestVSTS633531 ()
+    {
+      TextEditorData data = Create ("Hello");
+      data.Caret.Offset = data.Document.Length;
+      data.InsertAtCaret ("a");
+      data.Document.OptimizeTypedUndo ();
+      data.Document.SetNotDirtyState ();
+      Assert.IsFalse (data.Document.IsDirty);
 
-			data.InsertAtCaret ("a");
-			data.Document.OptimizeTypedUndo ();
-			Assert.IsTrue (data.Document.IsDirty);
-			data.Document.Undo ();
-			Assert.IsFalse (data.Document.IsDirty);
-		}
-	}
+      data.InsertAtCaret ("a");
+      data.Document.OptimizeTypedUndo ();
+      Assert.IsTrue (data.Document.IsDirty);
+      data.Document.Undo ();
+      Assert.IsFalse (data.Document.IsDirty);
+    }
+  }
 }

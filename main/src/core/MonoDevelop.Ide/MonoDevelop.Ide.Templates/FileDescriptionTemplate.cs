@@ -41,82 +41,82 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public abstract class FileDescriptionTemplate
-	{
-		static List<FileTemplateTypeCodon> templates;
-		
-		public static FileDescriptionTemplate CreateTemplate (XmlElement element, FilePath baseDirectory)
-		{
-			if (templates == null) {
-				templates = new List<FileTemplateTypeCodon> ();
-				AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/FileTemplateTypes", OnExtensionChanged);
-			}
-			
-			foreach (FileTemplateTypeCodon template in templates) {
-				if (template.ElementName == element.Name) {
-					var t = (FileDescriptionTemplate) template.CreateInstance (typeof(FileDescriptionTemplate));
-					t.Load (element, baseDirectory);
-					t.CreateCondition = element.GetAttribute ("if");
-					return t;
-				}
-			}
-			throw new InvalidOperationException ("Unknown file template type: " + element.Name);
-		}
-		
-		static void OnExtensionChanged (object s, ExtensionNodeEventArgs args)
-		{
-			if (args.Change == ExtensionChange.Add)
-				templates.Add ((FileTemplateTypeCodon) args.ExtensionNode);
-			else
-				templates.Remove ((FileTemplateTypeCodon) args.ExtensionNode);
-		}
-		
-		public abstract string Name { get; }
-		
-		public abstract void Load (XmlElement filenode, FilePath baseDirectory);
+  public abstract class FileDescriptionTemplate
+  {
+    static List<FileTemplateTypeCodon> templates;
+    
+    public static FileDescriptionTemplate CreateTemplate (XmlElement element, FilePath baseDirectory)
+    {
+      if (templates == null) {
+        templates = new List<FileTemplateTypeCodon> ();
+        AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/FileTemplateTypes", OnExtensionChanged);
+      }
+      
+      foreach (FileTemplateTypeCodon template in templates) {
+        if (template.ElementName == element.Name) {
+          var t = (FileDescriptionTemplate) template.CreateInstance (typeof(FileDescriptionTemplate));
+          t.Load (element, baseDirectory);
+          t.CreateCondition = element.GetAttribute ("if");
+          return t;
+        }
+      }
+      throw new InvalidOperationException ("Unknown file template type: " + element.Name);
+    }
+    
+    static void OnExtensionChanged (object s, ExtensionNodeEventArgs args)
+    {
+      if (args.Change == ExtensionChange.Add)
+        templates.Add ((FileTemplateTypeCodon) args.ExtensionNode);
+      else
+        templates.Remove ((FileTemplateTypeCodon) args.ExtensionNode);
+    }
+    
+    public abstract string Name { get; }
+    
+    public abstract void Load (XmlElement filenode, FilePath baseDirectory);
 
-		[Obsolete("Use public abstract Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)")]
-		public virtual bool AddToProject (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
-		{
-			return false;
-		}
+    [Obsolete("Use public abstract Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)")]
+    public virtual bool AddToProject (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
+    {
+      return false;
+    }
 
-		public virtual Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
-		{
+    public virtual Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
+    {
 #pragma warning disable 618
-			return Task.FromResult(AddToProject (policyParent, project, language, directory, name));
+      return Task.FromResult(AddToProject (policyParent, project, language, directory, name));
 #pragma warning restore 618
-		}
+    }
 
-		public abstract void Show ();
+    public abstract void Show ();
 
-		internal string CreateCondition { get; private set; }
-		
-		public virtual bool IsValidName (string name, string language)
-		{
-			return FileService.IsValidFileName (name);
-		}
-		
-		public virtual bool SupportsProject (Project project, string projectPath)
-		{
-			return true;
-		}
+    internal string CreateCondition { get; private set; }
+    
+    public virtual bool IsValidName (string name, string language)
+    {
+      return FileService.IsValidFileName (name);
+    }
+    
+    public virtual bool SupportsProject (Project project, string projectPath)
+    {
+      return true;
+    }
 
-		protected IStringTagModel ProjectTagModel {
-			get;
-			private set;
-		}
+    protected IStringTagModel ProjectTagModel {
+      get;
+      private set;
+    }
 
-		// FIXME: maybe these should be public/protected, not 100% happy committing to this API right now though
-		// AddProjectTags is called before AddToProject, then called with null afterwards
-		internal virtual void SetProjectTagModel (IStringTagModel tagModel)
-		{
-			ProjectTagModel = tagModel;
-		}
+    // FIXME: maybe these should be public/protected, not 100% happy committing to this API right now though
+    // AddProjectTags is called before AddToProject, then called with null afterwards
+    internal virtual void SetProjectTagModel (IStringTagModel tagModel)
+    {
+      ProjectTagModel = tagModel;
+    }
 
-		internal bool EvaluateCreateCondition ()
-		{
-			return TemplateConditionEvaluator.EvaluateCondition (ProjectTagModel, CreateCondition);
-		}
-	}
+    internal bool EvaluateCreateCondition ()
+    {
+      return TemplateConditionEvaluator.EvaluateCondition (ProjectTagModel, CreateCondition);
+    }
+  }
 }

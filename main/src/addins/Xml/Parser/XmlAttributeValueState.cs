@@ -29,74 +29,74 @@ using MonoDevelop.Xml.Dom;
 
 namespace MonoDevelop.Xml.Parser
 {
-	public class XmlAttributeValueState : XmlParserState
-	{
-		protected const int FREE = 0;
-		protected const int UNQUOTED = 1;
-		protected const int SINGLEQUOTE = 2;
-		protected const int DOUBLEQUOTE = 3;
+  public class XmlAttributeValueState : XmlParserState
+  {
+    protected const int FREE = 0;
+    protected const int UNQUOTED = 1;
+    protected const int SINGLEQUOTE = 2;
+    protected const int DOUBLEQUOTE = 3;
 
-		//derived classes should use these if they need to store info in the tag
-		protected const int TagMask = 3;
-		protected const int TagShift = 2;
+    //derived classes should use these if they need to store info in the tag
+    protected const int TagMask = 3;
+    protected const int TagShift = 2;
 
-		public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
-		{
-			System.Diagnostics.Debug.Assert (((XAttribute) context.Nodes.Peek ()).Value == null);
+    public override XmlParserState PushChar (char c, IXmlParserContext context, ref string rollback)
+    {
+      System.Diagnostics.Debug.Assert (((XAttribute) context.Nodes.Peek ()).Value == null);
 
-			if (c == '<') {
-				//the parent state should report the error
-				rollback = string.Empty;
-				return Parent;
-			}
+      if (c == '<') {
+        //the parent state should report the error
+        rollback = string.Empty;
+        return Parent;
+      }
 
-			if (context.CurrentStateLength == 1) {
-				if (c == '"') {
-					context.StateTag = DOUBLEQUOTE;
-					return null;
-				}
-				if (c == '\'') {
-					context.StateTag = SINGLEQUOTE;
-					return null;
-				}
-				context.StateTag = UNQUOTED;
-			}
+      if (context.CurrentStateLength == 1) {
+        if (c == '"') {
+          context.StateTag = DOUBLEQUOTE;
+          return null;
+        }
+        if (c == '\'') {
+          context.StateTag = SINGLEQUOTE;
+          return null;
+        }
+        context.StateTag = UNQUOTED;
+      }
 
-			int maskedTag = context.StateTag & TagMask;
+      int maskedTag = context.StateTag & TagMask;
 
-			if (maskedTag == UNQUOTED) {
-				return BuildUnquotedValue (c, context, ref rollback);
-			}
+      if (maskedTag == UNQUOTED) {
+        return BuildUnquotedValue (c, context, ref rollback);
+      }
 
-			if ((c == '"' && maskedTag == DOUBLEQUOTE) || c == '\'' && maskedTag == SINGLEQUOTE) {
-				//ending the value
-				var att = (XAttribute) context.Nodes.Peek ();
-				att.Value = context.KeywordBuilder.ToString ();
-				return Parent;
-			}
+      if ((c == '"' && maskedTag == DOUBLEQUOTE) || c == '\'' && maskedTag == SINGLEQUOTE) {
+        //ending the value
+        var att = (XAttribute) context.Nodes.Peek ();
+        att.Value = context.KeywordBuilder.ToString ();
+        return Parent;
+      }
 
-			context.KeywordBuilder.Append (c);
-			return null;
-		}
+      context.KeywordBuilder.Append (c);
+      return null;
+    }
 
-		XmlParserState BuildUnquotedValue (char c, IXmlParserContext context, ref string rollback)
-		{
-			if (char.IsLetterOrDigit (c) || c == '_' || c == '.') {
-				context.KeywordBuilder.Append (c);
-				return null;
-			}
+    XmlParserState BuildUnquotedValue (char c, IXmlParserContext context, ref string rollback)
+    {
+      if (char.IsLetterOrDigit (c) || c == '_' || c == '.') {
+        context.KeywordBuilder.Append (c);
+        return null;
+      }
 
-			if (context.KeywordBuilder.Length == 0) {
-				string fullName = ((XAttribute)context.Nodes.Peek ()).Name.FullName;
-				context.LogError ("The value of attribute '" + fullName + "' ended unexpectedly.");
-				rollback = string.Empty;
-				return Parent;
-			}
+      if (context.KeywordBuilder.Length == 0) {
+        string fullName = ((XAttribute)context.Nodes.Peek ()).Name.FullName;
+        context.LogError ("The value of attribute '" + fullName + "' ended unexpectedly.");
+        rollback = string.Empty;
+        return Parent;
+      }
 
-			var att = (XAttribute)context.Nodes.Peek ();
-			att.Value = context.KeywordBuilder.ToString ();
-			rollback = string.Empty;
-			return Parent;
-		}
-	}
+      var att = (XAttribute)context.Nodes.Peek ();
+      att.Value = context.KeywordBuilder.ToString ();
+      rollback = string.Empty;
+      return Parent;
+    }
+  }
 }

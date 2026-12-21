@@ -28,27 +28,27 @@ using Microsoft.CodeAnalysis.Shared.Utilities;
 
 namespace MonoDevelop.CodeActions
 {
-	class RoslynProgressTracker : IProgressTracker
-	{
-		public int CompletedItems { get; set; }
+  class RoslynProgressTracker : IProgressTracker
+  {
+    public int CompletedItems { get; set; }
 
-		public int TotalItems { get; set; }
+    public int TotalItems { get; set; }
 
-		public string Description { get; set; }
+    public string Description { get; set; }
 
-		public void AddItems (int count)
-		{
-			TotalItems += count;
-		}
+    public void AddItems (int count)
+    {
+      TotalItems += count;
+    }
 
-		public void Clear ()
-		{
-			CompletedItems = TotalItems = 0;
-		}
+    public void Clear ()
+    {
+      CompletedItems = TotalItems = 0;
+    }
 
-		public void ItemCompleted ()
-		{
-			CompletedItems++;
-		}
-	}
+    public void ItemCompleted ()
+    {
+      CompletedItems++;
+    }
+  }
 }

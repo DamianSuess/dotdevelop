@@ -28,11 +28,11 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class CheckBoxMenuItemBackend: MenuItemBackend, ICheckBoxMenuItemBackend
-	{
-		public CheckBoxMenuItemBackend ()
-		{
-		}
-	}
+  public class CheckBoxMenuItemBackend: MenuItemBackend, ICheckBoxMenuItemBackend
+  {
+    public CheckBoxMenuItemBackend ()
+    {
+    }
+  }
 }
 

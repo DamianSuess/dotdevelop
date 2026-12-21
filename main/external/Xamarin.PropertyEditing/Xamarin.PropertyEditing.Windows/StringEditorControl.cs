@@ -5,9 +5,9 @@ using System.Windows.Input;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	[TemplatePart (Name = "TextBox", Type = typeof(TextBox))]
-	public class StringEditorControl
-		: PropertyEditorControl
-	{
-	}
+  [TemplatePart (Name = "TextBox", Type = typeof(TextBox))]
+  public class StringEditorControl
+    : PropertyEditorControl
+  {
+  }
 }

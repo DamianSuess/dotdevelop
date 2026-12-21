@@ -28,14 +28,14 @@ using System;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakeFileRemover : IFileRemover
-	{
-		public string FileRemoved;
+  public class FakeFileRemover : IFileRemover
+  {
+    public string FileRemoved;
 
-		public void RemoveFile (string fileName)
-		{
-			FileRemoved = fileName;
-		}
-	}
+    public void RemoveFile (string fileName)
+    {
+      FileRemoved = fileName;
+    }
+  }
 }
 

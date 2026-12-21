@@ -28,13 +28,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0618UsageOfObsoleteMemberIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestObsoleteMethodUsage()
-		{
-			var input = @"
+  [TestFixture]
+  public class CS0618UsageOfObsoleteMemberIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestObsoleteMethodUsage()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -57,13 +57,13 @@ class MyClass
 	}
 }
 ";
-			TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
-		[Test]
-		public void TestObsoleteProperty()
-		{
-			var input = @"
+    [Test]
+    public void TestObsoleteProperty()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -80,13 +80,13 @@ class MyClass
 	}
 }
 ";
-			TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
-		[Test]
-		public void TestObsoleteIndexer()
-		{
-			var input = @"
+    [Test]
+    public void TestObsoleteIndexer()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -109,13 +109,13 @@ class MyClass
 	}
 }
 ";
-			TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
-		[Test]
-		public void TestObsoleteEvent()
-		{
-			var input = @"
+    [Test]
+    public void TestObsoleteEvent()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -136,13 +136,13 @@ class MyClass
 	}
 }
 ";
-			TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
-		[Test]
-		public void TestObsoleteField()
-		{
-			var input = @"
+    [Test]
+    public void TestObsoleteField()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -161,13 +161,13 @@ class MyClass
 	}
 }
 ";
-			TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
-		[Test]
-		public void TestObsoleteBinaryOperator()
-		{
-			var input = @"
+    [Test]
+    public void TestObsoleteBinaryOperator()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -188,14 +188,14 @@ class MyClass
 	}
 }
 ";
-			TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestIssue<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
 
-		[Test]
-		public void TestPragmaDisable()
-		{
-			var input = @"
+    [Test]
+    public void TestPragmaDisable()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -214,17 +214,17 @@ class MyClass
 	}
 }
 ";
-			TestWrongContext<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
+      TestWrongContext<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
 
 
-		/// <summary>
-		/// Bug 17859 - Source analysis should not warn when obsolete member is used by obsolete member
-		/// </summary>
-		[Test]
-		public void TestBug17859()
-		{
-			var input = @"
+    /// <summary>
+    /// Bug 17859 - Source analysis should not warn when obsolete member is used by obsolete member
+    /// </summary>
+    [Test]
+    public void TestBug17859()
+    {
+      var input = @"
 using System;
 
 public class Foo
@@ -241,8 +241,8 @@ public class Foo
 	}
 }
 ";
-			TestWrongContext<CS0618UsageOfObsoleteMemberIssue>(input);
-		}
-	}
+      TestWrongContext<CS0618UsageOfObsoleteMemberIssue>(input);
+    }
+  }
 }
 

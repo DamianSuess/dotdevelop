@@ -29,88 +29,88 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class CanvasCellView: CellView, ICanvasCellViewFrontend
-	{
-		public CanvasCellView ()
-		{
-		}
+  public class CanvasCellView: CellView, ICanvasCellViewFrontend
+  {
+    public CanvasCellView ()
+    {
+    }
 
-		protected void QueueDraw ()
-		{
-			((ICanvasCellViewBackend)BackendHost.Backend).QueueDraw ();
-		}
+    protected void QueueDraw ()
+    {
+      ((ICanvasCellViewBackend)BackendHost.Backend).QueueDraw ();
+    }
 
-		/// <summary>
-		/// Signals that the size of the cell may have changed, and the row
-		/// that contains it may need to be resized
-		/// </summary>
-		protected void QueueResize ()
-		{
-			((ICanvasCellViewBackend)BackendHost.Backend).QueueResize ();
-		}
+    /// <summary>
+    /// Signals that the size of the cell may have changed, and the row
+    /// that contains it may need to be resized
+    /// </summary>
+    protected void QueueResize ()
+    {
+      ((ICanvasCellViewBackend)BackendHost.Backend).QueueResize ();
+    }
 
-		/// <summary>
-		/// Called when the cell needs to be redrawn
-		/// </summary>
-		/// <param name='ctx'>
-		/// Drawing context
-		/// </param>
-		protected virtual void OnDraw (Context ctx, Rectangle cellArea)
-		{
-		}
+    /// <summary>
+    /// Called when the cell needs to be redrawn
+    /// </summary>
+    /// <param name='ctx'>
+    /// Drawing context
+    /// </param>
+    protected virtual void OnDraw (Context ctx, Rectangle cellArea)
+    {
+    }
 
-		protected virtual Rectangle OnGetDrawingAreaForBounds (Rectangle cellBounds)
-		{
-			return cellBounds;
-		}
+    protected virtual Rectangle OnGetDrawingAreaForBounds (Rectangle cellBounds)
+    {
+      return cellBounds;
+    }
 
-		[Obsolete("Use OnGetRequiredSize (SizeConstraint widthConstraint)")]
-		protected virtual Size OnGetRequiredSize ()
-		{
-			return new Size ();
-		}
+    [Obsolete("Use OnGetRequiredSize (SizeConstraint widthConstraint)")]
+    protected virtual Size OnGetRequiredSize ()
+    {
+      return new Size ();
+    }
 
-		protected virtual Size OnGetRequiredSize (SizeConstraint widthConstraint)
-		{
-			#pragma warning disable 618
-			return OnGetRequiredSize ();
-			#pragma warning restore 618
-		}
-		
-		#region ICanvasCellRenderer implementation
+    protected virtual Size OnGetRequiredSize (SizeConstraint widthConstraint)
+    {
+      #pragma warning disable 618
+      return OnGetRequiredSize ();
+      #pragma warning restore 618
+    }
+    
+    #region ICanvasCellRenderer implementation
 
-		void ICanvasCellViewFrontend.Draw (object ctxBackend, Rectangle cellArea)
-		{
-			using (var ctx = new Context (ctxBackend, BackendHost.ToolkitEngine)) {
-				ctx.Reset (null);
-				OnDraw (ctx, cellArea);
-			}
-		}
+    void ICanvasCellViewFrontend.Draw (object ctxBackend, Rectangle cellArea)
+    {
+      using (var ctx = new Context (ctxBackend, BackendHost.ToolkitEngine)) {
+        ctx.Reset (null);
+        OnDraw (ctx, cellArea);
+      }
+    }
 
-		Rectangle ICanvasCellViewFrontend.GetDrawingAreaForBounds (Rectangle cellBounds)
-		{
-			return OnGetDrawingAreaForBounds (cellBounds);
-		}
+    Rectangle ICanvasCellViewFrontend.GetDrawingAreaForBounds (Rectangle cellBounds)
+    {
+      return OnGetDrawingAreaForBounds (cellBounds);
+    }
 
-		Size ICanvasCellViewFrontend.GetRequiredSize ()
-		{
-			return OnGetRequiredSize (SizeConstraint.Unconstrained);
-		}
+    Size ICanvasCellViewFrontend.GetRequiredSize ()
+    {
+      return OnGetRequiredSize (SizeConstraint.Unconstrained);
+    }
 
-		Size ICanvasCellViewFrontend.GetRequiredSize (SizeConstraint widthConstraint)
-		{
-			return OnGetRequiredSize (widthConstraint);
-		}
+    Size ICanvasCellViewFrontend.GetRequiredSize (SizeConstraint widthConstraint)
+    {
+      return OnGetRequiredSize (widthConstraint);
+    }
 
-		ApplicationContext ICanvasCellViewFrontend.ApplicationContext {
-			get { return new ApplicationContext (BackendHost.ToolkitEngine); }
-		}
+    ApplicationContext ICanvasCellViewFrontend.ApplicationContext {
+      get { return new ApplicationContext (BackendHost.ToolkitEngine); }
+    }
 
-		#endregion
+    #endregion
 
-		protected bool IsHighlighted {
-			get { return ((ICanvasCellViewBackend)BackendHost.Backend).IsHighlighted; }
-		}
-	}
+    protected bool IsHighlighted {
+      get { return ((ICanvasCellViewBackend)BackendHost.Backend).IsHighlighted; }
+    }
+  }
 }
 

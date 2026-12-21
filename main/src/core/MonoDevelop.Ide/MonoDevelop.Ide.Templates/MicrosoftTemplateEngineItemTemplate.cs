@@ -35,26 +35,26 @@ using MonoDevelop.Ide.Codons;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class MicrosoftTemplateEngineItemTemplate : ItemTemplate
-	{
-		public MicrosoftTemplateEngineItemTemplate (ItemTemplateExtensionNode template, ITemplateInfo templateInfo)
-			: base (template.TemplateId, template.OverrideName ?? templateInfo.Name)
-		{
-			TemplateInfo = templateInfo;
+  class MicrosoftTemplateEngineItemTemplate : ItemTemplate
+  {
+    public MicrosoftTemplateEngineItemTemplate (ItemTemplateExtensionNode template, ITemplateInfo templateInfo)
+      : base (template.TemplateId, template.OverrideName ?? templateInfo.Name)
+    {
+      TemplateInfo = templateInfo;
 
-			Language = MicrosoftTemplateEngine.GetLanguage (templateInfo);
-		}
+      Language = MicrosoftTemplateEngine.GetLanguage (templateInfo);
+    }
 
-		internal ITemplateInfo TemplateInfo { get; private set; }
+    internal ITemplateInfo TemplateInfo { get; private set; }
 
-		public override Stream GetStream (string path)
-		{
-			return MicrosoftTemplateEngine.GetStream (TemplateInfo, path);
-		}
+    public override Stream GetStream (string path)
+    {
+      return MicrosoftTemplateEngine.GetStream (TemplateInfo, path);
+    }
 
-		public override Image GetImage (string path)
-		{
-			return MicrosoftTemplateEngine.GetImage (TemplateInfo, path);
-		}
-	}
+    public override Image GetImage (string path)
+    {
+      return MicrosoftTemplateEngine.GetImage (TemplateInfo, path);
+    }
+  }
 }

@@ -30,34 +30,34 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	/// <summary>
-	/// A document controller factory specialized in creating file document controllers
-	/// </summary>
-	public abstract class FileDocumentControllerFactory: DocumentControllerFactory
-	{
-		public override Task<DocumentController> CreateController (ModelDescriptor modelDescriptor, DocumentControllerDescription controllerDescription)
-		{
-			return CreateController ((FileDescriptor)modelDescriptor, controllerDescription);
-		}
+  /// <summary>
+  /// A document controller factory specialized in creating file document controllers
+  /// </summary>
+  public abstract class FileDocumentControllerFactory: DocumentControllerFactory
+  {
+    public override Task<DocumentController> CreateController (ModelDescriptor modelDescriptor, DocumentControllerDescription controllerDescription)
+    {
+      return CreateController ((FileDescriptor)modelDescriptor, controllerDescription);
+    }
 
-		public override Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (ModelDescriptor modelDescriptor)
-		{
-			if (modelDescriptor is FileDescriptor file)
-				return GetSupportedControllersAsync (file);
-			else
-				return Task.FromResult<IEnumerable<DocumentControllerDescription>> (Array.Empty<DocumentControllerDescription> ());
-		}
+    public override Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (ModelDescriptor modelDescriptor)
+    {
+      if (modelDescriptor is FileDescriptor file)
+        return GetSupportedControllersAsync (file);
+      else
+        return Task.FromResult<IEnumerable<DocumentControllerDescription>> (Array.Empty<DocumentControllerDescription> ());
+    }
 
-		public abstract Task<DocumentController> CreateController (FileDescriptor modelDescriptor, DocumentControllerDescription controllerDescription);
+    public abstract Task<DocumentController> CreateController (FileDescriptor modelDescriptor, DocumentControllerDescription controllerDescription);
 
-		protected virtual IEnumerable<DocumentControllerDescription> GetSupportedControllers (FileDescriptor modelDescriptor)
-		{
-			throw new NotImplementedException ();
-		}
+    protected virtual IEnumerable<DocumentControllerDescription> GetSupportedControllers (FileDescriptor modelDescriptor)
+    {
+      throw new NotImplementedException ();
+    }
 
-		protected virtual Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor modelDescriptor)
-		{
-			return Task.FromResult (GetSupportedControllers (modelDescriptor));
-		}
-	}
+    protected virtual Task<IEnumerable<DocumentControllerDescription>> GetSupportedControllersAsync (FileDescriptor modelDescriptor)
+    {
+      return Task.FromResult (GetSupportedControllers (modelDescriptor));
+    }
+  }
 }

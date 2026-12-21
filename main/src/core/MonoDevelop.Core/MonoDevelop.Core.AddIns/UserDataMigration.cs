@@ -27,11 +27,11 @@ using System;
 
 namespace MonoDevelop.Core.AddIns
 {
-	public class UserDataMigration
-	{
-		public UserDataMigration ()
-		{
-		}
-	}
+  public class UserDataMigration
+  {
+    public UserDataMigration ()
+    {
+    }
+  }
 }
 

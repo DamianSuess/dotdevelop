@@ -27,20 +27,20 @@ using System;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	public class AutoTestSessionDebug
-	{
-		public IAutoTestSessionDebug<MarshalByRefObject> DebugObject;
+  public class AutoTestSessionDebug
+  {
+    public IAutoTestSessionDebug<MarshalByRefObject> DebugObject;
 
-		public void SendDebugMessage (string message)
-		{
-			if (DebugObject != null) {
-				DebugObject.Debug (message);
-			}
-		}
+    public void SendDebugMessage (string message)
+    {
+      if (DebugObject != null) {
+        DebugObject.Debug (message);
+      }
+    }
 
-		public void SendDebugMessage (string format, params object[] parameters) {
-			SendDebugMessage (string.Format (format, parameters));
-		}
-	}
+    public void SendDebugMessage (string format, params object[] parameters) {
+      SendDebugMessage (string.Format (format, parameters));
+    }
+  }
 }
 

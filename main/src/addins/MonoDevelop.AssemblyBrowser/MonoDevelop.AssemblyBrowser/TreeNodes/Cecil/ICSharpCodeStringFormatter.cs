@@ -30,116 +30,116 @@ using System.Text;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	static class ICSharpCodeStringFormatter
-	{
-		public static string GetDisplayString (this IMethod method)
-		{
-			if (method == null)
-				throw new ArgumentNullException (nameof (method));
+  static class ICSharpCodeStringFormatter
+  {
+    public static string GetDisplayString (this IMethod method)
+    {
+      if (method == null)
+        throw new ArgumentNullException (nameof (method));
 
-			var sb = StringBuilderCache.Allocate ();
-			sb.Append (method.Name);
-			if (method.TypeParameters.Count > 0) {
-				sb.Append ('<');
-				for (int i = 0; i < method.TypeParameters.Count; i++) {
-					if (i > 0)
-						sb.Append (", ");
-					sb.Append (method.TypeParameters [i].Name);
-				}
-				sb.Append ('>');
-			}
+      var sb = StringBuilderCache.Allocate ();
+      sb.Append (method.Name);
+      if (method.TypeParameters.Count > 0) {
+        sb.Append ('<');
+        for (int i = 0; i < method.TypeParameters.Count; i++) {
+          if (i > 0)
+            sb.Append (", ");
+          sb.Append (method.TypeParameters [i].Name);
+        }
+        sb.Append ('>');
+      }
 
-			sb.Append ('(');
-			for (int i = 0; i < method.Parameters.Count; i++) {
-				if (i > 0)
-					sb.Append (", ");
-				sb.Append (method.Parameters [i].Type.Name);
-			}
-			if (method.IsConstructor) {
-				sb.Append (')');
-			} else {
-				sb.Append (") : ");
-				AppendReturnType (sb, method.ReturnType);
-			}
-			return StringBuilderCache.ReturnAndFree (sb);
-		}
+      sb.Append ('(');
+      for (int i = 0; i < method.Parameters.Count; i++) {
+        if (i > 0)
+          sb.Append (", ");
+        sb.Append (method.Parameters [i].Type.Name);
+      }
+      if (method.IsConstructor) {
+        sb.Append (')');
+      } else {
+        sb.Append (") : ");
+        AppendReturnType (sb, method.ReturnType);
+      }
+      return StringBuilderCache.ReturnAndFree (sb);
+    }
 
-		public static string GetDisplayString (this IProperty property)
-		{
-			var sb = StringBuilderCache.Allocate ();
-			sb.Append (property.Name);
-			var parameters = property.Parameters;
-			if (parameters.Count != 0) {
-				sb.Append ('(');
-				for (int i = 0; i < parameters.Count; i++) {
-					if (i > 0)
-						sb.Append (", ");
-					sb.Append (parameters [i].Type.Name);
-				}
-				sb.Append (") : ");
-			} else {
-				sb.Append (" : ");
-			}
-			AppendReturnType (sb, property.ReturnType);
+    public static string GetDisplayString (this IProperty property)
+    {
+      var sb = StringBuilderCache.Allocate ();
+      sb.Append (property.Name);
+      var parameters = property.Parameters;
+      if (parameters.Count != 0) {
+        sb.Append ('(');
+        for (int i = 0; i < parameters.Count; i++) {
+          if (i > 0)
+            sb.Append (", ");
+          sb.Append (parameters [i].Type.Name);
+        }
+        sb.Append (") : ");
+      } else {
+        sb.Append (" : ");
+      }
+      AppendReturnType (sb, property.ReturnType);
 
-			return StringBuilderCache.ReturnAndFree (sb);
-		}
+      return StringBuilderCache.ReturnAndFree (sb);
+    }
 
-		public static string GetDisplayString (this ITypeDefinition type)
-		{
-			var sb = StringBuilderCache.Allocate ();
-			AppendTypeDisplayString(sb, type);
-			return StringBuilderCache.ReturnAndFree (sb);
-		}
+    public static string GetDisplayString (this ITypeDefinition type)
+    {
+      var sb = StringBuilderCache.Allocate ();
+      AppendTypeDisplayString(sb, type);
+      return StringBuilderCache.ReturnAndFree (sb);
+    }
 
-		static void AppendTypeDisplayString(StringBuilder sb, ITypeDefinition type)
-		{
-			if (type.DeclaringTypeDefinition != null) {
-				AppendTypeDisplayString(sb, type.DeclaringTypeDefinition);
-				sb.Append ('.');
-			}
-			sb.Append (type.FullTypeName.Name);
-			if (type.TypeParameterCount > 0) {
-				sb.Append ('<');
-				for (int i = 0; i < type.TypeParameterCount; i++) {
-					if (i > 0)
-						sb.Append (", ");
-					sb.Append (type.TypeParameters [i].Name);
-				}
-				sb.Append ('>');
-			}
-		}
+    static void AppendTypeDisplayString(StringBuilder sb, ITypeDefinition type)
+    {
+      if (type.DeclaringTypeDefinition != null) {
+        AppendTypeDisplayString(sb, type.DeclaringTypeDefinition);
+        sb.Append ('.');
+      }
+      sb.Append (type.FullTypeName.Name);
+      if (type.TypeParameterCount > 0) {
+        sb.Append ('<');
+        for (int i = 0; i < type.TypeParameterCount; i++) {
+          if (i > 0)
+            sb.Append (", ");
+          sb.Append (type.TypeParameters [i].Name);
+        }
+        sb.Append ('>');
+      }
+    }
 
-		public static string GetDisplayString (this IField field)
-		{
-			var sb = StringBuilderCache.Allocate ();
-			sb.Append (field.Name);
-			sb.Append (" : ");
-			AppendReturnType (sb, field.ReturnType);
-			return StringBuilderCache.ReturnAndFree (sb);
-		}
+    public static string GetDisplayString (this IField field)
+    {
+      var sb = StringBuilderCache.Allocate ();
+      sb.Append (field.Name);
+      sb.Append (" : ");
+      AppendReturnType (sb, field.ReturnType);
+      return StringBuilderCache.ReturnAndFree (sb);
+    }
 
-		public static string GetDisplayString (this IEvent evt)
-		{
-			var sb = StringBuilderCache.Allocate ();
-			sb.Append (evt.Name);
-			sb.Append (" : ");
-			AppendReturnType (sb, evt.ReturnType);
-			return StringBuilderCache.ReturnAndFree (sb);
-		}
+    public static string GetDisplayString (this IEvent evt)
+    {
+      var sb = StringBuilderCache.Allocate ();
+      sb.Append (evt.Name);
+      sb.Append (" : ");
+      AppendReturnType (sb, evt.ReturnType);
+      return StringBuilderCache.ReturnAndFree (sb);
+    }
 
-		static void AppendReturnType (StringBuilder sb, IType returnType)
-		{
-			sb.Append (returnType.Name);
-			if (returnType.TypeArguments.Count > 0) {
-				sb.Append ('<');
-				for (int i = 0; i < returnType.TypeArguments.Count; i++) {
-					if (i > 0)
-						sb.Append (", ");
-					AppendReturnType (sb, returnType.TypeArguments [i]);
-				}
-				sb.Append ('>');
-			}
-		}
-	}
+    static void AppendReturnType (StringBuilder sb, IType returnType)
+    {
+      sb.Append (returnType.Name);
+      if (returnType.TypeArguments.Count > 0) {
+        sb.Append ('<');
+        for (int i = 0; i < returnType.TypeArguments.Count; i++) {
+          if (i > 0)
+            sb.Append (", ");
+          AppendReturnType (sb, returnType.TypeArguments [i]);
+        }
+        sb.Append ('>');
+      }
+    }
+  }
 }

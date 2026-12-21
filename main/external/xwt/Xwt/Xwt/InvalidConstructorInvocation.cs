@@ -27,19 +27,19 @@ using System;
 
 namespace Xwt
 {
-	/// <summary>
-	/// Invalid constructor invocation.
-	/// </summary>
-	/// <remarks>
-	/// This exception is thrown when you call a constructor of a base class which takes arguments. This is in general not supported
-	/// since setting properties usually results in virtual methods being invoked, and those virtual methods may be override in
-	/// subclasses that have not been yet initialized.
-	/// </remarks>
-	public class InvalidConstructorInvocation: InvalidOperationException
-	{
-		public InvalidConstructorInvocation (Type type): base ("Subclasses of " + type + " can only invoke the default constructor")
-		{
-		}
-	}
+  /// <summary>
+  /// Invalid constructor invocation.
+  /// </summary>
+  /// <remarks>
+  /// This exception is thrown when you call a constructor of a base class which takes arguments. This is in general not supported
+  /// since setting properties usually results in virtual methods being invoked, and those virtual methods may be override in
+  /// subclasses that have not been yet initialized.
+  /// </remarks>
+  public class InvalidConstructorInvocation: InvalidOperationException
+  {
+    public InvalidConstructorInvocation (Type type): base ("Subclasses of " + type + " can only invoke the default constructor")
+    {
+    }
+  }
 }
 

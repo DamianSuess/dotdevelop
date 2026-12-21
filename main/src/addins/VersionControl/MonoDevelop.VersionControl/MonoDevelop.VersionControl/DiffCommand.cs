@@ -34,38 +34,38 @@ using MonoDevelop.VersionControl.Views;
 
 namespace MonoDevelop.VersionControl
 {
-	public class DiffCommand
-	{
-		internal static readonly string DiffViewHandlers = "/MonoDevelop/VersionControl/DiffViewHandler";
+  public class DiffCommand
+  {
+    internal static readonly string DiffViewHandlers = "/MonoDevelop/VersionControl/DiffViewHandler";
 
-		static async Task<bool> CanShowAsync (VersionControlItem item)
-		{
-			var controller = IdeApp.Workbench.GetDocument (item.Path)?.DocumentController;
-			return !item.IsDirectory
-				&& (await item.GetVersionInfoAsync()).IsVersioned
-				&& AddinManager.GetExtensionObjects<IVersionControlViewHandler> (DiffViewHandlers).Any (h => h.CanHandle (item, controller));
-		}
+    static async Task<bool> CanShowAsync (VersionControlItem item)
+    {
+      var controller = IdeApp.Workbench.GetDocument (item.Path)?.DocumentController;
+      return !item.IsDirectory
+        && (await item.GetVersionInfoAsync()).IsVersioned
+        && AddinManager.GetExtensionObjects<IVersionControlViewHandler> (DiffViewHandlers).Any (h => h.CanHandle (item, controller));
+    }
 
-		public static async Task<bool> Show (VersionControlItemList items, bool test)
-		{
-			if (test) {
-				foreach (var item in items) {
-					if (!await CanShowAsync (item))
-						return false;
-				}
-				return true;
-			}
+    public static async Task<bool> Show (VersionControlItemList items, bool test)
+    {
+      if (test) {
+        foreach (var item in items) {
+          if (!await CanShowAsync (item))
+            return false;
+        }
+        return true;
+      }
 
-			foreach (var item in items) {
-				var document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
-				if (document == null)
-					continue;
-				document.RunWhenContentAdded<ITextView> (tv => {
-					document.GetContent<VersionControlDocumentController> ()?.ShowDiffView ();
-				});
-			}
+      foreach (var item in items) {
+        var document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
+        if (document == null)
+          continue;
+        document.RunWhenContentAdded<ITextView> (tv => {
+          document.GetContent<VersionControlDocumentController> ()?.ShowDiffView ();
+        });
+      }
 
-			return true;
-		}
-	}
+      return true;
+    }
+  }
 }

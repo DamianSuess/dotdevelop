@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertToAutoPropertyIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestBasicCase ()
-		{
-			TestIssue<ConvertToAutoPropertyIssue>(@"
+  [TestFixture]
+  public class ConvertToAutoPropertyIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestBasicCase ()
+    {
+      TestIssue<ConvertToAutoPropertyIssue>(@"
 class FooBar
 {
 	int foo;
@@ -44,12 +44,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestThisSyntaxCase ()
-		{
-			TestIssue<ConvertToAutoPropertyIssue>(@"
+    [Test]
+    public void TestThisSyntaxCase ()
+    {
+      TestIssue<ConvertToAutoPropertyIssue>(@"
 class FooBar
 {
 	int foo;
@@ -59,12 +59,12 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<ConvertToAutoPropertyIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<ConvertToAutoPropertyIssue>(@"
 class FooBar
 {
 	int foo;
@@ -76,13 +76,13 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestArrayBug ()
-		{
-			TestWrongContext<ConvertToAutoPropertyIssue>(@"
+    [Test]
+    public void TestArrayBug ()
+    {
+      TestWrongContext<ConvertToAutoPropertyIssue>(@"
 class Bar {
 	public int foo;
 }
@@ -96,15 +96,15 @@ class FooBar
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 16108 - Convert to autoproperty issues
-		/// </summary>
-		[Test]
-		public void TestBug16108Case1 ()
-		{
-			TestWrongContext<ConvertToAutoPropertyIssue>(@"
+    /// <summary>
+    /// Bug 16108 - Convert to autoproperty issues
+    /// </summary>
+    [Test]
+    public void TestBug16108Case1 ()
+    {
+      TestWrongContext<ConvertToAutoPropertyIssue>(@"
 class MyClass
 {
     [DebuggerHiddenAttribute]
@@ -115,15 +115,15 @@ class MyClass
     }
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 16108 - Convert to autoproperty issues
-		/// </summary>
-		[Test]
-		public void TestBug16108Case2 ()
-		{
-			TestWrongContext<ConvertToAutoPropertyIssue>(@"
+    /// <summary>
+    /// Bug 16108 - Convert to autoproperty issues
+    /// </summary>
+    [Test]
+    public void TestBug16108Case2 ()
+    {
+      TestWrongContext<ConvertToAutoPropertyIssue>(@"
 class MyClass
 {
     int a = 4;
@@ -133,16 +133,16 @@ class MyClass
     }
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 16448 - Refactor incorrectly suggesting "Convert to Auto Property" on property containing custom logic
-		/// </summary>
-		[Test]
-		public void TestBug16448()
-		{
-			TestWrongContext<ConvertToAutoPropertyIssue>(@"
+    /// <summary>
+    /// Bug 16448 - Refactor incorrectly suggesting "Convert to Auto Property" on property containing custom logic
+    /// </summary>
+    [Test]
+    public void TestBug16448()
+    {
+      TestWrongContext<ConvertToAutoPropertyIssue>(@"
 using System;
 
 public class Foo
@@ -159,15 +159,15 @@ public class Foo
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 17107 - Source Analysis ignores volatile keyword
-		/// </summary>
-		[Test]
-		public void TestBug17107()
-		{
-			TestWrongContext<ConvertToAutoPropertyIssue>(@"
+    /// <summary>
+    /// Bug 17107 - Source Analysis ignores volatile keyword
+    /// </summary>
+    [Test]
+    public void TestBug17107()
+    {
+      TestWrongContext<ConvertToAutoPropertyIssue>(@"
 using System;
 
 public class Foo
@@ -180,8 +180,8 @@ public class Foo
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

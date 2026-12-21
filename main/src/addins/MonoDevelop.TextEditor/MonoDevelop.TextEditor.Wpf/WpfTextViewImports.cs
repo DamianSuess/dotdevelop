@@ -26,10 +26,10 @@ using ITextEditorFactoryService = VSEditorWpf::Microsoft.VisualStudio.Text.Edito
 
 namespace MonoDevelop.TextEditor
 {
-	[Export]
-	class WpfTextViewImports : TextViewImports
-	{
-		[Import]
-		public ITextEditorFactoryService TextEditorFactoryService { get; set; }
-	}
+  [Export]
+  class WpfTextViewImports : TextViewImports
+  {
+    [Import]
+    public ITextEditorFactoryService TextEditorFactoryService { get; set; }
+  }
 }

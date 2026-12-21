@@ -291,8 +291,8 @@ namespace MonoDevelop.Web.Razor.EditorParserFixed
                 // Run on MAIN thread!
                 _main = main;
                 _backgroundThread = new Thread(WorkerLoop) {
-					IsBackground = true,
-				};
+          IsBackground = true,
+        };
                 _shutdownToken = _main.CancelToken;
                 _host = host;
                 _fileName = fileName;

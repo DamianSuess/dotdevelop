@@ -28,14 +28,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class FormatItemTests : TestBase
-	{
-		[Test]
-		public void TestFormatItem ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"
+  [TestFixture]
+  public class FormatItemTests : TestBase
+  {
+    [Test]
+    public void TestFormatItem ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"
 class TestClass
 {
 	public void Test ()
@@ -43,16 +43,16 @@ class TestClass
 		$string.Format("" {0:$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.Greater(provider.Count, 0); 
-		}
+      Assert.IsNotNull (provider);
+      Assert.Greater(provider.Count, 0); 
+    }
 
 
-		[Test]
-		public void TestFalsePositive ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+    [Test]
+    public void TestFalsePositive ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test ()
@@ -60,14 +60,14 @@ class TestClass
 		$Console.WriteLine (""Hello :$
 	}
 }");
-			Assert.IsTrue(provider == null || provider.Count == 0); 
-		}
+      Assert.IsTrue(provider == null || provider.Count == 0); 
+    }
 
-		[Test]
-		public void TestFormatItemRecognition ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+    [Test]
+    public void TestFormatItemRecognition ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test (Guid i)
@@ -75,16 +75,16 @@ class TestClass
 		string.Format("" ${0:$"", i);
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.AreEqual(4, provider.Count); 
-		}
+      Assert.IsNotNull (provider);
+      Assert.AreEqual(4, provider.Count); 
+    }
 
 
-		[Test]
-		public void TestDontShowupCase ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+    [Test]
+    public void TestDontShowupCase ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test (string i)
@@ -92,14 +92,14 @@ class TestClass
 		string.Format("" ${1:$"", 12, i);
 	}
 }");
-			Assert.IsTrue(provider == null || provider.Count == 0); 
-		}
+      Assert.IsTrue(provider == null || provider.Count == 0); 
+    }
 
-		[Test]
-		public void TestIntToString ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"
+    [Test]
+    public void TestIntToString ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"
 class TestClass
 {
 	public void Test (int i)
@@ -107,15 +107,15 @@ class TestClass
 		$i.ToString(""$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.Greater(provider.Count, 0); 
-		}
-		
-		[Test]
-		public void TestDateTimeToString ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+      Assert.IsNotNull (provider);
+      Assert.Greater(provider.Count, 0); 
+    }
+    
+    [Test]
+    public void TestDateTimeToString ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test (DateTime i)
@@ -123,16 +123,16 @@ class TestClass
 		$i.ToString(""$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.Greater(provider.Count, 0); 
-		}
+      Assert.IsNotNull (provider);
+      Assert.Greater(provider.Count, 0); 
+    }
 
-		
-		[Test]
-		public void TestGuidToString ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+    
+    [Test]
+    public void TestGuidToString ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test (Guid i)
@@ -140,15 +140,15 @@ class TestClass
 		$i.ToString(""$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.Greater(provider.Count, 0); 
-		}
-		
-		[Test]
-		public void TestTimeSpanToString ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+      Assert.IsNotNull (provider);
+      Assert.Greater(provider.Count, 0); 
+    }
+    
+    [Test]
+    public void TestTimeSpanToString ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test (TimeSpan i)
@@ -156,16 +156,16 @@ class TestClass
 		$i.ToString(""$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.Greater(provider.Count, 0); 
-		}
+      Assert.IsNotNull (provider);
+      Assert.Greater(provider.Count, 0); 
+    }
 
-		
-		[Test]
-		public void TestEnumToString ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
-				@"using System;
+    
+    [Test]
+    public void TestEnumToString ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
+        @"using System;
 class TestClass
 {
 	public void Test (ConsoleKey i)
@@ -173,9 +173,9 @@ class TestClass
 		$i.ToString(""$
 	}
 }");
-			Assert.IsNotNull (provider);
-			Assert.Greater(provider.Count, 0); 
-		}
-	}
+      Assert.IsNotNull (provider);
+      Assert.Greater(provider.Count, 0); 
+    }
+  }
 }
 

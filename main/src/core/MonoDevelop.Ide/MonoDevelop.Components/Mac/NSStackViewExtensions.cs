@@ -30,21 +30,21 @@ using AppKit;
 
 namespace MonoDevelop.Components.Mac
 {
-	public static class NSStackViewExtensions
-	{
-		const float RenderingPriority = (float)NSLayoutPriority.Required;
-		const float LowPriority = (float)NSLayoutPriority.DefaultLow - 1;
+  public static class NSStackViewExtensions
+  {
+    const float RenderingPriority = (float)NSLayoutPriority.Required;
+    const float LowPriority = (float)NSLayoutPriority.DefaultLow - 1;
 
-		public static void AddArrangedSubview (this NSStackView stackView, NSView view, bool expandHorizontally, bool expandVertically)
-		{
-			stackView.AddArrangedSubview (view);
+    public static void AddArrangedSubview (this NSStackView stackView, NSView view, bool expandHorizontally, bool expandVertically)
+    {
+      stackView.AddArrangedSubview (view);
 
-			view.SetContentHuggingPriorityForOrientation (expandHorizontally ? RenderingPriority : LowPriority, NSLayoutConstraintOrientation.Horizontal);
-			view.SetContentHuggingPriorityForOrientation (expandVertically ? LowPriority : RenderingPriority, NSLayoutConstraintOrientation.Vertical);
-			view.SetContentCompressionResistancePriority (expandHorizontally ? RenderingPriority : LowPriority, NSLayoutConstraintOrientation.Horizontal);
-			view.SetContentCompressionResistancePriority (expandVertically ? LowPriority : RenderingPriority, NSLayoutConstraintOrientation.Vertical);
-		}
-	}
+      view.SetContentHuggingPriorityForOrientation (expandHorizontally ? RenderingPriority : LowPriority, NSLayoutConstraintOrientation.Horizontal);
+      view.SetContentHuggingPriorityForOrientation (expandVertically ? LowPriority : RenderingPriority, NSLayoutConstraintOrientation.Vertical);
+      view.SetContentCompressionResistancePriority (expandHorizontally ? RenderingPriority : LowPriority, NSLayoutConstraintOrientation.Horizontal);
+      view.SetContentCompressionResistancePriority (expandVertically ? LowPriority : RenderingPriority, NSLayoutConstraintOrientation.Vertical);
+    }
+  }
 }
 
 #endif

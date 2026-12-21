@@ -38,73 +38,73 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AnalysisCore
 {
-	public enum AnalysisCommands
-	{
-		ExportRules
-	}
+  public enum AnalysisCommands
+  {
+    ExportRules
+  }
 
-	class ExportRulesHandler : CommandHandler
-	{
-		protected override async void Run ()
-		{
-			var lang = "text/x-csharp";
+  class ExportRulesHandler : CommandHandler
+  {
+    protected override async void Run ()
+    {
+      var lang = "text/x-csharp";
 
-			OpenFileDialog dlg = new OpenFileDialog ("Export Rules", MonoDevelop.Components.FileChooserAction.Save);
-			dlg.InitialFileName = "rules.html";
-			if (!dlg.Run ())
-				return;
+      OpenFileDialog dlg = new OpenFileDialog ("Export Rules", MonoDevelop.Components.FileChooserAction.Save);
+      dlg.InitialFileName = "rules.html";
+      if (!dlg.Run ())
+        return;
 
-			Dictionary<CodeDiagnosticDescriptor, DiagnosticSeverity?> severities = new Dictionary<CodeDiagnosticDescriptor, DiagnosticSeverity?> ();
-			var options = await ((MonoDevelopWorkspaceDiagnosticAnalyzerProviderService)Ide.Composition.CompositionManager.Instance.GetExportedValue<IWorkspaceDiagnosticAnalyzerProviderService> ()).GetOptionsAsync ();
-			var language = CodeRefactoringService.MimeTypeToLanguage (lang);
-			foreach (var node in options.AllDiagnostics.Where (x => x.Languages.Contains (language))) {
-				severities [node] = node.DiagnosticSeverity;
-//				if (node.GetProvider ().SupportedDiagnostics.Length > 1) {
-//					foreach (var subIssue in node.GetProvider ().SupportedDiagnostics) {
-//						severities [subIssue] = node.GetSeverity (subIssue);
-//					}
-//				}
-			}
+      Dictionary<CodeDiagnosticDescriptor, DiagnosticSeverity?> severities = new Dictionary<CodeDiagnosticDescriptor, DiagnosticSeverity?> ();
+      var options = await ((MonoDevelopWorkspaceDiagnosticAnalyzerProviderService)Ide.Composition.CompositionManager.Instance.GetExportedValue<IWorkspaceDiagnosticAnalyzerProviderService> ()).GetOptionsAsync ();
+      var language = CodeRefactoringService.MimeTypeToLanguage (lang);
+      foreach (var node in options.AllDiagnostics.Where (x => x.Languages.Contains (language))) {
+        severities [node] = node.DiagnosticSeverity;
+//        if (node.GetProvider ().SupportedDiagnostics.Length > 1) {
+//          foreach (var subIssue in node.GetProvider ().SupportedDiagnostics) {
+//            severities [subIssue] = node.GetSeverity (subIssue);
+//          }
+//        }
+      }
 
-			var grouped = severities.Keys.OfType<CodeDiagnosticDescriptor> ()
-				.GroupBy (node => node.GetProvider ().SupportedDiagnostics.First ().Category)
-				.OrderBy (g => g.Key, StringComparer.Ordinal);
+      var grouped = severities.Keys.OfType<CodeDiagnosticDescriptor> ()
+        .GroupBy (node => node.GetProvider ().SupportedDiagnostics.First ().Category)
+        .OrderBy (g => g.Key, StringComparer.Ordinal);
 
-			using (var sw = new StreamWriter (dlg.SelectedFile)) {
-				sw.WriteLine ("<h1>Code Rules</h1>");
-				foreach (var g in grouped) {
-					sw.WriteLine ("<h2>" + g.Key + "</h2>");
-					sw.WriteLine ("<table border='1'>");
+      using (var sw = new StreamWriter (dlg.SelectedFile)) {
+        sw.WriteLine ("<h1>Code Rules</h1>");
+        foreach (var g in grouped) {
+          sw.WriteLine ("<h2>" + g.Key + "</h2>");
+          sw.WriteLine ("<table border='1'>");
 
-					foreach (var node in g.Select (n => new { Descriptor = n, Provider = n.GetProvider ()}).OrderBy (n => n.Provider.GetAnalyzerId(), StringComparer.Ordinal)) {
-						var title = node.Provider.GetAnalyzerId ();
-						var desc = node.Provider.SupportedDiagnostics.First ().Description.ToString () != title ? node.Provider.SupportedDiagnostics.First ().Description : "";
-						sw.WriteLine ("<tr><td>" + title + "</td><td>" + desc + "</td><td>" + node.Descriptor.DiagnosticSeverity + "</td></tr>");
-						if (node.Provider.SupportedDiagnostics.Length > 1) {
-							foreach (var subIssue in node.Provider.SupportedDiagnostics) {
-								title = subIssue.Description.ToString ();
-								desc = subIssue.Description.ToString () != title ? subIssue.Description : "";
-								sw.WriteLine ("<tr><td> - " + title + "</td><td>" + desc + "</td><td>" + subIssue.DefaultSeverity + "</td></tr>");
-							}
-						}
-					}
-					sw.WriteLine ("</table>");
-				}
+          foreach (var node in g.Select (n => new { Descriptor = n, Provider = n.GetProvider ()}).OrderBy (n => n.Provider.GetAnalyzerId(), StringComparer.Ordinal)) {
+            var title = node.Provider.GetAnalyzerId ();
+            var desc = node.Provider.SupportedDiagnostics.First ().Description.ToString () != title ? node.Provider.SupportedDiagnostics.First ().Description : "";
+            sw.WriteLine ("<tr><td>" + title + "</td><td>" + desc + "</td><td>" + node.Descriptor.DiagnosticSeverity + "</td></tr>");
+            if (node.Provider.SupportedDiagnostics.Length > 1) {
+              foreach (var subIssue in node.Provider.SupportedDiagnostics) {
+                title = subIssue.Description.ToString ();
+                desc = subIssue.Description.ToString () != title ? subIssue.Description : "";
+                sw.WriteLine ("<tr><td> - " + title + "</td><td>" + desc + "</td><td>" + subIssue.DefaultSeverity + "</td></tr>");
+              }
+            }
+          }
+          sw.WriteLine ("</table>");
+        }
 
-				var providerStates = new Dictionary<CodeRefactoringDescriptor, bool> ();
-				foreach (var node in options.AllRefactorings.Where (x => x.Language.Contains (language))) {
-					providerStates [node] = node.IsEnabled;
-				}
+        var providerStates = new Dictionary<CodeRefactoringDescriptor, bool> ();
+        foreach (var node in options.AllRefactorings.Where (x => x.Language.Contains (language))) {
+          providerStates [node] = node.IsEnabled;
+        }
 
-				sw.WriteLine ("<h1>Code Actions</h1>");
-				sw.WriteLine ("<table border='1'>");
-				var sortedAndFiltered = providerStates.Keys.OrderBy (n => n.Name, StringComparer.Ordinal);
-				foreach (var node in sortedAndFiltered) {
-					sw.WriteLine ("<tr><td>" + node.IdString + "</td><td>" + node.Name + "</td></tr>");
-				}
-				sw.WriteLine ("</table>");
-			}
-		}
-	}
+        sw.WriteLine ("<h1>Code Actions</h1>");
+        sw.WriteLine ("<table border='1'>");
+        var sortedAndFiltered = providerStates.Keys.OrderBy (n => n.Name, StringComparer.Ordinal);
+        foreach (var node in sortedAndFiltered) {
+          sw.WriteLine ("<tr><td>" + node.IdString + "</td><td>" + node.Name + "</td></tr>");
+        }
+        sw.WriteLine ("</table>");
+      }
+    }
+  }
 }
 

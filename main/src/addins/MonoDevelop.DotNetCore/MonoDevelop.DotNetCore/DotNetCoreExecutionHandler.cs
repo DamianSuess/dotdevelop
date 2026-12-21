@@ -31,29 +31,29 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCoreExecutionHandler : IExecutionHandler
-	{
-		public bool CanExecute (ExecutionCommand command)
-		{
-			return command is DotNetCoreExecutionCommand;
-		}
+  class DotNetCoreExecutionHandler : IExecutionHandler
+  {
+    public bool CanExecute (ExecutionCommand command)
+    {
+      return command is DotNetCoreExecutionCommand;
+    }
 
-		public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
-		{
-			var dotNetCoreCommand = (DotNetCoreExecutionCommand)command;
+    public ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console)
+    {
+      var dotNetCoreCommand = (DotNetCoreExecutionCommand)command;
 
-			// ApplicationURL is passed to ASP.NET Core server via ASPNETCORE_URLS enviorment variable
-			var envVariables = dotNetCoreCommand.EnvironmentVariables.ToDictionary ((arg) => arg.Key, (arg) => arg.Value);
-			envVariables ["ASPNETCORE_URLS"] = dotNetCoreCommand.ApplicationURL;
+      // ApplicationURL is passed to ASP.NET Core server via ASPNETCORE_URLS enviorment variable
+      var envVariables = dotNetCoreCommand.EnvironmentVariables.ToDictionary ((arg) => arg.Key, (arg) => arg.Value);
+      envVariables ["ASPNETCORE_URLS"] = dotNetCoreCommand.ApplicationURL;
 
-			var process = Runtime.ProcessService.StartConsoleProcess (
-				dotNetCoreCommand.Command,
-				dotNetCoreCommand.Arguments,
-				dotNetCoreCommand.WorkingDirectory,
-				console,
-				envVariables);
+      var process = Runtime.ProcessService.StartConsoleProcess (
+        dotNetCoreCommand.Command,
+        dotNetCoreCommand.Arguments,
+        dotNetCoreCommand.WorkingDirectory,
+        console,
+        envVariables);
 
-			return process;
-		}
-	}
+      return process;
+    }
+  }
 }

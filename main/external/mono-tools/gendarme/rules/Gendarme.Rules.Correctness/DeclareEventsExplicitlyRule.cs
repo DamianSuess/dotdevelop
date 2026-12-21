@@ -2,7 +2,7 @@
 // Gendarme.Rules.Correctness.DeclareEventsExplicitlyRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2011 Novell, Inc (http://www.novell.com)
 //
@@ -32,65 +32,65 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.Correctness {
 
-	/// <summary>
-	/// This rule detect is an event handler was declared without the <c>event</c>
-	/// keyword, making the declaration a simple field in its type. Such occurances
-	/// are likely a typo and should be fixed.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class EventLess {
-	///	public static EventHandler&lt;EventArgs&gt; MyEvent;
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class Event {
-	///	public static event EventHandler&lt;EventArgs&gt; MyEvent;
-	/// }
-	/// </code>
-	/// </example>
-	// suggested in https://bugzilla.novell.com/show_bug.cgi?id=669192
-	[Problem ("An event handler was declared without the 'event' keyword")]
-	[Solution ("Add the missing 'event' keyword to your event handler declaration")]
-	public class DeclareEventsExplicitlyRule : Rule, ITypeRule {
+  /// <summary>
+  /// This rule detect is an event handler was declared without the <c>event</c>
+  /// keyword, making the declaration a simple field in its type. Such occurances
+  /// are likely a typo and should be fixed.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class EventLess {
+  ///  public static EventHandler&lt;EventArgs&gt; MyEvent;
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class Event {
+  ///  public static event EventHandler&lt;EventArgs&gt; MyEvent;
+  /// }
+  /// </code>
+  /// </example>
+  // suggested in https://bugzilla.novell.com/show_bug.cgi?id=669192
+  [Problem ("An event handler was declared without the 'event' keyword")]
+  [Solution ("Add the missing 'event' keyword to your event handler declaration")]
+  public class DeclareEventsExplicitlyRule : Rule, ITypeRule {
 
-		static bool LookForEvent (MemberReference field, TypeDefinition type)
-		{
-			string fname = field.Name;
-			foreach (EventDefinition evnt in type.Events) {
-				if (fname == evnt.Name)
-					return true;
-			}
-			return false;
-		}
+    static bool LookForEvent (MemberReference field, TypeDefinition type)
+    {
+      string fname = field.Name;
+      foreach (EventDefinition evnt in type.Events) {
+        if (fname == evnt.Name)
+          return true;
+      }
+      return false;
+    }
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (!type.HasFields || type.IsEnum)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (!type.HasFields || type.IsEnum)
+        return RuleResult.DoesNotApply;
 
-			// allow to short-circuit LookForEvent if the type has no event
-			bool has_events = type.HasEvents;
-			foreach (FieldDefinition field in type.Fields) {
-				TypeReference ftype = field.FieldType;
-				if (ftype.Namespace != "System")
-					continue;
+      // allow to short-circuit LookForEvent if the type has no event
+      bool has_events = type.HasEvents;
+      foreach (FieldDefinition field in type.Fields) {
+        TypeReference ftype = field.FieldType;
+        if (ftype.Namespace != "System")
+          continue;
 
-				switch (ftype.Name) {
-				case "EventHandler":
-				case "EventHandler`1":
-					// is there (any?) event matching the field name ?
-					if (!has_events || !LookForEvent (field, type))
-						Runner.Report (field, Severity.High, Confidence.High);
-					break;
-				}
-			}
+        switch (ftype.Name) {
+        case "EventHandler":
+        case "EventHandler`1":
+          // is there (any?) event matching the field name ?
+          if (!has_events || !LookForEvent (field, type))
+            Runner.Report (field, Severity.High, Confidence.High);
+          break;
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

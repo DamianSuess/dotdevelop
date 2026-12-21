@@ -28,48 +28,48 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Projects
 {
-	public class SolutionRunConfiguration: RunConfiguration
-	{
-		[ItemProperty ("Id")]
-		string id;
+  public class SolutionRunConfiguration: RunConfiguration
+  {
+    [ItemProperty ("Id")]
+    string id;
 
-		[ItemProperty ("Name")]
-		string name;
+    [ItemProperty ("Name")]
+    string name;
 
-		internal SolutionRunConfiguration ()
-		{
-		}
+    internal SolutionRunConfiguration ()
+    {
+    }
 
-		public SolutionRunConfiguration (string id)
-		{
-			this.name = this.id = id;
-		}
+    public SolutionRunConfiguration (string id)
+    {
+      this.name = this.id = id;
+    }
 
-		public SolutionRunConfiguration (string id, string name)
-		{
-			this.id = id;
-			this.name = name;
-		}
+    public SolutionRunConfiguration (string id, string name)
+    {
+      this.id = id;
+      this.name = name;
+    }
 
-		internal Solution ParentSolution { get; set; }
+    internal Solution ParentSolution { get; set; }
 
-		public sealed override string Name {
-			get { return name; }
-		}
+    public sealed override string Name {
+      get { return name; }
+    }
 
-		public sealed override string Id {
-			get { return id; }
-		}
+    public sealed override string Id {
+      get { return id; }
+    }
 
-		protected void SetName (string name)
-		{
-			this.name = name;
-		}
+    protected void SetName (string name)
+    {
+      this.name = name;
+    }
 
-		public override string ToString ()
-		{
-			return Name;
-		}
-	}
+    public override string ToString ()
+    {
+      return Name;
+    }
+  }
 }
 

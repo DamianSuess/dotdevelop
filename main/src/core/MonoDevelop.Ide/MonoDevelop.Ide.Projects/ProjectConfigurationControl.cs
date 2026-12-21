@@ -28,10 +28,10 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Projects
 {
-	public abstract class ProjectConfigurationControl : Control
-	{
-		public abstract string Label { get; }
-		public string InformationTooltip { get; protected set; }
-	}
+  public abstract class ProjectConfigurationControl : Control
+  {
+    public abstract string Label { get; }
+    public string InformationTooltip { get; protected set; }
+  }
 }
 

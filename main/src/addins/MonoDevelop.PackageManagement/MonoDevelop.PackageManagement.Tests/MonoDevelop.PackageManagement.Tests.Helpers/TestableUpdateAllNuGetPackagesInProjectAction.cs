@@ -26,59 +26,59 @@
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableUpdateAllNuGetPackagesInProjectAction : UpdateAllNuGetPackagesInProjectAction
-	{
-		public FakeNuGetProjectContext ProjectContext;
-		public FakeNuGetPackageManager PackageManager;
-		public FakePackageRestoreManager RestoreManager;
-		public PackageManagementEvents PackageManagementEvents;
-		public FakeLicenseAcceptanceService LicenseAcceptanceService = new FakeLicenseAcceptanceService ();
-		public FakeFileRemover FileRemover = new FakeFileRemover ();
+  class TestableUpdateAllNuGetPackagesInProjectAction : UpdateAllNuGetPackagesInProjectAction
+  {
+    public FakeNuGetProjectContext ProjectContext;
+    public FakeNuGetPackageManager PackageManager;
+    public FakePackageRestoreManager RestoreManager;
+    public PackageManagementEvents PackageManagementEvents;
+    public FakeLicenseAcceptanceService LicenseAcceptanceService = new FakeLicenseAcceptanceService ();
+    public FakeFileRemover FileRemover = new FakeFileRemover ();
 
-		public TestableUpdateAllNuGetPackagesInProjectAction (
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject project)
-			: this (
-				solutionManager,
-				project,
-				new FakeNuGetProjectContext (),
-				new FakeNuGetPackageManager (),
-				new FakePackageRestoreManager (),
-				new PackageManagementEvents ())
-		{
-		}
+    public TestableUpdateAllNuGetPackagesInProjectAction (
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject project)
+      : this (
+        solutionManager,
+        project,
+        new FakeNuGetProjectContext (),
+        new FakeNuGetPackageManager (),
+        new FakePackageRestoreManager (),
+        new PackageManagementEvents ())
+    {
+    }
 
-		public TestableUpdateAllNuGetPackagesInProjectAction (
-			FakeSolutionManager solutionManager,
-			FakeDotNetProject dotNetProject,
-			FakeNuGetProjectContext projectContext,
-			FakeNuGetPackageManager packageManager,
-			FakePackageRestoreManager restoreManager,
-			PackageManagementEvents packageManagementEvents)
-			: base (
-				solutionManager,
-				dotNetProject,
-				projectContext,
-				packageManager,
-				restoreManager,
-				packageManagementEvents)
-		{
-			ProjectContext = projectContext;
-			PackageManager = packageManager;
-			RestoreManager = restoreManager;
+    public TestableUpdateAllNuGetPackagesInProjectAction (
+      FakeSolutionManager solutionManager,
+      FakeDotNetProject dotNetProject,
+      FakeNuGetProjectContext projectContext,
+      FakeNuGetPackageManager packageManager,
+      FakePackageRestoreManager restoreManager,
+      PackageManagementEvents packageManagementEvents)
+      : base (
+        solutionManager,
+        dotNetProject,
+        projectContext,
+        packageManager,
+        restoreManager,
+        packageManagementEvents)
+    {
+      ProjectContext = projectContext;
+      PackageManager = packageManager;
+      RestoreManager = restoreManager;
 
-			PackageManagementEvents = packageManagementEvents;
-		}
+      PackageManagementEvents = packageManagementEvents;
+    }
 
-		protected override ILicenseAcceptanceService GetLicenseAcceptanceService ()
-		{
-			return LicenseAcceptanceService;
-		}
+    protected override ILicenseAcceptanceService GetLicenseAcceptanceService ()
+    {
+      return LicenseAcceptanceService;
+    }
 
-		protected override IFileRemover GetFileRemover ()
-		{
-			return FileRemover;
-		}
-	}
+    protected override IFileRemover GetFileRemover ()
+    {
+      return FileRemover;
+    }
+  }
 }
 

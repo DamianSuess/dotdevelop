@@ -29,14 +29,14 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Templates
 {
-	[TestFixture]
-	public class NewFileDialogTests
-	{
-		[SetUp]
-		public void Init ()
-		{
-			//var nfd = new NewFileDialog (Util.GetSampleProject (""), basePath);
-		}
-	}
+  [TestFixture]
+  public class NewFileDialogTests
+  {
+    [SetUp]
+    public void Init ()
+    {
+      //var nfd = new NewFileDialog (Util.GetSampleProject (""), basePath);
+    }
+  }
 }
 

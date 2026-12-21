@@ -32,7 +32,7 @@ public class RegexMatchTimeoutException : TimeoutException, ISerializable {
 #endif
 
 
-	private string regexInput = null;
+  private string regexInput = null;
 
     private string regexPattern = null;
 
@@ -47,7 +47,7 @@ public class RegexMatchTimeoutException : TimeoutException, ISerializable {
     /// <param name="regexPattern">Matching timeout occurred during mathing to the specified pattern.</param>
     /// <param name="matchTimeout">Matching timeout occurred becasue matching took longer than the specified timeout.</param>
     public RegexMatchTimeoutException(string regexInput, string regexPattern, TimeSpan matchTimeout) :
-			base("") {
+      base("") {
         Init(regexInput, regexPattern, matchTimeout);
     }
 
@@ -117,7 +117,7 @@ public class RegexMatchTimeoutException : TimeoutException, ISerializable {
         Init(null, "", TimeSpan.FromTicks(-1));
     }
 
-		private void Init (string input, string pattern, TimeSpan timeout) {
+    private void Init (string input, string pattern, TimeSpan timeout) {
         this.regexInput = input;
         this.regexPattern = pattern;
         this.matchTimeout = timeout;

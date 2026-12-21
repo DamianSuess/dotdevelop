@@ -35,123 +35,123 @@ using MonoDevelop.Ide.Editor.Highlighting;
 
 namespace MonoDevelop.HexEditor
 {
-	class MonoDevelopHexEditorStyle : HexEditorStyle, IDisposable
-	{
-		EditorTheme colorStyle;
-		Mono.MHex.HexEditor hexEditor;
+  class MonoDevelopHexEditorStyle : HexEditorStyle, IDisposable
+  {
+    EditorTheme colorStyle;
+    Mono.MHex.HexEditor hexEditor;
 
-		public MonoDevelopHexEditorStyle (Mono.MHex.HexEditor hexEditor)
-		{
-			this.hexEditor = hexEditor;
-			SetStyle ();
-			IdeApp.Preferences.ColorScheme.Changed += ColorSchemeChanged;
-		}
+    public MonoDevelopHexEditorStyle (Mono.MHex.HexEditor hexEditor)
+    {
+      this.hexEditor = hexEditor;
+      SetStyle ();
+      IdeApp.Preferences.ColorScheme.Changed += ColorSchemeChanged;
+    }
 
-		void ColorSchemeChanged (object sender, EventArgs e)
-		{
-			SetStyle ();
-			this.hexEditor.Options.RaiseChanged ();
-			this.hexEditor.PurgeLayoutCaches ();
-			this.hexEditor.Repaint ();
-		}
+    void ColorSchemeChanged (object sender, EventArgs e)
+    {
+      SetStyle ();
+      this.hexEditor.Options.RaiseChanged ();
+      this.hexEditor.PurgeLayoutCaches ();
+      this.hexEditor.Repaint ();
+    }
 
-		void SetStyle ()
-		{
-			colorStyle = SyntaxHighlightingService.GetEditorTheme (IdeApp.Preferences.ColorScheme);
-		}
+    void SetStyle ()
+    {
+      colorStyle = SyntaxHighlightingService.GetEditorTheme (IdeApp.Preferences.ColorScheme);
+    }
 
-		Color ConvertColor (Cairo.Color foreground)
-		{
-			return new Color (foreground.R, foreground.G, foreground.B, foreground.A);
-		}
+    Color ConvertColor (Cairo.Color foreground)
+    {
+      return new Color (foreground.R, foreground.G, foreground.B, foreground.A);
+    }
 
-		public void Dispose ()
-		{
-			IdeApp.Preferences.ColorScheme.Changed -= ColorSchemeChanged;
-		}
+    public void Dispose ()
+    {
+      IdeApp.Preferences.ColorScheme.Changed -= ColorSchemeChanged;
+    }
 
-		public override Color HexOffset {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbers));
-			}
-		}
+    public override Color HexOffset {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbers));
+      }
+    }
 
-		public override Color HexOffsetBg {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbersBackground));
-			}
-		}
+    public override Color HexOffsetBg {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.LineNumbersBackground));
+      }
+    }
 
-		/*		public override Color HexOffsetHighlighted {
-					get {
-						return ConvertColor (colorStyle.LineNumbers.fo);
-					}
-				}*/
+    /*    public override Color HexOffsetHighlighted {
+          get {
+            return ConvertColor (colorStyle.LineNumbers.fo);
+          }
+        }*/
 
-		public override Color HexDigit {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
-			}
-		}
+    public override Color HexDigit {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
+      }
+    }
 
-		public override Color HexDigitBg {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background));
-			}
-		}
+    public override Color HexDigitBg {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background));
+      }
+    }
 
-		public override Color DashedLineFg {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
-			}
-		}
+    public override Color DashedLineFg {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
+      }
+    }
 
-		public override Color DashedLineBg {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background));
-			}
-		}
+    public override Color DashedLineBg {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Background));
+      }
+    }
 
-		public override Color IconBarBg {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator));
-			}
-		}
+    public override Color IconBarBg {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator));
+      }
+    }
 
-		public override Color IconBarSeperator {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator));
-			}
-		}
+    public override Color IconBarSeperator {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.IndicatorMarginSeparator));
+      }
+    }
 
-		public override Color BookmarkColor1 {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine));
-			}
-		}
+    public override Color BookmarkColor1 {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine));
+      }
+    }
 
-		public override Color BookmarkColor2 {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine2));
-			}
-		}
-		
-		public override Color Selection {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
-			}
-		}
-		
-		public override Color SelectionBg {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Selection));
-			}
-		}
-		
-		public override Color HighlightOffset {
-			get {
-				return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.FindHighlight));
-			}
-		}
-	}
+    public override Color BookmarkColor2 {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.MessageBubbleWarningLine2));
+      }
+    }
+    
+    public override Color Selection {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Foreground));
+      }
+    }
+    
+    public override Color SelectionBg {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.Selection));
+      }
+    }
+    
+    public override Color HighlightOffset {
+      get {
+        return ConvertColor (SyntaxHighlightingService.GetColor (colorStyle, EditorThemeColors.FindHighlight));
+      }
+    }
+  }
 }

@@ -27,15 +27,15 @@ using System;
 
 namespace MonoDevelop.UserInterfaceTesting
 {
-	public class NuGetException : Exception
-	{
-		public NuGetException (string message) : base (message)
-		{
-		}
+  public class NuGetException : Exception
+  {
+    public NuGetException (string message) : base (message)
+    {
+    }
 
-		public NuGetException (string message, Exception innerExceotion) : base (message, innerExceotion)
-		{
-		}
-	}
+    public NuGetException (string message, Exception innerExceotion) : base (message, innerExceotion)
+    {
+    }
+  }
 }
 

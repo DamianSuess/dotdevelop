@@ -35,57 +35,57 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Convert static method call to extension method call",
-	                  Description = "If an extension method is called as static method convert it to method syntax",
-	                  Category = IssueCategories.Opportunities,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "InvokeAsExtensionMethod")]
-	public class InvokeAsExtensionMethodIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Convert static method call to extension method call",
+                    Description = "If an extension method is called as static method convert it to method syntax",
+                    Category = IssueCategories.Opportunities,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "InvokeAsExtensionMethod")]
+  public class InvokeAsExtensionMethodIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<InvokeAsExtensionMethodIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<InvokeAsExtensionMethodIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocation)
-			{
-				base.VisitInvocationExpression(invocation);
-				var memberReference = invocation.Target as MemberReferenceExpression;
-				if (memberReference == null)
-					return;
-				var firstArgument = invocation.Arguments.FirstOrDefault();
-				if (firstArgument is NullReferenceExpression)
-					return;
-				var invocationRR = ctx.Resolve(invocation) as CSharpInvocationResolveResult;
-				if (invocationRR == null)
-					return;
-				var method = invocationRR.Member as IMethod;
-				if (method == null || !method.IsExtensionMethod || invocationRR.IsExtensionMethodInvocation)
-					return;
+      public override void VisitInvocationExpression(InvocationExpression invocation)
+      {
+        base.VisitInvocationExpression(invocation);
+        var memberReference = invocation.Target as MemberReferenceExpression;
+        if (memberReference == null)
+          return;
+        var firstArgument = invocation.Arguments.FirstOrDefault();
+        if (firstArgument is NullReferenceExpression)
+          return;
+        var invocationRR = ctx.Resolve(invocation) as CSharpInvocationResolveResult;
+        if (invocationRR == null)
+          return;
+        var method = invocationRR.Member as IMethod;
+        if (method == null || !method.IsExtensionMethod || invocationRR.IsExtensionMethodInvocation)
+          return;
 
-				AddIssue(new CodeIssue(
-					memberReference.MemberNameToken,
-					ctx.TranslateString("Convert static method call to extension method call"),
-					ctx.TranslateString("Convert to extension method call"),
-					script => {
-						script.Replace (
-							invocation, 
-							new InvocationExpression(
-								new MemberReferenceExpression(firstArgument.Clone(), memberReference.MemberName),
-								invocation.Arguments.Skip(1).Select(arg => arg.Clone())
-							)
-						);
-					}
-				));
-			}
-		}
+        AddIssue(new CodeIssue(
+          memberReference.MemberNameToken,
+          ctx.TranslateString("Convert static method call to extension method call"),
+          ctx.TranslateString("Convert to extension method call"),
+          script => {
+            script.Replace (
+              invocation, 
+              new InvocationExpression(
+                new MemberReferenceExpression(firstArgument.Clone(), memberReference.MemberName),
+                invocation.Arguments.Skip(1).Select(arg => arg.Clone())
+              )
+            );
+          }
+        ));
+      }
+    }
 
-	}
+  }
 }
 

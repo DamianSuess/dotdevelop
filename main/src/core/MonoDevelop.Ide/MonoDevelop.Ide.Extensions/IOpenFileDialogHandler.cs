@@ -32,47 +32,47 @@ using System.Text;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	/// <summary>
-	/// This interface can be implemented to provide a custom implementation
-	/// for the OpenFileDialog (used to select a file or project to open)
-	/// </summary>
-	public interface IOpenFileDialogHandler : IDialogHandler<OpenFileDialogData>
-	{
-	}
+  /// <summary>
+  /// This interface can be implemented to provide a custom implementation
+  /// for the OpenFileDialog (used to select a file or project to open)
+  /// </summary>
+  public interface IOpenFileDialogHandler : IDialogHandler<OpenFileDialogData>
+  {
+  }
 
-	/// <summary>
-	/// Data for the IOpenFileDialogHandler implementation
-	/// </summary>
-	public class OpenFileDialogData: SelectFileDialogData
-	{
-		/// <summary>
-		/// Set to true if the encoding selector has to be shown
-		/// </summary>
-		public bool ShowEncodingSelector { get; set; }
-		
-		/// <summary>
-		/// Set to true if the viewer selector has to be shown
-		/// </summary>
-		public bool ShowViewerSelector { get; set; }
-		
-		/// <summary>
-		/// Selected encoding. To be set by the handler.
-		/// </summary>
-		public Encoding Encoding { get; set; }
-		
-		/// <summary>
-		/// Set to true if the workspace has to be closed before opening a solution. To be set by the handler.
-		/// </summary>
-		public bool CloseCurrentWorkspace { get; set; }
+  /// <summary>
+  /// Data for the IOpenFileDialogHandler implementation
+  /// </summary>
+  public class OpenFileDialogData: SelectFileDialogData
+  {
+    /// <summary>
+    /// Set to true if the encoding selector has to be shown
+    /// </summary>
+    public bool ShowEncodingSelector { get; set; }
+    
+    /// <summary>
+    /// Set to true if the viewer selector has to be shown
+    /// </summary>
+    public bool ShowViewerSelector { get; set; }
+    
+    /// <summary>
+    /// Selected encoding. To be set by the handler.
+    /// </summary>
+    public Encoding Encoding { get; set; }
+    
+    /// <summary>
+    /// Set to true if the workspace has to be closed before opening a solution. To be set by the handler.
+    /// </summary>
+    public bool CloseCurrentWorkspace { get; set; }
 
-		/// <summary>
-		/// Set to true if we want change the default behaviour to center dialog to parent window
-		/// </summary>
-		public bool CenterToParent { get; set; }
+    /// <summary>
+    /// Set to true if we want change the default behaviour to center dialog to parent window
+    /// </summary>
+    public bool CenterToParent { get; set; }
 
-		/// <summary>
-		/// Selected viewer. To be set by the handler.
-		/// </summary>
-		public FileViewer SelectedViewer { get; set; }
-	}
+    /// <summary>
+    /// Selected viewer. To be set by the handler.
+    /// </summary>
+    public FileViewer SelectedViewer { get; set; }
+  }
 }

@@ -33,33 +33,33 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class DeleteOnRestartManager : IDeleteOnRestartManager
-	{
-		#pragma warning disable 67
-		public event EventHandler<PackagesMarkedForDeletionEventArgs> PackagesMarkedForDeletionFound;
-		#pragma warning restore 67
+  internal class DeleteOnRestartManager : IDeleteOnRestartManager
+  {
+    #pragma warning disable 67
+    public event EventHandler<PackagesMarkedForDeletionEventArgs> PackagesMarkedForDeletionFound;
+    #pragma warning restore 67
 
-		public void CheckAndRaisePackageDirectoriesMarkedForDeletion ()
-		{
-		}
+    public void CheckAndRaisePackageDirectoriesMarkedForDeletion ()
+    {
+    }
 
-		public void DeleteMarkedPackageDirectories (INuGetProjectContext projectContext)
-		{
-		}
+    public void DeleteMarkedPackageDirectories (INuGetProjectContext projectContext)
+    {
+    }
 
-		public IReadOnlyList<string> GetPackageDirectoriesMarkedForDeletion ()
-		{
-			return new List<string> ();
-		}
+    public IReadOnlyList<string> GetPackageDirectoriesMarkedForDeletion ()
+    {
+      return new List<string> ();
+    }
 
-		public void MarkPackageDirectoryForDeletion (PackageIdentity package, string packageDirectory, INuGetProjectContext projectContext)
-		{
-		}
+    public void MarkPackageDirectoryForDeletion (PackageIdentity package, string packageDirectory, INuGetProjectContext projectContext)
+    {
+    }
 
-		public Task DeleteMarkedPackageDirectoriesAsync (INuGetProjectContext projectContext)
-		{
-			return Task.CompletedTask;
-		}
-	}
+    public Task DeleteMarkedPackageDirectoriesAsync (INuGetProjectContext projectContext)
+    {
+      return Task.CompletedTask;
+    }
+  }
 }
 

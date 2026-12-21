@@ -30,8 +30,8 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	internal interface ICommandMenuItem: ICommandUserItem 
-	{
-		void SetUpdateInfo (CommandInfo cmdInfo, object initialTarget);
-	}
+  internal interface ICommandMenuItem: ICommandUserItem 
+  {
+    void SetUpdateInfo (CommandInfo cmdInfo, object initialTarget);
+  }
 }

@@ -30,28 +30,28 @@ using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace MonoDevelop.AnalysisCore
 {
-	partial class MonoDevelopWorkspaceDiagnosticAnalyzerProviderService : IWorkspaceDiagnosticAnalyzerProviderService
-	{
-		sealed class AnalyzerAssemblyLoader : IAnalyzerAssemblyLoader
-		{
-			readonly IAnalyzerAssemblyLoader fallbackLoader = new DesktopAnalyzerAssemblyLoader ();
+  partial class MonoDevelopWorkspaceDiagnosticAnalyzerProviderService : IWorkspaceDiagnosticAnalyzerProviderService
+  {
+    sealed class AnalyzerAssemblyLoader : IAnalyzerAssemblyLoader
+    {
+      readonly IAnalyzerAssemblyLoader fallbackLoader = new DesktopAnalyzerAssemblyLoader ();
 
-			public void AddDependencyLocation (string fullPath)
-			{
-				fallbackLoader.AddDependencyLocation (fullPath);
-			}
+      public void AddDependencyLocation (string fullPath)
+      {
+        fallbackLoader.AddDependencyLocation (fullPath);
+      }
 
-			public Assembly LoadFromPath (string fullPath)
-			{
-				try {
-					// We want to load the analyzer assembly assets in default context.
-					// Use Assembly.Load instead of Assembly.LoadFrom to ensure that if the assembly is ngen'ed, then the native image gets loaded.
-					return Assembly.Load (AssemblyName.GetAssemblyName (fullPath));
-				} catch (Exception) {
-					// Use the fallback loader if we fail to load the assembly in the default context.
-					return fallbackLoader.LoadFromPath (fullPath);
-				}
-			}
-		}
-	}
+      public Assembly LoadFromPath (string fullPath)
+      {
+        try {
+          // We want to load the analyzer assembly assets in default context.
+          // Use Assembly.Load instead of Assembly.LoadFrom to ensure that if the assembly is ngen'ed, then the native image gets loaded.
+          return Assembly.Load (AssemblyName.GetAssemblyName (fullPath));
+        } catch (Exception) {
+          // Use the fallback loader if we fail to load the assembly in the default context.
+          return fallbackLoader.LoadFromPath (fullPath);
+        }
+      }
+    }
+  }
 }

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS1717AssignmentMadeToSameVariableIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariable ()
-		{
-			var input = @"
+  [TestFixture]
+  public class CS1717AssignmentMadeToSameVariableIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariable ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -44,7 +44,7 @@ class TestClass
 		a = a;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -52,8 +52,8 @@ class TestClass
 		int a = 0;
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 1, output);
-		}
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 1, output);
+    }
 
         [Ignore("Parser/AST generation error - WarningList is empty")]
         [Test]
@@ -91,10 +91,10 @@ class TestClass
 
 
 
-		[Test]
-		public void TestParameter ()
-		{
-			var input = @"
+    [Test]
+    public void TestParameter ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int a)
@@ -102,20 +102,20 @@ class TestClass
 		a = a;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int a)
 	{
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 1, output);
-		}
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestField ()
-		{
-			var input = @"
+    [Test]
+    public void TestField ()
+    {
+      var input = @"
 class TestClass
 {
 	int a;
@@ -126,7 +126,7 @@ class TestClass
 		this.a = a;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int a;
@@ -134,13 +134,13 @@ class TestClass
 	{
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 3, output);
-		}
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 3, output);
+    }
 
-		[Test]
-		public void TestFix ()
-		{
-			var input = @"
+    [Test]
+    public void TestFix ()
+    {
+      var input = @"
 class TestClass
 {
 	void Test (int i) { }
@@ -151,7 +151,7 @@ class TestClass
 		Test (a = a);
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void Test (int i) { }
@@ -161,13 +161,13 @@ class TestClass
 		Test (a);
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 2, output);
-		}
-		
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 2, output);
+    }
+    
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	int a;
@@ -183,13 +183,13 @@ class TestClass
 		Prop = Prop;
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
-		}
-		
-		[Test]
-		public void IgnoresAssignmentWithDifferentRootObjects ()
-		{
-			var input = @"
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
+    }
+    
+    [Test]
+    public void IgnoresAssignmentWithDifferentRootObjects ()
+    {
+      var input = @"
 class TestClass
 {
 	int a;
@@ -199,13 +199,13 @@ class TestClass
 		a = tc.a;
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
-		}
-		
-		[Test]
-		public void NestedFieldAccess ()
-		{
-			var input = @"
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
+    }
+    
+    [Test]
+    public void NestedFieldAccess ()
+    {
+      var input = @"
 class TestClass
 {
 	int a;
@@ -217,7 +217,7 @@ class TestClass
 		nested.nested.a = nested.nested.a;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int a;
@@ -228,13 +228,13 @@ class TestClass
 	{
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 1, output);
-		}
-		
-		[Test]
-		public void NestedPropertyAccess ()
-		{
-			var input = @"
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 1, output);
+    }
+    
+    [Test]
+    public void NestedPropertyAccess ()
+    {
+      var input = @"
 class TestClass
 {
 	int a;
@@ -246,13 +246,13 @@ class TestClass
 		nested.nested.a = nested.nested.a;
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestNoIssueWithCompoundOperator ()
-		{
-			var input = @"
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestNoIssueWithCompoundOperator ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int a)
@@ -260,7 +260,7 @@ class TestClass
 		a += a;
 	}
 }";
-			Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
-		}
-	}
+      Test<CS1717AssignmentMadeToSameVariableIssue> (input, 0);
+    }
+  }
 }

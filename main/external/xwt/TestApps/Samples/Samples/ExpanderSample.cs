@@ -29,23 +29,23 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class ExpanderSample : VBox
-	{
-		Expander expander;
+  public class ExpanderSample : VBox
+  {
+    Expander expander;
 
-		public ExpanderSample ()
-		{
-			expander = new Expander ();
-			expander.Label = "A title here";
-			var content = new VBox ();
-			content.PackStart (new Label () { Text = "Label 1" });
-			content.PackStart (new Button () { Label = "Button 2" });
-			content.BackgroundColor = Colors.Gray;
-			expander.Content = content;
-			PackStart (expander);
+    public ExpanderSample ()
+    {
+      expander = new Expander ();
+      expander.Label = "A title here";
+      var content = new VBox ();
+      content.PackStart (new Label () { Text = "Label 1" });
+      content.PackStart (new Button () { Label = "Button 2" });
+      content.BackgroundColor = Colors.Gray;
+      expander.Content = content;
+      PackStart (expander);
 
-			PackStart (new Label ("This is shown below the expander"));
-		}
-	}
+      PackStart (new Label ("This is shown below the expander"));
+    }
+  }
 }
 

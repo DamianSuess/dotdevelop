@@ -32,84 +32,84 @@ using NUnit.Framework;
 
 namespace MonoDevelop.CSharpBinding.Refactoring
 {
-	[TestFixture]
-	public class CSharpCodeActionEditorExtensionTests : CodeActionEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class CSharpCodeActionEditorExtensionTests : CodeActionEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		const string SimpleClass = @"class MyClass
+    const string SimpleClass = @"class MyClass
 {
 }
 ";
-		// These tests can hang if we don't get enough updates (i.e. code changes)
-		// So to not break CI, add a timeout to the test. These tests should take around 20s.
-		[Test]
-		public async Task FixesAreReportedByExtension ()
-		{
-			var diagnostic = new ExpectedDiagnostic [] {
-				new ExpectedDiagnostic (6, DiagnosticSeverity.Hidden, "Accessibility modifiers required"),
-			};
+    // These tests can hang if we don't get enough updates (i.e. code changes)
+    // So to not break CI, add a timeout to the test. These tests should take around 20s.
+    [Test]
+    public async Task FixesAreReportedByExtension ()
+    {
+      var diagnostic = new ExpectedDiagnostic [] {
+        new ExpectedDiagnostic (6, DiagnosticSeverity.Hidden, "Accessibility modifiers required"),
+      };
 
-			var expected = new ExpectedCodeFixes {
-				CodeFixData = new CodeActionData [] {
-					new CodeActionData { Message = "Add accessibility modifiers" },
-				},
-				CodeRefactoringData = new CodeActionData [] {
-					// NOTE: This will return when we implement UI for it
-					//new CodeActionData { Message = "Move to namespace..." },
-					new CodeActionData { Message = "Generate overrides..." },
-					new CodeActionData { Message = "Generate constructor 'MyClass()'" },
-					new CodeActionData { Message = "Rename file to MyClass.cs" },
-					new CodeActionData { Message = "Rename type to a" },
-				}.OrderBy (d => d.Message).ToArray (),
-			};
+      var expected = new ExpectedCodeFixes {
+        CodeFixData = new CodeActionData [] {
+          new CodeActionData { Message = "Add accessibility modifiers" },
+        },
+        CodeRefactoringData = new CodeActionData [] {
+          // NOTE: This will return when we implement UI for it
+          //new CodeActionData { Message = "Move to namespace..." },
+          new CodeActionData { Message = "Generate overrides..." },
+          new CodeActionData { Message = "Generate constructor 'MyClass()'" },
+          new CodeActionData { Message = "Rename file to MyClass.cs" },
+          new CodeActionData { Message = "Rename type to a" },
+        }.OrderBy (d => d.Message).ToArray (),
+      };
 
-			await RunTest (1, SimpleClass, async (remainingUpdates, doc) => {
-				if (remainingUpdates == 0) {
-					AssertExpectedDiagnostics (diagnostic, doc);
+      await RunTest (1, SimpleClass, async (remainingUpdates, doc) => {
+        if (remainingUpdates == 0) {
+          AssertExpectedDiagnostics (diagnostic, doc);
 
-					doc.Editor.CaretOffset = diagnostic [0].Location;
-					await AssertExpectedCodeFixes (expected, doc);
-				}
-			});
-		}
+          doc.Editor.CaretOffset = diagnostic [0].Location;
+          await AssertExpectedCodeFixes (expected, doc);
+        }
+      });
+    }
 
-		const string IDisposableImplement = "class MyClass : System.IDisposable {}";
+    const string IDisposableImplement = "class MyClass : System.IDisposable {}";
 
-		[Test]
-		public async Task FixesAreReportedForCompilerErrors ()
-		{
-			var diagnostics = new ExpectedDiagnostic [] {
-				new ExpectedDiagnostic (6, DiagnosticSeverity.Hidden, "Accessibility modifiers required"),
-				new ExpectedDiagnostic (16, DiagnosticSeverity.Error, "'MyClass' does not implement interface member 'IDisposable.Dispose()'"),
-				new ExpectedDiagnostic (36, DiagnosticSeverity.Hidden, "Fix formatting"),
-			};
+    [Test]
+    public async Task FixesAreReportedForCompilerErrors ()
+    {
+      var diagnostics = new ExpectedDiagnostic [] {
+        new ExpectedDiagnostic (6, DiagnosticSeverity.Hidden, "Accessibility modifiers required"),
+        new ExpectedDiagnostic (16, DiagnosticSeverity.Error, "'MyClass' does not implement interface member 'IDisposable.Dispose()'"),
+        new ExpectedDiagnostic (36, DiagnosticSeverity.Hidden, "Fix formatting"),
+      };
 
-			var expected = new ExpectedCodeFixes {
-				CodeFixData = new CodeActionData [] {
-					new CodeActionData { Message = "Implement interface" },
-					new CodeActionData { Message = "Implement interface with Dispose pattern" },
-					new CodeActionData { Message = "Implement interface explicitly" },
-					new CodeActionData { Message = "Implement interface explicitly with Dispose pattern" },
-					new CodeActionData { Message = "Add accessibility modifiers" },
-					new CodeActionData { Message = "Fix formatting" },
-				}.OrderBy(d => d.Message).ToArray(),
-				CodeRefactoringData = new CodeActionData [] {
-					// NOTE: This will return when we implement UI for it
-					//new CodeActionData { Message = "Move to namespace..." },
-					new CodeActionData { Message = "Rename file to MyClass.cs" },
-					new CodeActionData { Message = "Rename type to a" },
-				},
-			};
+      var expected = new ExpectedCodeFixes {
+        CodeFixData = new CodeActionData [] {
+          new CodeActionData { Message = "Implement interface" },
+          new CodeActionData { Message = "Implement interface with Dispose pattern" },
+          new CodeActionData { Message = "Implement interface explicitly" },
+          new CodeActionData { Message = "Implement interface explicitly with Dispose pattern" },
+          new CodeActionData { Message = "Add accessibility modifiers" },
+          new CodeActionData { Message = "Fix formatting" },
+        }.OrderBy(d => d.Message).ToArray(),
+        CodeRefactoringData = new CodeActionData [] {
+          // NOTE: This will return when we implement UI for it
+          //new CodeActionData { Message = "Move to namespace..." },
+          new CodeActionData { Message = "Rename file to MyClass.cs" },
+          new CodeActionData { Message = "Rename type to a" },
+        },
+      };
 
-			await RunTest (3, IDisposableImplement, async (remainingUpdates, doc) => {
-				if (remainingUpdates == 0) {
-					AssertExpectedDiagnostics (diagnostics, doc);
+      await RunTest (3, IDisposableImplement, async (remainingUpdates, doc) => {
+        if (remainingUpdates == 0) {
+          AssertExpectedDiagnostics (diagnostics, doc);
 
-					doc.Editor.CaretOffset = diagnostics [2].Location;
-					await AssertExpectedCodeFixes (expected, doc);
-				}
-			});
-		}
-	}
+          doc.Editor.CaretOffset = diagnostics [2].Location;
+          await AssertExpectedCodeFixes (expected, doc);
+        }
+      });
+    }
+  }
 }

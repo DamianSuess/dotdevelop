@@ -28,14 +28,14 @@
 
 namespace MonoDevelop.GtkCore
 {
-	public enum GtkCommands
-	{
-		AddNewDialog,
-		AddNewWindow,
-		AddNewWidget,
-		AddNewActionGroup,
-		ImportGladeFile,
-		EditIcons,
-		GtkSettings
-	}
+  public enum GtkCommands
+  {
+    AddNewDialog,
+    AddNewWindow,
+    AddNewWidget,
+    AddNewActionGroup,
+    ImportGladeFile,
+    EditIcons,
+    GtkSettings
+  }
 }

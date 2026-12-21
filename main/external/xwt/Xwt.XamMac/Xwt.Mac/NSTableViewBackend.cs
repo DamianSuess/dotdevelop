@@ -36,178 +36,178 @@ using ObjCRuntime;
 
 namespace Xwt.Mac
 {
-	public class NSTableViewBackend : NSTableView, IViewObject
-	{
-		NSTrackingArea trackingArea;	// Captures Mouse Entered, Exited, and Moved events
+  public class NSTableViewBackend : NSTableView, IViewObject
+  {
+    NSTrackingArea trackingArea;  // Captures Mouse Entered, Exited, and Moved events
 
-		public override NSObject WeakDataSource {
-			get { return base.WeakDataSource; }
-			set {
-				base.WeakDataSource = value;
-				AutosizeColumns ();
-			}
-		}
+    public override NSObject WeakDataSource {
+      get { return base.WeakDataSource; }
+      set {
+        base.WeakDataSource = value;
+        AutosizeColumns ();
+      }
+    }
 
-		public override void AddColumn (NSTableColumn tableColumn)
-		{
-			base.AddColumn (tableColumn);
-			AutosizeColumns ();
-		}
+    public override void AddColumn (NSTableColumn tableColumn)
+    {
+      base.AddColumn (tableColumn);
+      AutosizeColumns ();
+    }
 
-		internal void AutosizeColumns ()
-		{
-			if (DataSource == null || RowCount == 0)
-				return;
-			var columns = TableColumns ();
-			if (columns.Length == 1 && columns[0].ResizingMask.HasFlag (NSTableColumnResizing.Autoresizing))
-				return;
-			var needsSizeToFit = false;
-			for (nint i = 0; i < columns.Length; i++) {
-				AutosizeColumn (columns[i], i);
-				needsSizeToFit |= columns[i].ResizingMask.HasFlag (NSTableColumnResizing.Autoresizing);
-			}
-			if (needsSizeToFit)
-				SizeToFit ();
-		}
+    internal void AutosizeColumns ()
+    {
+      if (DataSource == null || RowCount == 0)
+        return;
+      var columns = TableColumns ();
+      if (columns.Length == 1 && columns[0].ResizingMask.HasFlag (NSTableColumnResizing.Autoresizing))
+        return;
+      var needsSizeToFit = false;
+      for (nint i = 0; i < columns.Length; i++) {
+        AutosizeColumn (columns[i], i);
+        needsSizeToFit |= columns[i].ResizingMask.HasFlag (NSTableColumnResizing.Autoresizing);
+      }
+      if (needsSizeToFit)
+        SizeToFit ();
+    }
 
-		void AutosizeColumn (NSTableColumn tableColumn, nint colIndex)
-		{
-			var contentWidth = tableColumn.HeaderCell.CellSize.Width;
-			if (!tableColumn.ResizingMask.HasFlag (NSTableColumnResizing.UserResizingMask)) {
-				contentWidth = Delegate.GetSizeToFitColumnWidth (this, colIndex);
-				if (!tableColumn.ResizingMask.HasFlag (NSTableColumnResizing.Autoresizing))
-					tableColumn.Width = contentWidth;
-			}
-			tableColumn.MinWidth = contentWidth;
-		}
+    void AutosizeColumn (NSTableColumn tableColumn, nint colIndex)
+    {
+      var contentWidth = tableColumn.HeaderCell.CellSize.Width;
+      if (!tableColumn.ResizingMask.HasFlag (NSTableColumnResizing.UserResizingMask)) {
+        contentWidth = Delegate.GetSizeToFitColumnWidth (this, colIndex);
+        if (!tableColumn.ResizingMask.HasFlag (NSTableColumnResizing.Autoresizing))
+          tableColumn.Width = contentWidth;
+      }
+      tableColumn.MinWidth = contentWidth;
+    }
 
-		public override void ReloadData ()
-		{
-			base.ReloadData ();
-			QueueColumnResize ();
-		}
+    public override void ReloadData ()
+    {
+      base.ReloadData ();
+      QueueColumnResize ();
+    }
 
-		public override void ReloadData (NSIndexSet rowIndexes, NSIndexSet columnIndexes)
-		{
-			base.ReloadData (rowIndexes, columnIndexes);
-			QueueColumnResize ();
-		}
+    public override void ReloadData (NSIndexSet rowIndexes, NSIndexSet columnIndexes)
+    {
+      base.ReloadData (rowIndexes, columnIndexes);
+      QueueColumnResize ();
+    }
 
-		bool columnResizeQueued;
-		void QueueColumnResize ()
-		{
-			if (!columnResizeQueued) {
-				columnResizeQueued = true;
-				(Backend.ApplicationContext.Toolkit.GetSafeBackend (Backend.ApplicationContext.Toolkit) as ToolkitEngineBackend).InvokeBeforeMainLoop (delegate {
-					columnResizeQueued = false;
-					AutosizeColumns ();
-				});
-			}
-		}
+    bool columnResizeQueued;
+    void QueueColumnResize ()
+    {
+      if (!columnResizeQueued) {
+        columnResizeQueued = true;
+        (Backend.ApplicationContext.Toolkit.GetSafeBackend (Backend.ApplicationContext.Toolkit) as ToolkitEngineBackend).InvokeBeforeMainLoop (delegate {
+          columnResizeQueued = false;
+          AutosizeColumns ();
+        });
+      }
+    }
 
-		public NSTableViewBackend (ListViewBackend viewBackend) {
-			Backend = viewBackend;
-			AllowsColumnReordering = false;
-		}
+    public NSTableViewBackend (ListViewBackend viewBackend) {
+      Backend = viewBackend;
+      AllowsColumnReordering = false;
+    }
 
-		public ViewBackend Backend { get; set; }
+    public ViewBackend Backend { get; set; }
 
-		public NSView View {
-			get { return this; }
-		}
+    public NSView View {
+      get { return this; }
+    }
 
-		public override void ResetCursorRects ()
-		{
-			base.ResetCursorRects ();
-			if (Backend.Cursor != null)
-				AddCursorRect (Bounds, Backend.Cursor);
-		}
+    public override void ResetCursorRects ()
+    {
+      base.ResetCursorRects ();
+      if (Backend.Cursor != null)
+        AddCursorRect (Bounds, Backend.Cursor);
+    }
 
-		public override void UpdateTrackingAreas ()
-		{
-			this.UpdateEventTrackingArea (ref trackingArea);
-		}
+    public override void UpdateTrackingAreas ()
+    {
+      this.UpdateEventTrackingArea (ref trackingArea);
+    }
 
-		public override void RightMouseDown (NSEvent theEvent)
-		{
-			if (!this.HandleMouseDown (theEvent))
-				base.RightMouseDown (theEvent);
-		}
+    public override void RightMouseDown (NSEvent theEvent)
+    {
+      if (!this.HandleMouseDown (theEvent))
+        base.RightMouseDown (theEvent);
+    }
 
-		public override void RightMouseUp (NSEvent theEvent)
-		{
-			if (!this.HandleMouseUp (theEvent))
-				base.RightMouseUp (theEvent);
-		}
+    public override void RightMouseUp (NSEvent theEvent)
+    {
+      if (!this.HandleMouseUp (theEvent))
+        base.RightMouseUp (theEvent);
+    }
 
-		public override void MouseDown (NSEvent theEvent)
-		{
-			if (!this.HandleMouseDown (theEvent))
-				base.MouseDown (theEvent);
-		}
+    public override void MouseDown (NSEvent theEvent)
+    {
+      if (!this.HandleMouseDown (theEvent))
+        base.MouseDown (theEvent);
+    }
 
-		public override void MouseUp (NSEvent theEvent)
-		{
-			if (!this.HandleMouseUp (theEvent))
-				base.MouseUp (theEvent);
-		}
+    public override void MouseUp (NSEvent theEvent)
+    {
+      if (!this.HandleMouseUp (theEvent))
+        base.MouseUp (theEvent);
+    }
 
-		public override void OtherMouseDown (NSEvent theEvent)
-		{
-			if (!this.HandleMouseDown (theEvent))
-				base.OtherMouseDown (theEvent);
-		}
+    public override void OtherMouseDown (NSEvent theEvent)
+    {
+      if (!this.HandleMouseDown (theEvent))
+        base.OtherMouseDown (theEvent);
+    }
 
-		public override void OtherMouseUp (NSEvent theEvent)
-		{
-			if (!this.HandleMouseUp (theEvent))
-				base.OtherMouseUp (theEvent);
-		}
+    public override void OtherMouseUp (NSEvent theEvent)
+    {
+      if (!this.HandleMouseUp (theEvent))
+        base.OtherMouseUp (theEvent);
+    }
 
-		public override void MouseEntered (NSEvent theEvent)
-		{
-			this.HandleMouseEntered (theEvent);
-		}
+    public override void MouseEntered (NSEvent theEvent)
+    {
+      this.HandleMouseEntered (theEvent);
+    }
 
-		public override void MouseExited (NSEvent theEvent)
-		{
-			this.HandleMouseExited (theEvent);
-		}
+    public override void MouseExited (NSEvent theEvent)
+    {
+      this.HandleMouseExited (theEvent);
+    }
 
-		public override void MouseMoved (NSEvent theEvent)
-		{
-			if (!this.HandleMouseMoved (theEvent))
-				base.MouseMoved (theEvent);
-		}
+    public override void MouseMoved (NSEvent theEvent)
+    {
+      if (!this.HandleMouseMoved (theEvent))
+        base.MouseMoved (theEvent);
+    }
 
-		public override void RightMouseDragged (NSEvent theEvent)
-		{
-			if (!this.HandleMouseMoved (theEvent))
-				base.RightMouseDragged (theEvent);
-		}
+    public override void RightMouseDragged (NSEvent theEvent)
+    {
+      if (!this.HandleMouseMoved (theEvent))
+        base.RightMouseDragged (theEvent);
+    }
 
-		public override void MouseDragged (NSEvent theEvent)
-		{
-			if (!this.HandleMouseMoved (theEvent))
-				base.MouseDragged (theEvent);
-		}
+    public override void MouseDragged (NSEvent theEvent)
+    {
+      if (!this.HandleMouseMoved (theEvent))
+        base.MouseDragged (theEvent);
+    }
 
-		public override void OtherMouseDragged (NSEvent theEvent)
-		{
-			if (!this.HandleMouseMoved (theEvent))
-				base.OtherMouseDragged (theEvent);
-		}
+    public override void OtherMouseDragged (NSEvent theEvent)
+    {
+      if (!this.HandleMouseMoved (theEvent))
+        base.OtherMouseDragged (theEvent);
+    }
 
-		public override void KeyDown (NSEvent theEvent)
-		{
-			if (!this.HandleKeyDown (theEvent))
-				base.KeyDown (theEvent);
-		}
+    public override void KeyDown (NSEvent theEvent)
+    {
+      if (!this.HandleKeyDown (theEvent))
+        base.KeyDown (theEvent);
+    }
 
-		public override void KeyUp (NSEvent theEvent)
-		{
-			if (!this.HandleKeyUp (theEvent))
-				base.KeyUp (theEvent);
-		}
-	}
+    public override void KeyUp (NSEvent theEvent)
+    {
+      if (!this.HandleKeyUp (theEvent))
+        base.KeyUp (theEvent);
+    }
+  }
 }

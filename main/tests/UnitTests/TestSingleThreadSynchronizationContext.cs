@@ -28,49 +28,49 @@ using System.Collections.Concurrent;
 using System.Threading;
 namespace UnitTests
 {
-	/// <summary>
-	/// A <see cref="SynchronizationContext"/> that can be used to test whether actions happen on it.
-	/// </summary>
-	public class TestSingleThreadSynchronizationContext : SynchronizationContext, IDisposable
-	{
-		public int CallCount { get; private set; }
-		public Thread Thread { get; } = new Thread (ProcessQueue);
-		readonly BlockingCollection<Tuple<SendOrPostCallback, object, ManualResetEvent>> queue =
-			new BlockingCollection<Tuple<SendOrPostCallback, object, ManualResetEvent>> ();
+  /// <summary>
+  /// A <see cref="SynchronizationContext"/> that can be used to test whether actions happen on it.
+  /// </summary>
+  public class TestSingleThreadSynchronizationContext : SynchronizationContext, IDisposable
+  {
+    public int CallCount { get; private set; }
+    public Thread Thread { get; } = new Thread (ProcessQueue);
+    readonly BlockingCollection<Tuple<SendOrPostCallback, object, ManualResetEvent>> queue =
+      new BlockingCollection<Tuple<SendOrPostCallback, object, ManualResetEvent>> ();
 
-		public TestSingleThreadSynchronizationContext ()
-		{
-			Thread.Start (queue);
-		}
+    public TestSingleThreadSynchronizationContext ()
+    {
+      Thread.Start (queue);
+    }
 
-		public void Dispose ()
-		{
-			queue.CompleteAdding ();
-		}
+    public void Dispose ()
+    {
+      queue.CompleteAdding ();
+    }
 
-		static void ProcessQueue (object state)
-		{
-			var queue = (BlockingCollection<Tuple<SendOrPostCallback, object, ManualResetEvent>>)state;
-			Tuple<SendOrPostCallback, object, ManualResetEvent> tuple;
+    static void ProcessQueue (object state)
+    {
+      var queue = (BlockingCollection<Tuple<SendOrPostCallback, object, ManualResetEvent>>)state;
+      Tuple<SendOrPostCallback, object, ManualResetEvent> tuple;
 
-			while (queue.TryTake (out tuple, Timeout.Infinite)) {
-				tuple.Item1 (tuple.Item2);
-				tuple.Item3?.Set ();
-			}
-		}
+      while (queue.TryTake (out tuple, Timeout.Infinite)) {
+        tuple.Item1 (tuple.Item2);
+        tuple.Item3?.Set ();
+      }
+    }
 
-		public override void Send (SendOrPostCallback d, object state)
-		{
-			CallCount++;
-			var mre = new ManualResetEvent (false);
-			queue.Add (Tuple.Create (d, state, mre));
-			mre.WaitOne ();
-		}
+    public override void Send (SendOrPostCallback d, object state)
+    {
+      CallCount++;
+      var mre = new ManualResetEvent (false);
+      queue.Add (Tuple.Create (d, state, mre));
+      mre.WaitOne ();
+    }
 
-		public override void Post (SendOrPostCallback d, object state)
-		{
-			CallCount++;
-			queue.Add (Tuple.Create (d, state, default (ManualResetEvent)));
-		}
-	}
+    public override void Post (SendOrPostCallback d, object state)
+    {
+      CallCount++;
+      queue.Add (Tuple.Create (d, state, default (ManualResetEvent)));
+    }
+  }
 }

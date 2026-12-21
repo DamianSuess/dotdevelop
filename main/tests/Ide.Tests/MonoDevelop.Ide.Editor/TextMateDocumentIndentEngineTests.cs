@@ -31,104 +31,104 @@ using UnitTests;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	class TextMateDocumentIndentEngineTests : IdeTestBase
-	{
-		[Test]
-		public void TestIncreaseIndent ()
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
+  [TestFixture]
+  class TextMateDocumentIndentEngineTests : IdeTestBase
+  {
+    [Test]
+    public void TestIncreaseIndent ()
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
 
-			editor.Text = @"do
+      editor.Text = @"do
 ";
 
-			var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
-				editor,
-				new Regex ("^\\s*do\\s*$"),
-				null,
-				null,
-				null
-			));
+      var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
+        editor,
+        new Regex ("^\\s*do\\s*$"),
+        null,
+        null,
+        null
+      ));
 
-			engine.Update (editor, 2);
+      engine.Update (editor, 2);
 
-			Assert.AreEqual ("", engine.CurrentIndent);
-			Assert.AreEqual ("\t", engine.ThisLineIndent);
-			Assert.AreEqual ("\t", engine.NextLineIndent);
-		}
+      Assert.AreEqual ("", engine.CurrentIndent);
+      Assert.AreEqual ("\t", engine.ThisLineIndent);
+      Assert.AreEqual ("\t", engine.NextLineIndent);
+    }
 
 
-		[Test]
-		public void TestDecreaseIndent ()
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
+    [Test]
+    public void TestDecreaseIndent ()
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
 
-			editor.Text = @"do
+      editor.Text = @"do
 end
 ";
 
-			var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
-				editor,
-				new Regex ("^\\s*do\\s*$"),
-				new Regex ("^\\s*end\\s*$"),
-				null,
-				null
-			));
+      var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
+        editor,
+        new Regex ("^\\s*do\\s*$"),
+        new Regex ("^\\s*end\\s*$"),
+        null,
+        null
+      ));
 
-			engine.Update (editor, 3);
+      engine.Update (editor, 3);
 
-			Assert.AreEqual ("", engine.CurrentIndent);
-			Assert.AreEqual ("", engine.ThisLineIndent);
-			Assert.AreEqual ("", engine.NextLineIndent);
-		}
+      Assert.AreEqual ("", engine.CurrentIndent);
+      Assert.AreEqual ("", engine.ThisLineIndent);
+      Assert.AreEqual ("", engine.NextLineIndent);
+    }
 
-		[Test]
-		public void TestIndentNextLine ()
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
+    [Test]
+    public void TestIndentNextLine ()
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
 
-			editor.Text = @"do
+      editor.Text = @"do
 bar
 baz";
 
-			var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
-				editor,
-				null,
-				null,
-				new Regex ("^\\s*do\\s*$"),
-				null
-			));
+      var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
+        editor,
+        null,
+        null,
+        new Regex ("^\\s*do\\s*$"),
+        null
+      ));
 
-			engine.Update (editor, 2);
+      engine.Update (editor, 2);
 
-			Assert.AreEqual ("", engine.CurrentIndent);
-			Assert.AreEqual ("\t", engine.ThisLineIndent);
-			Assert.AreEqual ("", engine.NextLineIndent);
-		}
+      Assert.AreEqual ("", engine.CurrentIndent);
+      Assert.AreEqual ("\t", engine.ThisLineIndent);
+      Assert.AreEqual ("", engine.NextLineIndent);
+    }
 
 
-		[Test]
-		public void TestUnindentedLinePattern ()
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
+    [Test]
+    public void TestUnindentedLinePattern ()
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
 
-			editor.Text = @"do
+      editor.Text = @"do
 foo
 ";
 
-			var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
-				editor,
-				new Regex ("^\\s*do\\s*$"),
-				null,
-				null,
-				new Regex ("^\\s*foo\\s*$")
-			));
+      var engine = new CacheIndentEngine (new TextMateDocumentIndentEngine (
+        editor,
+        new Regex ("^\\s*do\\s*$"),
+        null,
+        null,
+        new Regex ("^\\s*foo\\s*$")
+      ));
 
-			engine.Update (editor, 2);
+      engine.Update (editor, 2);
 
-			Assert.AreEqual ("", engine.CurrentIndent);
-			Assert.AreEqual ("", engine.ThisLineIndent);
-			Assert.AreEqual ("", engine.NextLineIndent);
-		}
-	}
+      Assert.AreEqual ("", engine.CurrentIndent);
+      Assert.AreEqual ("", engine.ThisLineIndent);
+      Assert.AreEqual ("", engine.NextLineIndent);
+    }
+  }
 }

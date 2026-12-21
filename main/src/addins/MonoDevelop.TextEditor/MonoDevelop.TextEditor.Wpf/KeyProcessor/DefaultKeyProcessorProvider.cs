@@ -37,11 +37,11 @@ namespace MonoDevelop.Ide.Text
         [Import]
         private IEditorOperationsFactoryService editorOperationsProvider = null;
 
-		[Import]
-		private IEditorCommandHandlerServiceFactory editorCommandHandlerServiceFactory = null;
+    [Import]
+    private IEditorCommandHandlerServiceFactory editorCommandHandlerServiceFactory = null;
 
-		[Import]
-		private ITextUndoHistoryRegistry textUndoHistoryRegistry = null;
+    [Import]
+    private ITextUndoHistoryRegistry textUndoHistoryRegistry = null;
 
         /// <summary>
         /// Creates a new key processor provider for the given WPF text view host

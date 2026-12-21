@@ -36,139 +36,139 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeSolutionManager : IMonoDevelopSolutionManager
-	{
-		public FakeSolutionManager ()
-		{
-			SolutionDirectory = @"d:\projects\MyProject".ToNativePath ();
-		}
+  class FakeSolutionManager : IMonoDevelopSolutionManager
+  {
+    public FakeSolutionManager ()
+    {
+      SolutionDirectory = @"d:\projects\MyProject".ToNativePath ();
+    }
 
-		public NuGetProject DefaultNuGetProject {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+    public NuGetProject DefaultNuGetProject {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public string DefaultNuGetProjectName {
-			get {
-				throw new NotImplementedException ();
-			}
+    public string DefaultNuGetProjectName {
+      get {
+        throw new NotImplementedException ();
+      }
 
-			set {
-				throw new NotImplementedException ();
-			}
-		}
+      set {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public Task<bool> IsSolutionAvailableAsync ()
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<bool> IsSolutionAvailableAsync ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool IsSolutionOpen {
-			get {
-				throw new NotImplementedException ();
-			}
-		}
+    public bool IsSolutionOpen {
+      get {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public INuGetProjectContext NuGetProjectContext {
-			get {
-				throw new NotImplementedException ();
-			}
+    public INuGetProjectContext NuGetProjectContext {
+      get {
+        throw new NotImplementedException ();
+      }
 
-			set {
-				throw new NotImplementedException ();
-			}
-		}
+      set {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public FakeNuGetSettings FakeSettings = new FakeNuGetSettings ();
+    public FakeNuGetSettings FakeSettings = new FakeNuGetSettings ();
 
-		public ISettings Settings {
-			get { return FakeSettings; }
-		}
+    public ISettings Settings {
+      get { return FakeSettings; }
+    }
 
-		public Solution Solution { get; set; }
-		public ConfigurationSelector Configuration { get; set; } = ConfigurationSelector.Default;
-		public string SolutionDirectory { get; set; }
+    public Solution Solution { get; set; }
+    public ConfigurationSelector Configuration { get; set; } = ConfigurationSelector.Default;
+    public string SolutionDirectory { get; set; }
 
-		#pragma warning disable 67
-		public event EventHandler<ActionsExecutedEventArgs> ActionsExecuted;
-		public event EventHandler<NuGetProjectEventArgs> NuGetProjectAdded;
-		public event EventHandler<NuGetProjectEventArgs> NuGetProjectRemoved;
-		public event EventHandler<NuGetProjectEventArgs> NuGetProjectRenamed;
-		public event EventHandler<NuGetProjectEventArgs> AfterNuGetProjectRenamed;
-		public event EventHandler<NuGetProjectEventArgs> NuGetProjectUpdated;
-		public event EventHandler<NuGetEventArgs<string>> AfterNuGetCacheUpdated;
-		public event EventHandler SolutionClosed;
-		public event EventHandler SolutionClosing;
-		public event EventHandler SolutionOpened;
-		public event EventHandler SolutionOpening;
-		#pragma warning restore 67
+    #pragma warning disable 67
+    public event EventHandler<ActionsExecutedEventArgs> ActionsExecuted;
+    public event EventHandler<NuGetProjectEventArgs> NuGetProjectAdded;
+    public event EventHandler<NuGetProjectEventArgs> NuGetProjectRemoved;
+    public event EventHandler<NuGetProjectEventArgs> NuGetProjectRenamed;
+    public event EventHandler<NuGetProjectEventArgs> AfterNuGetProjectRenamed;
+    public event EventHandler<NuGetProjectEventArgs> NuGetProjectUpdated;
+    public event EventHandler<NuGetEventArgs<string>> AfterNuGetCacheUpdated;
+    public event EventHandler SolutionClosed;
+    public event EventHandler SolutionClosing;
+    public event EventHandler SolutionOpened;
+    public event EventHandler SolutionOpening;
+    #pragma warning restore 67
 
-		public FakeSourceRepositoryProvider SourceRepositoryProvider = new FakeSourceRepositoryProvider ();
+    public FakeSourceRepositoryProvider SourceRepositoryProvider = new FakeSourceRepositoryProvider ();
 
-		public ISourceRepositoryProvider CreateSourceRepositoryProvider ()
-		{
-			return SourceRepositoryProvider;
-		}
+    public ISourceRepositoryProvider CreateSourceRepositoryProvider ()
+    {
+      return SourceRepositoryProvider;
+    }
 
-		public Task<NuGetProject> GetNuGetProjectAsync (string nuGetProjectSafeName)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<NuGetProject> GetNuGetProjectAsync (string nuGetProjectSafeName)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public Dictionary<IDotNetProject, NuGetProject> NuGetProjects = new Dictionary<IDotNetProject, NuGetProject> ();
-		public Dictionary<DotNetProject, NuGetProject> NuGetProjectsUsingDotNetProjects = new Dictionary<DotNetProject, NuGetProject> ();
+    public Dictionary<IDotNetProject, NuGetProject> NuGetProjects = new Dictionary<IDotNetProject, NuGetProject> ();
+    public Dictionary<DotNetProject, NuGetProject> NuGetProjectsUsingDotNetProjects = new Dictionary<DotNetProject, NuGetProject> ();
 
-		public NuGetProject GetNuGetProject (IDotNetProject project)
-		{
-			NuGetProject nugetProject = null;
-			if (NuGetProjects.TryGetValue (project, out nugetProject))
-				return nugetProject;
+    public NuGetProject GetNuGetProject (IDotNetProject project)
+    {
+      NuGetProject nugetProject = null;
+      if (NuGetProjects.TryGetValue (project, out nugetProject))
+        return nugetProject;
 
-			if (project.DotNetProject != null) {
-				if (NuGetProjectsUsingDotNetProjects.TryGetValue (project.DotNetProject, out nugetProject))
-					return nugetProject;
-			}
+      if (project.DotNetProject != null) {
+        if (NuGetProjectsUsingDotNetProjects.TryGetValue (project.DotNetProject, out nugetProject))
+          return nugetProject;
+      }
 
-			return new FakeNuGetProject (project);
-		}
+      return new FakeNuGetProject (project);
+    }
 
-		public Task<IEnumerable<NuGetProject>> GetNuGetProjectsAsync ()
-		{
-			return Task.FromResult (NuGetProjects.Values.AsEnumerable ());
-		}
+    public Task<IEnumerable<NuGetProject>> GetNuGetProjectsAsync ()
+    {
+      return Task.FromResult (NuGetProjects.Values.AsEnumerable ());
+    }
 
-		public Task<string> GetNuGetProjectSafeNameAsync (NuGetProject nuGetProject)
-		{
-			throw new NotImplementedException ();
-		}
+    public Task<string> GetNuGetProjectSafeNameAsync (NuGetProject nuGetProject)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void OnActionsExecuted (IEnumerable<ResolvedAction> actions)
-		{
-			throw new NotImplementedException ();
-		}
+    public void OnActionsExecuted (IEnumerable<ResolvedAction> actions)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void ReloadSettings ()
-		{
-			throw new NotImplementedException ();
-		}
+    public void ReloadSettings ()
+    {
+      throw new NotImplementedException ();
+    }
 
-		public void SaveProject (NuGetProject nugetProject)
-		{
-		}
+    public void SaveProject (NuGetProject nugetProject)
+    {
+    }
 
-		public void EnsureSolutionIsLoaded ()
-		{
-		}
+    public void EnsureSolutionIsLoaded ()
+    {
+    }
 
-		public void ClearProjectCache ()
-		{
-		}
+    public void ClearProjectCache ()
+    {
+    }
 
-		public Task<bool> DoesNuGetSupportsAnyProjectAsync ()
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public Task<bool> DoesNuGetSupportsAnyProjectAsync ()
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }
 

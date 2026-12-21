@@ -28,25 +28,25 @@ using System.Collections.Generic;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Convert a dec numer to hex. For example: 16 -> 0x10
-	/// </summary>
-	[ContextAction("Convert dec to hex.", Description = "Convert dec to hex.")]
-	public class ConvertDecToHexAction : CodeActionProvider
-	{
-		public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
-		{
-			var pexpr = context.GetNode<PrimitiveExpression>();
-			if (pexpr == null || pexpr.LiteralValue.StartsWith("0X", System.StringComparison.OrdinalIgnoreCase))
-				yield break;
+  /// <summary>
+  /// Convert a dec numer to hex. For example: 16 -> 0x10
+  /// </summary>
+  [ContextAction("Convert dec to hex.", Description = "Convert dec to hex.")]
+  public class ConvertDecToHexAction : CodeActionProvider
+  {
+    public override IEnumerable<CodeAction> GetActions(RefactoringContext context)
+    {
+      var pexpr = context.GetNode<PrimitiveExpression>();
+      if (pexpr == null || pexpr.LiteralValue.StartsWith("0X", System.StringComparison.OrdinalIgnoreCase))
+        yield break;
 
-			var value = pexpr.Value;
-			if (value is string || value is bool || value is float || value is double || value is char)
-				yield break;
+      var value = pexpr.Value;
+      if (value is string || value is bool || value is float || value is double || value is char)
+        yield break;
 
-			yield return new CodeAction(context.TranslateString("Convert to hex"), script => {
-				script.Replace(pexpr, new PrimitiveExpression (value, string.Format("0x{0:x}", value)));
-			}, pexpr);
-		}
-	}
+      yield return new CodeAction(context.TranslateString("Convert to hex"), script => {
+        script.Replace(pexpr, new PrimitiveExpression (value, string.Format("0x{0:x}", value)));
+      }, pexpr);
+    }
+  }
 }

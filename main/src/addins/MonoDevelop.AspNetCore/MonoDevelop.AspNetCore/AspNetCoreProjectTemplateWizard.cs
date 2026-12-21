@@ -31,28 +31,28 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.AspNetCore
 {
-	class ProjectTemplateWizard : DotNetCoreProjectTemplateWizard
-	{
-		public override string Id => "MonoDevelop.AspNetCore.ProjectTemplateWizard";
+  class ProjectTemplateWizard : DotNetCoreProjectTemplateWizard
+  {
+    public override string Id => "MonoDevelop.AspNetCore.ProjectTemplateWizard";
 
-		public override void ItemsCreated (IEnumerable<IWorkspaceFileObject> items)
-		{
-			base.ItemsCreated (items);
-			foreach(DotNetProject project in GetProjects(items)) {
-				var configs = project.RunConfigurations.OfType<AspNetCoreRunConfiguration> ();
-				foreach (var config in configs)
-					config.LaunchProfileProvider?.FixPortNumbers ();
-			}
-		}
+    public override void ItemsCreated (IEnumerable<IWorkspaceFileObject> items)
+    {
+      base.ItemsCreated (items);
+      foreach(DotNetProject project in GetProjects(items)) {
+        var configs = project.RunConfigurations.OfType<AspNetCoreRunConfiguration> ();
+        foreach (var config in configs)
+          config.LaunchProfileProvider?.FixPortNumbers ();
+      }
+    }
 
-		IEnumerable<DotNetProject> GetProjects (IEnumerable<IWorkspaceFileObject> items)
-		{
-			Solution solution = items.OfType<Solution> ().FirstOrDefault ();
-			if (solution != null) {
-				return GetProjects (solution.GetAllProjects ());
-			}
+    IEnumerable<DotNetProject> GetProjects (IEnumerable<IWorkspaceFileObject> items)
+    {
+      Solution solution = items.OfType<Solution> ().FirstOrDefault ();
+      if (solution != null) {
+        return GetProjects (solution.GetAllProjects ());
+      }
 
-			return items.OfType<DotNetProject> ();
-		}
-	}
+      return items.OfType<DotNetProject> ();
+    }
+  }
 }

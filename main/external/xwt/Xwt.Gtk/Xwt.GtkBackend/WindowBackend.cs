@@ -32,130 +32,130 @@ using Xwt.Drawing;
 
 namespace Xwt.GtkBackend
 {
-	public class WindowBackend: WindowFrameBackend, IWindowBackend, IConstraintProvider
-	{
-		Gtk.Alignment alignment;
-		Gtk.MenuBar mainMenu;
-		Gtk.VBox mainBox;
-		
-		public override void Initialize ()
-		{
-			Window = new Gtk.Window ("");
-			Window.Add (CreateMainLayout ());
-		}
-		
-		protected virtual Gtk.Widget CreateMainLayout ()
-		{
-			mainBox = new Gtk.VBox ();
-			mainBox.Show ();
-			alignment = new RootWindowAlignment (this);
-			mainBox.PackStart (alignment, true, true, 0);
-			alignment.Show ();
-			return mainBox;
-		}
-		
-		public Gtk.VBox MainBox {
-			get { return mainBox; }
-		}
+  public class WindowBackend: WindowFrameBackend, IWindowBackend, IConstraintProvider
+  {
+    Gtk.Alignment alignment;
+    Gtk.MenuBar mainMenu;
+    Gtk.VBox mainBox;
+    
+    public override void Initialize ()
+    {
+      Window = new Gtk.Window ("");
+      Window.Add (CreateMainLayout ());
+    }
+    
+    protected virtual Gtk.Widget CreateMainLayout ()
+    {
+      mainBox = new Gtk.VBox ();
+      mainBox.Show ();
+      alignment = new RootWindowAlignment (this);
+      mainBox.PackStart (alignment, true, true, 0);
+      alignment.Show ();
+      return mainBox;
+    }
+    
+    public Gtk.VBox MainBox {
+      get { return mainBox; }
+    }
 
-		public override void GetMetrics (out Size minSize, out Size decorationSize)
-		{
-			if (mainMenu != null) {
-				var ms = mainMenu.SizeRequest ();
-				minSize = new Size (ms.Width, 0);
-				decorationSize = new Size (0, ms.Height);
-			}
-			else {
-				minSize = decorationSize = Size.Zero;
-			}
-		}
+    public override void GetMetrics (out Size minSize, out Size decorationSize)
+    {
+      if (mainMenu != null) {
+        var ms = mainMenu.SizeRequest ();
+        minSize = new Size (ms.Width, 0);
+        decorationSize = new Size (0, ms.Height);
+      }
+      else {
+        minSize = decorationSize = Size.Zero;
+      }
+    }
 
-		public void SetChild (IWidgetBackend child)
-		{
-			if (alignment.Child != null) {
-				WidgetBackend.RemoveChildPlacement (alignment.Child);
-				alignment.Remove (alignment.Child);
-			}
-			alignment.Child = WidgetBackend.GetWidgetWithPlacement (child);
-		}
-		
-		public virtual void UpdateChildPlacement (IWidgetBackend childBackend)
-		{
-			WidgetBackend.SetChildPlacement (childBackend);
-		}
+    public void SetChild (IWidgetBackend child)
+    {
+      if (alignment.Child != null) {
+        WidgetBackend.RemoveChildPlacement (alignment.Child);
+        alignment.Remove (alignment.Child);
+      }
+      alignment.Child = WidgetBackend.GetWidgetWithPlacement (child);
+    }
+    
+    public virtual void UpdateChildPlacement (IWidgetBackend childBackend)
+    {
+      WidgetBackend.SetChildPlacement (childBackend);
+    }
 
-		public void SetMainMenu (IMenuBackend menu)
-		{
-			if (mainMenu != null)
-				mainBox.Remove (mainMenu);
-			
-			if (menu != null) {
-				MenuBackend m = (MenuBackend) menu;
-				mainMenu = m.MenuBar;
-				mainBox.PackStart (mainMenu, false, false, 0);
+    public void SetMainMenu (IMenuBackend menu)
+    {
+      if (mainMenu != null)
+        mainBox.Remove (mainMenu);
+      
+      if (menu != null) {
+        MenuBackend m = (MenuBackend) menu;
+        mainMenu = m.MenuBar;
+        mainBox.PackStart (mainMenu, false, false, 0);
 #if XWT_GTKSHARP3
-				mainBox.ReorderChild(mainMenu,0);
-#else						
-				((Gtk.Box.BoxChild)mainBox[mainMenu]).Position = 0;
+        mainBox.ReorderChild(mainMenu,0);
+#else            
+        ((Gtk.Box.BoxChild)mainBox[mainMenu]).Position = 0;
 #endif
-			} else
-				mainMenu = null;
-		}
+      } else
+        mainMenu = null;
+    }
 
-		public void SetPadding (double left, double top, double right, double bottom)
-		{
-			alignment.LeftPadding = (uint) left;
-			alignment.RightPadding = (uint) right;
-			alignment.TopPadding = (uint) top;
-			alignment.BottomPadding = (uint) bottom;
-		}
+    public void SetPadding (double left, double top, double right, double bottom)
+    {
+      alignment.LeftPadding = (uint) left;
+      alignment.RightPadding = (uint) right;
+      alignment.TopPadding = (uint) top;
+      alignment.BottomPadding = (uint) bottom;
+    }
 
-		public void SetMinSize (Size s)
-		{
-			// Not required
-		}
+    public void SetMinSize (Size s)
+    {
+      // Not required
+    }
 
-		public override void SetSize (double width, double height)
-		{
-			base.SetSize (width, height);
-			if (alignment.Child != null)
-				alignment.Child.QueueResize ();
-		}
-		
-		public void GetConstraints (Gtk.Widget target, out SizeConstraint width, out SizeConstraint height)
-		{
-			width = RequestedSize.Width;
-			height = RequestedSize.Height;
-		}
+    public override void SetSize (double width, double height)
+    {
+      base.SetSize (width, height);
+      if (alignment.Child != null)
+        alignment.Child.QueueResize ();
+    }
+    
+    public void GetConstraints (Gtk.Widget target, out SizeConstraint width, out SizeConstraint height)
+    {
+      width = RequestedSize.Width;
+      height = RequestedSize.Height;
+    }
 
-		Color? backgroundColor;
+    Color? backgroundColor;
 
-		Color IWindowBackend.BackgroundColor {
-			get {
-				return backgroundColor ?? Window.GetBackgroundColor ();
-			}
-			set {
-				backgroundColor = value;
-				if (Window is GtkPopoverWindow)
-					((GtkPopoverWindow)Window).BackgroundColor = value.ToCairoColor ();
-				Window.SetBackgroundColor (value);
-			}
-		}
-	}
+    Color IWindowBackend.BackgroundColor {
+      get {
+        return backgroundColor ?? Window.GetBackgroundColor ();
+      }
+      set {
+        backgroundColor = value;
+        if (Window is GtkPopoverWindow)
+          ((GtkPopoverWindow)Window).BackgroundColor = value.ToCairoColor ();
+        Window.SetBackgroundColor (value);
+      }
+    }
+  }
 
-	class RootWindowAlignment: Gtk.Alignment, IConstraintProvider
-	{
-		WindowBackend backend;
+  class RootWindowAlignment: Gtk.Alignment, IConstraintProvider
+  {
+    WindowBackend backend;
 
-		public RootWindowAlignment (WindowBackend backend): base (0, 0, 1, 1)
-		{
-			this.backend = backend;
-		}
+    public RootWindowAlignment (WindowBackend backend): base (0, 0, 1, 1)
+    {
+      this.backend = backend;
+    }
 
-		public void GetConstraints (Gtk.Widget target, out SizeConstraint width, out SizeConstraint height)
-		{
-			backend.GetConstraints (this, out width, out height);
-		}
-	}
+    public void GetConstraints (Gtk.Widget target, out SizeConstraint width, out SizeConstraint height)
+    {
+      backend.GetConstraints (this, out width, out height);
+    }
+  }
 }
 

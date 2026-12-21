@@ -6,13 +6,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 {
-	[TestFixture]
-	public class AddUsingActionInsideNamespaceTests : ContextActionTestBase
-	{
-		[Test]
-		public void ShouldInsertUsingStatement()
-		{
-			string testCode =
+  [TestFixture]
+  public class AddUsingActionInsideNamespaceTests : ContextActionTestBase
+  {
+    [Test]
+    public void ShouldInsertUsingStatement()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	class TestClass
@@ -21,7 +21,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace TestNamespace
 {
 	using System.Collections.Generic;
@@ -31,16 +31,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
-			formattingOptions.MinimumBlankLinesAfterUsings = 0;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
+      formattingOptions.MinimumBlankLinesAfterUsings = 0;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddBlankLinesBeforeUsingStatement()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddBlankLinesBeforeUsingStatement()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	class TestClass
@@ -49,7 +49,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace TestNamespace
 {
 
@@ -61,17 +61,17 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
-			formattingOptions.MinimumBlankLinesBeforeUsings = 2;
-			formattingOptions.MinimumBlankLinesAfterUsings = 0;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
+      formattingOptions.MinimumBlankLinesBeforeUsings = 2;
+      formattingOptions.MinimumBlankLinesAfterUsings = 0;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddBlankLinesAfterUsingStatements()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddBlankLinesAfterUsingStatements()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	class TestClass
@@ -80,7 +80,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace TestNamespace
 {
 	using System.Collections.Generic;
@@ -92,15 +92,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
-			formattingOptions.MinimumBlankLinesAfterUsings = 2;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
+      formattingOptions.MinimumBlankLinesAfterUsings = 2;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		public void ShouldAddUsingAfterExistingUsings()
-		{
-			string testCode =
+    [Test]
+    public void ShouldAddUsingAfterExistingUsings()
+    {
+      string testCode =
 @"namespace TestNamespace
 {
 	using System;
@@ -111,7 +111,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace TestNamespace
 {
 	using System;
@@ -123,15 +123,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		[Ignore("Add using does not honor the blank line setting yet")]
-		public void ShouldAddUsingInMostNestedNamespace()
-		{
-			string testCode =
+    [Test]
+    [Ignore("Add using does not honor the blank line setting yet")]
+    public void ShouldAddUsingInMostNestedNamespace()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	namespace InnerNamespace
@@ -143,7 +143,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	namespace InnerNamespace
@@ -157,14 +157,14 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
+      formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
 
-		[Test]
-		public void ShouldAddUsingAfterExistingUsingsInMostNestedNamespace()
-		{
-			string testCode =
+    [Test]
+    public void ShouldAddUsingAfterExistingUsingsInMostNestedNamespace()
+    {
+      string testCode =
 @"namespace OuterNamespace
 {
 	namespace InnerNamespace
@@ -178,7 +178,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			string expectedOutput = 
+      string expectedOutput = 
 @"namespace OuterNamespace
 {
 	namespace InnerNamespace
@@ -193,9 +193,9 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions.AddUsing
 	}
 }";
 
-			formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
-			Test(new AddUsingAction(), testCode, expectedOutput);
-		}
-	}
+      formattingOptions.UsingPlacement = UsingPlacement.InsideNamespace;
+      Test(new AddUsingAction(), testCode, expectedOutput);
+    }
+  }
 }
 

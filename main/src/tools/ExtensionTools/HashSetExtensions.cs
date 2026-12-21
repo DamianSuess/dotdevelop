@@ -29,13 +29,13 @@ using System.Linq;
 
 namespace MonoDevelop.ExtensionTools
 {
-	static class HashSetExtensions
-	{
-		public static T[] ToSortedArray<T> (this HashSet<T> set)
-		{
-			var arr = set.ToArray ();
-			Array.Sort (arr);
-			return arr;
-		}
-	}
+  static class HashSetExtensions
+  {
+    public static T[] ToSortedArray<T> (this HashSet<T> set)
+    {
+      var arr = set.ToArray ();
+      Array.Sort (arr);
+      return arr;
+    }
+  }
 }

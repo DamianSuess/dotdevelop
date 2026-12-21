@@ -31,7 +31,7 @@ using MonoDevelop.Xml.Editor;
 
 namespace MonoDevelop.Xml.MSBuild
 {
-	class MSBuildDocumentParser : XmlDocumentParser
-	{
-	}
+  class MSBuildDocumentParser : XmlDocumentParser
+  {
+  }
 }

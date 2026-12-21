@@ -34,39 +34,39 @@ using System.Text.RegularExpressions;
 
 namespace MonoDevelop.MacIntegration
 {
-	class MimeMapLoader
-	{
-		static char [] splitChars = new char [] { ' ' };
-		Dictionary<string, string> map;
+  class MimeMapLoader
+  {
+    static char [] splitChars = new char [] { ' ' };
+    Dictionary<string, string> map;
 
-		public MimeMapLoader (Dictionary<string, string> map)
-		{
-			this.map = map;
-		}
+    public MimeMapLoader (Dictionary<string, string> map)
+    {
+      this.map = map;
+    }
 
-		public void LoadMimeMap (string fileName)
-		{
-			using (var file = File.OpenRead (fileName)) {
-				using (var reader = new StreamReader (file)) {
-					LoadMimeMap (reader);
-				}
-			}
-		}
+    public void LoadMimeMap (string fileName)
+    {
+      using (var file = File.OpenRead (fileName)) {
+        using (var reader = new StreamReader (file)) {
+          LoadMimeMap (reader);
+        }
+      }
+    }
 
-		public void LoadMimeMap (TextReader reader)
-		{
-			var mime = new Regex ("([a-zA-Z]+/[a-zA-z0-9+-_.]+)\t+([a-zA-Z0-9 ]+)", RegexOptions.Compiled);
-			string line;
-			while ((line = reader.ReadLine ()) != null) {
-				Match m = mime.Match (line);
-				if (m.Success) {
-					string extensions = m.Groups [2].Captures [0].Value;
-					foreach (string extension in extensions.Split (splitChars, StringSplitOptions.RemoveEmptyEntries)) {
-						map ["." + extension] = m.Groups [1].Captures [0].Value;
-					}
-				}
-			}
-		}
-	}
+    public void LoadMimeMap (TextReader reader)
+    {
+      var mime = new Regex ("([a-zA-Z]+/[a-zA-z0-9+-_.]+)\t+([a-zA-Z0-9 ]+)", RegexOptions.Compiled);
+      string line;
+      while ((line = reader.ReadLine ()) != null) {
+        Match m = mime.Match (line);
+        if (m.Success) {
+          string extensions = m.Groups [2].Captures [0].Value;
+          foreach (string extension in extensions.Split (splitChars, StringSplitOptions.RemoveEmptyEntries)) {
+            map ["." + extension] = m.Groups [1].Captures [0].Value;
+          }
+        }
+      }
+    }
+  }
 }
 

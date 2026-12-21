@@ -31,9 +31,9 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Deployment.Gui
 {
-	public interface IPackageBuilderEditor
-	{
-		bool CanEdit (PackageBuilder target);
-		Gtk.Widget CreateEditor (PackageBuilder builder);
-	}
+  public interface IPackageBuilderEditor
+  {
+    bool CanEdit (PackageBuilder target);
+    Gtk.Widget CreateEditor (PackageBuilder builder);
+  }
 }

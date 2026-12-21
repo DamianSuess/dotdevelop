@@ -31,31 +31,31 @@ using MonoDevelop.UnitTesting;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class DiscoveredTests
-	{
-		readonly List<TestCase> tests = new List<TestCase> ();
+  class DiscoveredTests
+  {
+    readonly List<TestCase> tests = new List<TestCase> ();
 
-		public IEnumerable<TestCase> Tests {
-			get { return tests; }
-		}
+    public IEnumerable<TestCase> Tests {
+      get { return tests; }
+    }
 
-		public void Add (IEnumerable<TestCase> newTests)
-		{
-			tests.AddRange (newTests);
-		}
+    public void Add (IEnumerable<TestCase> newTests)
+    {
+      tests.AddRange (newTests);
+    }
 
-		public IEnumerable<UnitTest> BuildTestInfo (VsTestProjectTestSuite projectTestSuite)
-		{
-			tests.Sort (OrderByName);
+    public IEnumerable<UnitTest> BuildTestInfo (VsTestProjectTestSuite projectTestSuite)
+    {
+      tests.Sort (OrderByName);
 
-			var parentNamespace = new VsTestNamespaceTestGroup (projectTestSuite, null, projectTestSuite.Project, string.Empty);
-			parentNamespace.AddTests (tests);
-			return parentNamespace.Tests;
-		}
+      var parentNamespace = new VsTestNamespaceTestGroup (projectTestSuite, null, projectTestSuite.Project, string.Empty);
+      parentNamespace.AddTests (tests);
+      return parentNamespace.Tests;
+    }
 
-		static int OrderByName (TestCase x, TestCase y)
-		{
-			return StringComparer.Ordinal.Compare (x.FullyQualifiedName, y.FullyQualifiedName);
-		}
-	}
+    static int OrderByName (TestCase x, TestCase y)
+    {
+      return StringComparer.Ordinal.Compare (x.FullyQualifiedName, y.FullyQualifiedName);
+    }
+  }
 }

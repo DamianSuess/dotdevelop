@@ -64,31 +64,31 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                                          out pdwTypeDefFlags,
                                          out ptkExtends
                                          );
-				if (size == 0) {
-					int ptkResScope = 0;
-					importer.GetTypeRefProps (classToken,
-						out ptkResScope,
-						null,
-						0,
-						out size
-					);
-					szTypedef = new StringBuilder (size);
-					importer.GetTypeRefProps (classToken,
-						out ptkResScope,
-						szTypedef,
-						size,
-						out size
-					);
-				} else {
-					szTypedef = new StringBuilder (size);
-					importer.GetTypeDefProps (classToken,
-						szTypedef,
-						szTypedef.Capacity,
-						out size,
-						out pdwTypeDefFlags,
-						out ptkExtends
-					);
-				}
+        if (size == 0) {
+          int ptkResScope = 0;
+          importer.GetTypeRefProps (classToken,
+            out ptkResScope,
+            null,
+            0,
+            out size
+          );
+          szTypedef = new StringBuilder (size);
+          importer.GetTypeRefProps (classToken,
+            out ptkResScope,
+            szTypedef,
+            size,
+            out size
+          );
+        } else {
+          szTypedef = new StringBuilder (size);
+          importer.GetTypeDefProps (classToken,
+            szTypedef,
+            szTypedef.Capacity,
+            out size,
+            out pdwTypeDefFlags,
+            out ptkExtends
+          );
+        }
                 m_name = GetNestedClassPrefix(importer,classToken,pdwTypeDefFlags) + szTypedef.ToString();
 
                 // Check whether the type is an enum
@@ -122,13 +122,13 @@ namespace Microsoft.Samples.Debugging.CorMetadata
         }
 
         // [Xamarin] Expression evaluator.
-		public override Type DeclaringType
-		{
-			get
-			{
-				return m_declaringType;
-			}
-		}
+    public override Type DeclaringType
+    {
+      get
+      {
+        return m_declaringType;
+      }
+    }
 
         private static string GetTypeName(IMetadataImport importer, int tk)
         {
@@ -235,18 +235,18 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             }
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override string Name 
         {
             get 
             {
-				int i = m_name.LastIndexOf ('+');
-				if (i == -1)
-					i = m_name.LastIndexOf ('.');
-				if (i != -1)
-					return m_name.Substring (i + 1);
-				else
-					return m_name;
+        int i = m_name.LastIndexOf ('+');
+        if (i == -1)
+          i = m_name.LastIndexOf ('.');
+        if (i != -1)
+          return m_name.Substring (i + 1);
+        else
+          return m_name;
             }
         }
 
@@ -267,26 +267,26 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                 // token, depending on the nature and location of the base type.
                 //
                 // See ECMA Partition II for more details.
-				if (m_typeToken == 0)
-					throw new NotImplementedException ();
+        if (m_typeToken == 0)
+          throw new NotImplementedException ();
 
-				var token = new MetadataToken(m_typeToken);
-				int size;
-				TypeAttributes pdwTypeDefFlags;
-				int ptkExtends;
+        var token = new MetadataToken(m_typeToken);
+        int size;
+        TypeAttributes pdwTypeDefFlags;
+        int ptkExtends;
 
-				m_importer.GetTypeDefProps (token,
-				                            null,
-				                            0,
-				                            out size,
-				                            out pdwTypeDefFlags,
-				                            out ptkExtends
-				                            );
+        m_importer.GetTypeDefProps (token,
+                                    null,
+                                    0,
+                                    out size,
+                                    out pdwTypeDefFlags,
+                                    out ptkExtends
+                                    );
 
-				if (ptkExtends == 0)
-					return null;
+        if (ptkExtends == 0)
+          return null;
 
-				return new MetadataType (m_importer, ptkExtends);
+        return new MetadataType (m_importer, ptkExtends);
             }
         }
 
@@ -298,43 +298,43 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             }
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override String Namespace 
         {
             get 
             {
-				int i = m_name.LastIndexOf ('.');
-				if (i != -1)
-					return m_name.Substring (0, i);
-				else
-					return "";
-			}
+        int i = m_name.LastIndexOf ('.');
+        if (i != -1)
+          return m_name.Substring (0, i);
+        else
+          return "";
+      }
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override String FullName 
         {
             get 
             {
-				StringBuilder sb = new StringBuilder (m_name);
-				if (m_typeArgs != null) {
-					sb.Append ("[");
-					for (int n = 0; n < m_typeArgs.Count; n++) {
-						if (n > 0)
-							sb.Append (",");
-						sb.Append (m_typeArgs[n].FullName);
-					}
-					sb.Append ("]");
-				}
-				if (IsPointer)
-					sb.Append ("*");
-				if (IsArray) {
-					sb.Append ("[");
-					for (int n = 1; n < m_arraySizes.Count; n++)
-						sb.Append (",");
-					sb.Append ("]");
-				}
-				return sb.ToString ();
+        StringBuilder sb = new StringBuilder (m_name);
+        if (m_typeArgs != null) {
+          sb.Append ("[");
+          for (int n = 0; n < m_typeArgs.Count; n++) {
+            if (n > 0)
+              sb.Append (",");
+            sb.Append (m_typeArgs[n].FullName);
+          }
+          sb.Append ("]");
+        }
+        if (IsPointer)
+          sb.Append ("*");
+        if (IsArray) {
+          sb.Append ("[");
+          for (int n = 1; n < m_arraySizes.Count; n++)
+            sb.Append (",");
+          sb.Append ("]");
+        }
+        return sb.ToString ();
             }
         }
 
@@ -371,37 +371,37 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             }
         }
 
-		// [Xamarin] Expression evaluator.
-		public override Type[] GetGenericArguments ()
-		{
-			return m_typeArgs.ToArray ();
-		}
+    // [Xamarin] Expression evaluator.
+    public override Type[] GetGenericArguments ()
+    {
+      return m_typeArgs.ToArray ();
+    }
 
         // methods
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override bool IsDefined (Type attributeType, bool inherit)
         {
-			return GetCustomAttributes (attributeType, inherit).Length > 0;
+      return GetCustomAttributes (attributeType, inherit).Length > 0;
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override object[] GetCustomAttributes(Type attributeType, bool inherit)
         {
-			ArrayList list = new ArrayList ();
-			foreach (object ob in GetCustomAttributes (inherit)) {
-				if (attributeType.IsInstanceOfType (ob))
-					list.Add (ob);
-			}
-			return list.ToArray ();
+      ArrayList list = new ArrayList ();
+      foreach (object ob in GetCustomAttributes (inherit)) {
+        if (attributeType.IsInstanceOfType (ob))
+          list.Add (ob);
+      }
+      return list.ToArray ();
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override object[] GetCustomAttributes(bool inherit)
         {
-			if (m_customAttributes == null)
-				m_customAttributes = MetadataHelperFunctionsExtensions.GetDebugAttributes (m_importer, m_typeToken);
-			return m_customAttributes;
+      if (m_customAttributes == null)
+        m_customAttributes = MetadataHelperFunctionsExtensions.GetDebugAttributes (m_importer, m_typeToken);
+      return m_customAttributes;
         }
 
         protected override bool HasElementTypeImpl()
@@ -424,22 +424,22 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             throw new NotImplementedException();
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         protected override bool IsPointerImpl()
         {
-			return m_isPtr;
+      return m_isPtr;
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         protected override bool IsByRefImpl()
         {
-			return m_isByRef;
+      return m_isByRef;
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         protected override bool IsArrayImpl()
         {
-			return m_arraySizes != null;
+      return m_arraySizes != null;
         }
 
         protected override TypeAttributes GetAttributeFlagsImpl()
@@ -447,14 +447,14 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             throw new NotImplementedException();
         }
 
-		// [Xamarin] Expression evaluator.
-		public override int GetArrayRank ()
-		{
-			if (m_arraySizes != null)
-				return m_arraySizes.Count;
-			else
-				return 0;
-		}
+    // [Xamarin] Expression evaluator.
+    public override int GetArrayRank ()
+    {
+      if (m_arraySizes != null)
+        return m_arraySizes.Count;
+      else
+        return 0;
+    }
 
         public override MemberInfo[] GetMembers(BindingFlags bindingAttr)
         {
@@ -471,38 +471,38 @@ namespace Microsoft.Samples.Debugging.CorMetadata
             throw new NotImplementedException();
         }
 
-		// [Xamarin] Expression evaluator.
+    // [Xamarin] Expression evaluator.
         public override PropertyInfo[] GetProperties(BindingFlags bindingAttr)
         {
-			var al = new ArrayList ();
-			var hEnum = new IntPtr ();
+      var al = new ArrayList ();
+      var hEnum = new IntPtr ();
 
-			int methodToken;
-			try {
-				while (true) {
-					uint size;
-					m_importer.EnumProperties (ref hEnum, (int) m_typeToken, out methodToken, 1, out size);
-					if (size == 0)
-						break;
-					var prop = new MetadataPropertyInfo (m_importer, methodToken, this);
-					try {
-						MethodInfo mi = prop.GetGetMethod (true) ?? prop.GetSetMethod (true);
-						if (mi == null)
-							continue;
-						if (MetadataExtensions.TypeFlagsMatch (mi.IsPublic, mi.IsStatic, bindingAttr))
-							al.Add (prop);
-					}
-					catch {
-						// Ignore
-					}
-				}
-			}
-			finally {
-				m_importer.CloseEnum (hEnum);
-			}
-			
-			return (PropertyInfo[]) al.ToArray (typeof (PropertyInfo));
-		}
+      int methodToken;
+      try {
+        while (true) {
+          uint size;
+          m_importer.EnumProperties (ref hEnum, (int) m_typeToken, out methodToken, 1, out size);
+          if (size == 0)
+            break;
+          var prop = new MetadataPropertyInfo (m_importer, methodToken, this);
+          try {
+            MethodInfo mi = prop.GetGetMethod (true) ?? prop.GetSetMethod (true);
+            if (mi == null)
+              continue;
+            if (MetadataExtensions.TypeFlagsMatch (mi.IsPublic, mi.IsStatic, bindingAttr))
+              al.Add (prop);
+          }
+          catch {
+            // Ignore
+          }
+        }
+      }
+      finally {
+        m_importer.CloseEnum (hEnum);
+      }
+      
+      return (PropertyInfo[]) al.ToArray (typeof (PropertyInfo));
+    }
 
         protected override PropertyInfo GetPropertyImpl(String name, BindingFlags bindingAttr,Binder binder,
                                                         Type returnType, Type[] types, ParameterModifier[] modifiers)
@@ -534,38 +534,38 @@ namespace Microsoft.Samples.Debugging.CorMetadata
         
         public override Type[] GetInterfaces()
         {
-			var al = new ArrayList();
-			var hEnum = new IntPtr();
+      var al = new ArrayList();
+      var hEnum = new IntPtr();
 
-			int impl;
-			try 
-			{
-				while(true)
-				{
-					uint size;
-					m_importer.EnumInterfaceImpls (ref hEnum,(int)m_typeToken,out impl,1,out size);
-					if(size==0)
-						break;
-					int classTk;
-					int intfTk;
-					m_importer.GetInterfaceImplProps (impl, out classTk, out intfTk);
-					al.Add (new MetadataType (m_importer, intfTk));
-				}
-			}
-			finally 
-			{
-				m_importer.CloseEnum(hEnum);
-			}
-			return (Type[]) al.ToArray(typeof(Type));
+      int impl;
+      try 
+      {
+        while(true)
+        {
+          uint size;
+          m_importer.EnumInterfaceImpls (ref hEnum,(int)m_typeToken,out impl,1,out size);
+          if(size==0)
+            break;
+          int classTk;
+          int intfTk;
+          m_importer.GetInterfaceImplProps (impl, out classTk, out intfTk);
+          al.Add (new MetadataType (m_importer, intfTk));
+        }
+      }
+      finally 
+      {
+        m_importer.CloseEnum(hEnum);
+      }
+      return (Type[]) al.ToArray(typeof(Type));
         }
 
         public override FieldInfo GetField(String name, BindingFlags bindingAttr)
         {
-			foreach (var field in GetFields (bindingAttr)) {
-				if (field.Name == name)
-					return field;
-			}
-			return null;
+      foreach (var field in GetFields (bindingAttr)) {
+        if (field.Name == name)
+          return field;
+      }
+      return null;
         }
 
         public override FieldInfo[] GetFields(BindingFlags bindingAttr)
@@ -582,10 +582,10 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                     m_importer.EnumFields(ref hEnum,(int)m_typeToken,out fieldToken,1,out size);
                     if(size==0)
                         break;
-					// [Xamarin] Expression evaluator.
-					var field = new MetadataFieldInfo (m_importer, fieldToken, this);
-					if (MetadataExtensions.TypeFlagsMatch (field.IsPublic, field.IsStatic, bindingAttr))
-						al.Add (field);
+          // [Xamarin] Expression evaluator.
+          var field = new MetadataFieldInfo (m_importer, fieldToken, this);
+          if (MetadataExtensions.TypeFlagsMatch (field.IsPublic, field.IsStatic, bindingAttr))
+            al.Add (field);
                 }
             }
             finally 
@@ -609,10 +609,10 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                     m_importer.EnumMethods(ref hEnum,(int)m_typeToken,out methodToken,1,out size);
                     if(size==0)
                         break;
-					// [Xamarin] Expression evaluator.
-					var met = new MetadataMethodInfo (m_importer, methodToken, Instantiation.Create (m_typeArgs));
-					if (MetadataExtensions.TypeFlagsMatch (met.IsPublic, met.IsStatic, bindingAttr))
-						al.Add (met);
+          // [Xamarin] Expression evaluator.
+          var met = new MetadataMethodInfo (m_importer, methodToken, Instantiation.Create (m_typeArgs));
+          if (MetadataExtensions.TypeFlagsMatch (met.IsPublic, met.IsStatic, bindingAttr))
+            al.Add (met);
                 }
             }
             finally 
@@ -721,9 +721,9 @@ namespace Microsoft.Samples.Debugging.CorMetadata
                 // it is a nested class
                 int enclosingClass;
                 importer.GetNestedClassProps(classToken, out enclosingClass);
-				// [Xamarin] Expression evaluator.
-				m_declaringType = new MetadataType (importer, enclosingClass);
-				return m_declaringType.FullName + "+";
+        // [Xamarin] Expression evaluator.
+        m_declaringType = new MetadataType (importer, enclosingClass);
+        return m_declaringType.FullName + "+";
                 //MetadataType mt = new MetadataType(importer,enclosingClass);
                 //return mt.Name+".";
             }
@@ -739,13 +739,13 @@ namespace Microsoft.Samples.Debugging.CorMetadata
         private bool m_isFlagsEnum;
         private CorElementType m_enumUnderlyingType;
         private List<KeyValuePair<string,ulong>> m_enumValues;
-		// [Xamarin] Expression evaluator.
-		private object[] m_customAttributes;
-		private Type m_declaringType;
-		internal List<int> m_arraySizes;
-		internal List<int> m_arrayLoBounds;
-		internal bool m_isByRef, m_isPtr;
-		internal List<Type> m_typeArgs;
+    // [Xamarin] Expression evaluator.
+    private object[] m_customAttributes;
+    private Type m_declaringType;
+    internal List<int> m_arraySizes;
+    internal List<int> m_arrayLoBounds;
+    internal bool m_isByRef, m_isPtr;
+    internal List<Type> m_typeArgs;
     }
 
     // Sorts KeyValuePair<string,ulong>'s in increasing order by the value

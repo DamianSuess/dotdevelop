@@ -28,19 +28,19 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Policies
 {
-	public class PolicyTypeAttribute: CustomExtensionAttribute
-	{
-		public PolicyTypeAttribute ()
-		{
-		}
-		
-		public PolicyTypeAttribute ([NodeAttribute ("description")] string description)
-		{
-			Description = description;
-		}
-		
-		[NodeAttribute ("description")]
-		public string Description { get; set; }
-	}
+  public class PolicyTypeAttribute: CustomExtensionAttribute
+  {
+    public PolicyTypeAttribute ()
+    {
+    }
+    
+    public PolicyTypeAttribute ([NodeAttribute ("description")] string description)
+    {
+      Description = description;
+    }
+    
+    [NodeAttribute ("description")]
+    public string Description { get; set; }
+  }
 }
 

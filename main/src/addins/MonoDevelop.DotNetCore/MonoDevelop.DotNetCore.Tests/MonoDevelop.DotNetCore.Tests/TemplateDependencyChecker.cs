@@ -29,70 +29,70 @@ using System.Diagnostics;
 
 namespace MonoDevelop.DotNetCore.Tests
 {
-	[Flags]
-	public enum TemplateDependency
-	{
-		None,
-		Npm = 1,
-		Node = 2
-	}
+  [Flags]
+  public enum TemplateDependency
+  {
+    None,
+    Npm = 1,
+    Node = 2
+  }
 
-	public static class TemplateDependencyChecker
-	{
-		static bool isNpmInstalled;
-		static bool isNodeInstalled;
+  public static class TemplateDependencyChecker
+  {
+    static bool isNpmInstalled;
+    static bool isNodeInstalled;
 
-		static TemplateDependencyChecker ()
-		{
-			CheckNpmIsInstalled ();
-			CheckNodeIsInstalled ();
-		}
+    static TemplateDependencyChecker ()
+    {
+      CheckNpmIsInstalled ();
+      CheckNodeIsInstalled ();
+    }
 
-		static void CheckNpmIsInstalled ()
-		{
-			isNpmInstalled = CheckProcessDependency ("npm", "-v");
-		}
+    static void CheckNpmIsInstalled ()
+    {
+      isNpmInstalled = CheckProcessDependency ("npm", "-v");
+    }
 
-		static void CheckNodeIsInstalled ()
-		{
-			isNodeInstalled = CheckProcessDependency ("node", "-v");
-		}
+    static void CheckNodeIsInstalled ()
+    {
+      isNodeInstalled = CheckProcessDependency ("node", "-v");
+    }
 
-		public static bool Check (TemplateDependency dependencies)
-		{
-			if ((dependencies & TemplateDependency.Npm) == TemplateDependency.Npm &&
-				!isNpmInstalled)
-				return false;
+    public static bool Check (TemplateDependency dependencies)
+    {
+      if ((dependencies & TemplateDependency.Npm) == TemplateDependency.Npm &&
+        !isNpmInstalled)
+        return false;
 
-			if ((dependencies & TemplateDependency.Node) == TemplateDependency.Node &&
-				!isNodeInstalled)
-				return false;
+      if ((dependencies & TemplateDependency.Node) == TemplateDependency.Node &&
+        !isNodeInstalled)
+        return false;
 
-			return true;
-		}
+      return true;
+    }
 
-		static bool CheckProcessDependency (string fileName, string arguments)
-		{
-			bool processStarted = true;
+    static bool CheckProcessDependency (string fileName, string arguments)
+    {
+      bool processStarted = true;
 
-			try {
-				using (var process = new Process ()) {
-					var startInfo = new ProcessStartInfo (fileName, arguments) {
-						RedirectStandardOutput = true,
-						UseShellExecute = false
-					};
+      try {
+        using (var process = new Process ()) {
+          var startInfo = new ProcessStartInfo (fileName, arguments) {
+            RedirectStandardOutput = true,
+            UseShellExecute = false
+          };
 
-					process.StartInfo = startInfo;
-					process.Start ();
-					process.WaitForExit (2000);
-					processStarted = process.ExitCode == 0;
-				}
-			}
-			catch {
-				processStarted = false;
-			}
+          process.StartInfo = startInfo;
+          process.Start ();
+          process.WaitForExit (2000);
+          processStarted = process.ExitCode == 0;
+        }
+      }
+      catch {
+        processStarted = false;
+      }
 
-			return processStarted;
-		}
-	}
+      return processStarted;
+    }
+  }
 }

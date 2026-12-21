@@ -2,7 +2,7 @@
 // Gendarme.Rules.Performance.AvoidReturningArraysOnPropertiesRule
 //
 // Authors:
-//	Adrian Tsai <adrian_tsai@hotmail.com>
+//  Adrian Tsai <adrian_tsai@hotmail.com>
 //
 // Copyright (c) 2007 Adrian Tsai
 //
@@ -32,77 +32,77 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Performance {
 
-	/// <summary>
-	/// This rule check for properties which return arrays. This can be a problem because
-	/// properties are supposed to execute very quickly so it's likely that this property
-	/// is returning a reference to the internal state of the object. This means that
-	/// the caller can change the object's internal state via a back-door channel which
-	/// is usually a very bad thing and it means that the array's contents may change
-	/// unexpectedly if the caller holds onto the array.
-	///
-	/// The preferred approach is to either return a read-only collection or to change
-	/// the property to a method and return a copy of the array (it's important to use
-	/// a method so that callers are not misled about the performance of the property).
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public byte[] Foo {
-	///	get {
-	///		// return the data inside the instance
-	///		return foo;
-	///	}
-	/// }
-	/// 
-	/// public byte[] Bar {
-	///	get {
-	///		// return a copy of the instance's data
-	///		// (this is bad because users expect properties to execute quickly)
-	///		return (byte[]) bar.Clone ();
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public byte[] GetFoo ()
-	/// {
-	///	return (byte[]) foo.Clone ();
-	/// }
-	/// 
-	/// public byte[] GetFoo ()
-	/// {
-	///	return (byte[]) bar.Clone ();
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule check for properties which return arrays. This can be a problem because
+  /// properties are supposed to execute very quickly so it's likely that this property
+  /// is returning a reference to the internal state of the object. This means that
+  /// the caller can change the object's internal state via a back-door channel which
+  /// is usually a very bad thing and it means that the array's contents may change
+  /// unexpectedly if the caller holds onto the array.
+  ///
+  /// The preferred approach is to either return a read-only collection or to change
+  /// the property to a method and return a copy of the array (it's important to use
+  /// a method so that callers are not misled about the performance of the property).
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public byte[] Foo {
+  ///  get {
+  ///    // return the data inside the instance
+  ///    return foo;
+  ///  }
+  /// }
+  /// 
+  /// public byte[] Bar {
+  ///  get {
+  ///    // return a copy of the instance's data
+  ///    // (this is bad because users expect properties to execute quickly)
+  ///    return (byte[]) bar.Clone ();
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public byte[] GetFoo ()
+  /// {
+  ///  return (byte[]) foo.Clone ();
+  /// }
+  /// 
+  /// public byte[] GetFoo ()
+  /// {
+  ///  return (byte[]) bar.Clone ();
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("By convention properties should not return arrays.")]
-	[Solution ("Return a read-only collection or replace the property by a method and return a copy of the array.")]
-	[FxCopCompatibility ("Microsoft.Performance", "CA1819:PropertiesShouldNotReturnArrays")]
-	public class AvoidReturningArraysOnPropertiesRule : Rule, IMethodRule {
-		
-		public override void Initialize (IRunner runner)
-		{
-			base.Initialize (runner);
+  [Problem ("By convention properties should not return arrays.")]
+  [Solution ("Return a read-only collection or replace the property by a method and return a copy of the array.")]
+  [FxCopCompatibility ("Microsoft.Performance", "CA1819:PropertiesShouldNotReturnArrays")]
+  public class AvoidReturningArraysOnPropertiesRule : Rule, IMethodRule {
+    
+    public override void Initialize (IRunner runner)
+    {
+      base.Initialize (runner);
 
-			// avoid checking all methods unless the type has some properties
-			Runner.AnalyzeType += delegate (object o, RunnerEventArgs e) {
-				Active = e.CurrentType.HasProperties;
-			};
-		}
+      // avoid checking all methods unless the type has some properties
+      Runner.AnalyzeType += delegate (object o, RunnerEventArgs e) {
+        Active = e.CurrentType.HasProperties;
+      };
+    }
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.IsGetter)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.IsGetter)
+        return RuleResult.DoesNotApply;
 
-			if (!method.ReturnType.IsArray)
-				return RuleResult.Success;
+      if (!method.ReturnType.IsArray)
+        return RuleResult.Success;
 
-			Runner.Report (method, Severity.Medium, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (method, Severity.Medium, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

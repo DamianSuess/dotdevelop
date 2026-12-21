@@ -2,7 +2,7 @@
 // Test.Rules.Ui.AddMatchingArrangeMeasureOverrideTest
 //
 // Authors:
-//	Nicholas Rioux
+//  Nicholas Rioux
 //
 // Copyright (C) 2010 Nicholas Rioux
 //
@@ -39,77 +39,77 @@ using Test.Rules.Definitions;
 // Mono 2.8 does not provide the PresentationFramework.dll assembly so we fake what we need to test (when compiled with xMCS)
 #if __MonoCS__
 namespace System.Windows {
-	public class FrameworkElement {
-		protected virtual Size ArrangeOverride (Size finalSize)
-		{
-			return new Size ();
-		}
-		protected virtual Size MeasureOverride (Size availableSize)
-		{
-			return new Size ();
-		}
-	}
+  public class FrameworkElement {
+    protected virtual Size ArrangeOverride (Size finalSize)
+    {
+      return new Size ();
+    }
+    protected virtual Size MeasureOverride (Size availableSize)
+    {
+      return new Size ();
+    }
+  }
 }
 #endif
 
 namespace Test.Rules.Ui {
 
-	public class BasicFrameworkElement : FrameworkElement {
-	}
-	public class GoodFrameworkElement : FrameworkElement {
-		protected override Size ArrangeOverride (Size finalSize)
-		{
-			return base.ArrangeOverride (finalSize);
-		}
-		protected override Size MeasureOverride (Size availableSize)
-		{
-			return base.MeasureOverride (availableSize);
-		}
-	}
-	public class BadArrangeOnlyElement : FrameworkElement {
-		protected override Size ArrangeOverride (Size finalSize)
-		{
-			return base.ArrangeOverride (finalSize);
-		}
-	}
-	public class BadMeasureOnlyElement : FrameworkElement {
-		protected override Size MeasureOverride (Size availableSize)
-		{
-			return base.MeasureOverride (availableSize);
-		}
-	}
+  public class BasicFrameworkElement : FrameworkElement {
+  }
+  public class GoodFrameworkElement : FrameworkElement {
+    protected override Size ArrangeOverride (Size finalSize)
+    {
+      return base.ArrangeOverride (finalSize);
+    }
+    protected override Size MeasureOverride (Size availableSize)
+    {
+      return base.MeasureOverride (availableSize);
+    }
+  }
+  public class BadArrangeOnlyElement : FrameworkElement {
+    protected override Size ArrangeOverride (Size finalSize)
+    {
+      return base.ArrangeOverride (finalSize);
+    }
+  }
+  public class BadMeasureOnlyElement : FrameworkElement {
+    protected override Size MeasureOverride (Size availableSize)
+    {
+      return base.MeasureOverride (availableSize);
+    }
+  }
 
-	[TestFixture]
-	public class AddMatchingArrangeMeasureOverrideTest : TypeRuleTestFixture<AddMatchingArrangeMeasureOverrideRule> {
-		[Test]
-		public void DoesNotApply ()
-		{
-			// Doesn't inhert from FrameworkElement
-			AssertRuleDoesNotApply (SimpleTypes.Class);
+  [TestFixture]
+  public class AddMatchingArrangeMeasureOverrideTest : TypeRuleTestFixture<AddMatchingArrangeMeasureOverrideRule> {
+    [Test]
+    public void DoesNotApply ()
+    {
+      // Doesn't inhert from FrameworkElement
+      AssertRuleDoesNotApply (SimpleTypes.Class);
 
-			// Aren't classes
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
+      // Aren't classes
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
 
-			// Doesn't implement either method.
-			AssertRuleDoesNotApply<BasicFrameworkElement> ();
-		}
+      // Doesn't implement either method.
+      AssertRuleDoesNotApply<BasicFrameworkElement> ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodFrameworkElement> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodFrameworkElement> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			// Only overrides ArrangeOverride method.
-			AssertRuleFailure<BadArrangeOnlyElement> (1);
+    [Test]
+    public void Bad ()
+    {
+      // Only overrides ArrangeOverride method.
+      AssertRuleFailure<BadArrangeOnlyElement> (1);
 
-			// Only overrides MeasureOverride method.
-			AssertRuleFailure<BadMeasureOnlyElement> (1);
-		}
-	}
+      // Only overrides MeasureOverride method.
+      AssertRuleFailure<BadMeasureOnlyElement> (1);
+    }
+  }
 }

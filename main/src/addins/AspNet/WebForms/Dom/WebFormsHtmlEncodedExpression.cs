@@ -29,34 +29,34 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.WebForms.Dom
 {
-	
-	public class WebFormsHtmlEncodedExpression : WebFormsExpression
-	{
-		public WebFormsHtmlEncodedExpression (DocumentRegion region) : base (region)
-		{
-		}
+  
+  public class WebFormsHtmlEncodedExpression : WebFormsExpression
+  {
+    public WebFormsHtmlEncodedExpression (DocumentRegion region) : base (region)
+    {
+    }
 
-		public WebFormsHtmlEncodedExpression (DocumentLocation start) : base (start)
-		{
-		}
+    public WebFormsHtmlEncodedExpression (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected WebFormsHtmlEncodedExpression ()
-		{
-		}
+    protected WebFormsHtmlEncodedExpression ()
+    {
+    }
 
-		protected override XObject NewInstance ()
-		{
-			return new WebFormsHtmlEncodedExpression ();
-		}
+    protected override XObject NewInstance ()
+    {
+      return new WebFormsHtmlEncodedExpression ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[WebFormsHtmlEncodedExpression Location='{0}'", Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[WebFormsHtmlEncodedExpression Location='{0}'", Region);
+    }
 
-		public override string FriendlyPathRepresentation {
-			get { return "<%: %>"; }
-		}
-	}
-	
+    public override string FriendlyPathRepresentation {
+      get { return "<%: %>"; }
+    }
+  }
+  
 }

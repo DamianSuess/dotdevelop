@@ -32,61 +32,61 @@ using MonoDevelop.Core.StringParsing;
 
 namespace MonoDevelop.TextTemplating
 {
-	//this is the public interface we expose for templates
-	public interface IFileTemplateHost
-	{
-		bool IsTrue (string key);
-		IFileTagProvider Tags { get; }
-	}
+  //this is the public interface we expose for templates
+  public interface IFileTemplateHost
+  {
+    bool IsTrue (string key);
+    IFileTagProvider Tags { get; }
+  }
 
-	public interface IFileTagProvider
-	{
-		string this [string key] { get; }
-	}
+  public interface IFileTagProvider
+  {
+    string this [string key] { get; }
+  }
 
-	class FileTemplateHost : MonoDevelopTemplatingHost, IFileTemplateHost, IFileTagProvider
-	{
-		readonly IStringTagModel tags;
+  class FileTemplateHost : MonoDevelopTemplatingHost, IFileTemplateHost, IFileTagProvider
+  {
+    readonly IStringTagModel tags;
 
-		public FileTemplateHost (IStringTagModel tags)
-		{
-			this.tags = tags;
+    public FileTemplateHost (IStringTagModel tags)
+    {
+      this.tags = tags;
 
-			Refs.Add (typeof (FileTemplateHost).Assembly.Location);
-		}
+      Refs.Add (typeof (FileTemplateHost).Assembly.Location);
+    }
 
-		protected override string SubstitutePlaceholders (string s)
-		{
-			return StringParserService.Parse (s, tags);
-		}
+    protected override string SubstitutePlaceholders (string s)
+    {
+      return StringParserService.Parse (s, tags);
+    }
 
-		public override IEnumerable<IDirectiveProcessor> GetAdditionalDirectiveProcessors ()
-		{
-			yield return new FileTemplateDirectiveProcessor ();
-		}
+    public override IEnumerable<IDirectiveProcessor> GetAdditionalDirectiveProcessors ()
+    {
+      yield return new FileTemplateDirectiveProcessor ();
+    }
 
-		public override Type SpecificHostType {
-			get { return typeof (IFileTemplateHost); }
-		}
+    public override Type SpecificHostType {
+      get { return typeof (IFileTemplateHost); }
+    }
 
-		// implementation of public interfaces
+    // implementation of public interfaces
 
-		public IFileTagProvider Tags {
-			get { return this; }
-		}
+    public IFileTagProvider Tags {
+      get { return this; }
+    }
 
-		public string this[string key] {
-			get {
-				var val = tags.GetValue (key);
-				return val != null ? val.ToString () : null;
-			}
-		}
+    public string this[string key] {
+      get {
+        var val = tags.GetValue (key);
+        return val != null ? val.ToString () : null;
+      }
+    }
 
-		public bool IsTrue (string key)
-		{
-			if (string.Equals (this [key], "true", StringComparison.OrdinalIgnoreCase))
-				return true;
-			return false;
-		}
-	}
+    public bool IsTrue (string key)
+    {
+      if (string.Equals (this [key], "true", StringComparison.OrdinalIgnoreCase))
+        return true;
+      return false;
+    }
+  }
 }

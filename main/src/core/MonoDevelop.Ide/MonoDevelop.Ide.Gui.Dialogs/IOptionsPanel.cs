@@ -30,14 +30,14 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	public interface IOptionsPanel
-	{
-		void Initialize (OptionsDialog dialog, object dataObject);
-		
-		Control CreatePanelWidget ();
-		
-		bool IsVisible ();
-		bool ValidateChanges ();
-		void ApplyChanges ();
-	}
+  public interface IOptionsPanel
+  {
+    void Initialize (OptionsDialog dialog, object dataObject);
+    
+    Control CreatePanelWidget ();
+    
+    bool IsVisible ();
+    bool ValidateChanges ();
+    void ApplyChanges ();
+  }
 }

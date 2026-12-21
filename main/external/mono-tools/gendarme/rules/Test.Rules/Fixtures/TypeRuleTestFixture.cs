@@ -3,7 +3,7 @@
 // Base class for type rule test fixtures that simplifies writing unit tests for Gendarme.
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 //  (C) 2008 Daniel Abramov
 //
@@ -36,39 +36,39 @@ using Test.Rules.Helpers;
 using Mono.Cecil;
 
 namespace Test.Rules.Fixtures {
-	
-	/// <summary>
-	/// This class should be inherited by type rule testing fixtures.
-	/// </summary>	/// <typeparam name="TTypeRule">Type of rule to be tested.</typeparam>	public abstract class TypeRuleTestFixture<TTypeRule> : RuleTestFixture<TTypeRule, TypeDefinition>		where TTypeRule : ITypeRule, new () {
-		
-		/// <summary>		/// Asserts that the rule does not apply to the type.		/// </summary>		/// <typeparam name="T">Type to check.</typeparam>		protected void AssertRuleDoesNotApply<T> ()		{			base.AssertRuleDoesNotApply (DefinitionLoader.GetTypeDefinition<T> ());		}
-	
-		/// <summary>
-		/// Asserts that the rule has been executed successfully. 
-		/// </summary>
-		/// <typeparam name="T">Type to check.</typeparam>
-		protected void AssertRuleSuccess<T> ()
-		{
-			base.AssertRuleSuccess (DefinitionLoader.GetTypeDefinition<T> ());
-		}
-		
-		/// <summary>
-		/// Asserts that the rule has failed to execute successfully. 
-		/// </summary>
-		/// <typeparam name="T">Type to check.</typeparam>
-		protected void AssertRuleFailure<T> ()
-		{
-			base.AssertRuleFailure (DefinitionLoader.GetTypeDefinition<T> ());
-		}
+  
+  /// <summary>
+  /// This class should be inherited by type rule testing fixtures.
+  /// </summary>  /// <typeparam name="TTypeRule">Type of rule to be tested.</typeparam>  public abstract class TypeRuleTestFixture<TTypeRule> : RuleTestFixture<TTypeRule, TypeDefinition>    where TTypeRule : ITypeRule, new () {
+    
+    /// <summary>    /// Asserts that the rule does not apply to the type.    /// </summary>    /// <typeparam name="T">Type to check.</typeparam>    protected void AssertRuleDoesNotApply<T> ()    {      base.AssertRuleDoesNotApply (DefinitionLoader.GetTypeDefinition<T> ());    }
+  
+    /// <summary>
+    /// Asserts that the rule has been executed successfully. 
+    /// </summary>
+    /// <typeparam name="T">Type to check.</typeparam>
+    protected void AssertRuleSuccess<T> ()
+    {
+      base.AssertRuleSuccess (DefinitionLoader.GetTypeDefinition<T> ());
+    }
+    
+    /// <summary>
+    /// Asserts that the rule has failed to execute successfully. 
+    /// </summary>
+    /// <typeparam name="T">Type to check.</typeparam>
+    protected void AssertRuleFailure<T> ()
+    {
+      base.AssertRuleFailure (DefinitionLoader.GetTypeDefinition<T> ());
+    }
 
-		/// <summary>
-		/// Asserts that the rule has failed to execute successfully. 
-		/// </summary>
-		/// <param name="expectedCount">Expected defects count.</param>
-		/// <typeparam name="T">Type to check.</typeparam>
-		protected void AssertRuleFailure<T> (int expectedCount)
-		{
-			base.AssertRuleFailure (DefinitionLoader.GetTypeDefinition<T> (), expectedCount);
-		}
-	}
+    /// <summary>
+    /// Asserts that the rule has failed to execute successfully. 
+    /// </summary>
+    /// <param name="expectedCount">Expected defects count.</param>
+    /// <typeparam name="T">Type to check.</typeparam>
+    protected void AssertRuleFailure<T> (int expectedCount)
+    {
+      base.AssertRuleFailure (DefinitionLoader.GetTypeDefinition<T> (), expectedCount);
+    }
+  }
 }

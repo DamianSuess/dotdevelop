@@ -31,99 +31,99 @@ using Foundation;
 
 namespace MonoDevelop.Debugger
 {
-	class MacDebuggerTextField : NSTextField
-	{
-		MacDebuggerObjectCellViewBase cellView;
-		string oldValue, newValue;
-		bool editing;
+  class MacDebuggerTextField : NSTextField
+  {
+    MacDebuggerObjectCellViewBase cellView;
+    string oldValue, newValue;
+    bool editing;
 
-		public MacDebuggerTextField (MacDebuggerObjectCellViewBase cellView)
-		{
-			this.cellView = cellView;
-		}
+    public MacDebuggerTextField (MacDebuggerObjectCellViewBase cellView)
+    {
+      this.cellView = cellView;
+    }
 
-		public override bool AcceptsFirstResponder ()
-		{
-			if (!base.AcceptsFirstResponder ())
-				return false;
+    public override bool AcceptsFirstResponder ()
+    {
+      if (!base.AcceptsFirstResponder ())
+        return false;
 
-			// Note: The MacDebuggerObjectNameView sets the PlaceholderAttributedString property
-			// so that it can control the font color and the baseline offset. Unfortunately, this
-			// breaks once the NSTextField is in "edit" mode because the placeholder text ends up
-			// being rendered as black instead of gray. By reverting to using the basic
-			// PlaceholderString property once we enter "edit" mode, it fixes the text color.
-			var placeholder = PlaceholderAttributedString;
+      // Note: The MacDebuggerObjectNameView sets the PlaceholderAttributedString property
+      // so that it can control the font color and the baseline offset. Unfortunately, this
+      // breaks once the NSTextField is in "edit" mode because the placeholder text ends up
+      // being rendered as black instead of gray. By reverting to using the basic
+      // PlaceholderString property once we enter "edit" mode, it fixes the text color.
+      var placeholder = PlaceholderAttributedString;
 
-			if (placeholder != null)
-				PlaceholderString = placeholder.Value;
+      if (placeholder != null)
+        PlaceholderString = placeholder.Value;
 
-			TextColor = NSColor.ControlText;
+      TextColor = NSColor.ControlText;
 
-			return true;
-		}
+      return true;
+    }
 
-		public override bool BecomeFirstResponder ()
-		{
-			if (cellView is MacDebuggerObjectNameView nameView) {
-				nameView.Edit ();
-				return true;
-			}
+    public override bool BecomeFirstResponder ()
+    {
+      if (cellView is MacDebuggerObjectNameView nameView) {
+        nameView.Edit ();
+        return true;
+      }
 
-			return base.BecomeFirstResponder ();
-		}
+      return base.BecomeFirstResponder ();
+    }
 
-		public override void DidBeginEditing (NSNotification notification)
-		{
-			base.DidBeginEditing (notification);
-			cellView.TreeView.OnStartEditing ();
-			oldValue = newValue = StringValue.Trim ();
-			editing = true;
-		}
+    public override void DidBeginEditing (NSNotification notification)
+    {
+      base.DidBeginEditing (notification);
+      cellView.TreeView.OnStartEditing ();
+      oldValue = newValue = StringValue.Trim ();
+      editing = true;
+    }
 
-		public override void DidChange (NSNotification notification)
-		{
-			newValue = StringValue.Trim ();
-			base.DidChange (notification);
-		}
+    public override void DidChange (NSNotification notification)
+    {
+      newValue = StringValue.Trim ();
+      base.DidChange (notification);
+    }
 
-		public override void DidEndEditing (NSNotification notification)
-		{
-			base.DidEndEditing (notification);
+    public override void DidEndEditing (NSNotification notification)
+    {
+      base.DidEndEditing (notification);
 
-			if (!editing)
-				return;
+      if (!editing)
+        return;
 
-			editing = false;
+      editing = false;
 
-			cellView.TreeView.OnEndEditing ();
+      cellView.TreeView.OnEndEditing ();
 
-			if (cellView is MacDebuggerObjectNameView) {
-				if (cellView.Node is AddNewExpressionObjectValueNode) {
-					if (newValue.Length > 0)
-						cellView.TreeView.OnExpressionAdded (newValue);
-				} else if (newValue != oldValue) {
-					cellView.TreeView.OnExpressionEdited (cellView.Node, newValue);
-				}
-			} else if (cellView is MacDebuggerObjectValueView) {
-				if (newValue != oldValue && cellView.TreeView.GetEditValue (cellView.Node, newValue)) {
-					var metadata = new Dictionary<string, object> ();
-					metadata["UIElementName"] = cellView.TreeView.UIElementName;
-					metadata["ObjectValue.Type"] = cellView.Node.TypeName;
+      if (cellView is MacDebuggerObjectNameView) {
+        if (cellView.Node is AddNewExpressionObjectValueNode) {
+          if (newValue.Length > 0)
+            cellView.TreeView.OnExpressionAdded (newValue);
+        } else if (newValue != oldValue) {
+          cellView.TreeView.OnExpressionEdited (cellView.Node, newValue);
+        }
+      } else if (cellView is MacDebuggerObjectValueView) {
+        if (newValue != oldValue && cellView.TreeView.GetEditValue (cellView.Node, newValue)) {
+          var metadata = new Dictionary<string, object> ();
+          metadata["UIElementName"] = cellView.TreeView.UIElementName;
+          metadata["ObjectValue.Type"] = cellView.Node.TypeName;
 
-					Counters.EditedValue.Inc (1, null, metadata);
-					cellView.Refresh ();
-				}
-			}
+          Counters.EditedValue.Inc (1, null, metadata);
+          cellView.Refresh ();
+        }
+      }
 
-			oldValue = newValue = null;
-		}
+      oldValue = newValue = null;
+    }
 
-		protected override void Dispose (bool disposing)
-		{
-			if (disposing)
-				cellView = null;
+    protected override void Dispose (bool disposing)
+    {
+      if (disposing)
+        cellView = null;
 
-			base.Dispose (disposing);
-		}
-	}
+      base.Dispose (disposing);
+    }
+  }
 }

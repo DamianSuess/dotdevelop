@@ -28,23 +28,23 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription ("Part of the loop body can be converted into LINQ expression",
-//		Description = "Part of the loop body can be converted into LINQ expression",
-//		Category = IssueCategories.Opportunities,
-//		Severity = Severity.Hint)]
-	public class PartOfBodyCanBeConvertedToQueryIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//  [IssueDescription ("Part of the loop body can be converted into LINQ expression",
+//    Description = "Part of the loop body can be converted into LINQ expression",
+//    Category = IssueCategories.Opportunities,
+//    Severity = Severity.Hint)]
+  public class PartOfBodyCanBeConvertedToQueryIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<PartOfBodyCanBeConvertedToQueryIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
-		}
-	}
+    class GatherVisitor : GatherVisitorBase<PartOfBodyCanBeConvertedToQueryIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
+    }
+  }
 }
 

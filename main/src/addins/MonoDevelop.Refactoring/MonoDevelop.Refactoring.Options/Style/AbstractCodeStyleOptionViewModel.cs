@@ -35,75 +35,75 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	/// <summary>
-	/// This class acts as a base for any view model that  binds to the codestyle options UI.
-	/// </summary>
-	/// <remarks>
-	/// This supports databinding of: 
-	/// Description
-	/// list of CodeStyle preferences
-	/// list of Notification preferences 
-	/// selected code style preference
-	/// selected notification preference
-	/// plus, styling for visual elements.
-	/// </remarks>
-	internal abstract class AbstractCodeStyleOptionViewModel : AbstractNotifyPropertyChanged
-	{
-		protected AbstractOptionPreviewViewModel Info { get; }
-		public IOption Option { get; }
+  /// <summary>
+  /// This class acts as a base for any view model that  binds to the codestyle options UI.
+  /// </summary>
+  /// <remarks>
+  /// This supports databinding of: 
+  /// Description
+  /// list of CodeStyle preferences
+  /// list of Notification preferences 
+  /// selected code style preference
+  /// selected notification preference
+  /// plus, styling for visual elements.
+  /// </remarks>
+  internal abstract class AbstractCodeStyleOptionViewModel : AbstractNotifyPropertyChanged
+  {
+    protected AbstractOptionPreviewViewModel Info { get; }
+    public IOption Option { get; }
 
-		public string Description { get; set; }
-		public double DescriptionMargin { get; set; } = 12d;
-		public string GroupName { get; set; }
-		public string GroupNameAndDescription { get; set; }
-		public List<CodeStylePreference> Preferences { get; set; }
-		public List<NotificationOptionViewModel> NotificationPreferences { get; set; }
+    public string Description { get; set; }
+    public double DescriptionMargin { get; set; } = 12d;
+    public string GroupName { get; set; }
+    public string GroupNameAndDescription { get; set; }
+    public List<CodeStylePreference> Preferences { get; set; }
+    public List<NotificationOptionViewModel> NotificationPreferences { get; set; }
 
-		public abstract CodeStylePreference SelectedPreference { get; set; }
-		public abstract string GetPreview ();
+    public abstract CodeStylePreference SelectedPreference { get; set; }
+    public abstract string GetPreview ();
 
-		public virtual NotificationOptionViewModel SelectedNotificationPreference {
-			get { return NotificationPreferences.First (); }
-			set { }
-		}
+    public virtual NotificationOptionViewModel SelectedNotificationPreference {
+      get { return NotificationPreferences.First (); }
+      set { }
+    }
 
-		public AbstractCodeStyleOptionViewModel (
-			IOption option,
-			string description,
-			AbstractOptionPreviewViewModel info,
-			OptionSet options,
-			string groupName,
-			List<CodeStylePreference> preferences = null,
-			List<NotificationOptionViewModel> notificationPreferences = null)
-		{
-			Info = info;
-			Option = option;
-			Description = description;
-			Preferences = preferences ?? GetDefaultPreferences ();
-			NotificationPreferences = notificationPreferences ?? GetDefaultNotifications ();
-			GroupName = groupName;
-			GroupNameAndDescription = $"{groupName}, {description}";
-		}
+    public AbstractCodeStyleOptionViewModel (
+      IOption option,
+      string description,
+      AbstractOptionPreviewViewModel info,
+      OptionSet options,
+      string groupName,
+      List<CodeStylePreference> preferences = null,
+      List<NotificationOptionViewModel> notificationPreferences = null)
+    {
+      Info = info;
+      Option = option;
+      Description = description;
+      Preferences = preferences ?? GetDefaultPreferences ();
+      NotificationPreferences = notificationPreferences ?? GetDefaultNotifications ();
+      GroupName = groupName;
+      GroupNameAndDescription = $"{groupName}, {description}";
+    }
 
-		private static List<NotificationOptionViewModel> GetDefaultNotifications ()
-		{
-			return new List<NotificationOptionViewModel>
-			{
-				new NotificationOptionViewModel(NotificationOption.None, "issues-hide"),
-				new NotificationOptionViewModel(NotificationOption.Suggestion, "issues-suggestion"),
-				new NotificationOptionViewModel(NotificationOption.Warning, "issues-warning"),
-				new NotificationOptionViewModel(NotificationOption.Error, "issues-error"),
-				new NotificationOptionViewModel(NotificationOption.Silent, "issues-hide")
-			};
-		}
+    private static List<NotificationOptionViewModel> GetDefaultNotifications ()
+    {
+      return new List<NotificationOptionViewModel>
+      {
+        new NotificationOptionViewModel(NotificationOption.None, "issues-hide"),
+        new NotificationOptionViewModel(NotificationOption.Suggestion, "issues-suggestion"),
+        new NotificationOptionViewModel(NotificationOption.Warning, "issues-warning"),
+        new NotificationOptionViewModel(NotificationOption.Error, "issues-error"),
+        new NotificationOptionViewModel(NotificationOption.Silent, "issues-hide")
+      };
+    }
 
-		private static List<CodeStylePreference> GetDefaultPreferences ()
-		{
-			return new List<CodeStylePreference>
-			{
-				new CodeStylePreference(GettextCatalog.GetString("Yes"), isChecked: true),
-				new CodeStylePreference(GettextCatalog.GetString("No"), isChecked: false),
-			};
-		}
-	}
+    private static List<CodeStylePreference> GetDefaultPreferences ()
+    {
+      return new List<CodeStylePreference>
+      {
+        new CodeStylePreference(GettextCatalog.GetString("Yes"), isChecked: true),
+        new CodeStylePreference(GettextCatalog.GetString("No"), isChecked: false),
+      };
+    }
+  }
 }

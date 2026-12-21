@@ -28,20 +28,20 @@ using System;
 namespace MonoDevelop.Refactoring
 {
 
-	public enum RefactoryCommands
-	{
-		CurrentRefactoryOperations,
-		GotoDeclaration, // in 'referenced' in IdeViMode.cs as string
-		GotoImplementation,
-		SortAndRemoveUnnecessaryImports,
-		FindReferences,
-		FindAllReferences,
-		FindDerivedClasses,
-		DeclareLocal,
-		ImportSymbol,
-		QuickFix,
-		QuickFixMenu
-	}
+  public enum RefactoryCommands
+  {
+    CurrentRefactoryOperations,
+    GotoDeclaration, // in 'referenced' in IdeViMode.cs as string
+    GotoImplementation,
+    SortAndRemoveUnnecessaryImports,
+    FindReferences,
+    FindAllReferences,
+    FindDerivedClasses,
+    DeclareLocal,
+    ImportSymbol,
+    QuickFix,
+    QuickFixMenu
+  }
 
 }
 

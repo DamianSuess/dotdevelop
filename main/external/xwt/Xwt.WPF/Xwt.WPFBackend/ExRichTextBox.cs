@@ -30,44 +30,44 @@ using System.Windows.Documents;
 
 namespace Xwt.WPFBackend.Utilities
 {
-	public class ExRichTextBox : RichTextBox, IWpfWidget
-	{
-		Style paragraphStyle;
-		int lineSpacing;
+  public class ExRichTextBox : RichTextBox, IWpfWidget
+  {
+    Style paragraphStyle;
+    int lineSpacing;
 
-		public WidgetBackend Backend {
-			get; set;
-		}
+    public WidgetBackend Backend {
+      get; set;
+    }
 
-		protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
-		{
-			var s = base.MeasureOverride (constraint);
-			return Backend.MeasureOverride (constraint, s);
-		}
+    protected override System.Windows.Size MeasureOverride (System.Windows.Size constraint)
+    {
+      var s = base.MeasureOverride (constraint);
+      return Backend.MeasureOverride (constraint, s);
+    }
 
-		public int LineSpacing {
-			get {
-				return lineSpacing;
-			}
+    public int LineSpacing {
+      get {
+        return lineSpacing;
+      }
 
-			set {
-				lineSpacing = value;
-				UpdateParagraphStyle ();
-			}
-		}
+      set {
+        lineSpacing = value;
+        UpdateParagraphStyle ();
+      }
+    }
 
-		void UpdateParagraphStyle ()
-		{
-			if (paragraphStyle != null) {
-				Resources.Remove (typeof (Paragraph));
-				paragraphStyle = null;
-			}
+    void UpdateParagraphStyle ()
+    {
+      if (paragraphStyle != null) {
+        Resources.Remove (typeof (Paragraph));
+        paragraphStyle = null;
+      }
 
-			paragraphStyle = new Style (typeof (Paragraph));
-			var lineHeightSetter = new Setter (Block.LineHeightProperty, FontSize + lineSpacing);
-			paragraphStyle.Setters.Add (lineHeightSetter);
+      paragraphStyle = new Style (typeof (Paragraph));
+      var lineHeightSetter = new Setter (Block.LineHeightProperty, FontSize + lineSpacing);
+      paragraphStyle.Setters.Add (lineHeightSetter);
 
-			Resources.Add (typeof (Paragraph), paragraphStyle);
-		}
-	}
+      Resources.Add (typeof (Paragraph), paragraphStyle);
+    }
+  }
 }

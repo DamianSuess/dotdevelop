@@ -36,58 +36,58 @@ using UnitTests;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class FullyQualifiedReferencePathTests : RestoreTestBase
-	{
-		[Test]
-		public async Task UpdatePackage_ReferenceHasFullyQualifiedPath_ReferenceHasFullyQualifiedPathAfterUpdate ()
-		{
-			FilePath solutionFileName = Util.GetSampleProject ("ReferenceFullPath", "ReferenceFullPath.sln");
-			FilePath projectFileName = solutionFileName.ParentDirectory.Combine ("ReferenceFullPath.csproj");
-			FilePath packagesDirectory = solutionFileName.ParentDirectory.Combine ("packages");
-			string projectXml = File.ReadAllText (projectFileName);
-			string solutionDirectory = MSBuildProjectService.ToMSBuildPath (null, solutionFileName.ParentDirectory);
-			string updatedProjectXml = projectXml.Replace ("$(SolutionDir)", solutionDirectory);
-			File.WriteAllText (projectFileName, updatedProjectXml);
+  [TestFixture]
+  public class FullyQualifiedReferencePathTests : RestoreTestBase
+  {
+    [Test]
+    public async Task UpdatePackage_ReferenceHasFullyQualifiedPath_ReferenceHasFullyQualifiedPathAfterUpdate ()
+    {
+      FilePath solutionFileName = Util.GetSampleProject ("ReferenceFullPath", "ReferenceFullPath.sln");
+      FilePath projectFileName = solutionFileName.ParentDirectory.Combine ("ReferenceFullPath.csproj");
+      FilePath packagesDirectory = solutionFileName.ParentDirectory.Combine ("packages");
+      string projectXml = File.ReadAllText (projectFileName);
+      string solutionDirectory = MSBuildProjectService.ToMSBuildPath (null, solutionFileName.ParentDirectory);
+      string updatedProjectXml = projectXml.Replace ("$(SolutionDir)", solutionDirectory);
+      File.WriteAllText (projectFileName, updatedProjectXml);
 
-			using (solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
-				CreateNuGetConfigFile (solution.BaseDirectory);
-				var project = (DotNetProject)solution.FindProjectByName ("ReferenceFullPath");
+      using (solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName)) {
+        CreateNuGetConfigFile (solution.BaseDirectory);
+        var project = (DotNetProject)solution.FindProjectByName ("ReferenceFullPath");
 
-				var restoreResult = await RestorePackagesConfigNuGetPackages (solution);
-				Assert.IsTrue (restoreResult.Restored);
-				Assert.AreEqual (1, restoreResult.RestoredPackages.Count ());
+        var restoreResult = await RestorePackagesConfigNuGetPackages (solution);
+        Assert.IsTrue (restoreResult.Restored);
+        Assert.AreEqual (1, restoreResult.RestoredPackages.Count ());
 
-				// Update NuGet package
-				await UpdateNuGetPackage (project, "Test.Xam.NetStandard");
+        // Update NuGet package
+        await UpdateNuGetPackage (project, "Test.Xam.NetStandard");
 
-				string expectedXml = Util.ToSystemEndings (File.ReadAllText (project.FileName.ChangeExtension (".csproj-saved")));
-				expectedXml = expectedXml.Replace ("$(SolutionDir)", solutionDirectory);
+        string expectedXml = Util.ToSystemEndings (File.ReadAllText (project.FileName.ChangeExtension (".csproj-saved")));
+        expectedXml = expectedXml.Replace ("$(SolutionDir)", solutionDirectory);
 
-				string actualXml = File.ReadAllText (project.FileName);
-				Assert.AreEqual (expectedXml, actualXml);
-			}
-		}
+        string actualXml = File.ReadAllText (project.FileName);
+        Assert.AreEqual (expectedXml, actualXml);
+      }
+    }
 
-		Task UpdateNuGetPackage (DotNetProject project, string packageId)
-		{
-			var solutionManager = new MonoDevelopSolutionManager (project.ParentSolution);
-			var context = CreateNuGetProjectContext (solutionManager.Settings);
+    Task UpdateNuGetPackage (DotNetProject project, string packageId)
+    {
+      var solutionManager = new MonoDevelopSolutionManager (project.ParentSolution);
+      var context = CreateNuGetProjectContext (solutionManager.Settings);
 
-			var packageManager = new MonoDevelopNuGetPackageManager (solutionManager);
+      var packageManager = new MonoDevelopNuGetPackageManager (solutionManager);
 
-			var action = new UpdateNuGetPackageAction (
-				solutionManager,
-				new DotNetProjectProxy (project),
-				context,
-				packageManager,
-				PackageManagementServices.PackageManagementEvents) {
-				PackageId = packageId
-			};
+      var action = new UpdateNuGetPackageAction (
+        solutionManager,
+        new DotNetProjectProxy (project),
+        context,
+        packageManager,
+        PackageManagementServices.PackageManagementEvents) {
+        PackageId = packageId
+      };
 
-			return Task.Run (() => {
-				action.Execute ();
-			});
-		}
-	}
+      return Task.Run (() => {
+        action.Execute ();
+      });
+    }
+  }
 }

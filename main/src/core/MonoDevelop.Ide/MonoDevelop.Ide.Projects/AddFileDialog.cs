@@ -36,72 +36,72 @@ using TreeModel = Gtk.ITreeModel;
 
 namespace MonoDevelop.Ide.Projects
 {
-	/// <summary>
-	/// Dialog which allows selecting files to be added to a project
-	/// </summary>
-	public class AddFileDialog: SelectFileDialog<AddFileDialogData>
-	{
-		public AddFileDialog (string title)
-		{
-			Title = title;
-			Action = MonoDevelop.Components.FileChooserAction.Open;
-			data.SelectMultiple = true;
-		}
+  /// <summary>
+  /// Dialog which allows selecting files to be added to a project
+  /// </summary>
+  public class AddFileDialog: SelectFileDialog<AddFileDialogData>
+  {
+    public AddFileDialog (string title)
+    {
+      Title = title;
+      Action = MonoDevelop.Components.FileChooserAction.Open;
+      data.SelectMultiple = true;
+    }
 
-		/// <summary>
-		/// Build actions from which the user can select the one to apply to the new file.
-		/// </summary>
-		public string[] BuildActions {
-			get { return data.BuildActions; }
-			set { data.BuildActions = value; }
-		}
+    /// <summary>
+    /// Build actions from which the user can select the one to apply to the new file.
+    /// </summary>
+    public string[] BuildActions {
+      get { return data.BuildActions; }
+      set { data.BuildActions = value; }
+    }
 
-		/// <summary>
-		/// Selected build action.
-		/// </summary>
-		public string OverrideAction {
-			get { return data.OverrideAction; }
-		}
+    /// <summary>
+    /// Selected build action.
+    /// </summary>
+    public string OverrideAction {
+      get { return data.OverrideAction; }
+    }
 
-		protected override bool RunDefault ()
-		{
-			FileSelector fdiag  = new FileSelector (data.Title);
+    protected override bool RunDefault ()
+    {
+      FileSelector fdiag  = new FileSelector (data.Title);
 
-			fdiag.ShowHidden = data.ShowHidden;
+      fdiag.ShowHidden = data.ShowHidden;
 
-			//add a combo that can be used to override the default build action
-			ComboBoxText combo = (ComboBoxText)(new ComboBox (data.BuildActions ?? new string[0]));
-			combo.Sensitive = false;
-			combo.Active = 0;
-			combo.RowSeparatorFunc = delegate (ITreeModel model, TreeIter iter) {
-				return "--" == ((string) model.GetValue (iter, 0));
-			};
+      //add a combo that can be used to override the default build action
+      ComboBoxText combo = (ComboBoxText)(new ComboBox (data.BuildActions ?? new string[0]));
+      combo.Sensitive = false;
+      combo.Active = 0;
+      combo.RowSeparatorFunc = delegate (ITreeModel model, TreeIter iter) {
+        return "--" == ((string) model.GetValue (iter, 0));
+      };
 
-			CheckButton check = new CheckButton (GettextCatalog.GetString ("Override default build action"));
-			check.Toggled += delegate { combo.Sensitive = check.Active; };
+      CheckButton check = new CheckButton (GettextCatalog.GetString ("Override default build action"));
+      check.Toggled += delegate { combo.Sensitive = check.Active; };
 
-			HBox box = new HBox ();
-			fdiag.ExtraWidget = box;
-			box.PackStart (check, false, false, 4);
-			box.PackStart (combo, false, false, 4);
-			box.ShowAll ();
+      HBox box = new HBox ();
+      fdiag.ExtraWidget = box;
+      box.PackStart (check, false, false, 4);
+      box.PackStart (combo, false, false, 4);
+      box.ShowAll ();
 
-			SetDefaultProperties (fdiag);
+      SetDefaultProperties (fdiag);
 
-			int result;
+      int result;
 
-			try {
-				result = MessageService.RunCustomDialog (fdiag, data.TransientFor ?? MessageService.RootWindow);
-				GetDefaultProperties (fdiag);
-				if (check.Active)
-					data.OverrideAction = combo.ActiveText;
-				else
-					data.OverrideAction = null;
-				return result == (int) Gtk.ResponseType.Ok;
-			} finally {
-				fdiag.Destroy ();
-				fdiag.Dispose ();
-			}
-		}
-	}
+      try {
+        result = MessageService.RunCustomDialog (fdiag, data.TransientFor ?? MessageService.RootWindow);
+        GetDefaultProperties (fdiag);
+        if (check.Active)
+          data.OverrideAction = combo.ActiveText;
+        else
+          data.OverrideAction = null;
+        return result == (int) Gtk.ResponseType.Ok;
+      } finally {
+        fdiag.Destroy ();
+        fdiag.Dispose ();
+      }
+    }
+  }
 }

@@ -36,49 +36,49 @@ using MonoDevelop.MacInterop;
 
 namespace MonoDevelop.MacIntegration
 {
-	class MDAccessoryViewBox : MDBox
-	{
-		readonly List<MDAlignment> labels = new List<MDAlignment> ();
-		readonly List<MDAlignment> controls = new List<MDAlignment> ();
+  class MDAccessoryViewBox : MDBox
+  {
+    readonly List<MDAlignment> labels = new List<MDAlignment> ();
+    readonly List<MDAlignment> controls = new List<MDAlignment> ();
 
-		public MDAccessoryViewBox () : base (LayoutDirection.Vertical, 2, 2)
-		{
-		}
+    public MDAccessoryViewBox () : base (LayoutDirection.Vertical, 2, 2)
+    {
+    }
 
-		public void AddControl (NSControl control, string text)
-		{
-			int minWidth = string.IsNullOrEmpty (text) ? 0 : 200;
-			var labelAlignment = new MDAlignment (new MDLabel (text) { Alignment = NSTextAlignment.Right }, true);
-			labels.Add (labelAlignment);
+    public void AddControl (NSControl control, string text)
+    {
+      int minWidth = string.IsNullOrEmpty (text) ? 0 : 200;
+      var labelAlignment = new MDAlignment (new MDLabel (text) { Alignment = NSTextAlignment.Right }, true);
+      labels.Add (labelAlignment);
 
-			var controlAlignment = new MDAlignment (control, true) { MinWidth = minWidth };
-			controls.Add (controlAlignment);
+      var controlAlignment = new MDAlignment (control, true) { MinWidth = minWidth };
+      controls.Add (controlAlignment);
 
-			Add (new MDBox (LayoutDirection.Horizontal, 2, 0) {
-				{ labelAlignment },
-				{ controlAlignment },
-			});
-		}
+      Add (new MDBox (LayoutDirection.Horizontal, 2, 0) {
+        { labelAlignment },
+        { controlAlignment },
+      });
+    }
 
-		public override void Layout ()
-		{
-			if (labels.Count > 0) {
-				float w = labels.Max (l => l.MinWidth);
-				foreach (var l in labels) {
-					l.MinWidth = w;
-					l.XAlign = LayoutAlign.Begin;
-				}
-			}
+    public override void Layout ()
+    {
+      if (labels.Count > 0) {
+        float w = labels.Max (l => l.MinWidth);
+        foreach (var l in labels) {
+          l.MinWidth = w;
+          l.XAlign = LayoutAlign.Begin;
+        }
+      }
 
-			if (controls.Count > 0) {
-				float w = controls.Max (c => c.MinWidth);
-				foreach (var c in controls) {
-					c.MinWidth = w;
-					c.XAlign = LayoutAlign.Begin;
-				}
-			}
+      if (controls.Count > 0) {
+        float w = controls.Max (c => c.MinWidth);
+        foreach (var c in controls) {
+          c.MinWidth = w;
+          c.XAlign = LayoutAlign.Begin;
+        }
+      }
 
-			base.Layout ();
-		}
-	}
+      base.Layout ();
+    }
+  }
 }

@@ -30,41 +30,41 @@ using System.Linq;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdatedPackagesMonitor : IDisposable
-	{
-		List<IDotNetProject> projects;
-		List<IDotNetProject> projectsNotUpdated = new List<IDotNetProject> ();
+  internal class UpdatedPackagesMonitor : IDisposable
+  {
+    List<IDotNetProject> projects;
+    List<IDotNetProject> projectsNotUpdated = new List<IDotNetProject> ();
 
-		public UpdatedPackagesMonitor (IDotNetProject project)
-			: this (new IDotNetProject [] { project })
-		{
-		}
+    public UpdatedPackagesMonitor (IDotNetProject project)
+      : this (new IDotNetProject [] { project })
+    {
+    }
 
-		public UpdatedPackagesMonitor (IEnumerable<IDotNetProject> projects)
-		{
-			this.projects = projects.ToList ();
-			PackageManagementServices.PackageManagementEvents.NoUpdateFound += NoUpdateFound;
-		}
+    public UpdatedPackagesMonitor (IEnumerable<IDotNetProject> projects)
+    {
+      this.projects = projects.ToList ();
+      PackageManagementServices.PackageManagementEvents.NoUpdateFound += NoUpdateFound;
+    }
 
-		void NoUpdateFound (object sender, DotNetProjectEventArgs e)
-		{
-			projectsNotUpdated.Add (e.Project);
-		}
+    void NoUpdateFound (object sender, DotNetProjectEventArgs e)
+    {
+      projectsNotUpdated.Add (e.Project);
+    }
 
-		public void Dispose ()
-		{
-			PackageManagementServices.PackageManagementEvents.NoUpdateFound -= NoUpdateFound;
-		}
+    public void Dispose ()
+    {
+      PackageManagementServices.PackageManagementEvents.NoUpdateFound -= NoUpdateFound;
+    }
 
-		public bool AnyPackagesUpdated ()
-		{
-			return projects.Any (project => IsProjectUpdated (project));
-		}
+    public bool AnyPackagesUpdated ()
+    {
+      return projects.Any (project => IsProjectUpdated (project));
+    }
 
-		bool IsProjectUpdated (IDotNetProject project)
-		{
-			return !projectsNotUpdated.Any (project.Equals);
-		}
-	}
+    bool IsProjectUpdated (IDotNetProject project)
+    {
+      return !projectsNotUpdated.Any (project.Equals);
+    }
+  }
 }
 

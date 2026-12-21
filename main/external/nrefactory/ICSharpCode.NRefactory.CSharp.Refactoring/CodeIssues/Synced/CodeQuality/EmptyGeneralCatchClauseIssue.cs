@@ -30,47 +30,47 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// A catch clause that catches System.Exception and has an empty body
-	/// </summary>
-	[IssueDescription("Empty general catch clause",
-	                  Description= "A catch clause that catches System.Exception and has an empty body",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "EmptyGeneralCatchClause")]
-	public class EmptyGeneralCatchClauseIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<EmptyGeneralCatchClauseIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx, EmptyGeneralCatchClauseIssue issueProvider) : base (ctx, issueProvider)
-			{
-			}
-			
-			public override void VisitCatchClause(CatchClause catchClause)
-			{
-				base.VisitCatchClause(catchClause);
+  /// <summary>
+  /// A catch clause that catches System.Exception and has an empty body
+  /// </summary>
+  [IssueDescription("Empty general catch clause",
+                    Description= "A catch clause that catches System.Exception and has an empty body",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "EmptyGeneralCatchClause")]
+  public class EmptyGeneralCatchClauseIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<EmptyGeneralCatchClauseIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx, EmptyGeneralCatchClauseIssue issueProvider) : base (ctx, issueProvider)
+      {
+      }
+      
+      public override void VisitCatchClause(CatchClause catchClause)
+      {
+        base.VisitCatchClause(catchClause);
 
-				AstType type = catchClause.Type;
-				if (!type.IsNull) {
-					var resolvedType = ctx.Resolve(type);
+        AstType type = catchClause.Type;
+        if (!type.IsNull) {
+          var resolvedType = ctx.Resolve(type);
 
-					if (resolvedType.IsError ||
-						!resolvedType.Type.Namespace.Equals("System") || !resolvedType.Type.Name.Equals("Exception"))
-						return;
-				}
+          if (resolvedType.IsError ||
+            !resolvedType.Type.Namespace.Equals("System") || !resolvedType.Type.Name.Equals("Exception"))
+            return;
+        }
 
-				var body = catchClause.Body;
-				if (body.Statements.Any())
-					return;
+        var body = catchClause.Body;
+        if (body.Statements.Any())
+          return;
 
-				AddIssue(new CodeIssue(catchClause.CatchToken, ctx.TranslateString("Empty general catch clause suppresses any error")));
-			}
-		}
-	}
+        AddIssue(new CodeIssue(catchClause.CatchToken, ctx.TranslateString("Empty general catch clause suppresses any error")));
+      }
+    }
+  }
 }
 

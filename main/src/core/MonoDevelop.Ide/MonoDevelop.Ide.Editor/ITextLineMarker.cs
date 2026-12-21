@@ -28,59 +28,59 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Old editor")]
-	public interface ITextLineMarker
-	{
-		IDocumentLine Line {
-			get;
-		}
+  [Obsolete ("Old editor")]
+  public interface ITextLineMarker
+  {
+    IDocumentLine Line {
+      get;
+    }
 
-		bool IsVisible {
-			get;
-			set;
-		}
+    bool IsVisible {
+      get;
+      set;
+    }
 
-		object Tag {
-			get;
-			set;
-		}
-	}
+    object Tag {
+      get;
+      set;
+    }
+  }
 
-	[Obsolete ("Old editor")]
-	public enum UrlType
-	{
-		Unknown,
-		Url,
-		Email
-	}
+  [Obsolete ("Old editor")]
+  public enum UrlType
+  {
+    Unknown,
+    Url,
+    Email
+  }
 
-	[Obsolete ("Old editor")]
-	public interface IUrlTextLineMarker : ITextLineMarker
-	{
-		UrlType UrlType {
-			get;
-		}
+  [Obsolete ("Old editor")]
+  public interface IUrlTextLineMarker : ITextLineMarker
+  {
+    UrlType UrlType {
+      get;
+    }
 
-		string Url {
-			get;
-		}
-	}
+    string Url {
+      get;
+    }
+  }
 
-	[Obsolete ("Old editor")]
-	public interface ICurrentDebugLineTextMarker :  ITextLineMarker
-	{
+  [Obsolete ("Old editor")]
+  public interface ICurrentDebugLineTextMarker :  ITextLineMarker
+  {
 
-	}
+  }
 
-	[Obsolete ("Old editor")]
-	public interface IMessageBubbleLineMarker : ITextLineMarker
-	{
-		int TaskCount { get; }
+  [Obsolete ("Old editor")]
+  public interface IMessageBubbleLineMarker : ITextLineMarker
+  {
+    int TaskCount { get; }
 
-		MonoDevelop.Ide.Tasks.TaskListEntry PrimaryTask { get; set; }
+    MonoDevelop.Ide.Tasks.TaskListEntry PrimaryTask { get; set; }
 
-		IEnumerable<MonoDevelop.Ide.Tasks.TaskListEntry> Tasks { get; }
+    IEnumerable<MonoDevelop.Ide.Tasks.TaskListEntry> Tasks { get; }
 
-		void AddTask (MonoDevelop.Ide.Tasks.TaskListEntry task);
-	}
+    void AddTask (MonoDevelop.Ide.Tasks.TaskListEntry task);
+  }
 }

@@ -27,17 +27,17 @@
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	partial class CSharpTextPasteHandler
-	{
-		/// <summary>
-		///     Types of text-paste strategies.
-		/// </summary>
-		public enum PasteStrategy : byte
-		{
-			PlainText = 0,
-			StringLiteral = 1,
-			VerbatimString = 2
-		}
+  partial class CSharpTextPasteHandler
+  {
+    /// <summary>
+    ///     Types of text-paste strategies.
+    /// </summary>
+    public enum PasteStrategy : byte
+    {
+      PlainText = 0,
+      StringLiteral = 1,
+      VerbatimString = 2
+    }
 
-	}
+  }
 }

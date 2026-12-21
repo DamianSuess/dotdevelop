@@ -30,43 +30,43 @@ using System.IO;
 
 namespace Mono.TextEditor.Utils
 {
-	sealed class ImmutableTextTextReader : TextReader
-	{
-		readonly ImmutableText immutableText;
+  sealed class ImmutableTextTextReader : TextReader
+  {
+    readonly ImmutableText immutableText;
 
-		int index;
+    int index;
 
-		public ImmutableTextTextReader(ImmutableText immutableText)
-		{
-			if (immutableText == null)
-				throw new ArgumentNullException(nameof (immutableText));
-			this.immutableText = immutableText;
-		}
+    public ImmutableTextTextReader(ImmutableText immutableText)
+    {
+      if (immutableText == null)
+        throw new ArgumentNullException(nameof (immutableText));
+      this.immutableText = immutableText;
+    }
 
-		public override int Peek()
-		{
-			if (index >= immutableText.Length)
-				return -1;
-			return immutableText[index];
-		}
+    public override int Peek()
+    {
+      if (index >= immutableText.Length)
+        return -1;
+      return immutableText[index];
+    }
 
-		public override int Read()
-		{
-			if (index >= immutableText.Length)
-				return -1;
-			return immutableText[index++];
-		}
+    public override int Read()
+    {
+      if (index >= immutableText.Length)
+        return -1;
+      return immutableText[index++];
+    }
 
-		public override int Read(char[] buffer, int index, int count)
-		{
-			if (immutableText == null)
-				return 0;
-			count = System.Math.Min (this.index + count, immutableText.Length) - this.index;
-			if (count <= 0)
-				return  0;
-			immutableText.CopyTo (this.index, buffer, index, count);
-			this.index += count;
-			return count;
-		}
-	}
+    public override int Read(char[] buffer, int index, int count)
+    {
+      if (immutableText == null)
+        return 0;
+      count = System.Math.Min (this.index + count, immutableText.Length) - this.index;
+      if (count <= 0)
+        return  0;
+      immutableText.CopyTo (this.index, buffer, index, count);
+      this.index += count;
+      return count;
+    }
+  }
 }

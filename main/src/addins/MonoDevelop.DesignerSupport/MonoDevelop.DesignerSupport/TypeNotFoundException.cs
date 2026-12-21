@@ -32,24 +32,24 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.DesignerSupport
 {
-	public class TypeNotFoundException : ErrorInFileException
-	{
-		string className;
-		
-		public TypeNotFoundException (string className, DocumentLocation location, string fileName)
-			: base (location, fileName)
-		{
-			this.ClassName = className;
-		}
-		
-		public string ClassName {
-			get { return className; }
-			set { className = value; }
-		}
-		
-		public override string ToString ()
-		{
-			return GettextCatalog.GetString ("Could not find type '{0}'.", className);
-		}
-	}
+  public class TypeNotFoundException : ErrorInFileException
+  {
+    string className;
+    
+    public TypeNotFoundException (string className, DocumentLocation location, string fileName)
+      : base (location, fileName)
+    {
+      this.ClassName = className;
+    }
+    
+    public string ClassName {
+      get { return className; }
+      set { className = value; }
+    }
+    
+    public override string ToString ()
+    {
+      return GettextCatalog.GetString ("Could not find type '{0}'.", className);
+    }
+  }
 }

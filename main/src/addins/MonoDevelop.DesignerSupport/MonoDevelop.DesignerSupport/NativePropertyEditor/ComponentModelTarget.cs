@@ -28,20 +28,20 @@
 
 namespace MonoDevelop.DesignerSupport
 {
-	/// <summary>
-	/// This component model target allows include additional providers to handle properties 
-	/// </summary>
-	class ComponentModelTarget
-	{
-		public ComponentModelTarget (object target, object [] providers)
-		{
-			Target = target;
-			Providers = providers;
-		}
+  /// <summary>
+  /// This component model target allows include additional providers to handle properties 
+  /// </summary>
+  class ComponentModelTarget
+  {
+    public ComponentModelTarget (object target, object [] providers)
+    {
+      Target = target;
+      Providers = providers;
+    }
 
-		public object Target { get; }
-		public object[] Providers { get; }
-	}
+    public object Target { get; }
+    public object[] Providers { get; }
+  }
 }
 
 #endif

@@ -38,81 +38,81 @@ using Gtk;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	internal class RunOptionsPanel : MultiConfigItemOptionsPanel
-	{
-		RunOptionsPanelWidget  widget;
-		
-		public override Control CreatePanelWidget()
-		{
-			return (widget = new RunOptionsPanelWidget ());
-		}
-		
-		public override bool ValidateChanges ()
-		{
-			return widget.ValidateChanges ();
-		}
-		
-		public override void LoadConfigData ()
-		{
-			widget.Load (ConfiguredProject, (ProjectConfiguration) CurrentConfiguration);
-		}
+  internal class RunOptionsPanel : MultiConfigItemOptionsPanel
+  {
+    RunOptionsPanelWidget  widget;
+    
+    public override Control CreatePanelWidget()
+    {
+      return (widget = new RunOptionsPanelWidget ());
+    }
+    
+    public override bool ValidateChanges ()
+    {
+      return widget.ValidateChanges ();
+    }
+    
+    public override void LoadConfigData ()
+    {
+      widget.Load (ConfiguredProject, (ProjectConfiguration) CurrentConfiguration);
+    }
 
-		
-		public override void ApplyChanges()
-		{
-			widget.Store ();
-		}
-	}	
-	
-	public partial class RunOptionsPanelWidget : Gtk.Bin
-	{
-		ProjectConfiguration configuration;
+    
+    public override void ApplyChanges()
+    {
+      widget.Store ();
+    }
+  }  
+  
+  public partial class RunOptionsPanelWidget : Gtk.Bin
+  {
+    ProjectConfiguration configuration;
 
-		public RunOptionsPanelWidget()
-		{
-			this.Build();
-			externalConsoleCheckButton.Toggled += new EventHandler (ExternalConsoleToggle);
-		}
-		
-		public void Load (Project project, ProjectConfiguration config)
-		{	
-			this.configuration = config;
-			
-			parametersEntry.Text = configuration.CommandLineParameters;
-			externalConsoleCheckButton.Active = configuration.ExternalConsole;
-			pauseConsoleOutputCheckButton.Active = configuration.PauseConsoleOutput;
-			pauseConsoleOutputCheckButton.Sensitive = externalConsoleCheckButton.Active;
-			
-			envVarList.LoadValues (configuration.EnvironmentVariables);
-		}
+    public RunOptionsPanelWidget()
+    {
+      this.Build();
+      externalConsoleCheckButton.Toggled += new EventHandler (ExternalConsoleToggle);
+    }
+    
+    public void Load (Project project, ProjectConfiguration config)
+    {  
+      this.configuration = config;
+      
+      parametersEntry.Text = configuration.CommandLineParameters;
+      externalConsoleCheckButton.Active = configuration.ExternalConsole;
+      pauseConsoleOutputCheckButton.Active = configuration.PauseConsoleOutput;
+      pauseConsoleOutputCheckButton.Sensitive = externalConsoleCheckButton.Active;
+      
+      envVarList.LoadValues (configuration.EnvironmentVariables);
+    }
 
-		public bool ValidateChanges ()
-		{
-			return true;
-		}
-		
-		public void Store ()
-		{	
-			if (configuration == null)
-				return;
-			
-			configuration.CommandLineParameters = parametersEntry.Text;
-			configuration.ExternalConsole = externalConsoleCheckButton.Active;
-			configuration.PauseConsoleOutput = pauseConsoleOutputCheckButton.Active;
-			
-			configuration.EnvironmentVariables.Clear ();
-			envVarList.StoreValues (configuration.EnvironmentVariables);
-		}
-		
-		void ExternalConsoleToggle (object sender, EventArgs e)
-		{
-			if (externalConsoleCheckButton.Active) {
- 				pauseConsoleOutputCheckButton.Sensitive = true;
-				pauseConsoleOutputCheckButton.Active = true;
-			} else {
- 				pauseConsoleOutputCheckButton.Sensitive = false;
-				pauseConsoleOutputCheckButton.Active = false;
-			}
-		}		
-	}
+    public bool ValidateChanges ()
+    {
+      return true;
+    }
+    
+    public void Store ()
+    {  
+      if (configuration == null)
+        return;
+      
+      configuration.CommandLineParameters = parametersEntry.Text;
+      configuration.ExternalConsole = externalConsoleCheckButton.Active;
+      configuration.PauseConsoleOutput = pauseConsoleOutputCheckButton.Active;
+      
+      configuration.EnvironmentVariables.Clear ();
+      envVarList.StoreValues (configuration.EnvironmentVariables);
+    }
+    
+    void ExternalConsoleToggle (object sender, EventArgs e)
+    {
+      if (externalConsoleCheckButton.Active) {
+         pauseConsoleOutputCheckButton.Sensitive = true;
+        pauseConsoleOutputCheckButton.Active = true;
+      } else {
+         pauseConsoleOutputCheckButton.Sensitive = false;
+        pauseConsoleOutputCheckButton.Active = false;
+      }
+    }    
+  }
 }

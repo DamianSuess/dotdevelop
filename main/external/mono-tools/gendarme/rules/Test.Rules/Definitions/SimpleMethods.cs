@@ -2,8 +2,8 @@
 // Test.Rules.Definitions.SimpleMethods
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Daniel Abramov <ex@vingrad.ru>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Daniel Abramov
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -39,72 +39,72 @@ using Mono.Cecil;
 
 namespace Test.Rules.Definitions {
 
-	/// <summary>
-	/// Class that holds references to some widely-used methods while testing.
-	/// </summary>
-	public class SimpleMethods {
+  /// <summary>
+  /// Class that holds references to some widely-used methods while testing.
+  /// </summary>
+  public class SimpleMethods {
 
-		/// <summary>
-		/// A method to be used as an external one.
-		/// </summary>
-		[DllImport ("libc.so")]
-		private static extern void strncpy (StringBuilder dest, string src, uint n);
+    /// <summary>
+    /// A method to be used as an external one.
+    /// </summary>
+    [DllImport ("libc.so")]
+    private static extern void strncpy (StringBuilder dest, string src, uint n);
 
-		private SimpleMethods ()
-		{
-		}
+    private SimpleMethods ()
+    {
+    }
 
-		/// <summary>
-		/// Just a simple instance method with empty body.
-		/// </summary>
-		private void DoNothing ()
-		{
-		}
+    /// <summary>
+    /// Just a simple instance method with empty body.
+    /// </summary>
+    private void DoNothing ()
+    {
+    }
 
-		/// <summary>
-		/// A method decorated with the [GeneratedCode] attribute
-		/// </summary>
-		[GeneratedCode ("Gendarme", "2.2")]
-		private string Generated ()
-		{
-			return String.Empty;
-		}
+    /// <summary>
+    /// A method decorated with the [GeneratedCode] attribute
+    /// </summary>
+    [GeneratedCode ("Gendarme", "2.2")]
+    private string Generated ()
+    {
+      return String.Empty;
+    }
 
-		private static MethodDefinition external_method;
-		private static MethodDefinition empty_method;
-		private static MethodDefinition generated_method;
+    private static MethodDefinition external_method;
+    private static MethodDefinition empty_method;
+    private static MethodDefinition generated_method;
 
-		/// <value>
-		/// Gets a MethodDefinition to private and static external method.
-		/// </value>
-		public static MethodDefinition ExternalMethod {
-			get {
-				if (external_method == null)
-					external_method = DefinitionLoader.GetMethodDefinition<SimpleMethods> ("strncpy");
-				return external_method;
-			}
-		}
+    /// <value>
+    /// Gets a MethodDefinition to private and static external method.
+    /// </value>
+    public static MethodDefinition ExternalMethod {
+      get {
+        if (external_method == null)
+          external_method = DefinitionLoader.GetMethodDefinition<SimpleMethods> ("strncpy");
+        return external_method;
+      }
+    }
 
-		/// <value>
-		/// Gets a MethodDefinition to private instance empty method. 
-		/// </value>
-		public static MethodDefinition EmptyMethod {
-			get {
-				if (empty_method == null)
-					empty_method = DefinitionLoader.GetMethodDefinition<SimpleMethods> ("DoNothing");
-				return empty_method;
-			}
-		}
+    /// <value>
+    /// Gets a MethodDefinition to private instance empty method. 
+    /// </value>
+    public static MethodDefinition EmptyMethod {
+      get {
+        if (empty_method == null)
+          empty_method = DefinitionLoader.GetMethodDefinition<SimpleMethods> ("DoNothing");
+        return empty_method;
+      }
+    }
 
-		/// <value>
-		/// Gets a MethodDefinition to private instance generated method. 
-		/// </value>
-		public static MethodDefinition GeneratedCodeMethod {
-			get {
-				if (generated_method == null)
-					generated_method = DefinitionLoader.GetMethodDefinition<SimpleMethods> ("Generated");
-				return generated_method;
-			}
-		}
-	}
+    /// <value>
+    /// Gets a MethodDefinition to private instance generated method. 
+    /// </value>
+    public static MethodDefinition GeneratedCodeMethod {
+      get {
+        if (generated_method == null)
+          generated_method = DefinitionLoader.GetMethodDefinition<SimpleMethods> ("Generated");
+        return generated_method;
+      }
+    }
+  }
 }

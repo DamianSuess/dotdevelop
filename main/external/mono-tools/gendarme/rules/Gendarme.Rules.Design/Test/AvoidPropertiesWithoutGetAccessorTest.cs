@@ -2,7 +2,7 @@
 // Unit tests for AvoidPropertiesWithoutGetAccessorRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -33,120 +33,120 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	public abstract class PublicAbstract {
-		public abstract int Value { get; set; }
-	}
+  public abstract class PublicAbstract {
+    public abstract int Value { get; set; }
+  }
 
-	public abstract class PublicAbstractGetOnly {
-		public abstract int Value { get; }
-	}
+  public abstract class PublicAbstractGetOnly {
+    public abstract int Value { get; }
+  }
 
-	public abstract class PublicAbstractSetOnly {
-		public abstract int Value { set; }
-	}
+  public abstract class PublicAbstractSetOnly {
+    public abstract int Value { set; }
+  }
 
-	public interface IPublic {
-		int Value { get; set; }
-	}
+  public interface IPublic {
+    int Value { get; set; }
+  }
 
-	public interface IPublicGetOnly {
-		int Value { get; }
-	}
+  public interface IPublicGetOnly {
+    int Value { get; }
+  }
 
-	public interface IPublicSetOnly {
-		int Value { set; }
-	}
+  public interface IPublicSetOnly {
+    int Value { set; }
+  }
 
-	public class PublicClassInterface : IPublic {
-		public int Value {
-			get { throw new NotImplementedException (); }
-			set { throw new NotImplementedException (); }
-		}
-	}
+  public class PublicClassInterface : IPublic {
+    public int Value {
+      get { throw new NotImplementedException (); }
+      set { throw new NotImplementedException (); }
+    }
+  }
 
-	public class PublicClassExplicitInterface : IPublic {
-		int IPublic.Value {
-			get { throw new NotImplementedException (); }
-			set { throw new NotImplementedException (); }
-		}
-	}
+  public class PublicClassExplicitInterface : IPublic {
+    int IPublic.Value {
+      get { throw new NotImplementedException (); }
+      set { throw new NotImplementedException (); }
+    }
+  }
 
-	public class PublicClass {
-		public int Value {
-			get { throw new NotImplementedException (); }
-			set { throw new NotImplementedException (); }
-		}
-	}
+  public class PublicClass {
+    public int Value {
+      get { throw new NotImplementedException (); }
+      set { throw new NotImplementedException (); }
+    }
+  }
 
-	public class PublicSetOnlyInheritClass : PublicAbstractSetOnly {
-		public override int Value {
-			set { throw new NotImplementedException (); }
-		}
-	}
+  public class PublicSetOnlyInheritClass : PublicAbstractSetOnly {
+    public override int Value {
+      set { throw new NotImplementedException (); }
+    }
+  }
 
-	public class PublicSetOnlyImplementClass : IPublicSetOnly {
-		public int Value {
-			set { throw new NotImplementedException (); }
-		}
-	}
+  public class PublicSetOnlyImplementClass : IPublicSetOnly {
+    public int Value {
+      set { throw new NotImplementedException (); }
+    }
+  }
 
 #if false
-	// this cannot be compiled with CSC - error CS0082
-	public class PublicGetIsNotAGetterClass : IPublicSetOnly {
+  // this cannot be compiled with CSC - error CS0082
+  public class PublicGetIsNotAGetterClass : IPublicSetOnly {
 
-		// try to confuse the rule
-		public int get_Value ()
-		{
-			return 42;
-		}
+    // try to confuse the rule
+    public int get_Value ()
+    {
+      return 42;
+    }
 
-		public int Value {
-			set { throw new NotImplementedException (); }
-		}
-	}
+    public int Value {
+      set { throw new NotImplementedException (); }
+    }
+  }
 #endif
-	public class PublicSetIsNotASetterClass {
+  public class PublicSetIsNotASetterClass {
 
-		public void set_Value ()
-		{
-		}
-	}
+    public void set_Value ()
+    {
+    }
+  }
 
-	[TestFixture]
-	public class AvoidPropertiesWithoutGetAccessorTest : TypeRuleTestFixture<AvoidPropertiesWithoutGetAccessorRule> {
+  [TestFixture]
+  public class AvoidPropertiesWithoutGetAccessorTest : TypeRuleTestFixture<AvoidPropertiesWithoutGetAccessorRule> {
 
-		[Test]
-		public void WithNoProperties ()
-		{
-			AssertRuleDoesNotApply<AvoidPropertiesWithoutGetAccessorTest> ();
-		}
+    [Test]
+    public void WithNoProperties ()
+    {
+      AssertRuleDoesNotApply<AvoidPropertiesWithoutGetAccessorTest> ();
+    }
 
-		[Test]
-		public void WithBothGetAndSet ()
-		{
-			AssertRuleSuccess<PublicAbstract> ();
-			AssertRuleSuccess<IPublic> ();
-			AssertRuleSuccess<PublicClass> ();
-			AssertRuleSuccess<PublicClassExplicitInterface> ();
-			AssertRuleSuccess<PublicClassInterface> ();
-		}
+    [Test]
+    public void WithBothGetAndSet ()
+    {
+      AssertRuleSuccess<PublicAbstract> ();
+      AssertRuleSuccess<IPublic> ();
+      AssertRuleSuccess<PublicClass> ();
+      AssertRuleSuccess<PublicClassExplicitInterface> ();
+      AssertRuleSuccess<PublicClassInterface> ();
+    }
 
-		[Test]
-		public void WithOnlyGet ()
-		{
-			AssertRuleSuccess<PublicAbstractGetOnly> ();
-			AssertRuleSuccess<IPublicGetOnly> ();
-		}
+    [Test]
+    public void WithOnlyGet ()
+    {
+      AssertRuleSuccess<PublicAbstractGetOnly> ();
+      AssertRuleSuccess<IPublicGetOnly> ();
+    }
 
-		[Test]
-		public void WithOnlySet ()
-		{
-			AssertRuleFailure<PublicAbstractSetOnly> (1);
-			AssertRuleFailure<IPublicSetOnly> (1);
-			AssertRuleFailure<PublicSetOnlyInheritClass> (1);
-			AssertRuleFailure<PublicSetOnlyImplementClass> (1);
+    [Test]
+    public void WithOnlySet ()
+    {
+      AssertRuleFailure<PublicAbstractSetOnly> (1);
+      AssertRuleFailure<IPublicSetOnly> (1);
+      AssertRuleFailure<PublicSetOnlyInheritClass> (1);
+      AssertRuleFailure<PublicSetOnlyImplementClass> (1);
 
-			AssertRuleDoesNotApply<PublicSetIsNotASetterClass> ();
-		}
-	}
+      AssertRuleDoesNotApply<PublicSetIsNotASetterClass> ();
+    }
+  }
 }

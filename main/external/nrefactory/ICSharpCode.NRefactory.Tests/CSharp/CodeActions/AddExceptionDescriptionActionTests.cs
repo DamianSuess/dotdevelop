@@ -28,14 +28,14 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class AddExceptionDescriptionActionTests : ContextActionTestBase
-	{
+  [TestFixture]
+  public class AddExceptionDescriptionActionTests : ContextActionTestBase
+  {
 
-		[Test]
-		public void TestPlainEntity()
-		{
-			TestWrongContext<AddExceptionDescriptionAction>(@"using System;
+    [Test]
+    public void TestPlainEntity()
+    {
+      TestWrongContext<AddExceptionDescriptionAction>(@"using System;
 public class Test
 {
 	public void Bar(Test test)
@@ -45,12 +45,12 @@ public class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestAddToExistingDocumentation()
-		{
-			Test<AddExceptionDescriptionAction>(@"using System;
+    [Test]
+    public void TestAddToExistingDocumentation()
+    {
+      Test<AddExceptionDescriptionAction>(@"using System;
 public class Test
 {
 	/// <summary>
@@ -78,12 +78,12 @@ public class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestAlreadyAdded()
-		{
-			TestWrongContext<AddExceptionDescriptionAction>(@"
+    }
+  
+    [Test]
+    public void TestAlreadyAdded()
+    {
+      TestWrongContext<AddExceptionDescriptionAction>(@"
 using System;
 public class Test
 {
@@ -95,7 +95,7 @@ public class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

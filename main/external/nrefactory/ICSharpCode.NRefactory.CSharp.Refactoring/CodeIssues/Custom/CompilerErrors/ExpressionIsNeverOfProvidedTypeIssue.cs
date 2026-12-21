@@ -33,60 +33,60 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("CS0184:Given expression is never of the provided type",
-		Description = "CS0184:Given expression is never of the provided type.",
-		Category = IssueCategories.CompilerWarnings,
-		Severity = Severity.Warning)]
-	public class ExpressionIsNeverOfProvidedTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("CS0184:Given expression is never of the provided type",
+    Description = "CS0184:Given expression is never of the provided type.",
+    Category = IssueCategories.CompilerWarnings,
+    Severity = Severity.Warning)]
+  public class ExpressionIsNeverOfProvidedTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ExpressionIsNeverOfProvidedTypeIssue>
-		{
-			readonly CSharpConversions conversions;
+    class GatherVisitor : GatherVisitorBase<ExpressionIsNeverOfProvidedTypeIssue>
+    {
+      readonly CSharpConversions conversions;
 
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-				conversions = CSharpConversions.Get(ctx.Compilation);
-			}
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+        conversions = CSharpConversions.Get(ctx.Compilation);
+      }
 
-			public override void VisitIsExpression(IsExpression isExpression)
-			{
-				base.VisitIsExpression(isExpression);
+      public override void VisitIsExpression(IsExpression isExpression)
+      {
+        base.VisitIsExpression(isExpression);
 
-//				var conversions = CSharpConversions.Get(ctx.Compilation);
-				var exprType = ctx.Resolve(isExpression.Expression).Type;
-				var providedType = ctx.ResolveType(isExpression.Type);
+//        var conversions = CSharpConversions.Get(ctx.Compilation);
+        var exprType = ctx.Resolve(isExpression.Expression).Type;
+        var providedType = ctx.ResolveType(isExpression.Type);
 
-				if (exprType.Kind == TypeKind.Unknown || providedType.Kind == TypeKind.Unknown)
-					return;
-				if (IsValidReferenceOrBoxingConversion(exprType, providedType))
-					return;
-				
-				var exprTP = exprType as ITypeParameter;
-				var providedTP = providedType as ITypeParameter;
-				if (exprTP != null) {
-					if (IsValidReferenceOrBoxingConversion(exprTP.EffectiveBaseClass, providedType)
-					    && exprTP.EffectiveInterfaceSet.All(i => IsValidReferenceOrBoxingConversion(i, providedType)))
-						return;
-				}
-				if (providedTP != null) {
-					if (IsValidReferenceOrBoxingConversion(exprType, providedTP.EffectiveBaseClass))
-						return;
-				}
-				
-				AddIssue(new CodeIssue(isExpression, ctx.TranslateString("Given expression is never of the provided type")));
-			}
+        if (exprType.Kind == TypeKind.Unknown || providedType.Kind == TypeKind.Unknown)
+          return;
+        if (IsValidReferenceOrBoxingConversion(exprType, providedType))
+          return;
+        
+        var exprTP = exprType as ITypeParameter;
+        var providedTP = providedType as ITypeParameter;
+        if (exprTP != null) {
+          if (IsValidReferenceOrBoxingConversion(exprTP.EffectiveBaseClass, providedType)
+              && exprTP.EffectiveInterfaceSet.All(i => IsValidReferenceOrBoxingConversion(i, providedType)))
+            return;
+        }
+        if (providedTP != null) {
+          if (IsValidReferenceOrBoxingConversion(exprType, providedTP.EffectiveBaseClass))
+            return;
+        }
+        
+        AddIssue(new CodeIssue(isExpression, ctx.TranslateString("Given expression is never of the provided type")));
+      }
 
-			bool IsValidReferenceOrBoxingConversion(IType fromType, IType toType)
-			{
-				Conversion c = conversions.ExplicitConversion(fromType, toType);
-				return c.IsValid && (c.IsIdentityConversion || c.IsReferenceConversion || c.IsBoxingConversion || c.IsUnboxingConversion);
-			}
-		}
-	}
+      bool IsValidReferenceOrBoxingConversion(IType fromType, IType toType)
+      {
+        Conversion c = conversions.ExplicitConversion(fromType, toType);
+        return c.IsValid && (c.IsIdentityConversion || c.IsReferenceConversion || c.IsBoxingConversion || c.IsUnboxingConversion);
+      }
+    }
+  }
 }

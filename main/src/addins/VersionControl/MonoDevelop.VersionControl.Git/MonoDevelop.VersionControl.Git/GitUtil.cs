@@ -32,45 +32,45 @@ using LibGit2Sharp;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	static class GitUtil
-	{
-		public static string ToGitPath (this LibGit2Sharp.Repository repo, FilePath filePath)
-		{
-			return filePath.FullPath.ToRelative (repo.Info.WorkingDirectory).ToString ().Replace ('\\', '/');
-		}
+  static class GitUtil
+  {
+    public static string ToGitPath (this LibGit2Sharp.Repository repo, FilePath filePath)
+    {
+      return filePath.FullPath.ToRelative (repo.Info.WorkingDirectory).ToString ().Replace ('\\', '/');
+    }
 
-		public static IEnumerable<string> ToGitPath (this LibGit2Sharp.Repository repo, IEnumerable<FilePath> filePaths)
-		{
-			foreach (var p in filePaths)
-				yield return ToGitPath (repo, p);
-		}
+    public static IEnumerable<string> ToGitPath (this LibGit2Sharp.Repository repo, IEnumerable<FilePath> filePaths)
+    {
+      foreach (var p in filePaths)
+        yield return ToGitPath (repo, p);
+    }
 
-		public static FilePath FromGitPath (this LibGit2Sharp.Repository repo, string filePath)
-		{
-			filePath = filePath.Replace ('/', Path.DirectorySeparatorChar);
-			return Path.Combine (repo.Info.WorkingDirectory, filePath);
-		}
+    public static FilePath FromGitPath (this LibGit2Sharp.Repository repo, string filePath)
+    {
+      filePath = filePath.Replace ('/', Path.DirectorySeparatorChar);
+      return Path.Combine (repo.Info.WorkingDirectory, filePath);
+    }
 
-		/// <summary>
-		/// Compares two commits and returns a list of files that have changed
-		/// </summary>
-		public static TreeChanges CompareCommits (LibGit2Sharp.Repository repo, Commit reference, Commit compared)
-		{
-			return repo.Diff.Compare<TreeChanges> (reference != null ? reference.Tree : null, compared != null ? compared.Tree : null);
-		}
+    /// <summary>
+    /// Compares two commits and returns a list of files that have changed
+    /// </summary>
+    public static TreeChanges CompareCommits (LibGit2Sharp.Repository repo, Commit reference, Commit compared)
+    {
+      return repo.Diff.Compare<TreeChanges> (reference != null ? reference.Tree : null, compared != null ? compared.Tree : null);
+    }
 
-		public static TreeChanges GetChangedFiles (LibGit2Sharp.Repository repo, string refRev)
-		{
-			return GitUtil.CompareCommits (repo, repo.Lookup<Commit> (refRev), repo.Head.Tip);
-		}
+    public static TreeChanges GetChangedFiles (LibGit2Sharp.Repository repo, string refRev)
+    {
+      return GitUtil.CompareCommits (repo, repo.Lookup<Commit> (refRev), repo.Head.Tip);
+    }
 
-		public static LibGit2Sharp.Repository Init (string targetLocalPath, string url)
-		{
-			var path = LibGit2Sharp.Repository.Init (targetLocalPath);
-			var repo = new LibGit2Sharp.Repository (path);
-			if (!string.IsNullOrEmpty (url))
-				repo.Network.Remotes.Add ("origin", url);
-			return repo;
-		}
-	}
+    public static LibGit2Sharp.Repository Init (string targetLocalPath, string url)
+    {
+      var path = LibGit2Sharp.Repository.Init (targetLocalPath);
+      var repo = new LibGit2Sharp.Repository (path);
+      if (!string.IsNullOrEmpty (url))
+        repo.Network.Remotes.Add ("origin", url);
+      return repo;
+    }
+  }
 }

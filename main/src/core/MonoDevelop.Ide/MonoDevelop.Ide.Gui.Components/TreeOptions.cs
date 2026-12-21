@@ -30,32 +30,32 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Gui.Components
 {
-	public partial class ExtensibleTreeView
-	{
-		internal class TreeOptions : Dictionary<string,bool>, ITreeOptions
-		{
-			public TreeOptions ()
-			{
-			}
-			
-			public TreeOptions (ExtensibleTreeView pad)
-			{
-				this.Pad = pad;
-			}
-			
-			public ExtensibleTreeView Pad { get; set ;}
+  public partial class ExtensibleTreeView
+  {
+    internal class TreeOptions : Dictionary<string,bool>, ITreeOptions
+    {
+      public TreeOptions ()
+      {
+      }
+      
+      public TreeOptions (ExtensibleTreeView pad)
+      {
+        this.Pad = pad;
+      }
+      
+      public ExtensibleTreeView Pad { get; set ;}
 
-			public new bool this [string name] {
-				get {
-					bool val;
-					return base.TryGetValue (name, out val) && val;
-				}
-				set {
-					base [name] = value;
-					if (Pad != null)
-						Pad.RefreshTree ();
-				}
-			}
-		}
-	}
+      public new bool this [string name] {
+        get {
+          bool val;
+          return base.TryGetValue (name, out val) && val;
+        }
+        set {
+          base [name] = value;
+          if (Pad != null)
+            Pad.RefreshTree ();
+        }
+      }
+    }
+  }
 }

@@ -31,9 +31,9 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Tasks
 {
-	public interface ITaskListView
-	{
-		Control Content { get; }
-		Control[] ToolBarItems { get; }
-	}
+  public interface ITaskListView
+  {
+    Control Content { get; }
+    Control[] ToolBarItems { get; }
+  }
 }

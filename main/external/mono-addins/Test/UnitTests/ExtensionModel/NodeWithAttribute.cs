@@ -29,46 +29,46 @@ using Mono.Addins;
 
 namespace UnitTests
 {
-	[ExtensionNode (ExtensionAttributeType=typeof(TestNodeAttribute))]
-	public class NodeWithAttribute: ExtensionNode
-	{
-		[NodeAttribute]
-		protected string name;
-		
-		[NodeAttribute]
-		protected bool value;
-		
-		public string Name {
-			get { return this.name; }
-		}
+  [ExtensionNode (ExtensionAttributeType=typeof(TestNodeAttribute))]
+  public class NodeWithAttribute: ExtensionNode
+  {
+    [NodeAttribute]
+    protected string name;
+    
+    [NodeAttribute]
+    protected bool value;
+    
+    public string Name {
+      get { return this.name; }
+    }
 
-		public bool Value {
-			get { return this.value; }
-		}
-		
-		public NodeWithAttribute ()
-		{
-		}
-	}
-	
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
-	public class TestNodeAttribute: CustomExtensionAttribute
-	{
-		public TestNodeAttribute ()
-		{
-		}
-		
-		public TestNodeAttribute (string name, [NodeAttribute("value")] bool val)
-		{
-			Name = name;
-			Value = val;
-		}
-		
-		[NodeAttribute ("name")]
-		public string Name { get; set; }
-		
-		[NodeAttribute ("value")]
-		public bool Value;
-	}
+    public bool Value {
+      get { return this.value; }
+    }
+    
+    public NodeWithAttribute ()
+    {
+    }
+  }
+  
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
+  public class TestNodeAttribute: CustomExtensionAttribute
+  {
+    public TestNodeAttribute ()
+    {
+    }
+    
+    public TestNodeAttribute (string name, [NodeAttribute("value")] bool val)
+    {
+      Name = name;
+      Value = val;
+    }
+    
+    [NodeAttribute ("name")]
+    public string Name { get; set; }
+    
+    [NodeAttribute ("value")]
+    public bool Value;
+  }
 }
 

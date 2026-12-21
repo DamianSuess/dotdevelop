@@ -34,29 +34,29 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.CustomTools
 {
-	class MSBuildCustomTool : SingleProjectFileCustomTool
-	{
-		readonly string targetName;
+  class MSBuildCustomTool : SingleProjectFileCustomTool
+  {
+    readonly string targetName;
 
-		public MSBuildCustomTool (string targetName)
-		{
-			this.targetName = targetName;
-		}
+    public MSBuildCustomTool (string targetName)
+    {
+      this.targetName = targetName;
+    }
 
-		public override async Task Generate (ProgressMonitor monitor, Project project, ProjectFile file, SingleFileCustomToolResult result)
-		{
-			if (project == null) {
-				return;
-			}
+    public override async Task Generate (ProgressMonitor monitor, Project project, ProjectFile file, SingleFileCustomToolResult result)
+    {
+      if (project == null) {
+        return;
+      }
 
-			var buildResult = await project.PerformGeneratorAsync (monitor, IdeApp.Workspace.ActiveConfiguration, this.targetName);
+      var buildResult = await project.PerformGeneratorAsync (monitor, IdeApp.Workspace.ActiveConfiguration, this.targetName);
 
-			foreach (var err in buildResult.BuildResult.Errors) {
-				result.Errors.Add (new CompilerError (err.FileName, err.Line, err.Column, err.ErrorNumber, err.ErrorText) {
-					IsWarning = err.IsWarning
-				});
-			}
-		}
-	}
+      foreach (var err in buildResult.BuildResult.Errors) {
+        result.Errors.Add (new CompilerError (err.FileName, err.Line, err.Column, err.ErrorNumber, err.ErrorText) {
+          IsWarning = err.IsWarning
+        });
+      }
+    }
+  }
 }
 

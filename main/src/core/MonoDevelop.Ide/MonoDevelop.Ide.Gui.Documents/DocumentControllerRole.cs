@@ -26,11 +26,11 @@
 using System;
 namespace MonoDevelop.Ide.Gui.Documents
 {
-	public enum DocumentControllerRole
-	{
-		Source,
-		VisualDesign,
-		Preview,
-		Tool
-	}
+  public enum DocumentControllerRole
+  {
+    Source,
+    VisualDesign,
+    Preview,
+    Tool
+  }
 }

@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class IncorrectCallToGetHashCodeTests : InspectionActionTestBase
-	{
-		[Test]
-		public void SimpleCase()
-		{
-			var input = @"
+  [TestFixture]
+  public class IncorrectCallToGetHashCodeTests : InspectionActionTestBase
+  {
+    [Test]
+    public void SimpleCase()
+    {
+      var input = @"
 class Foo
 {
 	public override int GetHashCode()
@@ -44,15 +44,15 @@ class Foo
 		return base.GetHashCode();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-		
-		[Test]
-		public void NonObjectBase()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
+    
+    [Test]
+    public void NonObjectBase()
+    {
+      var input = @"
 class Foo
 {
 }
@@ -63,15 +63,15 @@ class Bar : Foo
 		return base.GetHashCode();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresCallsToOtherObjects()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresCallsToOtherObjects()
+    {
+      var input = @"
 interface IFoo
 {
 }
@@ -84,15 +84,15 @@ class Bar : IFoo
 		return foo.GetHashCode();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void DoesNotCheckOutsideOverriddenGetHashCode()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void DoesNotCheckOutsideOverriddenGetHashCode()
+    {
+      var input = @"
 class Foo
 {
 	public void Bar()
@@ -100,15 +100,15 @@ class Foo
 		return base.GetHashCode();
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void DoesNotWarnAboutCallsToOtherMethods()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void DoesNotWarnAboutCallsToOtherMethods()
+    {
+      var input = @"
 class Foo
 {
 	public override int GetHashCode()
@@ -117,10 +117,10 @@ class Foo
 		return 1;
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues(new IncorrectCallToObjectGetHashCodeIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }
 

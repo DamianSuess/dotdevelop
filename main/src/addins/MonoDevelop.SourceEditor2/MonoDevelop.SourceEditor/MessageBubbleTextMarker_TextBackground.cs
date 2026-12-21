@@ -32,8 +32,8 @@ using MonoDevelop.Debugger;
 
 namespace MonoDevelop.SourceEditor
 {
-	partial class MessageBubbleTextMarker : IBackgroundMarker
-	{
-	}
+  partial class MessageBubbleTextMarker : IBackgroundMarker
+  {
+  }
 }
 

@@ -34,108 +34,108 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	[ExtensionNodeChild (typeof(MimeTypeFileNode), "File")]
-	class MimeTypeNode: ExtensionNode
-	{
-		[NodeAttribute ("_description", Localizable=true)]
-		public string Description { get; private set; }
+  [ExtensionNodeChild (typeof(MimeTypeFileNode), "File")]
+  class MimeTypeNode: ExtensionNode
+  {
+    [NodeAttribute ("_description", Localizable=true)]
+    public string Description { get; private set; }
 
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute]
-		string icon;
-		
-		[NodeAttribute (Required=false)]
-		string baseType;
-		
-		[NodeAttribute (Required=false)]
-		protected bool isText;
+    [NodeAttribute]
+    string icon;
+    
+    [NodeAttribute (Required=false)]
+    string baseType;
+    
+    [NodeAttribute (Required=false)]
+    protected bool isText;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		/// <summary>
-		/// The name used by Roslyn to identify this language.
-		/// </summary>
-		[NodeAttribute ("roslynName", "The name used by Roslyn to identify this language", Required=false)]
-		public string RoslynName { get; private set; }
+    /// <summary>
+    /// The name used by Roslyn to identify this language.
+    /// </summary>
+    [NodeAttribute ("roslynName", "The name used by Roslyn to identify this language", Required=false)]
+    public string RoslynName { get; private set; }
 
-		[NodeAttribute ("contentType", "The content type name used by the Visual Studio editor to identify this language", Required = false)]
-		public string ContentType { get; private set; }
+    [NodeAttribute ("contentType", "The content type name used by the Visual Studio editor to identify this language", Required = false)]
+    public string ContentType { get; private set; }
 
-		FileNameEvalutor regex;
-		
-		public IconId Icon {
-			get => icon;
-			set => icon = value;
-		}
+    FileNameEvalutor regex;
+    
+    public IconId Icon {
+      get => icon;
+      set => icon = value;
+    }
 
-		public string BaseType {
-			get {
-				if (string.IsNullOrEmpty (baseType))
-					return isText ? "text/plain" : null;
-				else
-					return baseType;
-			}
-		}
+    public string BaseType {
+      get {
+        if (string.IsNullOrEmpty (baseType))
+          return isText ? "text/plain" : null;
+        else
+          return baseType;
+      }
+    }
 
-		string overrideId;
-		public new string Id => overrideId ?? (overrideId = base.Id);
+    string overrideId;
+    public new string Id => overrideId ?? (overrideId = base.Id);
 
-		//deserialization
-		public MimeTypeNode () { }
+    //deserialization
+    public MimeTypeNode () { }
 
-		public MimeTypeNode (string id, string baseType, string description, string icon, bool isText, string contentType)
-		{
-			overrideId = id;
-			this.baseType = baseType;
-			Description = description;
-			this.icon = icon;
-			this.isText = isText;
-			ContentType = contentType;
-		}
+    public MimeTypeNode (string id, string baseType, string description, string icon, bool isText, string contentType)
+    {
+      overrideId = id;
+      this.baseType = baseType;
+      Description = description;
+      this.icon = icon;
+      this.isText = isText;
+      ContentType = contentType;
+    }
 
-		public bool SupportsFile (string fileName)
-		{
-			if (regex == null)
-				regex = FileNameEvalutor.CreateFileNameEvaluator (GetPatterns ());
-			return regex.SupportsFile (fileName);
-		}
+    public bool SupportsFile (string fileName)
+    {
+      if (regex == null)
+        regex = FileNameEvalutor.CreateFileNameEvaluator (GetPatterns ());
+      return regex.SupportsFile (fileName);
+    }
 
-		IEnumerable<string> GetPatterns ()
-		{
-			foreach (MimeTypeFileNode node in ChildNodes)
-				yield return node.Pattern;
-		}
-		
-		protected override void OnChildNodeAdded (ExtensionNode node)
-		{
-			base.OnChildNodeAdded (node);
-			regex = null;
-		}
-		
-		protected override void OnChildNodeRemoved (ExtensionNode node)
-		{
-			base.OnChildNodeRemoved (node);
-			regex = null;
-		}
-	}
-	
-	class MimeTypeFileNode: ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+    IEnumerable<string> GetPatterns ()
+    {
+      foreach (MimeTypeFileNode node in ChildNodes)
+        yield return node.Pattern;
+    }
+    
+    protected override void OnChildNodeAdded (ExtensionNode node)
+    {
+      base.OnChildNodeAdded (node);
+      regex = null;
+    }
+    
+    protected override void OnChildNodeRemoved (ExtensionNode node)
+    {
+      base.OnChildNodeRemoved (node);
+      regex = null;
+    }
+  }
+  
+  class MimeTypeFileNode: ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute]
-		string pattern;
-		
-		public string Pattern {
-			get {
-				return pattern;
-			}
-			set {
-				pattern = value;
-			}
-		}
-	}
+    [NodeAttribute]
+    string pattern;
+    
+    public string Pattern {
+      get {
+        return pattern;
+      }
+      set {
+        pattern = value;
+      }
+    }
+  }
 }

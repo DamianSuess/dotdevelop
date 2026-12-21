@@ -27,29 +27,29 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public partial class ButtonBackend
-	{
-		void SetMiniModeGtk (bool miniMode)
-		{
-			if (miniMode) {
-				Widget.ExposeEvent += HandleExposeEvent;
-				Widget.SizeRequested += HandleSizeRequested;
-			}
-		}
+  public partial class ButtonBackend
+  {
+    void SetMiniModeGtk (bool miniMode)
+    {
+      if (miniMode) {
+        Widget.ExposeEvent += HandleExposeEvent;
+        Widget.SizeRequested += HandleSizeRequested;
+      }
+    }
 
-		void HandleSizeRequested (object o, Gtk.SizeRequestedArgs args)
-		{
-			args.Requisition = Widget.Child.SizeRequest ();
-		}
+    void HandleSizeRequested (object o, Gtk.SizeRequestedArgs args)
+    {
+      args.Requisition = Widget.Child.SizeRequest ();
+    }
 
-		[GLib.ConnectBefore]
-		void HandleExposeEvent (object o, Gtk.ExposeEventArgs args)
-		{
-			var gc = Widget.Style.BackgroundGC (Widget.State);
-			Widget.GdkWindow.DrawRectangle (gc, true, Widget.Allocation);
-			Widget.PropagateExpose (Widget.Child, args.Event);
-			args.RetVal = true;
-		}
-	}
+    [GLib.ConnectBefore]
+    void HandleExposeEvent (object o, Gtk.ExposeEventArgs args)
+    {
+      var gc = Widget.Style.BackgroundGC (Widget.State);
+      Widget.GdkWindow.DrawRectangle (gc, true, Widget.Allocation);
+      Widget.PropagateExpose (Widget.Child, args.Event);
+      args.RetVal = true;
+    }
+  }
 }
 

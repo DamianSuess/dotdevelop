@@ -34,101 +34,101 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectJsonBuildIntegratedNuGetProject
-		: ProjectJsonNuGetProject, IBuildIntegratedNuGetProject, IHasDotNetProject
-	{
-		DotNetProjectProxy dotNetProject;
-		PackageManagementEvents packageManagementEvents;
-		VersionFolderPathResolver packagePathResolver;
+  internal class ProjectJsonBuildIntegratedNuGetProject
+    : ProjectJsonNuGetProject, IBuildIntegratedNuGetProject, IHasDotNetProject
+  {
+    DotNetProjectProxy dotNetProject;
+    PackageManagementEvents packageManagementEvents;
+    VersionFolderPathResolver packagePathResolver;
 
-		public ProjectJsonBuildIntegratedNuGetProject (
-			string jsonConfigPath,
-			string msbuildProjectFilePath,
-			DotNetProject dotNetProject,
-			ISettings settings)
-			: base (jsonConfigPath, msbuildProjectFilePath)
-		{
-			this.dotNetProject = new DotNetProjectProxy (dotNetProject);
-			packageManagementEvents = (PackageManagementEvents)PackageManagementServices.PackageManagementEvents;
+    public ProjectJsonBuildIntegratedNuGetProject (
+      string jsonConfigPath,
+      string msbuildProjectFilePath,
+      DotNetProject dotNetProject,
+      ISettings settings)
+      : base (jsonConfigPath, msbuildProjectFilePath)
+    {
+      this.dotNetProject = new DotNetProjectProxy (dotNetProject);
+      packageManagementEvents = (PackageManagementEvents)PackageManagementServices.PackageManagementEvents;
 
-			string path = SettingsUtility.GetGlobalPackagesFolder (settings);
-			packagePathResolver = new VersionFolderPathResolver (path);
+      string path = SettingsUtility.GetGlobalPackagesFolder (settings);
+      packagePathResolver = new VersionFolderPathResolver (path);
 
-			ProjectServices = new NuGetProjectServices (dotNetProject);
-		}
+      ProjectServices = new NuGetProjectServices (dotNetProject);
+    }
 
-		public Task SaveProject ()
-		{
-			return dotNetProject.SaveAsync ();
-		}
+    public Task SaveProject ()
+    {
+      return dotNetProject.SaveAsync ();
+    }
 
-		public IDotNetProject Project {
-			get { return dotNetProject; }
-		}
+    public IDotNetProject Project {
+      get { return dotNetProject; }
+    }
 
-		public override Task PostProcessAsync (INuGetProjectContext nuGetProjectContext, CancellationToken token)
-		{
-			Runtime.RunInMainThread (() => {
-				dotNetProject.DotNetProject.NotifyModified ("References");
-			});
+    public override Task PostProcessAsync (INuGetProjectContext nuGetProjectContext, CancellationToken token)
+    {
+      Runtime.RunInMainThread (() => {
+        dotNetProject.DotNetProject.NotifyModified ("References");
+      });
 
-			return base.PostProcessAsync (nuGetProjectContext, token);
-		}
+      return base.PostProcessAsync (nuGetProjectContext, token);
+    }
 
-		public void OnAfterExecuteActions (IEnumerable<NuGetProjectAction> actions)
-		{
-			ProcessActions (actions, OnPackageInstalled, OnPackageUninstalled);
-		}
+    public void OnAfterExecuteActions (IEnumerable<NuGetProjectAction> actions)
+    {
+      ProcessActions (actions, OnPackageInstalled, OnPackageUninstalled);
+    }
 
-		public void OnBeforeUninstall (IEnumerable<NuGetProjectAction> actions)
-		{
-			ProcessActions (actions, identity => {}, OnPackageUninstalling);
-		}
+    public void OnBeforeUninstall (IEnumerable<NuGetProjectAction> actions)
+    {
+      ProcessActions (actions, identity => {}, OnPackageUninstalling);
+    }
 
-		void ProcessActions (
-			IEnumerable<NuGetProjectAction> actions,
-			Action<PackageIdentity> installAction,
-			Action<PackageIdentity> uninstallAction)
-		{
-			foreach (var action in actions) {
-				if (action.NuGetProjectActionType == NuGetProjectActionType.Install) {
-					installAction (action.PackageIdentity);
-				} else if (action.NuGetProjectActionType == NuGetProjectActionType.Uninstall) {
-					uninstallAction (action.PackageIdentity);
-				}
-			}
-		}
+    void ProcessActions (
+      IEnumerable<NuGetProjectAction> actions,
+      Action<PackageIdentity> installAction,
+      Action<PackageIdentity> uninstallAction)
+    {
+      foreach (var action in actions) {
+        if (action.NuGetProjectActionType == NuGetProjectActionType.Install) {
+          installAction (action.PackageIdentity);
+        } else if (action.NuGetProjectActionType == NuGetProjectActionType.Uninstall) {
+          uninstallAction (action.PackageIdentity);
+        }
+      }
+    }
 
-		void OnPackageInstalled (PackageIdentity identity)
-		{
-			var eventArgs = CreatePackageEventArgs (identity);
-			packageManagementEvents.OnPackageInstalled (dotNetProject, eventArgs);
-		}
+    void OnPackageInstalled (PackageIdentity identity)
+    {
+      var eventArgs = CreatePackageEventArgs (identity);
+      packageManagementEvents.OnPackageInstalled (dotNetProject, eventArgs);
+    }
 
-		PackageEventArgs CreatePackageEventArgs (PackageIdentity identity)
-		{
-			string installPath = packagePathResolver.GetInstallPath (identity.Id, identity.Version);
-			return new PackageEventArgs (this, identity, installPath);
-		}
+    PackageEventArgs CreatePackageEventArgs (PackageIdentity identity)
+    {
+      string installPath = packagePathResolver.GetInstallPath (identity.Id, identity.Version);
+      return new PackageEventArgs (this, identity, installPath);
+    }
 
-		void OnPackageUninstalling (PackageIdentity identity)
-		{
-			var eventArgs = CreatePackageEventArgs (identity);
-			packageManagementEvents.OnPackageUninstalling (dotNetProject, eventArgs);
-		}
+    void OnPackageUninstalling (PackageIdentity identity)
+    {
+      var eventArgs = CreatePackageEventArgs (identity);
+      packageManagementEvents.OnPackageUninstalling (dotNetProject, eventArgs);
+    }
 
-		void OnPackageUninstalled (PackageIdentity identity)
-		{
-			var eventArgs = CreatePackageEventArgs (identity);
-			packageManagementEvents.OnPackageUninstalled (dotNetProject, eventArgs);
-		}
+    void OnPackageUninstalled (PackageIdentity identity)
+    {
+      var eventArgs = CreatePackageEventArgs (identity);
+      packageManagementEvents.OnPackageUninstalled (dotNetProject, eventArgs);
+    }
 
-		public void NotifyProjectReferencesChanged (bool includeTransitiveProjectReferences)
-		{
-			Runtime.AssertMainThread ();
+    public void NotifyProjectReferencesChanged (bool includeTransitiveProjectReferences)
+    {
+      Runtime.AssertMainThread ();
 
-			dotNetProject.RefreshProjectBuilder ();
-			dotNetProject.DotNetProject.NotifyModified ("References");
-		}
-	}
+      dotNetProject.RefreshProjectBuilder ();
+      dotNetProject.DotNetProject.NotifyModified ("References");
+    }
+  }
 }

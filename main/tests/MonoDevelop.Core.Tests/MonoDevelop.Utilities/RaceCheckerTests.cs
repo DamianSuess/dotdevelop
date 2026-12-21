@@ -31,38 +31,38 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Utilities
 {
-	[TestFixture]
-	public class RaceCheckerTests
-	{
-		class CaptureRaceChecker : RaceChecker
-		{
-			public List<(string, string)> Traces = new List<(string, string)> ();
+  [TestFixture]
+  public class RaceCheckerTests
+  {
+    class CaptureRaceChecker : RaceChecker
+    {
+      public List<(string, string)> Traces = new List<(string, string)> ();
 
-			protected override void OnRace (string trace1, string trace2)
-			{
-				Traces.Add ((trace1, trace2));
-			}
-		}
+      protected override void OnRace (string trace1, string trace2)
+      {
+        Traces.Add ((trace1, trace2));
+      }
+    }
 
-		[Test]
-		public async Task CheckRaceDetected ()
-		{
-			const int count = 3;
+    [Test]
+    public async Task CheckRaceDetected ()
+    {
+      const int count = 3;
 
-			var tasks = new Task [count];
-			var raceChecker = new CaptureRaceChecker ();
+      var tasks = new Task [count];
+      var raceChecker = new CaptureRaceChecker ();
 
-			for (int i = 0; i < count; ++i) {
-				tasks [i] = Task.Run (() => {
-					using (raceChecker.Lock ()) {
-						// Do not use await Task.Delay, as we need to be on the same thread.
-						Thread.Sleep (100);
-					}
-				});
-			}
+      for (int i = 0; i < count; ++i) {
+        tasks [i] = Task.Run (() => {
+          using (raceChecker.Lock ()) {
+            // Do not use await Task.Delay, as we need to be on the same thread.
+            Thread.Sleep (100);
+          }
+        });
+      }
 
-			await Task.WhenAll (tasks);
-			Assert.AreEqual (2, raceChecker.Traces.Count);
-		}
-	}
+      await Task.WhenAll (tasks);
+      Assert.AreEqual (2, raceChecker.Traces.Count);
+    }
+  }
 }

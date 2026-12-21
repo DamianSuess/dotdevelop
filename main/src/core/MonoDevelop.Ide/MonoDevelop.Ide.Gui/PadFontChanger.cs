@@ -31,52 +31,52 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	
-	
-	public sealed class PadFontChanger : IDisposable
-	{
-		Control styleSource;
-		Action<FontDescription> updater;
-		Action resizer;
+  
+  
+  public sealed class PadFontChanger : IDisposable
+  {
+    Control styleSource;
+    Action<FontDescription> updater;
+    Action resizer;
 
-		public PadFontChanger (Control styleSource, Action<FontDescription> updater)
-			: this (styleSource, updater, null)
-		{
-		}
-		
-		public PadFontChanger (Control styleSource, Action<FontDescription> updater, Action resizer)
-		{
-			this.styleSource = styleSource;
-			this.updater = updater;
-			this.resizer = resizer;
-			
-			if (styleSource != null) {
-				IdeApp.Preferences.CustomPadFont.Changed += PropertyChanged;
-			}
-			
-			Update ();
-		}
-		
-		void PropertyChanged (object sender, EventArgs prop)
-		{
-			Update ();
-			if (resizer != null)
-				resizer ();
-		}
-		
-		void Update ()
-		{
-			var font = IdeApp.Preferences.CustomPadFont;
-			if (font != null)
-				updater (font);
-		}
-		
-		public void Dispose ()
-		{
-			if (styleSource != null) {
-				IdeApp.Preferences.CustomPadFont.Changed -= PropertyChanged;
-				styleSource = null;
-			}
-		}
-	}
+    public PadFontChanger (Control styleSource, Action<FontDescription> updater)
+      : this (styleSource, updater, null)
+    {
+    }
+    
+    public PadFontChanger (Control styleSource, Action<FontDescription> updater, Action resizer)
+    {
+      this.styleSource = styleSource;
+      this.updater = updater;
+      this.resizer = resizer;
+      
+      if (styleSource != null) {
+        IdeApp.Preferences.CustomPadFont.Changed += PropertyChanged;
+      }
+      
+      Update ();
+    }
+    
+    void PropertyChanged (object sender, EventArgs prop)
+    {
+      Update ();
+      if (resizer != null)
+        resizer ();
+    }
+    
+    void Update ()
+    {
+      var font = IdeApp.Preferences.CustomPadFont;
+      if (font != null)
+        updater (font);
+    }
+    
+    public void Dispose ()
+    {
+      if (styleSource != null) {
+        IdeApp.Preferences.CustomPadFont.Changed -= PropertyChanged;
+        styleSource = null;
+      }
+    }
+  }
 }

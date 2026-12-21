@@ -22,50 +22,50 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class TypeReferenceExpressionTests
-	{
-		[Test]
-		public void GlobalTypeReferenceExpression()
-		{
-			TypeReferenceExpression tr = ParseUtilCSharp.ParseExpression<TypeReferenceExpression>("global::System");
-			Assert.IsTrue (tr.IsMatch (new TypeReferenceExpression () {
-				Type = new MemberType () {
-					Target = new SimpleType ("global"),
-					IsDoubleColon = true,
-					MemberName = "System"
-				}
-			}));
-		}
-		
-		[Test]
-		public void IntReferenceExpression()
-		{
-			MemberReferenceExpression fre = ParseUtilCSharp.ParseExpression<MemberReferenceExpression>("int.MaxValue");
-			Assert.IsTrue (fre.IsMatch (new MemberReferenceExpression () {
-				Target = new TypeReferenceExpression () {
-					Type = new PrimitiveType("int")
-				},
-				MemberName = "MaxValue"
-			}));
-		}
-		
-		[Test]
-		public void Bool_TrueString()
-		{
-			ParseUtilCSharp.AssertExpression("bool.TrueString", new PrimitiveType("bool").Member("TrueString"));
-		}
-		
-	/*	[Test]
-		public void StandaloneIntReferenceExpression()
-		{
-		// doesn't work because a = int; gives a compiler error.
-		// But how do we handle this case for code completion?
-			TypeReferenceExpression tre = ParseUtilCSharp.ParseExpression<TypeReferenceExpression>("int");
-			Assert.IsNotNull (tre.Match (new TypeReferenceExpression () {
-				Type = new SimpleType ("int")
-			}));
-		}*/
-		
-	}
+  [TestFixture]
+  public class TypeReferenceExpressionTests
+  {
+    [Test]
+    public void GlobalTypeReferenceExpression()
+    {
+      TypeReferenceExpression tr = ParseUtilCSharp.ParseExpression<TypeReferenceExpression>("global::System");
+      Assert.IsTrue (tr.IsMatch (new TypeReferenceExpression () {
+        Type = new MemberType () {
+          Target = new SimpleType ("global"),
+          IsDoubleColon = true,
+          MemberName = "System"
+        }
+      }));
+    }
+    
+    [Test]
+    public void IntReferenceExpression()
+    {
+      MemberReferenceExpression fre = ParseUtilCSharp.ParseExpression<MemberReferenceExpression>("int.MaxValue");
+      Assert.IsTrue (fre.IsMatch (new MemberReferenceExpression () {
+        Target = new TypeReferenceExpression () {
+          Type = new PrimitiveType("int")
+        },
+        MemberName = "MaxValue"
+      }));
+    }
+    
+    [Test]
+    public void Bool_TrueString()
+    {
+      ParseUtilCSharp.AssertExpression("bool.TrueString", new PrimitiveType("bool").Member("TrueString"));
+    }
+    
+  /*  [Test]
+    public void StandaloneIntReferenceExpression()
+    {
+    // doesn't work because a = int; gives a compiler error.
+    // But how do we handle this case for code completion?
+      TypeReferenceExpression tre = ParseUtilCSharp.ParseExpression<TypeReferenceExpression>("int");
+      Assert.IsNotNull (tre.Match (new TypeReferenceExpression () {
+        Type = new SimpleType ("int")
+      }));
+    }*/
+    
+  }
 }

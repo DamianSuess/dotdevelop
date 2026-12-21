@@ -30,26 +30,26 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.DotNetCore
 {
-	/// <summary>
-	/// .NET Core SDKs that ship with MSBuild.
-	/// </summary>
-	public static class MSBuildSdks
-	{
-		static MSBuildSdks ()
-		{
-			TargetRuntime runtime = IdeApp.Preferences.DefaultTargetRuntime;
-			string binPath = runtime.GetMSBuildBinPath ("15.0");
-			if (binPath != null) {
-				string sdksPath = Path.Combine(binPath, "Sdks");
+  /// <summary>
+  /// .NET Core SDKs that ship with MSBuild.
+  /// </summary>
+  public static class MSBuildSdks
+  {
+    static MSBuildSdks ()
+    {
+      TargetRuntime runtime = IdeApp.Preferences.DefaultTargetRuntime;
+      string binPath = runtime.GetMSBuildBinPath ("15.0");
+      if (binPath != null) {
+        string sdksPath = Path.Combine(binPath, "Sdks");
 
-				if (Directory.Exists(sdksPath)) {
-					Installed = true;
-					MSBuildSDKsPath = sdksPath;
-				}
-			}
-		}
+        if (Directory.Exists(sdksPath)) {
+          Installed = true;
+          MSBuildSDKsPath = sdksPath;
+        }
+      }
+    }
 
-		public static bool Installed { get; private set; }
-		public static string MSBuildSDKsPath { get; private set; }
-	}
+    public static bool Installed { get; private set; }
+    public static string MSBuildSDKsPath { get; private set; }
+  }
 }

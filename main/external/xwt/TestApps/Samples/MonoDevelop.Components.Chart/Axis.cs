@@ -30,66 +30,66 @@ using System;
 
 namespace MonoDevelop.Components.Chart
 {
-	public abstract class Axis
-	{
-		int tickSize = 6;
-		internal BasicChart Owner;
-		AxisPosition position;
-		AxisDimension dim;
-		bool showLabels = true;
-		
-		public Axis ()
-		{
-		}
-		
-		public Axis (bool showLabels)
-		{
-			this.showLabels = showLabels;
-		}
-		
-		public int TickSize {
-			get { return tickSize; }
-			set {
-				tickSize = value;
-				if (Owner != null) Owner.QueueDraw ();
-			}
-		}
-		
-		public bool ShowLabels {
-			get { return showLabels; }
-			set {
-				showLabels = value;
-				if (Owner != null) Owner.OnLayoutChanged ();
-			}
-		}
-		
-		internal AxisPosition Position {
-			get { return position; }
-			set {
-				position = value;
-				if (position == AxisPosition.Top || position == AxisPosition.Bottom)
-					dim = AxisDimension.X;
-				else
-					dim = AxisDimension.Y;
-			}
-		}
-		
-		internal AxisDimension Dimension {
-			get { return dim; }
-		}
-		
-		public TickEnumerator GetTickEnumerator (double minTickStep)
-		{
-			TickEnumerator e = CreateTickEnumerator (minTickStep);
-			e.axis = this;
-			return e;
-		}
-		
-		protected abstract TickEnumerator CreateTickEnumerator (double minTickStep);
-		
-		public virtual string GetValueLabel (double value)
-		{
-			return value.ToString ();
-		}
-	}
+  public abstract class Axis
+  {
+    int tickSize = 6;
+    internal BasicChart Owner;
+    AxisPosition position;
+    AxisDimension dim;
+    bool showLabels = true;
+    
+    public Axis ()
+    {
+    }
+    
+    public Axis (bool showLabels)
+    {
+      this.showLabels = showLabels;
+    }
+    
+    public int TickSize {
+      get { return tickSize; }
+      set {
+        tickSize = value;
+        if (Owner != null) Owner.QueueDraw ();
+      }
+    }
+    
+    public bool ShowLabels {
+      get { return showLabels; }
+      set {
+        showLabels = value;
+        if (Owner != null) Owner.OnLayoutChanged ();
+      }
+    }
+    
+    internal AxisPosition Position {
+      get { return position; }
+      set {
+        position = value;
+        if (position == AxisPosition.Top || position == AxisPosition.Bottom)
+          dim = AxisDimension.X;
+        else
+          dim = AxisDimension.Y;
+      }
+    }
+    
+    internal AxisDimension Dimension {
+      get { return dim; }
+    }
+    
+    public TickEnumerator GetTickEnumerator (double minTickStep)
+    {
+      TickEnumerator e = CreateTickEnumerator (minTickStep);
+      e.axis = this;
+      return e;
+    }
+    
+    protected abstract TickEnumerator CreateTickEnumerator (double minTickStep);
+    
+    public virtual string GetValueLabel (double value)
+    {
+      return value.ToString ();
+    }
+  }
 }

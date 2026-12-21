@@ -30,23 +30,23 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.AspNetCore
 {
-	class AspNetCoreTargetFrameworkExecutionTarget : AspNetCoreExecutionTarget
-	{
-		public AspNetCoreTargetFrameworkExecutionTarget (
-			DesktopApplication desktopApplication,
-			TargetFrameworkMoniker framework)
-			: base (desktopApplication)
-		{
-			Id = base.Id + "-" + framework.ShortName;
-			Name = base.Name + " • " + framework.ShortName;
-			Framework = framework;
+  class AspNetCoreTargetFrameworkExecutionTarget : AspNetCoreExecutionTarget
+  {
+    public AspNetCoreTargetFrameworkExecutionTarget (
+      DesktopApplication desktopApplication,
+      TargetFrameworkMoniker framework)
+      : base (desktopApplication)
+    {
+      Id = base.Id + "-" + framework.ShortName;
+      Name = base.Name + " • " + framework.ShortName;
+      Framework = framework;
 
-			Image = Stock.Browser;
-		}
+      Image = Stock.Browser;
+    }
 
-		public override string Name { get; }
-		public override string Id { get; }
-		public TargetFrameworkMoniker Framework { get; }
-		public string FrameworkShortName => Framework.ShortName;
-	}
+    public override string Name { get; }
+    public override string Id { get; }
+    public TargetFrameworkMoniker Framework { get; }
+    public string FrameworkShortName => Framework.ShortName;
+  }
 }

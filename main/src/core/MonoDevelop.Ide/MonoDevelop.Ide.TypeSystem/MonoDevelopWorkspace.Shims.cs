@@ -32,44 +32,44 @@ using MonoDevelop.Ide.Editor.Projection;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	public partial class MonoDevelopWorkspace
-	{
-		internal bool Contains (ProjectId projectId)
-			=> ProjectMap.Contains (projectId);
+  public partial class MonoDevelopWorkspace
+  {
+    internal bool Contains (ProjectId projectId)
+      => ProjectMap.Contains (projectId);
 
-		internal ProjectId GetProjectId (MonoDevelop.Projects.Project project)
-			=> ProjectMap.GetId (project);
+    internal ProjectId GetProjectId (MonoDevelop.Projects.Project project)
+      => ProjectMap.GetId (project);
 
-		internal ProjectId[] GetProjectIds (MonoDevelop.Projects.Project project)
-			=> ProjectMap.GetIds (project);
+    internal ProjectId[] GetProjectIds (MonoDevelop.Projects.Project project)
+      => ProjectMap.GetIds (project);
 
-		internal MonoDevelop.Projects.Project GetMonoProject (Project project)
-			=> GetMonoProject (project.Id);
+    internal MonoDevelop.Projects.Project GetMonoProject (Project project)
+      => GetMonoProject (project.Id);
 
-		internal MonoDevelop.Projects.Project GetMonoProject (ProjectId projectId)
-			=> ProjectMap.GetMonoProject (projectId);
+    internal MonoDevelop.Projects.Project GetMonoProject (ProjectId projectId)
+      => ProjectMap.GetMonoProject (projectId);
 
-		internal Task<ProjectInfo> LoadProject (MonoDevelop.Projects.Project p, CancellationToken token, MonoDevelop.Projects.Project oldProject, string framework)
-			=> ProjectHandler.LoadProject (p, token, oldProject, null, framework);
+    internal Task<ProjectInfo> LoadProject (MonoDevelop.Projects.Project p, CancellationToken token, MonoDevelop.Projects.Project oldProject, string framework)
+      => ProjectHandler.LoadProject (p, token, oldProject, null, framework);
 
-		internal static IEnumerable<string> GetFrameworks (MonoDevelop.Projects.Project p)
-			=> MonoDevelopWorkspace.ProjectSystemHandler.GetFrameworks (p);
+    internal static IEnumerable<string> GetFrameworks (MonoDevelop.Projects.Project p)
+      => MonoDevelopWorkspace.ProjectSystemHandler.GetFrameworks (p);
 
-		internal DocumentId GetDocumentId (ProjectId projectId, string name)
-		{
-			var projectData = ProjectMap.GetData (projectId);
-			return projectData?.DocumentData.Get (name);
-		}
+    internal DocumentId GetDocumentId (ProjectId projectId, string name)
+    {
+      var projectData = ProjectMap.GetData (projectId);
+      return projectData?.DocumentData.Get (name);
+    }
 
-		internal IReadOnlyList<ProjectionEntry> ProjectionList => Projections.ProjectionList;
-		/// <summary>
-		/// Tries the get original file from projection. If the fileName / offset is inside a projection this method tries to convert it 
-		/// back to the original physical file.
-		/// </summary>
-		internal bool TryGetOriginalFileFromProjection (string fileName, int offset, out string originalName, out int originalOffset)
-			=> Projections.TryGetOriginalFileFromProjection (fileName, offset, out originalName, out originalOffset);
+    internal IReadOnlyList<ProjectionEntry> ProjectionList => Projections.ProjectionList;
+    /// <summary>
+    /// Tries the get original file from projection. If the fileName / offset is inside a projection this method tries to convert it 
+    /// back to the original physical file.
+    /// </summary>
+    internal bool TryGetOriginalFileFromProjection (string fileName, int offset, out string originalName, out int originalOffset)
+      => Projections.TryGetOriginalFileFromProjection (fileName, offset, out originalName, out originalOffset);
 
-		internal void UpdateProjectionEntry (MonoDevelop.Projects.ProjectFile projectFile, IReadOnlyList<Projection> projections)
-			=> Projections.UpdateProjectionEntry (projectFile, projections);
-	}
+    internal void UpdateProjectionEntry (MonoDevelop.Projects.ProjectFile projectFile, IReadOnlyList<Projection> projections)
+      => Projections.UpdateProjectionEntry (projectFile, projections);
+  }
 }

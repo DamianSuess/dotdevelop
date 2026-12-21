@@ -23,7 +23,7 @@
 // LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 // OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-	//
+  //
 
 using System;
 using System.IO;
@@ -31,32 +31,32 @@ using Gtk;
 
 namespace Mono.Profiler
 {
-	class HeapSnapshotViewerMain
-	{
-		public static void Main (string[] args)
-		{
-			if (args.Length != 1) {
-				Console.WriteLine ("Please specify one input file");
-				return;
-			}
+  class HeapSnapshotViewerMain
+  {
+    public static void Main (string[] args)
+    {
+      if (args.Length != 1) {
+        Console.WriteLine ("Please specify one input file");
+        return;
+      }
 
-			SeekableLogFileReader reader = null;
+      SeekableLogFileReader reader = null;
 
-			try {
-				reader = new SeekableLogFileReader (args [0]);
-			} catch (IOException){
-				Console.Error.WriteLine ("It was not possible to open the file {0}", args [0]);
-				return;
-			}
-			
-			Application.Init ();
-			MainWindow win = new MainWindow ();
-			win.Show ();
-			
-			win.HeapExplorer.Model = new HeapExplorerTreeModel (reader, win.HeapExplorer);
-			win.HeapExplorer.Model.Initialize ();
-			
-			Application.Run ();
-		}
-	}
+      try {
+        reader = new SeekableLogFileReader (args [0]);
+      } catch (IOException){
+        Console.Error.WriteLine ("It was not possible to open the file {0}", args [0]);
+        return;
+      }
+      
+      Application.Init ();
+      MainWindow win = new MainWindow ();
+      win.Show ();
+      
+      win.HeapExplorer.Model = new HeapExplorerTreeModel (reader, win.HeapExplorer);
+      win.HeapExplorer.Model.Initialize ();
+      
+      Application.Run ();
+    }
+  }
 }

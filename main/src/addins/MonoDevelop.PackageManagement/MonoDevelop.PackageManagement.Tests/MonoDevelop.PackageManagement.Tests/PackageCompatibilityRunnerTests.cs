@@ -38,281 +38,281 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class PackageCompatibilityRunnerTests
-	{
-		TestablePackageCompatibilityRunner runner;
-		FakeDotNetProject project;
-		FakeProgressMonitorFactory progressMonitorFactory;
-		PackageManagementEvents packageManagementEvents;
-		FakeProgressMonitor progressMonitor;
+  [TestFixture]
+  public class PackageCompatibilityRunnerTests
+  {
+    TestablePackageCompatibilityRunner runner;
+    FakeDotNetProject project;
+    FakeProgressMonitorFactory progressMonitorFactory;
+    PackageManagementEvents packageManagementEvents;
+    FakeProgressMonitor progressMonitor;
 
-		void CreateRunner ()
-		{
-			project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
-			project.Name = "MyProject";
-			project.TargetFrameworkMoniker = new TargetFrameworkMoniker ("4.5");
-			progressMonitorFactory = new FakeProgressMonitorFactory ();
-			progressMonitor = progressMonitorFactory.ProgressMonitor;
-			packageManagementEvents = new PackageManagementEvents ();
+    void CreateRunner ()
+    {
+      project = new FakeDotNetProject (@"d:\projects\MyProject\MyProject.csproj");
+      project.Name = "MyProject";
+      project.TargetFrameworkMoniker = new TargetFrameworkMoniker ("4.5");
+      progressMonitorFactory = new FakeProgressMonitorFactory ();
+      progressMonitor = progressMonitorFactory.ProgressMonitor;
+      packageManagementEvents = new PackageManagementEvents ();
 
-			runner = new TestablePackageCompatibilityRunner (
-				project,
-				progressMonitorFactory,
-				packageManagementEvents);
-		}
+      runner = new TestablePackageCompatibilityRunner (
+        project,
+        progressMonitorFactory,
+        packageManagementEvents);
+    }
 
-		void Run ()
-		{
-			RunWithoutBackgroundDispatch ();
-			runner.ExecuteBackgroundDispatch ();
-		}
+    void Run ()
+    {
+      RunWithoutBackgroundDispatch ();
+      runner.ExecuteBackgroundDispatch ();
+    }
 
-		void RunWithoutBackgroundDispatch ()
-		{
-			runner.Run ();
-		}
+    void RunWithoutBackgroundDispatch ()
+    {
+      runner.Run ();
+    }
 
-		void ProjectHasNoPackageReferences ()
-		{
-			runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Clear ();
-		}
+    void ProjectHasNoPackageReferences ()
+    {
+      runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Clear ();
+    }
 
-		void ProjectHasOnePackageReferenceNeedingReinstall (string packageId)
-		{
-			var packageReference = new PackageReference (
-				new PackageIdentity (packageId, NuGetVersion.Parse ("1.2.3.4")),
-				NuGetFramework.Parse ("net40"));
+    void ProjectHasOnePackageReferenceNeedingReinstall (string packageId)
+    {
+      var packageReference = new PackageReference (
+        new PackageIdentity (packageId, NuGetVersion.Parse ("1.2.3.4")),
+        NuGetFramework.Parse ("net40"));
 
-			runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Add (packageReference);
+      runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Add (packageReference);
 
-			runner.PackageCompatibilityChecker.OnCreatePackageCompatibility = item => {
-				item.PackageFilesReader.LibItems.Add (new FrameworkSpecificGroup (
-					NuGetFramework.Parse ("net45"),
-					new [] { @"lib\net45\MyPackage.dll" }));
-				
-				item.PackageFilesReader.LibItems.Add (new FrameworkSpecificGroup (
-					NuGetFramework.Parse ("net40"),
-					new [] { @"lib\net40\MyPackage.dll" }));
-			};
-		}
+      runner.PackageCompatibilityChecker.OnCreatePackageCompatibility = item => {
+        item.PackageFilesReader.LibItems.Add (new FrameworkSpecificGroup (
+          NuGetFramework.Parse ("net45"),
+          new [] { @"lib\net45\MyPackage.dll" }));
+        
+        item.PackageFilesReader.LibItems.Add (new FrameworkSpecificGroup (
+          NuGetFramework.Parse ("net40"),
+          new [] { @"lib\net40\MyPackage.dll" }));
+      };
+    }
 
-		void ProjectPackagesAreNotRestored ()
-		{
-			runner.PackageCompatibilityChecker.FileExistsReturnValue = false;
-		}
+    void ProjectPackagesAreNotRestored ()
+    {
+      runner.PackageCompatibilityChecker.FileExistsReturnValue = false;
+    }
 
-		void ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework (string packageId)
-		{
-			ProjectHasOnePackageReferenceNeedingReinstall (packageId);
-		}
+    void ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework (string packageId)
+    {
+      ProjectHasOnePackageReferenceNeedingReinstall (packageId);
+    }
 
-		void ProjectHasOnePackageReferenceIncompatibleWithCurrentProjectTargetFramework (string packageId)
-		{
-			var packageReference = new PackageReference (
-				new PackageIdentity (packageId, NuGetVersion.Parse ("1.2.3.4")),
-				NuGetFramework.Parse ("net45"));
+    void ProjectHasOnePackageReferenceIncompatibleWithCurrentProjectTargetFramework (string packageId)
+    {
+      var packageReference = new PackageReference (
+        new PackageIdentity (packageId, NuGetVersion.Parse ("1.2.3.4")),
+        NuGetFramework.Parse ("net45"));
 
-			runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Add (packageReference);
-			runner.PackageCompatibilityChecker.NuGetProject.TargetFramework = NuGetFramework.Parse ("net40");
+      runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Add (packageReference);
+      runner.PackageCompatibilityChecker.NuGetProject.TargetFramework = NuGetFramework.Parse ("net40");
 
-			runner.PackageCompatibilityChecker.OnCreatePackageCompatibility = item => {
-				item.PackageFilesReader.LibItems.Add (new FrameworkSpecificGroup (
-					NuGetFramework.Parse ("net45"),
-					new [] { @"lib\net45\MyPackage.dll" }));
-			};
-		}
+      runner.PackageCompatibilityChecker.OnCreatePackageCompatibility = item => {
+        item.PackageFilesReader.LibItems.Add (new FrameworkSpecificGroup (
+          NuGetFramework.Parse ("net45"),
+          new [] { @"lib\net45\MyPackage.dll" }));
+      };
+    }
 
-		void FindPackageInProjectThrowsException (string errorMessage)
-		{
-			runner.PackageCompatibilityChecker.NuGetProject.ExceptionToThrowWhenInstalledPackagesCalled = 
-				new Exception (errorMessage);
-		}
+    void FindPackageInProjectThrowsException (string errorMessage)
+    {
+      runner.PackageCompatibilityChecker.NuGetProject.ExceptionToThrowWhenInstalledPackagesCalled = 
+        new Exception (errorMessage);
+    }
 
-		void AssertPackageMarkedForReinstallationInPackagesConfigFile (string packageId)
-		{
-			AssertPackageMarkedForReinstallationInPackagesConfigFile (packageId, true);
-		}
+    void AssertPackageMarkedForReinstallationInPackagesConfigFile (string packageId)
+    {
+      AssertPackageMarkedForReinstallationInPackagesConfigFile (packageId, true);
+    }
 
-		void AssertPackageNotMarkedForReinstallationInPackagesConfigFile (string packageId)
-		{
-			AssertPackageMarkedForReinstallationInPackagesConfigFile (packageId, false);
-		}
+    void AssertPackageNotMarkedForReinstallationInPackagesConfigFile (string packageId)
+    {
+      AssertPackageMarkedForReinstallationInPackagesConfigFile (packageId, false);
+    }
 
-		void AssertPackageMarkedForReinstallationInPackagesConfigFile (string packageId, bool expectedReinstallationSetting)
-		{
-			var entry = runner.PackageCompatibilityChecker.PackageReferencesToUpdate.FirstOrDefault (
-				item => item.Key.PackageIdentity.Id == packageId);
+    void AssertPackageMarkedForReinstallationInPackagesConfigFile (string packageId, bool expectedReinstallationSetting)
+    {
+      var entry = runner.PackageCompatibilityChecker.PackageReferencesToUpdate.FirstOrDefault (
+        item => item.Key.PackageIdentity.Id == packageId);
 
-			Assert.AreEqual (expectedReinstallationSetting, entry.Value.RequireReinstallation);
-		}
+      Assert.AreEqual (expectedReinstallationSetting, entry.Value.RequireReinstallation);
+    }
 
-		FilePath ConfigurePackagesConfigFilePath (string packagesconfigFileName)
-		{
-			string fileName = Path.Combine (project.BaseDirectory, packagesconfigFileName);
-			return new FilePath (fileName.ToNativePath ());
-		}
+    FilePath ConfigurePackagesConfigFilePath (string packagesconfigFileName)
+    {
+      string fileName = Path.Combine (project.BaseDirectory, packagesconfigFileName);
+      return new FilePath (fileName.ToNativePath ());
+    }
 
-		[Test]
-		public void Run_NoPackageReferences_ProgressMonitorCreatedWithInitialProgressStatus ()
-		{
-			CreateRunner ();
-			ProjectHasNoPackageReferences ();
+    [Test]
+    public void Run_NoPackageReferences_ProgressMonitorCreatedWithInitialProgressStatus ()
+    {
+      CreateRunner ();
+      ProjectHasNoPackageReferences ();
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Status", progressMonitorFactory.StatusText);
-		}
+      Assert.AreEqual ("Status", progressMonitorFactory.StatusText);
+    }
 
-		[Test]
-		public void Run_NoPackageReferences_ProgressMonitorDisposed ()
-		{
-			CreateRunner ();
-			ProjectHasNoPackageReferences ();
+    [Test]
+    public void Run_NoPackageReferences_ProgressMonitorDisposed ()
+    {
+      CreateRunner ();
+      ProjectHasNoPackageReferences ();
 
-			Run ();
+      Run ();
 
-			Assert.IsTrue (progressMonitor.IsDisposed);
-		}
+      Assert.IsTrue (progressMonitor.IsDisposed);
+    }
 
-		[Test]
-		public void Run_NoPackageReferences_StatusSuccessMessageDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasNoPackageReferences ();
+    [Test]
+    public void Run_NoPackageReferences_StatusSuccessMessageDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasNoPackageReferences ();
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Success", progressMonitor.ReportedSuccessMessage);
-		}
+      Assert.AreEqual ("Success", progressMonitor.ReportedSuccessMessage);
+    }
 
-		[Test]
-		public void Run_OnePackageNeedsReinstalling_StatusWarningMessageDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
+    [Test]
+    public void Run_OnePackageNeedsReinstalling_StatusWarningMessageDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Warning", progressMonitor.ReportedWarningMessage);
-		}
+      Assert.AreEqual ("Warning", progressMonitor.ReportedWarningMessage);
+    }
 
-		[Test]
-		public void Run_OnePackageNeedsReinstalling_PackageIdLoggedInPackageConsole ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
+    [Test]
+    public void Run_OnePackageNeedsReinstalling_PackageIdLoggedInPackageConsole ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
 
-			Run ();
+      Run ();
 
-			progressMonitor.AssertMessageIsLogged ("MyPackageId");
-		}
+      progressMonitor.AssertMessageIsLogged ("MyPackageId");
+    }
 
-		[Test]
-		public void Run_OnePackageNeedsReinstalling_PackageReinstallationWarningIsLoggedInPackageConsole ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
+    [Test]
+    public void Run_OnePackageNeedsReinstalling_PackageReinstallationWarningIsLoggedInPackageConsole ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
 
-			Run ();
+      Run ();
 
-			progressMonitor.AssertMessageIsLogged ("should be retargeted");
-		}
+      progressMonitor.AssertMessageIsLogged ("should be retargeted");
+    }
 
-		[Test]
-		public void Run_OnePackageNeedsReinstalling_PackageConsoleIsDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
+    [Test]
+    public void Run_OnePackageNeedsReinstalling_PackageConsoleIsDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
 
-			Run ();
+      Run ();
 
-			Assert.IsTrue (runner.PackageConsoleIsShown);
-		}
+      Assert.IsTrue (runner.PackageConsoleIsShown);
+    }
 
-		/// <summary>
-		/// TODO: Should display a warning here.
-		/// </summary>
-		[Test]
-		public void Run_OnePackageNeedsReinstallingButPackageIsNotRestored_StatusSuccessMessageDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
-			ProjectPackagesAreNotRestored ();
+    /// <summary>
+    /// TODO: Should display a warning here.
+    /// </summary>
+    [Test]
+    public void Run_OnePackageNeedsReinstallingButPackageIsNotRestored_StatusSuccessMessageDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
+      ProjectPackagesAreNotRestored ();
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Success", progressMonitor.ReportedSuccessMessage);
-		}
+      Assert.AreEqual ("Success", progressMonitor.ReportedSuccessMessage);
+    }
 
-		[Test]
-		public void Run_OnePackageInProjectButNoReinstallNeeded_StatusSuccessMessageDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework ("MyPackageId");
-			ProjectPackagesAreNotRestored ();
+    [Test]
+    public void Run_OnePackageInProjectButNoReinstallNeeded_StatusSuccessMessageDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework ("MyPackageId");
+      ProjectPackagesAreNotRestored ();
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Success", progressMonitor.ReportedSuccessMessage);
-		}
+      Assert.AreEqual ("Success", progressMonitor.ReportedSuccessMessage);
+    }
 
-		[Test]
-		public void Run_OnePackageInProjectNeedingReinstallButFindingPackageThrowsException_StatusErrorMessageDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework ("MyPackageId");
-			FindPackageInProjectThrowsException ("error message");
+    [Test]
+    public void Run_OnePackageInProjectNeedingReinstallButFindingPackageThrowsException_StatusErrorMessageDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework ("MyPackageId");
+      FindPackageInProjectThrowsException ("error message");
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Error", progressMonitor.ReportedErrorMessage);
-			progressMonitor.AssertMessageIsLogged ("error message");
-		}
+      Assert.AreEqual ("Error", progressMonitor.ReportedErrorMessage);
+      progressMonitor.AssertMessageIsLogged ("error message");
+    }
 
-		[Test]
-		public void Run_OnePackageNeedsReinstalling_PackageIsMarkedForReinstallationInPackagesConfigFile ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
+    [Test]
+    public void Run_OnePackageNeedsReinstalling_PackageIsMarkedForReinstallationInPackagesConfigFile ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceNeedingReinstall ("MyPackageId");
 
-			Run ();
+      Run ();
 
-			AssertPackageMarkedForReinstallationInPackagesConfigFile ("MyPackageId");
-		}
+      AssertPackageMarkedForReinstallationInPackagesConfigFile ("MyPackageId");
+    }
 
-		[Test]
-		public void Run_PackagesConfigFileHasReinstallationAttributeSetButPackageDoesNotRequireReinstall_PackagesConfigUpdatedToRemoveReinstallationAttributes ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework ("MyPackageId");
+    [Test]
+    public void Run_PackagesConfigFileHasReinstallationAttributeSetButPackageDoesNotRequireReinstall_PackagesConfigUpdatedToRemoveReinstallationAttributes ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceCompatibleWithCurrentProjectTargetFramework ("MyPackageId");
 
-			var packageReference = new PackageReference (
-				new PackageIdentity ("MyPackageId", NuGetVersion.Parse ("1.2.3.4")),
-				NuGetFramework.Parse ("net45"),
-				false,
-				false,
-				requireReinstallation: true);
+      var packageReference = new PackageReference (
+        new PackageIdentity ("MyPackageId", NuGetVersion.Parse ("1.2.3.4")),
+        NuGetFramework.Parse ("net45"),
+        false,
+        false,
+        requireReinstallation: true);
 
-			runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Clear ();
-			runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Add (packageReference);
+      runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Clear ();
+      runner.PackageCompatibilityChecker.NuGetProject.InstalledPackages.Add (packageReference);
 
-			Run ();
+      Run ();
 
-			AssertPackageNotMarkedForReinstallationInPackagesConfigFile ("MyPackageId");
-		}
+      AssertPackageNotMarkedForReinstallationInPackagesConfigFile ("MyPackageId");
+    }
 
-		[Test]
-		public void Run_OnePackageInProjectIncompatibleWithNewProjectTargetFramework_IncompatiblePackageErrorMessageDisplayed ()
-		{
-			CreateRunner ();
-			ProjectHasOnePackageReferenceIncompatibleWithCurrentProjectTargetFramework ("MyPackageId");
+    [Test]
+    public void Run_OnePackageInProjectIncompatibleWithNewProjectTargetFramework_IncompatiblePackageErrorMessageDisplayed ()
+    {
+      CreateRunner ();
+      ProjectHasOnePackageReferenceIncompatibleWithCurrentProjectTargetFramework ("MyPackageId");
 
-			Run ();
+      Run ();
 
-			Assert.AreEqual ("Incompatible packages found.", progressMonitor.ReportedErrorMessage);
-			Assert.IsTrue (runner.PackageConsoleIsShown);
-		}
-	}
+      Assert.AreEqual ("Incompatible packages found.", progressMonitor.ReportedErrorMessage);
+      Assert.IsTrue (runner.PackageConsoleIsShown);
+    }
+  }
 }
 

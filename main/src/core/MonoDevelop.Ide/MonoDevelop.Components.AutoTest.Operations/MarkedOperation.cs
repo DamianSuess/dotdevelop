@@ -28,38 +28,38 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Components.AutoTest.Operations
 {
-	public class MarkedOperation : Operation, IFilterOperation
-	{
-		public string Mark;
+  public class MarkedOperation : Operation, IFilterOperation
+  {
+    public string Mark;
 
-		public MarkedOperation (string mark)
-		{
-			Mark = mark;
-		}
+    public MarkedOperation (string mark)
+    {
+      Mark = mark;
+    }
 
-		public override List<AppResult> Execute (List<AppResult> resultSet)
-		{
-			List<AppResult> newResultSet = new List<AppResult> ();
+    public override List<AppResult> Execute (List<AppResult> resultSet)
+    {
+      List<AppResult> newResultSet = new List<AppResult> ();
 
-			foreach (var result in resultSet) {
-				AppResult newResult = result.Marked (Mark);
-				if (newResult != null) {
-					newResultSet.Add (newResult);
-				}
-			}
+      foreach (var result in resultSet) {
+        AppResult newResult = result.Marked (Mark);
+        if (newResult != null) {
+          newResultSet.Add (newResult);
+        }
+      }
 
-			return newResultSet;
-		}
+      return newResultSet;
+    }
 
-		public AppResult Filter (AppResult result)
-		{
-			return result.Marked (Mark);
-		}
+    public AppResult Filter (AppResult result)
+    {
+      return result.Marked (Mark);
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("Marked (\"{0}\")", Mark);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("Marked (\"{0}\")", Mark);
+    }
+  }
 }
 

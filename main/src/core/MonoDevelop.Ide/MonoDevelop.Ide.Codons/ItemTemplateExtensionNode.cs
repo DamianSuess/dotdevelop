@@ -29,42 +29,42 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description = "A file template")]
-	class ItemTemplateExtensionNode : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description = "A file template")]
+  class ItemTemplateExtensionNode : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("path", "A .nupkg file or a folder.")]
-		string path;
+    [NodeAttribute ("path", "A .nupkg file or a folder.")]
+    string path;
 
-		public string ScanPath {
-			get {
-				// If the path starts with '${' then the path contains a placeholder
-				// that the StringParserService will replace. The path is returned
-				// without calling Addin.GetFilePath to prevent the addin directory
-				// being prefixed to the path.
-				if (path != null && path.StartsWith ("${", StringComparison.Ordinal)) {
-					return path;
-				}
-				return Addin.GetFilePath (path);
-			}
-		}
+    public string ScanPath {
+      get {
+        // If the path starts with '${' then the path contains a placeholder
+        // that the StringParserService will replace. The path is returned
+        // without calling Addin.GetFilePath to prevent the addin directory
+        // being prefixed to the path.
+        if (path != null && path.StartsWith ("${", StringComparison.Ordinal)) {
+          return path;
+        }
+        return Addin.GetFilePath (path);
+      }
+    }
 
-		[NodeAttribute ("templateId", "Overrides the template id from the extension node id. Allows the same template to be used with different parameters.")]
-		string templateId;
+    [NodeAttribute ("templateId", "Overrides the template id from the extension node id. Allows the same template to be used with different parameters.")]
+    string templateId;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		[NodeAttribute ("_overrideName", "Override name used in template.json file.", Localizable = true)]
-		public string OverrideName { get; private set; }
+    [NodeAttribute ("_overrideName", "Override name used in template.json file.", Localizable = true)]
+    public string OverrideName { get; private set; }
 
-		[NodeAttribute ("defaultParameters", "Default parameters for template.")]
-		public string DefaultParameters { get; private set; }
+    [NodeAttribute ("defaultParameters", "Default parameters for template.")]
+    public string DefaultParameters { get; private set; }
 
-		[NodeAttribute ("supportedParameters", "Parameters supported by the template.")]
-		public string SupportedParameters { get; private set; }
+    [NodeAttribute ("supportedParameters", "Parameters supported by the template.")]
+    public string SupportedParameters { get; private set; }
 
-		public string TemplateId => templateId ?? Id;
-	}
+    public string TemplateId => templateId ?? Id;
+  }
 }

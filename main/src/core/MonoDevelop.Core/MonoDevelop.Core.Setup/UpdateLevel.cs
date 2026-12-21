@@ -26,11 +26,11 @@
 
 namespace MonoDevelop.Core.Setup
 {
-	public enum UpdateLevel
-	{
-		Stable = 0,
-		Beta = 1,
-		Alpha = 2,
-		Test = 3
-	}
+  public enum UpdateLevel
+  {
+    Stable = 0,
+    Beta = 1,
+    Alpha = 2,
+    Test = 3
+  }
 }

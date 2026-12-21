@@ -27,16 +27,16 @@ using System;
 
 namespace Mono.Instrumentation.Monitor
 {
-	public partial class NewProfile : Gtk.Dialog
-	{
-		public NewProfile ()
-		{
-			this.Build ();
-		}
-		
-		public string ViewName {
-			get { return entryName.Text; }
-		}
-	}
+  public partial class NewProfile : Gtk.Dialog
+  {
+    public NewProfile ()
+    {
+      this.Build ();
+    }
+    
+    public string ViewName {
+      get { return entryName.Text; }
+    }
+  }
 }
 

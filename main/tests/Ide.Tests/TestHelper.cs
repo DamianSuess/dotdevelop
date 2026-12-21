@@ -28,22 +28,22 @@ using System.IO;
 
 namespace MonoDevelop.Ide
 {
-	public static class TestHelper
-	{
-		public static Stream ToStream (string text)
-		{
-			var mem = new MemoryStream ();
-			var w = new StreamWriter (mem);
-			w.Write (text);
-			w.Flush ();
-			mem.Position = 0;
-			return mem;
-		}
+  public static class TestHelper
+  {
+    public static Stream ToStream (string text)
+    {
+      var mem = new MemoryStream ();
+      var w = new StreamWriter (mem);
+      w.Write (text);
+      w.Flush ();
+      mem.Position = 0;
+      return mem;
+    }
 
-		public static string FromStream (Stream stream)
-		{
-			var r = new StreamReader (stream);
-			return r.ReadToEnd ();
-		}
-	}
+    public static string FromStream (Stream stream)
+    {
+      var r = new StreamReader (stream);
+      return r.ReadToEnd ();
+    }
+  }
 }

@@ -31,28 +31,28 @@ using ICSharpCode.NRefactory.CSharp.Analysis;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription ("Tail recursive call may be replaced by loop",
-//		Description = "Tail recursive calls should be avoided.",
-//		Category = IssueCategories.CodeQualityIssues,
-//		Severity = Severity.Hint)]
-	public class ConvertTailRecursiveCallToLoopIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+//  [IssueDescription ("Tail recursive call may be replaced by loop",
+//    Description = "Tail recursive calls should be avoided.",
+//    Category = IssueCategories.CodeQualityIssues,
+//    Severity = Severity.Hint)]
+  public class ConvertTailRecursiveCallToLoopIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertTailRecursiveCallToLoopIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConvertTailRecursiveCallToLoopIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				// TODO
-			}
-		}
-	}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        // TODO
+      }
+    }
+  }
 }
 

@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UnmatchedSizeSpeicificationInArrayCreationTests : InspectionActionTestBase
-	{
-		
-		[Test]
-		public void TestInspectorCase1()
-		{
-			Test<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
+  [TestFixture]
+  public class UnmatchedSizeSpeicificationInArrayCreationTests : InspectionActionTestBase
+  {
+    
+    [Test]
+    public void TestInspectorCase1()
+    {
+      Test<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -60,12 +60,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ");
-		}
-		
-		[Test]
-		public void TestInspectorCase2()
-		{
-			TestWrongContext<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
+    }
+    
+    [Test]
+    public void TestInspectorCase2()
+    {
+      TestWrongContext<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -79,12 +79,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ");
-		}
+    }
 
-		[Test]
-		public void TestInspectorCase3()
-		{
-			Test<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
+    [Test]
+    public void TestInspectorCase3()
+    {
+      Test<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -107,13 +107,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ");
-		}
+    }
 
-		[Ignore("Issue was disabled.")]
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			TestWrongContext<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
+    [Ignore("Issue was disabled.")]
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      TestWrongContext<UnmatchedSizeSpecificationInArrayCreationIssue>(@"using System;
 	namespace Application
 	{
 		public class BaseClass
@@ -127,6 +127,6 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 ");
-		}
-	}
+    }
+  }
 }

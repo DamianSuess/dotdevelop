@@ -2,7 +2,7 @@
 // Unit tests for MethodCanBeMadeStatic rule
 //
 // Authors:
-//	Jb Evain <jbevain@gmail.com>
+//  Jb Evain <jbevain@gmail.com>
 //
 // Copyright (C) 2007 Jb Evain
 //
@@ -38,64 +38,64 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Correctness {
 
-	[TestFixture]
-	public class MethodCanBeMadeStaticTest : MethodRuleTestFixture<MethodCanBeMadeStaticRule> {
+  [TestFixture]
+  public class MethodCanBeMadeStaticTest : MethodRuleTestFixture<MethodCanBeMadeStaticRule> {
 
-		public class Item {
+    public class Item {
 
-			public int Foo ()
-			{
-				return 42;
-			}
+      public int Foo ()
+      {
+        return 42;
+      }
 
-			public int _bar;
+      public int _bar;
 
-			public int Bar ()
-			{
-				return _bar = 42;
-			}
+      public int Bar ()
+      {
+        return _bar = 42;
+      }
 
-			public static int Baz ()
-			{
-				return 42;
-			}
+      public static int Baz ()
+      {
+        return 42;
+      }
 
-			public virtual void Gazonk ()
-			{
-			}
+      public virtual void Gazonk ()
+      {
+      }
 
-			public void OnItemBang (object sender, EventArgs ea)
-			{
-			}
-		}
+      public void OnItemBang (object sender, EventArgs ea)
+      {
+      }
+    }
 
-		[Test]
-		public void TestGoodCandidate ()
-		{
-			AssertRuleFailure<Item> ("Foo");
-			Assert.AreEqual (1, Runner.Defects.Count, "Count");
-		}
+    [Test]
+    public void TestGoodCandidate ()
+    {
+      AssertRuleFailure<Item> ("Foo");
+      Assert.AreEqual (1, Runner.Defects.Count, "Count");
+    }
 
-		[Test]
-		public void TestNotGoodCandidate ()
-		{
-			AssertRuleSuccess<Item> ("Bar");
-			AssertRuleDoesNotApply<Item> ("Baz");
-			AssertRuleDoesNotApply<Item> ("Gazonk");
-			AssertRuleDoesNotApply<Item> ("OnItemBang");
-			Assert.AreEqual (0, Runner.Defects.Count, "Count");
-		}
+    [Test]
+    public void TestNotGoodCandidate ()
+    {
+      AssertRuleSuccess<Item> ("Bar");
+      AssertRuleDoesNotApply<Item> ("Baz");
+      AssertRuleDoesNotApply<Item> ("Gazonk");
+      AssertRuleDoesNotApply<Item> ("OnItemBang");
+      Assert.AreEqual (0, Runner.Defects.Count, "Count");
+    }
 
-		[Conditional ("DO_NOT_DEFINE")]
-		void WriteLine (string s)
-		{
-			Console.WriteLine (s);
-		}
+    [Conditional ("DO_NOT_DEFINE")]
+    void WriteLine (string s)
+    {
+      Console.WriteLine (s);
+    }
 
-		[Test]
-		public void ConditionalCode ()
-		{
-			AssertRuleDoesNotApply<MethodCanBeMadeStaticTest> ("WriteLine");
-		}
-	}
+    [Test]
+    public void ConditionalCode ()
+    {
+      AssertRuleDoesNotApply<MethodCanBeMadeStaticTest> ("WriteLine");
+    }
+  }
 }

@@ -28,44 +28,44 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Components.PropertyGrid
 {
-	[TestFixture]
-	public class EditorManagerTests
-	{
-		class TestTypes
-		{
-			public class TypeHasIndexer
-			{
-				public TypeHasIndexer this [int x] {
-					get { return default(TypeHasIndexer); }
-				}
-			}
+  [TestFixture]
+  public class EditorManagerTests
+  {
+    class TestTypes
+    {
+      public class TypeHasIndexer
+      {
+        public TypeHasIndexer this [int x] {
+          get { return default(TypeHasIndexer); }
+        }
+      }
 
-			public class TypeHasPublicProperty
-			{
-				public TypeHasPublicProperty Item { get; set; }
-			}
+      public class TypeHasPublicProperty
+      {
+        public TypeHasPublicProperty Item { get; set; }
+      }
 
-			public class TypeHasPrivateProperty
-			{
-				TypeHasPrivateProperty Item { get; set; }
-			}
+      public class TypeHasPrivateProperty
+      {
+        TypeHasPrivateProperty Item { get; set; }
+      }
 
-			public class TypeHasNoProperty
-			{
-				#pragma warning disable 649 // never assigned
-				public TypeHasNoProperty Item;
-				#pragma warning restore 649
-			}
-		}
+      public class TypeHasNoProperty
+      {
+        #pragma warning disable 649 // never assigned
+        public TypeHasNoProperty Item;
+        #pragma warning restore 649
+      }
+    }
 
-		[TestCase (typeof (TestTypes.TypeHasIndexer), typeof(TestTypes.TypeHasIndexer))]
-		[TestCase (typeof (TestTypes.TypeHasPublicProperty), null)]
-		[TestCase (typeof (TestTypes.TypeHasPrivateProperty), null)]
-		[TestCase (typeof (TestTypes.TypeHasNoProperty), null)]
-		public void TestProbeForItemProperty(Type testType, Type expectedCollectionType)
-		{
-			var collectionType = EditorManager.GetCollectionItemType (testType);
-			Assert.AreEqual (expectedCollectionType, collectionType);
-		}
-	}
+    [TestCase (typeof (TestTypes.TypeHasIndexer), typeof(TestTypes.TypeHasIndexer))]
+    [TestCase (typeof (TestTypes.TypeHasPublicProperty), null)]
+    [TestCase (typeof (TestTypes.TypeHasPrivateProperty), null)]
+    [TestCase (typeof (TestTypes.TypeHasNoProperty), null)]
+    public void TestProbeForItemProperty(Type testType, Type expectedCollectionType)
+    {
+      var collectionType = EditorManager.GetCollectionItemType (testType);
+      Assert.AreEqual (expectedCollectionType, collectionType);
+    }
+  }
 }

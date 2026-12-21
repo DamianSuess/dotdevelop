@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ImplementInterfaceTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleInterface()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+  [TestFixture]
+  public class ImplementInterfaceTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleInterface()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
 class Foo : $IDisposable
 {
 }
@@ -50,16 +50,16 @@ class Foo : IDisposable
 	#endregion
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 663842 - Interface implementation does not include constraints
-		/// </summary>
-		[Test]
-		public void TestBug663842()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+    /// <summary>
+    /// Bug 663842 - Interface implementation does not include constraints
+    /// </summary>
+    [Test]
+    public void TestBug663842()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
 interface ITest {
 	void MyMethod1<T> (T t) where T : new ();
 	void MyMethod2<T> (T t) where T : class;
@@ -100,15 +100,15 @@ class Foo : ITest
 	#endregion
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 683007 - "Refactor/Implement implicit" creates explicit implementations of methods with same names
-		/// </summary>
-		[Test]
-		public void TestBug683007()
-		{
-			Test<ImplementInterfaceAction>(@"interface ITest {
+    /// <summary>
+    /// Bug 683007 - "Refactor/Implement implicit" creates explicit implementations of methods with same names
+    /// </summary>
+    [Test]
+    public void TestBug683007()
+    {
+      Test<ImplementInterfaceAction>(@"interface ITest {
 	void M1();
 	void M1(int x);
 }
@@ -133,15 +133,15 @@ class Foo : ITest
 	}
 	#endregion
 }");
-		}
-		
-		/// <summary>
-		/// Bug 243 - Implement implicit interface doesn't handle overloads correctly. 
-		/// </summary>
-		[Test]
-		public void TestBug243()
-		{
-			Test<ImplementInterfaceAction>(@"interface ITest {
+    }
+    
+    /// <summary>
+    /// Bug 243 - Implement implicit interface doesn't handle overloads correctly. 
+    /// </summary>
+    [Test]
+    public void TestBug243()
+    {
+      Test<ImplementInterfaceAction>(@"interface ITest {
 	void Inc (int n);
 	void Inc (string message);
 }
@@ -168,16 +168,16 @@ class Foo : ITest
 	#endregion
 }
 ");
-		}
-		
-		
-		/// <summary>
-		/// Bug 2074 - [Regression] Implement Interface implicitly does not check the methods already exist 
-		/// </summary>
-		[Test]
-		public void TestBug2074()
-		{
-			Test<ImplementInterfaceAction>(@"interface ITest {
+    }
+    
+    
+    /// <summary>
+    /// Bug 2074 - [Regression] Implement Interface implicitly does not check the methods already exist 
+    /// </summary>
+    [Test]
+    public void TestBug2074()
+    {
+      Test<ImplementInterfaceAction>(@"interface ITest {
 	void Method1 ();
 	void Method2 ();
 }
@@ -198,15 +198,15 @@ class Foo : ITest
 	}
 	public void Method2 () {}
 }");
-		}
-		
-		/// <summary>
-		/// Bug 3365 - MD cannot implement IEnumerable interface correctly  - MD cannot implement IEnumerable interface correctly 
-		/// </summary>
-		[Test]
-		public void TestBug3365()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+    }
+    
+    /// <summary>
+    /// Bug 3365 - MD cannot implement IEnumerable interface correctly  - MD cannot implement IEnumerable interface correctly 
+    /// </summary>
+    [Test]
+    public void TestBug3365()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
 using System.Collections;
 
 public interface IA
@@ -247,16 +247,16 @@ class Foo : ITest
 	}
 	#endregion
 }");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 4818 - Implement implicit does not handle 'params' types 
-		/// </summary>
-		[Test]
-		public void TestBug4818()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+    /// <summary>
+    /// Bug 4818 - Implement implicit does not handle 'params' types 
+    /// </summary>
+    [Test]
+    public void TestBug4818()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
 interface ITest {
 	void OnScenesAdded (params ITest[] scenes);
 }
@@ -280,7 +280,7 @@ class Foo : ITest
 }
 ");
 
-			TestWrongContext<ImplementInterfaceAction>(@"using System;
+      TestWrongContext<ImplementInterfaceAction>(@"using System;
 interface ITest {
 	void OnScenesAdded (params ITest[] scenes);
 }
@@ -295,15 +295,15 @@ class Foo : $ITest
 	#endregion
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 9117 - [3.0.5] C#: Implementing interfaces inheriting from other interfaces
-		/// </summary>
-		[Test]
-		public void TestBug9117()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+    /// <summary>
+    /// Bug 9117 - [3.0.5] C#: Implementing interfaces inheriting from other interfaces
+    /// </summary>
+    [Test]
+    public void TestBug9117()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
  public interface IAncestor
 {
 	string X { get; set; }
@@ -368,8 +368,8 @@ class Foo : IDescendant
 	#endregion
 }
 ");
-			
-			TestWrongContext<ImplementInterfaceAction>(@"using System;
+      
+      TestWrongContext<ImplementInterfaceAction>(@"using System;
 interface ITest {
 	void OnScenesAdded (params ITest[] scenes);
 }
@@ -384,15 +384,15 @@ class Foo : $ITest
 	#endregion
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 9603 - Implement interface cannot deal with member hidding
-		/// </summary>
-		[Test]
-		public void TestBug9603()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+    /// <summary>
+    /// Bug 9603 - Implement interface cannot deal with member hidding
+    /// </summary>
+    [Test]
+    public void TestBug9603()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
 
 public interface IA
 {
@@ -441,12 +441,12 @@ class M : IB
 	}
 	#endregion
 }");
-		}
+    }
 
-		[Test]
-		public void TestImplementMissingMembers()
-		{
-			Test<ImplementInterfaceAction>(@"using System;
+    [Test]
+    public void TestImplementMissingMembers()
+    {
+      Test<ImplementInterfaceAction>(@"using System;
 interface IFoo
 {
 	void FooBar ();
@@ -471,8 +471,8 @@ class Foo : IFoo
 	public void FooBar () {}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

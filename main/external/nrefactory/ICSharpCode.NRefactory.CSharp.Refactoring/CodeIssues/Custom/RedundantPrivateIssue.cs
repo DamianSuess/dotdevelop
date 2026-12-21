@@ -33,94 +33,94 @@ using ICSharpCode.NRefactory.Refactoring;
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
     /// <summary>
-	/// Finds redundant internal modifiers.
-	/// </summary>
-	[IssueDescription("Remove redundant 'private' modifier",
-	       Description = "Removes 'private' modifiers that are not required.",
-	       Category = IssueCategories.RedundanciesInCode,
-	       Severity = Severity.Hint)]
-	public class RedundantPrivateIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
+  /// Finds redundant internal modifiers.
+  /// </summary>
+  [IssueDescription("Remove redundant 'private' modifier",
+         Description = "Removes 'private' modifiers that are not required.",
+         Category = IssueCategories.RedundanciesInCode,
+         Severity = Severity.Hint)]
+  public class RedundantPrivateIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantPrivateIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx, RedundantPrivateIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantPrivateIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx, RedundantPrivateIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
+      {
+      }
 
-			void CheckNode(EntityDeclaration node)
-			{
-				foreach (var token_ in node.ModifierTokens) {
-					var token = token_;
-					if (token.Modifier == Modifiers.Private) {
-						AddIssue(new CodeIssue(token, ctx.TranslateString("Keyword 'private' is redundant. This is the default modifier."), ctx.TranslateString("Remove redundant 'private' modifier"), script => {
-							script.ChangeModifier (node, node.Modifiers & ~Modifiers.Private);
-						}) { IssueMarker = IssueMarker.GrayOut });
-					}
-				}
-			}
+      void CheckNode(EntityDeclaration node)
+      {
+        foreach (var token_ in node.ModifierTokens) {
+          var token = token_;
+          if (token.Modifier == Modifiers.Private) {
+            AddIssue(new CodeIssue(token, ctx.TranslateString("Keyword 'private' is redundant. This is the default modifier."), ctx.TranslateString("Remove redundant 'private' modifier"), script => {
+              script.ChangeModifier (node, node.Modifiers & ~Modifiers.Private);
+            }) { IssueMarker = IssueMarker.GrayOut });
+          }
+        }
+      }
 
-			public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
-			{
-				// SKIP
-			}
+      public override void VisitDestructorDeclaration(DestructorDeclaration destructorDeclaration)
+      {
+        // SKIP
+      }
 
-			public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
-			{
-				CheckNode(methodDeclaration);
-			}
-			
-			public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
-			{
-				CheckNode(fieldDeclaration);
-			}
-			
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-				CheckNode(propertyDeclaration);
-			}
+      public override void VisitMethodDeclaration(MethodDeclaration methodDeclaration)
+      {
+        CheckNode(methodDeclaration);
+      }
+      
+      public override void VisitFieldDeclaration(FieldDeclaration fieldDeclaration)
+      {
+        CheckNode(fieldDeclaration);
+      }
+      
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+        CheckNode(propertyDeclaration);
+      }
 
-			public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
-			{
-				CheckNode(indexerDeclaration);
-			}
+      public override void VisitIndexerDeclaration(IndexerDeclaration indexerDeclaration)
+      {
+        CheckNode(indexerDeclaration);
+      }
 
-			public override void VisitEventDeclaration(EventDeclaration eventDeclaration)
-			{
-				CheckNode(eventDeclaration);
-			}
-			
-			public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
-			{
-				CheckNode(eventDeclaration);
-			}
-			
-			public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
-			{
-				CheckNode(constructorDeclaration);
-			}
+      public override void VisitEventDeclaration(EventDeclaration eventDeclaration)
+      {
+        CheckNode(eventDeclaration);
+      }
+      
+      public override void VisitCustomEventDeclaration(CustomEventDeclaration eventDeclaration)
+      {
+        CheckNode(eventDeclaration);
+      }
+      
+      public override void VisitConstructorDeclaration(ConstructorDeclaration constructorDeclaration)
+      {
+        CheckNode(constructorDeclaration);
+      }
 
-			public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
-			{
-				CheckNode(operatorDeclaration);
-			}
+      public override void VisitOperatorDeclaration(OperatorDeclaration operatorDeclaration)
+      {
+        CheckNode(operatorDeclaration);
+      }
 
-			public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
-			{
-				CheckNode(fixedFieldDeclaration);
-			}
+      public override void VisitFixedFieldDeclaration(FixedFieldDeclaration fixedFieldDeclaration)
+      {
+        CheckNode(fixedFieldDeclaration);
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				if (typeDeclaration.Parent is TypeDeclaration) {
-					CheckNode(typeDeclaration);
-				}
-				base.VisitTypeDeclaration(typeDeclaration);
-			}
-		}
-	}
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        if (typeDeclaration.Parent is TypeDeclaration) {
+          CheckNode(typeDeclaration);
+        }
+        base.VisitTypeDeclaration(typeDeclaration);
+      }
+    }
+  }
 }

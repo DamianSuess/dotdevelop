@@ -14,7 +14,7 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
     using System;
     using System.Text;
     using System.Runtime.InteropServices;
-	
+  
     [
         ComImport,
         Guid("40DE4037-7C81-3E1E-B022-AE1ABFF2CA08"),

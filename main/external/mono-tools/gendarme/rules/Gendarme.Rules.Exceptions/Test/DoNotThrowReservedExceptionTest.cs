@@ -2,7 +2,7 @@
 // Unit tests for DoNotThrowReservedExceptionRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,55 +35,55 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Exceptions {
 
-	[TestFixture]
-	public class DoNotThrowReservedExceptionTest : MethodRuleTestFixture<DoNotThrowReservedExceptionRule> {
+  [TestFixture]
+  public class DoNotThrowReservedExceptionTest : MethodRuleTestFixture<DoNotThrowReservedExceptionRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+    }
 
-		public Exception CreateExceptionBad ()
-		{
-			return new ExecutionEngineException ("uho");
-		}
+    public Exception CreateExceptionBad ()
+    {
+      return new ExecutionEngineException ("uho");
+    }
 
-		public void ThrowOutOfRangeExceptionBad ()
-		{
-			throw new IndexOutOfRangeException ();
-		}
+    public void ThrowOutOfRangeExceptionBad ()
+    {
+      throw new IndexOutOfRangeException ();
+    }
 
-		public void Throw (object o)
-		{
-			if (o == null)
-				throw new NullReferenceException ("null", new OutOfMemoryException ());
-		}
+    public void Throw (object o)
+    {
+      if (o == null)
+        throw new NullReferenceException ("null", new OutOfMemoryException ());
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<DoNotThrowReservedExceptionTest> ("CreateExceptionBad", 1);
-			AssertRuleFailure<DoNotThrowReservedExceptionTest> ("ThrowOutOfRangeExceptionBad", 1);
-			AssertRuleFailure<DoNotThrowReservedExceptionTest> ("Throw", 2);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<DoNotThrowReservedExceptionTest> ("CreateExceptionBad", 1);
+      AssertRuleFailure<DoNotThrowReservedExceptionTest> ("ThrowOutOfRangeExceptionBad", 1);
+      AssertRuleFailure<DoNotThrowReservedExceptionTest> ("Throw", 2);
+    }
 
-		public Exception CreateExceptionGood ()
-		{
-			// another rule deals with "basic" exceptions
-			return new Exception ();
-		}
+    public Exception CreateExceptionGood ()
+    {
+      // another rule deals with "basic" exceptions
+      return new Exception ();
+    }
 
-		public void ThrowOutOfRangeExceptionGood ()
-		{
-			throw new ArgumentOutOfRangeException ();
-		}
+    public void ThrowOutOfRangeExceptionGood ()
+    {
+      throw new ArgumentOutOfRangeException ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<DoNotThrowReservedExceptionTest> ("CreateExceptionGood");
-			AssertRuleSuccess<DoNotThrowReservedExceptionTest> ("ThrowOutOfRangeExceptionGood");
-		}
-	}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<DoNotThrowReservedExceptionTest> ("CreateExceptionGood");
+      AssertRuleSuccess<DoNotThrowReservedExceptionTest> ("ThrowOutOfRangeExceptionGood");
+    }
+  }
 }

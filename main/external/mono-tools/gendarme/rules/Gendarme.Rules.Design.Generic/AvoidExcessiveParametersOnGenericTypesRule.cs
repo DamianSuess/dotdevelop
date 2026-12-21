@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.Generic.AvoidExcessiveParametersOnGenericTypesRule
 //
 // Authors:
-//	Nicholas Rioux
+//  Nicholas Rioux
 //
 // Copyright (C) 2010 Nicholas Rioux
 //
@@ -36,39 +36,39 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design.Generic {
 
-	/// <summary>
-	/// A visible type should not have more than two generic parameters. This makes it
-	/// hard for consumers to remember what each parameter is required for.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class BadClass&lt;A, B, C&gt; {
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class GoodClass&lt;A, B&gt; {
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule applies only to assemblies targeting .NET 2.0 and later.</remarks>
-	[Problem ("A visible type has more than two generic parameters.")]
-	[Solution ("Redesign the type so it doesn't take more than two generic parameters.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1005:AvoidExcessiveParametersOnGenericTypes")]
-	public class AvoidExcessiveParametersOnGenericTypesRule : GenericsBaseRule, ITypeRule {
+  /// <summary>
+  /// A visible type should not have more than two generic parameters. This makes it
+  /// hard for consumers to remember what each parameter is required for.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class BadClass&lt;A, B, C&gt; {
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class GoodClass&lt;A, B&gt; {
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule applies only to assemblies targeting .NET 2.0 and later.</remarks>
+  [Problem ("A visible type has more than two generic parameters.")]
+  [Solution ("Redesign the type so it doesn't take more than two generic parameters.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1005:AvoidExcessiveParametersOnGenericTypes")]
+  public class AvoidExcessiveParametersOnGenericTypesRule : GenericsBaseRule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (!type.IsClass || !type.HasGenericParameters || !type.IsVisible ())
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (!type.IsClass || !type.HasGenericParameters || !type.IsVisible ())
+        return RuleResult.DoesNotApply;
 
-			if (type.GenericParameters.Count > 2)
-				Runner.Report (type, Severity.Medium, Confidence.Total);
+      if (type.GenericParameters.Count > 2)
+        Runner.Report (type, Severity.Medium, Confidence.Total);
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

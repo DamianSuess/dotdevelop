@@ -30,8 +30,8 @@ using System.Threading;
 
 namespace MonoDevelop.Debugger
 {
-	public interface IDebuggerCompletionProvider
-	{
-		Task<CompletionData> GetExpressionCompletionDataAsync (string exp, StackFrame frame, CancellationToken token);
-	}
+  public interface IDebuggerCompletionProvider
+  {
+    Task<CompletionData> GetExpressionCompletionDataAsync (string exp, StackFrame frame, CancellationToken token);
+  }
 }

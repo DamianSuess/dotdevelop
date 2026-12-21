@@ -37,43 +37,43 @@ using System.Text.RegularExpressions;
 
 namespace MonoDevelop.Ide.WelcomePage
 {
-	class WelcomePageYoutubeFeed : WelcomePageNewsFeed
-	{
-		const string RegexString = "[^\\s]* for this session: (Coming Soon|[^\\s]*) ";
+  class WelcomePageYoutubeFeed : WelcomePageNewsFeed
+  {
+    const string RegexString = "[^\\s]* for this session: (Coming Soon|[^\\s]*) ";
 
-		public WelcomePageYoutubeFeed (string title, string newsUrl, string id, int limit = 5): base (title, newsUrl, id, limit)
-		{
-		}
+    public WelcomePageYoutubeFeed (string title, string newsUrl, string id, int limit = 5): base (title, newsUrl, id, limit)
+    {
+    }
 
-		protected override IEnumerable<Widget> OnLoadNews (XElement news)
-		{
-			var channel = news.Element ("channel");
-			foreach (var child in channel.Elements ("item")) {
-				var name = child.Element ("title").Value;
-				var link = child.Element ("link").Value;
-				var date = child.Element ("pubDate").Value;
+    protected override IEnumerable<Widget> OnLoadNews (XElement news)
+    {
+      var channel = news.Element ("channel");
+      foreach (var child in channel.Elements ("item")) {
+        var name = child.Element ("title").Value;
+        var link = child.Element ("link").Value;
+        var date = child.Element ("pubDate").Value;
 
-				var descHtml = child.Element ("description").Value;
+        var descHtml = child.Element ("description").Value;
 
-				int hackIndex = descHtml.IndexOf ("<span>");
-				descHtml = descHtml.Substring (hackIndex + "<span>".Length);
-				hackIndex = descHtml.IndexOf ("</span>");
-				descHtml = descHtml.Substring (0, hackIndex);
-				descHtml = RemoveDescriptionCruft (descHtml);
+        int hackIndex = descHtml.IndexOf ("<span>");
+        descHtml = descHtml.Substring (hackIndex + "<span>".Length);
+        hackIndex = descHtml.IndexOf ("</span>");
+        descHtml = descHtml.Substring (0, hackIndex);
+        descHtml = RemoveDescriptionCruft (descHtml);
 
-				yield return new WelcomePageFeedItem (name, link, descHtml, date);
-			}
-		}
+        yield return new WelcomePageFeedItem (name, link, descHtml, date);
+      }
+    }
 
-		string RemoveDescriptionCruft (string description)
-		{
-			Regex regex = new Regex (RegexString);
-			string result = regex.Replace (description, "");
+    string RemoveDescriptionCruft (string description)
+    {
+      Regex regex = new Regex (RegexString);
+      string result = regex.Replace (description, "");
 
-			if (result == description)
-				return result;
-			return RemoveDescriptionCruft (result);
-		}
-	}
+      if (result == description)
+        return result;
+      return RemoveDescriptionCruft (result);
+    }
+  }
 }
 

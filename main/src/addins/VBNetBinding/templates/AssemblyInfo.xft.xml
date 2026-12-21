@@ -1,27 +1,27 @@
 <?xml version="1.0"?>
 <Template
-	Originator="Michael Hutchinson"
-	Created="2007/12/31"
-	LastModified="2007/12/31">
+  Originator="Michael Hutchinson"
+  Created="2007/12/31"
+  LastModified="2007/12/31">
 
-	<!-- Template Header -->
-	<TemplateConfiguration>
-		<_Name>Assembly Information</_Name>
-		<_Category>Misc</_Category>
-		<Icon>md-file-information</Icon>
-		<LanguageName>VBNet</LanguageName>
-		<DefaultFilename IsFixed="True">AssemblyInfo.vb</DefaultFilename>
-		<_Description>A file defining assembly information attributes.</_Description>
-	</TemplateConfiguration>
-	
-	<Conditions>
-		<ParentProject PermittedCreationPaths="" ExcludedFiles="AssemblyInfo.vb" RequireProject="True"/>
-	</Conditions>
+  <!-- Template Header -->
+  <TemplateConfiguration>
+    <_Name>Assembly Information</_Name>
+    <_Category>Misc</_Category>
+    <Icon>md-file-information</Icon>
+    <LanguageName>VBNet</LanguageName>
+    <DefaultFilename IsFixed="True">AssemblyInfo.vb</DefaultFilename>
+    <_Description>A file defining assembly information attributes.</_Description>
+  </TemplateConfiguration>
+  
+  <Conditions>
+    <ParentProject PermittedCreationPaths="" ExcludedFiles="AssemblyInfo.vb" RequireProject="True"/>
+  </Conditions>
 
-	<!-- Template Content -->
-	<TemplateFiles>
-		<File name="AssemblyInfo.vb" AddStandardHeader="True">
-			<![CDATA[Imports System.Reflection
+  <!-- Template Content -->
+  <TemplateFiles>
+    <File name="AssemblyInfo.vb" AddStandardHeader="True">
+      <![CDATA[Imports System.Reflection
 Imports System.Runtime.CompilerServices
 
 ' Information about this assembly is defined by the following attributes. 
@@ -47,5 +47,5 @@ Imports System.Runtime.CompilerServices
 <assembly: AssemblyDelaySign(false)>
 <assembly: AssemblyKeyFile("")>
 ]]></File>
-	</TemplateFiles>
+  </TemplateFiles>
 </Template>

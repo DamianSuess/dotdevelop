@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.AvoidVisibleNestedTypesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,64 +35,64 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule checks for nested types which are externally visible. Such types are often
-	/// confused with namespaces which makes them more difficult to document and find by
-	/// developers. In most cases it is better to make these types private or to scope them
-	/// within a namespace instead of a type.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class Outer {
-	///	public class Inner {
-	///		// ...
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (visibility):
-	/// <code>
-	/// public class Outer {
-	///	internal class Inner {
-	///		// ...
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (unnested):
-	/// <code>
-	/// public class Outer {
-	///	// ...
-	/// }
-	/// 
-	/// public class Inner {
-	///	// ...
-	/// }
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.0</remarks>
+  /// <summary>
+  /// This rule checks for nested types which are externally visible. Such types are often
+  /// confused with namespaces which makes them more difficult to document and find by
+  /// developers. In most cases it is better to make these types private or to scope them
+  /// within a namespace instead of a type.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class Outer {
+  ///  public class Inner {
+  ///    // ...
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (visibility):
+  /// <code>
+  /// public class Outer {
+  ///  internal class Inner {
+  ///    // ...
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (unnested):
+  /// <code>
+  /// public class Outer {
+  ///  // ...
+  /// }
+  /// 
+  /// public class Inner {
+  ///  // ...
+  /// }
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.0</remarks>
 
-	[Problem ("This type is both nested and visible outside the assembly. Nested types are often confused with namespaces.")]
-	[Solution ("Change the nested type to be invisible outside the assembly or un-nest it.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1034:NestedTypesShouldNotBeVisible")]
-	public class AvoidVisibleNestedTypesRule : Rule, ITypeRule {
+  [Problem ("This type is both nested and visible outside the assembly. Nested types are often confused with namespaces.")]
+  [Solution ("Change the nested type to be invisible outside the assembly or un-nest it.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1034:NestedTypesShouldNotBeVisible")]
+  public class AvoidVisibleNestedTypesRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// apply only to nested types
-			if (!type.IsNested)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // apply only to nested types
+      if (!type.IsNested)
+        return RuleResult.DoesNotApply;
 
-			// it's ok if the type is not visible
-			if (!type.IsVisible ())
-				return RuleResult.Success;
+      // it's ok if the type is not visible
+      if (!type.IsVisible ())
+        return RuleResult.Success;
 
-			// otherwise we warn about the nested type
-			Runner.Report (type, Severity.Medium, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      // otherwise we warn about the nested type
+      Runner.Report (type, Severity.Medium, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

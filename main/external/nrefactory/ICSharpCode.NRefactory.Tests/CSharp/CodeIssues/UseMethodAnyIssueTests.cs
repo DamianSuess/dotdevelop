@@ -28,12 +28,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class UseMethodAnyIssueTests: InspectionActionTestBase
-	{
-		static string ConstructExpression(string expr)
-		{
-			return @"
+  [TestFixture]
+  public class UseMethodAnyIssueTests: InspectionActionTestBase
+  {
+    static string ConstructExpression(string expr)
+    {
+      return @"
 using System;
 using System.Linq;
 class Bar
@@ -45,74 +45,74 @@ class Bar
 	}
 }
 ";
-		}
+    }
 
-		[Test]
-		public void TestAnyNotEqual ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("args.Count () != 0"), ConstructExpression("args.Any ()"));
-		}
+    [Test]
+    public void TestAnyNotEqual ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("args.Count () != 0"), ConstructExpression("args.Any ()"));
+    }
 
-		[Test]
-		public void TestAnyGreater ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("args.Count () > 0"), ConstructExpression("args.Any ()"));
-		}
+    [Test]
+    public void TestAnyGreater ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("args.Count () > 0"), ConstructExpression("args.Any ()"));
+    }
 
-		[Test]
-		public void TestAnyLower ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("0 < args.Count ()"), ConstructExpression("args.Any ()"));
-		}
-
-
-		[Test]
-		public void TestAnyGreaterEqual ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("args.Count () >= 1"), ConstructExpression("args.Any ()"));
-		}
-
-		[Test]
-		public void TestAnyLessEqual ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("1 <= args.Count ()"), ConstructExpression("args.Any ()"));
-		}
+    [Test]
+    public void TestAnyLower ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("0 < args.Count ()"), ConstructExpression("args.Any ()"));
+    }
 
 
-		[Test]
-		public void TestNotAnyEqual ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("args.Count () == 0"), ConstructExpression("!args.Any ()"));
-		}
+    [Test]
+    public void TestAnyGreaterEqual ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("args.Count () >= 1"), ConstructExpression("args.Any ()"));
+    }
 
-		[Test]
-		public void TestNotAnyLess ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("args.Count () < 1"), ConstructExpression("!args.Any ()"));
-		}
+    [Test]
+    public void TestAnyLessEqual ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("1 <= args.Count ()"), ConstructExpression("args.Any ()"));
+    }
 
-		[Test]
-		public void TestNotAnyGreater ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("1 > args.Count ()"), ConstructExpression("!args.Any ()"));
-		}
 
-		[Test]
-		public void TestNotAnyLessEqual ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("args.Count () <= 0"), ConstructExpression("!args.Any ()"));
-		}
+    [Test]
+    public void TestNotAnyEqual ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("args.Count () == 0"), ConstructExpression("!args.Any ()"));
+    }
 
-		[Test]
-		public void TestNotAnyGreaterEqual ()
-		{
-			Test<UseMethodAnyIssue>(ConstructExpression("0 >= args.Count ()"), ConstructExpression("!args.Any ()"));
-		}
+    [Test]
+    public void TestNotAnyLess ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("args.Count () < 1"), ConstructExpression("!args.Any ()"));
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<UseMethodAnyIssue>(@"
+    [Test]
+    public void TestNotAnyGreater ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("1 > args.Count ()"), ConstructExpression("!args.Any ()"));
+    }
+
+    [Test]
+    public void TestNotAnyLessEqual ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("args.Count () <= 0"), ConstructExpression("!args.Any ()"));
+    }
+
+    [Test]
+    public void TestNotAnyGreaterEqual ()
+    {
+      Test<UseMethodAnyIssue>(ConstructExpression("0 >= args.Count ()"), ConstructExpression("!args.Any ()"));
+    }
+
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<UseMethodAnyIssue>(@"
 using System;
 using System.Linq;
 class Bar
@@ -125,12 +125,12 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestWrongMethod ()
-		{
-			TestWrongContext<UseMethodAnyIssue>(@"
+    [Test]
+    public void TestWrongMethod ()
+    {
+      TestWrongContext<UseMethodAnyIssue>(@"
 using System;
 using System.Linq;
 class Bar
@@ -144,10 +144,10 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
 
 
-	}
+  }
 }
 

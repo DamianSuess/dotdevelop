@@ -28,18 +28,18 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IMenuBackend: IBackend
-	{
+  public interface IMenuBackend: IBackend
+  {
 
-		/// <summary>
-		/// Gets or sets the native font of this menu.
-		/// </summary>
-		/// <value>The font.</value>
-		object Font { get; set; }
-		void InsertItem (int index, IMenuItemBackend menuItem);
-		void RemoveItem (IMenuItemBackend menuItem);
-		void Popup ();
-		void Popup (IWidgetBackend widget, double x, double y);
-	}
+    /// <summary>
+    /// Gets or sets the native font of this menu.
+    /// </summary>
+    /// <value>The font.</value>
+    object Font { get; set; }
+    void InsertItem (int index, IMenuItemBackend menuItem);
+    void RemoveItem (IMenuItemBackend menuItem);
+    void Popup ();
+    void Popup (IWidgetBackend widget, double x, double y);
+  }
 }
 

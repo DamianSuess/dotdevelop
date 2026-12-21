@@ -31,35 +31,35 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	public class CompletionDataList
-	{
-		public IEnumerable<ICompletionData> Data {
-			get;
-			set;
-		}
-		
-		public int Count {
-			get {
-				return Data.Count ();
-			}
-		}
-		
-		public ICompletionData this[int i] {
-			get {
-				return Data.ElementAt (i);
-			}
-		}
-		
-		public bool AutoCompleteEmptyMatch { get; set; }
-		
-		public bool AutoSelect { get; set; }
-		
-		public string DefaultCompletionString { get; set; }
-		
-		public ICompletionData Find (string name, bool includeImportData = false)
-		{
-			return Data.FirstOrDefault (d => (!(d is CodeCompletionBugTests.TestFactory.ImportCompletionData) || includeImportData) && d.DisplayText == name);
-		}
-	}
+  public class CompletionDataList
+  {
+    public IEnumerable<ICompletionData> Data {
+      get;
+      set;
+    }
+    
+    public int Count {
+      get {
+        return Data.Count ();
+      }
+    }
+    
+    public ICompletionData this[int i] {
+      get {
+        return Data.ElementAt (i);
+      }
+    }
+    
+    public bool AutoCompleteEmptyMatch { get; set; }
+    
+    public bool AutoSelect { get; set; }
+    
+    public string DefaultCompletionString { get; set; }
+    
+    public ICompletionData Find (string name, bool includeImportData = false)
+    {
+      return Data.FirstOrDefault (d => (!(d is CodeCompletionBugTests.TestFactory.ImportCompletionData) || includeImportData) && d.DisplayText == name);
+    }
+  }
 }
 

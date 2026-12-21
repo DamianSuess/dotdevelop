@@ -2,7 +2,7 @@
 // Unit Tests for VariableNamesShouldNotMatchFieldNamesRule
 //
 // Authors:
-//	N Lum <nol888@gmail.com>
+//  N Lum <nol888@gmail.com>
 //
 // Copyright (C) 2010 N Lum
 //
@@ -41,82 +41,82 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Maintainability {
 
-	[TestFixture]
-	public class VariableNamesShouldNotMatchFieldNamesTest : TypeRuleTestFixture<VariableNamesShouldNotMatchFieldNamesRule> {
+  [TestFixture]
+  public class VariableNamesShouldNotMatchFieldNamesTest : TypeRuleTestFixture<VariableNamesShouldNotMatchFieldNamesRule> {
 
-		private class GoodClass {
-			int Value;
-			void DoSomething(int OtherValue)
-			{
-				int VeryOtherValue = 0;
-				VeryOtherValue = OtherValue++;
-			}
-		}
+    private class GoodClass {
+      int Value;
+      void DoSomething(int OtherValue)
+      {
+        int VeryOtherValue = 0;
+        VeryOtherValue = OtherValue++;
+      }
+    }
 
-		private class BadClass {
-			int Value;
-			void DoSomething(int Value)
-			{
-			}
-		}
+    private class BadClass {
+      int Value;
+      void DoSomething(int Value)
+      {
+      }
+    }
 
-		// We ignore this, as we need .pdb access to resolve local variable names.
-		private class BadIgnore {
-			int Value = 0, Value1 = 1;
-			void DoSomething(int Value)
-			{
-				int Value1;
-				Value1 = Value + this.Value;
-			}
-		}
+    // We ignore this, as we need .pdb access to resolve local variable names.
+    private class BadIgnore {
+      int Value = 0, Value1 = 1;
+      void DoSomething(int Value)
+      {
+        int Value1;
+        Value1 = Value + this.Value;
+      }
+    }
 
-		private class DoesNotApplyClass1 {
-			int Value;
-		}
+    private class DoesNotApplyClass1 {
+      int Value;
+    }
 
-		private class DoesNotApplyClass2 {
-			void DoSomething()
-			{
-			}
-		}
+    private class DoesNotApplyClass2 {
+      void DoSomething()
+      {
+      }
+    }
 
-		private TypeDefinition DoesNotApplyClassSpecial;
+    private TypeDefinition DoesNotApplyClassSpecial;
 
-		[TestFixtureSetUp]
-		public void SetUp()
-		{
-			// A type always has a method (implicit constructor) so we have to hack our own
-			// methodless class.
-			DoesNotApplyClassSpecial = DefinitionLoader.GetTypeDefinition<DoesNotApplyClass1> ();
-			DoesNotApplyClassSpecial.Methods.Clear ();
-		}
+    [TestFixtureSetUp]
+    public void SetUp()
+    {
+      // A type always has a method (implicit constructor) so we have to hack our own
+      // methodless class.
+      DoesNotApplyClassSpecial = DefinitionLoader.GetTypeDefinition<DoesNotApplyClass1> ();
+      DoesNotApplyClassSpecial.Methods.Clear ();
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodClass> ();
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodClass> ();
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadClass> (1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadClass> (1);
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (DoesNotApplyClassSpecial);
-			AssertRuleDoesNotApply<DoesNotApplyClass2> ();
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (DoesNotApplyClassSpecial);
+      AssertRuleDoesNotApply<DoesNotApplyClass2> ();
+    }
 
-		[Test]
-		public void Ignores ()
-		{
-			AssemblyDefinition assembly = DefinitionLoader.GetAssemblyDefinition<BadIgnore> ();
-			int expected = assembly.MainModule.HasSymbols ? 2 : 1;
-			AssertRuleFailure<BadIgnore> (expected);
-		}
-	}
+    [Test]
+    public void Ignores ()
+    {
+      AssemblyDefinition assembly = DefinitionLoader.GetAssemblyDefinition<BadIgnore> ();
+      int expected = assembly.MainModule.HasSymbols ? 2 : 1;
+      AssertRuleFailure<BadIgnore> (expected);
+    }
+  }
 }

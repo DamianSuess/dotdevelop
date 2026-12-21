@@ -38,23 +38,23 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	[ExportDocumentControllerFactory (Id = "AssemblyBrowser", FileExtension = "*")]
-	class AssemblyBrowserDisplayBinding : DocumentControllerFactory
-	{
-		protected override IEnumerable<DocumentControllerDescription> GetSupportedControllers (ModelDescriptor modelDescriptor)
-		{
-			if (modelDescriptor is AssemblyBrowserDescriptor || (modelDescriptor is FileDescriptor file && (file.FilePath.HasExtension (".dll") || file.FilePath.HasExtension (".exe"))))
-				yield return new DocumentControllerDescription (GettextCatalog.GetString ("Assembly Browser"), true, DocumentControllerRole.Tool);
-		}
+  [ExportDocumentControllerFactory (Id = "AssemblyBrowser", FileExtension = "*")]
+  class AssemblyBrowserDisplayBinding : DocumentControllerFactory
+  {
+    protected override IEnumerable<DocumentControllerDescription> GetSupportedControllers (ModelDescriptor modelDescriptor)
+    {
+      if (modelDescriptor is AssemblyBrowserDescriptor || (modelDescriptor is FileDescriptor file && (file.FilePath.HasExtension (".dll") || file.FilePath.HasExtension (".exe"))))
+        yield return new DocumentControllerDescription (GettextCatalog.GetString ("Assembly Browser"), true, DocumentControllerRole.Tool);
+    }
 
-		public override Task<DocumentController> CreateController (ModelDescriptor modelDescriptor, DocumentControllerDescription controllerDescription)
-		{
-			return Task.FromResult<DocumentController> (new AssemblyBrowserViewContent ());
-		}
-	}
+    public override Task<DocumentController> CreateController (ModelDescriptor modelDescriptor, DocumentControllerDescription controllerDescription)
+    {
+      return Task.FromResult<DocumentController> (new AssemblyBrowserViewContent ());
+    }
+  }
 
-	class AssemblyBrowserDescriptor : ModelDescriptor
-	{
-		public static readonly AssemblyBrowserDescriptor Instance = new AssemblyBrowserDescriptor ();
-	}
+  class AssemblyBrowserDescriptor : ModelDescriptor
+  {
+    public static readonly AssemblyBrowserDescriptor Instance = new AssemblyBrowserDescriptor ();
+  }
 }

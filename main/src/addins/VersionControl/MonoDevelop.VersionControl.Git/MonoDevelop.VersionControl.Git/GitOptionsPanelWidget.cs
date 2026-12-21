@@ -26,22 +26,22 @@
 
 namespace MonoDevelop.VersionControl.Git
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class GitOptionsPanelWidget : Gtk.Bin
-	{
-		public GitOptionsPanelWidget ()
-		{
-			this.Build ();
-			checkRebase.Active = GitService.UseRebaseOptionWhenPulling;
-			checkStashUpdate.Active = GitService.StashUnstashWhenUpdating;
-			checkStashBranch.Active = GitService.StashUnstashWhenSwitchingBranches;
-		}
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class GitOptionsPanelWidget : Gtk.Bin
+  {
+    public GitOptionsPanelWidget ()
+    {
+      this.Build ();
+      checkRebase.Active = GitService.UseRebaseOptionWhenPulling;
+      checkStashUpdate.Active = GitService.StashUnstashWhenUpdating;
+      checkStashBranch.Active = GitService.StashUnstashWhenSwitchingBranches;
+    }
 
-		public void ApplyChanges ()
-		{
-			GitService.UseRebaseOptionWhenPulling.Value = checkRebase.Active;
-			GitService.StashUnstashWhenUpdating.Value = checkStashUpdate.Active;
-			GitService.StashUnstashWhenSwitchingBranches.Value = checkStashBranch.Active;
-		}
-	}
+    public void ApplyChanges ()
+    {
+      GitService.UseRebaseOptionWhenPulling.Value = checkRebase.Active;
+      GitService.StashUnstashWhenUpdating.Value = checkStashUpdate.Active;
+      GitService.StashUnstashWhenSwitchingBranches.Value = checkStashBranch.Active;
+    }
+  }
 }

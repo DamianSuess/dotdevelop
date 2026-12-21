@@ -30,16 +30,16 @@ using MonoDevelop.VersionControl.Views;
 
 namespace MonoDevelop.VersionControl
 {
-	public class DefaultLogViewHandler : IVersionControlViewHandler
-	{
-		public bool CanHandle (VersionControlItem item, DocumentController primaryView)
-		{
-			return true;
-		}
+  public class DefaultLogViewHandler : IVersionControlViewHandler
+  {
+    public bool CanHandle (VersionControlItem item, DocumentController primaryView)
+    {
+      return true;
+    }
 
-		public DocumentController CreateView (VersionControlDocumentInfo info)
-		{
-			return new LogView (info);
-		}
-	}
+    public DocumentController CreateView (VersionControlDocumentInfo info)
+    {
+      return new LogView (info);
+    }
+  }
 }

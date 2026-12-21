@@ -33,84 +33,84 @@ using NuGet.Packaging.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementInstrumentationService
-	{
-		static Counter<PackageMetadata> InstallPackageCounter = InstrumentationService.CreateCounter<PackageMetadata> ("Package Installed", "Package Management", id: "PackageManagement.Package.Installed");
-		static Counter<PackageMetadata> UninstallPackageCounter = InstrumentationService.CreateCounter<PackageMetadata> ("Package Uninstalled", "Package Management", id: "PackageManagement.Package.Uninstalled");
+  internal class PackageManagementInstrumentationService
+  {
+    static Counter<PackageMetadata> InstallPackageCounter = InstrumentationService.CreateCounter<PackageMetadata> ("Package Installed", "Package Management", id: "PackageManagement.Package.Installed");
+    static Counter<PackageMetadata> UninstallPackageCounter = InstrumentationService.CreateCounter<PackageMetadata> ("Package Uninstalled", "Package Management", id: "PackageManagement.Package.Uninstalled");
 
-		public virtual void IncrementInstallPackageCounter (PackageMetadata metadata)
-		{
-			InstallPackageCounter.Inc (1, null, metadata);
-		}
+    public virtual void IncrementInstallPackageCounter (PackageMetadata metadata)
+    {
+      InstallPackageCounter.Inc (1, null, metadata);
+    }
 
-		public virtual void IncrementUninstallPackageCounter (PackageMetadata metadata)
-		{
-			UninstallPackageCounter.Inc (1, null, metadata);
-		}
+    public virtual void IncrementUninstallPackageCounter (PackageMetadata metadata)
+    {
+      UninstallPackageCounter.Inc (1, null, metadata);
+    }
 
-		public void InstrumentPackageAction (IPackageAction action) 
-		{
-			try {
-				var provider = action as INuGetProjectActionsProvider;
-				if (provider != null) {
-					InstrumentPackageActions (provider.GetNuGetProjectActions ());
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("Instrumentation Failure in PackageManagement", ex);
-			}
-		}
+    public void InstrumentPackageAction (IPackageAction action) 
+    {
+      try {
+        var provider = action as INuGetProjectActionsProvider;
+        if (provider != null) {
+          InstrumentPackageActions (provider.GetNuGetProjectActions ());
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("Instrumentation Failure in PackageManagement", ex);
+      }
+    }
 
-		void InstrumentPackageActions (IEnumerable<NuGetProjectAction> actions)
-		{
-			foreach (NuGetProjectAction action in actions) {
-				var metadata = new PackageMetadata {
-					PackageId = action.PackageIdentity.Id
-				};
+    void InstrumentPackageActions (IEnumerable<NuGetProjectAction> actions)
+    {
+      foreach (NuGetProjectAction action in actions) {
+        var metadata = new PackageMetadata {
+          PackageId = action.PackageIdentity.Id
+        };
 
-				if (action.PackageIdentity.HasVersion) {
-					metadata.Package = GetFullPackageInfo (action.PackageIdentity);
-				}
+        if (action.PackageIdentity.HasVersion) {
+          metadata.Package = GetFullPackageInfo (action.PackageIdentity);
+        }
 
-				switch (action.NuGetProjectActionType) {
-					case NuGetProjectActionType.Install:
-						IncrementInstallPackageCounter (metadata);
-					break;
-					case NuGetProjectActionType.Uninstall:
-						IncrementUninstallPackageCounter (metadata);
-					break;
-				}
-			}
-		}
+        switch (action.NuGetProjectActionType) {
+          case NuGetProjectActionType.Install:
+            IncrementInstallPackageCounter (metadata);
+          break;
+          case NuGetProjectActionType.Uninstall:
+            IncrementUninstallPackageCounter (metadata);
+          break;
+        }
+      }
+    }
 
-		static string GetFullPackageInfo (PackageIdentity packageIdentity)
-		{
-			return string.Format ("{0} v{1}", packageIdentity.Id, packageIdentity.Version);
-		}
-	}
+    static string GetFullPackageInfo (PackageIdentity packageIdentity)
+    {
+      return string.Format ("{0} v{1}", packageIdentity.Id, packageIdentity.Version);
+    }
+  }
 
-	internal class PackageMetadata : CounterMetadata
-	{
-		public PackageMetadata ()
-		{
-		}
+  internal class PackageMetadata : CounterMetadata
+  {
+    public PackageMetadata ()
+    {
+    }
 
-		public string PackageId {
-			get => GetProperty<string> ();
-			set => SetProperty (value);
-		}
+    public string PackageId {
+      get => GetProperty<string> ();
+      set => SetProperty (value);
+    }
 
-		public string Package {
-			get => GetProperty<string> ();
-			set => SetProperty (value);
-		}
+    public string Package {
+      get => GetProperty<string> ();
+      set => SetProperty (value);
+    }
 
-		public bool HasPackageVersion {
-			get => ContainsProperty ("PackageVersion");
-		}
+    public bool HasPackageVersion {
+      get => ContainsProperty ("PackageVersion");
+    }
 
-		public bool HasPackage {
-			get => ContainsProperty ("Package");
-		}
-	}
+    public bool HasPackage {
+      get => ContainsProperty ("Package");
+    }
+  }
 }
 

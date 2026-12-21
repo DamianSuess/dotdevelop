@@ -29,21 +29,21 @@ using NuGet.Protocol;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class HttpHandlerResourceV3Extensions
-	{
-		public static void InitializeHttpHandlerResourceV3 (CustomCredentialService credentialService)
-		{
-			HttpHandlerResourceV3.CredentialService = new Lazy<ICredentialService> (() => credentialService);
-		}
+  internal static class HttpHandlerResourceV3Extensions
+  {
+    public static void InitializeHttpHandlerResourceV3 (CustomCredentialService credentialService)
+    {
+      HttpHandlerResourceV3.CredentialService = new Lazy<ICredentialService> (() => credentialService);
+    }
 
-		public static CustomCredentialService GetCustomCredentialService ()
-		{
-			var lazyCredentialService = HttpHandlerResourceV3.CredentialService;
-			if (lazyCredentialService != null) {
-				return lazyCredentialService.Value as CustomCredentialService;
-			}
-			return null;
-		}
-	}
+    public static CustomCredentialService GetCustomCredentialService ()
+    {
+      var lazyCredentialService = HttpHandlerResourceV3.CredentialService;
+      if (lazyCredentialService != null) {
+        return lazyCredentialService.Value as CustomCredentialService;
+      }
+      return null;
+    }
+  }
 }
 

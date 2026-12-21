@@ -32,162 +32,162 @@ using Microsoft.Build.Framework;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	class TargetLogger: Logger
-	{
-		IEventSource eventSource;
-		MSBuildEvent eventFilter;
-		readonly Action<LogEvent> logger;
+  class TargetLogger: Logger
+  {
+    IEventSource eventSource;
+    MSBuildEvent eventFilter;
+    readonly Action<LogEvent> logger;
 
-		public MSBuildEvent EventFilter {
-			get {
-				return eventFilter; 
-			}
-			set {
-				if (eventSource != null)
-					UnsubscribeAll ();
-				
-				eventFilter = value;
+    public MSBuildEvent EventFilter {
+      get {
+        return eventFilter; 
+      }
+      set {
+        if (eventSource != null)
+          UnsubscribeAll ();
+        
+        eventFilter = value;
 
-				if (eventSource != null)
-					SubscribeEvents ();
-			}
-		}
+        if (eventSource != null)
+          SubscribeEvents ();
+      }
+    }
 
-		public TargetLogger (MSBuildEvent eventFilter, Action<LogEvent> logger)
-		{
-			this.eventFilter = eventFilter;
-			this.logger = logger;
-		}
+    public TargetLogger (MSBuildEvent eventFilter, Action<LogEvent> logger)
+    {
+      this.eventFilter = eventFilter;
+      this.logger = logger;
+    }
 
-		public override void Initialize (IEventSource eventSource)
-		{
-			this.eventSource = eventSource;
-			SubscribeEvents ();
-		}
+    public override void Initialize (IEventSource eventSource)
+    {
+      this.eventSource = eventSource;
+      SubscribeEvents ();
+    }
 
-		void SubscribeEvents ()
-		{
-			if ((eventFilter & MSBuildEvent.BuildStarted) != 0)
-				eventSource.BuildStarted += EventSource_BuildStarted;
-			
-			if ((eventFilter & MSBuildEvent.BuildFinished) != 0)
-				eventSource.BuildFinished += EventSource_BuildFinished;
-			
-			if ((eventFilter & MSBuildEvent.CustomEventRaised) != 0)
-				eventSource.CustomEventRaised += EventSource_CustomEventRaised;
-			
-			if ((eventFilter & MSBuildEvent.ErrorRaised) != 0)
-				eventSource.ErrorRaised += EventSource_ErrorRaised;
+    void SubscribeEvents ()
+    {
+      if ((eventFilter & MSBuildEvent.BuildStarted) != 0)
+        eventSource.BuildStarted += EventSource_BuildStarted;
+      
+      if ((eventFilter & MSBuildEvent.BuildFinished) != 0)
+        eventSource.BuildFinished += EventSource_BuildFinished;
+      
+      if ((eventFilter & MSBuildEvent.CustomEventRaised) != 0)
+        eventSource.CustomEventRaised += EventSource_CustomEventRaised;
+      
+      if ((eventFilter & MSBuildEvent.ErrorRaised) != 0)
+        eventSource.ErrorRaised += EventSource_ErrorRaised;
 
-			if ((eventFilter & MSBuildEvent.MessageRaised) != 0)
-				eventSource.MessageRaised += EventSource_MessageRaised;
-			
-			if ((eventFilter & MSBuildEvent.ProjectStarted) != 0)
-				eventSource.ProjectStarted += EventSource_ProjectStarted;
+      if ((eventFilter & MSBuildEvent.MessageRaised) != 0)
+        eventSource.MessageRaised += EventSource_MessageRaised;
+      
+      if ((eventFilter & MSBuildEvent.ProjectStarted) != 0)
+        eventSource.ProjectStarted += EventSource_ProjectStarted;
 
-			if ((eventFilter & MSBuildEvent.ProjectFinished) != 0)
-				eventSource.ProjectFinished += EventSource_ProjectFinished;
+      if ((eventFilter & MSBuildEvent.ProjectFinished) != 0)
+        eventSource.ProjectFinished += EventSource_ProjectFinished;
 
-			if ((eventFilter & MSBuildEvent.TargetStarted) != 0)
-				eventSource.TargetStarted += EventSource_TargetStarted;
+      if ((eventFilter & MSBuildEvent.TargetStarted) != 0)
+        eventSource.TargetStarted += EventSource_TargetStarted;
 
-			if ((eventFilter & MSBuildEvent.TargetFinished) != 0)
-				eventSource.TargetFinished += EventSource_TargetFinished;
+      if ((eventFilter & MSBuildEvent.TargetFinished) != 0)
+        eventSource.TargetFinished += EventSource_TargetFinished;
 
-			if ((eventFilter & MSBuildEvent.TaskStarted) != 0)
-				eventSource.TaskStarted += EventSource_TaskStarted;
+      if ((eventFilter & MSBuildEvent.TaskStarted) != 0)
+        eventSource.TaskStarted += EventSource_TaskStarted;
 
-			if ((eventFilter & MSBuildEvent.TargetFinished) != 0)
-				eventSource.TaskFinished += EventSource_TaskFinished;
+      if ((eventFilter & MSBuildEvent.TargetFinished) != 0)
+        eventSource.TaskFinished += EventSource_TaskFinished;
 
-			if ((eventFilter & MSBuildEvent.WarningRaised) != 0)
-				eventSource.WarningRaised += EventSource_WarningRaised;
-		}
+      if ((eventFilter & MSBuildEvent.WarningRaised) != 0)
+        eventSource.WarningRaised += EventSource_WarningRaised;
+    }
 
-		void EventSource_BuildStarted (object sender, BuildStartedEventArgs e)
-		{
-			Log (MSBuildEvent.BuildStarted, e.Message);
-		}
+    void EventSource_BuildStarted (object sender, BuildStartedEventArgs e)
+    {
+      Log (MSBuildEvent.BuildStarted, e.Message);
+    }
 
-		void EventSource_BuildFinished (object sender, BuildFinishedEventArgs e)
-		{
-			Log (MSBuildEvent.BuildFinished, e.Message);
-		}
+    void EventSource_BuildFinished (object sender, BuildFinishedEventArgs e)
+    {
+      Log (MSBuildEvent.BuildFinished, e.Message);
+    }
 
-		void EventSource_CustomEventRaised (object sender, CustomBuildEventArgs e)
-		{
-			Log (MSBuildEvent.CustomEventRaised, e.Message);
-		}
+    void EventSource_CustomEventRaised (object sender, CustomBuildEventArgs e)
+    {
+      Log (MSBuildEvent.CustomEventRaised, e.Message);
+    }
 
-		void EventSource_ErrorRaised (object sender, BuildErrorEventArgs e)
-		{
-			Log (MSBuildEvent.ErrorRaised, e.Message);
-		}
+    void EventSource_ErrorRaised (object sender, BuildErrorEventArgs e)
+    {
+      Log (MSBuildEvent.ErrorRaised, e.Message);
+    }
 
-		void EventSource_MessageRaised (object sender, BuildMessageEventArgs e)
-		{
-			Log (MSBuildEvent.MessageRaised, e.Message);
-		}
+    void EventSource_MessageRaised (object sender, BuildMessageEventArgs e)
+    {
+      Log (MSBuildEvent.MessageRaised, e.Message);
+    }
 
-		void EventSource_ProjectStarted (object sender, ProjectStartedEventArgs e)
-		{
-			Log (MSBuildEvent.ProjectStarted, e.Message);
-		}
+    void EventSource_ProjectStarted (object sender, ProjectStartedEventArgs e)
+    {
+      Log (MSBuildEvent.ProjectStarted, e.Message);
+    }
 
-		void EventSource_ProjectFinished (object sender, ProjectFinishedEventArgs e)
-		{
-			Log (MSBuildEvent.ProjectFinished, e.Message);
-		}
+    void EventSource_ProjectFinished (object sender, ProjectFinishedEventArgs e)
+    {
+      Log (MSBuildEvent.ProjectFinished, e.Message);
+    }
 
-		void EventSource_TargetStarted (object sender, TargetStartedEventArgs e)
-		{
-			Log (MSBuildEvent.TargetStarted, e.Message);
-		}
+    void EventSource_TargetStarted (object sender, TargetStartedEventArgs e)
+    {
+      Log (MSBuildEvent.TargetStarted, e.Message);
+    }
 
-		void EventSource_TargetFinished (object sender, TargetFinishedEventArgs e)
-		{
-			Log (MSBuildEvent.TargetFinished, e.Message);
-		}
+    void EventSource_TargetFinished (object sender, TargetFinishedEventArgs e)
+    {
+      Log (MSBuildEvent.TargetFinished, e.Message);
+    }
 
-		void EventSource_TaskStarted (object sender, TaskStartedEventArgs e)
-		{
-			Log (MSBuildEvent.TaskStarted, e.Message);
-		}
+    void EventSource_TaskStarted (object sender, TaskStartedEventArgs e)
+    {
+      Log (MSBuildEvent.TaskStarted, e.Message);
+    }
 
-		void EventSource_TaskFinished (object sender, TaskFinishedEventArgs e)
-		{
-			Log (MSBuildEvent.TaskFinished, e.Message);
-		}
+    void EventSource_TaskFinished (object sender, TaskFinishedEventArgs e)
+    {
+      Log (MSBuildEvent.TaskFinished, e.Message);
+    }
 
-		void EventSource_WarningRaised (object sender, BuildWarningEventArgs e)
-		{
-			Log (MSBuildEvent.WarningRaised, e.Message);
-		}
+    void EventSource_WarningRaised (object sender, BuildWarningEventArgs e)
+    {
+      Log (MSBuildEvent.WarningRaised, e.Message);
+    }
 
-		void Log (MSBuildEvent ev, string message)
-		{
-			logger (new LogEvent { Event = ev, Message = message });
-		}
+    void Log (MSBuildEvent ev, string message)
+    {
+      logger (new LogEvent { Event = ev, Message = message });
+    }
 
-		public override void Shutdown ()
-		{
-			UnsubscribeAll ();
-		}
+    public override void Shutdown ()
+    {
+      UnsubscribeAll ();
+    }
 
-		void UnsubscribeAll ()
-		{
-			eventSource.BuildStarted -= EventSource_BuildStarted;
-			eventSource.BuildFinished -= EventSource_BuildFinished;
-			eventSource.CustomEventRaised -= EventSource_CustomEventRaised;
-			eventSource.ErrorRaised -= EventSource_ErrorRaised;
-			eventSource.MessageRaised -= EventSource_MessageRaised;
-			eventSource.ProjectStarted -= EventSource_ProjectStarted;
-			eventSource.ProjectFinished -= EventSource_ProjectFinished;
-			eventSource.TargetStarted -= EventSource_TargetStarted;
-			eventSource.TargetFinished -= EventSource_TargetFinished;
-			eventSource.TaskStarted -= EventSource_TaskStarted;
-			eventSource.TaskFinished -= EventSource_TaskFinished;
-			eventSource.WarningRaised -= EventSource_WarningRaised;
-		}
-	}
+    void UnsubscribeAll ()
+    {
+      eventSource.BuildStarted -= EventSource_BuildStarted;
+      eventSource.BuildFinished -= EventSource_BuildFinished;
+      eventSource.CustomEventRaised -= EventSource_CustomEventRaised;
+      eventSource.ErrorRaised -= EventSource_ErrorRaised;
+      eventSource.MessageRaised -= EventSource_MessageRaised;
+      eventSource.ProjectStarted -= EventSource_ProjectStarted;
+      eventSource.ProjectFinished -= EventSource_ProjectFinished;
+      eventSource.TargetStarted -= EventSource_TargetStarted;
+      eventSource.TargetFinished -= EventSource_TargetFinished;
+      eventSource.TaskStarted -= EventSource_TaskStarted;
+      eventSource.TaskFinished -= EventSource_TaskFinished;
+      eventSource.WarningRaised -= EventSource_WarningRaised;
+    }
+  }
 }

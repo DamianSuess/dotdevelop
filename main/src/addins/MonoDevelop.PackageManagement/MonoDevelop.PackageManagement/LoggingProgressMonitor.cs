@@ -29,23 +29,23 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	class LoggingProgressMonitor : ProgressMonitor
-	{
-		IPackageManagementEvents packageEvents;
+  class LoggingProgressMonitor : ProgressMonitor
+  {
+    IPackageManagementEvents packageEvents;
 
-		public LoggingProgressMonitor ()
-		{
-			packageEvents = PackageManagementServices.PackageManagementEvents;
-		}
+    public LoggingProgressMonitor ()
+    {
+      packageEvents = PackageManagementServices.PackageManagementEvents;
+    }
 
-		protected override void OnWriteLog (string message)
-		{
-			packageEvents.OnPackageOperationMessageLogged (MessageLevel.Info, message);
-		}
+    protected override void OnWriteLog (string message)
+    {
+      packageEvents.OnPackageOperationMessageLogged (MessageLevel.Info, message);
+    }
 
-		protected override void OnWriteErrorLog (string message)
-		{
-			packageEvents.OnPackageOperationMessageLogged (MessageLevel.Error, message);
-		}
-	}
+    protected override void OnWriteErrorLog (string message)
+    {
+      packageEvents.OnPackageOperationMessageLogged (MessageLevel.Error, message);
+    }
+  }
 }

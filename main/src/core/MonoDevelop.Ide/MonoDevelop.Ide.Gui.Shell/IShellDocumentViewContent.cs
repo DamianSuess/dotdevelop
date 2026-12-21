@@ -33,15 +33,15 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.Ide.Gui.Shell
 {
-	internal interface IShellDocumentViewContent : IShellDocumentViewItem
-	{
-		void SetContentLoader (Func<CancellationToken, Task<Control>> contentLoader);
-		void ReloadContent ();
-		IShellDocumentToolbar GetToolbar (DocumentToolbarKind kind);
+  internal interface IShellDocumentViewContent : IShellDocumentViewItem
+  {
+    void SetContentLoader (Func<CancellationToken, Task<Control>> contentLoader);
+    void ReloadContent ();
+    IShellDocumentToolbar GetToolbar (DocumentToolbarKind kind);
 
-		void ShowPathBar (IPathedDocument pathedDocument);
-		void HidePathBar ();
+    void ShowPathBar (IPathedDocument pathedDocument);
+    void HidePathBar ();
 
-		event EventHandler ContentInserted;
-	}
+    event EventHandler ContentInserted;
+  }
 }

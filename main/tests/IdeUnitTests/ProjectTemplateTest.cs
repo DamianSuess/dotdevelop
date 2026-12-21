@@ -39,124 +39,124 @@ using System;
 
 namespace IdeUnitTests
 {
-	public class ProjectTemplateTest : IDisposable
-	{
-		static TemplatingService templatingService;
-		string templateId;
+  public class ProjectTemplateTest : IDisposable
+  {
+    static TemplatingService templatingService;
+    string templateId;
 
-		public Solution Solution { get; private set; }
+    public Solution Solution { get; private set; }
 
-		public FilePath SolutionDirectory { get; private set; }
+    public FilePath SolutionDirectory { get; private set; }
 
-		public string ProjectName { get; private set; }
+    public string ProjectName { get; private set; }
 
-		public NewProjectConfiguration Config { get; private set; }
+    public NewProjectConfiguration Config { get; private set; }
 
-		public ProjectTemplateTest (string basename, string templateId)
-		{
-			if (templatingService == null) {
-				templatingService = new TemplatingService ();
-			}
+    public ProjectTemplateTest (string basename, string templateId)
+    {
+      if (templatingService == null) {
+        templatingService = new TemplatingService ();
+      }
 
-			this.templateId = templateId;
+      this.templateId = templateId;
 
-			SolutionDirectory = Util.CreateTmpDir (basename);
-			CreateNuGetConfigFile (this);
-			ProjectName = GetProjectName (templateId);
+      SolutionDirectory = Util.CreateTmpDir (basename);
+      CreateNuGetConfigFile (this);
+      ProjectName = GetProjectName (templateId);
 
-			Config = new NewProjectConfiguration {
-				CreateSolution = true,
-				CreateProjectDirectoryInsideSolutionDirectory = true,
-				CreateGitIgnoreFile = false,
-				UseGit = false,
-				Location = SolutionDirectory,
-				ProjectName = ProjectName,
-				SolutionName = ProjectName
-			};
+      Config = new NewProjectConfiguration {
+        CreateSolution = true,
+        CreateProjectDirectoryInsideSolutionDirectory = true,
+        CreateGitIgnoreFile = false,
+        UseGit = false,
+        Location = SolutionDirectory,
+        ProjectName = ProjectName,
+        SolutionName = ProjectName
+      };
 
-			Directory.CreateDirectory (Config.ProjectLocation);
-		}
+      Directory.CreateDirectory (Config.ProjectLocation);
+    }
 
-		public async Task<SolutionTemplate> CreateAndBuild (Action<Solution> preBuildChecks = null)
-		{
-			var template = FindTemplate ();
-			var result = await templatingService.ProcessTemplate (template, Config, null);
+    public async Task<SolutionTemplate> CreateAndBuild (Action<Solution> preBuildChecks = null)
+    {
+      var template = FindTemplate ();
+      var result = await templatingService.ProcessTemplate (template, Config, null);
 
-			Solution = result.WorkspaceItems.FirstOrDefault () as Solution;
-			await Solution.SaveAsync (Util.GetMonitor ());
+      Solution = result.WorkspaceItems.FirstOrDefault () as Solution;
+      await Solution.SaveAsync (Util.GetMonitor ());
 
-			if (preBuildChecks != null) {
-				preBuildChecks (Solution);
-			}
+      if (preBuildChecks != null) {
+        preBuildChecks (Solution);
+      }
 
-			// RestoreDisableParallel prevents parallel restores which sometimes cause
-			// the restore to fail on Mono.
-			Util.RunMSBuild ($"/t:Restore /p:RestoreDisableParallel=true \"{Solution.FileName}\"");
-			Util.RunMSBuild ($"/t:Build \"{Solution.FileName}\"");
+      // RestoreDisableParallel prevents parallel restores which sometimes cause
+      // the restore to fail on Mono.
+      Util.RunMSBuild ($"/t:Restore /p:RestoreDisableParallel=true \"{Solution.FileName}\"");
+      Util.RunMSBuild ($"/t:Build \"{Solution.FileName}\"");
 
-			return template;
-		}
+      return template;
+    }
 
-		protected virtual string GetExtraNuGetSources () => string.Empty;
+    protected virtual string GetExtraNuGetSources () => string.Empty;
 
-		static void CreateNuGetConfigFile (ProjectTemplateTest test)
-		{
-			var fileName = test.SolutionDirectory.Combine ("NuGet.Config");
+    static void CreateNuGetConfigFile (ProjectTemplateTest test)
+    {
+      var fileName = test.SolutionDirectory.Combine ("NuGet.Config");
 
-			string xml =
-				"<configuration>\r\n" +
-				"  <packageSources>\r\n" +
-				"    <clear />\r\n" +
-				"    <add key=\"NuGet v3 Official\" value=\"https://api.nuget.org/v3/index.json\" />\r\n" +
-				test.GetExtraNuGetSources () +
-				"  </packageSources>\r\n" +
-				"</configuration>";
+      string xml =
+        "<configuration>\r\n" +
+        "  <packageSources>\r\n" +
+        "    <clear />\r\n" +
+        "    <add key=\"NuGet v3 Official\" value=\"https://api.nuget.org/v3/index.json\" />\r\n" +
+        test.GetExtraNuGetSources () +
+        "  </packageSources>\r\n" +
+        "</configuration>";
 
-			File.WriteAllText (fileName, xml);
-		}
+      File.WriteAllText (fileName, xml);
+    }
 
-		static string GetProjectName (string templateId)
-		{
-			return templateId.Replace ("Microsoft.Test.", "")
-				.Replace ("Microsoft.Common.", "")
-				.Replace ("Microsoft.", "")
-				.Replace (".", "");
-		}
+    static string GetProjectName (string templateId)
+    {
+      return templateId.Replace ("Microsoft.Test.", "")
+        .Replace ("Microsoft.Common.", "")
+        .Replace ("Microsoft.", "")
+        .Replace (".", "");
+    }
 
-		public static string GetLanguage (string templateId)
-		{
-			if (templateId.Contains ("FSharp")) {
-				return "F#";
-			}
-			if (templateId.Contains ("VisualBasic")) {
-				return "VBNet";
-			}
+    public static string GetLanguage (string templateId)
+    {
+      if (templateId.Contains ("FSharp")) {
+        return "F#";
+      }
+      if (templateId.Contains ("VisualBasic")) {
+        return "VBNet";
+      }
 
-			return "C#";
-		}
+      return "C#";
+    }
 
-		SolutionTemplate FindTemplate ()
-		{
-			var categories = templatingService
-				.GetProjectTemplateCategories (t => t.Id == templateId)
-				.ToList ();
+    SolutionTemplate FindTemplate ()
+    {
+      var categories = templatingService
+        .GetProjectTemplateCategories (t => t.Id == templateId)
+        .ToList ();
 
-			var templates = categories.First ()
-				.Categories.First ()
-				.Categories.First ()
-				.Templates.ToList ();
+      var templates = categories.First ()
+        .Categories.First ()
+        .Categories.First ()
+        .Templates.ToList ();
 
-			var template = templates.Single ();
+      var template = templates.Single ();
 
-			string language = GetLanguage (templateId);
+      string language = GetLanguage (templateId);
 
-			return template.GetTemplate (language, Config.Parameters);
-		}
+      return template.GetTemplate (language, Config.Parameters);
+    }
 
-		public void Dispose ()
-		{
-			Solution?.Dispose ();
-			Solution = null;
-		}
-	}
+    public void Dispose ()
+    {
+      Solution?.Dispose ();
+      Solution = null;
+    }
+  }
 }

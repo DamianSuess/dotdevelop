@@ -32,103 +32,103 @@ using Xwt.GtkBackend;
 
 namespace MonoDevelop.MacIntegration
 {
-	class ExtendedTitleBarWindowBackend: ThemedGtkWindowBackend, IExtendedTitleBarWindowBackend
-	{
-		CustomToolbar toolbar;
+  class ExtendedTitleBarWindowBackend: ThemedGtkWindowBackend, IExtendedTitleBarWindowBackend
+  {
+    CustomToolbar toolbar;
 
-		class CustomToolbar: Gtk.EventBox
-		{
-			public CustomToolbar ()
-			{
-				WidgetFlags |= Gtk.WidgetFlags.AppPaintable;
-			}
+    class CustomToolbar: Gtk.EventBox
+    {
+      public CustomToolbar ()
+      {
+        WidgetFlags |= Gtk.WidgetFlags.AppPaintable;
+      }
 
-			public Gdk.Pixbuf Background {
-				get;
-				set;
-			}
+      public Gdk.Pixbuf Background {
+        get;
+        set;
+      }
 
-			public int TitleBarHeight {
-				get;
-				set;
-			}
+      public int TitleBarHeight {
+        get;
+        set;
+      }
 
-			protected override bool OnExposeEvent (Gdk.EventExpose evnt)
-			{
-				using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
-					context.Rectangle (
-						evnt.Area.X,
-						evnt.Area.Y,
-						evnt.Area.Width,
-						evnt.Area.Height
-					);
-					context.Clip ();
-					context.LineWidth = 1;
-					if (Background != null && Background.Width > 0) {
-						for (int x=0; x < Allocation.Width; x += Background.Width) {
-							Gdk.CairoHelper.SetSourcePixbuf (context, Background, x, -TitleBarHeight);
-							context.Paint ();
-						}
-					} else {
-						context.Rectangle (0, 0, Allocation.Width, Allocation.Height);
+      protected override bool OnExposeEvent (Gdk.EventExpose evnt)
+      {
+        using (var context = Gdk.CairoHelper.Create (evnt.Window)) {
+          context.Rectangle (
+            evnt.Area.X,
+            evnt.Area.Y,
+            evnt.Area.Width,
+            evnt.Area.Height
+          );
+          context.Clip ();
+          context.LineWidth = 1;
+          if (Background != null && Background.Width > 0) {
+            for (int x=0; x < Allocation.Width; x += Background.Width) {
+              Gdk.CairoHelper.SetSourcePixbuf (context, Background, x, -TitleBarHeight);
+              context.Paint ();
+            }
+          } else {
+            context.Rectangle (0, 0, Allocation.Width, Allocation.Height);
 
-						// FIXME: VV: Remove gradient features
-						using (var lg = new Cairo.LinearGradient (0, 0, 0, Allocation.Height)) {
-							lg.AddColorStop (0, Style.Light (Gtk.StateType.Normal).ToCairoColor ());
-							lg.AddColorStop (1, Style.Mid (Gtk.StateType.Normal).ToCairoColor ());
-							context.SetSource (lg);
-						}
-						context.Fill ();
+            // FIXME: VV: Remove gradient features
+            using (var lg = new Cairo.LinearGradient (0, 0, 0, Allocation.Height)) {
+              lg.AddColorStop (0, Style.Light (Gtk.StateType.Normal).ToCairoColor ());
+              lg.AddColorStop (1, Style.Mid (Gtk.StateType.Normal).ToCairoColor ());
+              context.SetSource (lg);
+            }
+            context.Fill ();
 
-					}
+          }
 
-					context.MoveTo (0, Allocation.Height - 0.5);
-					context.RelLineTo (Allocation.Width, 0);
-					context.SetSourceColor (Ide.Gui.Styles.ToolbarBottomBorderColor.ToCairoColor ());
-					context.Stroke ();
+          context.MoveTo (0, Allocation.Height - 0.5);
+          context.RelLineTo (Allocation.Width, 0);
+          context.SetSourceColor (Ide.Gui.Styles.ToolbarBottomBorderColor.ToCairoColor ());
+          context.Stroke ();
 
-				}
-				return base.OnExposeEvent (evnt);
-			}
-		}
+        }
+        return base.OnExposeEvent (evnt);
+      }
+    }
 
-		public ExtendedTitleBarWindowBackend ()
-		{
-		}
+    public ExtendedTitleBarWindowBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			base.Initialize ();
+    public override void Initialize ()
+    {
+      base.Initialize ();
 
-			var image = Xwt.Drawing.Image.FromResource (typeof(MacPlatformService).Assembly, "maintoolbarbg.png");
+      var image = Xwt.Drawing.Image.FromResource (typeof(MacPlatformService).Assembly, "maintoolbarbg.png");
 
-			Window.Realized += delegate {
-				NSWindow w = GtkQuartz.GetWindow (Window);
-				w.IsOpaque = false;
-				w.BackgroundColor = NSColor.FromPatternImage (image.ToBitmap().ToNSImage());
-				w.StyleMask |= NSWindowStyle.TexturedBackground;
-			};
+      Window.Realized += delegate {
+        NSWindow w = GtkQuartz.GetWindow (Window);
+        w.IsOpaque = false;
+        w.BackgroundColor = NSColor.FromPatternImage (image.ToBitmap().ToNSImage());
+        w.StyleMask |= NSWindowStyle.TexturedBackground;
+      };
 
-			toolbar = new CustomToolbar ();
-			toolbar.Background = (Gdk.Pixbuf)Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeImage (image);
-			toolbar.TitleBarHeight = MacPlatformService.GetTitleBarHeight ();
-			MainBox.PackStart (toolbar, false, false, 0);
-			((Gtk.Box.BoxChild)MainBox [toolbar]).Position = 0;
-		}
+      toolbar = new CustomToolbar ();
+      toolbar.Background = (Gdk.Pixbuf)Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeImage (image);
+      toolbar.TitleBarHeight = MacPlatformService.GetTitleBarHeight ();
+      MainBox.PackStart (toolbar, false, false, 0);
+      ((Gtk.Box.BoxChild)MainBox [toolbar]).Position = 0;
+    }
 
-		public void SetHeaderContent (Xwt.Backends.IWidgetBackend backend)
-		{
-			if (toolbar.Child != null) {
-				WidgetBackend.RemoveChildPlacement (toolbar.Child);
-				toolbar.Remove (toolbar.Child);
-			}
-			if (backend != null) {
-				toolbar.Child = WidgetBackend.GetWidgetWithPlacement (backend);
-				toolbar.Show ();
-			} else {
-				toolbar.Hide ();
-			}
-		}
-	}
+    public void SetHeaderContent (Xwt.Backends.IWidgetBackend backend)
+    {
+      if (toolbar.Child != null) {
+        WidgetBackend.RemoveChildPlacement (toolbar.Child);
+        toolbar.Remove (toolbar.Child);
+      }
+      if (backend != null) {
+        toolbar.Child = WidgetBackend.GetWidgetWithPlacement (backend);
+        toolbar.Show ();
+      } else {
+        toolbar.Hide ();
+      }
+    }
+  }
 }
 

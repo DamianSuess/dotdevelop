@@ -33,264 +33,264 @@ using DC = Mono.Debugging.Client;
 
 namespace Mono.Debugging.Evaluation
 {
-	public abstract class ValueReference: RemoteFrameObject, IObjectValueSource, IObjectSource
-	{
-		readonly EvaluationOptions originalOptions;
+  public abstract class ValueReference: RemoteFrameObject, IObjectValueSource, IObjectSource
+  {
+    readonly EvaluationOptions originalOptions;
 
-		protected ValueReference (EvaluationContext ctx)
-		{
-			originalOptions = ctx.Options;
-			Context = ctx;
-		}
-		
-		public virtual object ObjectValue {
-			get {
-				object ob = Value;
-				if (Context.Adapter.IsNull (Context, ob))
-					return null;
+    protected ValueReference (EvaluationContext ctx)
+    {
+      originalOptions = ctx.Options;
+      Context = ctx;
+    }
+    
+    public virtual object ObjectValue {
+      get {
+        object ob = Value;
+        if (Context.Adapter.IsNull (Context, ob))
+          return null;
 
-				if (Context.Adapter.IsPrimitive (Context, ob))
-					return Context.Adapter.TargetObjectToObject (Context, ob);
+        if (Context.Adapter.IsPrimitive (Context, ob))
+          return Context.Adapter.TargetObjectToObject (Context, ob);
 
-				return ob;
-			}
-		}
-		
-		public abstract object Value { get; set; }
-		public abstract string Name { get; }
-		public abstract object Type { get; }
-		public abstract ObjectValueFlags Flags { get; }
-		
-		// For class members, the type declaring the member (null otherwise)
-		public virtual object DeclaringType {
-			get { return null; }
-		}
+        return ob;
+      }
+    }
+    
+    public abstract object Value { get; set; }
+    public abstract string Name { get; }
+    public abstract object Type { get; }
+    public abstract ObjectValueFlags Flags { get; }
+    
+    // For class members, the type declaring the member (null otherwise)
+    public virtual object DeclaringType {
+      get { return null; }
+    }
 
-		public EvaluationContext Context {
-			get; set;
-		}
+    public EvaluationContext Context {
+      get; set;
+    }
 
-		public EvaluationContext GetContext (EvaluationOptions options)
-		{
-			return Context.WithOptions (options);
-		}
+    public EvaluationContext GetContext (EvaluationOptions options)
+    {
+      return Context.WithOptions (options);
+    }
 
-		public ObjectValue CreateObjectValue (bool withTimeout)
-		{
-			return CreateObjectValue (withTimeout, Context.Options);
-		}
-		
-		public ObjectValue CreateObjectValue (bool withTimeout, EvaluationOptions options)
-		{
-			if (!CanEvaluate (options))
-				return DC.ObjectValue.CreateImplicitNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), Flags);
+    public ObjectValue CreateObjectValue (bool withTimeout)
+    {
+      return CreateObjectValue (withTimeout, Context.Options);
+    }
+    
+    public ObjectValue CreateObjectValue (bool withTimeout, EvaluationOptions options)
+    {
+      if (!CanEvaluate (options))
+        return DC.ObjectValue.CreateImplicitNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), Flags);
 
-			if (withTimeout) {
-				return Context.Adapter.CreateObjectValueAsync (Name, Flags, delegate {
-					return CreateObjectValue (options);
-				});
-			}
+      if (withTimeout) {
+        return Context.Adapter.CreateObjectValueAsync (Name, Flags, delegate {
+          return CreateObjectValue (options);
+        });
+      }
 
-			return CreateObjectValue (options);
-		}
-		
-		public ObjectValue CreateObjectValue (EvaluationOptions options)
-		{
-			if (!CanEvaluate (options)) {
-				if (options.AllowTargetInvoke)//If it can't evaluate and target invoke is allowed, mark it as not supported.
-					return DC.ObjectValue.CreateNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), "Can not evaluate", Flags);
-				return DC.ObjectValue.CreateImplicitNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), Flags);
-			}
-			Connect ();
-			try {
-				return OnCreateObjectValue (options);
-			} catch (ImplicitEvaluationDisabledException) {
-				return DC.ObjectValue.CreateImplicitNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), Flags);
-			} catch (NotSupportedExpressionException ex) {
-				return DC.ObjectValue.CreateNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), ex.Message, Flags);
-			} catch (EvaluatorException ex) {
-				return DC.ObjectValue.CreateError (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), ex.Message, Flags);
-			} catch (Exception ex) {
-				Context.WriteDebuggerError (ex);
-				return DC.ObjectValue.CreateUnknown (Name);
-			}
-		}
-		
-		protected virtual bool CanEvaluate (EvaluationOptions options)
-		{
-			return true;
-		}
-		
-		protected virtual ObjectValue OnCreateObjectValue (EvaluationOptions options)
-		{
-			string name = Name;
-			if (string.IsNullOrEmpty (name))
-				name = "?";
-			
-			var ctx = GetContext (options);
-			object val = null;
+      return CreateObjectValue (options);
+    }
+    
+    public ObjectValue CreateObjectValue (EvaluationOptions options)
+    {
+      if (!CanEvaluate (options)) {
+        if (options.AllowTargetInvoke)//If it can't evaluate and target invoke is allowed, mark it as not supported.
+          return DC.ObjectValue.CreateNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), "Can not evaluate", Flags);
+        return DC.ObjectValue.CreateImplicitNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), Flags);
+      }
+      Connect ();
+      try {
+        return OnCreateObjectValue (options);
+      } catch (ImplicitEvaluationDisabledException) {
+        return DC.ObjectValue.CreateImplicitNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), Flags);
+      } catch (NotSupportedExpressionException ex) {
+        return DC.ObjectValue.CreateNotSupported (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), ex.Message, Flags);
+      } catch (EvaluatorException ex) {
+        return DC.ObjectValue.CreateError (this, new ObjectPath (Name), Context.Adapter.GetDisplayTypeName (GetContext (options), Type), ex.Message, Flags);
+      } catch (Exception ex) {
+        Context.WriteDebuggerError (ex);
+        return DC.ObjectValue.CreateUnknown (Name);
+      }
+    }
+    
+    protected virtual bool CanEvaluate (EvaluationOptions options)
+    {
+      return true;
+    }
+    
+    protected virtual ObjectValue OnCreateObjectValue (EvaluationOptions options)
+    {
+      string name = Name;
+      if (string.IsNullOrEmpty (name))
+        name = "?";
+      
+      var ctx = GetContext (options);
+      object val = null;
 
-			// Note: The Value property implementation may make use of the EvaluationOptions,
-			// so we need to override our context temporarily to do the evaluation.
-			val = GetValue (ctx);
+      // Note: The Value property implementation may make use of the EvaluationOptions,
+      // so we need to override our context temporarily to do the evaluation.
+      val = GetValue (ctx);
 
-			if (val != null && !ctx.Adapter.IsNull (ctx, val))
-				return ctx.Adapter.CreateObjectValue (ctx, this, new ObjectPath (name), val, Flags);
+      if (val != null && !ctx.Adapter.IsNull (ctx, val))
+        return ctx.Adapter.CreateObjectValue (ctx, this, new ObjectPath (name), val, Flags);
 
-			return Mono.Debugging.Client.ObjectValue.CreateNullObject (this, name, ctx.Adapter.GetDisplayTypeName (ctx.Adapter.GetTypeName (ctx, Type)), Flags);
-		}
+      return Mono.Debugging.Client.ObjectValue.CreateNullObject (this, name, ctx.Adapter.GetDisplayTypeName (ctx.Adapter.GetTypeName (ctx, Type)), Flags);
+    }
 
-		ObjectValue IObjectValueSource.GetValue (ObjectPath path, EvaluationOptions options)
-		{
-			return CreateObjectValue (true, options);
-		}
-		
-		EvaluationResult IObjectValueSource.SetValue (ObjectPath path, string value, EvaluationOptions options)
-		{
-			try {
-				Context.WaitRuntimeInvokes ();
+    ObjectValue IObjectValueSource.GetValue (ObjectPath path, EvaluationOptions options)
+    {
+      return CreateObjectValue (true, options);
+    }
+    
+    EvaluationResult IObjectValueSource.SetValue (ObjectPath path, string value, EvaluationOptions options)
+    {
+      try {
+        Context.WaitRuntimeInvokes ();
 
-				var ctx = GetContext (options);
-				ctx.Options.AllowMethodEvaluation = true;
-				ctx.Options.AllowTargetInvoke = true;
+        var ctx = GetContext (options);
+        ctx.Options.AllowMethodEvaluation = true;
+        ctx.Options.AllowTargetInvoke = true;
 
-				var vref = ctx.Evaluator.Evaluate (ctx, value, Type);
-				var newValue = ctx.Adapter.Convert (ctx, vref.Value, Type);
-				SetValue (ctx, newValue);
-			} catch (Exception ex) {
-				Context.WriteDebuggerError (ex);
-				Context.WriteDebuggerOutput ("Value assignment failed: {0}: {1}\n", ex.GetType (), ex.Message);
-			}
-			
-			try {
-				return Context.Evaluator.TargetObjectToExpression (Context, Value);
-			} catch (Exception ex) {
-				Context.WriteDebuggerError (ex);
-				Context.WriteDebuggerOutput ("Value assignment failed: {0}: {1}\n", ex.GetType (), ex.Message);
-			}
-			
-			return null;
-		}
-		
-		object IObjectValueSource.GetRawValue (ObjectPath path, EvaluationOptions options)
-		{
-			var ctx = GetContext (options);
+        var vref = ctx.Evaluator.Evaluate (ctx, value, Type);
+        var newValue = ctx.Adapter.Convert (ctx, vref.Value, Type);
+        SetValue (ctx, newValue);
+      } catch (Exception ex) {
+        Context.WriteDebuggerError (ex);
+        Context.WriteDebuggerOutput ("Value assignment failed: {0}: {1}\n", ex.GetType (), ex.Message);
+      }
+      
+      try {
+        return Context.Evaluator.TargetObjectToExpression (Context, Value);
+      } catch (Exception ex) {
+        Context.WriteDebuggerError (ex);
+        Context.WriteDebuggerOutput ("Value assignment failed: {0}: {1}\n", ex.GetType (), ex.Message);
+      }
+      
+      return null;
+    }
+    
+    object IObjectValueSource.GetRawValue (ObjectPath path, EvaluationOptions options)
+    {
+      var ctx = GetContext (options);
 
-			return ctx.Adapter.ToRawValue (ctx, this, GetValue (ctx));
-		}
+      return ctx.Adapter.ToRawValue (ctx, this, GetValue (ctx));
+    }
 
-		void IObjectValueSource.SetRawValue (ObjectPath path, object value, EvaluationOptions options)
-		{
-			SetRawValue (path, value, options);
-		}
+    void IObjectValueSource.SetRawValue (ObjectPath path, object value, EvaluationOptions options)
+    {
+      SetRawValue (path, value, options);
+    }
 
-		protected virtual void SetRawValue (ObjectPath path, object value, EvaluationOptions options)
-		{
-			var ctx = GetContext (options);
+    protected virtual void SetRawValue (ObjectPath path, object value, EvaluationOptions options)
+    {
+      var ctx = GetContext (options);
 
-			SetValue (ctx, Context.Adapter.FromRawValue (ctx, value));
-		}
+      SetValue (ctx, Context.Adapter.FromRawValue (ctx, value));
+    }
 
-		ObjectValue[] IObjectValueSource.GetChildren (ObjectPath path, int index, int count, EvaluationOptions options)
-		{
-			return GetChildren (path, index, count, options);
-		}
+    ObjectValue[] IObjectValueSource.GetChildren (ObjectPath path, int index, int count, EvaluationOptions options)
+    {
+      return GetChildren (path, index, count, options);
+    }
 
-		public virtual string CallToString ()
-		{
-			return Context.Adapter.CallToString (Context, Value);
-		}
+    public virtual string CallToString ()
+    {
+      return Context.Adapter.CallToString (Context, Value);
+    }
 
-		public virtual object GetValue (EvaluationContext ctx)
-		{
-			return Value;
-		}
+    public virtual object GetValue (EvaluationContext ctx)
+    {
+      return Value;
+    }
 
-		public virtual void SetValue (EvaluationContext ctx, object value)
-		{
-			Value = value;
-		}
+    public virtual void SetValue (EvaluationContext ctx, object value)
+    {
+      Value = value;
+    }
 
-		[Obsolete ("Use GetValue(EvaluationContext) instead.")]
-		protected virtual object GetValueExplicitly ()
-		{
-			var options = Context.Options.Clone ();
-			options.AllowTargetInvoke = true;
-			var ctx = GetContext (options);
+    [Obsolete ("Use GetValue(EvaluationContext) instead.")]
+    protected virtual object GetValueExplicitly ()
+    {
+      var options = Context.Options.Clone ();
+      options.AllowTargetInvoke = true;
+      var ctx = GetContext (options);
 
-			return GetValue (ctx);
-		}
+      return GetValue (ctx);
+    }
 
-		public virtual ObjectValue[] GetChildren (ObjectPath path, int index, int count, EvaluationOptions options)
-		{
-			try {
-				var ctx = GetChildrenContext (options);
+    public virtual ObjectValue[] GetChildren (ObjectPath path, int index, int count, EvaluationOptions options)
+    {
+      try {
+        var ctx = GetChildrenContext (options);
 
-				return ctx.Adapter.GetObjectValueChildren (ctx, this, GetValue (ctx), index, count);
-			} catch (Exception ex) {
-				return new [] { Mono.Debugging.Client.ObjectValue.CreateFatalError ("", ex.Message, ObjectValueFlags.ReadOnly) };
-			}
-		}
+        return ctx.Adapter.GetObjectValueChildren (ctx, this, GetValue (ctx), index, count);
+      } catch (Exception ex) {
+        return new [] { Mono.Debugging.Client.ObjectValue.CreateFatalError ("", ex.Message, ObjectValueFlags.ReadOnly) };
+      }
+    }
 
-		public virtual IEnumerable<ValueReference> GetChildReferences (EvaluationOptions options)
-		{
-			try {
-				object val = Value;
-				if (Context.Adapter.IsClassInstance (Context, val))
-					return Context.Adapter.GetMembersSorted (GetChildrenContext (options), this, Type, val);
-			} catch {
-				// Ignore
-			}
+    public virtual IEnumerable<ValueReference> GetChildReferences (EvaluationOptions options)
+    {
+      try {
+        object val = Value;
+        if (Context.Adapter.IsClassInstance (Context, val))
+          return Context.Adapter.GetMembersSorted (GetChildrenContext (options), this, Type, val);
+      } catch {
+        // Ignore
+      }
 
-			return new ValueReference [0];
-		}
-		
-		public IObjectSource ParentSource { get; set; }
+      return new ValueReference [0];
+    }
+    
+    public IObjectSource ParentSource { get; set; }
 
-		protected EvaluationContext GetChildrenContext (EvaluationOptions options)
-		{
-			var ctx = Context.Clone ();
+    protected EvaluationContext GetChildrenContext (EvaluationOptions options)
+    {
+      var ctx = Context.Clone ();
 
-			if (options != null)
-				ctx.Options = options;
+      if (options != null)
+        ctx.Options = options;
 
-			ctx.Options.EvaluationTimeout = originalOptions.MemberEvaluationTimeout;
+      ctx.Options.EvaluationTimeout = originalOptions.MemberEvaluationTimeout;
 
-			return ctx;
-		}
+      return ctx;
+    }
 
-		public virtual ValueReference GetChild (ObjectPath vpath, EvaluationOptions options)
-		{
-			if (vpath.Length == 0)
-				return this;
+    public virtual ValueReference GetChild (ObjectPath vpath, EvaluationOptions options)
+    {
+      if (vpath.Length == 0)
+        return this;
 
-			var val = GetChild (vpath[0], options);
+      var val = GetChild (vpath[0], options);
 
-			return val != null ? val.GetChild (vpath.GetSubpath (1), options) : null;
-		}
+      return val != null ? val.GetChild (vpath.GetSubpath (1), options) : null;
+    }
 
-		public virtual ValueReference GetChild (string name, EvaluationOptions options)
-		{
-			object obj = Value;
-			
-			if (obj == null)
-				return null;
+    public virtual ValueReference GetChild (string name, EvaluationOptions options)
+    {
+      object obj = Value;
+      
+      if (obj == null)
+        return null;
 
-			if (name[0] == '[' && Context.Adapter.IsArray (Context, obj)) {
-				// Parse the array indices
-				var tokens = name.Substring (1, name.Length - 2).Split (',');
-				var indices = new int [tokens.Length];
+      if (name[0] == '[' && Context.Adapter.IsArray (Context, obj)) {
+        // Parse the array indices
+        var tokens = name.Substring (1, name.Length - 2).Split (',');
+        var indices = new int [tokens.Length];
 
-				for (int n = 0; n < tokens.Length; n++)
-					indices[n] = int.Parse (tokens[n]);
+        for (int n = 0; n < tokens.Length; n++)
+          indices[n] = int.Parse (tokens[n]);
 
-				return new ArrayValueReference (Context, obj, indices);
-			}
-			
-			if (Context.Adapter.IsClassInstance (Context, obj))
-				return Context.Adapter.GetMember (GetChildrenContext (options), this, Type, obj, name);
+        return new ArrayValueReference (Context, obj, indices);
+      }
+      
+      if (Context.Adapter.IsClassInstance (Context, obj))
+        return Context.Adapter.GetMember (GetChildrenContext (options), this, Type, obj, name);
 
-			return null;
-		}
-	}
+      return null;
+    }
+  }
 }

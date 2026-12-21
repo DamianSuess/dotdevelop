@@ -30,165 +30,165 @@ using System.ComponentModel;
 
 namespace Xwt
 {
-	[BackendType (typeof(IComboBoxBackend))]
-	public class ComboBox: Widget
-	{
-		CellViewCollection views;
-		IListDataSource source;
-		ItemCollection itemCollection;
-		
-		protected new class WidgetBackendHost: Widget.WidgetBackendHost, IComboBoxEventSink, ICellContainer
-		{
-			public void NotifyCellChanged ()
-			{
-				((ComboBox)Parent).OnCellChanged ();
-			}
-			
-			public void OnSelectionChanged ()
-			{
-				((ComboBox)Parent).OnSelectionChanged (EventArgs.Empty);
-			}
-			
-			public bool RowIsSeparator (int rowIndex)
-			{
-				return ((ComboBox)Parent).RowIsSeparator (rowIndex);
-			}
-			
-			public override Size GetDefaultNaturalSize ()
-			{
-				return Xwt.Backends.DefaultNaturalSizes.ComboBox;
-			}
-		}
-		
-		IComboBoxBackend Backend {
-			get { return (IComboBoxBackend) BackendHost.Backend; }
-		}
-		
-		public ComboBox ()
-		{
-			views = new CellViewCollection ((ICellContainer)BackendHost);
-		}
-		
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WidgetBackendHost ();
-		}
-		
-		public CellViewCollection Views {
-			get { return views; }
-		}
-		
-		[DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
-		public ItemCollection Items {
-			get {
-				if (itemCollection == null) {
-					itemCollection = new ItemCollection ();
-					ItemsSource = itemCollection.DataSource;
-				} else {
-					if (ItemsSource != itemCollection.DataSource)
-						throw new InvalidOperationException ("The Items collection can't be used when a custom DataSource is set");
-				}
-				return itemCollection;
-			}
-		}
-		
-		[DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
-		public IListDataSource ItemsSource {
-			get { return source; }
-			set {
-				BackendHost.ToolkitEngine.ValidateObject (value);
+  [BackendType (typeof(IComboBoxBackend))]
+  public class ComboBox: Widget
+  {
+    CellViewCollection views;
+    IListDataSource source;
+    ItemCollection itemCollection;
+    
+    protected new class WidgetBackendHost: Widget.WidgetBackendHost, IComboBoxEventSink, ICellContainer
+    {
+      public void NotifyCellChanged ()
+      {
+        ((ComboBox)Parent).OnCellChanged ();
+      }
+      
+      public void OnSelectionChanged ()
+      {
+        ((ComboBox)Parent).OnSelectionChanged (EventArgs.Empty);
+      }
+      
+      public bool RowIsSeparator (int rowIndex)
+      {
+        return ((ComboBox)Parent).RowIsSeparator (rowIndex);
+      }
+      
+      public override Size GetDefaultNaturalSize ()
+      {
+        return Xwt.Backends.DefaultNaturalSizes.ComboBox;
+      }
+    }
+    
+    IComboBoxBackend Backend {
+      get { return (IComboBoxBackend) BackendHost.Backend; }
+    }
+    
+    public ComboBox ()
+    {
+      views = new CellViewCollection ((ICellContainer)BackendHost);
+    }
+    
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WidgetBackendHost ();
+    }
+    
+    public CellViewCollection Views {
+      get { return views; }
+    }
+    
+    [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+    public ItemCollection Items {
+      get {
+        if (itemCollection == null) {
+          itemCollection = new ItemCollection ();
+          ItemsSource = itemCollection.DataSource;
+        } else {
+          if (ItemsSource != itemCollection.DataSource)
+            throw new InvalidOperationException ("The Items collection can't be used when a custom DataSource is set");
+        }
+        return itemCollection;
+      }
+    }
+    
+    [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+    public IListDataSource ItemsSource {
+      get { return source; }
+      set {
+        BackendHost.ToolkitEngine.ValidateObject (value);
 
-				if (source != null) {
-					source.RowChanged -= HandleModelChanged;
-					source.RowDeleted -= HandleModelChanged;
-					source.RowInserted -= HandleModelChanged;
-					source.RowsReordered -= HandleModelChanged;
-				}
-				
-				source = value;
-				Backend.SetSource (source, source is IFrontend ? (IBackend) Toolkit.GetBackend (source) : null);
+        if (source != null) {
+          source.RowChanged -= HandleModelChanged;
+          source.RowDeleted -= HandleModelChanged;
+          source.RowInserted -= HandleModelChanged;
+          source.RowsReordered -= HandleModelChanged;
+        }
+        
+        source = value;
+        Backend.SetSource (source, source is IFrontend ? (IBackend) Toolkit.GetBackend (source) : null);
 
-				if (source != null) {
-					source.RowChanged += HandleModelChanged;
-					source.RowDeleted += HandleModelChanged;
-					source.RowInserted += HandleModelChanged;
-					source.RowsReordered += HandleModelChanged;
-				}
-			}
-		}
+        if (source != null) {
+          source.RowChanged += HandleModelChanged;
+          source.RowDeleted += HandleModelChanged;
+          source.RowInserted += HandleModelChanged;
+          source.RowsReordered += HandleModelChanged;
+        }
+      }
+    }
 
-		void HandleModelChanged (object sender, ListRowEventArgs e)
-		{
-			OnPreferredSizeChanged ();
-		}
+    void HandleModelChanged (object sender, ListRowEventArgs e)
+    {
+      OnPreferredSizeChanged ();
+    }
 
-		[DefaultValue (-1)]
-		public int SelectedIndex {
-			get { return Backend.SelectedRow; }
-			set { Backend.SelectedRow = value; }
-		}
+    [DefaultValue (-1)]
+    public int SelectedIndex {
+      get { return Backend.SelectedRow; }
+      set { Backend.SelectedRow = value; }
+    }
 
-		[DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
-		public object SelectedItem {
-			get {
-				if (Backend.SelectedRow == -1)
-					return null;
-				return Items [Backend.SelectedRow];
-			}
-			set {
-				SelectedIndex = Items.IndexOf (withItem: value);
-			}
-		}
-		
-		[DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
-		public string SelectedText {
-			get {
-				if (Backend.SelectedRow == -1)
-					return null;
-				return (string)Items.DataSource.GetValue (Backend.SelectedRow, 0);
-			}
-			set {
-				SelectedIndex = Items.IndexOf (withLabel: value);
-			}
-		}
-		
-		[DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
-		public Func<int,bool> RowSeparatorCheck {
-			get; set;
-		}
-		
-		void OnCellChanged ()
-		{
-			Backend.SetViews (views);
-		}
-		
-		EventHandler selectionChanged;
-		
-		public event EventHandler SelectionChanged {
-			add {
-				BackendHost.OnBeforeEventAdd (ComboBoxEvent.SelectionChanged, selectionChanged);
-				selectionChanged += value;
-			}
-			remove {
-				selectionChanged -= value;
-				BackendHost.OnAfterEventRemove (ComboBoxEvent.SelectionChanged, selectionChanged);
-			}
-		}
-		
-		protected virtual void OnSelectionChanged (EventArgs args)
-		{
-			if (selectionChanged != null)
-				selectionChanged (this, args);
-		}
-		
-		protected virtual bool RowIsSeparator (int rowIndex)
-		{
-			if (RowSeparatorCheck != null)
-				return RowSeparatorCheck (rowIndex);
-			if (itemCollection != null && itemCollection.DataSource == source)
-				return Items [rowIndex] is ItemSeparator;
-			else
-				return false;
-		}
-	}
+    [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+    public object SelectedItem {
+      get {
+        if (Backend.SelectedRow == -1)
+          return null;
+        return Items [Backend.SelectedRow];
+      }
+      set {
+        SelectedIndex = Items.IndexOf (withItem: value);
+      }
+    }
+    
+    [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+    public string SelectedText {
+      get {
+        if (Backend.SelectedRow == -1)
+          return null;
+        return (string)Items.DataSource.GetValue (Backend.SelectedRow, 0);
+      }
+      set {
+        SelectedIndex = Items.IndexOf (withLabel: value);
+      }
+    }
+    
+    [DesignerSerializationVisibility (DesignerSerializationVisibility.Hidden)]
+    public Func<int,bool> RowSeparatorCheck {
+      get; set;
+    }
+    
+    void OnCellChanged ()
+    {
+      Backend.SetViews (views);
+    }
+    
+    EventHandler selectionChanged;
+    
+    public event EventHandler SelectionChanged {
+      add {
+        BackendHost.OnBeforeEventAdd (ComboBoxEvent.SelectionChanged, selectionChanged);
+        selectionChanged += value;
+      }
+      remove {
+        selectionChanged -= value;
+        BackendHost.OnAfterEventRemove (ComboBoxEvent.SelectionChanged, selectionChanged);
+      }
+    }
+    
+    protected virtual void OnSelectionChanged (EventArgs args)
+    {
+      if (selectionChanged != null)
+        selectionChanged (this, args);
+    }
+    
+    protected virtual bool RowIsSeparator (int rowIndex)
+    {
+      if (RowSeparatorCheck != null)
+        return RowSeparatorCheck (rowIndex);
+      if (itemCollection != null && itemCollection.DataSource == source)
+        return Items [rowIndex] is ItemSeparator;
+      else
+        return false;
+    }
+  }
 }

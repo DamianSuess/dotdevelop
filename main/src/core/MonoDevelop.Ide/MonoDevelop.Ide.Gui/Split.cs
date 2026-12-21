@@ -30,9 +30,9 @@ using MonoDevelop.Components.DockNotebook;
 
 namespace MonoDevelop.Ide.Gui
 {
-	class Split
-	{
-		public DockNotebookContainer Notebook1 { get; set; }
-		public DockNotebookContainer Notebook2 { get; set; }
-	}
+  class Split
+  {
+    public DockNotebookContainer Notebook1 { get; set; }
+    public DockNotebookContainer Notebook2 { get; set; }
+  }
 }

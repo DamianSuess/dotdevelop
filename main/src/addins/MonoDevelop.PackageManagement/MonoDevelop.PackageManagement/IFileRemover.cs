@@ -28,9 +28,9 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IFileRemover
-	{
-		void RemoveFile (string fileName);
-	}
+  internal interface IFileRemover
+  {
+    void RemoveFile (string fileName);
+  }
 }
 

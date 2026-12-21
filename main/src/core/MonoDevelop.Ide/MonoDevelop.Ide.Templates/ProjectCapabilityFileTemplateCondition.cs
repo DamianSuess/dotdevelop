@@ -29,35 +29,35 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class ProjectCapabilityFileTemplateCondition : FileTemplateCondition
-	{
-		bool useName;
-		string name;
-		string expression;
+  class ProjectCapabilityFileTemplateCondition : FileTemplateCondition
+  {
+    bool useName;
+    string name;
+    string expression;
 
-		public override void Load (XmlElement element)
-		{
-			name = element.GetAttribute ("Name");
-			bool nameHasValue = !string.IsNullOrWhiteSpace (name);
-			expression = element.GetAttribute ("Expression");
-			bool expressionHasValue = !string.IsNullOrWhiteSpace (expression);
-			if (!expressionHasValue && !nameHasValue)
-				throw new InvalidOperationException ("Name or Expression must be set.");
-			if (nameHasValue && expressionHasValue)
-				throw new InvalidOperationException ("Set Name or Expression, but you can not set both at same time.");
-			useName = nameHasValue;
-		}
+    public override void Load (XmlElement element)
+    {
+      name = element.GetAttribute ("Name");
+      bool nameHasValue = !string.IsNullOrWhiteSpace (name);
+      expression = element.GetAttribute ("Expression");
+      bool expressionHasValue = !string.IsNullOrWhiteSpace (expression);
+      if (!expressionHasValue && !nameHasValue)
+        throw new InvalidOperationException ("Name or Expression must be set.");
+      if (nameHasValue && expressionHasValue)
+        throw new InvalidOperationException ("Set Name or Expression, but you can not set both at same time.");
+      useName = nameHasValue;
+    }
 
-		public override bool ShouldEnableFor (Project proj, string projectPath)
-		{
-			if (!(proj is DotNetProject dnp))
-				return false;
-			if (!useName)
-				return dnp.IsCapabilityMatch (expression);
-			foreach (var cap in dnp.GetProjectCapabilities ())
-				if (cap == name)
-					return true;
-			return false;
-		}
-	}
+    public override bool ShouldEnableFor (Project proj, string projectPath)
+    {
+      if (!(proj is DotNetProject dnp))
+        return false;
+      if (!useName)
+        return dnp.IsCapabilityMatch (expression);
+      foreach (var cap in dnp.GetProjectCapabilities ())
+        if (cap == name)
+          return true;
+      return false;
+    }
+  }
 }

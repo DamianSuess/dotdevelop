@@ -30,94 +30,94 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.DotNetCore
 {
-	class DotNetCorePath
-	{
-		public DotNetCorePath ()
-		{
-			FileName = GetDotNetFileName ();
-			Exists = !IsMissing;
-		}
+  class DotNetCorePath
+  {
+    public DotNetCorePath ()
+    {
+      FileName = GetDotNetFileName ();
+      Exists = !IsMissing;
+    }
 
-		public DotNetCorePath (string fileName)
-		{
-			FileName = fileName;
-			Exists = File.Exists (fileName);
-			IsMissing = !Exists;
-		}
+    public DotNetCorePath (string fileName)
+    {
+      FileName = fileName;
+      Exists = File.Exists (fileName);
+      IsMissing = !Exists;
+    }
 
-		public string FileName { get; private set; }
-		public bool IsMissing { get; private set; }
-		public bool Exists { get; private set; }
+    public string FileName { get; private set; }
+    public bool IsMissing { get; private set; }
+    public bool Exists { get; private set; }
 
-		public string ParentDirectory {
-			get {
-				if (!string.IsNullOrEmpty (FileName)) {
-					return Path.GetDirectoryName (FileName);
-				}
-				return null;
-			}
-		}
+    public string ParentDirectory {
+      get {
+        if (!string.IsNullOrEmpty (FileName)) {
+          return Path.GetDirectoryName (FileName);
+        }
+        return null;
+      }
+    }
 
-		string GetDotNetFileName ()
-		{
-			if (Platform.IsWindows) {
-				return GetDotNetFileNameOnWindows ();
-			} else {
-				string dotnetFileName = GetDefaultPath ();
-				if (File.Exists (dotnetFileName)) {
-					return dotnetFileName;
-				}
+    string GetDotNetFileName ()
+    {
+      if (Platform.IsWindows) {
+        return GetDotNetFileNameOnWindows ();
+      } else {
+        string dotnetFileName = GetDefaultPath ();
+        if (File.Exists (dotnetFileName)) {
+          return dotnetFileName;
+        }
 
-				IsMissing = true;
-			}
+        IsMissing = true;
+      }
 
-			return "dotnet";
-		}
+      return "dotnet";
+    }
 
-		/// <summary>
-		/// IDE runs as a 32-bit process on Windows. Look for the 64 bit .NET Core SDK
-		/// first by using the ProgramW6432 environment variable. Then fallback to
-		/// looking in Program Files (x86).
-		/// </summary>
-		string GetDotNetFileNameOnWindows ()
-		{
-			const string executableName = "dotnet.exe";
-			string dotnetFileName;
+    /// <summary>
+    /// IDE runs as a 32-bit process on Windows. Look for the 64 bit .NET Core SDK
+    /// first by using the ProgramW6432 environment variable. Then fallback to
+    /// looking in Program Files (x86).
+    /// </summary>
+    string GetDotNetFileNameOnWindows ()
+    {
+      const string executableName = "dotnet.exe";
+      string dotnetFileName;
 
-			string programFiles = Environment.GetEnvironmentVariable ("ProgramW6432");
-			if (!string.IsNullOrEmpty (programFiles)) {
-				dotnetFileName = Path.Combine (programFiles, "dotnet", executableName);
-				if (File.Exists (dotnetFileName))
-					return dotnetFileName;
-			}
+      string programFiles = Environment.GetEnvironmentVariable ("ProgramW6432");
+      if (!string.IsNullOrEmpty (programFiles)) {
+        dotnetFileName = Path.Combine (programFiles, "dotnet", executableName);
+        if (File.Exists (dotnetFileName))
+          return dotnetFileName;
+      }
 
-			programFiles = Environment.GetFolderPath (Environment.SpecialFolder.ProgramFiles);
-			dotnetFileName = Path.Combine (programFiles, "dotnet", executableName);
-			if (File.Exists (dotnetFileName))
-				return dotnetFileName;
+      programFiles = Environment.GetFolderPath (Environment.SpecialFolder.ProgramFiles);
+      dotnetFileName = Path.Combine (programFiles, "dotnet", executableName);
+      if (File.Exists (dotnetFileName))
+        return dotnetFileName;
 
-			IsMissing = true;
+      IsMissing = true;
 
-			return executableName;
-		}
+      return executableName;
+    }
 
-		public bool IsDefault ()
-		{
-			FilePath defaultPath = GetDefaultPath ();
-			var currentPath = new FilePath (FileName);
-			return currentPath == defaultPath;
-		}
+    public bool IsDefault ()
+    {
+      FilePath defaultPath = GetDefaultPath ();
+      var currentPath = new FilePath (FileName);
+      return currentPath == defaultPath;
+    }
 
-		static string GetDefaultPath ()
-		{
-			if (Platform.IsMac)
-				return "/usr/local/share/dotnet/dotnet";
+    static string GetDefaultPath ()
+    {
+      if (Platform.IsMac)
+        return "/usr/local/share/dotnet/dotnet";
 
-			if (Platform.IsLinux)
-				return "/usr/share/dotnet/dotnet";
+      if (Platform.IsLinux)
+        return "/usr/share/dotnet/dotnet";
 
-			// Windows.
-			return "dotnet.exe";
-		}
-	}
+      // Windows.
+      return "dotnet.exe";
+    }
+  }
 }

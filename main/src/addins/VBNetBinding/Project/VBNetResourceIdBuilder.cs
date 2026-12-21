@@ -35,133 +35,133 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.VBNetBinding
 {
-	class VBNetResourceIdBuilder
-	{
-		public static string GetDefaultResourceId (ProjectFile pf)
-		{
-			if (String.IsNullOrEmpty (pf.DependsOn))
-				return null;
+  class VBNetResourceIdBuilder
+  {
+    public static string GetDefaultResourceId (ProjectFile pf)
+    {
+      if (String.IsNullOrEmpty (pf.DependsOn))
+        return null;
 
-			string ns = null;
-			string classname = null;
+      string ns = null;
+      string classname = null;
 
-			using (StreamReader rdr = new StreamReader (pf.DependsOn)) {
-				while (true) {
-					string tok = GetNextToken (rdr);
-					if (tok == null)
-						break;
+      using (StreamReader rdr = new StreamReader (pf.DependsOn)) {
+        while (true) {
+          string tok = GetNextToken (rdr);
+          if (tok == null)
+            break;
 
-					if (String.Compare (tok, "namespace", true) == 0) {
-						string t = GetNextToken (rdr);
-						/* 'namespace' can be a attribute param also, */
-						if (t == ":" && GetNextToken (rdr) == "=")
-							continue;
-						ns = t;
-					}
+          if (String.Compare (tok, "namespace", true) == 0) {
+            string t = GetNextToken (rdr);
+            /* 'namespace' can be a attribute param also, */
+            if (t == ":" && GetNextToken (rdr) == "=")
+              continue;
+            ns = t;
+          }
 
-					if (String.Compare (tok, "class", true) == 0) {
-						string t = GetNextToken (rdr);
-						/* 'class' can be a attribute param also, */
-						if (t == ":" && GetNextToken (rdr) == "=")
-							continue;
-						classname = t;
-						break;
-					}
-				}
+          if (String.Compare (tok, "class", true) == 0) {
+            string t = GetNextToken (rdr);
+            /* 'class' can be a attribute param also, */
+            if (t == ":" && GetNextToken (rdr) == "=")
+              continue;
+            classname = t;
+            break;
+          }
+        }
 
-				if (classname == null)
-					return null;
+        if (classname == null)
+          return null;
 
-				string culture, extn, only_filename;
-				if (MSBuildProjectService.TrySplitResourceName (pf.ProjectVirtualPath, out only_filename, out culture, out extn))
-					extn = "." + culture + ".resources";
-				else
-					extn = ".resources";
+        string culture, extn, only_filename;
+        if (MSBuildProjectService.TrySplitResourceName (pf.ProjectVirtualPath, out only_filename, out culture, out extn))
+          extn = "." + culture + ".resources";
+        else
+          extn = ".resources";
 
-				string rname;
-				if (ns == null)
-					rname = classname + extn;
-				else
-					rname = ns + '.' + classname + extn;
-				
-				DotNetProject dp = pf.Project as DotNetProject;
-				if (dp == null || String.IsNullOrEmpty (dp.DefaultNamespace))
-					return rname; 
-				else
-					return dp.DefaultNamespace + "." + rname;
-			}
-		}
+        string rname;
+        if (ns == null)
+          rname = classname + extn;
+        else
+          rname = ns + '.' + classname + extn;
+        
+        DotNetProject dp = pf.Project as DotNetProject;
+        if (dp == null || String.IsNullOrEmpty (dp.DefaultNamespace))
+          return rname; 
+        else
+          return dp.DefaultNamespace + "." + rname;
+      }
+    }
 
 
 
-		/* Special parser for VB.NET files
-		 * Assumes that the file is compilable
-		 * skips comments, 
-		 * skips strings "foo"
-		 */
-		static string GetNextToken (StreamReader sr)
-		{
-			StringBuilder sb = new StringBuilder ();
+    /* Special parser for VB.NET files
+     * Assumes that the file is compilable
+     * skips comments, 
+     * skips strings "foo"
+     */
+    static string GetNextToken (StreamReader sr)
+    {
+      StringBuilder sb = new StringBuilder ();
 
-			while (true) {
-				int c = sr.Peek ();
-				if (c == -1)
-					return null;
+      while (true) {
+        int c = sr.Peek ();
+        if (c == -1)
+          return null;
 
-				if (c == '\r' || c == '\n') {
-					sr.ReadLine ();
-					if (sb.Length > 0)
-						break;
+        if (c == '\r' || c == '\n') {
+          sr.ReadLine ();
+          if (sb.Length > 0)
+            break;
 
-					continue;
-				}
+          continue;
+        }
 
-				if (c == '\'') {
-					/* comment */
-					sr.ReadLine ();
-					if (sb.Length > 0)
-						return sb.ToString ();
+        if (c == '\'') {
+          /* comment */
+          sr.ReadLine ();
+          if (sb.Length > 0)
+            return sb.ToString ();
 
-					continue;
-				}
+          continue;
+        }
 
-				if (c == '"') {
-					/* String */
-					sr.Read ();
-					while (true) {
-						int n = sr.Peek ();
-						if (n == '\r' || n == '\n' || n == -1)
-							throw new Exception ("String literal not closed");
+        if (c == '"') {
+          /* String */
+          sr.Read ();
+          while (true) {
+            int n = sr.Peek ();
+            if (n == '\r' || n == '\n' || n == -1)
+              throw new Exception ("String literal not closed");
 
-						if (n == '"') {
-							if (sb.Length > 0) {
-								sr.Read ();
-								return sb.ToString ();
-							}
+            if (n == '"') {
+              if (sb.Length > 0) {
+                sr.Read ();
+                return sb.ToString ();
+              }
 
-							break;
-						}
-						sr.Read ();
-					}
-				} else {
-					if (Char.IsLetterOrDigit ((char) c) || c == '_' || c == '.') {
-						sb.Append ((char) c);
-					} else {
-						if (sb.Length > 0)
-							break;
+              break;
+            }
+            sr.Read ();
+          }
+        } else {
+          if (Char.IsLetterOrDigit ((char) c) || c == '_' || c == '.') {
+            sb.Append ((char) c);
+          } else {
+            if (sb.Length > 0)
+              break;
 
-						if (c != ' ' && c != '\t') {
-							sr.Read ();
-							return ((char) c).ToString ();
-						}
-					}
-				}
+            if (c != ' ' && c != '\t') {
+              sr.Read ();
+              return ((char) c).ToString ();
+            }
+          }
+        }
 
-				sr.Read ();
-			}
+        sr.Read ();
+      }
 
-			return sb.ToString ();
-		}
+      return sb.ToString ();
+    }
 
-	}
+  }
 }

@@ -28,11 +28,11 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface ISpinnerBackend : IWidgetBackend
-	{
-		void StartAnimation ();
-		void StopAnimation ();
-		bool IsAnimating { get; }
-	}
+  public interface ISpinnerBackend : IWidgetBackend
+  {
+    void StartAnimation ();
+    void StopAnimation ();
+    bool IsAnimating { get; }
+  }
 }
 

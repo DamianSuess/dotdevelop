@@ -32,12 +32,12 @@ using System.Collections;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class GeneralTestOptions: ICloneable
-	{
-		public object Clone ()
-		{
-			return new GeneralTestOptions ();
-		}
-	}
+  public class GeneralTestOptions: ICloneable
+  {
+    public object Clone ()
+    {
+      return new GeneralTestOptions ();
+    }
+  }
 }
 

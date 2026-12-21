@@ -38,121 +38,121 @@ using MonoDevelop.Ide.Gui.Shell;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public class DocumentOpenInformation
-	{
-		public OpenDocumentOptions Options { get; set; } = OpenDocumentOptions.Default;
+  public class DocumentOpenInformation
+  {
+    public OpenDocumentOptions Options { get; set; } = OpenDocumentOptions.Default;
 
-		public WorkspaceObject Owner { get; set; }
+    public WorkspaceObject Owner { get; set; }
 
-		/// <summary>
-		/// Is true when the file is already open and reload is requested.
-		/// </summary>
-		public bool IsReloadOperation { get; set; }
+    /// <summary>
+    /// Is true when the file is already open and reload is requested.
+    /// </summary>
+    public bool IsReloadOperation { get; set; }
 
-		internal IShellNotebook DockNotebook { get; set; }
+    internal IShellNotebook DockNotebook { get; set; }
 
-		internal DocumentController DocumentController { get; set; }
-		internal DocumentControllerDescription DocumentControllerDescription { get; set; }
-	}
+    internal DocumentController DocumentController { get; set; }
+    internal DocumentControllerDescription DocumentControllerDescription { get; set; }
+  }
 
-	public class FileOpenInformation: DocumentOpenInformation
-	{
-		FilePath fileName;
-		public FilePath FileName {
-			get {
-				return fileName;
-			}
-			set {
-				fileName = value.CanonicalPath.ResolveLinks ();
-				if (fileName.IsNullOrEmpty)
-					LoggingService.LogError ("FileName == null\n" + Environment.StackTrace);
-			}
-		}
+  public class FileOpenInformation: DocumentOpenInformation
+  {
+    FilePath fileName;
+    public FilePath FileName {
+      get {
+        return fileName;
+      }
+      set {
+        fileName = value.CanonicalPath.ResolveLinks ();
+        if (fileName.IsNullOrEmpty)
+          LoggingService.LogError ("FileName == null\n" + Environment.StackTrace);
+      }
+    }
 
-		internal FilePath OriginalFileName { get; set; }
+    internal FilePath OriginalFileName { get; set; }
 
-		int offset = -1;
-		public int Offset {
-			get {
-				return offset;
-			}
-			set {
-				offset = value;
-			}
-		}
-		public int Line { get; set; }
-		public int Column { get; set; }
-		public Encoding Encoding { get; set; }
+    int offset = -1;
+    public int Offset {
+      get {
+        return offset;
+      }
+      set {
+        offset = value;
+      }
+    }
+    public int Line { get; set; }
+    public int Column { get; set; }
+    public Encoding Encoding { get; set; }
 
-		[Obsolete ("Use FileOpenInformation (FilePath filePath, Project project, int line, int column, OpenDocumentOptions options)")]
-		public FileOpenInformation (string fileName, int line, int column, OpenDocumentOptions options)
-		{
-			this.OriginalFileName = fileName;
-			this.FileName = fileName;
-			this.Line = line;
-			this.Column = column;
-			this.Options = options;
+    [Obsolete ("Use FileOpenInformation (FilePath filePath, Project project, int line, int column, OpenDocumentOptions options)")]
+    public FileOpenInformation (string fileName, int line, int column, OpenDocumentOptions options)
+    {
+      this.OriginalFileName = fileName;
+      this.FileName = fileName;
+      this.Line = line;
+      this.Column = column;
+      this.Options = options;
 
-		}
+    }
 
-		public FileOpenInformation (FilePath filePath, WorkspaceObject project = null)
-		{
-			this.OriginalFileName = filePath;
-			this.FileName = filePath;
-			this.Owner = project;
-		}
+    public FileOpenInformation (FilePath filePath, WorkspaceObject project = null)
+    {
+      this.OriginalFileName = filePath;
+      this.FileName = filePath;
+      this.Owner = project;
+    }
 
-		public FileOpenInformation (FilePath filePath, Project project, int line, int column, OpenDocumentOptions options)
-		{
-			this.OriginalFileName = filePath;
-			this.FileName = filePath;
-			this.Owner = project;
-			this.Line = line;
-			this.Column = column;
-			this.Options = options;
-		}
+    public FileOpenInformation (FilePath filePath, Project project, int line, int column, OpenDocumentOptions options)
+    {
+      this.OriginalFileName = filePath;
+      this.FileName = filePath;
+      this.Owner = project;
+      this.Line = line;
+      this.Column = column;
+      this.Options = options;
+    }
 
-		public FileOpenInformation (FilePath filePath, Project project, bool bringToFront)
-		{
-			this.OriginalFileName = filePath;
-			this.FileName = filePath;
-			this.Owner = project;
-			this.Options = OpenDocumentOptions.Default;
-			if (bringToFront) {
-				this.Options |= OpenDocumentOptions.BringToFront;
-			} else {
-				this.Options &= ~OpenDocumentOptions.BringToFront;
-			}
-		}
+    public FileOpenInformation (FilePath filePath, Project project, bool bringToFront)
+    {
+      this.OriginalFileName = filePath;
+      this.FileName = filePath;
+      this.Owner = project;
+      this.Options = OpenDocumentOptions.Default;
+      if (bringToFront) {
+        this.Options |= OpenDocumentOptions.BringToFront;
+      } else {
+        this.Options &= ~OpenDocumentOptions.BringToFront;
+      }
+    }
 
-		static FilePath ResolveSymbolicLink (FilePath fileName)
-		{
-			if (fileName.IsEmpty)
-				return fileName;
-			try {
-				var alreadyVisted = new HashSet<FilePath> ();
-				while (true) {
-					if (alreadyVisted.Contains (fileName)) {
-						LoggingService.LogError ("Cyclic links detected: " + fileName);
-						return FilePath.Empty;
-					}
-					alreadyVisted.Add (fileName);
-					var linkInfo = new Mono.Unix.UnixSymbolicLinkInfo (fileName);
-					if (linkInfo.IsSymbolicLink && linkInfo.HasContents) {
-						FilePath contentsPath = linkInfo.ContentsPath;
-						if (contentsPath.IsAbsolute) {
-							fileName = linkInfo.ContentsPath;
-						} else {
-							fileName = fileName.ParentDirectory.Combine (contentsPath);
-						}
-						fileName = fileName.CanonicalPath;
-						continue;
-					}
-					return ResolveSymbolicLink (fileName.ParentDirectory).Combine (fileName.FileName).CanonicalPath;
-				}
-			} catch (Exception) {
-				return fileName;
-			}
-		}
-	}
+    static FilePath ResolveSymbolicLink (FilePath fileName)
+    {
+      if (fileName.IsEmpty)
+        return fileName;
+      try {
+        var alreadyVisted = new HashSet<FilePath> ();
+        while (true) {
+          if (alreadyVisted.Contains (fileName)) {
+            LoggingService.LogError ("Cyclic links detected: " + fileName);
+            return FilePath.Empty;
+          }
+          alreadyVisted.Add (fileName);
+          var linkInfo = new Mono.Unix.UnixSymbolicLinkInfo (fileName);
+          if (linkInfo.IsSymbolicLink && linkInfo.HasContents) {
+            FilePath contentsPath = linkInfo.ContentsPath;
+            if (contentsPath.IsAbsolute) {
+              fileName = linkInfo.ContentsPath;
+            } else {
+              fileName = fileName.ParentDirectory.Combine (contentsPath);
+            }
+            fileName = fileName.CanonicalPath;
+            continue;
+          }
+          return ResolveSymbolicLink (fileName.ParentDirectory).Combine (fileName.FileName).CanonicalPath;
+        }
+      } catch (Exception) {
+        return fileName;
+      }
+    }
+  }
 }

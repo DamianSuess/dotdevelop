@@ -38,237 +38,237 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Desktop
 {
-	public class FdoRecentFiles : RecentFiles, IDisposable
-	{
-		RecentFileStorage recentFiles;
-		
-		const string projGroup = "MonoDevelop Projects";
-		const string fileGroup = "MonoDevelop Files";
-		
-		const int ItemLimit = 25;
-		
-		public FdoRecentFiles () : this (RecentFileStorage.DefaultPath)
-		{
-		}
-		
-		public FdoRecentFiles (string storageFile)
-		{
-			recentFiles = new RecentFileStorage (storageFile);
-			recentFiles.RemoveMissingFiles (fileGroup);
-		}
-		
-		public override event EventHandler Changed {
-			add { recentFiles.RecentFilesChanged += value; }
-			remove { recentFiles.RecentFilesChanged -= value; }
-		}
-		
-		protected override IList<RecentFile> OnGetProjects ()
-		{
-			try {
-				return Get (projGroup);
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't get recent projects list.", e);
-				return new List <RecentFile> ();
-			}
-		}
-		
-		protected override IList<RecentFile> OnGetFiles ()
-		{
-			try {
-				return Get (fileGroup);
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't get recent files list.", e);
-				return new List <RecentFile> ();
-			}
-		}
-		
-		IList<RecentFile> Get (string grp)
-		{
-			var gp = recentFiles.GetItemsInGroup (grp);
-			return gp.Select (i => new RecentFile (this, i.LocalPath, i.Private, i.Timestamp)).ToList ();
-		}
-		
-		public override void ClearProjects ()
-		{
-			try {
-				recentFiles.ClearGroup (projGroup);
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't clear recent projects list.", e);
-			}
-		}
-		
-		public override void ClearFiles ()
-		{
-			try {
-				recentFiles.ClearGroup (fileGroup);
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't get recent files list.", e);
-			}
-		}
-		
-		public override void AddFile (string fileName, string displayName)
-		{
-			Add (fileGroup, fileName, displayName);
-		}
-		
-		public override void AddProject (string fileName, string displayName)
-		{
-			Add (projGroup, fileName, displayName);
-		}
-		
-		void Add (string grp, string fileName, string displayName)
-		{
-			var mime = DesktopService.GetMimeTypeForUri (fileName);
-			try {
-				var uri = RecentFileStorage.ToUri (fileName);
-				var recentItem = new RecentItem (uri, mime, grp) { Private = displayName };
-				recentFiles.AddWithLimit (recentItem, grp, ItemLimit);
-			} catch (Exception e) {
-				LoggingService.LogError ("Failed to add item to recent files list.", e);
-			}
-		}
-		
-		public override void NotifyFileRemoved (string fileName)
-		{
-			try {
-				SetFavoriteFile (fileName, false);
-				recentFiles.RemoveItem (RecentFileStorage.ToUri (fileName));
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't remove from recent files list.", e);
-			}
-		}
-		
-		public override void NotifyFileRenamed (string oldName, string newName)
-		{
-			try {
-				recentFiles.RenameItem (RecentFileStorage.ToUri (oldName), RecentFileStorage.ToUri (newName));
-			} catch (Exception e) {
-				LoggingService.LogError ("Can't rename file in recent files list.", e);
-			}
-		}
-		
-		public void Dispose ()
-		{
-			recentFiles.Dispose ();
-			recentFiles = null;
-		}
-	}
-		
-	public abstract class RecentFiles
-	{
-		List<string> favoriteFiles;
-		const string FavoritesConfigKey = "FavoriteRecentFiles";
+  public class FdoRecentFiles : RecentFiles, IDisposable
+  {
+    RecentFileStorage recentFiles;
+    
+    const string projGroup = "MonoDevelop Projects";
+    const string fileGroup = "MonoDevelop Files";
+    
+    const int ItemLimit = 25;
+    
+    public FdoRecentFiles () : this (RecentFileStorage.DefaultPath)
+    {
+    }
+    
+    public FdoRecentFiles (string storageFile)
+    {
+      recentFiles = new RecentFileStorage (storageFile);
+      recentFiles.RemoveMissingFiles (fileGroup);
+    }
+    
+    public override event EventHandler Changed {
+      add { recentFiles.RecentFilesChanged += value; }
+      remove { recentFiles.RecentFilesChanged -= value; }
+    }
+    
+    protected override IList<RecentFile> OnGetProjects ()
+    {
+      try {
+        return Get (projGroup);
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't get recent projects list.", e);
+        return new List <RecentFile> ();
+      }
+    }
+    
+    protected override IList<RecentFile> OnGetFiles ()
+    {
+      try {
+        return Get (fileGroup);
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't get recent files list.", e);
+        return new List <RecentFile> ();
+      }
+    }
+    
+    IList<RecentFile> Get (string grp)
+    {
+      var gp = recentFiles.GetItemsInGroup (grp);
+      return gp.Select (i => new RecentFile (this, i.LocalPath, i.Private, i.Timestamp)).ToList ();
+    }
+    
+    public override void ClearProjects ()
+    {
+      try {
+        recentFiles.ClearGroup (projGroup);
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't clear recent projects list.", e);
+      }
+    }
+    
+    public override void ClearFiles ()
+    {
+      try {
+        recentFiles.ClearGroup (fileGroup);
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't get recent files list.", e);
+      }
+    }
+    
+    public override void AddFile (string fileName, string displayName)
+    {
+      Add (fileGroup, fileName, displayName);
+    }
+    
+    public override void AddProject (string fileName, string displayName)
+    {
+      Add (projGroup, fileName, displayName);
+    }
+    
+    void Add (string grp, string fileName, string displayName)
+    {
+      var mime = DesktopService.GetMimeTypeForUri (fileName);
+      try {
+        var uri = RecentFileStorage.ToUri (fileName);
+        var recentItem = new RecentItem (uri, mime, grp) { Private = displayName };
+        recentFiles.AddWithLimit (recentItem, grp, ItemLimit);
+      } catch (Exception e) {
+        LoggingService.LogError ("Failed to add item to recent files list.", e);
+      }
+    }
+    
+    public override void NotifyFileRemoved (string fileName)
+    {
+      try {
+        SetFavoriteFile (fileName, false);
+        recentFiles.RemoveItem (RecentFileStorage.ToUri (fileName));
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't remove from recent files list.", e);
+      }
+    }
+    
+    public override void NotifyFileRenamed (string oldName, string newName)
+    {
+      try {
+        recentFiles.RenameItem (RecentFileStorage.ToUri (oldName), RecentFileStorage.ToUri (newName));
+      } catch (Exception e) {
+        LoggingService.LogError ("Can't rename file in recent files list.", e);
+      }
+    }
+    
+    public void Dispose ()
+    {
+      recentFiles.Dispose ();
+      recentFiles = null;
+    }
+  }
+    
+  public abstract class RecentFiles
+  {
+    List<string> favoriteFiles;
+    const string FavoritesConfigKey = "FavoriteRecentFiles";
 
-		public RecentFiles ()
-		{
-			favoriteFiles = PropertyService.Get (FavoritesConfigKey, new List<string> ());
-		}
+    public RecentFiles ()
+    {
+      favoriteFiles = PropertyService.Get (FavoritesConfigKey, new List<string> ());
+    }
 
-		internal DesktopService DesktopService { get; set; }
+    internal DesktopService DesktopService { get; set; }
 
-		public IList<RecentFile> GetProjects ()
-		{
-			var projects = OnGetProjects ();
-			List<RecentFile> result = new List<RecentFile> ();
-			foreach (var f in favoriteFiles) {
-				var entry = projects.FirstOrDefault (p => f == p.FileName);
-				if (entry != null)
-					result.Add (entry);
-				else
-					result.Add (new RecentFile (this, f, Path.GetFileNameWithoutExtension (f), DateTime.UtcNow));
-			}
-			foreach (var e in projects)
-				if (!result.Contains (e))
-					result.Add (e);
-			return result;
-		}
+    public IList<RecentFile> GetProjects ()
+    {
+      var projects = OnGetProjects ();
+      List<RecentFile> result = new List<RecentFile> ();
+      foreach (var f in favoriteFiles) {
+        var entry = projects.FirstOrDefault (p => f == p.FileName);
+        if (entry != null)
+          result.Add (entry);
+        else
+          result.Add (new RecentFile (this, f, Path.GetFileNameWithoutExtension (f), DateTime.UtcNow));
+      }
+      foreach (var e in projects)
+        if (!result.Contains (e))
+          result.Add (e);
+      return result;
+    }
 
-		public IList<RecentFile> GetFiles ()
-		{
-			return OnGetFiles ();
-		}
+    public IList<RecentFile> GetFiles ()
+    {
+      return OnGetFiles ();
+    }
 
-		public RecentFile MostRecentlyUsedProject {
-			get {
-				return OnGetProjects ().FirstOrDefault ();
-			}
-		}
+    public RecentFile MostRecentlyUsedProject {
+      get {
+        return OnGetProjects ().FirstOrDefault ();
+      }
+    }
 
-		public abstract event EventHandler Changed;
-		public abstract void ClearProjects ();
-		public abstract void ClearFiles ();
-		public abstract void AddFile (string fileName, string displayName);
-		public abstract void AddProject (string fileName, string displayName);
-		public abstract void NotifyFileRemoved (string filename);
-		public abstract void NotifyFileRenamed (string oldName, string newName);
-		
-		protected abstract IList<RecentFile> OnGetProjects ();
-		protected abstract IList<RecentFile> OnGetFiles ();
+    public abstract event EventHandler Changed;
+    public abstract void ClearProjects ();
+    public abstract void ClearFiles ();
+    public abstract void AddFile (string fileName, string displayName);
+    public abstract void AddProject (string fileName, string displayName);
+    public abstract void NotifyFileRemoved (string filename);
+    public abstract void NotifyFileRenamed (string oldName, string newName);
+    
+    protected abstract IList<RecentFile> OnGetProjects ();
+    protected abstract IList<RecentFile> OnGetFiles ();
 
-		public void AddFile (string fileName, WorkspaceObject project)
-		{
-			var projectName = project != null? project.Name : null;
-			var displayName = projectName != null?
-				string.Format ("{0} [{1}]", Path.GetFileName (fileName), projectName) 
-				: Path.GetFileName (fileName);
-			AddFile (fileName, displayName);
-		}
+    public void AddFile (string fileName, WorkspaceObject project)
+    {
+      var projectName = project != null? project.Name : null;
+      var displayName = projectName != null?
+        string.Format ("{0} [{1}]", Path.GetFileName (fileName), projectName) 
+        : Path.GetFileName (fileName);
+      AddFile (fileName, displayName);
+    }
 
-		internal void SetFavoriteFile (FilePath file, bool favorite)
-		{
-			if (favorite)
-				favoriteFiles.Add (file);
-			else if (!favoriteFiles.Remove (file)) {
-				// Nothing has changed - no need to save the properties.
-				return;
-			}
+    internal void SetFavoriteFile (FilePath file, bool favorite)
+    {
+      if (favorite)
+        favoriteFiles.Add (file);
+      else if (!favoriteFiles.Remove (file)) {
+        // Nothing has changed - no need to save the properties.
+        return;
+      }
 
-			PropertyService.Set (FavoritesConfigKey, favoriteFiles);
-			PropertyService.SaveProperties ();
-		}
+      PropertyService.Set (FavoritesConfigKey, favoriteFiles);
+      PropertyService.SaveProperties ();
+    }
 
-		internal bool IsFavoriteFile (FilePath file)
-		{
-			return favoriteFiles.Contains (file);
-		}
-	}
-	
-	public class RecentFile
-	{
-		string displayName, fileName;
-		DateTime timestamp;
-		RecentFiles recenFiles;
+    internal bool IsFavoriteFile (FilePath file)
+    {
+      return favoriteFiles.Contains (file);
+    }
+  }
+  
+  public class RecentFile
+  {
+    string displayName, fileName;
+    DateTime timestamp;
+    RecentFiles recenFiles;
 
-		public RecentFile (RecentFiles recenFiles, string fileName, string displayName, DateTime timestamp)
-		{
-			this.recenFiles = recenFiles;
-			this.fileName = fileName;
-			this.displayName = displayName;
-			this.timestamp = timestamp;
-		}
+    public RecentFile (RecentFiles recenFiles, string fileName, string displayName, DateTime timestamp)
+    {
+      this.recenFiles = recenFiles;
+      this.fileName = fileName;
+      this.displayName = displayName;
+      this.timestamp = timestamp;
+    }
 
-		public bool IsFavorite {
-			get {
-				return recenFiles.IsFavoriteFile (fileName);
-			}
-			set {
-				recenFiles.SetFavoriteFile (fileName, value);
-			}
-		}
+    public bool IsFavorite {
+      get {
+        return recenFiles.IsFavoriteFile (fileName);
+      }
+      set {
+        recenFiles.SetFavoriteFile (fileName, value);
+      }
+    }
 
-		public string FileName { get { return fileName; } }
-		public string DisplayName {
-			get {
-				return string.IsNullOrEmpty (displayName)? Path.GetFileName (fileName) : displayName;
-			}
-		}
-		
-		public DateTime TimeStamp { get { return timestamp; } }
-		
-		public override string ToString ()
-		{
-			return FileName;
-		}
-	}
+    public string FileName { get { return fileName; } }
+    public string DisplayName {
+      get {
+        return string.IsNullOrEmpty (displayName)? Path.GetFileName (fileName) : displayName;
+      }
+    }
+    
+    public DateTime TimeStamp { get { return timestamp; } }
+    
+    public override string ToString ()
+    {
+      return FileName;
+    }
+  }
 }
 

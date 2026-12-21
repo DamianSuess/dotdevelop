@@ -33,70 +33,70 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class LinkCommandEntry: CommandEntry
-	{
-		static object Id = new object ();
-		string text;
-		string url;
-		IconId icon = Gtk.Stock.JumpTo;
-		
-		public LinkCommandEntry (string text, string url): base (Id)
-		{
-			this.text = text;
-			this.url = url;
-		}
-		
-		public LinkCommandEntry (string text, string url, IconId icon): base (Id)
-		{
-			this.text = text;
-			this.url = url;
-			this.icon = icon;
-		}
-		
-		public string Text {
-			get { return text; }
-			set { text = value; }
-		}
-		
-		public string Url {
-			get { return url; }
-			set { url = value; }
-		}
-		
-		internal void HandleActivation (object sender, EventArgs e)
-		{
-			try {
-				MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (url);
-			} catch (Exception) {
-				string msg = AddinManager.CurrentLocalizer.GetString ("Could not open the url {0}", url);
-				MonoDevelop.Ide.MessageService.ShowError (((Gtk.Widget)sender).Toplevel as Gtk.Window, msg);
-			}
-		}
-		
-		internal override Gtk.MenuItem CreateMenuItem (CommandManager manager)
-		{
-			Gtk.ImageMenuItem item = new Gtk.ImageMenuItem (text != null ? text : url);
-			item.Image = new Gtk.Image (MonoDevelop.Ide.ImageService.GetIcon (icon, Gtk.IconSize.Menu).ToPixbuf ());
-			item.Activated += new EventHandler (HandleActivation);
-			item.Selected += delegate {
-				CommandInfo ci = new CommandInfo (Text);
-				ci.Icon = icon;
-				ci.Description = AddinManager.CurrentLocalizer.GetString ("Open {0}", Url);
-				manager.NotifySelected (ci);
-			};
-			item.Deselected += delegate {
-				manager.NotifyDeselected ();
-			};
-			return item;
-		}
+  public class LinkCommandEntry: CommandEntry
+  {
+    static object Id = new object ();
+    string text;
+    string url;
+    IconId icon = Gtk.Stock.JumpTo;
+    
+    public LinkCommandEntry (string text, string url): base (Id)
+    {
+      this.text = text;
+      this.url = url;
+    }
+    
+    public LinkCommandEntry (string text, string url, IconId icon): base (Id)
+    {
+      this.text = text;
+      this.url = url;
+      this.icon = icon;
+    }
+    
+    public string Text {
+      get { return text; }
+      set { text = value; }
+    }
+    
+    public string Url {
+      get { return url; }
+      set { url = value; }
+    }
+    
+    internal void HandleActivation (object sender, EventArgs e)
+    {
+      try {
+        MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (url);
+      } catch (Exception) {
+        string msg = AddinManager.CurrentLocalizer.GetString ("Could not open the url {0}", url);
+        MonoDevelop.Ide.MessageService.ShowError (((Gtk.Widget)sender).Toplevel as Gtk.Window, msg);
+      }
+    }
+    
+    internal override Gtk.MenuItem CreateMenuItem (CommandManager manager)
+    {
+      Gtk.ImageMenuItem item = new Gtk.ImageMenuItem (text != null ? text : url);
+      item.Image = new Gtk.Image (MonoDevelop.Ide.ImageService.GetIcon (icon, Gtk.IconSize.Menu).ToPixbuf ());
+      item.Activated += new EventHandler (HandleActivation);
+      item.Selected += delegate {
+        CommandInfo ci = new CommandInfo (Text);
+        ci.Icon = icon;
+        ci.Description = AddinManager.CurrentLocalizer.GetString ("Open {0}", Url);
+        manager.NotifySelected (ci);
+      };
+      item.Deselected += delegate {
+        manager.NotifyDeselected ();
+      };
+      return item;
+    }
 
-		internal override Gtk.ToolItem CreateToolItem (CommandManager manager)
-		{
-			Gtk.ToolButton item = new Gtk.ToolButton (text);
-			item.StockId = icon;
-			item.Clicked += new EventHandler (HandleActivation);
-			return item;
-		}
-	}
+    internal override Gtk.ToolItem CreateToolItem (CommandManager manager)
+    {
+      Gtk.ToolButton item = new Gtk.ToolButton (text);
+      item.StockId = icon;
+      item.Clicked += new EventHandler (HandleActivation);
+      return item;
+    }
+  }
 }
 

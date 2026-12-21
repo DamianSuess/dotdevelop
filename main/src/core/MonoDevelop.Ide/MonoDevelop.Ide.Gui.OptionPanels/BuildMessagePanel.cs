@@ -32,81 +32,81 @@ using MonoDevelop.Ide.Gui.Dialogs;
 
 namespace MonoDevelop.Ide.Gui.OptionPanels
 {
-	
-	internal class BuildMessagePanel : OptionsPanel
-	{
-		BuildMessagePanelWidget widget;
+  
+  internal class BuildMessagePanel : OptionsPanel
+  {
+    BuildMessagePanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new BuildMessagePanelWidget ();
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new BuildMessagePanelWidget ();
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
-	
-	[System.ComponentModel.ToolboxItem(true)]
-	internal partial class BuildMessagePanelWidget : Gtk.Bin
-	{
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
+  
+  [System.ComponentModel.ToolboxItem(true)]
+  internal partial class BuildMessagePanelWidget : Gtk.Bin
+  {
 
-		public BuildMessagePanelWidget ()
-		{
-			this.Build ();
-			//comboboxJumpToFirst.AppendText (GettextCatalog.GetString ("Never"));
-			comboboxJumpToFirst.AppendText (GettextCatalog.GetString ("Error"));
-			comboboxJumpToFirst.AppendText (GettextCatalog.GetString ("Error or Warning"));
-			comboboxJumpToFirst.Active = (int)IdeApp.Preferences.JumpToFirstErrorOrWarning.Value;
-			
-	/*		//comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("Never"));
-			comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("Always"));
-			comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("On Errors"));
-			comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("On Errors or Warnings"));
-			comboboxBuildResultsDuring.Active = (int)IdeApp.Preferences.ShowOutputPadDuringBuild;
-			*/
-			
-		/*	//comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("Never"));
-			comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("Always"));
-			comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("On Errors"));
-			comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("On Errors or Warnings"));
-			comboboxErrorPadDuring.Active = (int)IdeApp.Preferences.ShowErrorPadDuringBuild;
-			*/
-			//comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("Never"));
-			comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("Always"));
-			comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("On Errors"));
-			comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("On Errors or Warnings"));
-			comboboxErrorPadAfter.Active = (int)IdeApp.Preferences.ShowErrorPadAfterBuild.Value;
-			
-			//comboboxMessageBubbles.AppendText (GettextCatalog.GetString ("Never"));
-			comboboxMessageBubbles.AppendText (GettextCatalog.GetString ("For Errors"));
-			comboboxMessageBubbles.AppendText (GettextCatalog.GetString ("For Errors and Warnings"));
-			comboboxMessageBubbles.Active = (int)IdeApp.Preferences.ShowMessageBubbles.Value;
-			this.QueueResize ();
+    public BuildMessagePanelWidget ()
+    {
+      this.Build ();
+      //comboboxJumpToFirst.AppendText (GettextCatalog.GetString ("Never"));
+      comboboxJumpToFirst.AppendText (GettextCatalog.GetString ("Error"));
+      comboboxJumpToFirst.AppendText (GettextCatalog.GetString ("Error or Warning"));
+      comboboxJumpToFirst.Active = (int)IdeApp.Preferences.JumpToFirstErrorOrWarning.Value;
+      
+  /*    //comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("Never"));
+      comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("Always"));
+      comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("On Errors"));
+      comboboxBuildResultsDuring.AppendText (GettextCatalog.GetString ("On Errors or Warnings"));
+      comboboxBuildResultsDuring.Active = (int)IdeApp.Preferences.ShowOutputPadDuringBuild;
+      */
+      
+    /*  //comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("Never"));
+      comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("Always"));
+      comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("On Errors"));
+      comboboxErrorPadDuring.AppendText (GettextCatalog.GetString ("On Errors or Warnings"));
+      comboboxErrorPadDuring.Active = (int)IdeApp.Preferences.ShowErrorPadDuringBuild;
+      */
+      //comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("Never"));
+      comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("Always"));
+      comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("On Errors"));
+      comboboxErrorPadAfter.AppendText (GettextCatalog.GetString ("On Errors or Warnings"));
+      comboboxErrorPadAfter.Active = (int)IdeApp.Preferences.ShowErrorPadAfterBuild.Value;
+      
+      //comboboxMessageBubbles.AppendText (GettextCatalog.GetString ("Never"));
+      comboboxMessageBubbles.AppendText (GettextCatalog.GetString ("For Errors"));
+      comboboxMessageBubbles.AppendText (GettextCatalog.GetString ("For Errors and Warnings"));
+      comboboxMessageBubbles.Active = (int)IdeApp.Preferences.ShowMessageBubbles.Value;
+      this.QueueResize ();
 
-			SetupAccessibility ();
-		}
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			comboboxJumpToFirst.SetCommonAccessibilityAttributes ("BuildMessagePanel.jumpToFirst", label6,
-			                                                      GettextCatalog.GetString ("Select which type of result to jump to after build completes"));
+    void SetupAccessibility ()
+    {
+      comboboxJumpToFirst.SetCommonAccessibilityAttributes ("BuildMessagePanel.jumpToFirst", label6,
+                                                            GettextCatalog.GetString ("Select which type of result to jump to after build completes"));
 
-			comboboxErrorPadAfter.SetCommonAccessibilityAttributes ("BuildMessagePanel.errorPadAfter", label3,
-			                                                        GettextCatalog.GetString ("Select when to show the Error Pad"));
+      comboboxErrorPadAfter.SetCommonAccessibilityAttributes ("BuildMessagePanel.errorPadAfter", label3,
+                                                              GettextCatalog.GetString ("Select when to show the Error Pad"));
 
-			comboboxMessageBubbles.SetCommonAccessibilityAttributes ("BuildMessagePanel.messageBubbles", label5,
-			                                                         GettextCatalog.GetString ("Select when to show message bubbles"));
-		}
-		public void Store ()
-		{
-			IdeApp.Preferences.JumpToFirstErrorOrWarning.Value = (JumpToFirst)comboboxJumpToFirst.Active;
-//			IdeApp.Preferences.ShowErrorPadDuringBuild = (BuildResultStates)comboboxErrorPadDuring.Active;
-//			IdeApp.Preferences.ShowOutputPadDuringBuild = (BuildResultStates)comboboxBuildResultsDuring.Active;
-			
-			IdeApp.Preferences.ShowErrorPadAfterBuild.Value = (BuildResultStates)comboboxErrorPadAfter.Active;
-			IdeApp.Preferences.ShowMessageBubbles.Value = (ShowMessageBubbles)comboboxMessageBubbles.Active;
-		}
-	}
+      comboboxMessageBubbles.SetCommonAccessibilityAttributes ("BuildMessagePanel.messageBubbles", label5,
+                                                               GettextCatalog.GetString ("Select when to show message bubbles"));
+    }
+    public void Store ()
+    {
+      IdeApp.Preferences.JumpToFirstErrorOrWarning.Value = (JumpToFirst)comboboxJumpToFirst.Active;
+//      IdeApp.Preferences.ShowErrorPadDuringBuild = (BuildResultStates)comboboxErrorPadDuring.Active;
+//      IdeApp.Preferences.ShowOutputPadDuringBuild = (BuildResultStates)comboboxBuildResultsDuring.Active;
+      
+      IdeApp.Preferences.ShowErrorPadAfterBuild.Value = (BuildResultStates)comboboxErrorPadAfter.Active;
+      IdeApp.Preferences.ShowMessageBubbles.Value = (ShowMessageBubbles)comboboxMessageBubbles.Active;
+    }
+  }
 }

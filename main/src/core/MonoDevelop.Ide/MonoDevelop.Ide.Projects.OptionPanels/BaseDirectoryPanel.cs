@@ -33,47 +33,47 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	public class BaseDirectoryPanel: IOptionsPanel
-	{
-		BaseDirectoryPanelWidget widget;
-		WorkspaceObject obj;
-		
-		public BaseDirectoryPanel()
-		{
-		}
+  public class BaseDirectoryPanel: IOptionsPanel
+  {
+    BaseDirectoryPanelWidget widget;
+    WorkspaceObject obj;
+    
+    public BaseDirectoryPanel()
+    {
+    }
 
-		public void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			obj = dataObject as WorkspaceObject;
-		}
+    public void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      obj = dataObject as WorkspaceObject;
+    }
 
-		public Control CreatePanelWidget ()
-		{
-			widget = new BaseDirectoryPanelWidget ();
-			widget.BaseDirectory = System.IO.Path.GetFullPath (obj.BaseDirectory);
-			return widget;
-		}
+    public Control CreatePanelWidget ()
+    {
+      widget = new BaseDirectoryPanelWidget ();
+      widget.BaseDirectory = System.IO.Path.GetFullPath (obj.BaseDirectory);
+      return widget;
+    }
 
-		public bool IsVisible ()
-		{
-			return obj != null;
-		}
+    public bool IsVisible ()
+    {
+      return obj != null;
+    }
 
-		public bool ValidateChanges ()
-		{
-			if (widget.BaseDirectory.Length > 0 && !System.IO.Directory.Exists (widget.BaseDirectory)) {
-				MessageService.ShowError (GettextCatalog.GetString ("Directory not found: {0}", widget.BaseDirectory));
-				return false;
-			}
-			return true;
-		}
+    public bool ValidateChanges ()
+    {
+      if (widget.BaseDirectory.Length > 0 && !System.IO.Directory.Exists (widget.BaseDirectory)) {
+        MessageService.ShowError (GettextCatalog.GetString ("Directory not found: {0}", widget.BaseDirectory));
+        return false;
+      }
+      return true;
+    }
 
-		public void ApplyChanges ()
-		{
-			if (obj is WorkspaceItem)
-				((WorkspaceItem)obj).BaseDirectory = widget.BaseDirectory;
-			else if (obj is SolutionFolderItem)
-				((SolutionFolderItem)obj).BaseDirectory = widget.BaseDirectory;
-		}
-	}
+    public void ApplyChanges ()
+    {
+      if (obj is WorkspaceItem)
+        ((WorkspaceItem)obj).BaseDirectory = widget.BaseDirectory;
+      else if (obj is SolutionFolderItem)
+        ((SolutionFolderItem)obj).BaseDirectory = widget.BaseDirectory;
+    }
+  }
 }

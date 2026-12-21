@@ -24,14 +24,14 @@ using System;
 
 namespace Mono.Profiler.Gui {
 
-	class MainClass {
+  class MainClass {
 
-		public static void Main (string[] args)
-		{
-			Gtk.Application.Init ();
-			MainWindow win = new MainWindow ();
-			win.Show ();
-			Gtk.Application.Run ();
-		}
-	}
+    public static void Main (string[] args)
+    {
+      Gtk.Application.Init ();
+      MainWindow win = new MainWindow ();
+      win.Show ();
+      Gtk.Application.Run ();
+    }
+  }
 }

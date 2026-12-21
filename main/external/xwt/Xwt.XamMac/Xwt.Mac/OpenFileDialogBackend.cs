@@ -29,26 +29,26 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class OpenFileDialogBackend : FileDialogBackend, IOpenFileDialogBackend
-	{
-		protected new NSOpenPanel Panel {
-			get {
-				return base.Panel as NSOpenPanel;
-			}
-		}
+  public class OpenFileDialogBackend : FileDialogBackend, IOpenFileDialogBackend
+  {
+    protected new NSOpenPanel Panel {
+      get {
+        return base.Panel as NSOpenPanel;
+      }
+    }
 
-		protected override NSSavePanel GetFilePanel ()
-		{
-			return NSOpenPanel.OpenPanel;
-		}
+    protected override NSSavePanel GetFilePanel ()
+    {
+      return NSOpenPanel.OpenPanel;
+    }
 
-		protected override void OnInitialize (IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
-		{
-			base.OnInitialize (filters, multiselect, initialFileName);
-			Panel.AllowsMultipleSelection = multiselect;
-			Panel.CanChooseFiles = true;
-			Panel.CanChooseDirectories = false;
-		}
-	}
+    protected override void OnInitialize (IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
+    {
+      base.OnInitialize (filters, multiselect, initialFileName);
+      Panel.AllowsMultipleSelection = multiselect;
+      Panel.CanChooseFiles = true;
+      Panel.CanChooseDirectories = false;
+    }
+  }
 }
 

@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertLambdaBodyStatementToExpressionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestReturn ()
-		{
-			Test<ConvertLambdaBodyStatementToExpressionAction> (@"
+  [TestFixture]
+  public class ConvertLambdaBodyStatementToExpressionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestReturn ()
+    {
+      Test<ConvertLambdaBodyStatementToExpressionAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -52,12 +52,12 @@ class TestClass
 		System.Func<int, int> f = i => i + 1;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExpressionStatement ()
-		{
-			Test<ConvertLambdaBodyStatementToExpressionAction> (@"
+    [Test]
+    public void TestExpressionStatement ()
+    {
+      Test<ConvertLambdaBodyStatementToExpressionAction> (@"
 class TestClass
 {
 	void TestMethod ()
@@ -74,6 +74,6 @@ class TestClass
 		System.Action<int> f = i => System.Console.Write (i);
 	}
 }");
-		}
-	}
+    }
+  }
 }

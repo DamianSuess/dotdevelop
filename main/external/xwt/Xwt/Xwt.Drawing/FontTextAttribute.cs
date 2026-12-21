@@ -31,29 +31,29 @@ using System.Collections.Generic;
 
 namespace Xwt.Drawing
 {
-	public sealed class FontTextAttribute: TextAttribute
-	{
-		Font font;
+  public sealed class FontTextAttribute: TextAttribute
+  {
+    Font font;
 
-		public Font Font {
-			get {
-				return font ?? Font.SystemFont;
-			}
-			set {
-				font = value;
-			}
-		}
+    public Font Font {
+      get {
+        return font ?? Font.SystemFont;
+      }
+      set {
+        font = value;
+      }
+    }
 
-		public override bool Equals (object t)
-		{
-			var ot = t as FontTextAttribute;
-			return ot != null && Font.Equals (ot.Font) && base.Equals (t);
-		}
+    public override bool Equals (object t)
+    {
+      var ot = t as FontTextAttribute;
+      return ot != null && Font.Equals (ot.Font) && base.Equals (t);
+    }
 
-		public override int GetHashCode ()
-		{
-			return base.GetHashCode () ^ Font.GetHashCode ();
-		}
-	}
-	
+    public override int GetHashCode ()
+    {
+      return base.GetHashCode () ^ Font.GetHashCode ();
+    }
+  }
+  
 }

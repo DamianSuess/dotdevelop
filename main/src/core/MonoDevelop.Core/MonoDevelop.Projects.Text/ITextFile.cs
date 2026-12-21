@@ -31,17 +31,17 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects.Text
 {
-	public interface ITextFile
-	{
-		FilePath Name { get; }
+  public interface ITextFile
+  {
+    FilePath Name { get; }
 
-		string Text { get; }
-		int Length { get; }
-		
-		string GetText (int startPosition, int endPosition);
-		char GetCharAt (int position);
-		
-		int GetPositionFromLineColumn (int line, int column);
-		void GetLineColumnFromPosition (int position, out int line, out int column);
-	}
+    string Text { get; }
+    int Length { get; }
+    
+    string GetText (int startPosition, int endPosition);
+    char GetCharAt (int position);
+    
+    int GetPositionFromLineColumn (int line, int column);
+    void GetLineColumnFromPosition (int position, out int line, out int column);
+  }
 }

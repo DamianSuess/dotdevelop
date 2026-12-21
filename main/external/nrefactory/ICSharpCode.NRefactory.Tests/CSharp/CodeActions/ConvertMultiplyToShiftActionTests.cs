@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertMultiplyToShiftActionTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestMultiply ()
-		{
-			Test<ConvertMultiplyToShiftAction> (@"
+  [TestFixture]
+  public class ConvertMultiplyToShiftActionTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestMultiply ()
+    {
+      Test<ConvertMultiplyToShiftAction> (@"
 class TestClass
 {
 	int TestMethod (int i)
@@ -50,12 +50,12 @@ class TestClass
 		return i << 8;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDivide ()
-		{
-			Test<ConvertMultiplyToShiftAction> (@"
+    [Test]
+    public void TestDivide ()
+    {
+      Test<ConvertMultiplyToShiftAction> (@"
 class TestClass
 {
 	int TestMethod (int i)
@@ -70,12 +70,12 @@ class TestClass
 		return i >> 4;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestInvaid ()
-		{
-			TestWrongContext<ConvertMultiplyToShiftAction> (@"
+    [Test]
+    public void TestInvaid ()
+    {
+      TestWrongContext<ConvertMultiplyToShiftAction> (@"
 class TestClass
 {
 	int TestMethod (int i)
@@ -83,7 +83,7 @@ class TestClass
 		return i $* 255;
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

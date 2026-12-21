@@ -29,15 +29,15 @@ using System.Diagnostics;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class BrowsableAttributeTests : TestBase
-	{
-		[Test()]
-		public void TestEditorBrowsableAttributeClasses ()
-		{
-			int cp;
-			var engine1 = CodeCompletionBugTests.CreateEngine (
-				@"
+  [TestFixture]
+  public class BrowsableAttributeTests : TestBase
+  {
+    [Test()]
+    public void TestEditorBrowsableAttributeClasses ()
+    {
+      int cp;
+      var engine1 = CodeCompletionBugTests.CreateEngine (
+        @"
 using System;
 using System.ComponentModel;
 
@@ -47,24 +47,24 @@ public class BrowsableTest {}
 [EditorBrowsable(EditorBrowsableState.Never)]
 public class NotBrowsableTest {}
 ", out cp);
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
-				@"class Test
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+        @"class Test
 {
 	void Test ()
 	{
 		$B$
 	}
 }", false, engine1.ctx.CurrentAssembly.UnresolvedAssembly);
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
-			Assert.IsNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
+      Assert.IsNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' found.");
+    }
 
-		[Test()]
-		public void TestEditorBrowsableAttributeClassesSameAssembly ()
-		{
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
-				@"
+    [Test()]
+    public void TestEditorBrowsableAttributeClassesSameAssembly ()
+    {
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+        @"
 using System;
 using System.ComponentModel;
 
@@ -81,17 +81,17 @@ class Test
 		$B$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
-			Assert.IsNotNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
+      Assert.IsNotNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' not found.");
+    }
 
-		[Test()]
-		public void TestEditorBrowsableAttributeMembers ()
-		{
-			int cp;
-			var engine1 = CodeCompletionBugTests.CreateEngine (
-				@"
+    [Test()]
+    public void TestEditorBrowsableAttributeMembers ()
+    {
+      int cp;
+      var engine1 = CodeCompletionBugTests.CreateEngine (
+        @"
 using System;
 using System.ComponentModel;
 public class FooBar
@@ -103,26 +103,26 @@ public class FooBar
 	public int NotBrowsableTest { get; set; }
 }
 ", out cp);
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
-				@"class Test : FooBar
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+        @"class Test : FooBar
 {
 	void Test ()
 	{
 		$B$
 	}
 }", false, engine1.ctx.CurrentAssembly.UnresolvedAssembly);
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
-			Assert.IsNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
+      Assert.IsNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' found.");
+    }
 
 
-		[Test()]
-		public void TestEditorBrowsableAttributeMembersSameAssembly ()
-		{
-			
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
-				@"
+    [Test()]
+    public void TestEditorBrowsableAttributeMembersSameAssembly ()
+    {
+      
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+        @"
 using System;
 using System.ComponentModel;
 
@@ -139,17 +139,17 @@ class Test
 		$B$
 	}
 }");
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
-			Assert.IsNotNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
+      Assert.IsNotNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' not found.");
+    }
 
-		[Test]
-		public void TestIgnore ()
-		{
-			int cp;
-			var engine1 = CodeCompletionBugTests.CreateEngine (
-				@"
+    [Test]
+    public void TestIgnore ()
+    {
+      int cp;
+      var engine1 = CodeCompletionBugTests.CreateEngine (
+        @"
 using System;
 using System.ComponentModel;
 
@@ -160,25 +160,25 @@ public class BrowsableTest {}
 public class NotBrowsableTest {}
 ", out cp);
 
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
-				@"class Test
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+        @"class Test
 				{
 				void Test ()
 				{
 					$B$
 				}
 			}", false, e => e.EditorBrowsableBehavior = ICSharpCode.NRefactory.CSharp.Completion.EditorBrowsableBehavior.Ignore, engine1.ctx.CurrentAssembly.UnresolvedAssembly);
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
-			Assert.IsNotNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' not found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
+      Assert.IsNotNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' not found.");
+    }
 
-		[Test]
-		public void TestHideAdvanced ()
-		{
-			int cp;
-			var engine1 = CodeCompletionBugTests.CreateEngine (
-				@"
+    [Test]
+    public void TestHideAdvanced ()
+    {
+      int cp;
+      var engine1 = CodeCompletionBugTests.CreateEngine (
+        @"
 using System;
 using System.ComponentModel;
 
@@ -189,20 +189,20 @@ public class BrowsableTest {}
 public class NotBrowsableTest {}
 ", out cp);
 
-			CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
-				@"class Test
+      CompletionDataList provider = CodeCompletionBugTests.CreateProvider (
+        @"class Test
 				{
 				void Test ()
 				{
 					$B$
 				}
 			}", false, e => e.EditorBrowsableBehavior = ICSharpCode.NRefactory.CSharp.Completion.EditorBrowsableBehavior.Normal, engine1.ctx.CurrentAssembly.UnresolvedAssembly);
-			Assert.IsNotNull (provider, "provider == null");
-			Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
-			Assert.IsNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' found.");
-		}
+      Assert.IsNotNull (provider, "provider == null");
+      Assert.IsNotNull (provider.Find ("BrowsableTest"), "'BrowsableTest' not found.");
+      Assert.IsNull (provider.Find ("NotBrowsableTest"), "'NotBrowsableTest' found.");
+    }
 
 
-	}
+  }
 }
 

@@ -29,22 +29,22 @@ using GTK = Gtk;
 
 namespace Xwt.Gtk.Mac
 {
-	public class GtkMacPopoverBackend : PopoverBackend
-	{
-		public override void Initialize (Backends.IPopoverEventSink sink)
-		{
-			base.Initialize (sink);
-			Popover.Shown += RemoveShadow;
-		}
+  public class GtkMacPopoverBackend : PopoverBackend
+  {
+    public override void Initialize (Backends.IPopoverEventSink sink)
+    {
+      base.Initialize (sink);
+      Popover.Shown += RemoveShadow;
+    }
 
-		static void RemoveShadow (object sender, EventArgs e)
-		{
-			var popover = sender as GTK.Window;
-			if (popover != null) {
-				var window = GtkQuartz.GetWindow (popover);
-				window.HasShadow = false;
-			}
-		}
-	}
+    static void RemoveShadow (object sender, EventArgs e)
+    {
+      var popover = sender as GTK.Window;
+      if (popover != null) {
+        var window = GtkQuartz.GetWindow (popover);
+        window.HasShadow = false;
+      }
+    }
+  }
 }
 

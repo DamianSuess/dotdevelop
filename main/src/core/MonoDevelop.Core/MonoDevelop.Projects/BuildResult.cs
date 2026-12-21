@@ -33,205 +33,205 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public class BuildResult
-	{
-		List<BuildError> errors = new List<BuildError> ();
-		IBuildTarget sourceTarget;
+  public class BuildResult
+  {
+    List<BuildError> errors = new List<BuildError> ();
+    IBuildTarget sourceTarget;
 
-		public BuildResult()
-			: this (null, 1, 0, null)
-		{
-		}
+    public BuildResult()
+      : this (null, 1, 0, null)
+    {
+    }
 
-		public BuildResult (string compilerOutput, int buildCount, int failedBuildCount)
-			: this (compilerOutput, buildCount, failedBuildCount, null)
-		{
-		}
+    public BuildResult (string compilerOutput, int buildCount, int failedBuildCount)
+      : this (compilerOutput, buildCount, failedBuildCount, null)
+    {
+    }
 
-		public BuildResult (CompilerResults compilerResults, string compilerOutput)
-			: this (compilerOutput, 1, 0, compilerResults)
-		{
-		}
+    public BuildResult (CompilerResults compilerResults, string compilerOutput)
+      : this (compilerOutput, 1, 0, compilerResults)
+    {
+    }
 
-		BuildResult (string compilerOutput, int buildCount, int failedBuildCount, CompilerResults compilerResults)
-		{
-			CompilerOutput = compilerOutput;
-			BuildCount = buildCount;
-			FailedBuildCount = failedBuildCount;
+    BuildResult (string compilerOutput, int buildCount, int failedBuildCount, CompilerResults compilerResults)
+    {
+      CompilerOutput = compilerOutput;
+      BuildCount = buildCount;
+      FailedBuildCount = failedBuildCount;
 
-			if (compilerResults != null) {
-				foreach (CompilerError err in compilerResults.Errors) {
-					Append (new BuildError (err));
-				}
-			}
-		}
+      if (compilerResults != null) {
+        foreach (CompilerError err in compilerResults.Errors) {
+          Append (new BuildError (err));
+        }
+      }
+    }
 
-		public bool HasErrors {
-			get { return ErrorCount > 0; }
-		}
+    public bool HasErrors {
+      get { return ErrorCount > 0; }
+    }
 
-		public bool HasWarnings {
-			get { return WarningCount > 0; }
-		}
+    public bool HasWarnings {
+      get { return WarningCount > 0; }
+    }
 
-		public static BuildResult CreateSuccess ()
-		{
-			return new BuildResult ();
-		}
+    public static BuildResult CreateSuccess ()
+    {
+      return new BuildResult ();
+    }
 
-		public static BuildResult CreateSkipped (IBuildTarget sourceTarget)
-		{
-			return new BuildResult {
-				SkippedBuildCount = 1,
-				sourceTarget = sourceTarget
-			};
-		}
+    public static BuildResult CreateSkipped (IBuildTarget sourceTarget)
+    {
+      return new BuildResult {
+        SkippedBuildCount = 1,
+        sourceTarget = sourceTarget
+      };
+    }
 
-		public static BuildResult CreateUpToDate (IBuildTarget sourceTarget)
-		{
-			return new BuildResult {
-				UpToDateBuildCount = 1,
-				sourceTarget = sourceTarget
-			};
-		}
+    public static BuildResult CreateUpToDate (IBuildTarget sourceTarget)
+    {
+      return new BuildResult {
+        UpToDateBuildCount = 1,
+        sourceTarget = sourceTarget
+      };
+    }
 
-		public static BuildResult CreateCancelled ()
-		{
-			return new BuildResult ().AddError (GettextCatalog.GetString ("Cancelled"));
-		}
+    public static BuildResult CreateCancelled ()
+    {
+      return new BuildResult ().AddError (GettextCatalog.GetString ("Cancelled"));
+    }
 
-		public ReadOnlyCollection<BuildError> Errors {
-			get { return errors.AsReadOnly (); }
-		}
-		
-		public void ClearErrors ()
-		{
-			errors.Clear ();
-			WarningCount = ErrorCount = 0;
-			BuildCount = 1;
-			FailedBuildCount = SkippedBuildCount = UpToDateBuildCount = 0;
-			CompilerOutput = "";
-			sourceTarget = null;
-		}
-		
-		public BuildResult AddError (string file, int line, int col, string errorNum, string text)
-		{
-			Append (new BuildError (file, line, col, errorNum, text));
-			return this;
-		}
-		
-		public BuildResult AddError (string text)
-		{
-			Append (new BuildError (null, 0, 0, null, text));
-			return this;
-		}
-		
-		public BuildResult AddError (string text, string file)
-		{
-			Append (new BuildError (file, 0, 0, null, text));
-			return this;
-		}
-		
-		public BuildResult AddWarning (string file, int line, int col, string errorNum, string text)
-		{
-			var ce = new BuildError (file, line, col, errorNum, text) {
-				IsWarning = true
-			};
-			Append (ce);
-			return this;
-		}
-		
-		public BuildResult AddWarning (string text)
-		{
-			AddWarning (text, null);
-			return this;
-		}
-		
-		public BuildResult AddWarning (string text, string file)
-		{
-			AddWarning (file, 0, 0, null, text);
-			return this;
-		}
-		
-		public BuildResult Append (BuildResult res)
-		{
-			if (res == null)
-				return this;
-			errors.AddRange (res.Errors);
-			WarningCount += res.WarningCount;
-			ErrorCount += res.ErrorCount;
-			BuildCount += res.BuildCount;
-			FailedBuildCount += res.FailedBuildCount;
-			UpToDateBuildCount += res.UpToDateBuildCount;
-			SkippedBuildCount += res.SkippedBuildCount;
-			if (!string.IsNullOrEmpty (res.CompilerOutput))
-				CompilerOutput += "\n" + res.CompilerOutput;
-			return this;
-		}
-		
-		public BuildResult Append (IEnumerable<BuildResult> results)
-		{
-			foreach (var res in results)
-				Append (res);
-			return this;
-		}
-		
-		public BuildResult Append (BuildError error)
-		{
-			if (error == null)
-				return this;
-			errors.Add (error);
-			if (sourceTarget != null && error.SourceTarget == null)
-				error.SourceTarget = sourceTarget;
-			if (error.IsWarning)
-				WarningCount++;
-			else {
-				ErrorCount++;
-				if (FailedBuildCount == 0)
-					FailedBuildCount = 1;
-			}
-			return this;
-		}
+    public ReadOnlyCollection<BuildError> Errors {
+      get { return errors.AsReadOnly (); }
+    }
+    
+    public void ClearErrors ()
+    {
+      errors.Clear ();
+      WarningCount = ErrorCount = 0;
+      BuildCount = 1;
+      FailedBuildCount = SkippedBuildCount = UpToDateBuildCount = 0;
+      CompilerOutput = "";
+      sourceTarget = null;
+    }
+    
+    public BuildResult AddError (string file, int line, int col, string errorNum, string text)
+    {
+      Append (new BuildError (file, line, col, errorNum, text));
+      return this;
+    }
+    
+    public BuildResult AddError (string text)
+    {
+      Append (new BuildError (null, 0, 0, null, text));
+      return this;
+    }
+    
+    public BuildResult AddError (string text, string file)
+    {
+      Append (new BuildError (file, 0, 0, null, text));
+      return this;
+    }
+    
+    public BuildResult AddWarning (string file, int line, int col, string errorNum, string text)
+    {
+      var ce = new BuildError (file, line, col, errorNum, text) {
+        IsWarning = true
+      };
+      Append (ce);
+      return this;
+    }
+    
+    public BuildResult AddWarning (string text)
+    {
+      AddWarning (text, null);
+      return this;
+    }
+    
+    public BuildResult AddWarning (string text, string file)
+    {
+      AddWarning (file, 0, 0, null, text);
+      return this;
+    }
+    
+    public BuildResult Append (BuildResult res)
+    {
+      if (res == null)
+        return this;
+      errors.AddRange (res.Errors);
+      WarningCount += res.WarningCount;
+      ErrorCount += res.ErrorCount;
+      BuildCount += res.BuildCount;
+      FailedBuildCount += res.FailedBuildCount;
+      UpToDateBuildCount += res.UpToDateBuildCount;
+      SkippedBuildCount += res.SkippedBuildCount;
+      if (!string.IsNullOrEmpty (res.CompilerOutput))
+        CompilerOutput += "\n" + res.CompilerOutput;
+      return this;
+    }
+    
+    public BuildResult Append (IEnumerable<BuildResult> results)
+    {
+      foreach (var res in results)
+        Append (res);
+      return this;
+    }
+    
+    public BuildResult Append (BuildError error)
+    {
+      if (error == null)
+        return this;
+      errors.Add (error);
+      if (sourceTarget != null && error.SourceTarget == null)
+        error.SourceTarget = sourceTarget;
+      if (error.IsWarning)
+        WarningCount++;
+      else {
+        ErrorCount++;
+        if (FailedBuildCount == 0)
+          FailedBuildCount = 1;
+      }
+      return this;
+    }
 
-		internal BuildResult SetSource (IBuildTarget source)
-		{
-			SourceTarget = source;
-			return this;
-		}
+    internal BuildResult SetSource (IBuildTarget source)
+    {
+      SourceTarget = source;
+      return this;
+    }
 
-		public string CompilerOutput { get; set; }
+    public string CompilerOutput { get; set; }
 
-		public int WarningCount { get; private set; }
+    public int WarningCount { get; private set; }
 
-		public int ErrorCount { get; private set; }
+    public int ErrorCount { get; private set; }
 
-		public int BuildCount { get; set; }
+    public int BuildCount { get; set; }
 
-		public int FailedBuildCount { get; set; }
+    public int FailedBuildCount { get; set; }
 
-		public int SkippedBuildCount { get; set; }
+    public int SkippedBuildCount { get; set; }
 
-		public int UpToDateBuildCount { get; set; }
+    public int UpToDateBuildCount { get; set; }
 
-		public int SuccessfulBuildCount => BuildCount - FailedBuildCount - SkippedBuildCount - UpToDateBuildCount;
-		
-		public bool Failed {
-			get { return FailedBuildCount > 0; }
-		}
+    public int SuccessfulBuildCount => BuildCount - FailedBuildCount - SkippedBuildCount - UpToDateBuildCount;
+    
+    public bool Failed {
+      get { return FailedBuildCount > 0; }
+    }
 
-		public IBuildTarget SourceTarget {
-			get {
-				return sourceTarget;
-			}
-			set {
-				sourceTarget = value;
-				if (sourceTarget != null) {
-					foreach (BuildError err in Errors) {
-						if (err.SourceTarget == null)
-							err.SourceTarget = sourceTarget;
-					}
-				}
-			}
-		}
-	}
+    public IBuildTarget SourceTarget {
+      get {
+        return sourceTarget;
+      }
+      set {
+        sourceTarget = value;
+        if (sourceTarget != null) {
+          foreach (BuildError err in Errors) {
+            if (err.SourceTarget == null)
+              err.SourceTarget = sourceTarget;
+          }
+        }
+      }
+    }
+  }
 }

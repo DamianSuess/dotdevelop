@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ConvertIfToAndExpressionIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestVariableDeclarationCase ()
-		{
-			Test<ConvertIfToAndExpressionIssue>(@"class Foo
+  [TestFixture]
+  public class ConvertIfToAndExpressionIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestVariableDeclarationCase ()
+    {
+      Test<ConvertIfToAndExpressionIssue>(@"class Foo
 {
 	int Bar(int o)
 	{
@@ -51,12 +51,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		bool b = o > 10 && o >= 10;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestComplexVariableDeclarationCase ()
-		{
-			Test<ConvertIfToAndExpressionIssue>(@"class Foo
+    [Test]
+    public void TestComplexVariableDeclarationCase ()
+    {
+      Test<ConvertIfToAndExpressionIssue>(@"class Foo
 {
 	int Bar(int o)
 	{
@@ -71,12 +71,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		bool b = (o > 10 || o < 10) && o >= 10;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestConversionBug ()
-		{
-			Test<ConvertIfToAndExpressionIssue>(@"class Foo
+    [Test]
+    public void TestConversionBug ()
+    {
+      Test<ConvertIfToAndExpressionIssue>(@"class Foo
 {
 	public override void VisitComposedType (ComposedType composedType)
 	{
@@ -90,12 +90,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		unsafeStateStack.Peek ().UseUnsafeConstructs &= composedType.PointerRank <= 0;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestCommonCase ()
-		{
-			Test<ConvertIfToAndExpressionIssue>(@"class Foo
+    [Test]
+    public void TestCommonCase ()
+    {
+      Test<ConvertIfToAndExpressionIssue>(@"class Foo
 {
 	int Bar(int o)
 	{
@@ -113,8 +113,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		b &= o >= 10;
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

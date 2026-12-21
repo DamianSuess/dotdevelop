@@ -34,56 +34,56 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.GtkCore
 {
-	public class ProjectResourceProvider: MarshalByRefObject, Stetic.IResourceProvider
-	{
-		Project project;
-		
-		public ProjectResourceProvider (Project project)
-		{
-			this.project = project;
-		}
-		
-		public Stetic.ResourceInfo[] GetResources ()
-		{
-			ArrayList list = new ArrayList ();
-			foreach (ProjectFile file in project.Files) {
-				if (file.BuildAction == BuildAction.EmbeddedResource)
-					list.Add (new Stetic.ResourceInfo (file.ResourceId, file.Name, IdeServices.DesktopService.GetMimeTypeForUri (file.Name)));
-			}
-			return (Stetic.ResourceInfo[]) list.ToArray (typeof(Stetic.ResourceInfo));
-		}
-		
-		public Stream GetResourceStream (string resourceName)
-		{
-			foreach (ProjectFile file in project.Files) {
-				if (resourceName == file.ResourceId)
-					return File.OpenRead (file.Name);
-			}
-			return null;
-		}
-		
-		public Stetic.ResourceInfo AddResource (string fileName)
-		{
-			ProjectFile file = project.AddFile (fileName, BuildAction.EmbeddedResource);
-			IdeApp.ProjectOperations.SaveAsync (project);
-			return new Stetic.ResourceInfo (file.ResourceId, fileName);
-		}
-		
-		public void RemoveResource (string resourceName)
-		{
-			foreach (ProjectFile file in project.Files) {
-				if (resourceName == file.ResourceId) {
-					project.Files.Remove (file);
-					IdeApp.ProjectOperations.SaveAsync (project);
-					return;
-				}
-			}
-		}
-		
-		public override object InitializeLifetimeService ()
-		{
-			return null;
-		}
-	}
-	
+  public class ProjectResourceProvider: MarshalByRefObject, Stetic.IResourceProvider
+  {
+    Project project;
+    
+    public ProjectResourceProvider (Project project)
+    {
+      this.project = project;
+    }
+    
+    public Stetic.ResourceInfo[] GetResources ()
+    {
+      ArrayList list = new ArrayList ();
+      foreach (ProjectFile file in project.Files) {
+        if (file.BuildAction == BuildAction.EmbeddedResource)
+          list.Add (new Stetic.ResourceInfo (file.ResourceId, file.Name, IdeServices.DesktopService.GetMimeTypeForUri (file.Name)));
+      }
+      return (Stetic.ResourceInfo[]) list.ToArray (typeof(Stetic.ResourceInfo));
+    }
+    
+    public Stream GetResourceStream (string resourceName)
+    {
+      foreach (ProjectFile file in project.Files) {
+        if (resourceName == file.ResourceId)
+          return File.OpenRead (file.Name);
+      }
+      return null;
+    }
+    
+    public Stetic.ResourceInfo AddResource (string fileName)
+    {
+      ProjectFile file = project.AddFile (fileName, BuildAction.EmbeddedResource);
+      IdeApp.ProjectOperations.SaveAsync (project);
+      return new Stetic.ResourceInfo (file.ResourceId, fileName);
+    }
+    
+    public void RemoveResource (string resourceName)
+    {
+      foreach (ProjectFile file in project.Files) {
+        if (resourceName == file.ResourceId) {
+          project.Files.Remove (file);
+          IdeApp.ProjectOperations.SaveAsync (project);
+          return;
+        }
+      }
+    }
+    
+    public override object InitializeLifetimeService ()
+    {
+      return null;
+    }
+  }
+  
 }

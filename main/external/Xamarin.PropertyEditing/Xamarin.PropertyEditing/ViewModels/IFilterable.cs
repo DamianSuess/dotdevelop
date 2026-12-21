@@ -1,9 +1,9 @@
 ﻿namespace Xamarin.PropertyEditing.ViewModels
 {
-	internal interface IFilterable
-	{
-		string FilterText { get; set; }
+  internal interface IFilterable
+  {
+    string FilterText { get; set; }
 
-		bool HasChildElements { get; }
-	}
+    bool HasChildElements { get; }
+  }
 }

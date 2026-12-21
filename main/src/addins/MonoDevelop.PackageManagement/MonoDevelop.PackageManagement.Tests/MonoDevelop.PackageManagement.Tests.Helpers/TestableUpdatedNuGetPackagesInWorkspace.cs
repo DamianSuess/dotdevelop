@@ -28,33 +28,33 @@ using System;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableUpdatedNuGetPackagesInWorkspace : UpdatedNuGetPackagesInWorkspace
-	{
-		public IPackageManagementEvents PackageManagementEvents;
-		public TestableCheckForNuGetPackageUpdatesTaskRunner TaskRunner;
+  class TestableUpdatedNuGetPackagesInWorkspace : UpdatedNuGetPackagesInWorkspace
+  {
+    public IPackageManagementEvents PackageManagementEvents;
+    public TestableCheckForNuGetPackageUpdatesTaskRunner TaskRunner;
 
-		public TestableUpdatedNuGetPackagesInWorkspace ()
-			: this (new PackageManagementEvents ())
-		{
-		}
+    public TestableUpdatedNuGetPackagesInWorkspace ()
+      : this (new PackageManagementEvents ())
+    {
+    }
 
-		public TestableUpdatedNuGetPackagesInWorkspace (
-			IPackageManagementEvents packageManagementEvents)
-			: base (packageManagementEvents)
-		{
-			PackageManagementEvents = packageManagementEvents;
-		}
+    public TestableUpdatedNuGetPackagesInWorkspace (
+      IPackageManagementEvents packageManagementEvents)
+      : base (packageManagementEvents)
+    {
+      PackageManagementEvents = packageManagementEvents;
+    }
 
-		protected override CheckForNuGetPackageUpdatesTaskRunner CreateTaskRunner ()
-		{
-			TaskRunner = new TestableCheckForNuGetPackageUpdatesTaskRunner (this);
-			return TaskRunner;
-		}
+    protected override CheckForNuGetPackageUpdatesTaskRunner CreateTaskRunner ()
+    {
+      TaskRunner = new TestableCheckForNuGetPackageUpdatesTaskRunner (this);
+      return TaskRunner;
+    }
 
-		protected override void GuiDispatch (Action action)
-		{
-			action.Invoke ();
-		}
-	}
+    protected override void GuiDispatch (Action action)
+    {
+      action.Invoke ();
+    }
+  }
 }
 

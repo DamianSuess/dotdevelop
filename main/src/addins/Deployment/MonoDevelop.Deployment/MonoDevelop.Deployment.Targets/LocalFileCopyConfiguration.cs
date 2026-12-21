@@ -35,26 +35,26 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Deployment.Targets
 {
-	public class LocalFileCopyConfiguration: FileCopyConfiguration
-	{
-		string targetDirectory = string.Empty;
-		
-		[ItemProperty]
-		public virtual string TargetDirectory {
-			get { return targetDirectory; }
-			set { targetDirectory = value; }
-		}
-		
-		public override void CopyFrom (FileCopyConfiguration other)
-		{
-			base.CopyFrom (other);
-			LocalFileCopyConfiguration conf = other as LocalFileCopyConfiguration;
-			if (conf != null)
-				targetDirectory = conf.targetDirectory;
-		}
-		
-		public override string FriendlyLocation {
-			get { return TargetDirectory; }
-		}
-	}
+  public class LocalFileCopyConfiguration: FileCopyConfiguration
+  {
+    string targetDirectory = string.Empty;
+    
+    [ItemProperty]
+    public virtual string TargetDirectory {
+      get { return targetDirectory; }
+      set { targetDirectory = value; }
+    }
+    
+    public override void CopyFrom (FileCopyConfiguration other)
+    {
+      base.CopyFrom (other);
+      LocalFileCopyConfiguration conf = other as LocalFileCopyConfiguration;
+      if (conf != null)
+        targetDirectory = conf.targetDirectory;
+    }
+    
+    public override string FriendlyLocation {
+      get { return TargetDirectory; }
+    }
+  }
 }

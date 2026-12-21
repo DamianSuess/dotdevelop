@@ -33,69 +33,69 @@ using Gtk;
 
 namespace MonoDevelop.Gettext.Editor
 {
-	// as GtkSpell sharp looks quite old and unmaintained, here is simple wrapper 
-	static class GtkSpell
-	{
-		const string LIBGTKSPELL = "libgtkspell";
-		static bool isSupported;
-		
+  // as GtkSpell sharp looks quite old and unmaintained, here is simple wrapper 
+  static class GtkSpell
+  {
+    const string LIBGTKSPELL = "libgtkspell";
+    static bool isSupported;
+    
 #region Native methods
-		[DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gtkspell_new_attach (IntPtr textView, string locale, IntPtr error);
+    [DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr gtkspell_new_attach (IntPtr textView, string locale, IntPtr error);
 
-		[DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
-		static extern void gtkspell_detach (IntPtr ptr);
+    [DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
+    static extern void gtkspell_detach (IntPtr ptr);
 
-		[DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
-		static extern void gtkspell_recheck_all (IntPtr ptr);
+    [DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
+    static extern void gtkspell_recheck_all (IntPtr ptr);
 
-		[DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr gtkspell_get_from_text_view (IntPtr textView);
-		
-//		[DllImport (LIBGTKSPELL)]
-//		static extern bool gtkspell_set_language (IntPtr spell, string lang, IntPtr error);
+    [DllImport (LIBGTKSPELL, CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr gtkspell_get_from_text_view (IntPtr textView);
+    
+//    [DllImport (LIBGTKSPELL)]
+//    static extern bool gtkspell_set_language (IntPtr spell, string lang, IntPtr error);
 #endregion
-		
-		public static bool IsSupported {
-			get { return isSupported; }
-		}
-		
-		static GtkSpell ()
-		{
-			try {
-				TextView tv = new TextView ();
-				IntPtr ptr = gtkspell_new_attach (tv.Handle, null, IntPtr.Zero);
-				if (ptr != IntPtr.Zero)
-					gtkspell_detach (ptr);
-				tv.Destroy ();
-				tv = null;
-				isSupported = true;
-			} catch {
-				isSupported = false;
-			}
-		}
-		
-		public static void Recheck (TextView tv)
-		{
-			Debug.Assert (IsSupported);
-			Debug.Assert (tv != null);
-			Debug.Assert (tv.Handle != IntPtr.Zero);
-			IntPtr ptr = gtkspell_get_from_text_view (tv.Handle);
-			if (ptr != IntPtr.Zero)
-				gtkspell_recheck_all (ptr);
-		}
-		
-		public static IntPtr Attach (TextView tv, string locale)
-		{
-			Debug.Assert (IsSupported);
-			Debug.Assert (tv != null);
-			Debug.Assert (tv.Handle != IntPtr.Zero);
-			return gtkspell_new_attach (tv.Handle, locale, IntPtr.Zero);
-		}
-		
-		public static void Detach (TextView tv)
-		{
-			gtkspell_detach (tv.Handle);
-		}
-	}
+    
+    public static bool IsSupported {
+      get { return isSupported; }
+    }
+    
+    static GtkSpell ()
+    {
+      try {
+        TextView tv = new TextView ();
+        IntPtr ptr = gtkspell_new_attach (tv.Handle, null, IntPtr.Zero);
+        if (ptr != IntPtr.Zero)
+          gtkspell_detach (ptr);
+        tv.Destroy ();
+        tv = null;
+        isSupported = true;
+      } catch {
+        isSupported = false;
+      }
+    }
+    
+    public static void Recheck (TextView tv)
+    {
+      Debug.Assert (IsSupported);
+      Debug.Assert (tv != null);
+      Debug.Assert (tv.Handle != IntPtr.Zero);
+      IntPtr ptr = gtkspell_get_from_text_view (tv.Handle);
+      if (ptr != IntPtr.Zero)
+        gtkspell_recheck_all (ptr);
+    }
+    
+    public static IntPtr Attach (TextView tv, string locale)
+    {
+      Debug.Assert (IsSupported);
+      Debug.Assert (tv != null);
+      Debug.Assert (tv.Handle != IntPtr.Zero);
+      return gtkspell_new_attach (tv.Handle, locale, IntPtr.Zero);
+    }
+    
+    public static void Detach (TextView tv)
+    {
+      gtkspell_detach (tv.Handle);
+    }
+  }
 }

@@ -36,108 +36,108 @@ using ICSharpCode.NRefactory.CSharp.Analysis;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'??' condition is known to be null or not null",
-	                  Description = "Finds redundant null coalescing expressions such as expr ?? expr",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "ConstantNullCoalescingCondition")]
-	public class ConstantNullCoalescingConditionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'??' condition is known to be null or not null",
+                    Description = "Finds redundant null coalescing expressions such as expr ?? expr",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "ConstantNullCoalescingCondition")]
+  public class ConstantNullCoalescingConditionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConstantNullCoalescingConditionIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base(ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConstantNullCoalescingConditionIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base(ctx)
+      {
+      }
 
-			Dictionary<AstNode, NullValueAnalysis> cachedNullAnalysis = new Dictionary<AstNode, NullValueAnalysis>();
+      Dictionary<AstNode, NullValueAnalysis> cachedNullAnalysis = new Dictionary<AstNode, NullValueAnalysis>();
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
 
-				if (binaryOperatorExpression.Operator != BinaryOperatorType.NullCoalescing) {
-					//The issue is not applicable
-					return;
-				}
+        if (binaryOperatorExpression.Operator != BinaryOperatorType.NullCoalescing) {
+          //The issue is not applicable
+          return;
+        }
 
-				var parentFunction = GetParentFunctionNode(binaryOperatorExpression);
-				var analysis = GetAnalysis(parentFunction);
+        var parentFunction = GetParentFunctionNode(binaryOperatorExpression);
+        var analysis = GetAnalysis(parentFunction);
 
-				NullValueStatus leftStatus = analysis.GetExpressionResult(binaryOperatorExpression.Left);
-				if (leftStatus == NullValueStatus.DefinitelyNotNull) {
-					AddIssue(new CodeIssue(binaryOperatorExpression.OperatorToken.StartLocation,
-					         binaryOperatorExpression.Right.EndLocation,
-					         ctx.TranslateString("Redundant ??. Left side is never null."),
-					         ctx.TranslateString("Remove redundant right side"),
-					         script => {
+        NullValueStatus leftStatus = analysis.GetExpressionResult(binaryOperatorExpression.Left);
+        if (leftStatus == NullValueStatus.DefinitelyNotNull) {
+          AddIssue(new CodeIssue(binaryOperatorExpression.OperatorToken.StartLocation,
+                   binaryOperatorExpression.Right.EndLocation,
+                   ctx.TranslateString("Redundant ??. Left side is never null."),
+                   ctx.TranslateString("Remove redundant right side"),
+                   script => {
 
-						script.Replace(binaryOperatorExpression, binaryOperatorExpression.Left.Clone());
+            script.Replace(binaryOperatorExpression, binaryOperatorExpression.Left.Clone());
 
-						}) { IssueMarker = IssueMarker.GrayOut });
-					return;
-				}
-				if (leftStatus == NullValueStatus.DefinitelyNull) {
-					AddIssue(new CodeIssue(binaryOperatorExpression.Left.StartLocation,
-					         binaryOperatorExpression.OperatorToken.EndLocation,
-					         ctx.TranslateString("Redundant ??. Left side is always null."),
-					         ctx.TranslateString("Remove redundant left side"),
-					         script => {
+            }) { IssueMarker = IssueMarker.GrayOut });
+          return;
+        }
+        if (leftStatus == NullValueStatus.DefinitelyNull) {
+          AddIssue(new CodeIssue(binaryOperatorExpression.Left.StartLocation,
+                   binaryOperatorExpression.OperatorToken.EndLocation,
+                   ctx.TranslateString("Redundant ??. Left side is always null."),
+                   ctx.TranslateString("Remove redundant left side"),
+                   script => {
 
-						script.Replace(binaryOperatorExpression, binaryOperatorExpression.Right.Clone());
+            script.Replace(binaryOperatorExpression, binaryOperatorExpression.Right.Clone());
 
-						}));
-					return;
-				}
-				NullValueStatus rightStatus = analysis.GetExpressionResult(binaryOperatorExpression.Right);
-				if (rightStatus == NullValueStatus.DefinitelyNull) {
-					AddIssue(new CodeIssue(binaryOperatorExpression.OperatorToken.StartLocation,
-					         binaryOperatorExpression.Right.EndLocation,
-					         ctx.TranslateString("Redundant ??. Right side is always null."),
-					         ctx.TranslateString("Remove redundant right side"),
-					         script => {
+            }));
+          return;
+        }
+        NullValueStatus rightStatus = analysis.GetExpressionResult(binaryOperatorExpression.Right);
+        if (rightStatus == NullValueStatus.DefinitelyNull) {
+          AddIssue(new CodeIssue(binaryOperatorExpression.OperatorToken.StartLocation,
+                   binaryOperatorExpression.Right.EndLocation,
+                   ctx.TranslateString("Redundant ??. Right side is always null."),
+                   ctx.TranslateString("Remove redundant right side"),
+                   script => {
 
-						script.Replace(binaryOperatorExpression, binaryOperatorExpression.Left.Clone());
+            script.Replace(binaryOperatorExpression, binaryOperatorExpression.Left.Clone());
 
-						}));
-					return;
-				}
-			}
+            }));
+          return;
+        }
+      }
 
-			NullValueAnalysis GetAnalysis(AstNode parentFunction)
-			{
-				NullValueAnalysis analysis;
-				if (cachedNullAnalysis.TryGetValue(parentFunction, out analysis)) {
-					return analysis;
-				}
+      NullValueAnalysis GetAnalysis(AstNode parentFunction)
+      {
+        NullValueAnalysis analysis;
+        if (cachedNullAnalysis.TryGetValue(parentFunction, out analysis)) {
+          return analysis;
+        }
 
-				analysis = new NullValueAnalysis(ctx, parentFunction.GetChildByRole(Roles.Body), parentFunction.GetChildrenByRole(Roles.Parameter), ctx.CancellationToken);
-				analysis.IsParametersAreUninitialized = true;
-				analysis.Analyze();
-				cachedNullAnalysis [parentFunction] = analysis;
-				return analysis;
-			}
-		}
+        analysis = new NullValueAnalysis(ctx, parentFunction.GetChildByRole(Roles.Body), parentFunction.GetChildrenByRole(Roles.Parameter), ctx.CancellationToken);
+        analysis.IsParametersAreUninitialized = true;
+        analysis.Analyze();
+        cachedNullAnalysis [parentFunction] = analysis;
+        return analysis;
+      }
+    }
 
-		public static AstNode GetParentFunctionNode(AstNode node)
-		{
-			do {
-				node = node.Parent;
-			} while (node != null && !IsFunctionNode(node));
+    public static AstNode GetParentFunctionNode(AstNode node)
+    {
+      do {
+        node = node.Parent;
+      } while (node != null && !IsFunctionNode(node));
 
-			return node;
-		}
+      return node;
+    }
 
-		static bool IsFunctionNode(AstNode node)
-		{
-			return node is EntityDeclaration ||
-				node is LambdaExpression ||
-					node is AnonymousMethodExpression;
-		}
-	}
+    static bool IsFunctionNode(AstNode node)
+    {
+      return node is EntityDeclaration ||
+        node is LambdaExpression ||
+          node is AnonymousMethodExpression;
+    }
+  }
 }

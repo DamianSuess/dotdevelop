@@ -29,14 +29,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CopyCommentsFromBaseTest : ContextActionTestBase
-	{
-		[Test()]
-		public void TestMultiString()
-		{
-			
-			Test<CopyCommentsFromBase>(@"
+  [TestFixture]
+  public class CopyCommentsFromBaseTest : ContextActionTestBase
+  {
+    [Test()]
+    public void TestMultiString()
+    {
+      
+      Test<CopyCommentsFromBase>(@"
 namespace TestNS
 {
 	class TestClass
@@ -77,13 +77,13 @@ namespace TestNS
 		}
 	}
 }");
-		}
-		
-		[Test()]
-		public void TestSingleString()
-		{
-			
-			Test<CopyCommentsFromBase>(@"
+    }
+    
+    [Test()]
+    public void TestSingleString()
+    {
+      
+      Test<CopyCommentsFromBase>(@"
 namespace TestNS
 {
 	class TestClass
@@ -121,13 +121,13 @@ namespace TestNS
 		}
 	}
 }");
-		}
-		
-		[Test()]
-		public void TestAbstractClassString()
-		{
-			
-			Test<CopyCommentsFromBase>(@"
+    }
+    
+    [Test()]
+    public void TestAbstractClassString()
+    {
+      
+      Test<CopyCommentsFromBase>(@"
 namespace TestNS
 {
 	abstract class TestClass
@@ -162,6 +162,6 @@ namespace TestNS
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

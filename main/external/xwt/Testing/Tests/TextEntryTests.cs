@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class TextEntryTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new TextEntry ();
-		}
-	}
+  public class TextEntryTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new TextEntry ();
+    }
+  }
 }
 

@@ -33,107 +33,107 @@ using WindowsCheckBox = System.Windows.Controls.CheckBox;
 
 namespace Xwt.WPFBackend
 {
-	public class CheckBoxBackend
-		: WidgetBackend, ICheckBoxBackend
-	{
-		public CheckBoxBackend()
-		{
-			Widget = new WindowsCheckBox ();
-		}
+  public class CheckBoxBackend
+    : WidgetBackend, ICheckBoxBackend
+  {
+    public CheckBoxBackend()
+    {
+      Widget = new WindowsCheckBox ();
+    }
 
-		public void SetContent (IWidgetBackend widget)
-		{
-			if (widget == null)
-				CheckBox.Content = null;
-			else
-				CheckBox.Content = widget.NativeWidget;
-		}
+    public void SetContent (IWidgetBackend widget)
+    {
+      if (widget == null)
+        CheckBox.Content = null;
+      else
+        CheckBox.Content = widget.NativeWidget;
+    }
 
-		public void SetContent (string label, bool useMnemonic)
-		{
-			if (useMnemonic) {
-				CheckBox.Content = new TextBlock { Text = label };
-			} else {
-				CheckBox.Content = new AccessText { Text = label };
-			}
-		}
+    public void SetContent (string label, bool useMnemonic)
+    {
+      if (useMnemonic) {
+        CheckBox.Content = new TextBlock { Text = label };
+      } else {
+        CheckBox.Content = new AccessText { Text = label };
+      }
+    }
 
-		public CheckBoxState State
-		{
-			get {
-				if (!CheckBox.IsChecked.HasValue)
-					return CheckBoxState.Mixed;
-				else if (CheckBox.IsChecked.Value)
-					return CheckBoxState.On;
-				else
-					return CheckBoxState.Off;
-			}
-			set {
-				if (value == CheckBoxState.Mixed)
-					CheckBox.IsChecked = null;
-				else
-					CheckBox.IsChecked = value == CheckBoxState.On;
-			}
-		}
+    public CheckBoxState State
+    {
+      get {
+        if (!CheckBox.IsChecked.HasValue)
+          return CheckBoxState.Mixed;
+        else if (CheckBox.IsChecked.Value)
+          return CheckBoxState.On;
+        else
+          return CheckBoxState.Off;
+      }
+      set {
+        if (value == CheckBoxState.Mixed)
+          CheckBox.IsChecked = null;
+        else
+          CheckBox.IsChecked = value == CheckBoxState.On;
+      }
+    }
 
-		public bool AllowMixed
-		{
-			get { return CheckBox.IsThreeState; }
-			set { CheckBox.IsThreeState = value; }
-		}
+    public bool AllowMixed
+    {
+      get { return CheckBox.IsThreeState; }
+      set { CheckBox.IsThreeState = value; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is CheckBoxEvent) {
-				switch ((CheckBoxEvent)eventId) {
-				case CheckBoxEvent.Clicked:
-					CheckBox.Click += OnClicked;
-					break;
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is CheckBoxEvent) {
+        switch ((CheckBoxEvent)eventId) {
+        case CheckBoxEvent.Clicked:
+          CheckBox.Click += OnClicked;
+          break;
 
-				case CheckBoxEvent.Toggled:
-					CheckBox.Checked += OnChecked;
-					CheckBox.Unchecked += OnChecked;
-					break;
-				}
-			}
-		}
+        case CheckBoxEvent.Toggled:
+          CheckBox.Checked += OnChecked;
+          CheckBox.Unchecked += OnChecked;
+          break;
+        }
+      }
+    }
 
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is CheckBoxEvent) {
-				switch ((CheckBoxEvent)eventId) {
-				case CheckBoxEvent.Clicked:
-					CheckBox.Click -= OnClicked;
-					break;
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is CheckBoxEvent) {
+        switch ((CheckBoxEvent)eventId) {
+        case CheckBoxEvent.Clicked:
+          CheckBox.Click -= OnClicked;
+          break;
 
-				case CheckBoxEvent.Toggled:
-					CheckBox.Checked -= OnChecked;
-					CheckBox.Unchecked -= OnChecked;
-					break;
-				}
-			}
-		}
+        case CheckBoxEvent.Toggled:
+          CheckBox.Checked -= OnChecked;
+          CheckBox.Unchecked -= OnChecked;
+          break;
+        }
+      }
+    }
 
-		private void OnChecked (object sender, RoutedEventArgs routedEventArgs)
-		{
-			Context.InvokeUserCode (CheckBoxEventSink.OnToggled);
-		}
+    private void OnChecked (object sender, RoutedEventArgs routedEventArgs)
+    {
+      Context.InvokeUserCode (CheckBoxEventSink.OnToggled);
+    }
 
-		private void OnClicked (object sender, RoutedEventArgs e)
-		{
-			Context.InvokeUserCode (CheckBoxEventSink.OnClicked);
-		}
+    private void OnClicked (object sender, RoutedEventArgs e)
+    {
+      Context.InvokeUserCode (CheckBoxEventSink.OnClicked);
+    }
 
-		protected ICheckBoxEventSink CheckBoxEventSink
-		{
-			get { return (ICheckBoxEventSink) EventSink; }
-		}
+    protected ICheckBoxEventSink CheckBoxEventSink
+    {
+      get { return (ICheckBoxEventSink) EventSink; }
+    }
 
-		protected WindowsCheckBox CheckBox
-		{
-			get { return (WindowsCheckBox) Widget; }
-		}
-	}
+    protected WindowsCheckBox CheckBox
+    {
+      get { return (WindowsCheckBox) Widget; }
+    }
+  }
 }

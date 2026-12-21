@@ -28,19 +28,19 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.CodeIssues
 {
-	[GroupingDescription("File")]
-	public class FileGroupingProvider : AbstractGroupingProvider<ProjectFile>
-	{
-		#region implemented abstract members of AbstractGroupingProvider
-		protected override ProjectFile GetGroupingKey (IssueSummary issue)
-		{
-			return issue.File;
-		}
-		protected override string GetGroupName (IssueSummary issue)
-		{
-			return issue.File.FilePath.ToRelative (issue.Project.BaseDirectory);
-		}
-		#endregion
-	}
+  [GroupingDescription("File")]
+  public class FileGroupingProvider : AbstractGroupingProvider<ProjectFile>
+  {
+    #region implemented abstract members of AbstractGroupingProvider
+    protected override ProjectFile GetGroupingKey (IssueSummary issue)
+    {
+      return issue.File;
+    }
+    protected override string GetGroupName (IssueSummary issue)
+    {
+      return issue.File.FilePath.ToRelative (issue.Project.BaseDirectory);
+    }
+    #endregion
+  }
 }
 

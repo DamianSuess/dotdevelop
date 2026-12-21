@@ -30,111 +30,111 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	[MessageDataType]
-	class MSBuildTargetResult
-	{
-		public MSBuildTargetResult ()
-		{
-		}
+  [MessageDataType]
+  class MSBuildTargetResult
+  {
+    public MSBuildTargetResult ()
+    {
+    }
 
-		public MSBuildTargetResult (
-			string projectFile, bool isWarning, string subcategory, string code, string file,
-			int lineNumber, int columnNumber, int endLineNumber, int endColumnNumber,
-			string message, string helpKeyword)
-		{
-			ProjectFile = projectFile;
-			IsWarning = isWarning;
-			Subcategory = subcategory;
-			Code = code;
-			File = file;
-			LineNumber = lineNumber;
-			ColumnNumber = columnNumber;
-			EndLineNumber = endLineNumber;
-			EndColumnNumber = endColumnNumber;
-			Message = message;
-			HelpKeyword = helpKeyword;
-		}
+    public MSBuildTargetResult (
+      string projectFile, bool isWarning, string subcategory, string code, string file,
+      int lineNumber, int columnNumber, int endLineNumber, int endColumnNumber,
+      string message, string helpKeyword)
+    {
+      ProjectFile = projectFile;
+      IsWarning = isWarning;
+      Subcategory = subcategory;
+      Code = code;
+      File = file;
+      LineNumber = lineNumber;
+      ColumnNumber = columnNumber;
+      EndLineNumber = endLineNumber;
+      EndColumnNumber = endColumnNumber;
+      Message = message;
+      HelpKeyword = helpKeyword;
+    }
 
-		[MessageDataProperty]
-		public string ProjectFile { get; set; }
+    [MessageDataProperty]
+    public string ProjectFile { get; set; }
 
-		[MessageDataProperty]
-		public bool IsWarning { get; set; }
+    [MessageDataProperty]
+    public bool IsWarning { get; set; }
 
-		[MessageDataProperty]
-		public string Subcategory { get; set; }
+    [MessageDataProperty]
+    public string Subcategory { get; set; }
 
-		[MessageDataProperty]
-		public string Code { get; set; }
+    [MessageDataProperty]
+    public string Code { get; set; }
 
-		[MessageDataProperty]
-		public string File { get; set; }
+    [MessageDataProperty]
+    public string File { get; set; }
 
-		[MessageDataProperty]
-		public int LineNumber { get; set; }
+    [MessageDataProperty]
+    public int LineNumber { get; set; }
 
-		[MessageDataProperty]
-		public int ColumnNumber { get; set; }
+    [MessageDataProperty]
+    public int ColumnNumber { get; set; }
 
-		[MessageDataProperty]
-		public int EndLineNumber { get; set; }
+    [MessageDataProperty]
+    public int EndLineNumber { get; set; }
 
-		[MessageDataProperty]
-		public int EndColumnNumber { get; set; }
+    [MessageDataProperty]
+    public int EndColumnNumber { get; set; }
 
-		[MessageDataProperty]
-		public string Message { get; set; }
+    [MessageDataProperty]
+    public string Message { get; set; }
 
-		[MessageDataProperty]
-		public string HelpKeyword { get; set; }
+    [MessageDataProperty]
+    public string HelpKeyword { get; set; }
 
-		public override string ToString ()
-		{
-			var sb = new StringBuilder ();
-			if (!string.IsNullOrEmpty (File)) {
-				sb.Append (File);
-				if (LineNumber > 0) {
-					//(line)
-					sb.Append ("(");
-					sb.Append (LineNumber);
-					if (ColumnNumber > 0) {
-						//(line,col)
-						sb.Append (",");
-						sb.Append (ColumnNumber);
-						if (EndColumnNumber > 0) {
-							if (EndLineNumber > 0) {
-								//(line,col,line,col)
-								sb.Append (",");
-								sb.Append (EndLineNumber);
-								sb.Append (",");
-								sb.Append (EndColumnNumber);
-							} else {
-								//(line,col-col)
-								sb.Append ("-");
-								sb.Append (EndColumnNumber);
-							}
-						}
-					} else if (EndLineNumber > 0) {
-						//(line-line)
-						sb.Append ("-");
-						sb.Append (EndLineNumber);
-					}
-					sb.Append (")");
-				}
-				sb.Append (": ");
-			}
-			if (!string.IsNullOrEmpty (Subcategory)) {
-				sb.Append (Subcategory);
-				sb.Append (" ");
-			}
-			sb.Append (IsWarning ? "warning" : "error");
-			if (!string.IsNullOrEmpty (Code)) {
-				sb.Append (" ");
-				sb.Append (Code);
-			}
-			sb.Append (": ");
-			sb.Append (Message);
-			return sb.ToString ();
-		}
-	}
+    public override string ToString ()
+    {
+      var sb = new StringBuilder ();
+      if (!string.IsNullOrEmpty (File)) {
+        sb.Append (File);
+        if (LineNumber > 0) {
+          //(line)
+          sb.Append ("(");
+          sb.Append (LineNumber);
+          if (ColumnNumber > 0) {
+            //(line,col)
+            sb.Append (",");
+            sb.Append (ColumnNumber);
+            if (EndColumnNumber > 0) {
+              if (EndLineNumber > 0) {
+                //(line,col,line,col)
+                sb.Append (",");
+                sb.Append (EndLineNumber);
+                sb.Append (",");
+                sb.Append (EndColumnNumber);
+              } else {
+                //(line,col-col)
+                sb.Append ("-");
+                sb.Append (EndColumnNumber);
+              }
+            }
+          } else if (EndLineNumber > 0) {
+            //(line-line)
+            sb.Append ("-");
+            sb.Append (EndLineNumber);
+          }
+          sb.Append (")");
+        }
+        sb.Append (": ");
+      }
+      if (!string.IsNullOrEmpty (Subcategory)) {
+        sb.Append (Subcategory);
+        sb.Append (" ");
+      }
+      sb.Append (IsWarning ? "warning" : "error");
+      if (!string.IsNullOrEmpty (Code)) {
+        sb.Append (" ");
+        sb.Append (Code);
+      }
+      sb.Append (": ");
+      sb.Append (Message);
+      return sb.ToString ();
+    }
+  }
 }

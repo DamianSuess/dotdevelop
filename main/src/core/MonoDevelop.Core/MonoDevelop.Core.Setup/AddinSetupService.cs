@@ -30,42 +30,42 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Core.Setup
 {
-	public class AddinSetupService: SetupService
-	{
-		internal AddinSetupService (AddinRegistry r): base (r)
-		{
-		}
-		
-		public bool IsMainRepositoryRegistered (UpdateLevel level)
-		{
-			string url = GetMainRepositoryUrl (level);
-			return Repositories.ContainsRepository (url);
-		}
-		
-		public void RegisterMainRepository (UpdateLevel level, bool enable)
-		{
-			string url = GetMainRepositoryUrl (level);
-			if (!Repositories.ContainsRepository (url)) {
-				var rep = Repositories.RegisterRepository (null, url, false);
-				rep.Name = BrandingService.BrandApplicationName ("MonoDevelop Extension Repository");
-				if (level != UpdateLevel.Stable)
-					rep.Name += " (" + level + " channel)";
-				if (!enable)
-					Repositories.SetRepositoryEnabled (url, false);
-			}
-		}
-		
-		public string GetMainRepositoryUrl (UpdateLevel level)
-		{
-			string platform;
-			if (Platform.IsWindows)
-				platform = "Win32";
-			else if (Platform.IsMac)
-				platform = "Mac";
-			else
-				platform = "Linux";
-			
-			return "https://addins.monodevelop.com/" + level + "/" + platform + "/" + AddinManager.CurrentAddin.Version + "/main.mrep";
-		}
-	}
+  public class AddinSetupService: SetupService
+  {
+    internal AddinSetupService (AddinRegistry r): base (r)
+    {
+    }
+    
+    public bool IsMainRepositoryRegistered (UpdateLevel level)
+    {
+      string url = GetMainRepositoryUrl (level);
+      return Repositories.ContainsRepository (url);
+    }
+    
+    public void RegisterMainRepository (UpdateLevel level, bool enable)
+    {
+      string url = GetMainRepositoryUrl (level);
+      if (!Repositories.ContainsRepository (url)) {
+        var rep = Repositories.RegisterRepository (null, url, false);
+        rep.Name = BrandingService.BrandApplicationName ("MonoDevelop Extension Repository");
+        if (level != UpdateLevel.Stable)
+          rep.Name += " (" + level + " channel)";
+        if (!enable)
+          Repositories.SetRepositoryEnabled (url, false);
+      }
+    }
+    
+    public string GetMainRepositoryUrl (UpdateLevel level)
+    {
+      string platform;
+      if (Platform.IsWindows)
+        platform = "Win32";
+      else if (Platform.IsMac)
+        platform = "Mac";
+      else
+        platform = "Linux";
+      
+      return "https://addins.monodevelop.com/" + level + "/" + platform + "/" + AddinManager.CurrentAddin.Version + "/main.mrep";
+    }
+  }
 }

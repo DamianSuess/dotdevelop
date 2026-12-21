@@ -2,7 +2,7 @@
 // Unit Tests for AvoidMethodWithUnusedGenericTypeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008,2010-2011 Novell, Inc (http://www.novell.com)
 //
@@ -37,145 +37,145 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design.Generic {
 
-	[TestFixture]
-	public class AvoidMethodWithUnusedGenericTypeTest : MethodRuleTestFixture<AvoidMethodWithUnusedGenericTypeRule> {
+  [TestFixture]
+  public class AvoidMethodWithUnusedGenericTypeTest : MethodRuleTestFixture<AvoidMethodWithUnusedGenericTypeRule> {
 
-		public void NoGenericParameter ()
-		{
-		}
+    public void NoGenericParameter ()
+    {
+    }
 
-		public class MyList : List<int> {
-			public void NoGenericParameter ()
-			{
-			}
-		}
+    public class MyList : List<int> {
+      public void NoGenericParameter ()
+      {
+      }
+    }
 
-		public class Tuple<T, K, V> {
-			public void NoGenericParameter ()
-			{
-			}
-		}
+    public class Tuple<T, K, V> {
+      public void NoGenericParameter ()
+      {
+      }
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// inside a type that does NOT use generics
-			AssertRuleDoesNotApply<AvoidMethodWithUnusedGenericTypeTest> ("NoGenericParameter");
-			// inside a type that use generics
-			AssertRuleDoesNotApply<MyList> ("NoGenericParameter");
-			AssertRuleDoesNotApply<Tuple<int, int, int>> ("NoGenericParameter");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // inside a type that does NOT use generics
+      AssertRuleDoesNotApply<AvoidMethodWithUnusedGenericTypeTest> ("NoGenericParameter");
+      // inside a type that use generics
+      AssertRuleDoesNotApply<MyList> ("NoGenericParameter");
+      AssertRuleDoesNotApply<Tuple<int, int, int>> ("NoGenericParameter");
+    }
 
-		public class BadCases {
-			public void Single<T> ()
-			{
-			}
+    public class BadCases {
+      public void Single<T> ()
+      {
+      }
 
-			public void Double<T, K> ()
-			{
-			}
+      public void Double<T, K> ()
+      {
+      }
 
-			public void Triple<T, K, V> ()
-			{
-			}
+      public void Triple<T, K, V> ()
+      {
+      }
 
-			public void Partial<T, K> (T value)
-			{
-			}
-		}
+      public void Partial<T, K> (T value)
+      {
+      }
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadCases> ("Single", 1);
-			Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "1");
-			
-			AssertRuleFailure<BadCases> ("Double", 2);
-			Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "2a");
-			Assert.AreEqual (Severity.Medium, Runner.Defects [1].Severity, "2b");
-			
-			AssertRuleFailure<BadCases> ("Triple", 3);
-			Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "3a");
-			Assert.AreEqual (Severity.Medium, Runner.Defects [1].Severity, "3b");
-			Assert.AreEqual (Severity.Medium, Runner.Defects [2].Severity, "3c");
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadCases> ("Single", 1);
+      Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "1");
+      
+      AssertRuleFailure<BadCases> ("Double", 2);
+      Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "2a");
+      Assert.AreEqual (Severity.Medium, Runner.Defects [1].Severity, "2b");
+      
+      AssertRuleFailure<BadCases> ("Triple", 3);
+      Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "3a");
+      Assert.AreEqual (Severity.Medium, Runner.Defects [1].Severity, "3b");
+      Assert.AreEqual (Severity.Medium, Runner.Defects [2].Severity, "3c");
 
-			AssertRuleFailure<BadCases> ("Partial", 1);
-			Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "4");
-		}
+      AssertRuleFailure<BadCases> ("Partial", 1);
+      Assert.AreEqual (Severity.Medium, Runner.Defects [0].Severity, "4");
+    }
 
-		public class GoodCases {
-			public void Single<T> (T value)
-			{
-			}
+    public class GoodCases {
+      public void Single<T> (T value)
+      {
+      }
 
-			public void Double<T, K> (T key, K value)
-			{
-			}
+      public void Double<T, K> (T key, K value)
+      {
+      }
 
-			public void Triple<T, K, V> (T a, K b, V c)
-			{
-			}
+      public void Triple<T, K, V> (T a, K b, V c)
+      {
+      }
 
-			public void Duplicate<T, K> (T key, K min, K max)
-			{
-			}
+      public void Duplicate<T, K> (T key, K min, K max)
+      {
+      }
 
-			public void SingleArray<T> (T [] values)
-			{
-			}
+      public void SingleArray<T> (T [] values)
+      {
+      }
 
-			public void GenericParameter<T> (IEnumerable<T> values)
-			{
-			}
-		}
+      public void GenericParameter<T> (IEnumerable<T> values)
+      {
+      }
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodCases> ("Single");
-			AssertRuleSuccess<GoodCases> ("Double");
-			AssertRuleSuccess<GoodCases> ("Triple");
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodCases> ("Single");
+      AssertRuleSuccess<GoodCases> ("Double");
+      AssertRuleSuccess<GoodCases> ("Triple");
 
-			AssertRuleSuccess<GoodCases> ("Duplicate");
+      AssertRuleSuccess<GoodCases> ("Duplicate");
 
-			AssertRuleSuccess<GoodCases> ("SingleArray");
+      AssertRuleSuccess<GoodCases> ("SingleArray");
 
-			AssertRuleSuccess<GoodCases> ("GenericParameter");
-		}
+      AssertRuleSuccess<GoodCases> ("GenericParameter");
+    }
 
-		// from CommonRocks
-		public static void AddRangeIfNew<T> (ICollection<T> self, IEnumerable<T> items)
-		{
-			foreach (T item in items) {
-				if (!self.Contains (item))
-					self.Add (item);
-			}
-		}
+    // from CommonRocks
+    public static void AddRangeIfNew<T> (ICollection<T> self, IEnumerable<T> items)
+    {
+      foreach (T item in items) {
+        if (!self.Contains (item))
+          self.Add (item);
+      }
+    }
 
-		[Test]
-		public void Indirect ()
-		{
-			AssertRuleSuccess<AvoidMethodWithUnusedGenericTypeTest> ("AddRangeIfNew");
-		}
+    [Test]
+    public void Indirect ()
+    {
+      AssertRuleSuccess<AvoidMethodWithUnusedGenericTypeTest> ("AddRangeIfNew");
+    }
 
-		public T Parse<T> (string s)
-		{
-			return default (T);
-		}
+    public T Parse<T> (string s)
+    {
+      return default (T);
+    }
 
-		public IEnumerable<T> ParseList<T> (string s)
-		{
-			return null;
-		}
+    public IEnumerable<T> ParseList<T> (string s)
+    {
+      return null;
+    }
 
-		[Test]
-		public void ReturnValue ()
-		{
-			AssertRuleFailure<AvoidMethodWithUnusedGenericTypeTest> ("Parse", 1);
-			Assert.AreEqual (Severity.Low, Runner.Defects [0].Severity, "Low");
+    [Test]
+    public void ReturnValue ()
+    {
+      AssertRuleFailure<AvoidMethodWithUnusedGenericTypeTest> ("Parse", 1);
+      Assert.AreEqual (Severity.Low, Runner.Defects [0].Severity, "Low");
 
-			AssertRuleFailure<AvoidMethodWithUnusedGenericTypeTest> ("ParseList", 1);
-			Assert.AreEqual (Severity.Low, Runner.Defects [0].Severity, "Low");
-		}
-	}
+      AssertRuleFailure<AvoidMethodWithUnusedGenericTypeTest> ("ParseList", 1);
+      Assert.AreEqual (Severity.Low, Runner.Defects [0].Severity, "Low");
+    }
+  }
 }

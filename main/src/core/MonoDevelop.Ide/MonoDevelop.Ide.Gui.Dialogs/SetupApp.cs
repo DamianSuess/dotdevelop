@@ -39,13 +39,13 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
-	class SetupApp: IApplication
-	{
-		public Task<int> Run (string[] arguments)
-		{
-			Gtk.Application.Init ();
-			AddinManagerWindow.Run (null);
-			return Task.FromResult (0);
-		}
-	}
+  class SetupApp: IApplication
+  {
+    public Task<int> Run (string[] arguments)
+    {
+      Gtk.Application.Init ();
+      AddinManagerWindow.Run (null);
+      return Task.FromResult (0);
+    }
+  }
 }

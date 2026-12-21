@@ -2,7 +2,7 @@
 // Test.Rules.BadPractice.UseFileOpenOnlyWithFileAccessTest
 //
 // Authors:
-//	Yuri Stuken <stuken.yuri@gmail.com>
+//  Yuri Stuken <stuken.yuri@gmail.com>
 //
 // Copyright (C) 2010 Yuri Stuken
 //
@@ -40,70 +40,70 @@ using Test.Rules.Definitions;
 
 namespace Test.Rules.BadPractice {
 
-	[TestFixture]
-	public class UseFileOpenOnlyWithFileAccessTest : MethodRuleTestFixture<UseFileOpenOnlyWithFileAccessRule> {
+  [TestFixture]
+  public class UseFileOpenOnlyWithFileAccessTest : MethodRuleTestFixture<UseFileOpenOnlyWithFileAccessRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// no IL
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			// no CALL[VIRT] instruction
-			AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // no IL
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      // no CALL[VIRT] instruction
+      AssertRuleDoesNotApply (SimpleMethods.EmptyMethod);
+    }
 
-		public void BadMethod1 ()
-		{
-			var f = File.Open ("HelloWorld.cs", FileMode.Open);
-		}
+    public void BadMethod1 ()
+    {
+      var f = File.Open ("HelloWorld.cs", FileMode.Open);
+    }
 
-		public void BadMethod2 ()
-		{
-			var f = File.Open ("HelloWorld.cs", FileMode.Append);
-			// unrelated call
-			string a = f.ToString ();
-			var g = new FileStream ("HelloWorld.cs", FileMode.Truncate);
-			// unrelated code
-			if (a.Length == 42)
-				return;
-			else
-				return;
+    public void BadMethod2 ()
+    {
+      var f = File.Open ("HelloWorld.cs", FileMode.Append);
+      // unrelated call
+      string a = f.ToString ();
+      var g = new FileStream ("HelloWorld.cs", FileMode.Truncate);
+      // unrelated code
+      if (a.Length == 42)
+        return;
+      else
+        return;
 
-		}
+    }
 
-		public void BadMethod3()
-		{
-			var f = File.Open ("HelloWorld.cs", FileMode.CreateNew);
-			var g = new FileStream ("HelloWorld.cs", FileMode.OpenOrCreate);
-			var h = new IsolatedStorageFileStream ("HelloWorld.cs", FileMode.Create);
-		}
+    public void BadMethod3()
+    {
+      var f = File.Open ("HelloWorld.cs", FileMode.CreateNew);
+      var g = new FileStream ("HelloWorld.cs", FileMode.OpenOrCreate);
+      var h = new IsolatedStorageFileStream ("HelloWorld.cs", FileMode.Create);
+    }
 
-		public void GoodMethod ()
-		{
-			var f = File.Open ("HelloWorld.cs", FileMode.Open, FileAccess.Read);
-			var g = new FileStream ("HelloWorld.cs", FileMode.OpenOrCreate, FileAccess.ReadWrite);
-			var h = new IsolatedStorageFileStream ("HelloWorld.cs", FileMode.Create, FileAccess.Write);
-			
-			// unrelated code
-			List<string> ls = new List<string> { "a", "b" };
-			ls.Clear ();
+    public void GoodMethod ()
+    {
+      var f = File.Open ("HelloWorld.cs", FileMode.Open, FileAccess.Read);
+      var g = new FileStream ("HelloWorld.cs", FileMode.OpenOrCreate, FileAccess.ReadWrite);
+      var h = new IsolatedStorageFileStream ("HelloWorld.cs", FileMode.Create, FileAccess.Write);
+      
+      // unrelated code
+      List<string> ls = new List<string> { "a", "b" };
+      ls.Clear ();
 
-			var i = new FileStream ("HelloWorld.cs", FileMode.Open, FileSystemRights.Read,
-					FileShare.Read, 8, FileOptions.None);
-		}
+      var i = new FileStream ("HelloWorld.cs", FileMode.Open, FileSystemRights.Read,
+          FileShare.Read, 8, FileOptions.None);
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<UseFileOpenOnlyWithFileAccessTest> ("BadMethod1", 1);
-			AssertRuleFailure<UseFileOpenOnlyWithFileAccessTest> ("BadMethod2", 2);
-			AssertRuleFailure<UseFileOpenOnlyWithFileAccessTest> ("BadMethod3", 3);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<UseFileOpenOnlyWithFileAccessTest> ("BadMethod1", 1);
+      AssertRuleFailure<UseFileOpenOnlyWithFileAccessTest> ("BadMethod2", 2);
+      AssertRuleFailure<UseFileOpenOnlyWithFileAccessTest> ("BadMethod3", 3);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<UseFileOpenOnlyWithFileAccessTest> ("GoodMethod");
-		}
-	}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<UseFileOpenOnlyWithFileAccessTest> ("GoodMethod");
+    }
+  }
 }

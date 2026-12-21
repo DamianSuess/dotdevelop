@@ -29,64 +29,64 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class ProgressBarBackend: ViewBackend<ProgressIndicatorView, IWidgetEventSink>, IProgressBarBackend
-	{
-		public ProgressBarBackend ()
-		{
-		}
+  public class ProgressBarBackend: ViewBackend<ProgressIndicatorView, IWidgetEventSink>, IProgressBarBackend
+  {
+    public ProgressBarBackend ()
+    {
+    }
 
-		public override void Initialize ()
-		{
-			var widget = new ProgressIndicatorView ();
-			ViewObject = widget;
+    public override void Initialize ()
+    {
+      var widget = new ProgressIndicatorView ();
+      ViewObject = widget;
 
-			widget.MinValue = 0.0;
-			widget.MaxValue = 1.0;
-			widget.DoubleValue = 0.0;
+      widget.MinValue = 0.0;
+      widget.MaxValue = 1.0;
+      widget.DoubleValue = 0.0;
 
-			widget.Indeterminate = false;
-		}
-		
-		public void SetFraction (double fraction)
-		{
-			var widget = (NSProgressIndicator)ViewObject;
+      widget.Indeterminate = false;
+    }
+    
+    public void SetFraction (double fraction)
+    {
+      var widget = (NSProgressIndicator)ViewObject;
 
-			if (fraction == widget.DoubleValue)
-				return;
+      if (fraction == widget.DoubleValue)
+        return;
 
-			widget.DoubleValue = fraction;
-		}
+      widget.DoubleValue = fraction;
+    }
 
-		public void SetIndeterminate (bool value) {
-			var widget = (NSProgressIndicator)ViewObject;
+    public void SetIndeterminate (bool value) {
+      var widget = (NSProgressIndicator)ViewObject;
 
-			if (widget.Indeterminate == value)
-				return;
+      if (widget.Indeterminate == value)
+        return;
 
-			widget.Indeterminate = value;
-			if (value)
-				widget.StartAnimation (null);
-		}
-	}
-	
-	public class ProgressIndicatorView: NSProgressIndicator, IViewObject
-	{
-		public ProgressIndicatorView ()
-		{
-		}
-		
-		public ViewBackend Backend { get; set; }
-		
-		public NSView View {
-			get { return this; }
-		}
+      widget.Indeterminate = value;
+      if (value)
+        widget.StartAnimation (null);
+    }
+  }
+  
+  public class ProgressIndicatorView: NSProgressIndicator, IViewObject
+  {
+    public ProgressIndicatorView ()
+    {
+    }
+    
+    public ViewBackend Backend { get; set; }
+    
+    public NSView View {
+      get { return this; }
+    }
 
-		public override void ResetCursorRects ()
-		{
-			base.ResetCursorRects ();
-			if (Backend.Cursor != null)
-				AddCursorRect (Bounds, Backend.Cursor);
-		}
-	}
+    public override void ResetCursorRects ()
+    {
+      base.ResetCursorRects ();
+      if (Backend.Cursor != null)
+        AddCursorRect (Bounds, Backend.Cursor);
+    }
+  }
 }
 

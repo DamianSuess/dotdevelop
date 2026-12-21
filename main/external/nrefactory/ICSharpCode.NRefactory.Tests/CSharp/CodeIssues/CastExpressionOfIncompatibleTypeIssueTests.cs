@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CastExpressionOfIncompatibleTypeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class CastExpressionOfIncompatibleTypeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -44,13 +44,13 @@ class TestClass
 		var y = i as string;
 	}
 }";
-			Test<CastExpressionOfIncompatibleTypeIssue> (input, 2);
-		}
+      Test<CastExpressionOfIncompatibleTypeIssue> (input, 2);
+    }
 
-		[Test]
-		public void TestCompatibleTypes ()
-		{
-			var input = @"
+    [Test]
+    public void TestCompatibleTypes ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -60,13 +60,13 @@ class TestClass
 		var x3 = (int)System.ConsoleKey.A;
 	}
 }";
-			Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
-		}
-		
-		[Test]
-		public void UnknownIdentifierDoesNotCauseIncompatibleCastIssue ()
-		{
-			var input = @"
+      Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
+    }
+    
+    [Test]
+    public void UnknownIdentifierDoesNotCauseIncompatibleCastIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -76,13 +76,13 @@ class TestClass
 	}
 }";
 
-			Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
-		}
-		
-		[Test]
-		public void UnknownTargetTypeDoesNotCauseIncompatibleCastIssue ()
-		{
-			var input = @"
+      Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
+    }
+    
+    [Test]
+    public void UnknownTargetTypeDoesNotCauseIncompatibleCastIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int p)
@@ -92,13 +92,13 @@ class TestClass
 	}
 }";
 
-			Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
-		}
+      Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
+    }
 
-		[Test]
-		public void CheckTemplates ()
-		{
-			var input = @"
+    [Test]
+    public void CheckTemplates ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod<T> (TestClass t)
@@ -107,7 +107,7 @@ class TestClass
 	}
 }";
 
-			Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
-		}
-	}
+      Test<CastExpressionOfIncompatibleTypeIssue> (input, 0);
+    }
+  }
 }

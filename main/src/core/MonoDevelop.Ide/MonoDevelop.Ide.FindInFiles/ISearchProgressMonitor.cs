@@ -32,11 +32,11 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	public interface ISearchProgressMonitor
-	{
-		void ReportResult (SearchResult result);
-		void ReportResults (IEnumerable<SearchResult> result);
-		void ReportStatus (string resultMessage);
-		PathMode PathMode { set; }
-	}
+  public interface ISearchProgressMonitor
+  {
+    void ReportResult (SearchResult result);
+    void ReportResults (IEnumerable<SearchResult> result);
+    void ReportStatus (string resultMessage);
+    PathMode PathMode { set; }
+  }
 }

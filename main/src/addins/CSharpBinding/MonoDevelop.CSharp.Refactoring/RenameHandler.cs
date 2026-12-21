@@ -43,55 +43,55 @@ using Microsoft.CodeAnalysis.Rename;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	class RenameHandler : CommandHandler
-	{
-		public void UpdateCommandInfo (CommandInfo ci)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.FileName == FilePath.Null)
-				return;
-			ci.Enabled = doc.DocumentContext.AnalysisDocument != null;
-		}
+  class RenameHandler : CommandHandler
+  {
+    public void UpdateCommandInfo (CommandInfo ci)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.FileName == FilePath.Null)
+        return;
+      ci.Enabled = doc.DocumentContext.AnalysisDocument != null;
+    }
 
-		internal static bool CanRename (ISymbol symbol)
-		{
-			if (symbol == null || symbol.IsDefinedInMetadata ())
-				return false;
-			switch (symbol.Kind) {
-			case SymbolKind.Local:
-			case SymbolKind.Parameter:
-			case SymbolKind.NamedType:
-			case SymbolKind.Namespace:
-			case SymbolKind.Method:
-			case SymbolKind.Field:
-			case SymbolKind.Property:
-			case SymbolKind.Event:
-			case SymbolKind.Label:
-			case SymbolKind.TypeParameter:
-			case SymbolKind.RangeVariable:
-				return true;
-			}
-			return false;
-		}
-		
-		protected override async void Run (object data)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.FileName == FilePath.Null)
-				return;
-			await Run (doc.Editor, doc.DocumentContext);
-		}
+    internal static bool CanRename (ISymbol symbol)
+    {
+      if (symbol == null || symbol.IsDefinedInMetadata ())
+        return false;
+      switch (symbol.Kind) {
+      case SymbolKind.Local:
+      case SymbolKind.Parameter:
+      case SymbolKind.NamedType:
+      case SymbolKind.Namespace:
+      case SymbolKind.Method:
+      case SymbolKind.Field:
+      case SymbolKind.Property:
+      case SymbolKind.Event:
+      case SymbolKind.Label:
+      case SymbolKind.TypeParameter:
+      case SymbolKind.RangeVariable:
+        return true;
+      }
+      return false;
+    }
+    
+    protected override async void Run (object data)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.FileName == FilePath.Null)
+        return;
+      await Run (doc.Editor, doc.DocumentContext);
+    }
 
-		internal async Task Run (Ide.Editor.TextEditor editor, DocumentContext ctx)
-		{
-			var cts = new CancellationTokenSource ();
-			var getSymbolTask = RenameLocations.ReferenceProcessing.GetRenamableSymbolAsync (ctx.AnalysisDocument, editor.CaretOffset, cts.Token);
-			var message = GettextCatalog.GetString ("Resolving symbol…");
-			var info = await MessageService.ExecuteTaskAndShowWaitDialog (getSymbolTask, message, cts);
-			var sym = info.Symbol;
-			if (!CanRename (sym))
-				return;
-			await new RenameRefactoring ().Rename (sym);
-		}
-	}
+    internal async Task Run (Ide.Editor.TextEditor editor, DocumentContext ctx)
+    {
+      var cts = new CancellationTokenSource ();
+      var getSymbolTask = RenameLocations.ReferenceProcessing.GetRenamableSymbolAsync (ctx.AnalysisDocument, editor.CaretOffset, cts.Token);
+      var message = GettextCatalog.GetString ("Resolving symbol…");
+      var info = await MessageService.ExecuteTaskAndShowWaitDialog (getSymbolTask, message, cts);
+      var sym = info.Symbol;
+      if (!CanRename (sym))
+        return;
+      await new RenameRefactoring ().Rename (sym);
+    }
+  }
 }

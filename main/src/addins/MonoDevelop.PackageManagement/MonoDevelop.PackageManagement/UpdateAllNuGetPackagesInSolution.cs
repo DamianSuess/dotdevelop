@@ -30,30 +30,30 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class UpdateAllNuGetPackagesInSolution
-	{
-		Solution solution;
+  internal class UpdateAllNuGetPackagesInSolution
+  {
+    Solution solution;
 
-		public UpdateAllNuGetPackagesInSolution (Solution solution)
-		{
-			this.solution = solution;
-		}
+    public UpdateAllNuGetPackagesInSolution (Solution solution)
+    {
+      this.solution = solution;
+    }
 
-		public IEnumerable<IPackageAction> CreateActions ()
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (solution);
+    public IEnumerable<IPackageAction> CreateActions ()
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (solution);
 
-			foreach (DotNetProject project in solution.GetAllDotNetProjects ()) {
-				yield return new UpdateAllNuGetPackagesInProjectAction (
-					solutionManager,
-					project);
-			}
-		}
+      foreach (DotNetProject project in solution.GetAllDotNetProjects ()) {
+        yield return new UpdateAllNuGetPackagesInProjectAction (
+          solutionManager,
+          project);
+      }
+    }
 
-		public IEnumerable<IDotNetProject> GetProjects ()
-		{
-			return new SolutionProxy (solution).GetAllProjects ();
-		}
-	}
+    public IEnumerable<IDotNetProject> GetProjects ()
+    {
+      return new SolutionProxy (solution).GetAllProjects ();
+    }
+  }
 }
 

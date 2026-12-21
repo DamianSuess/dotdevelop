@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantObjectCreationArgumentListIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantObjectCreationArgumentListIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	public int Prop { get; set; }
@@ -46,7 +46,7 @@ class TestClass
 		};
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	public int Prop { get; set; }
@@ -57,13 +57,13 @@ class TestClass
 		};
 	}
 }";
-			Test<RedundantObjectCreationArgumentListIssue> (input, 1, output);
-		}
+      Test<RedundantObjectCreationArgumentListIssue> (input, 1, output);
+    }
 
-		[Test]
-		public void TestNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	public TestClass () { }
@@ -75,13 +75,13 @@ class TestClass
 		var y = new TestClass (1) { };
 	}
 }";
-			Test<RedundantObjectCreationArgumentListIssue> (input, 0);
-		}
+      Test<RedundantObjectCreationArgumentListIssue> (input, 0);
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable ()
+    {
+      var input = @"
 class TestClass
 {
 	public int Prop { get; set; }
@@ -93,9 +93,9 @@ class TestClass
 		};
 	}
 }";
-			Test<RedundantObjectCreationArgumentListIssue> (input, 0);
-		}
+      Test<RedundantObjectCreationArgumentListIssue> (input, 0);
+    }
 
-	}
+  }
 
 }

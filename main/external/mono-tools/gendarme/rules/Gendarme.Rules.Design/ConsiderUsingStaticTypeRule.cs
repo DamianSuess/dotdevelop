@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.ConsiderUsingStaticTypeRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008, 2011 Novell, Inc (http://www.novell.com)
 //
@@ -35,86 +35,86 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule checks for types that contain only static members and, if the assembly
-	/// targets the CLR version 2.0 or later, suggests that the type be made <c>static</c>
-	/// or, for earlier versions, that the type be made <c>sealed</c>.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class Class {
-	///	public static void Method ()
-	///	{
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (targetting CLR 2.0 and later):
-	/// <code>
-	/// public static class Class {
-	///	public static void Method ()
-	///	{
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (targetting CLR 1.x):
-	/// <code>
-	/// public sealed class Class {
-	///	public static void Method ()
-	///	{
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for types that contain only static members and, if the assembly
+  /// targets the CLR version 2.0 or later, suggests that the type be made <c>static</c>
+  /// or, for earlier versions, that the type be made <c>sealed</c>.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class Class {
+  ///  public static void Method ()
+  ///  {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (targetting CLR 2.0 and later):
+  /// <code>
+  /// public static class Class {
+  ///  public static void Method ()
+  ///  {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (targetting CLR 1.x):
+  /// <code>
+  /// public sealed class Class {
+  ///  public static void Method ()
+  ///  {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This type contains only static fields and methods and should be static.")]
-	[Solution ("Change this type into a static (or sealed for 1.x) type gain clarity and better error reporting.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1052:StaticHolderTypesShouldBeSealed")]
-	public class ConsiderUsingStaticTypeRule : Rule, ITypeRule {
+  [Problem ("This type contains only static fields and methods and should be static.")]
+  [Solution ("Change this type into a static (or sealed for 1.x) type gain clarity and better error reporting.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1052:StaticHolderTypesShouldBeSealed")]
+  public class ConsiderUsingStaticTypeRule : Rule, ITypeRule {
 
-		static bool IsAllStatic (TypeDefinition type)
-		{
-			if (type.HasMethods) {
-				foreach (MethodDefinition method in type.Methods) {
-					if (method.IsConstructor) {
-						// let's the default ctor pass (since it's always here for 1.x code)
-						if (!method.IsStatic && method.HasParameters)
-							return false;
-					} else {
-						if (!method.IsStatic)
-							return false;
-					}
-				}
-			}
-			if (type.HasFields) {
-				foreach (FieldDefinition field in type.Fields) {
-					if (!field.IsStatic)
-						return false;
-				}
-			}
-			return true;
-		}
+    static bool IsAllStatic (TypeDefinition type)
+    {
+      if (type.HasMethods) {
+        foreach (MethodDefinition method in type.Methods) {
+          if (method.IsConstructor) {
+            // let's the default ctor pass (since it's always here for 1.x code)
+            if (!method.IsStatic && method.HasParameters)
+              return false;
+          } else {
+            if (!method.IsStatic)
+              return false;
+          }
+        }
+      }
+      if (type.HasFields) {
+        foreach (FieldDefinition field in type.Fields) {
+          if (!field.IsStatic)
+            return false;
+        }
+      }
+      return true;
+    }
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule applies only if the type isn't: an enum, an interface, a struct, a delegate or compiler generated
-			if (type.IsEnum || type.IsInterface || type.IsValueType || type.IsDelegate () || type.IsGeneratedCode () 
-				|| type.BaseType != null && !type.BaseType.IsNamed ("System", "Object"))
-				return RuleResult.DoesNotApply;
-			
-			// success if the type is already static or, before 2.0, is it's sealed
-			if ((type.Module.Runtime >= TargetRuntime.Net_2_0) ? type.IsStatic () : type.IsSealed)
-				return RuleResult.Success;
-			
-			if (IsAllStatic (type)) {
-				// no technical reason not to use a static type exists
-				Runner.Report (type, Severity.Medium, Confidence.High);
-			}
-			return Runner.CurrentRuleResult;
-		}
-	}
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule applies only if the type isn't: an enum, an interface, a struct, a delegate or compiler generated
+      if (type.IsEnum || type.IsInterface || type.IsValueType || type.IsDelegate () || type.IsGeneratedCode () 
+        || type.BaseType != null && !type.BaseType.IsNamed ("System", "Object"))
+        return RuleResult.DoesNotApply;
+      
+      // success if the type is already static or, before 2.0, is it's sealed
+      if ((type.Module.Runtime >= TargetRuntime.Net_2_0) ? type.IsStatic () : type.IsSealed)
+        return RuleResult.Success;
+      
+      if (IsAllStatic (type)) {
+        // no technical reason not to use a static type exists
+        Runner.Report (type, Severity.Medium, Confidence.High);
+      }
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

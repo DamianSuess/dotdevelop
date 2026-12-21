@@ -30,17 +30,17 @@ using System;
 
 namespace MonoDevelop.UnitTesting
 {
-	public interface IResultsStore
-	{
-		void RegisterResult (string configuration, UnitTest test, UnitTestResult result);
-		
-		UnitTestResult GetLastResult (string configuration, UnitTest test, DateTime date);
-		UnitTestResult GetNextResult (string configuration, UnitTest test, DateTime date);
-		UnitTestResult GetPreviousResult (string configuration, UnitTest test, DateTime date);
-		UnitTestResult[] GetResults (string configuration, UnitTest test, DateTime startDate, DateTime endDate);
-		UnitTestResult[] GetResultsToDate (string configuration, UnitTest test, DateTime endDate, int count);
-		
-		void Save ();
-	}
+  public interface IResultsStore
+  {
+    void RegisterResult (string configuration, UnitTest test, UnitTestResult result);
+    
+    UnitTestResult GetLastResult (string configuration, UnitTest test, DateTime date);
+    UnitTestResult GetNextResult (string configuration, UnitTest test, DateTime date);
+    UnitTestResult GetPreviousResult (string configuration, UnitTest test, DateTime date);
+    UnitTestResult[] GetResults (string configuration, UnitTest test, DateTime startDate, DateTime endDate);
+    UnitTestResult[] GetResultsToDate (string configuration, UnitTest test, DateTime endDate, int count);
+    
+    void Save ();
+  }
 }
 

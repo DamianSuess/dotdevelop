@@ -29,16 +29,16 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	
-	
-	public class SolutionEventArgs: WorkspaceItemEventArgs
-	{
-		public SolutionEventArgs (Solution sol): base (sol)
-		{
-		}
-		
-		public Solution Solution {
-			get { return (Solution) Item; }
-		}
-	}
+  
+  
+  public class SolutionEventArgs: WorkspaceItemEventArgs
+  {
+    public SolutionEventArgs (Solution sol): base (sol)
+    {
+    }
+    
+    public Solution Solution {
+      get { return (Solution) Item; }
+    }
+  }
 }

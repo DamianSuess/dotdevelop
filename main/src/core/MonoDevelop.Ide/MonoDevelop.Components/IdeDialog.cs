@@ -29,18 +29,18 @@ using MonoDevelop.Components.Theming;
 
 namespace MonoDevelop.Components
 {
-	public class IdeDialog: Gtk.Dialog
-	{
-		public IdeDialog ()
-		{
-			IdeTheme.ApplyTheme (this);
-			GtkWorkarounds.DisableMinimizeMaximizeButtons (this);
-		}
+  public class IdeDialog: Gtk.Dialog
+  {
+    public IdeDialog ()
+    {
+      IdeTheme.ApplyTheme (this);
+      GtkWorkarounds.DisableMinimizeMaximizeButtons (this);
+    }
 
-		public IdeDialog (string title, Gtk.Window parentWindow, DialogFlags flags): base (title, parentWindow, flags)
-		{
-			IdeTheme.ApplyTheme (this);
-		}
-	}
+    public IdeDialog (string title, Gtk.Window parentWindow, DialogFlags flags): base (title, parentWindow, flags)
+    {
+      IdeTheme.ApplyTheme (this);
+    }
+  }
 }
 

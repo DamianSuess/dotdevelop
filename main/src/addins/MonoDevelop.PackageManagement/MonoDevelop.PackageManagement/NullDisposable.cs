@@ -28,11 +28,11 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	class NullDisposable : IDisposable
-	{
-		public void Dispose ()
-		{
-		}
-	}
+  class NullDisposable : IDisposable
+  {
+    public void Dispose ()
+    {
+    }
+  }
 }
 

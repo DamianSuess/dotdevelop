@@ -42,344 +42,344 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.Execution
 {
-	[System.ComponentModel.DesignerCategory ("Code")]
-	internal class ProcessHostController: MarshalByRefObject, IProcessHostController
-	{
-		int references;
-		uint stopDelay;
-		DateTime lastReleaseTime;
-		bool starting;
-		bool stopping;
-		ProcessAsyncOperation process;
-		Timer timer;
-		string id;
-		IExecutionHandler executionHandlerFactory;
-		int shutdownTimeout = 2000;
+  [System.ComponentModel.DesignerCategory ("Code")]
+  internal class ProcessHostController: MarshalByRefObject, IProcessHostController
+  {
+    int references;
+    uint stopDelay;
+    DateTime lastReleaseTime;
+    bool starting;
+    bool stopping;
+    ProcessAsyncOperation process;
+    Timer timer;
+    string id;
+    IExecutionHandler executionHandlerFactory;
+    int shutdownTimeout = 2000;
 
-		IProcessHost processHost;
-		ManualResetEvent runningEvent = new ManualResetEvent (false);
-		ManualResetEvent exitRequestEvent = new ManualResetEvent (false);
-		ManualResetEvent exitedEvent = new ManualResetEvent (false);
-		
-		List<object> remoteObjects = new List<object> ();
+    IProcessHost processHost;
+    ManualResetEvent runningEvent = new ManualResetEvent (false);
+    ManualResetEvent exitRequestEvent = new ManualResetEvent (false);
+    ManualResetEvent exitedEvent = new ManualResetEvent (false);
+    
+    List<object> remoteObjects = new List<object> ();
 
-		static ProcessHostController ( )
-		{
-			// In some cases MS.NET can't properly resolve assemblies even if they
-			// are already loaded. For example, when deserializing objects.
-			AppDomain.CurrentDomain.AssemblyResolve += delegate (object s, ResolveEventArgs args) {
-				foreach (Assembly asm in AppDomain.CurrentDomain.GetAssemblies ()) {
-					if (asm.GetName ().FullName == args.Name)
-						return asm;
-				}
-				return null;
-			};
-		}
-		
-		public ProcessHostController (string id, uint stopDelay, IExecutionHandler executionHandlerFactory)
-		{
-			if (string.IsNullOrEmpty (id))
-				id = "?";
-			this.id = id;
-			this.stopDelay = stopDelay;
-			this.executionHandlerFactory = executionHandlerFactory;
-			timer = new Timer ();
-			timer.AutoReset = false;
-			timer.Elapsed += new System.Timers.ElapsedEventHandler (WaitTimeout);
-		}
+    static ProcessHostController ( )
+    {
+      // In some cases MS.NET can't properly resolve assemblies even if they
+      // are already loaded. For example, when deserializing objects.
+      AppDomain.CurrentDomain.AssemblyResolve += delegate (object s, ResolveEventArgs args) {
+        foreach (Assembly asm in AppDomain.CurrentDomain.GetAssemblies ()) {
+          if (asm.GetName ().FullName == args.Name)
+            return asm;
+        }
+        return null;
+      };
+    }
+    
+    public ProcessHostController (string id, uint stopDelay, IExecutionHandler executionHandlerFactory)
+    {
+      if (string.IsNullOrEmpty (id))
+        id = "?";
+      this.id = id;
+      this.stopDelay = stopDelay;
+      this.executionHandlerFactory = executionHandlerFactory;
+      timer = new Timer ();
+      timer.AutoReset = false;
+      timer.Elapsed += new System.Timers.ElapsedEventHandler (WaitTimeout);
+    }
 
-		public void Start (IList<string> userAssemblyPaths = null, OperationConsole console = null)
-		{
-			lock (this) {
-				if (starting)
-					return;
-				starting = true;
-				exitRequestEvent.Reset ();
+    public void Start (IList<string> userAssemblyPaths = null, OperationConsole console = null)
+    {
+      lock (this) {
+        if (starting)
+          return;
+        starting = true;
+        exitRequestEvent.Reset ();
 
-				RemotingService.RegisterRemotingChannel ();
+        RemotingService.RegisterRemotingChannel ();
 
-				BinaryFormatter bf = new BinaryFormatter ();
-				ObjRef oref = RemotingServices.Marshal (this);
-				MemoryStream ms = new MemoryStream ();
-				bf.Serialize (ms, oref);
-				string sref = Convert.ToBase64String (ms.ToArray ());
-				string tmpFile = null;
+        BinaryFormatter bf = new BinaryFormatter ();
+        ObjRef oref = RemotingServices.Marshal (this);
+        MemoryStream ms = new MemoryStream ();
+        bf.Serialize (ms, oref);
+        string sref = Convert.ToBase64String (ms.ToArray ());
+        string tmpFile = null;
 
-				if (executionHandlerFactory == null)
-					executionHandlerFactory = Runtime.SystemAssemblyService.CurrentRuntime.GetExecutionHandler ();
+        if (executionHandlerFactory == null)
+          executionHandlerFactory = Runtime.SystemAssemblyService.CurrentRuntime.GetExecutionHandler ();
 
-				try {
-					string location = Path.GetDirectoryName (System.Reflection.Assembly.GetExecutingAssembly ().Location);
-					location = Path.Combine (location, "mdhost.exe");
+        try {
+          string location = Path.GetDirectoryName (System.Reflection.Assembly.GetExecutingAssembly ().Location);
+          location = Path.Combine (location, "mdhost.exe");
 
-					tmpFile = Path.GetTempFileName ();
-					StreamWriter sw = new StreamWriter (tmpFile);
-					sw.WriteLine (sref);
-					sw.WriteLine (Process.GetCurrentProcess ().Id);
-					sw.WriteLine (Runtime.SystemAssemblyService.CurrentRuntime.RuntimeId);
+          tmpFile = Path.GetTempFileName ();
+          StreamWriter sw = new StreamWriter (tmpFile);
+          sw.WriteLine (sref);
+          sw.WriteLine (Process.GetCurrentProcess ().Id);
+          sw.WriteLine (Runtime.SystemAssemblyService.CurrentRuntime.RuntimeId);
 
-					// Explicitly load Mono.Addins since the target runtime may not have it installed
-					sw.WriteLine (2);
-					sw.WriteLine (typeof(AddinManager).Assembly.Location);
-					sw.WriteLine (typeof(Mono.Addins.Setup.SetupService).Assembly.Location);
-					sw.Close ();
+          // Explicitly load Mono.Addins since the target runtime may not have it installed
+          sw.WriteLine (2);
+          sw.WriteLine (typeof(AddinManager).Assembly.Location);
+          sw.WriteLine (typeof(Mono.Addins.Setup.SetupService).Assembly.Location);
+          sw.Close ();
 
-					string arguments = string.Format ("{0} \"{1}\"", id, tmpFile);
-					DotNetExecutionCommand cmd = new DotNetExecutionCommand (location, arguments, AppDomain.CurrentDomain.BaseDirectory);
-					if (userAssemblyPaths != null)
-						cmd.UserAssemblyPaths = userAssemblyPaths;
-					cmd.DebugMode = isDebugMode;
-					OperationConsole cons = console ?? new ProcessHostConsole ();
-					var p = process = executionHandlerFactory.Execute (cmd, cons);
-					Counters.ExternalHostProcesses.Inc (1);
+          string arguments = string.Format ("{0} \"{1}\"", id, tmpFile);
+          DotNetExecutionCommand cmd = new DotNetExecutionCommand (location, arguments, AppDomain.CurrentDomain.BaseDirectory);
+          if (userAssemblyPaths != null)
+            cmd.UserAssemblyPaths = userAssemblyPaths;
+          cmd.DebugMode = isDebugMode;
+          OperationConsole cons = console ?? new ProcessHostConsole ();
+          var p = process = executionHandlerFactory.Execute (cmd, cons);
+          Counters.ExternalHostProcesses.Inc (1);
 
-					process.Task.ContinueWith ((t) => ProcessExited (p));
+          process.Task.ContinueWith ((t) => ProcessExited (p));
 
-				} catch (Exception ex) {
-					if (tmpFile != null) {
-						try {
-							File.Delete (tmpFile);
-						} catch {
-						}
-					}
-					LoggingService.LogError (ex.ToString ());
-					throw;
-				}
-			}
-		}
+        } catch (Exception ex) {
+          if (tmpFile != null) {
+            try {
+              File.Delete (tmpFile);
+            } catch {
+            }
+          }
+          LoggingService.LogError (ex.ToString ());
+          throw;
+        }
+      }
+    }
 
-		bool isDebugMode
-		{
-			get {
-				return System.Environment.StackTrace.IndexOf ("ProcessHostController.cs:") > -1;
-			}
-		}
+    bool isDebugMode
+    {
+      get {
+        return System.Environment.StackTrace.IndexOf ("ProcessHostController.cs:") > -1;
+      }
+    }
 
-		void ProcessExited (ProcessAsyncOperation oper)
-		{
-			lock (this) {
+    void ProcessExited (ProcessAsyncOperation oper)
+    {
+      lock (this) {
 
-				Counters.ExternalHostProcesses.Dec (1);
+        Counters.ExternalHostProcesses.Dec (1);
 
-				// Remove all callbacks from existing objects
-				foreach (object ob in remoteObjects)
-					RemotingService.UnregisterMethodCallback (ob, "Dispose");
-				
-				remoteObjects.Clear ();
-				
-				exitedEvent.Set ();
-				
-				// If the remote process crashes, a thread may be left hung in WaitForExit. This will awaken it.
-				exitRequestEvent.Set ();
-				
-				if (oper != process) return;
+        // Remove all callbacks from existing objects
+        foreach (object ob in remoteObjects)
+          RemotingService.UnregisterMethodCallback (ob, "Dispose");
+        
+        remoteObjects.Clear ();
+        
+        exitedEvent.Set ();
+        
+        // If the remote process crashes, a thread may be left hung in WaitForExit. This will awaken it.
+        exitRequestEvent.Set ();
+        
+        if (oper != process) return;
 
-				// The process suddently died
-				runningEvent.Reset ();
-				processHost = null;
-				process = null;
-				references = 0;
-			}
-		}
+        // The process suddently died
+        runningEvent.Reset ();
+        processHost = null;
+        process = null;
+        references = 0;
+      }
+    }
 
-		public object CreateInstance (Type type, string[] addins, IList<string> userAssemblyPaths = null, OperationConsole console = null)
-		{
-			lock (this) {
-				references++;
-				if (processHost == null)
-					Start (userAssemblyPaths, console);
-			}
+    public object CreateInstance (Type type, string[] addins, IList<string> userAssemblyPaths = null, OperationConsole console = null)
+    {
+      lock (this) {
+        references++;
+        if (processHost == null)
+          Start (userAssemblyPaths, console);
+      }
 
-			if (!runningEvent.WaitOne (15000, false)) {
-				references--;
-				throw new ApplicationException ("Couldn't create a remote process.");
-			}
+      if (!runningEvent.WaitOne (15000, false)) {
+        references--;
+        throw new ApplicationException ("Couldn't create a remote process.");
+      }
 
-			try {
-				// Before creating the instance, load the add-ins on which it depends
-				if (addins != null && addins.Length > 0)
-					processHost.LoadAddins (addins);
-				RemotingService.RegisterAssemblyForSimpleResolve (type.Assembly.GetName ().Name);
-				object obj = processHost.CreateInstance (type);
-				RemotingService.RegisterMethodCallback (obj, "Dispose", RemoteProcessObjectDisposing, null);
-				RemotingService.RegisterMethodCallback (obj, "Shutdown", RemoteProcessObjectShuttingDown, null);
-				remoteObjects.Add (obj);
-				Counters.ExternalObjects.Inc (1);
-				return obj;
-			} catch {
-				ReleaseInstance (null);
-				throw;
-			}
-		}
-		
-		public object CreateInstance (string assemblyPath, string typeName, string[] addins, IList<string> userAssemblyPaths = null, OperationConsole console = null)
-		{
-			lock (this) {
-				references++;
-				if (processHost == null)
-					Start (userAssemblyPaths, console);
-			}
+      try {
+        // Before creating the instance, load the add-ins on which it depends
+        if (addins != null && addins.Length > 0)
+          processHost.LoadAddins (addins);
+        RemotingService.RegisterAssemblyForSimpleResolve (type.Assembly.GetName ().Name);
+        object obj = processHost.CreateInstance (type);
+        RemotingService.RegisterMethodCallback (obj, "Dispose", RemoteProcessObjectDisposing, null);
+        RemotingService.RegisterMethodCallback (obj, "Shutdown", RemoteProcessObjectShuttingDown, null);
+        remoteObjects.Add (obj);
+        Counters.ExternalObjects.Inc (1);
+        return obj;
+      } catch {
+        ReleaseInstance (null);
+        throw;
+      }
+    }
+    
+    public object CreateInstance (string assemblyPath, string typeName, string[] addins, IList<string> userAssemblyPaths = null, OperationConsole console = null)
+    {
+      lock (this) {
+        references++;
+        if (processHost == null)
+          Start (userAssemblyPaths, console);
+      }
 
-			if (!runningEvent.WaitOne (15000, false)) {
-				references--;
-				throw new ApplicationException ("Couldn't create a remote process.");
-			}
+      if (!runningEvent.WaitOne (15000, false)) {
+        references--;
+        throw new ApplicationException ("Couldn't create a remote process.");
+      }
 
-			try {
-				// Before creating the instance, load the add-ins on which it depends
-				if (addins != null && addins.Length > 0)
-					processHost.LoadAddins (addins);
-				RemotingService.RegisterAssemblyForSimpleResolve (Path.GetFileNameWithoutExtension (assemblyPath));
-				object obj = processHost.CreateInstance (assemblyPath, typeName);
-				RemotingService.RegisterMethodCallback (obj, "Dispose", RemoteProcessObjectDisposing, null);
-				RemotingService.RegisterMethodCallback (obj, "Shutdown", RemoteProcessObjectShuttingDown, null);
-				remoteObjects.Add (obj);
-				Counters.ExternalObjects.Inc (1);
-				return obj;
-			} catch {
-				ReleaseInstance (null);
-				throw;
-			}
-		}
+      try {
+        // Before creating the instance, load the add-ins on which it depends
+        if (addins != null && addins.Length > 0)
+          processHost.LoadAddins (addins);
+        RemotingService.RegisterAssemblyForSimpleResolve (Path.GetFileNameWithoutExtension (assemblyPath));
+        object obj = processHost.CreateInstance (assemblyPath, typeName);
+        RemotingService.RegisterMethodCallback (obj, "Dispose", RemoteProcessObjectDisposing, null);
+        RemotingService.RegisterMethodCallback (obj, "Shutdown", RemoteProcessObjectShuttingDown, null);
+        remoteObjects.Add (obj);
+        Counters.ExternalObjects.Inc (1);
+        return obj;
+      } catch {
+        ReleaseInstance (null);
+        throw;
+      }
+    }
 
-		IMethodReturnMessage RemoteProcessObjectDisposing (object obj, IMethodCallMessage msg)
-		{
-			ThreadPool.QueueUserWorkItem (delegate {
-				try {
-					processHost.DisposeObject ((IDisposable)obj);
-				} catch {
-				}
-				ReleaseInstance (obj);
-			});
-			return new ReturnMessage (null, null, 0, msg.LogicalCallContext, msg);
-		}
-		
-		IMethodReturnMessage RemoteProcessObjectShuttingDown (object obj, IMethodCallMessage msg)
-		{
-			ThreadPool.QueueUserWorkItem (delegate {
-				try {
-					process.Cancel ();
-				} catch {
-				}
-			});
-			return new ReturnMessage (null, null, 0, msg.LogicalCallContext, msg);
-		}
-		
-		public void ReleaseInstance (object obj)
-		{
-			ReleaseInstance (obj, 2000);
-		}
-		
-		public void ReleaseInstance (object proc, int shutdownTimeout)
-		{
-			Counters.ExternalObjects.Dec (1);
-			if (processHost == null)
-				return;
-			
-			lock (this) {
-				for (int n=0; n<remoteObjects.Count; n++) {
-					if (remoteObjects [n] == proc) {
-						remoteObjects.RemoveAt (n);
-						break;
-					}
-				}
-				
-				references--;
-				if (references == 0) {
-					lastReleaseTime = DateTime.Now;
-					if (!stopping) {
-						stopping = true;
-						this.shutdownTimeout = shutdownTimeout;
-						if (stopDelay == 0) {
-							// Always stop asyncrhonously, so the remote object
-							// has time to end the dispose call.
-							timer.Interval = 1000;
-							timer.Enabled = true;
-						} else {
-							timer.Interval = stopDelay;
-							timer.Enabled = true;
-						}
-					}
-				}
-			}
-		}
-		
-		void WaitTimeout (object sender, System.Timers.ElapsedEventArgs args)
-		{
-			try {
-				ProcessAsyncOperation oldProcess;
-				
-				lock (this) {
-					if (references > 0) {
-						stopping = false;
-						return;
-					}
-	
-					uint waited = (uint) (DateTime.Now - lastReleaseTime).TotalMilliseconds;
-					if (waited < stopDelay) {
-						timer.Interval = stopDelay - waited;
-						timer.Enabled = true;
-						return;
-					}
-				
-					runningEvent.Reset ();
-					exitedEvent.Reset ();
-					exitRequestEvent.Set ();
-					oldProcess = process;
-					processHost = null;
-					process = null;
-					stopping = false;
-				}
-	
-				if (!exitedEvent.WaitOne (shutdownTimeout, false)) {
-					try {
-						oldProcess.Cancel ();
-					} catch {
-					}
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError (ex.ToString ());
-			}
-		}
-		
-		public void RegisterHost (IProcessHost processHost)
-		{
-			lock (this)
-			{
-				this.processHost = processHost;
-				runningEvent.Set ();
-				starting = false;
-			}
-		}
-		
-		public void WaitForExit ()
-		{
-			exitRequestEvent.WaitOne ();
-		}
-		
-		public ILogger GetLogger ()
-		{
-			return LoggingService.RemoteLogger;
-		}
+    IMethodReturnMessage RemoteProcessObjectDisposing (object obj, IMethodCallMessage msg)
+    {
+      ThreadPool.QueueUserWorkItem (delegate {
+        try {
+          processHost.DisposeObject ((IDisposable)obj);
+        } catch {
+        }
+        ReleaseInstance (obj);
+      });
+      return new ReturnMessage (null, null, 0, msg.LogicalCallContext, msg);
+    }
+    
+    IMethodReturnMessage RemoteProcessObjectShuttingDown (object obj, IMethodCallMessage msg)
+    {
+      ThreadPool.QueueUserWorkItem (delegate {
+        try {
+          process.Cancel ();
+        } catch {
+        }
+      });
+      return new ReturnMessage (null, null, 0, msg.LogicalCallContext, msg);
+    }
+    
+    public void ReleaseInstance (object obj)
+    {
+      ReleaseInstance (obj, 2000);
+    }
+    
+    public void ReleaseInstance (object proc, int shutdownTimeout)
+    {
+      Counters.ExternalObjects.Dec (1);
+      if (processHost == null)
+        return;
+      
+      lock (this) {
+        for (int n=0; n<remoteObjects.Count; n++) {
+          if (remoteObjects [n] == proc) {
+            remoteObjects.RemoveAt (n);
+            break;
+          }
+        }
+        
+        references--;
+        if (references == 0) {
+          lastReleaseTime = DateTime.Now;
+          if (!stopping) {
+            stopping = true;
+            this.shutdownTimeout = shutdownTimeout;
+            if (stopDelay == 0) {
+              // Always stop asyncrhonously, so the remote object
+              // has time to end the dispose call.
+              timer.Interval = 1000;
+              timer.Enabled = true;
+            } else {
+              timer.Interval = stopDelay;
+              timer.Enabled = true;
+            }
+          }
+        }
+      }
+    }
+    
+    void WaitTimeout (object sender, System.Timers.ElapsedEventArgs args)
+    {
+      try {
+        ProcessAsyncOperation oldProcess;
+        
+        lock (this) {
+          if (references > 0) {
+            stopping = false;
+            return;
+          }
+  
+          uint waited = (uint) (DateTime.Now - lastReleaseTime).TotalMilliseconds;
+          if (waited < stopDelay) {
+            timer.Interval = stopDelay - waited;
+            timer.Enabled = true;
+            return;
+          }
+        
+          runningEvent.Reset ();
+          exitedEvent.Reset ();
+          exitRequestEvent.Set ();
+          oldProcess = process;
+          processHost = null;
+          process = null;
+          stopping = false;
+        }
+  
+        if (!exitedEvent.WaitOne (shutdownTimeout, false)) {
+          try {
+            oldProcess.Cancel ();
+          } catch {
+          }
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError (ex.ToString ());
+      }
+    }
+    
+    public void RegisterHost (IProcessHost processHost)
+    {
+      lock (this)
+      {
+        this.processHost = processHost;
+        runningEvent.Set ();
+        starting = false;
+      }
+    }
+    
+    public void WaitForExit ()
+    {
+      exitRequestEvent.WaitOne ();
+    }
+    
+    public ILogger GetLogger ()
+    {
+      return LoggingService.RemoteLogger;
+    }
 
-	}
-	
-	class ProcessHostConsole: OperationConsole
-	{
-		public override TextReader In {
-			get { return Console.In; }
-		}
-		
-		public override TextWriter Out {
-			get { return Console.Out; }
-		}
-		
-		public override TextWriter Error {
-			get { return Console.Error; }
-		}
-		
-		public override TextWriter Log {
-			get { return Out; }
-		}
-	}
+  }
+  
+  class ProcessHostConsole: OperationConsole
+  {
+    public override TextReader In {
+      get { return Console.In; }
+    }
+    
+    public override TextWriter Out {
+      get { return Console.Out; }
+    }
+    
+    public override TextWriter Error {
+      get { return Console.Error; }
+    }
+    
+    public override TextWriter Log {
+      get { return Out; }
+    }
+  }
 }

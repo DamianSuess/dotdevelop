@@ -28,65 +28,65 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkImagePatternBackendHandler: ImagePatternBackendHandler
-	{
-		public override bool DisposeHandleOnUiThread {
-			get {
-				return true;
-			}
-		}
-		#region IImagePatternBackendHandler implementation
-		public override object Create (ImageDescription img)
-		{
-			return new ImagePatternBackend () {
-				Image = img
-			};
-		}
+  public class GtkImagePatternBackendHandler: ImagePatternBackendHandler
+  {
+    public override bool DisposeHandleOnUiThread {
+      get {
+        return true;
+      }
+    }
+    #region IImagePatternBackendHandler implementation
+    public override object Create (ImageDescription img)
+    {
+      return new ImagePatternBackend () {
+        Image = img
+      };
+    }
 
-		public override void Dispose (object img)
-		{
-			var pb = (ImagePatternBackend)img;
-			pb.Dispose ();
-		}
-		#endregion
-	}
+    public override void Dispose (object img)
+    {
+      var pb = (ImagePatternBackend)img;
+      pb.Dispose ();
+    }
+    #endregion
+  }
 
-	class ImagePatternBackend
-	{
-		public ImageDescription Image;
+  class ImagePatternBackend
+  {
+    public ImageDescription Image;
 
-		Cairo.SurfacePattern pattern;
-		double currentScaleFactor;
+    Cairo.SurfacePattern pattern;
+    double currentScaleFactor;
 
-		public Cairo.Pattern GetPattern (ApplicationContext actx, double scaleFactor)
-		{
-			if (pattern == null || currentScaleFactor != scaleFactor) {
-				if (pattern != null)
-					pattern.Dispose ();
-				Gdk.Pixbuf pb = ((GtkImage)Image.Backend).GetBestFrame (actx, scaleFactor, Image.Size.Width, Image.Size.Height, false);
-				using (var imgs = new Cairo.ImageSurface (Cairo.Format.ARGB32, (int)(Image.Size.Width * scaleFactor), (int)(Image.Size.Height * scaleFactor))) {
-					var ic = new Cairo.Context (imgs);
-					ic.Scale ((double)imgs.Width / (double)pb.Width, (double)imgs.Height / (double)pb.Height);
-					Gdk.CairoHelper.SetSourcePixbuf (ic, pb, 0, 0);
-					ic.Paint ();
-					imgs.Flush ();
-					((IDisposable)ic).Dispose ();
-					pattern = new Cairo.SurfacePattern (imgs);
-				}
-				pattern.Extend = Cairo.Extend.Repeat;
-				var cm = new Cairo.Matrix ();
-				cm.Scale (scaleFactor, scaleFactor);
-				pattern.Matrix = cm;
-				currentScaleFactor = scaleFactor;
-			}
-			return pattern;
-		}
+    public Cairo.Pattern GetPattern (ApplicationContext actx, double scaleFactor)
+    {
+      if (pattern == null || currentScaleFactor != scaleFactor) {
+        if (pattern != null)
+          pattern.Dispose ();
+        Gdk.Pixbuf pb = ((GtkImage)Image.Backend).GetBestFrame (actx, scaleFactor, Image.Size.Width, Image.Size.Height, false);
+        using (var imgs = new Cairo.ImageSurface (Cairo.Format.ARGB32, (int)(Image.Size.Width * scaleFactor), (int)(Image.Size.Height * scaleFactor))) {
+          var ic = new Cairo.Context (imgs);
+          ic.Scale ((double)imgs.Width / (double)pb.Width, (double)imgs.Height / (double)pb.Height);
+          Gdk.CairoHelper.SetSourcePixbuf (ic, pb, 0, 0);
+          ic.Paint ();
+          imgs.Flush ();
+          ((IDisposable)ic).Dispose ();
+          pattern = new Cairo.SurfacePattern (imgs);
+        }
+        pattern.Extend = Cairo.Extend.Repeat;
+        var cm = new Cairo.Matrix ();
+        cm.Scale (scaleFactor, scaleFactor);
+        pattern.Matrix = cm;
+        currentScaleFactor = scaleFactor;
+      }
+      return pattern;
+    }
 
-		public void Dispose ()
-		{
-			if (pattern != null)
-				pattern.Dispose ();
-		}
-	}
+    public void Dispose ()
+    {
+      if (pattern != null)
+        pattern.Dispose ();
+    }
+  }
 }
 

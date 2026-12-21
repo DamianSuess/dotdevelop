@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class UseVarKeywordTests : ContextActionTestBase
-	{
-		[Test()]
-		public void SimpleVarDeclaration ()
-		{
-			string result = RunContextAction (new UseVarKeywordAction (),
+  [TestFixture]
+  public class UseVarKeywordTests : ContextActionTestBase
+  {
+    [Test()]
+    public void SimpleVarDeclaration ()
+    {
+      string result = RunContextAction (new UseVarKeywordAction (),
 @"class TestClass
 {
 	void Test ()
@@ -44,19 +44,19 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		$TestClass aVar = this;
 	}
 }");
-			Assert.AreEqual (@"class TestClass
+      Assert.AreEqual (@"class TestClass
 {
 	void Test ()
 	{
 		var aVar = this;
 	}
 }", result);
-		}
-		
-		[Test()]
-		public void ForeachDeclaration ()
-		{
-			string result = RunContextAction (new UseVarKeywordAction (),
+    }
+    
+    [Test()]
+    public void ForeachDeclaration ()
+    {
+      string result = RunContextAction (new UseVarKeywordAction (),
 @"class TestClass
 {
 	void Test ()
@@ -65,7 +65,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-			Assert.AreEqual (@"class TestClass
+      Assert.AreEqual (@"class TestClass
 {
 	void Test ()
 	{
@@ -73,7 +73,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }", result);
-		}
-	}
+    }
+  }
 }
 

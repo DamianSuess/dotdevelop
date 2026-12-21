@@ -28,37 +28,37 @@ using System;
 
 namespace Xwt.Backends
 {
-	public interface IWebViewBackend : IWidgetBackend
-	{
-		string Url { get; set; }
-		string Title { get; }
-		double LoadProgress { get; }
-		bool CanGoBack { get; }
-		void GoBack ();
-		bool CanGoForward { get; }
-		void GoForward ();
-		void Reload ();
-		void StopLoading ();
-		void LoadHtml (string content, string base_uri);
-		bool ContextMenuEnabled { get; set; }
-		bool DrawsBackground { get; set; }
-		bool ScrollBarsEnabled { get; set; }
-		string CustomCss { get; set; }
-	}
+  public interface IWebViewBackend : IWidgetBackend
+  {
+    string Url { get; set; }
+    string Title { get; }
+    double LoadProgress { get; }
+    bool CanGoBack { get; }
+    void GoBack ();
+    bool CanGoForward { get; }
+    void GoForward ();
+    void Reload ();
+    void StopLoading ();
+    void LoadHtml (string content, string base_uri);
+    bool ContextMenuEnabled { get; set; }
+    bool DrawsBackground { get; set; }
+    bool ScrollBarsEnabled { get; set; }
+    string CustomCss { get; set; }
+  }
 
-	public interface IWebViewEventSink : IWidgetEventSink
-	{
-		void OnLoaded ();
-		void OnLoading ();
-		bool OnNavigateToUrl (string url);
-		void OnTitleChanged ();
-	}
+  public interface IWebViewEventSink : IWidgetEventSink
+  {
+    void OnLoaded ();
+    void OnLoading ();
+    bool OnNavigateToUrl (string url);
+    void OnTitleChanged ();
+  }
 
-	public enum WebViewEvent
-	{
-		Loaded = 1,
-		Loading = 2,
-		NavigateToUrl = 3,
-		TitleChanged = 4,
-	}
+  public enum WebViewEvent
+  {
+    Loaded = 1,
+    Loading = 2,
+    NavigateToUrl = 3,
+    TitleChanged = 4,
+  }
 }

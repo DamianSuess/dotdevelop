@@ -22,28 +22,28 @@
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
-	using System;
-	using System.Text;
-	using System.Collections;
-	using System.Diagnostics;
-	using System.ComponentModel;
-	using System.Globalization;
-	using MonoDevelop.Core.Text;
+  using System;
+  using System.Text;
+  using System.Collections;
+  using System.Diagnostics;
+  using System.ComponentModel;
+  using System.Globalization;
+  using MonoDevelop.Core.Text;
 
-	/// <internalonly/>
+  /// <internalonly/>
 
-	// 
+  // 
 
 
 
 
 #if !SILVERLIGHT
-	[EditorBrowsable(EditorBrowsableState.Never)]
+  [EditorBrowsable(EditorBrowsableState.Never)]
 #endif
 #if !SILVERLIGHT
-	[Obsolete ("Old editor")]
+  [Obsolete ("Old editor")]
     abstract class RegexRunner
-	{
+  {
 #else
     abstract internal class RegexRunner {
 #endif

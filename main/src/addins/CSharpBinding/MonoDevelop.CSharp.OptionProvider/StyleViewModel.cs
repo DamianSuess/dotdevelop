@@ -37,40 +37,40 @@ using MonoDevelop.Refactoring.Options;
 
 namespace MonoDevelop.CSharp.OptionProvider
 {
-	internal class CodeStylePage : Ide.Gui.Dialogs.OptionsPanel
-	{
-		GridOptionPreviewControl widget;
+  internal class CodeStylePage : Ide.Gui.Dialogs.OptionsPanel
+  {
+    GridOptionPreviewControl widget;
 
-		void EnsureWidget ()
-		{
-			if (widget != null)
-				return;
-			widget = new GridOptionPreviewControl (null, (o, s) => new StyleViewModel (o, s));
-		}
+    void EnsureWidget ()
+    {
+      if (widget != null)
+        return;
+      widget = new GridOptionPreviewControl (null, (o, s) => new StyleViewModel (o, s));
+    }
 
-		public override Control CreatePanelWidget ()
-		{
-			EnsureWidget ();
-			return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (widget);
-		}
+    public override Control CreatePanelWidget ()
+    {
+      EnsureWidget ();
+      return (Gtk.Widget)Xwt.Toolkit.CurrentEngine.GetNativeWidget (widget);
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.SaveSettings ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.SaveSettings ();
+    }
+  }
 
-	/// <summary>
-	/// This is the view model for CodeStyle options page.
-	/// </summary>
-	/// <remarks>
-	/// The codestyle options page is defined in <see cref="CodeStylePage"/>
-	/// </remarks>
-	class StyleViewModel : AbstractOptionPreviewViewModel
-	{
-		#region "Preview Text"
+  /// <summary>
+  /// This is the view model for CodeStyle options page.
+  /// </summary>
+  /// <remarks>
+  /// The codestyle options page is defined in <see cref="CodeStylePage"/>
+  /// </remarks>
+  class StyleViewModel : AbstractOptionPreviewViewModel
+  {
+    #region "Preview Text"
 
-		private const string s_fieldDeclarationPreviewTrue = @"
+    private const string s_fieldDeclarationPreviewTrue = @"
 class C{
     int capacity;
     void Method()
@@ -81,7 +81,7 @@ class C{
     }
 }";
 
-		private const string s_fieldDeclarationPreviewFalse = @"
+    private const string s_fieldDeclarationPreviewFalse = @"
 class C{
     int capacity;
     void Method()
@@ -92,7 +92,7 @@ class C{
     }
 }";
 
-		private const string s_propertyDeclarationPreviewTrue = @"
+    private const string s_propertyDeclarationPreviewTrue = @"
 class C{
     public int Id { get; set; }
     void Method()
@@ -103,7 +103,7 @@ class C{
     }
 }";
 
-		private const string s_propertyDeclarationPreviewFalse = @"
+    private const string s_propertyDeclarationPreviewFalse = @"
 class C{
     public int Id { get; set; }
     void Method()
@@ -114,7 +114,7 @@ class C{
     }
 }";
 
-		private const string s_eventDeclarationPreviewTrue = @"
+    private const string s_eventDeclarationPreviewTrue = @"
 using System;
 class C{
     event EventHandler Elapsed;
@@ -126,7 +126,7 @@ class C{
     }
 }";
 
-		private const string s_eventDeclarationPreviewFalse = @"
+    private const string s_eventDeclarationPreviewFalse = @"
 using System;
 class C{
     event EventHandler Elapsed;
@@ -138,7 +138,7 @@ class C{
     }
 }";
 
-		private const string s_methodDeclarationPreviewTrue = @"
+    private const string s_methodDeclarationPreviewTrue = @"
 using System;
 class C{
     void Display()
@@ -149,7 +149,7 @@ class C{
     }
 }";
 
-		private const string s_methodDeclarationPreviewFalse = @"
+    private const string s_methodDeclarationPreviewFalse = @"
 using System;
 class C{
     void Display()
@@ -160,7 +160,7 @@ class C{
     }
 }";
 
-		private const string s_intrinsicPreviewDeclarationTrue = @"
+    private const string s_intrinsicPreviewDeclarationTrue = @"
 class Program
 {
 //[
@@ -172,7 +172,7 @@ class Program
 //]
 }";
 
-		private const string s_intrinsicPreviewDeclarationFalse = @"
+    private const string s_intrinsicPreviewDeclarationFalse = @"
 using System;
 class Program
 {
@@ -185,7 +185,7 @@ class Program
 //]
 }";
 
-		private const string s_intrinsicPreviewMemberAccessTrue = @"
+    private const string s_intrinsicPreviewMemberAccessTrue = @"
 class Program
 {
 //[
@@ -196,7 +196,7 @@ class Program
 //]
 }";
 
-		private const string s_intrinsicPreviewMemberAccessFalse = @"
+    private const string s_intrinsicPreviewMemberAccessFalse = @"
 using System;
 class Program
 {
@@ -208,7 +208,7 @@ class Program
 //]
 }";
 
-		private static readonly string s_varForIntrinsicsPreviewFalse = $@"
+    private static readonly string s_varForIntrinsicsPreviewFalse = $@"
 using System;
 class C{{
     void Method()
@@ -218,9 +218,9 @@ class C{{
 //]
     }}
 }}";
-	
+  
 
-		private static readonly string s_varForIntrinsicsPreviewTrue = $@"
+    private static readonly string s_varForIntrinsicsPreviewTrue = $@"
 using System;
 class C{{
     void Method()
@@ -231,7 +231,7 @@ class C{{
     }}
 }}";
 
-		private static readonly string s_varWhereApparentPreviewFalse = $@"
+    private static readonly string s_varWhereApparentPreviewFalse = $@"
 using System;
 class C{{
     void Method()
@@ -242,7 +242,7 @@ class C{{
     }}
 }}";
 
-		private static readonly string s_varWhereApparentPreviewTrue = $@"
+    private static readonly string s_varWhereApparentPreviewTrue = $@"
 using System;
 class C{{
     void Method()
@@ -253,7 +253,7 @@ class C{{
     }}
 }}";
 
-		private static readonly string s_varWherePossiblePreviewFalse = $@"
+    private static readonly string s_varWherePossiblePreviewFalse = $@"
 using System;
 class C{{
     void Init()
@@ -264,7 +264,7 @@ class C{{
     }}
 }}";
 
-		private static readonly string s_varWherePossiblePreviewTrue = $@"
+    private static readonly string s_varWherePossiblePreviewTrue = $@"
 using System;
 class C{{
     void Init()
@@ -275,7 +275,7 @@ class C{{
     }}
 }}";
 
-		private static readonly string s_preferThrowExpression = $@"
+    private static readonly string s_preferThrowExpression = $@"
 using System;
 
 class C
@@ -303,7 +303,7 @@ class C
     }}
 }}
 ";
-		private static readonly string s_preferCoalesceExpression = $@"
+    private static readonly string s_preferCoalesceExpression = $@"
 using System;
 
 class C
@@ -328,7 +328,7 @@ class C
 }}
 ";
 
-		private static readonly string s_preferConditionalDelegateCall = $@"
+    private static readonly string s_preferConditionalDelegateCall = $@"
 using System;
 
 class C
@@ -355,7 +355,7 @@ class C
 }}
 ";
 
-		private static readonly string s_preferNullPropagation = $@"
+    private static readonly string s_preferNullPropagation = $@"
 using System;
 
 class C
@@ -378,7 +378,7 @@ class C
 }}
 ";
 
-		private static readonly string s_preferPatternMatchingOverAsWithNullCheck = $@"
+    private static readonly string s_preferPatternMatchingOverAsWithNullCheck = $@"
 class C
 {{
     void M1()
@@ -402,8 +402,8 @@ class C
     }}
 }}
 ";
-	
-		private static readonly string s_preferConditionalExpressionOverIfWithAssignments = $@"
+  
+    private static readonly string s_preferConditionalExpressionOverIfWithAssignments = $@"
 class C
 {{
     void M()
@@ -427,7 +427,7 @@ class C
 }}
 ";
 
-		private static readonly string s_preferConditionalExpressionOverIfWithReturns = $@"
+    private static readonly string s_preferConditionalExpressionOverIfWithReturns = $@"
 class C
 {{
     void M()
@@ -450,7 +450,7 @@ class C
 }}
 ";
 
-		private static readonly string s_preferPatternMatchingOverIsWithCastCheck = $@"
+    private static readonly string s_preferPatternMatchingOverIsWithCastCheck = $@"
 class C
 {{
     void M1()
@@ -475,7 +475,7 @@ class C
 }}
 ";
 
-		private static readonly string s_preferObjectInitializer = $@"
+    private static readonly string s_preferObjectInitializer = $@"
 using System;
 
 class Customer
@@ -503,7 +503,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferCollectionInitializer = $@"
+    private static readonly string s_preferCollectionInitializer = $@"
 using System.Collections.Generic;
 
 class Customer
@@ -535,7 +535,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferExplicitTupleName = $@"
+    private static readonly string s_preferExplicitTupleName = $@"
 class Customer
 {{
     void M1()
@@ -559,7 +559,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferSimpleDefaultExpression = $@"
+    private static readonly string s_preferSimpleDefaultExpression = $@"
 using System.Threading;
 
 class Customer1
@@ -578,7 +578,7 @@ class Customer2
 }}
 ";
 
-		private static readonly string s_preferInferredTupleName = $@"
+    private static readonly string s_preferInferredTupleName = $@"
 using System.Threading;
 
 class Customer
@@ -600,7 +600,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferInferredAnonymousTypeMemberName = $@"
+    private static readonly string s_preferInferredAnonymousTypeMemberName = $@"
 using System.Threading;
 
 class Customer
@@ -622,7 +622,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferInlinedVariableDeclaration = $@"
+    private static readonly string s_preferInlinedVariableDeclaration = $@"
 using System;
 
 class Customer
@@ -649,7 +649,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferDeconstructedVariableDeclaration = $@"
+    private static readonly string s_preferDeconstructedVariableDeclaration = $@"
 using System;
 
 class Customer
@@ -679,7 +679,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferBraces = $@"
+    private static readonly string s_preferBraces = $@"
 using System;
 
 class Customer
@@ -706,7 +706,7 @@ class Customer
     }}
 }}
 ";
-		private static readonly string s_doNotPreferBraces = $@"
+    private static readonly string s_doNotPreferBraces = $@"
 using System;
 
 class Customer
@@ -739,7 +739,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferBracesWhenMultiline = $@"
+    private static readonly string s_preferBracesWhenMultiline = $@"
 using System;
 
 class Customer
@@ -775,7 +775,7 @@ class Customer
     }}
 }}
 ";
-		private static readonly string s_preferAutoProperties = $@"
+    private static readonly string s_preferAutoProperties = $@"
 using System;
 
 class Customer1
@@ -802,7 +802,7 @@ class Customer2
 }}
 ";
 
-		private static readonly string s_preferLocalFunctionOverAnonymousFunction = $@"
+    private static readonly string s_preferLocalFunctionOverAnonymousFunction = $@"
 using System;
 
 class Customer
@@ -831,7 +831,7 @@ class Customer
 }}
 ";
 
-		private static readonly string s_preferIsNullOverReferenceEquals = $@"
+    private static readonly string s_preferIsNullOverReferenceEquals = $@"
 using System;
 
 class Customer
@@ -861,9 +861,9 @@ class Customer
 }}
 ";
 
-		#region expression and block bodies
+    #region expression and block bodies
 
-		private const string s_preferExpressionBodyForMethods = @"
+    private const string s_preferExpressionBodyForMethods = @"
 using System;
 
 //[
@@ -876,7 +876,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferBlockBodyForMethods = @"
+    private const string s_preferBlockBodyForMethods = @"
 using System;
 
 //[
@@ -892,7 +892,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferExpressionBodyForConstructors = @"
+    private const string s_preferExpressionBodyForConstructors = @"
 using System;
 
 //[
@@ -905,7 +905,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferBlockBodyForConstructors = @"
+    private const string s_preferBlockBodyForConstructors = @"
 using System;
 
 //[
@@ -921,7 +921,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferExpressionBodyForOperators = @"
+    private const string s_preferExpressionBodyForOperators = @"
 using System;
 
 struct ComplexNumber
@@ -933,7 +933,7 @@ struct ComplexNumber
 }
 ";
 
-		private const string s_preferBlockBodyForOperators = @"
+    private const string s_preferBlockBodyForOperators = @"
 using System;
 
 struct ComplexNumber
@@ -947,7 +947,7 @@ struct ComplexNumber
 }
 ";
 
-		private const string s_preferExpressionBodyForProperties = @"
+    private const string s_preferExpressionBodyForProperties = @"
 using System;
 
 //[
@@ -959,7 +959,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferBlockBodyForProperties = @"
+    private const string s_preferBlockBodyForProperties = @"
 using System;
 
 //[
@@ -971,7 +971,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferExpressionBodyForAccessors = @"
+    private const string s_preferExpressionBodyForAccessors = @"
 using System;
 
 //[
@@ -987,7 +987,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferBlockBodyForAccessors = @"
+    private const string s_preferBlockBodyForAccessors = @"
 using System;
 
 //[
@@ -1003,7 +1003,7 @@ class Customer
 //]
 ";
 
-		private const string s_preferExpressionBodyForIndexers = @"
+    private const string s_preferExpressionBodyForIndexers = @"
 using System;
 
 //[
@@ -1015,7 +1015,7 @@ class List<T>
 //]
 ";
 
-		private const string s_preferBlockBodyForIndexers = @"
+    private const string s_preferBlockBodyForIndexers = @"
 using System;
 
 //[
@@ -1027,7 +1027,7 @@ class List<T>
 //]
 ";
 
-		private static readonly string s_preferReadonly = $@"
+    private static readonly string s_preferReadonly = $@"
 class Customer1
 {{
 //[
@@ -1046,11 +1046,11 @@ class Customer2
 }}
 ";
 
-		#endregion
+    #endregion
 
-		#region arithmetic binary parentheses
+    #region arithmetic binary parentheses
 
-		private readonly string s_arithmeticBinaryAlwaysForClarity = $@"
+    private readonly string s_arithmeticBinaryAlwaysForClarity = $@"
 class C
 {{
     void M()
@@ -1066,7 +1066,7 @@ class C
 }}
 ";
 
-		private readonly string s_arithmeticBinaryNeverIfUnnecessary = $@"
+    private readonly string s_arithmeticBinaryNeverIfUnnecessary = $@"
 class C
 {{
     void M()
@@ -1082,11 +1082,11 @@ class C
 }}
 ";
 
-		#endregion
+    #endregion
 
-		#region relational binary parentheses
+    #region relational binary parentheses
 
-		private readonly string s_relationalBinaryIgnore = $@"
+    private readonly string s_relationalBinaryIgnore = $@"
 class C
 {{
     void M()
@@ -1099,7 +1099,7 @@ class C
 }}
 ";
 
-		private readonly string s_relationalBinaryNeverIfUnnecessary = $@"
+    private readonly string s_relationalBinaryNeverIfUnnecessary = $@"
 class C
 {{
     void M()
@@ -1115,11 +1115,11 @@ class C
 }}
 ";
 
-		#endregion
-	
-		#region other binary parentheses
+    #endregion
+  
+    #region other binary parentheses
 
-		private readonly string s_otherBinaryAlwaysForClarity = $@"
+    private readonly string s_otherBinaryAlwaysForClarity = $@"
 class C
 {{
     void M()
@@ -1135,7 +1135,7 @@ class C
 }}
 ";
 
-		private readonly string s_otherBinaryNeverIfUnnecessary = $@"
+    private readonly string s_otherBinaryNeverIfUnnecessary = $@"
 class C
 {{
     void M()
@@ -1151,11 +1151,11 @@ class C
 }}
 ";
 
-		#endregion
+    #endregion
 
-		#region other parentheses
+    #region other parentheses
 
-		private readonly string s_otherParenthesesIgnore = $@"
+    private readonly string s_otherParenthesesIgnore = $@"
 class C
 {{
     void M()
@@ -1168,7 +1168,7 @@ class C
 }}
 ";
 
-		private readonly string s_otherParenthesesNeverIfUnnecessary = $@"
+    private readonly string s_otherParenthesesNeverIfUnnecessary = $@"
 class C
 {{
     void M()
@@ -1184,190 +1184,190 @@ class C
 }}
 ";
 
-		#endregion
+    #endregion
 
-		#endregion
+    #endregion
 
-		internal StyleViewModel (OptionSet optionSet, IServiceProvider serviceProvider) : base (optionSet, serviceProvider, LanguageNames.CSharp)
-		{
-			//var collectionView = (ListCollectionView)CollectionViewSource.GetDefaultView (CodeStyleItems);
-			//collectionView.GroupDescriptions.Add (new PropertyGroupDescription (nameof (AbstractCodeStyleOptionViewModel.GroupName)));
+    internal StyleViewModel (OptionSet optionSet, IServiceProvider serviceProvider) : base (optionSet, serviceProvider, LanguageNames.CSharp)
+    {
+      //var collectionView = (ListCollectionView)CollectionViewSource.GetDefaultView (CodeStyleItems);
+      //collectionView.GroupDescriptions.Add (new PropertyGroupDescription (nameof (AbstractCodeStyleOptionViewModel.GroupName)));
 
-			var qualifyGroupTitle = GettextCatalog.GetString ("'this.' preferences:");
-			var predefinedTypesGroupTitle = GettextCatalog.GetString("predefined type preferences:");
-			var varGroupTitle = GettextCatalog.GetString ("'var' preferences:");
-			var nullCheckingGroupTitle = GettextCatalog.GetString ("'null' checking:");
-			var fieldGroupTitle = GettextCatalog.GetString("Field preferences:");
-			var codeBlockPreferencesGroupTitle = GettextCatalog.GetString("Code block preferences:");
-			var expressionPreferencesGroupTitle = GettextCatalog.GetString("Expression preferences:");
-			var variablePreferencesGroupTitle = GettextCatalog.GetString("Variable preferences:");
+      var qualifyGroupTitle = GettextCatalog.GetString ("'this.' preferences:");
+      var predefinedTypesGroupTitle = GettextCatalog.GetString("predefined type preferences:");
+      var varGroupTitle = GettextCatalog.GetString ("'var' preferences:");
+      var nullCheckingGroupTitle = GettextCatalog.GetString ("'null' checking:");
+      var fieldGroupTitle = GettextCatalog.GetString("Field preferences:");
+      var codeBlockPreferencesGroupTitle = GettextCatalog.GetString("Code block preferences:");
+      var expressionPreferencesGroupTitle = GettextCatalog.GetString("Expression preferences:");
+      var variablePreferencesGroupTitle = GettextCatalog.GetString("Variable preferences:");
 
-			var qualifyMemberAccessPreferences = new List<CodeStylePreference>
-			{
-				new CodeStylePreference(GettextCatalog.GetString("Prefer 'this.'"), isChecked: true),
-				new CodeStylePreference(GettextCatalog.GetString("Do not prefer 'this.'"), isChecked: false),
-			};
+      var qualifyMemberAccessPreferences = new List<CodeStylePreference>
+      {
+        new CodeStylePreference(GettextCatalog.GetString("Prefer 'this.'"), isChecked: true),
+        new CodeStylePreference(GettextCatalog.GetString("Do not prefer 'this.'"), isChecked: false),
+      };
 
-			var predefinedTypesPreferences = new List<CodeStylePreference>
-			{
-				new CodeStylePreference(GettextCatalog.GetString("Prefer predefined type"), isChecked: true),
-				new CodeStylePreference(GettextCatalog.GetString("Prefer framework type"), isChecked: false),
-			};
+      var predefinedTypesPreferences = new List<CodeStylePreference>
+      {
+        new CodeStylePreference(GettextCatalog.GetString("Prefer predefined type"), isChecked: true),
+        new CodeStylePreference(GettextCatalog.GetString("Prefer framework type"), isChecked: false),
+      };
 
-			var typeStylePreferences = new List<CodeStylePreference>
-			{
-				new CodeStylePreference(GettextCatalog.GetString("Prefer 'var'"), isChecked: true),
-				new CodeStylePreference(GettextCatalog.GetString("Prefer explicit type"), isChecked: false),
-			};
+      var typeStylePreferences = new List<CodeStylePreference>
+      {
+        new CodeStylePreference(GettextCatalog.GetString("Prefer 'var'"), isChecked: true),
+        new CodeStylePreference(GettextCatalog.GetString("Prefer explicit type"), isChecked: false),
+      };
 
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyFieldAccess, GettextCatalog.GetString ("Qualify field access with 'this'"), s_fieldDeclarationPreviewTrue, s_fieldDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyPropertyAccess, GettextCatalog.GetString ("Qualify property access with 'this'"), s_propertyDeclarationPreviewTrue, s_propertyDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyMethodAccess, GettextCatalog.GetString ("Qualify method access with 'this'"), s_methodDeclarationPreviewTrue, s_methodDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyEventAccess, GettextCatalog.GetString ("Qualify event access with 'this'"), s_eventDeclarationPreviewTrue, s_eventDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyFieldAccess, GettextCatalog.GetString ("Qualify field access with 'this'"), s_fieldDeclarationPreviewTrue, s_fieldDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyPropertyAccess, GettextCatalog.GetString ("Qualify property access with 'this'"), s_propertyDeclarationPreviewTrue, s_propertyDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyMethodAccess, GettextCatalog.GetString ("Qualify method access with 'this'"), s_methodDeclarationPreviewTrue, s_methodDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.QualifyEventAccess, GettextCatalog.GetString ("Qualify event access with 'this'"), s_eventDeclarationPreviewTrue, s_eventDeclarationPreviewFalse, this, optionSet, qualifyGroupTitle, qualifyMemberAccessPreferences));
 
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferIntrinsicPredefinedTypeKeywordInDeclaration, GettextCatalog.GetString("For locals, parameters and members"), s_intrinsicPreviewDeclarationTrue, s_intrinsicPreviewDeclarationFalse, this, optionSet, predefinedTypesGroupTitle, predefinedTypesPreferences));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferIntrinsicPredefinedTypeKeywordInMemberAccess, GettextCatalog.GetString("For member access expressions"), s_intrinsicPreviewMemberAccessTrue, s_intrinsicPreviewMemberAccessFalse, this, optionSet, predefinedTypesGroupTitle, predefinedTypesPreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferIntrinsicPredefinedTypeKeywordInDeclaration, GettextCatalog.GetString("For locals, parameters and members"), s_intrinsicPreviewDeclarationTrue, s_intrinsicPreviewDeclarationFalse, this, optionSet, predefinedTypesGroupTitle, predefinedTypesPreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferIntrinsicPredefinedTypeKeywordInMemberAccess, GettextCatalog.GetString("For member access expressions"), s_intrinsicPreviewMemberAccessTrue, s_intrinsicPreviewMemberAccessFalse, this, optionSet, predefinedTypesGroupTitle, predefinedTypesPreferences));
 
-			// Use var
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.VarForBuiltInTypes, GettextCatalog.GetString("For built-in types"), s_varForIntrinsicsPreviewTrue, s_varForIntrinsicsPreviewFalse, this, optionSet, varGroupTitle, typeStylePreferences));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.VarWhenTypeIsApparent, GettextCatalog.GetString("When variable type is apparent"), s_varWhereApparentPreviewTrue, s_varWhereApparentPreviewFalse, this, optionSet, varGroupTitle, typeStylePreferences));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.VarElsewhere, GettextCatalog.GetString("Elsewhere"), s_varWherePossiblePreviewTrue, s_varWherePossiblePreviewFalse, this, optionSet, varGroupTitle, typeStylePreferences));
+      // Use var
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.VarForBuiltInTypes, GettextCatalog.GetString("For built-in types"), s_varForIntrinsicsPreviewTrue, s_varForIntrinsicsPreviewFalse, this, optionSet, varGroupTitle, typeStylePreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.VarWhenTypeIsApparent, GettextCatalog.GetString("When variable type is apparent"), s_varWhereApparentPreviewTrue, s_varWhereApparentPreviewFalse, this, optionSet, varGroupTitle, typeStylePreferences));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.VarElsewhere, GettextCatalog.GetString("Elsewhere"), s_varWherePossiblePreviewTrue, s_varWherePossiblePreviewFalse, this, optionSet, varGroupTitle, typeStylePreferences));
 
-			// Code block
-			AddBracesOptions (optionSet, codeBlockPreferencesGroupTitle);
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferAutoProperties, GettextCatalog.GetString("Prefer auto properties"), s_preferAutoProperties, s_preferAutoProperties, this, optionSet, codeBlockPreferencesGroupTitle));
+      // Code block
+      AddBracesOptions (optionSet, codeBlockPreferencesGroupTitle);
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferAutoProperties, GettextCatalog.GetString("Prefer auto properties"), s_preferAutoProperties, s_preferAutoProperties, this, optionSet, codeBlockPreferencesGroupTitle));
 
-			AddParenthesesOptions (Options);
+      AddParenthesesOptions (Options);
 
-			// Expression preferences
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferObjectInitializer, GettextCatalog.GetString("Prefer object initializer"), s_preferObjectInitializer, s_preferObjectInitializer, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferCollectionInitializer, GettextCatalog.GetString("Prefer collection initializer"), s_preferCollectionInitializer, s_preferCollectionInitializer, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferPatternMatchingOverIsWithCastCheck, GettextCatalog.GetString ("Prefer pattern matching over 'is' with 'cast' check"), s_preferPatternMatchingOverIsWithCastCheck, s_preferPatternMatchingOverIsWithCastCheck, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferPatternMatchingOverAsWithNullCheck, GettextCatalog.GetString("Prefer pattern matching over 'as' with 'null' check"), s_preferPatternMatchingOverAsWithNullCheck, s_preferPatternMatchingOverAsWithNullCheck, this, optionSet, expressionPreferencesGroupTitle));
-			//CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferConditionalExpressionOverAssignment, GettextCatalog.GetString("Prefer conditional expression over 'if' with assignments"), s_preferConditionalExpressionOverIfWithAssignments, s_preferConditionalExpressionOverIfWithAssignments, this, optionSet, expressionPreferencesGroupTitle));
-			//CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferConditionalExpressionOverReturn, GettextCatalog.GetString("Prefer conditional expression over 'if' with returns"), s_preferConditionalExpressionOverIfWithReturns, s_preferConditionalExpressionOverIfWithReturns, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferExplicitTupleNames, GettextCatalog.GetString("Prefer explicit tuple name"), s_preferExplicitTupleName, s_preferExplicitTupleName, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferSimpleDefaultExpression, GettextCatalog.GetString("Prefer simple 'default' expression"), s_preferSimpleDefaultExpression, s_preferSimpleDefaultExpression, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferInferredTupleNames, GettextCatalog.GetString("Prefer inferred tuple element names"), s_preferInferredTupleName, s_preferInferredTupleName, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferInferredAnonymousTypeMemberNames, GettextCatalog.GetString("Prefer inferred anonymous type member names"), s_preferInferredAnonymousTypeMemberName, s_preferInferredAnonymousTypeMemberName, this, optionSet, expressionPreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferLocalOverAnonymousFunction, GettextCatalog.GetString("Prefer local function over anonymous function"), s_preferLocalFunctionOverAnonymousFunction, s_preferLocalFunctionOverAnonymousFunction, this, optionSet, expressionPreferencesGroupTitle));
+      // Expression preferences
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferObjectInitializer, GettextCatalog.GetString("Prefer object initializer"), s_preferObjectInitializer, s_preferObjectInitializer, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferCollectionInitializer, GettextCatalog.GetString("Prefer collection initializer"), s_preferCollectionInitializer, s_preferCollectionInitializer, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferPatternMatchingOverIsWithCastCheck, GettextCatalog.GetString ("Prefer pattern matching over 'is' with 'cast' check"), s_preferPatternMatchingOverIsWithCastCheck, s_preferPatternMatchingOverIsWithCastCheck, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferPatternMatchingOverAsWithNullCheck, GettextCatalog.GetString("Prefer pattern matching over 'as' with 'null' check"), s_preferPatternMatchingOverAsWithNullCheck, s_preferPatternMatchingOverAsWithNullCheck, this, optionSet, expressionPreferencesGroupTitle));
+      //CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferConditionalExpressionOverAssignment, GettextCatalog.GetString("Prefer conditional expression over 'if' with assignments"), s_preferConditionalExpressionOverIfWithAssignments, s_preferConditionalExpressionOverIfWithAssignments, this, optionSet, expressionPreferencesGroupTitle));
+      //CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferConditionalExpressionOverReturn, GettextCatalog.GetString("Prefer conditional expression over 'if' with returns"), s_preferConditionalExpressionOverIfWithReturns, s_preferConditionalExpressionOverIfWithReturns, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferExplicitTupleNames, GettextCatalog.GetString("Prefer explicit tuple name"), s_preferExplicitTupleName, s_preferExplicitTupleName, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferSimpleDefaultExpression, GettextCatalog.GetString("Prefer simple 'default' expression"), s_preferSimpleDefaultExpression, s_preferSimpleDefaultExpression, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferInferredTupleNames, GettextCatalog.GetString("Prefer inferred tuple element names"), s_preferInferredTupleName, s_preferInferredTupleName, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferInferredAnonymousTypeMemberNames, GettextCatalog.GetString("Prefer inferred anonymous type member names"), s_preferInferredAnonymousTypeMemberName, s_preferInferredAnonymousTypeMemberName, this, optionSet, expressionPreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferLocalOverAnonymousFunction, GettextCatalog.GetString("Prefer local function over anonymous function"), s_preferLocalFunctionOverAnonymousFunction, s_preferLocalFunctionOverAnonymousFunction, this, optionSet, expressionPreferencesGroupTitle));
 
-			AddExpressionBodyOptions (optionSet, expressionPreferencesGroupTitle);
+      AddExpressionBodyOptions (optionSet, expressionPreferencesGroupTitle);
 
-			// Variable preferences
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferInlinedVariableDeclaration, GettextCatalog.GetString("Prefer inlined variable declaration"), s_preferInlinedVariableDeclaration, s_preferInlinedVariableDeclaration, this, optionSet, variablePreferencesGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferDeconstructedVariableDeclaration, GettextCatalog.GetString("Prefer deconstructed variable declaration"), s_preferDeconstructedVariableDeclaration, s_preferDeconstructedVariableDeclaration, this, optionSet, variablePreferencesGroupTitle));
+      // Variable preferences
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferInlinedVariableDeclaration, GettextCatalog.GetString("Prefer inlined variable declaration"), s_preferInlinedVariableDeclaration, s_preferInlinedVariableDeclaration, this, optionSet, variablePreferencesGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferDeconstructedVariableDeclaration, GettextCatalog.GetString("Prefer deconstructed variable declaration"), s_preferDeconstructedVariableDeclaration, s_preferDeconstructedVariableDeclaration, this, optionSet, variablePreferencesGroupTitle));
 
-			// Null preferences.
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferThrowExpression, GettextCatalog.GetString("Prefer throw-expression"), s_preferThrowExpression, s_preferThrowExpression, this, optionSet, nullCheckingGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferConditionalDelegateCall, GettextCatalog.GetString("Prefer conditional delegate call"), s_preferConditionalDelegateCall, s_preferConditionalDelegateCall, this, optionSet, nullCheckingGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferCoalesceExpression, GettextCatalog.GetString("Prefer coalesce expression"), s_preferCoalesceExpression, s_preferCoalesceExpression, this, optionSet, nullCheckingGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferNullPropagation, GettextCatalog.GetString("Prefer null propagation"), s_preferNullPropagation, s_preferNullPropagation, this, optionSet, nullCheckingGroupTitle));
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferIsNullCheckOverReferenceEqualityMethod, GettextCatalog.GetString("Prefer 'is null' for reference equality checks"), s_preferIsNullOverReferenceEquals, s_preferIsNullOverReferenceEquals, this, optionSet, nullCheckingGroupTitle));
+      // Null preferences.
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferThrowExpression, GettextCatalog.GetString("Prefer throw-expression"), s_preferThrowExpression, s_preferThrowExpression, this, optionSet, nullCheckingGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CSharpCodeStyleOptions.PreferConditionalDelegateCall, GettextCatalog.GetString("Prefer conditional delegate call"), s_preferConditionalDelegateCall, s_preferConditionalDelegateCall, this, optionSet, nullCheckingGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferCoalesceExpression, GettextCatalog.GetString("Prefer coalesce expression"), s_preferCoalesceExpression, s_preferCoalesceExpression, this, optionSet, nullCheckingGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferNullPropagation, GettextCatalog.GetString("Prefer null propagation"), s_preferNullPropagation, s_preferNullPropagation, this, optionSet, nullCheckingGroupTitle));
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferIsNullCheckOverReferenceEqualityMethod, GettextCatalog.GetString("Prefer 'is null' for reference equality checks"), s_preferIsNullOverReferenceEquals, s_preferIsNullOverReferenceEquals, this, optionSet, nullCheckingGroupTitle));
 
-			// Field preferences.
-			CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferReadonly, GettextCatalog.GetString("Prefer readonly"), s_preferReadonly, s_preferReadonly, this, optionSet, fieldGroupTitle));
-		}
+      // Field preferences.
+      CodeStyleItems.Add (new BooleanCodeStyleOptionViewModel (CodeStyleOptions.PreferReadonly, GettextCatalog.GetString("Prefer readonly"), s_preferReadonly, s_preferReadonly, this, optionSet, fieldGroupTitle));
+    }
 
 
-		private void AddBracesOptions (OptionSet optionSet, string bracesPreferenceGroupTitle)
-		{
-			var bracesPreferences = new List<CodeStylePreference>
-			{
-				new CodeStylePreference(GettextCatalog.GetString("Yes"), isChecked: false),
-				new CodeStylePreference(GettextCatalog.GetString("No"), isChecked: false),
-				new CodeStylePreference(GettextCatalog.GetString("When on multiple lines"), isChecked: false),
-			};
+    private void AddBracesOptions (OptionSet optionSet, string bracesPreferenceGroupTitle)
+    {
+      var bracesPreferences = new List<CodeStylePreference>
+      {
+        new CodeStylePreference(GettextCatalog.GetString("Yes"), isChecked: false),
+        new CodeStylePreference(GettextCatalog.GetString("No"), isChecked: false),
+        new CodeStylePreference(GettextCatalog.GetString("When on multiple lines"), isChecked: false),
+      };
 
-			var enumValues = new [] { PreferBracesPreference.Always, PreferBracesPreference.None, PreferBracesPreference.WhenMultiline };
+      var enumValues = new [] { PreferBracesPreference.Always, PreferBracesPreference.None, PreferBracesPreference.WhenMultiline };
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<PreferBracesPreference> (
-				CSharpCodeStyleOptions.PreferBraces,
-				GettextCatalog.GetString ("Prefer Braces"),
-				enumValues,
-				new [] { s_preferBraces, s_doNotPreferBraces, s_preferBracesWhenMultiline },
-				this, optionSet, bracesPreferenceGroupTitle, bracesPreferences));
-		}
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<PreferBracesPreference> (
+        CSharpCodeStyleOptions.PreferBraces,
+        GettextCatalog.GetString ("Prefer Braces"),
+        enumValues,
+        new [] { s_preferBraces, s_doNotPreferBraces, s_preferBracesWhenMultiline },
+        this, optionSet, bracesPreferenceGroupTitle, bracesPreferences));
+    }
 
-		private void AddParenthesesOptions (OptionSet optionSet)
-		{ // CodeStyleOptions atm unsupported - implement in one of the next rosyln releases.
-			//AddParenthesesOption (
-			//	LanguageNames.CSharp, optionSet, CodeStyleOptions.ArithmeticBinaryParentheses,
-			//	GettextCatalog.GetString("In arithmetic operators:  *   /   %   +   -   <<   >>   &   ^   |"),
-			//	new [] { s_arithmeticBinaryAlwaysForClarity, s_arithmeticBinaryNeverIfUnnecessary },
-			//	isIgnoreOption: false);
+    private void AddParenthesesOptions (OptionSet optionSet)
+    { // CodeStyleOptions atm unsupported - implement in one of the next rosyln releases.
+      //AddParenthesesOption (
+      //  LanguageNames.CSharp, optionSet, CodeStyleOptions.ArithmeticBinaryParentheses,
+      //  GettextCatalog.GetString("In arithmetic operators:  *   /   %   +   -   <<   >>   &   ^   |"),
+      //  new [] { s_arithmeticBinaryAlwaysForClarity, s_arithmeticBinaryNeverIfUnnecessary },
+      //  isIgnoreOption: false);
 
-			//AddParenthesesOption (
-			//	LanguageNames.CSharp, optionSet, CodeStyleOptions.OtherBinaryParentheses,
-			//	GettextCatalog.GetString("In other binary operators:  &&   ||   ??"),
-			//	new [] { s_otherBinaryAlwaysForClarity, s_otherBinaryNeverIfUnnecessary },
-			//	isIgnoreOption: false);
+      //AddParenthesesOption (
+      //  LanguageNames.CSharp, optionSet, CodeStyleOptions.OtherBinaryParentheses,
+      //  GettextCatalog.GetString("In other binary operators:  &&   ||   ??"),
+      //  new [] { s_otherBinaryAlwaysForClarity, s_otherBinaryNeverIfUnnecessary },
+      //  isIgnoreOption: false);
 
-			//AddParenthesesOption (
-			//	LanguageNames.CSharp, optionSet, CodeStyleOptions.RelationalBinaryParentheses,
-			//	GettextCatalog.GetString("In relational operators:  <   >   <=   >=   is   as   ==   !="),
-			//	new [] { s_relationalBinaryIgnore, s_relationalBinaryNeverIfUnnecessary },
-			//	isIgnoreOption: true);
+      //AddParenthesesOption (
+      //  LanguageNames.CSharp, optionSet, CodeStyleOptions.RelationalBinaryParentheses,
+      //  GettextCatalog.GetString("In relational operators:  <   >   <=   >=   is   as   ==   !="),
+      //  new [] { s_relationalBinaryIgnore, s_relationalBinaryNeverIfUnnecessary },
+      //  isIgnoreOption: true);
 
-			//AddParenthesesOption (
-				//LanguageNames.CSharp, optionSet, CodeStyleOptions.OtherParentheses,
-				//GettextCatalog.GetString("In_other_operators,
-				//new [] { s_otherParenthesesIgnore, s_otherParenthesesNeverIfUnnecessary },
-				//isIgnoreOption: true);
-		}
+      //AddParenthesesOption (
+        //LanguageNames.CSharp, optionSet, CodeStyleOptions.OtherParentheses,
+        //GettextCatalog.GetString("In_other_operators,
+        //new [] { s_otherParenthesesIgnore, s_otherParenthesesNeverIfUnnecessary },
+        //isIgnoreOption: true);
+    }
 
-		private void AddExpressionBodyOptions (OptionSet optionSet, string expressionPreferencesGroupTitle)
-		{
-			var expressionBodyPreferences = new List<CodeStylePreference>
-			{
-				new CodeStylePreference(GettextCatalog.GetString("Never"), isChecked: false),
-				new CodeStylePreference(GettextCatalog.GetString("When possible"), isChecked: false),
-				new CodeStylePreference(GettextCatalog.GetString("When on single line"), isChecked: false),
-			};
+    private void AddExpressionBodyOptions (OptionSet optionSet, string expressionPreferencesGroupTitle)
+    {
+      var expressionBodyPreferences = new List<CodeStylePreference>
+      {
+        new CodeStylePreference(GettextCatalog.GetString("Never"), isChecked: false),
+        new CodeStylePreference(GettextCatalog.GetString("When possible"), isChecked: false),
+        new CodeStylePreference(GettextCatalog.GetString("When on single line"), isChecked: false),
+      };
 
-			var enumValues = new [] { ExpressionBodyPreference.Never, ExpressionBodyPreference.WhenPossible, ExpressionBodyPreference.WhenOnSingleLine };
+      var enumValues = new [] { ExpressionBodyPreference.Never, ExpressionBodyPreference.WhenPossible, ExpressionBodyPreference.WhenOnSingleLine };
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
-				CSharpCodeStyleOptions.PreferExpressionBodiedMethods,
-				GettextCatalog.GetString("Use expression body for methods"),
-				enumValues,
-				new [] { s_preferBlockBodyForMethods, s_preferExpressionBodyForMethods, s_preferExpressionBodyForMethods },
-				this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
+        CSharpCodeStyleOptions.PreferExpressionBodiedMethods,
+        GettextCatalog.GetString("Use expression body for methods"),
+        enumValues,
+        new [] { s_preferBlockBodyForMethods, s_preferExpressionBodyForMethods, s_preferExpressionBodyForMethods },
+        this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
-				CSharpCodeStyleOptions.PreferExpressionBodiedConstructors,
-				GettextCatalog.GetString("Use expression body for constructors"),
-				enumValues,
-				new [] { s_preferBlockBodyForConstructors, s_preferExpressionBodyForConstructors, s_preferExpressionBodyForConstructors },
-				this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
+        CSharpCodeStyleOptions.PreferExpressionBodiedConstructors,
+        GettextCatalog.GetString("Use expression body for constructors"),
+        enumValues,
+        new [] { s_preferBlockBodyForConstructors, s_preferExpressionBodyForConstructors, s_preferExpressionBodyForConstructors },
+        this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
-				CSharpCodeStyleOptions.PreferExpressionBodiedOperators,
-				GettextCatalog.GetString("Use expression body for operators"),
-				enumValues,
-				new [] { s_preferBlockBodyForOperators, s_preferExpressionBodyForOperators, s_preferExpressionBodyForOperators },
-				this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
+        CSharpCodeStyleOptions.PreferExpressionBodiedOperators,
+        GettextCatalog.GetString("Use expression body for operators"),
+        enumValues,
+        new [] { s_preferBlockBodyForOperators, s_preferExpressionBodyForOperators, s_preferExpressionBodyForOperators },
+        this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
-				CSharpCodeStyleOptions.PreferExpressionBodiedProperties,
-				GettextCatalog.GetString("Use expression body for properties"),
-				enumValues,
-				new [] { s_preferBlockBodyForProperties, s_preferExpressionBodyForProperties, s_preferExpressionBodyForProperties },
-				this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
+        CSharpCodeStyleOptions.PreferExpressionBodiedProperties,
+        GettextCatalog.GetString("Use expression body for properties"),
+        enumValues,
+        new [] { s_preferBlockBodyForProperties, s_preferExpressionBodyForProperties, s_preferExpressionBodyForProperties },
+        this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
-				CSharpCodeStyleOptions.PreferExpressionBodiedIndexers,
-				GettextCatalog.GetString("Use expression body for indexers"),
-				enumValues,
-				new [] { s_preferBlockBodyForIndexers, s_preferExpressionBodyForIndexers, s_preferExpressionBodyForIndexers },
-				this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
+        CSharpCodeStyleOptions.PreferExpressionBodiedIndexers,
+        GettextCatalog.GetString("Use expression body for indexers"),
+        enumValues,
+        new [] { s_preferBlockBodyForIndexers, s_preferExpressionBodyForIndexers, s_preferExpressionBodyForIndexers },
+        this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
 
-			CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
-				CSharpCodeStyleOptions.PreferExpressionBodiedAccessors,
-				GettextCatalog.GetString("Use expression body for accessors"),
-				enumValues,
-				new [] { s_preferBlockBodyForAccessors, s_preferExpressionBodyForAccessors, s_preferExpressionBodyForAccessors },
-				this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
-		}
-	}
+      CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ExpressionBodyPreference> (
+        CSharpCodeStyleOptions.PreferExpressionBodiedAccessors,
+        GettextCatalog.GetString("Use expression body for accessors"),
+        enumValues,
+        new [] { s_preferBlockBodyForAccessors, s_preferExpressionBodyForAccessors, s_preferExpressionBodyForAccessors },
+        this, optionSet, expressionPreferencesGroupTitle, expressionBodyPreferences));
+    }
+  }
 }

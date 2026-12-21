@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantToStringCallIssueTests : InspectionActionTestBase
-	{
-		
-		[Test]
-		public void ConcatenationOperator ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantToStringCallIssueTests : InspectionActionTestBase
+  {
+    
+    [Test]
+    public void ConcatenationOperator ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (object i)
@@ -45,11 +45,11 @@ class Foo
 		string s = """" + i.ToString() + """" + i.ToString();
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (object i)
@@ -57,12 +57,12 @@ class Foo
 		string s = """" + i + """" + i;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestValueTypes ()
-		{
-			TestWrongContext<RedundantToStringCallIssue>(@"
+    [Test]
+    public void TestValueTypes ()
+    {
+      TestWrongContext<RedundantToStringCallIssue>(@"
 class Foo
 {
 	void Bar (int i)
@@ -70,13 +70,13 @@ class Foo
 		string s = """" + i.ToString() + """" + i.ToString();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void ConcatenationOperatorWithToStringAsOnlyString ()
-		{
-			var input = @"
+    [Test]
+    public void ConcatenationOperatorWithToStringAsOnlyString ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (int i)
@@ -84,16 +84,16 @@ class Foo
 		string s = i.ToString() + i + i + i + 1.3;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void IgnoresCallsToIFormattableToString ()
-		{
-			var input = @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void IgnoresCallsToIFormattableToString ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (System.DateTime dt)
@@ -101,16 +101,16 @@ class Foo
 		string s = dt.ToString("""", CultureInfo.InvariantCulture) + string.Empty;
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (0, issues.Count);
-		}
-		
-		[Test]
-		public void StringTarget ()
-		{
-			var input = @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (0, issues.Count);
+    }
+    
+    [Test]
+    public void StringTarget ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (string str)
@@ -119,11 +119,11 @@ class Foo
 		string inOperator = """" + str.ToString();
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (string str)
@@ -132,12 +132,12 @@ class Foo
 		string inOperator = """" + str;
 	}
 }");
-		}
-		
-		[Test]
-		public void FormatStringTests ()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void FormatStringTests ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (object i)
@@ -145,11 +145,11 @@ class Foo
 		string s = string.Format(""{0}"", i.ToString());
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (object i)
@@ -157,12 +157,12 @@ class Foo
 		string s = string.Format (""{0}"", i);
 	}
 }");
-		}
-		
-		[Test]
-		public void HandlesNonLiteralFormatParameter ()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void HandlesNonLiteralFormatParameter ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (object i)
@@ -171,11 +171,11 @@ class Foo
 		string s = string.Format(format, i.ToString());
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (object i)
@@ -184,12 +184,12 @@ class Foo
 		string s = string.Format (format, i);
 	}
 }");
-		}
-		
-		[Test]
-		public void FormatStringWithNonObjectParameterTests ()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void FormatStringWithNonObjectParameterTests ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (object i)
@@ -204,11 +204,11 @@ class Foo
 	{
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (object i)
@@ -223,12 +223,12 @@ class Foo
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void FormatMethodWithObjectParamsArray ()
-		{
-			var input = @"
+    }
+    
+    [Test]
+    public void FormatMethodWithObjectParamsArray ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (object i)
@@ -240,11 +240,11 @@ class Foo
 	{
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (object i)
@@ -256,12 +256,12 @@ class Foo
 	{
 	}
 }");
-		}
-		
-		[Test, Ignore("broken")]
-		public void DetectsBlacklistedCalls ()
-		{
-			var input = @"
+    }
+    
+    [Test, Ignore("broken")]
+    public void DetectsBlacklistedCalls ()
+    {
+      var input = @"
 class Foo
 {
 	void Bar (object i)
@@ -271,11 +271,11 @@ class Foo
 		w.WriteLine (i.ToString());
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
-			Assert.AreEqual (2, issues.Count);
-			CheckFix (context, issues, @"
+      
+      TestRefactoringContext context;
+      var issues = GetIssues (new RedundantToStringCallIssue (), input, out context);
+      Assert.AreEqual (2, issues.Count);
+      CheckFix (context, issues, @"
 class Foo
 {
 	void Bar (object i)
@@ -285,7 +285,7 @@ class Foo
 		w.WriteLine (i);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

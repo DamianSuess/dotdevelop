@@ -2,7 +2,7 @@
 // Gendarme.Framework.Engines.OpCodeEngine
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,50 +36,50 @@ using Gendarme.Framework.Helpers;
 
 namespace Gendarme.Framework.Engines {
 
-	/// <summary>
-	/// Build an OpCodeBitmask for each MethodBody. By using the extra data gathered
-	/// by this engine it is possible to short-circuit rule logic early by ensuring
-	/// it does what the rule expects (e.g. check for [call|callvirt] instructions).
-	/// </summary>
-	public class OpCodeEngine : Engine {
+  /// <summary>
+  /// Build an OpCodeBitmask for each MethodBody. By using the extra data gathered
+  /// by this engine it is possible to short-circuit rule logic early by ensuring
+  /// it does what the rule expects (e.g. check for [call|callvirt] instructions).
+  /// </summary>
+  public class OpCodeEngine : Engine {
 
-		static Dictionary<MethodDefinition, OpCodeBitmask> bitmasks = new Dictionary<MethodDefinition, OpCodeBitmask> ();
+    static Dictionary<MethodDefinition, OpCodeBitmask> bitmasks = new Dictionary<MethodDefinition, OpCodeBitmask> ();
 
-		public OpCodeEngine ()
-		{
-		}
+    public OpCodeEngine ()
+    {
+    }
 
-		public override void Initialize (EngineController controller)
-		{
-			base.Initialize (controller);
-			controller.BuildingMethodBody += new EventHandler<EngineEventArgs> (OnMethodBody);
-		}
+    public override void Initialize (EngineController controller)
+    {
+      base.Initialize (controller);
+      controller.BuildingMethodBody += new EventHandler<EngineEventArgs> (OnMethodBody);
+    }
 
-		void OnMethodBody (object sender, EngineEventArgs e)
-		{
-			MethodBody body = (sender as MethodBody);
-			MethodDefinition method = body.Method;
-			// some runners, like the wizard, can run this engine several times
-			// and, in this case, the result won't change
-			if (bitmasks.ContainsKey (method))
-				return;
+    void OnMethodBody (object sender, EngineEventArgs e)
+    {
+      MethodBody body = (sender as MethodBody);
+      MethodDefinition method = body.Method;
+      // some runners, like the wizard, can run this engine several times
+      // and, in this case, the result won't change
+      if (bitmasks.ContainsKey (method))
+        return;
 
-			OpCodeBitmask mask = new OpCodeBitmask ();
-			foreach (Instruction ins in body.Instructions) {
-				mask.Set (ins.OpCode.Code);
-			}
-			bitmasks.Add (method, mask);
-		}
+      OpCodeBitmask mask = new OpCodeBitmask ();
+      foreach (Instruction ins in body.Instructions) {
+        mask.Set (ins.OpCode.Code);
+      }
+      bitmasks.Add (method, mask);
+    }
 
-		// service offered by the engine
+    // service offered by the engine
 
-		public static OpCodeBitmask GetBitmask (MethodDefinition method)
-		{
-			OpCodeBitmask result;
-			if (!bitmasks.TryGetValue (method, out result))
-				return OpCodeBitmask.All;
+    public static OpCodeBitmask GetBitmask (MethodDefinition method)
+    {
+      OpCodeBitmask result;
+      if (!bitmasks.TryGetValue (method, out result))
+        return OpCodeBitmask.All;
 
-			return result;
-		}
-	}
+      return result;
+    }
+  }
 }

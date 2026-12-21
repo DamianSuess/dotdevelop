@@ -30,28 +30,28 @@ using MonoDevelop.Packaging.Gui;
 
 namespace MonoDevelop.Packaging.OptionPanels
 {
-	class ReferenceAssembliesOptionsPanel : OptionsPanel
-	{
-		GtkReferenceAssembliesOptionsPanelWidget widget;
-		PackagingProject project;
+  class ReferenceAssembliesOptionsPanel : OptionsPanel
+  {
+    GtkReferenceAssembliesOptionsPanelWidget widget;
+    PackagingProject project;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new GtkReferenceAssembliesOptionsPanelWidget ();
-			widget.Load (project);
+    public override Control CreatePanelWidget ()
+    {
+      widget = new GtkReferenceAssembliesOptionsPanelWidget ();
+      widget.Load (project);
 
-			return widget;
-		}
+      return widget;
+    }
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			project = dataObject as PackagingProject;
-			base.Initialize (dialog, dataObject);
-		}
+    public override void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      project = dataObject as PackagingProject;
+      base.Initialize (dialog, dataObject);
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.Save (project);
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.Save (project);
+    }
+  }
 }

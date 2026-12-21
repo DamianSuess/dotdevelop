@@ -27,38 +27,38 @@
 
 namespace IlContrast {
 
-	using System;
-	using System.IO;
+  using System;
+  using System.IO;
 
-	public class ComparisonInfo {
+  public class ComparisonInfo {
 
-		string result_path;
-		string base_assembly_path;
-		string target_assembly_path;
+    string result_path;
+    string base_assembly_path;
+    string target_assembly_path;
 
-		public ComparisonInfo (string base_assembly_path, string target_assembly_path, string result_path)
-		{
-			this.base_assembly_path = base_assembly_path;
-			this.target_assembly_path = target_assembly_path;
-			this.result_path = result_path;
-		}
-			
-		public ComparisonInfo (string base_path, string target_path) : this (base_path, target_path, Path.Combine (Application.DeployPath, "temp.html")) {}
+    public ComparisonInfo (string base_assembly_path, string target_assembly_path, string result_path)
+    {
+      this.base_assembly_path = base_assembly_path;
+      this.target_assembly_path = target_assembly_path;
+      this.result_path = result_path;
+    }
+      
+    public ComparisonInfo (string base_path, string target_path) : this (base_path, target_path, Path.Combine (Application.DeployPath, "temp.html")) {}
 
-		public string BaseAssemblyPath {
-			get { return base_assembly_path; }
-			set { base_assembly_path = value; }
-		}
+    public string BaseAssemblyPath {
+      get { return base_assembly_path; }
+      set { base_assembly_path = value; }
+    }
 
-		public string TargetAssemblyPath {
-			get { return target_assembly_path; }
-			set { target_assembly_path = value; }
-		}
+    public string TargetAssemblyPath {
+      get { return target_assembly_path; }
+      set { target_assembly_path = value; }
+    }
 
-		public string ResultPath {
-			get { return result_path; }
-			set { result_path = value; }
-		}
-	}
+    public string ResultPath {
+      get { return result_path; }
+      set { result_path = value; }
+    }
+  }
 }
 

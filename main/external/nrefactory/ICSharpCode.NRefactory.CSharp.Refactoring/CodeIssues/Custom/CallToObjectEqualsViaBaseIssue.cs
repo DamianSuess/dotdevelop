@@ -32,61 +32,61 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Call to base.Equals resolves to Object.Equals, which is reference equality",
-	                  Description = "Finds potentially erroneous calls to Object.Equals.",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
+  [IssueDescription("Call to base.Equals resolves to Object.Equals, which is reference equality",
+                    Description = "Finds potentially erroneous calls to Object.Equals.",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
                       AnalysisDisableKeyword = "BaseObjectEqualsIsObjectEquals")]
-	public class CallToObjectEqualsViaBaseIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<CallToObjectEqualsViaBaseIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+  public class CallToObjectEqualsViaBaseIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<CallToObjectEqualsViaBaseIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
 
-				if (invocationExpression.Arguments.Count != 1) {
-					return;
-				}
-				var memberExpression = invocationExpression.Target as MemberReferenceExpression;
-				if (memberExpression == null || memberExpression.MemberName != "Equals" || !(memberExpression.Target is BaseReferenceExpression)) {
-					return;
-				}
-				var resolveResult = ctx.Resolve(invocationExpression) as InvocationResolveResult;
-				if (resolveResult == null || !resolveResult.Member.DeclaringTypeDefinition.IsKnownType(KnownTypeCode.Object)) {
-					return;
-				}
-				var title = ctx.TranslateString("Call to base.Equals resolves to Object.Equals, which is reference equality");
-				AddIssue(new CodeIssue(invocationExpression, title, GetActions(invocationExpression)));
-			}
+        if (invocationExpression.Arguments.Count != 1) {
+          return;
+        }
+        var memberExpression = invocationExpression.Target as MemberReferenceExpression;
+        if (memberExpression == null || memberExpression.MemberName != "Equals" || !(memberExpression.Target is BaseReferenceExpression)) {
+          return;
+        }
+        var resolveResult = ctx.Resolve(invocationExpression) as InvocationResolveResult;
+        if (resolveResult == null || !resolveResult.Member.DeclaringTypeDefinition.IsKnownType(KnownTypeCode.Object)) {
+          return;
+        }
+        var title = ctx.TranslateString("Call to base.Equals resolves to Object.Equals, which is reference equality");
+        AddIssue(new CodeIssue(invocationExpression, title, GetActions(invocationExpression)));
+      }
 
-			IEnumerable<CodeAction> GetActions(InvocationExpression invocationExpression)
-			{
-				yield return new CodeAction(ctx.TranslateString("Change invocation to call Object.ReferenceEquals"), script => {
-					var args = Enumerable.Concat(new [] { new ThisReferenceExpression() }, invocationExpression.Arguments.Select(arg => arg.Clone()));
-					var newInvocation = MakeInvocation("object.ReferenceEquals", args);
-					script.Replace(invocationExpression, newInvocation);
-				}, invocationExpression);
-				yield return new CodeAction(ctx.TranslateString("Remove 'base.'"), script => {
-					var newInvocation = MakeInvocation("Equals", invocationExpression.Arguments.Select(arg => arg.Clone()));
-					script.Replace(invocationExpression, newInvocation);
-				}, invocationExpression);
-			}
+      IEnumerable<CodeAction> GetActions(InvocationExpression invocationExpression)
+      {
+        yield return new CodeAction(ctx.TranslateString("Change invocation to call Object.ReferenceEquals"), script => {
+          var args = Enumerable.Concat(new [] { new ThisReferenceExpression() }, invocationExpression.Arguments.Select(arg => arg.Clone()));
+          var newInvocation = MakeInvocation("object.ReferenceEquals", args);
+          script.Replace(invocationExpression, newInvocation);
+        }, invocationExpression);
+        yield return new CodeAction(ctx.TranslateString("Remove 'base.'"), script => {
+          var newInvocation = MakeInvocation("Equals", invocationExpression.Arguments.Select(arg => arg.Clone()));
+          script.Replace(invocationExpression, newInvocation);
+        }, invocationExpression);
+      }
 
-			static InvocationExpression MakeInvocation(string memberName, IEnumerable<Expression> unClonedArguments)
-			{
-				return new InvocationExpression(new IdentifierExpression(memberName), unClonedArguments);
-			}
-		}
-	}
+      static InvocationExpression MakeInvocation(string memberName, IEnumerable<Expression> unClonedArguments)
+      {
+        return new InvocationExpression(new IdentifierExpression(memberName), unClonedArguments);
+      }
+    }
+  }
 }
 

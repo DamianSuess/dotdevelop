@@ -29,31 +29,31 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantAttributeParenthesesIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantAttributeParenthesesIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 [Test ()]
 class TestClass { }";
-			var output = @"
+      var output = @"
 [Test]
 class TestClass { }";
-			Test<RedundantAttributeParenthesesIssue> (input, 1, output);
-		}
+      Test<RedundantAttributeParenthesesIssue> (input, 1, output);
+    }
 
-		
-		[Test]
-		public void TestDisable ()
-		{
-			var input = @"
+    
+    [Test]
+    public void TestDisable ()
+    {
+      var input = @"
 // Resharper disable once RedundantAttributeParentheses
 [Test ()]
 class TestClass { }";
-			Test<RedundantAttributeParenthesesIssue> (input, 0);
-		}
+      Test<RedundantAttributeParenthesesIssue> (input, 0);
+    }
 
-	}
+  }
 }

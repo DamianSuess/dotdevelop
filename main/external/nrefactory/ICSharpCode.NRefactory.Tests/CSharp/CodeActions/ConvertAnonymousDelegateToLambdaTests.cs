@@ -29,13 +29,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertAnonymousDelegateToLambdaTests : ContextActionTestBase
-	{
-		[Test]
-		public void BasicTest ()
-		{
-			Test<ConvertAnonymousDelegateToLambdaAction>(@"
+  [TestFixture]
+  public class ConvertAnonymousDelegateToLambdaTests : ContextActionTestBase
+  {
+    [Test]
+    public void BasicTest ()
+    {
+      Test<ConvertAnonymousDelegateToLambdaAction>(@"
 class A
 {
 	void F ()
@@ -50,12 +50,12 @@ class A
 		System.Action<int, int> action = (i1, i2) => System.Console.WriteLine (i1);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void VarDeclaration ()
-		{
-			Test<ConvertAnonymousDelegateToLambdaAction>(@"
+    [Test]
+    public void VarDeclaration ()
+    {
+      Test<ConvertAnonymousDelegateToLambdaAction>(@"
 class A
 {
 	void F ()
@@ -73,12 +73,12 @@ class A
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void ParameterLessDelegate ()
-		{
-			Test<ConvertAnonymousDelegateToLambdaAction>(@"
+    [Test]
+    public void ParameterLessDelegate ()
+    {
+      Test<ConvertAnonymousDelegateToLambdaAction>(@"
 class A
 {
 	void F (int i)
@@ -93,7 +93,7 @@ class A
 		System.Action<int> act = obj => System.Console.WriteLine (i);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

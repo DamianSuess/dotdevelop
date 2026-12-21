@@ -28,9 +28,9 @@ using System;
 
 namespace MonoDevelop.Core.FeatureConfiguration
 {
-	[Obsolete ("Implement feature switches via '/MonoDevelop/Core/FeatureSwitches' extension point")]
-	public interface IFeatureSwitchController
-	{
-		bool? IsFeatureEnabled (string featureName);
-	}
+  [Obsolete ("Implement feature switches via '/MonoDevelop/Core/FeatureSwitches' extension point")]
+  public interface IFeatureSwitchController
+  {
+    bool? IsFeatureEnabled (string featureName);
+  }
 }

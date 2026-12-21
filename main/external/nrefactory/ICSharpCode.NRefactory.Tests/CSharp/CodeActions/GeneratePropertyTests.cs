@@ -29,41 +29,41 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class GeneratePropertyTests : ContextActionTestBase
-	{
-		[Test()]
-		public void Test ()
-		{
-			string result = RunContextAction (
-				new GeneratePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	int $myField;" + Environment.NewLine +
-					"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	public int MyField {" + Environment.NewLine +
-				"		get {" + Environment.NewLine +
-				"			return myField;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"		set {" + Environment.NewLine +
-				"			myField = value;" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"	int myField;" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class GeneratePropertyTests : ContextActionTestBase
+  {
+    [Test()]
+    public void Test ()
+    {
+      string result = RunContextAction (
+        new GeneratePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	int $myField;" + Environment.NewLine +
+          "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	public int MyField {" + Environment.NewLine +
+        "		get {" + Environment.NewLine +
+        "			return myField;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "		set {" + Environment.NewLine +
+        "			myField = value;" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "	int myField;" + Environment.NewLine +
+        "}", result);
+    }
 
-		[Test()]
-		public void HandlesFieldsWhichMatchThePropertyNameTest ()
-		{
-			Test<GeneratePropertyAction> (
+    [Test()]
+    public void HandlesFieldsWhichMatchThePropertyNameTest ()
+    {
+      Test<GeneratePropertyAction> (
 @"
 class TestClass
 {
@@ -82,12 +82,12 @@ class TestClass
 	}
 	public int myField;
 }");
-		}
+    }
 
-		[Test()]
-		public void HandlesMultiDeclarationTest ()
-		{
-			Test<GeneratePropertyAction> (
+    [Test()]
+    public void HandlesMultiDeclarationTest ()
+    {
+      Test<GeneratePropertyAction> (
 @"
 class TestClass
 {
@@ -106,32 +106,32 @@ class TestClass
 	}
 	int myField, myOtherField;
 }");
-		}
-		
-		[Test]
-		public void CannotGeneratePropertyForReadOnlyField()
-		{
-			TestWrongContext (
-				new GeneratePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	readonly int $myField;" + Environment.NewLine +
-					"}"
-			);
-		}
-		
-		[Test]
-		public void CannotGeneratePropertyForConst()
-		{
-			TestWrongContext (
-				new GeneratePropertyAction (),
-				"using System;" + Environment.NewLine +
-					"class TestClass" + Environment.NewLine +
-					"{" + Environment.NewLine +
-					"	const int $myField = 0;" + Environment.NewLine +
-					"}"
-			);
-		}
-	}
+    }
+    
+    [Test]
+    public void CannotGeneratePropertyForReadOnlyField()
+    {
+      TestWrongContext (
+        new GeneratePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	readonly int $myField;" + Environment.NewLine +
+          "}"
+      );
+    }
+    
+    [Test]
+    public void CannotGeneratePropertyForConst()
+    {
+      TestWrongContext (
+        new GeneratePropertyAction (),
+        "using System;" + Environment.NewLine +
+          "class TestClass" + Environment.NewLine +
+          "{" + Environment.NewLine +
+          "	const int $myField = 0;" + Environment.NewLine +
+          "}"
+      );
+    }
+  }
 }

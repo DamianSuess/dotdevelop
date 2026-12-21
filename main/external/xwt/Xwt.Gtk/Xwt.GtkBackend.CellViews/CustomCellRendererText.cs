@@ -29,51 +29,51 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class CustomCellRendererText: CellViewBackend
-	{
-		Gtk.CellRendererText cellRenderer;
-		bool mixedMarkupText;
+  public class CustomCellRendererText: CellViewBackend
+  {
+    Gtk.CellRendererText cellRenderer;
+    bool mixedMarkupText;
 
-		public CustomCellRendererText ()
-		{
-			CellRenderer = cellRenderer = new Gtk.CellRendererText ();
-			cellRenderer.Edited += HandleEdited;
-		}
+    public CustomCellRendererText ()
+    {
+      CellRenderer = cellRenderer = new Gtk.CellRendererText ();
+      cellRenderer.Edited += HandleEdited;
+    }
 
-		protected override void OnLoadData ()
-		{
-			var view = (ITextCellViewFrontend) Frontend;
+    protected override void OnLoadData ()
+    {
+      var view = (ITextCellViewFrontend) Frontend;
 
-			if (view.Markup != null) {
-				FormattedText tx = FormattedText.FromMarkup (view.Markup);
-				cellRenderer.Text = tx.Text;
-				var atts = new FastPangoAttrList ();
-				atts.AddAttributes (new TextIndexer (tx.Text), tx.Attributes);
-				cellRenderer.Attributes = new Pango.AttrList (atts.Handle);
-				atts.Dispose ();
-				mixedMarkupText = true;
-			} else {
-				cellRenderer.Text = view.Text;
-				if (mixedMarkupText)
-					cellRenderer.Attributes = new Pango.AttrList ();
-			}
-			cellRenderer.Editable = view.Editable;
-			if (!cellRenderer.Editable)
-				cellRenderer.Mode = CellRendererMode.Activatable;
-			cellRenderer.Ellipsize = view.Ellipsize.ToGtkValue ();
-		}
-		
-		void HandleEdited (object o, EditedArgs args)
-		{
-			SetCurrentEventRow ();
-			var view = (ITextCellViewFrontend) Frontend;
+      if (view.Markup != null) {
+        FormattedText tx = FormattedText.FromMarkup (view.Markup);
+        cellRenderer.Text = tx.Text;
+        var atts = new FastPangoAttrList ();
+        atts.AddAttributes (new TextIndexer (tx.Text), tx.Attributes);
+        cellRenderer.Attributes = new Pango.AttrList (atts.Handle);
+        atts.Dispose ();
+        mixedMarkupText = true;
+      } else {
+        cellRenderer.Text = view.Text;
+        if (mixedMarkupText)
+          cellRenderer.Attributes = new Pango.AttrList ();
+      }
+      cellRenderer.Editable = view.Editable;
+      if (!cellRenderer.Editable)
+        cellRenderer.Mode = CellRendererMode.Activatable;
+      cellRenderer.Ellipsize = view.Ellipsize.ToGtkValue ();
+    }
+    
+    void HandleEdited (object o, EditedArgs args)
+    {
+      SetCurrentEventRow ();
+      var view = (ITextCellViewFrontend) Frontend;
 
-			if (!view.RaiseTextChanged (args.NewText) && view.TextField != null) {
-				Gtk.TreeIter iter;
-				if (TreeModel.GetIterFromString (out iter, args.Path))
-					CellUtil.SetModelValue (TreeModel, iter, view.TextField.Index, view.TextField.FieldType, args.NewText);
-			}
-		}
-	}
+      if (!view.RaiseTextChanged (args.NewText) && view.TextField != null) {
+        Gtk.TreeIter iter;
+        if (TreeModel.GetIterFromString (out iter, args.Path))
+          CellUtil.SetModelValue (TreeModel, iter, view.TextField.Index, view.TextField.FieldType, args.NewText);
+      }
+    }
+  }
 }
 

@@ -30,18 +30,18 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public class CommandInfoSet: CommandInfo
-	{
-		CommandArrayInfo commandInfos;
-		
-		public CommandInfoSet ()
-		{
-			commandInfos = new CommandArrayInfo (this);
-		}
-		
-		public CommandArrayInfo CommandInfos {
-			get { return commandInfos; }
-		}
-	}
+  public class CommandInfoSet: CommandInfo
+  {
+    CommandArrayInfo commandInfos;
+    
+    public CommandInfoSet ()
+    {
+      commandInfos = new CommandArrayInfo (this);
+    }
+    
+    public CommandArrayInfo CommandInfos {
+      get { return commandInfos; }
+    }
+  }
 
 }

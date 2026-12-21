@@ -30,12 +30,12 @@ using Xwt;
 
 namespace GtkTest
 {
-	class MainClass
-	{
-		[STAThread]
-		public static void Main (string[] args)
-		{
-			App.Run (ToolkitType.Gtk);
-		}
-	}
+  class MainClass
+  {
+    [STAThread]
+    public static void Main (string[] args)
+    {
+      App.Run (ToolkitType.Gtk);
+    }
+  }
 }

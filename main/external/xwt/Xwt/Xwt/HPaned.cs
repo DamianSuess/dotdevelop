@@ -28,10 +28,10 @@ using System;
 
 namespace Xwt
 {
-	public class HPaned: Paned
-	{
-		public HPaned (): base (Xwt.Backends.Orientation.Horizontal)
-		{
-		}
-	}
+  public class HPaned: Paned
+  {
+    public HPaned (): base (Xwt.Backends.Orientation.Horizontal)
+    {
+    }
+  }
 }

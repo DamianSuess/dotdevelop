@@ -124,9 +124,9 @@ namespace NUnit.Framework
                 {
                     ParameterSet parms = new ParameterSet();
                     ITestCaseData testCaseData = item as ITestCaseData;
-					
-					if (testCaseData != null)
-						parms = new ParameterSet(testCaseData);
+          
+          if (testCaseData != null)
+            parms = new ParameterSet(testCaseData);
                     else if (item is object[])
                     {
                         object[] array = item as object[];

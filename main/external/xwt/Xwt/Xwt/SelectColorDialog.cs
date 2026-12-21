@@ -30,75 +30,75 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public sealed class SelectColorDialog
-	{
-		Color color = Colors.Transparent;
-		string title = "";
-		bool supportsAlpha;
-		
-		public SelectColorDialog ()
-		{
-		}
+  public sealed class SelectColorDialog
+  {
+    Color color = Colors.Transparent;
+    string title = "";
+    bool supportsAlpha;
+    
+    public SelectColorDialog ()
+    {
+    }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Xwt.SelectColorDialog"/> class.
-		/// </summary>
-		/// <param name='title'>
-		/// Title of the dialog
-		/// </param>
-		public SelectColorDialog (string title)
-		{
-			this.title = title;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Xwt.SelectColorDialog"/> class.
+    /// </summary>
+    /// <param name='title'>
+    /// Title of the dialog
+    /// </param>
+    public SelectColorDialog (string title)
+    {
+      this.title = title;
+    }
 
-		/// <summary>
-		/// Gets or sets the title of the dialog
-		/// </summary>
-		public string Title {
-			get { return title ?? ""; }
-			set { title = value ?? ""; }
-		}
+    /// <summary>
+    /// Gets or sets the title of the dialog
+    /// </summary>
+    public string Title {
+      get { return title ?? ""; }
+      set { title = value ?? ""; }
+    }
 
-		/// <summary>
-		/// Gets or sets the selected color
-		/// </summary>
-		public Color Color {
-			get { return color; }
-			set { color = value; }
-		}
-		
-		public bool SupportsAlpha {
-			get { return supportsAlpha; }
-			set { supportsAlpha = value; }
-		}
-		
-		/// <summary>
-		/// Shows the dialog.
-		/// </summary>
-		public bool Run ()
-		{
-			return Run (null);
-		}
+    /// <summary>
+    /// Gets or sets the selected color
+    /// </summary>
+    public Color Color {
+      get { return color; }
+      set { color = value; }
+    }
+    
+    public bool SupportsAlpha {
+      get { return supportsAlpha; }
+      set { supportsAlpha = value; }
+    }
+    
+    /// <summary>
+    /// Shows the dialog.
+    /// </summary>
+    public bool Run ()
+    {
+      return Run (null);
+    }
 
-		/// <summary>
-		/// Shows the dialog.
-		/// </summary>
-		public bool Run (WindowFrame parentWindow)
-		{
-			var backend = Toolkit.CurrentEngine.Backend.CreateBackend<ISelectColorDialogBackend> ();
-			try {
-				if (color != Colors.Transparent)
-					backend.Color = color;
-				bool result = false;
-				Toolkit.CurrentEngine.InvokePlatformCode (delegate {
-					result = backend.Run ((IWindowFrameBackend)Toolkit.GetBackend (parentWindow), title, supportsAlpha);
-				});
-				return result;
-			} finally {
-				color = backend.Color;
-				backend.Dispose ();
-			}
-		}
-	}
+    /// <summary>
+    /// Shows the dialog.
+    /// </summary>
+    public bool Run (WindowFrame parentWindow)
+    {
+      var backend = Toolkit.CurrentEngine.Backend.CreateBackend<ISelectColorDialogBackend> ();
+      try {
+        if (color != Colors.Transparent)
+          backend.Color = color;
+        bool result = false;
+        Toolkit.CurrentEngine.InvokePlatformCode (delegate {
+          result = backend.Run ((IWindowFrameBackend)Toolkit.GetBackend (parentWindow), title, supportsAlpha);
+        });
+        return result;
+      } finally {
+        color = backend.Color;
+        backend.Dispose ();
+      }
+    }
+  }
 }
 

@@ -29,20 +29,20 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	[SetUpFixture]
-	public class WpfInit
-	{
-		[SetUp]
-		public void Init ()
-		{
-			Application.Initialize (Xwt.ToolkitType.Wpf);
-			ReferenceImageManager.Init ("WpfTestRunner");
-		}
+  [SetUpFixture]
+  public class WpfInit
+  {
+    [SetUp]
+    public void Init ()
+    {
+      Application.Initialize (Xwt.ToolkitType.Wpf);
+      ReferenceImageManager.Init ("WpfTestRunner");
+    }
 
-		[TearDown]
-		public void Exit ()
-		{
-			Application.Dispose ();
-		}
-	}
+    [TearDown]
+    public void Exit ()
+    {
+      Application.Dispose ();
+    }
+  }
 }

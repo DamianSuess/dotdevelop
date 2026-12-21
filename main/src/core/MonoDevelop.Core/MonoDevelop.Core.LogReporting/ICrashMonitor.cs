@@ -28,12 +28,12 @@ using System;
 
 namespace MonoDevelop.Core.LogReporting
 {
-	public  interface ICrashMonitor
-	{
-		event EventHandler ApplicationExited;
-		event EventHandler<CrashEventArgs> CrashDetected;
-		
-		void Start ();
-		void Stop ();
-	}
+  public  interface ICrashMonitor
+  {
+    event EventHandler ApplicationExited;
+    event EventHandler<CrashEventArgs> CrashDetected;
+    
+    void Start ();
+    void Stop ();
+  }
 }

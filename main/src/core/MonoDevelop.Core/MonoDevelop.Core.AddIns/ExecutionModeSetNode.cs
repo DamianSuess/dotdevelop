@@ -31,30 +31,30 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Core.AddIns
 {
-	[ExtensionNodeChild (typeof(ExecutionModeNode), "Mode")]
-	[ExtensionNodeChild (typeof(TypeExtensionNode), "ModeSetType")]
-	class ExecutionModeSetNode: ExtensionNode, IExecutionModeSet
-	{
-		[NodeAttribute ("_name", Localizable=true)]
-		string name = null;
-		
-		public string Name {
-			get { return name; }
-		}
-		
-		public IEnumerable<IExecutionMode> ExecutionModes {
-			get {
-				foreach (ExtensionNode node in ChildNodes) {
-					if (node is ExecutionModeNode)
-						yield return (ExecutionModeNode)node;
-					else if (node is TypeExtensionNode) {
-						var mset = ((TypeExtensionNode)node).GetInstance () as IExecutionModeSet;
-						if (mset != null)
-							foreach (var h in mset.ExecutionModes)
-								yield return h;
-					}
-				}
-			}
-		}
-	}
+  [ExtensionNodeChild (typeof(ExecutionModeNode), "Mode")]
+  [ExtensionNodeChild (typeof(TypeExtensionNode), "ModeSetType")]
+  class ExecutionModeSetNode: ExtensionNode, IExecutionModeSet
+  {
+    [NodeAttribute ("_name", Localizable=true)]
+    string name = null;
+    
+    public string Name {
+      get { return name; }
+    }
+    
+    public IEnumerable<IExecutionMode> ExecutionModes {
+      get {
+        foreach (ExtensionNode node in ChildNodes) {
+          if (node is ExecutionModeNode)
+            yield return (ExecutionModeNode)node;
+          else if (node is TypeExtensionNode) {
+            var mset = ((TypeExtensionNode)node).GetInstance () as IExecutionModeSet;
+            if (mset != null)
+              foreach (var h in mset.ExecutionModes)
+                yield return h;
+          }
+        }
+      }
+    }
+  }
 }

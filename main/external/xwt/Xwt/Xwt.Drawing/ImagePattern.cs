@@ -29,12 +29,12 @@ using Xwt.Backends;
 
 namespace Xwt.Drawing
 {
-	public sealed class ImagePattern: Pattern
-	{
-		public ImagePattern (Image image)
-		{
-			SetBackend (ToolkitEngine.ImagePatternBackendHandler, ToolkitEngine.ImagePatternBackendHandler.Create (image != null ? image.GetImageDescription (ToolkitEngine) : ImageDescription.Null));
-		}
-	}
+  public sealed class ImagePattern: Pattern
+  {
+    public ImagePattern (Image image)
+    {
+      SetBackend (ToolkitEngine.ImagePatternBackendHandler, ToolkitEngine.ImagePatternBackendHandler.Create (image != null ? image.GetImageDescription (ToolkitEngine) : ImageDescription.Null));
+    }
+  }
 }
 

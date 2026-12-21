@@ -27,22 +27,22 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	class SelectedProjectViewModel
-	{
-		public SelectedProjectViewModel (IDotNetProject project)
-		{
-			Project = project;
-		}
+  class SelectedProjectViewModel
+  {
+    public SelectedProjectViewModel (IDotNetProject project)
+    {
+      Project = project;
+    }
 
-		public IDotNetProject Project { get; }
-		public bool IsSelected { get; set; }
+    public IDotNetProject Project { get; }
+    public bool IsSelected { get; set; }
 
-		public string Name {
-			get { return Project.Name; }
-		}
+    public string Name {
+      get { return Project.Name; }
+    }
 
-		public IconId Icon {
-			get { return Project.DotNetProject.StockIcon; }
-		}
-	}
+    public IconId Icon {
+      get { return Project.DotNetProject.StockIcon; }
+    }
+  }
 }

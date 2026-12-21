@@ -32,45 +32,45 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Finds redundant internal modifiers.
-	/// </summary>
-	[IssueDescription("Remove redundant 'internal' modifier",
-	       Description="Removes 'internal' modifiers that are not required.", 
-	       Category = IssueCategories.RedundanciesInCode,
-	       Severity = Severity.Hint)]
-	public class RedundantInternalIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context, this);
-		}
+  /// <summary>
+  /// Finds redundant internal modifiers.
+  /// </summary>
+  [IssueDescription("Remove redundant 'internal' modifier",
+         Description="Removes 'internal' modifiers that are not required.", 
+         Category = IssueCategories.RedundanciesInCode,
+         Severity = Severity.Hint)]
+  public class RedundantInternalIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context, this);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantInternalIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx, RedundantInternalIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantInternalIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx, RedundantInternalIssue qualifierDirectiveEvidentIssueProvider) : base (ctx, qualifierDirectiveEvidentIssueProvider)
+      {
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				foreach (var token_ in typeDeclaration.ModifierTokens) {
-					var token = token_;
-					if (token.Modifier == Modifiers.Internal) {
-						AddIssue(new CodeIssue(token, ctx.TranslateString("Keyword 'internal' is redundant.  This is the default modifier."), ctx.TranslateString("Remove 'internal' modifier"), script => {
-							int offset = script.GetCurrentOffset(token.StartLocation);
-							int endOffset = script.GetCurrentOffset(token.GetNextNode().StartLocation);
-							script.RemoveText(offset, endOffset - offset);
-						}) { IssueMarker = IssueMarker.GrayOut });
-					}
-				}
-			}
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        foreach (var token_ in typeDeclaration.ModifierTokens) {
+          var token = token_;
+          if (token.Modifier == Modifiers.Internal) {
+            AddIssue(new CodeIssue(token, ctx.TranslateString("Keyword 'internal' is redundant.  This is the default modifier."), ctx.TranslateString("Remove 'internal' modifier"), script => {
+              int offset = script.GetCurrentOffset(token.StartLocation);
+              int endOffset = script.GetCurrentOffset(token.GetNextNode().StartLocation);
+              script.RemoveText(offset, endOffset - offset);
+            }) { IssueMarker = IssueMarker.GrayOut });
+          }
+        }
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// SKIP
-			}
-		}
-	}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // SKIP
+      }
+    }
+  }
 }
 

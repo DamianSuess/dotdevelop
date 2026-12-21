@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.MainShouldNotBePublicRule
 //
 // Authors:
-//	Daniel Abramov <ex@vingrad.ru>
+//  Daniel Abramov <ex@vingrad.ru>
 //
 // Copyright (C) 2007 Daniel Abramov
 //
@@ -33,75 +33,75 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule fires if an assembly's entry point (typically named <c>Main</c>) is visible 
-	/// to other assemblies. It is better to make this method private so that only the CLR
-	/// can call the method.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public class MainClass {
-	///	public void Main ()
-	///	{
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (type is not externally visible):
-	/// <code>
-	/// internal class MainClass {
-	///	public void Main ()
-	///	{
-	///	}
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example (method is not externally visible):
-	/// <code>
-	/// public class MainClass {
-	///	internal void Main ()
-	///	{
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule fires if an assembly's entry point (typically named <c>Main</c>) is visible 
+  /// to other assemblies. It is better to make this method private so that only the CLR
+  /// can call the method.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public class MainClass {
+  ///  public void Main ()
+  ///  {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (type is not externally visible):
+  /// <code>
+  /// internal class MainClass {
+  ///  public void Main ()
+  ///  {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example (method is not externally visible):
+  /// <code>
+  /// public class MainClass {
+  ///  internal void Main ()
+  ///  {
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("The entry point (Main) of this assembly is visible to the outside world (ref: C# Programming Guide).")]
-	[Solution ("Reduce the visibility of the method or type if your language allows it. It may not be possible in some language, like VB.NET).")]
-	public class MainShouldNotBePublicRule : Rule, IAssemblyRule {
+  [Problem ("The entry point (Main) of this assembly is visible to the outside world (ref: C# Programming Guide).")]
+  [Solution ("Reduce the visibility of the method or type if your language allows it. It may not be possible in some language, like VB.NET).")]
+  public class MainShouldNotBePublicRule : Rule, IAssemblyRule {
 
-		private const string VisualBasic = "Microsoft.VisualBasic";
+    private const string VisualBasic = "Microsoft.VisualBasic";
 
-		public RuleResult CheckAssembly (AssemblyDefinition assembly)
-		{
-			// assembly must have an entry point to be examined
-			MethodDefinition entry_point = assembly.EntryPoint;
-			if (entry_point == null)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckAssembly (AssemblyDefinition assembly)
+    {
+      // assembly must have an entry point to be examined
+      MethodDefinition entry_point = assembly.EntryPoint;
+      if (entry_point == null)
+        return RuleResult.DoesNotApply;
 
-			// RULE APPLIES
+      // RULE APPLIES
 
-			// we have to check declaringType's visibility so 
-			// if we can't get access to it (is this possible?) we abandon
-			// also, if it is not public, we don't have to continue our work
-			// - we can't reach Main () anyways
-			TypeDefinition type = entry_point.DeclaringType.Resolve ();
-			if (type == null || !type.IsPublic)
-				return RuleResult.Success;
+      // we have to check declaringType's visibility so 
+      // if we can't get access to it (is this possible?) we abandon
+      // also, if it is not public, we don't have to continue our work
+      // - we can't reach Main () anyways
+      TypeDefinition type = entry_point.DeclaringType.Resolve ();
+      if (type == null || !type.IsPublic)
+        return RuleResult.Success;
 
-			// at last, if Main () is not public, then it's okay
-			if (!entry_point.IsPublic)
-				return RuleResult.Success;
+      // at last, if Main () is not public, then it's okay
+      if (!entry_point.IsPublic)
+        return RuleResult.Success;
 
-			if (assembly.References (VisualBasic)) {
-				Runner.Report (type, Severity.Medium, Confidence.High, "Reduce class or module visibility (from public).");
-			} else {
-				Runner.Report (entry_point, Severity.Medium, Confidence.Total, "Change method visibility to private or internal.");
-			}
-			return RuleResult.Failure;
-		}
-	}
+      if (assembly.References (VisualBasic)) {
+        Runner.Report (type, Severity.Medium, Confidence.High, "Reduce class or module visibility (from public).");
+      } else {
+        Runner.Report (entry_point, Severity.Medium, Confidence.Total, "Change method visibility to private or internal.");
+      }
+      return RuleResult.Failure;
+    }
+  }
 }

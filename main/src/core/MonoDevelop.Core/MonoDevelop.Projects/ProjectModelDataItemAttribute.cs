@@ -29,23 +29,23 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Projects
 {
-	[AttributeUsage (AttributeTargets.Class, AllowMultiple = false)]
-	public class ProjectModelDataItemAttribute: CustomExtensionAttribute, IDataItemAttribute
-	{
-		public ProjectModelDataItemAttribute ()
-		{
-		}
+  [AttributeUsage (AttributeTargets.Class, AllowMultiple = false)]
+  public class ProjectModelDataItemAttribute: CustomExtensionAttribute, IDataItemAttribute
+  {
+    public ProjectModelDataItemAttribute ()
+    {
+    }
 
-		public ProjectModelDataItemAttribute ([NodeAttribute ("name")] string name)
-		{
-			Name = name;
-		}
-		
-		[NodeAttribute ("name")]
-		public string Name { get; set; }
+    public ProjectModelDataItemAttribute ([NodeAttribute ("name")] string name)
+    {
+      Name = name;
+    }
+    
+    [NodeAttribute ("name")]
+    public string Name { get; set; }
 
-		public Type FallbackType { get; set; }
+    public Type FallbackType { get; set; }
 
-	}
+  }
 }
 

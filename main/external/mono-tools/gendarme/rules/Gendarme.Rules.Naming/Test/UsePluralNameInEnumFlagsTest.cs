@@ -2,9 +2,9 @@
 // Unit Test for UsePluralNameInEnumFlags Rule.
 //
 // Authors:
-//	Néstor Salceda <nestor.salceda@gmail.com>
+//  Néstor Salceda <nestor.salceda@gmail.com>
 //
-// 	(C) 2007 Néstor Salceda
+//   (C) 2007 Néstor Salceda
 //
 // Permission is hereby granted, free of charge, to any person obtaining
 // a copy of this software and associated documentation files (the
@@ -39,51 +39,51 @@ using NUnit.Framework;
 using Test.Rules.Helpers;
 
 namespace Test.Rules.Naming {
-	
-	[Flags]
-	public enum AppDomainManagerInitializationOptions {
-		None,
-		RegisterWithHost
-	}
-	
-	[Flags]
-	public enum ConsoleModifier {
-		Alt,
-		Control,
-		Shift
-	}
+  
+  [Flags]
+  public enum AppDomainManagerInitializationOptions {
+    None,
+    RegisterWithHost
+  }
+  
+  [Flags]
+  public enum ConsoleModifier {
+    Alt,
+    Control,
+    Shift
+  }
 
-	[TestFixture]
-	public class UsePluralNameInEnumFlagsTest {
-		
-		private ITypeRule rule;
-		private AssemblyDefinition assembly;
-		private TypeDefinition type;
-		private TestRunner runner;
-	
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-			rule = new UsePluralNameInEnumFlagsRule ();
-			runner = new TestRunner (rule);
-		}
-		
-		[Test]
-		public void TestFlagsHasPluralName () 
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.AppDomainManagerInitializationOptions");
-			Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (0, runner.Defects.Count, "Count");
-		}
-		
-		[Test]
-		public void TestFlagsHasSingularName () 
-		{
-			type = assembly.MainModule.GetType ("Test.Rules.Naming.ConsoleModifier");
-			Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
-			Assert.AreEqual (1, runner.Defects.Count, "Count");
-		}
-	}		
+  [TestFixture]
+  public class UsePluralNameInEnumFlagsTest {
+    
+    private ITypeRule rule;
+    private AssemblyDefinition assembly;
+    private TypeDefinition type;
+    private TestRunner runner;
+  
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+      rule = new UsePluralNameInEnumFlagsRule ();
+      runner = new TestRunner (rule);
+    }
+    
+    [Test]
+    public void TestFlagsHasPluralName () 
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.AppDomainManagerInitializationOptions");
+      Assert.AreEqual (RuleResult.Success, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (0, runner.Defects.Count, "Count");
+    }
+    
+    [Test]
+    public void TestFlagsHasSingularName () 
+    {
+      type = assembly.MainModule.GetType ("Test.Rules.Naming.ConsoleModifier");
+      Assert.AreEqual (RuleResult.Failure, runner.CheckType (type), "RuleResult");
+      Assert.AreEqual (1, runner.Defects.Count, "Count");
+    }
+  }    
 }

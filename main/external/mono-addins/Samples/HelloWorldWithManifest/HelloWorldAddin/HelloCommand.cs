@@ -29,12 +29,12 @@ using HelloWorld;
 
 namespace HelloWorldAddin
 {
-	public class HelloCommand: ICommand
-	{
-		public void Run ()
-		{
-			Console.WriteLine ("Hello World!");
-		}
-	}
+  public class HelloCommand: ICommand
+  {
+    public void Run ()
+    {
+      Console.WriteLine ("Hello World!");
+    }
+  }
 }
 

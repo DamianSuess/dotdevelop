@@ -30,120 +30,120 @@ using System.Xml;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public interface ISerializationAttributeProvider
-	{
-		object GetCustomAttribute (object ob, Type type, bool inherit);
-		object[] GetCustomAttributes (object ob, Type type, bool inherit);
-		bool IsDefined (object ob, Type type, bool inherit);
-		ICustomDataItem GetCustomDataItem (object ob);
-		ItemMember[] GetItemMembers (Type type);
-	}
-	
-	public class ItemMember
-	{
-		string name;
-		Type type;
-		Type declaringType;
-		object initValue;
-		string insertBefore;
-		bool isExternal;
-		object[] customAttributes;
-		
-		public ItemMember ()
-		{
-		}
-		
-		public ItemMember (Type declaringType, string name)
-		{
-			this.declaringType = declaringType;
-			this.name = name;
-			this.type = typeof(string);
-		}
-		
-		public ItemMember (Type declaringType, string name, Type memberType)
-		{
-			this.declaringType = declaringType;
-			this.name = name;
-			this.type = memberType;
-		}
-		
-		public ItemMember (Type declaringType, string name, bool isExternal)
-		{
-			this.declaringType = declaringType;
-			this.name = name;
-			this.isExternal = isExternal;
-			this.type = typeof(string);
-		}
-		
-		public ItemMember (Type declaringType, string name, object[] customAttributes)
-		{
-			this.declaringType = declaringType;
-			this.name = name;
-			this.customAttributes = customAttributes;
-			this.type = typeof(string);
-		}
-		
-		public string Name {
-			get {
-				return name;
-			}
-			set {
-				name = value;
-			}
-		}
+  public interface ISerializationAttributeProvider
+  {
+    object GetCustomAttribute (object ob, Type type, bool inherit);
+    object[] GetCustomAttributes (object ob, Type type, bool inherit);
+    bool IsDefined (object ob, Type type, bool inherit);
+    ICustomDataItem GetCustomDataItem (object ob);
+    ItemMember[] GetItemMembers (Type type);
+  }
+  
+  public class ItemMember
+  {
+    string name;
+    Type type;
+    Type declaringType;
+    object initValue;
+    string insertBefore;
+    bool isExternal;
+    object[] customAttributes;
+    
+    public ItemMember ()
+    {
+    }
+    
+    public ItemMember (Type declaringType, string name)
+    {
+      this.declaringType = declaringType;
+      this.name = name;
+      this.type = typeof(string);
+    }
+    
+    public ItemMember (Type declaringType, string name, Type memberType)
+    {
+      this.declaringType = declaringType;
+      this.name = name;
+      this.type = memberType;
+    }
+    
+    public ItemMember (Type declaringType, string name, bool isExternal)
+    {
+      this.declaringType = declaringType;
+      this.name = name;
+      this.isExternal = isExternal;
+      this.type = typeof(string);
+    }
+    
+    public ItemMember (Type declaringType, string name, object[] customAttributes)
+    {
+      this.declaringType = declaringType;
+      this.name = name;
+      this.customAttributes = customAttributes;
+      this.type = typeof(string);
+    }
+    
+    public string Name {
+      get {
+        return name;
+      }
+      set {
+        name = value;
+      }
+    }
 
-		public Type Type {
-			get {
-				return type;
-			}
-			set {
-				type = value;
-			}
-		}
+    public Type Type {
+      get {
+        return type;
+      }
+      set {
+        type = value;
+      }
+    }
 
-		public Type DeclaringType {
-			get {
-				return declaringType;
-			}
-			set {
-				declaringType = value;
-			}
-		}
+    public Type DeclaringType {
+      get {
+        return declaringType;
+      }
+      set {
+        declaringType = value;
+      }
+    }
 
-		public object InitValue {
-			get {
-				return initValue;
-			}
-			set {
-				initValue = value;
-			}
-		}
+    public object InitValue {
+      get {
+        return initValue;
+      }
+      set {
+        initValue = value;
+      }
+    }
 
-		public string InsertBefore {
-			get {
-				return insertBefore;
-			}
-			set {
-				insertBefore = value;
-			}
-		}
+    public string InsertBefore {
+      get {
+        return insertBefore;
+      }
+      set {
+        insertBefore = value;
+      }
+    }
 
-		public bool IsExternal {
-			get {
-				return isExternal;
-			}
-			set {
-				isExternal = value;
-			}
-		}
-		
-		public object[] CustomAttributes {
-			get {
-				return this.customAttributes;
-			}
-			set {
-				customAttributes = value;
-			}
-		}
-	}
+    public bool IsExternal {
+      get {
+        return isExternal;
+      }
+      set {
+        isExternal = value;
+      }
+    }
+    
+    public object[] CustomAttributes {
+      get {
+        return this.customAttributes;
+      }
+      set {
+        customAttributes = value;
+      }
+    }
+  }
 }

@@ -2,7 +2,7 @@
 // Gendarme.Rules.Concurrency.DoNotUseMethodImplOptionsSynchronizedRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -33,61 +33,61 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Concurrency {
 
-	/// <summary>
-	/// This rule fires if a method is decorated with <c>[MethodImpl(MethodImplOptions.Synchronized)]</c>.
-	/// The runtime synchronizes those methods automatically using a <c>lock(this)</c> for
-	/// instance methods or a <c>lock(typeof(X))</c> for static methods. This can cause
-	/// problems because anyone can acquire a lock on the instance or type. And if another
-	/// thread does acquire a lock then deadlocks become a very real possibility. The preferred way to
-	/// handle this is to create a private <c>System.Object</c> instance field and <c>lock</c> that. This
-	/// greatly reduces the scope of the code which may acquire the lock which makes it much easier
-	/// to ensure that the locking is done correctly.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// [MethodImpl (MethodImplOptions.Synchronized)]
-	/// public void SychronizedMethod ()
-	/// {
-	///	producer++;
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public class ClassWithALocker {
-	/// 	object locker = new object ();
-	///	int producer = 0;
-	/// 
-	///	public void MethodLockingLocker ()
-	///	{
-	///		lock (locker) {
-	///			producer++;
-	///		}
-	///	}
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule fires if a method is decorated with <c>[MethodImpl(MethodImplOptions.Synchronized)]</c>.
+  /// The runtime synchronizes those methods automatically using a <c>lock(this)</c> for
+  /// instance methods or a <c>lock(typeof(X))</c> for static methods. This can cause
+  /// problems because anyone can acquire a lock on the instance or type. And if another
+  /// thread does acquire a lock then deadlocks become a very real possibility. The preferred way to
+  /// handle this is to create a private <c>System.Object</c> instance field and <c>lock</c> that. This
+  /// greatly reduces the scope of the code which may acquire the lock which makes it much easier
+  /// to ensure that the locking is done correctly.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// [MethodImpl (MethodImplOptions.Synchronized)]
+  /// public void SychronizedMethod ()
+  /// {
+  ///  producer++;
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public class ClassWithALocker {
+  ///   object locker = new object ();
+  ///  int producer = 0;
+  /// 
+  ///  public void MethodLockingLocker ()
+  ///  {
+  ///    lock (locker) {
+  ///      producer++;
+  ///    }
+  ///  }
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This method is decorated with [MethodImpl(MethodImplOptions.Synchronized)].")]
-	[Solution ("Remove the attribute and provide your own private lock object.")]
-	public class DoNotUseMethodImplOptionsSynchronizedRule : Rule, IMethodRule {
+  [Problem ("This method is decorated with [MethodImpl(MethodImplOptions.Synchronized)].")]
+  [Solution ("Remove the attribute and provide your own private lock object.")]
+  public class DoNotUseMethodImplOptionsSynchronizedRule : Rule, IMethodRule {
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.IsSynchronized)
-				return RuleResult.Success;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.IsSynchronized)
+        return RuleResult.Success;
 
-			// special case since the compiler generate add/remove on events using Synchronized
-			if (method.IsAddOn || method.IsRemoveOn)
-				return RuleResult.DoesNotApply;
+      // special case since the compiler generate add/remove on events using Synchronized
+      if (method.IsAddOn || method.IsRemoveOn)
+        return RuleResult.DoesNotApply;
 
-			// base severity on whether the method is visible or not
-			// if not then the potential problem is limited to the assembly
-			Severity severity = method.IsVisible () ? Severity.High : Severity.Medium;
-			Runner.Report (method, severity, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      // base severity on whether the method is visible or not
+      // if not then the potential problem is limited to the assembly
+      Severity severity = method.IsVisible () ? Severity.High : Severity.Medium;
+      Runner.Report (method, severity, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

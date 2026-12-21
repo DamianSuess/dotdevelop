@@ -27,29 +27,29 @@ using Microsoft.CodeAnalysis.Options;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	internal class OptionBinding<T>
-	{
-		private readonly IOptionService _optionService;
-		private readonly Option<T> _key;
+  internal class OptionBinding<T>
+  {
+    private readonly IOptionService _optionService;
+    private readonly Option<T> _key;
 
-		public OptionBinding (IOptionService optionService, Option<T> key)
-		{
-			_optionService = optionService;
-			_key = key;
-		}
+    public OptionBinding (IOptionService optionService, Option<T> key)
+    {
+      _optionService = optionService;
+      _key = key;
+    }
 
-		public T Value {
-			get {
-				return _optionService.GetOption (_key);
-			}
+    public T Value {
+      get {
+        return _optionService.GetOption (_key);
+      }
 
-			set {
-				var oldOptions = _optionService.GetOptions ();
-				var newOptions = oldOptions.WithChangedOption (_key, value);
+      set {
+        var oldOptions = _optionService.GetOptions ();
+        var newOptions = oldOptions.WithChangedOption (_key, value);
 
-				_optionService.SetOptions (newOptions);
-				//OptionLogger.Log (oldOptions, newOptions);
-			}
-		}
-	}
+        _optionService.SetOptions (newOptions);
+        //OptionLogger.Log (oldOptions, newOptions);
+      }
+    }
+  }
 }

@@ -30,53 +30,53 @@ using Mono.MHex.Rendering;
 
 namespace Mono.MHex
 {
-	static class BookmarkActions
-	{
-		public static void Toggle (HexEditorData data)
-		{
-			long line = data.Caret.Offset / data.BytesInRow;
-			foreach (long bookmark in data.Bookmarks) {
-				if (line * data.BytesInRow <= bookmark && bookmark < line * data.BytesInRow + data.BytesInRow) {
-					data.Bookmarks.Remove (bookmark);
-					return;
-				}
-			}
-			data.Bookmarks.Add (data.Caret.Offset);
-			data.UpdateMargin (typeof (IconMargin), data.Caret.Line);
-		}
-		
-		public static void GotoNext (HexEditorData data)
-		{
-			data.Bookmarks.Sort ();
-			long cur = long.MaxValue;
-			for (int i = 0; i < data.Bookmarks.Count; i++) {
-				if (data.Bookmarks[i] > data.Caret.Offset && cur > data.Bookmarks[i])
-					cur = data.Bookmarks[i];
-			}
-			if (cur == long.MaxValue && data.Bookmarks.Count > 0)
-				cur = data.Bookmarks[0];
-			
-			if (cur != long.MaxValue) {
-				data.Caret.Offset = cur;
-				data.UpdateLine (data.Caret.Offset / data.BytesInRow);
-			}
-		}
-		
-		public static void GotoPrevious (HexEditorData data)
-		{
-			data.Bookmarks.Sort ();
-			long cur = -1;
-			for (int i = 0; i < data.Bookmarks.Count; i++) {
-				if (data.Bookmarks[i] < data.Caret.Offset && cur < data.Bookmarks[i])
-					cur = data.Bookmarks[i];
-			}
-			if (cur == -1 && data.Bookmarks.Count > 0)
-				cur = data.Bookmarks[data.Bookmarks.Count - 1];
-			
-			if (cur != -1) {
-				data.Caret.Offset = cur;
-				data.UpdateLine (data.Caret.Offset / data.BytesInRow);
-			}
-		}
-	}
+  static class BookmarkActions
+  {
+    public static void Toggle (HexEditorData data)
+    {
+      long line = data.Caret.Offset / data.BytesInRow;
+      foreach (long bookmark in data.Bookmarks) {
+        if (line * data.BytesInRow <= bookmark && bookmark < line * data.BytesInRow + data.BytesInRow) {
+          data.Bookmarks.Remove (bookmark);
+          return;
+        }
+      }
+      data.Bookmarks.Add (data.Caret.Offset);
+      data.UpdateMargin (typeof (IconMargin), data.Caret.Line);
+    }
+    
+    public static void GotoNext (HexEditorData data)
+    {
+      data.Bookmarks.Sort ();
+      long cur = long.MaxValue;
+      for (int i = 0; i < data.Bookmarks.Count; i++) {
+        if (data.Bookmarks[i] > data.Caret.Offset && cur > data.Bookmarks[i])
+          cur = data.Bookmarks[i];
+      }
+      if (cur == long.MaxValue && data.Bookmarks.Count > 0)
+        cur = data.Bookmarks[0];
+      
+      if (cur != long.MaxValue) {
+        data.Caret.Offset = cur;
+        data.UpdateLine (data.Caret.Offset / data.BytesInRow);
+      }
+    }
+    
+    public static void GotoPrevious (HexEditorData data)
+    {
+      data.Bookmarks.Sort ();
+      long cur = -1;
+      for (int i = 0; i < data.Bookmarks.Count; i++) {
+        if (data.Bookmarks[i] < data.Caret.Offset && cur < data.Bookmarks[i])
+          cur = data.Bookmarks[i];
+      }
+      if (cur == -1 && data.Bookmarks.Count > 0)
+        cur = data.Bookmarks[data.Bookmarks.Count - 1];
+      
+      if (cur != -1) {
+        data.Caret.Offset = cur;
+        data.UpdateLine (data.Caret.Offset / data.BytesInRow);
+      }
+    }
+  }
 }

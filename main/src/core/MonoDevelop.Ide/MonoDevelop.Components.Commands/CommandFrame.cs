@@ -30,11 +30,11 @@ using Gtk;
 
 namespace MonoDevelop.Components.Commands
 {
-	class CommandFrame: EventBox
-	{
-		public CommandFrame (CommandManager manager)
-		{
-			manager.RegisterGlobalHandler (this);
-		}
-	}
+  class CommandFrame: EventBox
+  {
+    public CommandFrame (CommandManager manager)
+    {
+      manager.RegisterGlobalHandler (this);
+    }
+  }
 }

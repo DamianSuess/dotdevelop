@@ -35,44 +35,44 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	[ExtensionNode (ExtensionAttributeType=typeof(ExportDotNetProjectTypeAttribute))]
-	public class DotNetProjectTypeNode: ProjectTypeNode
-	{
-		[NodeAttribute (Required=true)]
-		string language = null;
-		
-		public string Language {
-			get { return language; }
-		}
+  [ExtensionNode (ExtensionAttributeType=typeof(ExportDotNetProjectTypeAttribute))]
+  public class DotNetProjectTypeNode: ProjectTypeNode
+  {
+    [NodeAttribute (Required=true)]
+    string language = null;
+    
+    public string Language {
+      get { return language; }
+    }
 
-		[NodeAttribute]
-		bool isDefaultGuid = true;
+    [NodeAttribute]
+    bool isDefaultGuid = true;
 
-		/// <summary>
-		/// Indicates if the Guid specified is the default for the language.
-		/// </summary>
-		public bool IsDefaultGuid {
-			get { return isDefaultGuid; }
-		}
+    /// <summary>
+    /// Indicates if the Guid specified is the default for the language.
+    /// </summary>
+    public bool IsDefaultGuid {
+      get { return isDefaultGuid; }
+    }
 
-		public DotNetProjectTypeNode ()
-		{
-		}
+    public DotNetProjectTypeNode ()
+    {
+    }
 
-		protected override void Read (NodeElement elem)
-		{
-			base.Read (elem);
-			if (!string.IsNullOrEmpty (language) && string.IsNullOrEmpty (TypeAlias))
-				TypeAlias = language;
-		}
+    protected override void Read (NodeElement elem)
+    {
+      base.Read (elem);
+      if (!string.IsNullOrEmpty (language) && string.IsNullOrEmpty (TypeAlias))
+        TypeAlias = language;
+    }
 
-		public override Type ItemType {
-			get {
-				if (!string.IsNullOrEmpty (ItemTypeName))
-					return base.ItemType;
-				else
-					return typeof(DotNetProject);
-			}
-		}
-	}
+    public override Type ItemType {
+      get {
+        if (!string.IsNullOrEmpty (ItemTypeName))
+          return base.ItemType;
+        else
+          return typeof(DotNetProject);
+      }
+    }
+  }
 }

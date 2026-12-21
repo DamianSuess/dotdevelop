@@ -31,28 +31,28 @@ using System;
 using System.Xml;
 
 namespace MonoDevelop.Projects.MSBuild.Conditions {
-	internal sealed class ConditionNotExpression : ConditionExpression {
-	
-		readonly ConditionExpression expression;
-		
-		public ConditionNotExpression (ConditionExpression expression)
-		{
-			this.expression = expression;
-		}
-		
-		public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
-		{
-			var canEvaluate = expression.TryEvaluateToBool (context, out result);
+  internal sealed class ConditionNotExpression : ConditionExpression {
+  
+    readonly ConditionExpression expression;
+    
+    public ConditionNotExpression (ConditionExpression expression)
+    {
+      this.expression = expression;
+    }
+    
+    public override bool TryEvaluateToBool (IExpressionContext context, out bool result)
+    {
+      var canEvaluate = expression.TryEvaluateToBool (context, out result);
 
-			result = !result;
+      result = !result;
 
-			return canEvaluate;
-		}
+      return canEvaluate;
+    }
 
-		public override void CollectConditionProperties (ConditionedPropertyCollection properties)
-		{
-			expression.CollectConditionProperties (properties);
-		}
-	}
+    public override void CollectConditionProperties (ConditionedPropertyCollection properties)
+    {
+      expression.CollectConditionProperties (properties);
+    }
+  }
 }
 

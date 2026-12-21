@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantEmptyFinallyBlockIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestRedundantTry()
-		{
-			Test<RedundantEmptyFinallyBlockIssue>(@"
+  [TestFixture]
+  public class RedundantEmptyFinallyBlockIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestRedundantTry()
+    {
+      Test<RedundantEmptyFinallyBlockIssue>(@"
 using System;
 class Test
 {
@@ -60,12 +60,12 @@ class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<RedundantEmptyFinallyBlockIssue>(@"
+    }
+  
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<RedundantEmptyFinallyBlockIssue>(@"
 using System;
 class Test
 {
@@ -93,12 +93,12 @@ class Test
 	}
 }
 ");
-		}
-	
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantEmptyFinallyBlockIssue>(@"
+    }
+  
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantEmptyFinallyBlockIssue>(@"
 using System;
 class Test
 {
@@ -112,12 +112,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantEmptyFinallyBlockIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantEmptyFinallyBlockIssue>(@"
 using System;
 class Test
 {
@@ -133,7 +133,7 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

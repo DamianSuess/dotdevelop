@@ -27,29 +27,29 @@ using Gtk;
 
 namespace Xwt.GtkBackend
 {
-	public abstract class GtkCellRendererCustom : CellRenderer
-	{
-		[GLib.Property ("text")]
-		public string AccessibleText { get; set; }
+  public abstract class GtkCellRendererCustom : CellRenderer
+  {
+    [GLib.Property ("text")]
+    public string AccessibleText { get; set; }
 
-		protected override void Render (Gdk.Drawable window, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
-		{
-			using (var cr = Gdk.CairoHelper.Create (window)) {
-				cr.Rectangle (background_area.X, background_area.Y, background_area.Width, background_area.Height);
-				cr.Clip ();
-				OnRender (cr, widget, background_area, cell_area, flags);
-			}
-		}
+    protected override void Render (Gdk.Drawable window, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gdk.Rectangle expose_area, CellRendererState flags)
+    {
+      using (var cr = Gdk.CairoHelper.Create (window)) {
+        cr.Rectangle (background_area.X, background_area.Y, background_area.Width, background_area.Height);
+        cr.Clip ();
+        OnRender (cr, widget, background_area, cell_area, flags);
+      }
+    }
 
-		protected abstract void OnRender (Cairo.Context cr, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, CellRendererState flags);
+    protected abstract void OnRender (Cairo.Context cr, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, CellRendererState flags);
 
 
-		public override void GetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
-		{
-			OnGetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
-		}
+    public override void GetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height)
+    {
+      OnGetSize (widget, ref cell_area, out x_offset, out y_offset, out width, out height);
+    }
 
-		protected abstract void OnGetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height);
-	}
+    protected abstract void OnGetSize (Gtk.Widget widget, ref Gdk.Rectangle cell_area, out int x_offset, out int y_offset, out int width, out int height);
+  }
 }
 

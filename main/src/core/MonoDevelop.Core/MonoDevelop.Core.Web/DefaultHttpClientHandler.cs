@@ -29,14 +29,14 @@ using System.Net.Http;
 
 namespace MonoDevelop.Core.Web
 {
-	class DefaultHttpClientHandler : HttpClientHandler, IHttpCredentialsHandler
-	{
-		public DefaultHttpClientHandler (IWebProxy proxy, HttpClientSettings settings)
-		{
-			AllowAutoRedirect = settings.AllowAutoRedirect;
-			AutomaticDecompression = settings.AutomaticDecompression;
-			PreAuthenticate = settings.PreAuthenticate;
-			Proxy = proxy;
-		}
-	}
+  class DefaultHttpClientHandler : HttpClientHandler, IHttpCredentialsHandler
+  {
+    public DefaultHttpClientHandler (IWebProxy proxy, HttpClientSettings settings)
+    {
+      AllowAutoRedirect = settings.AllowAutoRedirect;
+      AutomaticDecompression = settings.AutomaticDecompression;
+      PreAuthenticate = settings.PreAuthenticate;
+      Proxy = proxy;
+    }
+  }
 }

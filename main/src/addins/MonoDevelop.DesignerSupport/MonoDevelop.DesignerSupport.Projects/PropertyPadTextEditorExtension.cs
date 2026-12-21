@@ -33,39 +33,39 @@ using System;
 
 namespace MonoDevelop.DesignerSupport.Projects
 {
-	// This class implements a text editor extension which provides an
-	// implementation of IPropertyPadProvider. Since text editor extensions
-	// are chained in the command route, the designer service will find this
-	// IPropertyPadProvider when the text editor has the focus.
+  // This class implements a text editor extension which provides an
+  // implementation of IPropertyPadProvider. Since text editor extensions
+  // are chained in the command route, the designer service will find this
+  // IPropertyPadProvider when the text editor has the focus.
 
-	[Obsolete ("Old editor")]
-	public class PropertyPadTextEditorExtension: TextEditorExtension, IPropertyPadProvider
-	{
-		public object GetActiveComponent ()
-		{
-			// Return the ProjectFile object of the file being edited
-			
-			if (DocumentContext.HasProject) {
-				string file = DocumentContext.Name;
-				return DocumentContext.Project.Files.GetFile (file);
-			}
-			else
-				return null;
-		}
+  [Obsolete ("Old editor")]
+  public class PropertyPadTextEditorExtension: TextEditorExtension, IPropertyPadProvider
+  {
+    public object GetActiveComponent ()
+    {
+      // Return the ProjectFile object of the file being edited
+      
+      if (DocumentContext.HasProject) {
+        string file = DocumentContext.Name;
+        return DocumentContext.Project.Files.GetFile (file);
+      }
+      else
+        return null;
+    }
 
-		public object GetProvider ()
-		{
-			return null;
-		}
+    public object GetProvider ()
+    {
+      return null;
+    }
 
-		public void OnEndEditing (object obj)
-		{
-		}
+    public void OnEndEditing (object obj)
+    {
+    }
 
-		public void OnChanged (object obj)
-		{
-			if (DocumentContext.HasProject)
-				IdeApp.ProjectOperations.SaveAsync (DocumentContext.Project);
-		}
-	}
+    public void OnChanged (object obj)
+    {
+      if (DocumentContext.HasProject)
+        IdeApp.ProjectOperations.SaveAsync (DocumentContext.Project);
+    }
+  }
 }

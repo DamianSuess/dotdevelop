@@ -34,41 +34,41 @@ using MonoDevelop.Core.Serialization;
 namespace MonoDevelop.Autotools
 {
 
-	[DataItem ("MakefileVariable")]
-	public class MakefileVar
-	{
-		List<string> extra = null;
+  [DataItem ("MakefileVariable")]
+  public class MakefileVar
+  {
+    List<string> extra = null;
 
-		[ItemProperty (DefaultValue = false)]
-		public bool Sync = false;
+    [ItemProperty (DefaultValue = false)]
+    public bool Sync = false;
 
-		[ItemProperty (DefaultValue = "")]
-		public string Name = String.Empty;
+    [ItemProperty (DefaultValue = "")]
+    public string Name = String.Empty;
 
-		[ItemProperty (DefaultValue = "")]
-		public string Prefix = String.Empty;
+    [ItemProperty (DefaultValue = "")]
+    public string Prefix = String.Empty;
 
-		public bool SaveEnabled = true;
+    public bool SaveEnabled = true;
 
-		public MakefileVar ()
-		{
-		}
+    public MakefileVar ()
+    {
+    }
 
-		public MakefileVar (MakefileVar var)
-		{
-			this.extra = new List<string> (var.Extra);
-			this.Sync = var.Sync;
-			this.Name = var.Name;
-			this.Prefix = var.Prefix;
-			this.SaveEnabled = var.SaveEnabled;
-		}
+    public MakefileVar (MakefileVar var)
+    {
+      this.extra = new List<string> (var.Extra);
+      this.Sync = var.Sync;
+      this.Name = var.Name;
+      this.Prefix = var.Prefix;
+      this.SaveEnabled = var.SaveEnabled;
+    }
 
-		public List<string> Extra {
-			get {
-				if (extra == null)
-					extra = new List<string> ();
-				return extra;
-			}
-		}
-	}
+    public List<string> Extra {
+      get {
+        if (extra == null)
+          extra = new List<string> ();
+        return extra;
+      }
+    }
+  }
 }

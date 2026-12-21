@@ -29,20 +29,20 @@ using Microsoft.Extensions.ObjectPool;
 
 namespace MonoDevelop.Core
 {
-	sealed class PooledListPolicy<T> : PooledObjectPolicy<List<T>>
-	{
-		public int InitialCapacity { get; set; } = 8;
-		public int MaximumRetainedCapacity { get; set; } = 32;
+  sealed class PooledListPolicy<T> : PooledObjectPolicy<List<T>>
+  {
+    public int InitialCapacity { get; set; } = 8;
+    public int MaximumRetainedCapacity { get; set; } = 32;
 
-		public override List<T> Create () => new List<T> (InitialCapacity);
+    public override List<T> Create () => new List<T> (InitialCapacity);
 
-		public override bool Return (List<T> obj)
-		{
-			if (obj.Capacity > MaximumRetainedCapacity)
-				obj.Capacity = MaximumRetainedCapacity;
+    public override bool Return (List<T> obj)
+    {
+      if (obj.Capacity > MaximumRetainedCapacity)
+        obj.Capacity = MaximumRetainedCapacity;
 
-			obj.Clear ();
-			return true;
-		}
-	}
+      obj.Clear ();
+      return true;
+    }
+  }
 }

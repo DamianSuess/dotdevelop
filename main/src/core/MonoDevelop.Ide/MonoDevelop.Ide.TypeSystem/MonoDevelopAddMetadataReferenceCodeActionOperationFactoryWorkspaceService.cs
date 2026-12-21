@@ -37,52 +37,52 @@ using MonoDevelop.Core.Assemblies;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	[ExportWorkspaceService (typeof (IAddMetadataReferenceCodeActionOperationFactoryWorkspaceService), ServiceLayer.Host), Shared]
-	sealed class MonoDevelopAddMetadataReferenceCodeActionOperationFactoryWorkspaceService : IAddMetadataReferenceCodeActionOperationFactoryWorkspaceService
-	{
-		public CodeActionOperation CreateAddMetadataReferenceOperation (ProjectId projectId, AssemblyIdentity assemblyIdentity)
-		{
-			if (projectId == null)
-				throw new ArgumentNullException (nameof (projectId));
-			if (assemblyIdentity == null)
-				throw new ArgumentNullException (nameof (assemblyIdentity));
-			return new AddMetadataReferenceOperation (projectId, assemblyIdentity);
-		}
+  [ExportWorkspaceService (typeof (IAddMetadataReferenceCodeActionOperationFactoryWorkspaceService), ServiceLayer.Host), Shared]
+  sealed class MonoDevelopAddMetadataReferenceCodeActionOperationFactoryWorkspaceService : IAddMetadataReferenceCodeActionOperationFactoryWorkspaceService
+  {
+    public CodeActionOperation CreateAddMetadataReferenceOperation (ProjectId projectId, AssemblyIdentity assemblyIdentity)
+    {
+      if (projectId == null)
+        throw new ArgumentNullException (nameof (projectId));
+      if (assemblyIdentity == null)
+        throw new ArgumentNullException (nameof (assemblyIdentity));
+      return new AddMetadataReferenceOperation (projectId, assemblyIdentity);
+    }
 
-		class AddMetadataReferenceOperation : CodeActionOperation
-		{
-			readonly AssemblyIdentity assemblyIdentity;
-			readonly ProjectId projectId;
+    class AddMetadataReferenceOperation : CodeActionOperation
+    {
+      readonly AssemblyIdentity assemblyIdentity;
+      readonly ProjectId projectId;
 
-			public AddMetadataReferenceOperation (ProjectId projectId, AssemblyIdentity assemblyIdentity)
-			{
-				this.projectId = projectId;
-				this.assemblyIdentity = assemblyIdentity;
-			}
+      public AddMetadataReferenceOperation (ProjectId projectId, AssemblyIdentity assemblyIdentity)
+      {
+        this.projectId = projectId;
+        this.assemblyIdentity = assemblyIdentity;
+      }
 
-			public override void Apply (Workspace workspace, CancellationToken cancellationToken = default (CancellationToken))
-			{
-				var mdWorkspace = workspace as MonoDevelopWorkspace;
-				if (mdWorkspace == null)
-					return; // no md workspace -> not a common file/ignore.
-				var mdProject = mdWorkspace.GetMonoProject (projectId) as MonoDevelop.Projects.DotNetProject;
-				if (mdProject == null) {
-					LoggingService.LogWarning ("Can't find project  " + projectId + " to add reference " + assemblyIdentity.GetDisplayName ());
-					return;
-				}
-				var newReference = MonoDevelop.Projects.ProjectReference.CreateAssemblyReference (assemblyIdentity.GetDisplayName ());
-				foreach (var r in mdProject.References) {
-					if (r.ReferenceType == newReference.ReferenceType && r.Reference == newReference.Reference) {
-						LoggingService.LogWarning ("Warning duplicate reference is added " + newReference.Reference);
-						return;
-					}
-				}
+      public override void Apply (Workspace workspace, CancellationToken cancellationToken = default (CancellationToken))
+      {
+        var mdWorkspace = workspace as MonoDevelopWorkspace;
+        if (mdWorkspace == null)
+          return; // no md workspace -> not a common file/ignore.
+        var mdProject = mdWorkspace.GetMonoProject (projectId) as MonoDevelop.Projects.DotNetProject;
+        if (mdProject == null) {
+          LoggingService.LogWarning ("Can't find project  " + projectId + " to add reference " + assemblyIdentity.GetDisplayName ());
+          return;
+        }
+        var newReference = MonoDevelop.Projects.ProjectReference.CreateAssemblyReference (assemblyIdentity.GetDisplayName ());
+        foreach (var r in mdProject.References) {
+          if (r.ReferenceType == newReference.ReferenceType && r.Reference == newReference.Reference) {
+            LoggingService.LogWarning ("Warning duplicate reference is added " + newReference.Reference);
+            return;
+          }
+        }
 
-				mdProject.References.Add (newReference);
-				IdeApp.ProjectOperations.SaveAsync (mdProject);
-			}
+        mdProject.References.Add (newReference);
+        IdeApp.ProjectOperations.SaveAsync (mdProject);
+      }
 
-			public override string Title => string.Format (GettextCatalog.GetString("Add a reference to '{0}'"), assemblyIdentity.GetDisplayName ());
-		}
-	}
+      public override string Title => string.Format (GettextCatalog.GetString("Add a reference to '{0}'"), assemblyIdentity.GetDisplayName ());
+    }
+  }
 }

@@ -31,11 +31,11 @@ using Mono.Addins.Localization;
 
 namespace MonoDevelop.Core
 {
-	class DefaultAddinLocalizer: IAddinLocalizer
-	{
-		public string GetString (string id)
-		{
-			return GettextCatalog.GetString (id);
-		}
-	}
+  class DefaultAddinLocalizer: IAddinLocalizer
+  {
+    public string GetString (string id)
+    {
+      return GettextCatalog.GetString (id);
+    }
+  }
 }

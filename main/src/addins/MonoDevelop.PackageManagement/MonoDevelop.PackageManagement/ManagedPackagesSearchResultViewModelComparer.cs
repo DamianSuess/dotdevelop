@@ -29,19 +29,19 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.PackageManagement
 {
-	class ManagedPackagesSearchResultViewModelComparer : IEqualityComparer<ManagePackagesSearchResultViewModel>
-	{
-		public static readonly ManagedPackagesSearchResultViewModelComparer Instance = 
-			new ManagedPackagesSearchResultViewModelComparer ();
-		
-		public bool Equals (ManagePackagesSearchResultViewModel x, ManagePackagesSearchResultViewModel y)
-		{
-			return x.Id.Equals (y.Id, StringComparison.OrdinalIgnoreCase);
-		}
+  class ManagedPackagesSearchResultViewModelComparer : IEqualityComparer<ManagePackagesSearchResultViewModel>
+  {
+    public static readonly ManagedPackagesSearchResultViewModelComparer Instance = 
+      new ManagedPackagesSearchResultViewModelComparer ();
+    
+    public bool Equals (ManagePackagesSearchResultViewModel x, ManagePackagesSearchResultViewModel y)
+    {
+      return x.Id.Equals (y.Id, StringComparison.OrdinalIgnoreCase);
+    }
 
-		public int GetHashCode (ManagePackagesSearchResultViewModel obj)
-		{
-			return obj.Id.GetHashCode ();
-		}
-	}
+    public int GetHashCode (ManagePackagesSearchResultViewModel obj)
+    {
+      return obj.Id.GetHashCode ();
+    }
+  }
 }

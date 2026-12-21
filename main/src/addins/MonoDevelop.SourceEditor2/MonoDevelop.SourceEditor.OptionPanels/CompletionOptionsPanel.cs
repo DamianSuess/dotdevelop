@@ -33,75 +33,75 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.SourceEditor.OptionPanels
 {
-	[System.ComponentModel.ToolboxItem(false)]
-	partial class CompletionOptionsPanel : Gtk.Bin, IOptionsPanel
-	{
-		public CompletionOptionsPanel ()
-		{
-			this.Build ();
-			insertParenthesesCheckbutton.Toggled += InsertParensToggled;
-			autoCodeCompletionCheckbutton.Toggled += AutomaticCompletionToggled;
-			includeKeywordsCheckbutton.Visible = includeCodeSnippetsCheckbutton.Visible = false;
-			automaticCompletionModeCheckbutton.Sensitive = false;
-			hbox4.Visible = hbox5.Visible = false;
-		}
+  [System.ComponentModel.ToolboxItem(false)]
+  partial class CompletionOptionsPanel : Gtk.Bin, IOptionsPanel
+  {
+    public CompletionOptionsPanel ()
+    {
+      this.Build ();
+      insertParenthesesCheckbutton.Toggled += InsertParensToggled;
+      autoCodeCompletionCheckbutton.Toggled += AutomaticCompletionToggled;
+      includeKeywordsCheckbutton.Visible = includeCodeSnippetsCheckbutton.Visible = false;
+      automaticCompletionModeCheckbutton.Sensitive = false;
+      hbox4.Visible = hbox5.Visible = false;
+    }
 
-		void InsertParensToggled (object sender, EventArgs e)
-		{
-			openingRadiobutton.Sensitive = bothRadiobutton.Sensitive = insertParenthesesCheckbutton.Active;
-		}
+    void InsertParensToggled (object sender, EventArgs e)
+    {
+      openingRadiobutton.Sensitive = bothRadiobutton.Sensitive = insertParenthesesCheckbutton.Active;
+    }
 
-		#region IOptionsPanel implementation
+    #region IOptionsPanel implementation
 
-		void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
-		{
-		}
+    void IOptionsPanel.Initialize (OptionsDialog dialog, object dataObject)
+    {
+    }
 
-		Control IOptionsPanel.CreatePanelWidget ()
-		{
-			autoCodeCompletionCheckbutton.Active = DefaultSourceEditorOptions.Instance.EnableAutoCodeCompletion;
-			showImportsCheckbutton.Active = IdeApp.Preferences.AddImportedItemsToCompletionList;
-			includeKeywordsCheckbutton.Active = IdeApp.Preferences.IncludeKeywordsInCompletionList;
-			includeCodeSnippetsCheckbutton.Active = IdeApp.Preferences.IncludeCodeSnippetsInCompletionList;
-			automaticCompletionModeCheckbutton.Active = !IdeApp.Preferences.ForceSuggestionMode;
+    Control IOptionsPanel.CreatePanelWidget ()
+    {
+      autoCodeCompletionCheckbutton.Active = DefaultSourceEditorOptions.Instance.EnableAutoCodeCompletion;
+      showImportsCheckbutton.Active = IdeApp.Preferences.AddImportedItemsToCompletionList;
+      includeKeywordsCheckbutton.Active = IdeApp.Preferences.IncludeKeywordsInCompletionList;
+      includeCodeSnippetsCheckbutton.Active = IdeApp.Preferences.IncludeCodeSnippetsInCompletionList;
+      automaticCompletionModeCheckbutton.Active = !IdeApp.Preferences.ForceSuggestionMode;
 
-			insertParenthesesCheckbutton.Visible = false;
-			openingRadiobutton.Visible = false;
-			bothRadiobutton.Visible = false;
+      insertParenthesesCheckbutton.Visible = false;
+      openingRadiobutton.Visible = false;
+      bothRadiobutton.Visible = false;
 
-			InsertParensToggled (this, EventArgs.Empty);
-			AutomaticCompletionToggled (this, EventArgs.Empty);
-			return this;
-		}
+      InsertParensToggled (this, EventArgs.Empty);
+      AutomaticCompletionToggled (this, EventArgs.Empty);
+      return this;
+    }
 
-		void AutomaticCompletionToggled (object sender, EventArgs e)
-		{
-			includeKeywordsCheckbutton.Sensitive = includeCodeSnippetsCheckbutton.Sensitive = !autoCodeCompletionCheckbutton.Active;
-			automaticCompletionModeCheckbutton.Sensitive = autoCodeCompletionCheckbutton.Active;
-		}
+    void AutomaticCompletionToggled (object sender, EventArgs e)
+    {
+      includeKeywordsCheckbutton.Sensitive = includeCodeSnippetsCheckbutton.Sensitive = !autoCodeCompletionCheckbutton.Active;
+      automaticCompletionModeCheckbutton.Sensitive = autoCodeCompletionCheckbutton.Active;
+    }
 
-		bool IOptionsPanel.IsVisible ()
-		{
-			return true;
-		}
+    bool IOptionsPanel.IsVisible ()
+    {
+      return true;
+    }
 
-		bool IOptionsPanel.ValidateChanges ()
-		{
-			return true;
-		}
+    bool IOptionsPanel.ValidateChanges ()
+    {
+      return true;
+    }
 
-		void IOptionsPanel.ApplyChanges ()
-		{
-			DefaultSourceEditorOptions.Instance.EnableAutoCodeCompletion = autoCodeCompletionCheckbutton.Active;
-			IdeApp.Preferences.Roslyn.CSharp.TriggerOnTypingLetters.Value = autoCodeCompletionCheckbutton.Active;
-			IdeApp.Preferences.AddImportedItemsToCompletionList.Value = showImportsCheckbutton.Active;
-			IdeApp.Preferences.Roslyn.CSharp.ShowItemsFromUnimportedNamespaces.Value = showImportsCheckbutton.Active;
-			IdeApp.Preferences.IncludeKeywordsInCompletionList.Value = includeKeywordsCheckbutton.Active;
-			IdeApp.Preferences.IncludeCodeSnippetsInCompletionList.Value = includeCodeSnippetsCheckbutton.Active;
-			IdeApp.Preferences.ForceSuggestionMode.Value = !automaticCompletionModeCheckbutton.Active;
-		}
+    void IOptionsPanel.ApplyChanges ()
+    {
+      DefaultSourceEditorOptions.Instance.EnableAutoCodeCompletion = autoCodeCompletionCheckbutton.Active;
+      IdeApp.Preferences.Roslyn.CSharp.TriggerOnTypingLetters.Value = autoCodeCompletionCheckbutton.Active;
+      IdeApp.Preferences.AddImportedItemsToCompletionList.Value = showImportsCheckbutton.Active;
+      IdeApp.Preferences.Roslyn.CSharp.ShowItemsFromUnimportedNamespaces.Value = showImportsCheckbutton.Active;
+      IdeApp.Preferences.IncludeKeywordsInCompletionList.Value = includeKeywordsCheckbutton.Active;
+      IdeApp.Preferences.IncludeCodeSnippetsInCompletionList.Value = includeCodeSnippetsCheckbutton.Active;
+      IdeApp.Preferences.ForceSuggestionMode.Value = !automaticCompletionModeCheckbutton.Active;
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }
 

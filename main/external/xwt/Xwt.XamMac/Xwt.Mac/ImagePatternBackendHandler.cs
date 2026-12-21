@@ -28,26 +28,26 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class MacImagePatternBackendHandler: ImagePatternBackendHandler
-	{
-		public override object Create (ImageDescription img)
-		{
-			NSImage nimg = img.ToNSImage ();
-			return new ImagePatternInfo () {
-				Image = nimg,
-				Alpha = img.Alpha
-			};
-		}
+  public class MacImagePatternBackendHandler: ImagePatternBackendHandler
+  {
+    public override object Create (ImageDescription img)
+    {
+      NSImage nimg = img.ToNSImage ();
+      return new ImagePatternInfo () {
+        Image = nimg,
+        Alpha = img.Alpha
+      };
+    }
 
-		public override void Dispose (object img)
-		{
-		}
-	}
+    public override void Dispose (object img)
+    {
+    }
+  }
 
-	class ImagePatternInfo
-	{
-		public NSImage Image;
-		public double Alpha;
-	}
+  class ImagePatternInfo
+  {
+    public NSImage Image;
+    public double Alpha;
+  }
 }
 

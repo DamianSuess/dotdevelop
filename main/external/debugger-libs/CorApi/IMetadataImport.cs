@@ -69,12 +69,12 @@ namespace Microsoft.Samples.Debugging.CorMetadata.NativeApi
         //         ULONG       cchName,                // [IN] Size of name buffer in wide chars.
         //         ULONG       *pchName,               // [OUT] Put size of name (wide chars) here.
         //         GUID        *pmvid) PURE;           // [OUT, OPTIONAL] Put MVID here.
-		void GetScopeProps(
+    void GetScopeProps(
             [Out,MarshalAs(UnmanagedType.LPWStr)] StringBuilder szName,
             [In] int cchName,
             [ComAliasName("ULONG*")] out int pchName,
             out Guid mvid    
-		);
+    );
 #if !MDBG_FAKE_COM
         //     STDMETHOD(GetModuleFromScope)(          // S_OK.
         //         mdModule    *pmd) PURE;             // [OUT] Put mdModule token here.
@@ -99,10 +99,10 @@ namespace Microsoft.Samples.Debugging.CorMetadata.NativeApi
         //         mdInterfaceImpl iiImpl,             // [IN] InterfaceImpl token.
         //         mdTypeDef   *pClass,                // [OUT] Put implementing class token here.
         //         mdToken     *ptkIface) PURE;        // [OUT] Put implemented interface token here.
-		void GetInterfaceImplProps (
-			[In] int iiImpl,
-			[Out] out int pClass,
-			[Out] out int ptkIface);
+    void GetInterfaceImplProps (
+      [In] int iiImpl,
+      [Out] out int pClass,
+      [Out] out int ptkIface);
 #endif
         //     STDMETHOD(GetTypeRefProps)(             // S_OK or error.
         //         mdTypeRef   tr,                     // [IN] TypeRef token.
@@ -676,12 +676,12 @@ namespace Microsoft.Samples.Debugging.CorMetadata.NativeApi
         //         ULONG       cchName,                // [IN] Size of name buffer in wide chars.
         //         ULONG       *pchName,               // [OUT] Put size of name (wide chars) here.
         //         GUID        *pmvid) PURE;           // [OUT, OPTIONAL] Put MVID here.
-		new void GetScopeProps(
+    new void GetScopeProps(
             [Out,MarshalAs(UnmanagedType.LPWStr)] StringBuilder szName,
             [In] int cchName,
             [ComAliasName("ULONG*")] out int pchName,
             out Guid mvid    
-		);
+    );
 #if !MDBG_FAKE_COM
         //     STDMETHOD(GetModuleFromScope)(          // S_OK.
         //         mdModule    *pmd) PURE;             // [OUT] Put mdModule token here.
@@ -706,10 +706,10 @@ namespace Microsoft.Samples.Debugging.CorMetadata.NativeApi
         //         mdInterfaceImpl iiImpl,             // [IN] InterfaceImpl token.
         //         mdTypeDef   *pClass,                // [OUT] Put implementing class token here.
         //         mdToken     *ptkIface) PURE;        // [OUT] Put implemented interface token here.
-		new void GetInterfaceImplProps (
-			[In] int iiImpl,
-			[Out] out int pClass,
-			[Out] out int ptkIface);
+    new void GetInterfaceImplProps (
+      [In] int iiImpl,
+      [Out] out int pClass,
+      [Out] out int ptkIface);
 #endif
         //     STDMETHOD(GetTypeRefProps)(             // S_OK or error.
         //         mdTypeRef   tr,                     // [IN] TypeRef token.

@@ -42,124 +42,124 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.Packaging
 {
-	class PackagingNuGetProject : NuGetProject, INuGetIntegratedProject, IHasDotNetProject
-	{
-		PackagingProject project;
+  class PackagingNuGetProject : NuGetProject, INuGetIntegratedProject, IHasDotNetProject
+  {
+    PackagingProject project;
 
-		public PackagingNuGetProject (PackagingProject project)
-		{
-			this.project = project;
+    public PackagingNuGetProject (PackagingProject project)
+    {
+      this.project = project;
 
-			InternalMetadata.Add (NuGetProjectMetadataKeys.TargetFramework, NuGetFramework.Parse ("any"));
-			InternalMetadata.Add (NuGetProjectMetadataKeys.Name, project.Name);
-			InternalMetadata.Add (NuGetProjectMetadataKeys.UniqueName, project.Name);
-		}
+      InternalMetadata.Add (NuGetProjectMetadataKeys.TargetFramework, NuGetFramework.Parse ("any"));
+      InternalMetadata.Add (NuGetProjectMetadataKeys.Name, project.Name);
+      InternalMetadata.Add (NuGetProjectMetadataKeys.UniqueName, project.Name);
+    }
 
-		public override Task<IEnumerable<NuGet.Packaging.PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
-		{
-			return Task.FromResult (GetPackageReferences ());
-		}
+    public override Task<IEnumerable<NuGet.Packaging.PackageReference>> GetInstalledPackagesAsync (CancellationToken token)
+    {
+      return Task.FromResult (GetPackageReferences ());
+    }
 
-		IEnumerable<NuGet.Packaging.PackageReference> GetPackageReferences ()
-		{
-			return project
-				.PackageReferences
-				.Select (packageReference => packageReference.ToNuGetPackageReference ())
-				.ToList ();
-		}
+    IEnumerable<NuGet.Packaging.PackageReference> GetPackageReferences ()
+    {
+      return project
+        .PackageReferences
+        .Select (packageReference => packageReference.ToNuGetPackageReference ())
+        .ToList ();
+    }
 
-		public override async Task<bool> InstallPackageAsync (
-			PackageIdentity packageIdentity,
-			DownloadResourceResult downloadResourceResult,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			return await Runtime.RunInMainThread (async () => {
+    public override async Task<bool> InstallPackageAsync (
+      PackageIdentity packageIdentity,
+      DownloadResourceResult downloadResourceResult,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      return await Runtime.RunInMainThread (async () => {
 
-				// Check if this NuGet package is already installed and should be removed.
-				ProjectPackageReference existingPackageReference = project.FindPackageReference (packageIdentity);
-				if (existingPackageReference != null) {
-					if (ShouldRemoveExistingPackageReference (existingPackageReference, packageIdentity)) {
-						project.PackageReferences.Remove (existingPackageReference);
-					} else {
-						nuGetProjectContext.Log (
-							MessageLevel.Info,
-							GettextCatalog.GetString ("Package '{0}' already installed.", packageIdentity)); 
-						return true;
-					}
-				}
+        // Check if this NuGet package is already installed and should be removed.
+        ProjectPackageReference existingPackageReference = project.FindPackageReference (packageIdentity);
+        if (existingPackageReference != null) {
+          if (ShouldRemoveExistingPackageReference (existingPackageReference, packageIdentity)) {
+            project.PackageReferences.Remove (existingPackageReference);
+          } else {
+            nuGetProjectContext.Log (
+              MessageLevel.Info,
+              GettextCatalog.GetString ("Package '{0}' already installed.", packageIdentity)); 
+            return true;
+          }
+        }
 
-				bool developmentDependency = false;
-				if (IsNuGetBuildPackagingPackage (packageIdentity)) {
-					await GlobalPackagesExtractor.Extract (project.ParentSolution, packageIdentity, downloadResourceResult, nuGetProjectContext, token);
+        bool developmentDependency = false;
+        if (IsNuGetBuildPackagingPackage (packageIdentity)) {
+          await GlobalPackagesExtractor.Extract (project.ParentSolution, packageIdentity, downloadResourceResult, nuGetProjectContext, token);
 
-					developmentDependency = true;
-					GenerateNuGetBuildPackagingTargets (packageIdentity);
-				}
+          developmentDependency = true;
+          GenerateNuGetBuildPackagingTargets (packageIdentity);
+        }
 
-				var packageReference = ProjectPackageReference.Create (packageIdentity);
-				if (developmentDependency)
-					packageReference.Metadata.SetValue ("PrivateAssets", "All");
-				project.PackageReferences.Add (packageReference);
-				await SaveProject ();
-				return true;
-			});
-		}
+        var packageReference = ProjectPackageReference.Create (packageIdentity);
+        if (developmentDependency)
+          packageReference.Metadata.SetValue ("PrivateAssets", "All");
+        project.PackageReferences.Add (packageReference);
+        await SaveProject ();
+        return true;
+      });
+    }
 
-		public override async Task<bool> UninstallPackageAsync (
-			PackageIdentity packageIdentity,
-			INuGetProjectContext nuGetProjectContext,
-			CancellationToken token)
-		{
-			return await Runtime.RunInMainThread (() => {
-				ProjectPackageReference packageReference = project.FindPackageReference (packageIdentity);
-				if (packageReference != null) {
-					project.PackageReferences.Remove (packageReference);
-					SaveProject ();
-				}
-				return true;
-			});
-		}
+    public override async Task<bool> UninstallPackageAsync (
+      PackageIdentity packageIdentity,
+      INuGetProjectContext nuGetProjectContext,
+      CancellationToken token)
+    {
+      return await Runtime.RunInMainThread (() => {
+        ProjectPackageReference packageReference = project.FindPackageReference (packageIdentity);
+        if (packageReference != null) {
+          project.PackageReferences.Remove (packageReference);
+          SaveProject ();
+        }
+        return true;
+      });
+    }
 
-		/// <summary>
-		/// If the package version is already installed then there is no need to install the 
-		/// NuGet package.
-		/// </summary>
-		bool ShouldRemoveExistingPackageReference (ProjectPackageReference packageReference, PackageIdentity packageIdentity)
-		{
-			var existingPackageReference = packageReference.ToNuGetPackageReference ();
-			return !VersionComparer.Default.Equals (existingPackageReference.PackageIdentity.Version, packageIdentity.Version);
-		}
+    /// <summary>
+    /// If the package version is already installed then there is no need to install the 
+    /// NuGet package.
+    /// </summary>
+    bool ShouldRemoveExistingPackageReference (ProjectPackageReference packageReference, PackageIdentity packageIdentity)
+    {
+      var existingPackageReference = packageReference.ToNuGetPackageReference ();
+      return !VersionComparer.Default.Equals (existingPackageReference.PackageIdentity.Version, packageIdentity.Version);
+    }
 
-		bool IsNuGetBuildPackagingPackage (PackageIdentity packageIdentity)
-		{
-			return StringComparer.OrdinalIgnoreCase.Equals (packageIdentity.Id, "NuGet.Build.Packaging");
-		}
+    bool IsNuGetBuildPackagingPackage (PackageIdentity packageIdentity)
+    {
+      return StringComparer.OrdinalIgnoreCase.Equals (packageIdentity.Id, "NuGet.Build.Packaging");
+    }
 
-		void GenerateNuGetBuildPackagingTargets (PackageIdentity packageIdentity)
-		{
-			GenerateNuGetBuildPackagingTargets (packageIdentity, project);
-		}
+    void GenerateNuGetBuildPackagingTargets (PackageIdentity packageIdentity)
+    {
+      GenerateNuGetBuildPackagingTargets (packageIdentity, project);
+    }
 
-		public static void GenerateNuGetBuildPackagingTargets (PackageIdentity packageIdentity, PackagingProject project)
-		{
-			var packagePathResolver = new VersionFolderPathResolver (string.Empty);
-			string packageDirectory = packagePathResolver.GetPackageDirectory (packageIdentity.Id, packageIdentity.Version);
-			string buildDirectory = Path.Combine (packageDirectory, "build");
-			string prop = Path.Combine (buildDirectory, "NuGet.Build.Packaging.props");
-			string target = Path.Combine (buildDirectory, "NuGet.Build.Packaging.targets");
+    public static void GenerateNuGetBuildPackagingTargets (PackageIdentity packageIdentity, PackagingProject project)
+    {
+      var packagePathResolver = new VersionFolderPathResolver (string.Empty);
+      string packageDirectory = packagePathResolver.GetPackageDirectory (packageIdentity.Id, packageIdentity.Version);
+      string buildDirectory = Path.Combine (packageDirectory, "build");
+      string prop = Path.Combine (buildDirectory, "NuGet.Build.Packaging.props");
+      string target = Path.Combine (buildDirectory, "NuGet.Build.Packaging.targets");
 
-			MSBuildNuGetImportGenerator.CreateImports (project, prop, target);
-		}
+      MSBuildNuGetImportGenerator.CreateImports (project, prop, target);
+    }
 
-		public Task SaveProject ()
-		{
-			return project.SaveAsync (new ProgressMonitor ());
-		}
+    public Task SaveProject ()
+    {
+      return project.SaveAsync (new ProgressMonitor ());
+    }
 
-		public IDotNetProject Project {
-			get { return new DotNetProjectProxy (project); }
-		}
-	}
+    public IDotNetProject Project {
+      get { return new DotNetProjectProxy (project); }
+    }
+  }
 }
 

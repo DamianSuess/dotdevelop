@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class LongLiteralEndingLowerLIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestNormal()
-		{
-			Test<LongLiteralEndingLowerLIssue>(@"
+  [TestFixture]
+  public class LongLiteralEndingLowerLIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestNormal()
+    {
+      Test<LongLiteralEndingLowerLIssue>(@"
 class Test
 {
 	public long x = 3l;
@@ -45,22 +45,22 @@ class Test
 {
 	public long x = 3L;
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForUnsignedFirst()
-		{
-			Test<LongLiteralEndingLowerLIssue>(@"
+    [Test]
+    public void TestDisabledForUnsignedFirst()
+    {
+      Test<LongLiteralEndingLowerLIssue>(@"
 class Test
 {
 	public ulong x = 3ul;
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestUnsigned()
-		{
-			Test<LongLiteralEndingLowerLIssue>(@"
+    [Test]
+    public void TestUnsigned()
+    {
+      Test<LongLiteralEndingLowerLIssue>(@"
 class Test
 {
 	public ulong x = 3lu;
@@ -69,38 +69,38 @@ class Test
 {
 	public ulong x = 3LU;
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForUppercase()
-		{
-			Test<LongLiteralEndingLowerLIssue>(@"
+    [Test]
+    public void TestDisabledForUppercase()
+    {
+      Test<LongLiteralEndingLowerLIssue>(@"
 class Test
 {
 	public long x = 3L;
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestDisabledForString()
-		{
-			Test<LongLiteralEndingLowerLIssue>(@"
+    [Test]
+    public void TestDisabledForString()
+    {
+      Test<LongLiteralEndingLowerLIssue>(@"
 class Test
 {
 	public string x = ""l"";
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<LongLiteralEndingLowerLIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<LongLiteralEndingLowerLIssue>(@"
 class Test
 {
 	// ReSharper disable once LongLiteralEndingLowerL
 	public long x = 3l;
 }");
-		}
-	}
+    }
+  }
 }
 

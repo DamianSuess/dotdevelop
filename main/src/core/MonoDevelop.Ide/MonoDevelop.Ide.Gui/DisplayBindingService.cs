@@ -39,110 +39,110 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Gui
 {
-	[DefaultServiceImplementation]
-	public class DisplayBindingService: Service
-	{
-		const string extensionPath = "/MonoDevelop/Ide/DisplayBindings";
+  [DefaultServiceImplementation]
+  public class DisplayBindingService: Service
+  {
+    const string extensionPath = "/MonoDevelop/Ide/DisplayBindings";
 
-		DesktopService desktopService;
+    DesktopService desktopService;
 
-		protected override async Task OnInitialize (ServiceProvider serviceProvider)
-		{
-			AddinManager.ExtensionChanged += OnExtensionChanged;
-			UpdateExtensionObjects ();
-			desktopService = await serviceProvider.GetService<DesktopService> ();
-		}
+    protected override async Task OnInitialize (ServiceProvider serviceProvider)
+    {
+      AddinManager.ExtensionChanged += OnExtensionChanged;
+      UpdateExtensionObjects ();
+      desktopService = await serviceProvider.GetService<DesktopService> ();
+    }
 
-		DisplayBindingService ()
-		{
-			AddinManager.ExtensionChanged += OnExtensionChanged;
-			UpdateExtensionObjects ();
-		}
+    DisplayBindingService ()
+    {
+      AddinManager.ExtensionChanged += OnExtensionChanged;
+      UpdateExtensionObjects ();
+    }
 
-		void OnExtensionChanged (object sender, ExtensionEventArgs args)
-		{
-			if (args.PathChanged (extensionPath))
-				UpdateExtensionObjects ();
-		}
+    void OnExtensionChanged (object sender, ExtensionEventArgs args)
+    {
+      if (args.PathChanged (extensionPath))
+        UpdateExtensionObjects ();
+    }
 
-		void UpdateExtensionObjects ()
-		{
-			registeredObjects = AddinManager.GetExtensionObjects (extensionPath);
-		}
+    void UpdateExtensionObjects ()
+    {
+      registeredObjects = AddinManager.GetExtensionObjects (extensionPath);
+    }
 
-		object [] registeredObjects;
-		private List<IDisplayBinding> runtimeBindings = new List<IDisplayBinding>();
+    object [] registeredObjects;
+    private List<IDisplayBinding> runtimeBindings = new List<IDisplayBinding>();
 
-		public IEnumerable<T> GetBindings<T> ()
-		{
-			return runtimeBindings.OfType<T> ().Concat (registeredObjects.OfType<T> ());
-		}
+    public IEnumerable<T> GetBindings<T> ()
+    {
+      return runtimeBindings.OfType<T> ().Concat (registeredObjects.OfType<T> ());
+    }
 
-		public void RegisterRuntimeDisplayBinding(IDisplayBinding binding)
-		{
-			runtimeBindings.Add(binding);
-		}
+    public void RegisterRuntimeDisplayBinding(IDisplayBinding binding)
+    {
+      runtimeBindings.Add(binding);
+    }
 
-		public void DeregisterRuntimeDisplayBinding(IDisplayBinding binding)
-		{
-			runtimeBindings.Remove(binding);
-		}
+    public void DeregisterRuntimeDisplayBinding(IDisplayBinding binding)
+    {
+      runtimeBindings.Remove(binding);
+    }
 
-		internal IEnumerable<IDisplayBinding> GetDisplayBindings (FilePath filePath, string mimeType, Project ownerProject)
-		{
-			if (mimeType == null && !filePath.IsNullOrEmpty)
-				mimeType = desktopService.GetMimeTypeForUri (filePath);
-			
-			foreach (var b in GetBindings<IDisplayBinding> ()) {
-				bool canHandle = false;
-				try {
-					canHandle = b.CanHandle (filePath, mimeType, ownerProject);
-				} catch (Exception ex) {
-					LoggingService.LogError ("Error while getting display bindings", ex);
-				}
-				if (canHandle)
-					yield return b;
-			}
-		}
-		
-		public IDisplayBinding GetDefaultBinding (FilePath filePath, string mimeType, Project ownerProject)
-		{
-			return GetDisplayBindings (filePath, mimeType, ownerProject).FirstOrDefault (d => d.CanUseAsDefault);
-		}
+    internal IEnumerable<IDisplayBinding> GetDisplayBindings (FilePath filePath, string mimeType, Project ownerProject)
+    {
+      if (mimeType == null && !filePath.IsNullOrEmpty)
+        mimeType = desktopService.GetMimeTypeForUri (filePath);
+      
+      foreach (var b in GetBindings<IDisplayBinding> ()) {
+        bool canHandle = false;
+        try {
+          canHandle = b.CanHandle (filePath, mimeType, ownerProject);
+        } catch (Exception ex) {
+          LoggingService.LogError ("Error while getting display bindings", ex);
+        }
+        if (canHandle)
+          yield return b;
+      }
+    }
+    
+    public IDisplayBinding GetDefaultBinding (FilePath filePath, string mimeType, Project ownerProject)
+    {
+      return GetDisplayBindings (filePath, mimeType, ownerProject).FirstOrDefault (d => d.CanUseAsDefault);
+    }
 
-		public async Task<IEnumerable<FileViewer>> GetFileViewers (FilePath filePath, Project ownerProject)
-		{
-			var result = new List<FileViewer> ();
+    public async Task<IEnumerable<FileViewer>> GetFileViewers (FilePath filePath, Project ownerProject)
+    {
+      var result = new List<FileViewer> ();
 
-			string mimeType = desktopService.GetMimeTypeForUri (filePath);
-			var viewerIds = new HashSet<string> ();
-			var fileDescriptor = new FileDescriptor (filePath, mimeType, ownerProject);
+      string mimeType = desktopService.GetMimeTypeForUri (filePath);
+      var viewerIds = new HashSet<string> ();
+      var fileDescriptor = new FileDescriptor (filePath, mimeType, ownerProject);
 
-			var documentControllersViewers = new List<FileViewer> ();
-			bool preferExternalBinding = false;
+      var documentControllersViewers = new List<FileViewer> ();
+      bool preferExternalBinding = false;
 
-			foreach (var b in await IdeServices.DocumentControllerService.GetSupportedControllers (fileDescriptor)) {
-				if (b.PreferExternalBinding)
-					preferExternalBinding = true;
-				documentControllersViewers.Add (new FileViewer (b));
-			}
+      foreach (var b in await IdeServices.DocumentControllerService.GetSupportedControllers (fileDescriptor)) {
+        if (b.PreferExternalBinding)
+          preferExternalBinding = true;
+        documentControllersViewers.Add (new FileViewer (b));
+      }
 
-			if (!preferExternalBinding)
-				result.AddRange (documentControllersViewers);
+      if (!preferExternalBinding)
+        result.AddRange (documentControllersViewers);
 
-			foreach (var eb in GetDisplayBindings (filePath, mimeType, ownerProject).OfType<IExternalDisplayBinding> ()) {
-				var app = eb.GetApplication (filePath, mimeType, ownerProject);
-				if (viewerIds.Add (app.Id))
-					result.Add (new FileViewer (app));
-			}
+      foreach (var eb in GetDisplayBindings (filePath, mimeType, ownerProject).OfType<IExternalDisplayBinding> ()) {
+        var app = eb.GetApplication (filePath, mimeType, ownerProject);
+        if (viewerIds.Add (app.Id))
+          result.Add (new FileViewer (app));
+      }
 
-			if (preferExternalBinding)
-				result.AddRange (documentControllersViewers);
+      if (preferExternalBinding)
+        result.AddRange (documentControllersViewers);
 
-			foreach (var app in desktopService.GetApplications (filePath))
-				if (viewerIds.Add (app.Id))
-					result.Add (new FileViewer (app));
-			return result;
-		}
-	}
+      foreach (var app in desktopService.GetApplications (filePath))
+        if (viewerIds.Add (app.Id))
+          result.Add (new FileViewer (app));
+      return result;
+    }
+  }
 }

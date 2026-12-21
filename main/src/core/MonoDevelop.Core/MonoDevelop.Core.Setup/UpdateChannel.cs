@@ -26,143 +26,143 @@
 using System;
 namespace MonoDevelop.Core.Setup
 {
-	public class UpdateChannel
-	{
-		public static readonly UpdateChannel Stable = new UpdateChannel ("Stable", "Stable", "", 0);
-		public static readonly UpdateChannel Beta = new UpdateChannel ("Beta", "Beta", "", 1);
-		public static readonly UpdateChannel Alpha = new UpdateChannel ("Alpha", "Alpha", "", 2);
-		public static readonly UpdateChannel Test = new UpdateChannel ("Test", "Test", "", 100);
-		public static readonly UpdateChannel [] DefaultLevels = { Stable, Beta, Alpha };
+  public class UpdateChannel
+  {
+    public static readonly UpdateChannel Stable = new UpdateChannel ("Stable", "Stable", "", 0);
+    public static readonly UpdateChannel Beta = new UpdateChannel ("Beta", "Beta", "", 1);
+    public static readonly UpdateChannel Alpha = new UpdateChannel ("Alpha", "Alpha", "", 2);
+    public static readonly UpdateChannel Test = new UpdateChannel ("Test", "Test", "", 100);
+    public static readonly UpdateChannel [] DefaultLevels = { Stable, Beta, Alpha };
 
-		public string Id { get; set; }
-		public string Name { get; set; }
-		public string BannerMessage { get; set; }
-		public int Idx { get; set; }
+    public string Id { get; set; }
+    public string Name { get; set; }
+    public string BannerMessage { get; set; }
+    public int Idx { get; set; }
 
-		public UpdateChannel (string id, string name, string bannerMessage, int idx)
-		{
-			this.Id = id;
-			this.Name = name;
-			this.BannerMessage = bannerMessage;
-			this.Idx = idx;
-		}
+    public UpdateChannel (string id, string name, string bannerMessage, int idx)
+    {
+      this.Id = id;
+      this.Name = name;
+      this.BannerMessage = bannerMessage;
+      this.Idx = idx;
+    }
 
-		public UpdateChannel () { }
+    public UpdateChannel () { }
 
-		public override bool Equals (System.Object obj)
-		{
-			if (obj == null) {
-				return false;
-			}
+    public override bool Equals (System.Object obj)
+    {
+      if (obj == null) {
+        return false;
+      }
 
-			UpdateChannel a = obj as UpdateChannel;
-			if ((System.Object)a == null) {
-				return false;
-			}
+      UpdateChannel a = obj as UpdateChannel;
+      if ((System.Object)a == null) {
+        return false;
+      }
 
-			return a.Id == Id;
-		}
+      return a.Id == Id;
+    }
 
-		public bool Equals (UpdateChannel a)
-		{
-			if ((object)a == null) {
-				return false;
-			}
-			return (a.Id == Id);
-		}
+    public bool Equals (UpdateChannel a)
+    {
+      if ((object)a == null) {
+        return false;
+      }
+      return (a.Id == Id);
+    }
 
-		public static bool operator == (UpdateChannel a, UpdateChannel b)
-		{
-			if (Object.ReferenceEquals (a, null) && Object.ReferenceEquals (b, null)) {
-				return true;
-			}
-			if (Object.ReferenceEquals (a, null) || Object.ReferenceEquals (b, null)) {
-				return false;
-			}
-			return a.Id == b.Id;
-		}
+    public static bool operator == (UpdateChannel a, UpdateChannel b)
+    {
+      if (Object.ReferenceEquals (a, null) && Object.ReferenceEquals (b, null)) {
+        return true;
+      }
+      if (Object.ReferenceEquals (a, null) || Object.ReferenceEquals (b, null)) {
+        return false;
+      }
+      return a.Id == b.Id;
+    }
 
-		public static bool operator != (UpdateChannel a, UpdateChannel b)
-		{
-			if (Object.ReferenceEquals (a, null) && Object.ReferenceEquals (b, null)) {
-				return false;
-			}
-			if (Object.ReferenceEquals (a, null) || Object.ReferenceEquals (b, null)) {
-				return true;
-			}
-			return a.Id != b.Id;
-		}
+    public static bool operator != (UpdateChannel a, UpdateChannel b)
+    {
+      if (Object.ReferenceEquals (a, null) && Object.ReferenceEquals (b, null)) {
+        return false;
+      }
+      if (Object.ReferenceEquals (a, null) || Object.ReferenceEquals (b, null)) {
+        return true;
+      }
+      return a.Id != b.Id;
+    }
 
-		public static bool operator <= (UpdateChannel a, UpdateChannel b)
-		{
-			if (Object.ReferenceEquals (a, null)) {
-				return true;
-			}
-			if (Object.ReferenceEquals (b, null)) {
-				return false;
-			}
-			return a.Idx <= b.Idx;
-		}
+    public static bool operator <= (UpdateChannel a, UpdateChannel b)
+    {
+      if (Object.ReferenceEquals (a, null)) {
+        return true;
+      }
+      if (Object.ReferenceEquals (b, null)) {
+        return false;
+      }
+      return a.Idx <= b.Idx;
+    }
 
-		public static bool operator >= (UpdateChannel a, UpdateChannel b)
-		{
-			if (Object.ReferenceEquals (a, null))
-				return false;
-			if (Object.ReferenceEquals (b, null))
-				return true;
-			return a.Idx >= b.Idx;
-		}
+    public static bool operator >= (UpdateChannel a, UpdateChannel b)
+    {
+      if (Object.ReferenceEquals (a, null))
+        return false;
+      if (Object.ReferenceEquals (b, null))
+        return true;
+      return a.Idx >= b.Idx;
+    }
 
 
-		public override int GetHashCode ()
-		{
-			return Id.GetHashCode();
-		}
+    public override int GetHashCode ()
+    {
+      return Id.GetHashCode();
+    }
 
-		public override string ToString ()
-		{
-			return Id;
-		}
+    public override string ToString ()
+    {
+      return Id;
+    }
 
-		public int ToInt32 ()
-		{
-			return Idx;
-		}
+    public int ToInt32 ()
+    {
+      return Idx;
+    }
 
-		public UpdateLevel ToUpdateLevel() 
-		{
-			if (this.Id == Stable) {
-				return UpdateLevel.Stable;
-			}
-			if (this.Id == Beta) {
-				return UpdateLevel.Beta;
-			} 
-			// If Alpha or "dynamic", return Alpha.
-			return UpdateLevel.Alpha;
-		}
+    public UpdateLevel ToUpdateLevel() 
+    {
+      if (this.Id == Stable) {
+        return UpdateLevel.Stable;
+      }
+      if (this.Id == Beta) {
+        return UpdateLevel.Beta;
+      } 
+      // If Alpha or "dynamic", return Alpha.
+      return UpdateLevel.Alpha;
+    }
 
-		public static UpdateChannel FromUpdateLevel(UpdateLevel level) {
-			switch (level) {
-				case UpdateLevel.Stable:
-					return UpdateChannel.Stable;
-				case UpdateLevel.Beta:
-					return UpdateChannel.Beta;
-				case UpdateLevel.Alpha:
-				case UpdateLevel.Test:
-					return UpdateChannel.Alpha;
-				default:
-					return UpdateChannel.Alpha;
-			}
-		}
+    public static UpdateChannel FromUpdateLevel(UpdateLevel level) {
+      switch (level) {
+        case UpdateLevel.Stable:
+          return UpdateChannel.Stable;
+        case UpdateLevel.Beta:
+          return UpdateChannel.Beta;
+        case UpdateLevel.Alpha:
+        case UpdateLevel.Test:
+          return UpdateChannel.Alpha;
+        default:
+          return UpdateChannel.Alpha;
+      }
+    }
 
-		public static implicit operator int (UpdateChannel a)
-		{
-			return a.ToInt32 ();
-		}
+    public static implicit operator int (UpdateChannel a)
+    {
+      return a.ToInt32 ();
+    }
 
-		public static implicit operator string (UpdateChannel a)
-		{
-			return a.ToString ();
-		}
-	}
+    public static implicit operator string (UpdateChannel a)
+    {
+      return a.ToString ();
+    }
+  }
 }

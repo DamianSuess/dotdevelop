@@ -30,146 +30,146 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class PackageSourceViewModelTests
-	{
-		PackageSourceViewModel viewModel;
-		PackageSource packageSource;
+  [TestFixture]
+  public class PackageSourceViewModelTests
+  {
+    PackageSourceViewModel viewModel;
+    PackageSource packageSource;
 
-		void CreatePackageSource ()
-		{
-			CreatePackageSource ("http://monodevelop.codeplex.com", "Test");
-		}
+    void CreatePackageSource ()
+    {
+      CreatePackageSource ("http://monodevelop.codeplex.com", "Test");
+    }
 
-		void CreatePackageSource (string source, string name)
-		{
-			packageSource = new PackageSource (source, name);
-		}
+    void CreatePackageSource (string source, string name)
+    {
+      packageSource = new PackageSource (source, name);
+    }
 
-		void CreatePackageSourceWithName (string  name)
-		{
-			CreatePackageSource ("http://monodevelop.codeplex.com", name);
-		}
+    void CreatePackageSourceWithName (string  name)
+    {
+      CreatePackageSource ("http://monodevelop.codeplex.com", name);
+    }
 
-		void  CreatePackageSourceWithSourceUrl (string  sourceUrl)
-		{
-			CreatePackageSource (sourceUrl, "Test");
-		}
+    void  CreatePackageSourceWithSourceUrl (string  sourceUrl)
+    {
+      CreatePackageSource (sourceUrl, "Test");
+    }
 
-		void CreateViewModel (PackageSource packageSource)
-		{
-			viewModel = new PackageSourceViewModel (packageSource);
-		}
+    void CreateViewModel (PackageSource packageSource)
+    {
+      viewModel = new PackageSourceViewModel (packageSource);
+    }
 
-		void CreateEnabledPackageSource ()
-		{
-			CreatePackageSource ();
-			packageSource.IsEnabled = true;
-		}
+    void CreateEnabledPackageSource ()
+    {
+      CreatePackageSource ();
+      packageSource.IsEnabled = true;
+    }
 
-		void CreateDisabledPackageSource ()
-		{
-			CreatePackageSource ();
-			packageSource.IsEnabled = false;
-		}
+    void CreateDisabledPackageSource ()
+    {
+      CreatePackageSource ();
+      packageSource.IsEnabled = false;
+    }
 
-		[Test]
-		public void Name_InstanceCreatedWithRegisteredPackageSource_MatchesRegisteredPackageSourceName ()
-		{
-			CreatePackageSourceWithName ("Test");
-			CreateViewModel (packageSource);
+    [Test]
+    public void Name_InstanceCreatedWithRegisteredPackageSource_MatchesRegisteredPackageSourceName ()
+    {
+      CreatePackageSourceWithName ("Test");
+      CreateViewModel (packageSource);
 
-			Assert.AreEqual ("Test", viewModel.Name);
-		}
+      Assert.AreEqual ("Test", viewModel.Name);
+    }
 
-		[Test]
-		public void Name_Changed_NamePropertyIsChanged ()
-		{
-			CreatePackageSourceWithName ("Test");
-			CreateViewModel (packageSource);
-			viewModel.Name = "changed";
+    [Test]
+    public void Name_Changed_NamePropertyIsChanged ()
+    {
+      CreatePackageSourceWithName ("Test");
+      CreateViewModel (packageSource);
+      viewModel.Name = "changed";
 
-			Assert.AreEqual ("changed", viewModel.Name);
-		}
+      Assert.AreEqual ("changed", viewModel.Name);
+    }
 
-		[Test]
-		public void SourceUrl_InstanceCreatedWithRegisteredPackageSource_MatchesRegisteredPackageSourceSourceUrl ()
-		{
-			CreatePackageSourceWithSourceUrl ("Test-url");
-			CreateViewModel (packageSource);
+    [Test]
+    public void SourceUrl_InstanceCreatedWithRegisteredPackageSource_MatchesRegisteredPackageSourceSourceUrl ()
+    {
+      CreatePackageSourceWithSourceUrl ("Test-url");
+      CreateViewModel (packageSource);
 
-			Assert.AreEqual ("Test-url", viewModel.Source);
-		}
+      Assert.AreEqual ("Test-url", viewModel.Source);
+    }
 
-		[Test]
-		public void Source_Changed_SourcePropertyIsChanged ()
-		{
-			CreatePackageSourceWithSourceUrl ("source-url");
-			CreateViewModel (packageSource);
-			viewModel.Source  = "changed";
+    [Test]
+    public void Source_Changed_SourcePropertyIsChanged ()
+    {
+      CreatePackageSourceWithSourceUrl ("source-url");
+      CreateViewModel (packageSource);
+      viewModel.Source  = "changed";
 
-			Assert.AreEqual ("changed", viewModel.Source);
-		}
+      Assert.AreEqual ("changed", viewModel.Source);
+    }
 
-		[Test]
-		public void IsEnabled_PackageSourceIsEnabled_ReturnsTrue ()
-		{
-			CreateEnabledPackageSource ();
-			CreateViewModel (packageSource);
+    [Test]
+    public void IsEnabled_PackageSourceIsEnabled_ReturnsTrue ()
+    {
+      CreateEnabledPackageSource ();
+      CreateViewModel (packageSource);
 
-			Assert.IsTrue (viewModel.IsEnabled);
-		}
+      Assert.IsTrue (viewModel.IsEnabled);
+    }
 
-		[Test]
-		public void IsEnabled_PackageSourceIsNotEnabled_ReturnsFalse ()
-		{
-			CreateDisabledPackageSource ();
-			CreateViewModel (packageSource);
+    [Test]
+    public void IsEnabled_PackageSourceIsNotEnabled_ReturnsFalse ()
+    {
+      CreateDisabledPackageSource ();
+      CreateViewModel (packageSource);
 
-			Assert.IsFalse (viewModel.IsEnabled);
-		}
+      Assert.IsFalse (viewModel.IsEnabled);
+    }
 
-		[Test]
-		public void IsEnabled_ChangedFromTrueToFalse_UpdatesPackageSource ()
-		{
-			CreateEnabledPackageSource ();
-			CreateViewModel (packageSource);
+    [Test]
+    public void IsEnabled_ChangedFromTrueToFalse_UpdatesPackageSource ()
+    {
+      CreateEnabledPackageSource ();
+      CreateViewModel (packageSource);
 
-			viewModel.IsEnabled = false;
+      viewModel.IsEnabled = false;
 
-			PackageSource updatedPackageSource = viewModel.GetPackageSource ();
-			Assert.IsFalse (updatedPackageSource.IsEnabled);
-		}
+      PackageSource updatedPackageSource = viewModel.GetPackageSource ();
+      Assert.IsFalse (updatedPackageSource.IsEnabled);
+    }
 
-		[Test]
-		public void IsEnabled_ChangedFromFalseToTrue_UpdatesPackageSource ()
-		{
-			CreateDisabledPackageSource ();
-			CreateViewModel (packageSource);
+    [Test]
+    public void IsEnabled_ChangedFromFalseToTrue_UpdatesPackageSource ()
+    {
+      CreateDisabledPackageSource ();
+      CreateViewModel (packageSource);
 
-			viewModel.IsEnabled = true;
+      viewModel.IsEnabled = true;
 
-			PackageSource updatedPackageSource = viewModel.GetPackageSource ();
-			Assert.IsTrue (updatedPackageSource.IsEnabled);
-		}
+      PackageSource updatedPackageSource = viewModel.GetPackageSource ();
+      Assert.IsTrue (updatedPackageSource.IsEnabled);
+    }
 
-		/// <summary>
-		/// This ensures that credentials can be saved to the NuGet.Config file with NuGet 5. Originally
-		/// the url was used which was then used as the element name in the packageSourceCredentials section.
-		/// </summary>
-		[Test]
-		public void Credentials_UserNameAndPasswordSet_CredentialsSourceUsesPackageSourceNameNotUrl ()
-		{
-			packageSource = new PackageSource ("https://nuget.org", "PackageSourceName");
-			CreateViewModel (packageSource);
-			viewModel.UserName = "UserName";
-			viewModel.Password = "Password";
+    /// <summary>
+    /// This ensures that credentials can be saved to the NuGet.Config file with NuGet 5. Originally
+    /// the url was used which was then used as the element name in the packageSourceCredentials section.
+    /// </summary>
+    [Test]
+    public void Credentials_UserNameAndPasswordSet_CredentialsSourceUsesPackageSourceNameNotUrl ()
+    {
+      packageSource = new PackageSource ("https://nuget.org", "PackageSourceName");
+      CreateViewModel (packageSource);
+      viewModel.UserName = "UserName";
+      viewModel.Password = "Password";
 
-			PackageSource updatedPackageSource = viewModel.GetPackageSource ();
+      PackageSource updatedPackageSource = viewModel.GetPackageSource ();
 
-			Assert.AreEqual ("PackageSourceName", updatedPackageSource.Credentials.Source);
-			Assert.AreEqual ("UserName", updatedPackageSource.Credentials.Username);
-		}
-	}
+      Assert.AreEqual ("PackageSourceName", updatedPackageSource.Credentials.Source);
+      Assert.AreEqual ("UserName", updatedPackageSource.Credentials.Username);
+    }
+  }
 }
 

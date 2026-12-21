@@ -29,65 +29,65 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide
 {
-	[TestFixture]
-	public class FileNameEvaluatorTests
-	{
-		[Test]
-		[TestCaseSource (nameof(Patterns))]
-		public void SimplePattern (string[] patterns, string[] matches, string[] nonMatches)
-		{
-			var fileNameEvalutor = FileNameEvalutor.CreateFileNameEvaluator (patterns, ',');
-			foreach (var p in matches)
-				Assert.IsTrue (fileNameEvalutor.SupportsFile (p), "File name '" + p + "' did not match");
-			foreach (var p in nonMatches)
-				Assert.IsFalse (fileNameEvalutor.SupportsFile (p), "File name '" + p + "' should not match");
-		}
+  [TestFixture]
+  public class FileNameEvaluatorTests
+  {
+    [Test]
+    [TestCaseSource (nameof(Patterns))]
+    public void SimplePattern (string[] patterns, string[] matches, string[] nonMatches)
+    {
+      var fileNameEvalutor = FileNameEvalutor.CreateFileNameEvaluator (patterns, ',');
+      foreach (var p in matches)
+        Assert.IsTrue (fileNameEvalutor.SupportsFile (p), "File name '" + p + "' did not match");
+      foreach (var p in nonMatches)
+        Assert.IsFalse (fileNameEvalutor.SupportsFile (p), "File name '" + p + "' should not match");
+    }
 
-		public static object [] Patterns = {
-			new TestCaseData (
-				new string[] { "*.ex1" },
-				new string[] { "foo.ex1", "foo.bar.ex1", ".ex1", "FOO.EX1", "FOO.eX1" },
-				new string[] { "ex1", ". ex1" }
-			).SetName ("*.ex1"),
-			new TestCaseData (
-				new string[] { "*.ex1, *.ex2,*ex3", "*.ex4" },
-				new string[] { "foo.ex1", "bar.ex2", "foo.ex3", ".ex1" },
-				new string[] { "ex1", ". ex2" }
-			).SetName ("*.ex1, *.ex2,*ex3, *.ex4"),
-			new TestCaseData (
-				new string[] { "a*b?c" },
-				new string[] { "ab1c", "axxxxbbc", "abcc" },
-				new string[] { "ex1", "abc" }
-			).SetName ("a*b?c"),
-			new TestCaseData (
-				new string[] { "*.*.txt" },
-				new string[] { "aaa.bbb.txt", "AA.BB.TXT" },
-				new string[] { "a.txt", }
-			).SetName ("*.*.txt"),
-			new TestCaseData (
-				new string[] { "*?.txt" },
-				new string[] { "a.txt", "foo..txt" },
-				new string[] { ".txt", }
-			).SetName ("*?.txt"),
-			new TestCaseData (
-				new string[] { "test" },
-				new string[] { "test" },
-				new string[] { "base.test", }
-			).SetName ("test"),
-		};
+    public static object [] Patterns = {
+      new TestCaseData (
+        new string[] { "*.ex1" },
+        new string[] { "foo.ex1", "foo.bar.ex1", ".ex1", "FOO.EX1", "FOO.eX1" },
+        new string[] { "ex1", ". ex1" }
+      ).SetName ("*.ex1"),
+      new TestCaseData (
+        new string[] { "*.ex1, *.ex2,*ex3", "*.ex4" },
+        new string[] { "foo.ex1", "bar.ex2", "foo.ex3", ".ex1" },
+        new string[] { "ex1", ". ex2" }
+      ).SetName ("*.ex1, *.ex2,*ex3, *.ex4"),
+      new TestCaseData (
+        new string[] { "a*b?c" },
+        new string[] { "ab1c", "axxxxbbc", "abcc" },
+        new string[] { "ex1", "abc" }
+      ).SetName ("a*b?c"),
+      new TestCaseData (
+        new string[] { "*.*.txt" },
+        new string[] { "aaa.bbb.txt", "AA.BB.TXT" },
+        new string[] { "a.txt", }
+      ).SetName ("*.*.txt"),
+      new TestCaseData (
+        new string[] { "*?.txt" },
+        new string[] { "a.txt", "foo..txt" },
+        new string[] { ".txt", }
+      ).SetName ("*?.txt"),
+      new TestCaseData (
+        new string[] { "test" },
+        new string[] { "test" },
+        new string[] { "base.test", }
+      ).SetName ("test"),
+    };
 
-		/// <summary>
-		/// Bug 936228: Exact match and regex match mimetypes no longer match
-		/// </summary>
-		[Test]
-		public void TestVSTSBug936228 ()
-		{
-			var evaluator = FileNameEvalutor.CreateFileNameEvaluator (new string [] { "Makefile|Makefile.am|Makefile.in" });
+    /// <summary>
+    /// Bug 936228: Exact match and regex match mimetypes no longer match
+    /// </summary>
+    [Test]
+    public void TestVSTSBug936228 ()
+    {
+      var evaluator = FileNameEvalutor.CreateFileNameEvaluator (new string [] { "Makefile|Makefile.am|Makefile.in" });
 
-			Assert.IsTrue (evaluator.SupportsFile ("Makefile.am"));
-			Assert.IsTrue (evaluator.SupportsFile ("/Makefile"));
-			Assert.IsTrue (evaluator.SupportsFile ("/a/b/Makefile.in"));
-			Assert.IsFalse (evaluator.SupportsFile ("NoMakefile.am"));
-		}
-	}
+      Assert.IsTrue (evaluator.SupportsFile ("Makefile.am"));
+      Assert.IsTrue (evaluator.SupportsFile ("/Makefile"));
+      Assert.IsTrue (evaluator.SupportsFile ("/a/b/Makefile.in"));
+      Assert.IsFalse (evaluator.SupportsFile ("NoMakefile.am"));
+    }
+  }
 }

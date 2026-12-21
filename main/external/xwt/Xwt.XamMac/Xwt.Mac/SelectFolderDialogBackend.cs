@@ -30,39 +30,39 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class SelectFolderDialogBackend : OpenFileDialogBackend, ISelectFolderDialogBackend
-	{
-		public void Initialize (bool multiselect)
-		{
-			Panel.AllowsMultipleSelection = multiselect;
-			Panel.CanChooseFiles = false;
-			Panel.CanChooseDirectories = true;
-			Panel.CanCreateDirectories = false;
+  public class SelectFolderDialogBackend : OpenFileDialogBackend, ISelectFolderDialogBackend
+  {
+    public void Initialize (bool multiselect)
+    {
+      Panel.AllowsMultipleSelection = multiselect;
+      Panel.CanChooseFiles = false;
+      Panel.CanChooseDirectories = true;
+      Panel.CanCreateDirectories = false;
 
-			Panel.Prompt = Application.TranslationCatalog.GetPluralString("Select Directory", "Select Directories", multiselect ? 2 : 1);
-		}
+      Panel.Prompt = Application.TranslationCatalog.GetPluralString("Select Directory", "Select Directories", multiselect ? 2 : 1);
+    }
 
-		protected override void OnInitialize (IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
-		{
-			Initialize (multiselect);
-		}
+    protected override void OnInitialize (IEnumerable<FileDialogFilter> filters, bool multiselect, string initialFileName)
+    {
+      Initialize (multiselect);
+    }
 
-		public bool CanCreateFolders {
-			get { return Panel.CanCreateDirectories; }
-			set { Panel.CanCreateDirectories = value; }
-		}
+    public bool CanCreateFolders {
+      get { return Panel.CanCreateDirectories; }
+      set { Panel.CanCreateDirectories = value; }
+    }
 
-		public string Folder {
-			get {
-				return FileName;
-			}
-		}
+    public string Folder {
+      get {
+        return FileName;
+      }
+    }
 
-		public string[] Folders {
-			get {
-				return FileNames;
-			}
-		}
-	}
+    public string[] Folders {
+      get {
+        return FileNames;
+      }
+    }
+  }
 }
 

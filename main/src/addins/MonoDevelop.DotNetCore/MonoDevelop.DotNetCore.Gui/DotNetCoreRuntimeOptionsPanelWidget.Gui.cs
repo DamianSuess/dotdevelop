@@ -29,44 +29,44 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.DotNetCore.Gui
 {
-	partial class DotNetCoreRuntimeOptionsPanelWidget : Bin 
-	{
-		VBox mainVBox;
-		HBox mainHBox;
-		Label targetFrameworkLabel;
-		ComboBox runtimeVersionCombo;
+  partial class DotNetCoreRuntimeOptionsPanelWidget : Bin 
+  {
+    VBox mainVBox;
+    HBox mainHBox;
+    Label targetFrameworkLabel;
+    ComboBox runtimeVersionCombo;
 
-		void Build ()
-		{
-			MonoDevelop.Components.Gui.Initialize (this);
-			MonoDevelop.Components.BinContainer.Attach (this);
+    void Build ()
+    {
+      MonoDevelop.Components.Gui.Initialize (this);
+      MonoDevelop.Components.BinContainer.Attach (this);
 
-			Name = "MonoDevelop.Ide.Projects.DotNetCoreRuntimeOptionsPanelWidget";
-			mainVBox = new VBox ();
-			mainVBox.Name = "mainVBox";
-			mainVBox.Spacing = 12;
+      Name = "MonoDevelop.Ide.Projects.DotNetCoreRuntimeOptionsPanelWidget";
+      mainVBox = new VBox ();
+      mainVBox.Name = "mainVBox";
+      mainVBox.Spacing = 12;
 
-			mainHBox = new HBox ();
-			mainHBox.Name = "mainHBox";
-			mainHBox.Spacing = 7;
+      mainHBox = new HBox ();
+      mainHBox.Name = "mainHBox";
+      mainHBox.Spacing = 7;
 
-			targetFrameworkLabel = new Label ();
-			targetFrameworkLabel.Name = "targetFrameworkLabel";
-			targetFrameworkLabel.Xalign = 0F;
-			targetFrameworkLabel.LabelProp = GettextCatalog.GetString ("Target _framework:");
-			targetFrameworkLabel.UseUnderline = true;
-			mainHBox.PackStart (targetFrameworkLabel, false, true, 0);
+      targetFrameworkLabel = new Label ();
+      targetFrameworkLabel.Name = "targetFrameworkLabel";
+      targetFrameworkLabel.Xalign = 0F;
+      targetFrameworkLabel.LabelProp = GettextCatalog.GetString ("Target _framework:");
+      targetFrameworkLabel.UseUnderline = true;
+      mainHBox.PackStart (targetFrameworkLabel, false, true, 0);
 
-			//runtimeVersionCombo = ComboBox.NewText ();
-			runtimeVersionCombo.Name = "runtimeVersionCombo";
-			mainHBox.PackStart (runtimeVersionCombo, false, false, 0);
-			mainVBox.PackStart (mainHBox, false, false, 0);
+      //runtimeVersionCombo = ComboBox.NewText ();
+      runtimeVersionCombo.Name = "runtimeVersionCombo";
+      mainHBox.PackStart (runtimeVersionCombo, false, false, 0);
+      mainVBox.PackStart (mainHBox, false, false, 0);
 
-			Add (mainVBox);
-			if ((Child != null)) {
-				Child.ShowAll ();
-			}
-			Show ();
-		}
-	}
+      Add (mainVBox);
+      if ((Child != null)) {
+        Child.ShowAll ();
+      }
+      Show ();
+    }
+  }
 }

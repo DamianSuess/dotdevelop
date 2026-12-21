@@ -25,10 +25,10 @@
 
 namespace Mono.Debugging.Evaluation
 {
-	public interface IStringAdaptor
-	{
-		string Substring (int index, int length);
-		string Value { get; }
-		int Length { get; }
-	}
+  public interface IStringAdaptor
+  {
+    string Substring (int index, int length);
+    string Value { get; }
+    int Length { get; }
+  }
 }

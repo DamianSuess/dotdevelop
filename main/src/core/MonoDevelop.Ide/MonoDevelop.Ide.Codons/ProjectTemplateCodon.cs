@@ -35,45 +35,45 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.Codons
 {
-	[ExtensionNode (Description="A project template.")]
-	internal class ProjectTemplateCodon : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A project template.")]
+  internal class ProjectTemplateCodon : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute("resource", "Name of the resource where the template is stored.")]
-		string resource;
-		
-		[NodeAttribute("file", "Name of the file where the template is stored.")]
-		string file;
+    [NodeAttribute("resource", "Name of the resource where the template is stored.")]
+    string resource;
+    
+    [NodeAttribute("file", "Name of the file where the template is stored.")]
+    string file;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public XmlDocument GetTemplate ()
-		{
-			Stream stream;
-			if (file != null)
-				stream = File.OpenRead (Addin.GetFilePath (file));
-			else if (resource != null) {
-				stream = Addin.GetResource (resource);
-				if (stream == null)
-					throw new ApplicationException ("Template " + resource + " not found");
-			}
-			else
-				throw new InvalidOperationException ("Template file or resource not provided");
-			
-			using (stream) {
-				XmlDocument doc = new XmlDocument();
-				doc.Load(stream);
-				return doc;
-			}
-		}
-			
-		public string BaseDirectory {
-			get {
-				return file != null? System.IO.Path.GetDirectoryName (Addin.GetFilePath (file))
-					: this.Addin.PrivateDataPath;
-			}
-		}
-	}
+    public XmlDocument GetTemplate ()
+    {
+      Stream stream;
+      if (file != null)
+        stream = File.OpenRead (Addin.GetFilePath (file));
+      else if (resource != null) {
+        stream = Addin.GetResource (resource);
+        if (stream == null)
+          throw new ApplicationException ("Template " + resource + " not found");
+      }
+      else
+        throw new InvalidOperationException ("Template file or resource not provided");
+      
+      using (stream) {
+        XmlDocument doc = new XmlDocument();
+        doc.Load(stream);
+        return doc;
+      }
+    }
+      
+    public string BaseDirectory {
+      get {
+        return file != null? System.IO.Path.GetDirectoryName (Addin.GetFilePath (file))
+          : this.Addin.PrivateDataPath;
+      }
+    }
+  }
 }

@@ -29,46 +29,46 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class FrameworkReferenceNode
-	{
-		FrameworkReference reference;
-		string referenceName;
+  class FrameworkReferenceNode
+  {
+    FrameworkReference reference;
+    string referenceName;
 
-		public FrameworkReferenceNode (FrameworkReference reference)
-		{
-			this.reference = reference;
-			referenceName = reference.Include;
-		}
+    public FrameworkReferenceNode (FrameworkReference reference)
+    {
+      this.reference = reference;
+      referenceName = reference.Include;
+    }
 
-		public FrameworkReferenceNode (string referenceName)
-		{
-			this.referenceName = referenceName;
-		}
+    public FrameworkReferenceNode (string referenceName)
+    {
+      this.referenceName = referenceName;
+    }
 
-		public string Name {
-			get { return referenceName; }
-		}
+    public string Name {
+      get { return referenceName; }
+    }
 
-		public string GetLabel ()
-		{
-			return GLib.Markup.EscapeText (Name);
-		}
+    public string GetLabel ()
+    {
+      return GLib.Markup.EscapeText (Name);
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			if (reference == null)
-				return string.Empty;
+    public string GetSecondaryLabel ()
+    {
+      if (reference == null)
+        return string.Empty;
 
-			string targetingPackVersion = reference.TargetingPackVersion;
-			if (!string.IsNullOrEmpty (targetingPackVersion))
-				return string.Format ("({0})", targetingPackVersion);
+      string targetingPackVersion = reference.TargetingPackVersion;
+      if (!string.IsNullOrEmpty (targetingPackVersion))
+        return string.Format ("({0})", targetingPackVersion);
 
-			return string.Empty;
-		}
+      return string.Empty;
+    }
 
-		public IconId GetIconId ()
-		{
-			return new IconId ("md-reference-package");
-		}
-	}
+    public IconId GetIconId ()
+    {
+      return new IconId ("md-reference-package");
+    }
+  }
 }

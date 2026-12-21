@@ -2,7 +2,7 @@
 // RazorExplicitExpressionParsingTests.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -30,66 +30,66 @@ using MonoDevelop.AspNet.Razor.Dom;
 
 namespace MonoDevelop.AspNet.Tests.Razor.Dom
 {
-	[TestFixture]
-	public class RazorExplicitExpressionsParsingTests : RazorParsingTests
-	{
-		[Test]
-		public void EmptyExplicitExpression ()
-		{
-			parser.Parse ("@($)$", () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertPath ("//@( )");
-				parser.AssertNodeIs<RazorExplicitExpression> ();
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+  [TestFixture]
+  public class RazorExplicitExpressionsParsingTests : RazorParsingTests
+  {
+    [Test]
+    public void EmptyExplicitExpression ()
+    {
+      parser.Parse ("@($)$", () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertPath ("//@( )");
+        parser.AssertNodeIs<RazorExplicitExpression> ();
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test ()]
-		public void ExplicitExpression ()
-		{
-			parser.Parse ("@(Model.Foo$)$", () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertPath ("//@( )");
-				parser.AssertNodeIs<RazorExplicitExpression> ();
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test ()]
+    public void ExplicitExpression ()
+    {
+      parser.Parse ("@(Model.Foo$)$", () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertPath ("//@( )");
+        parser.AssertNodeIs<RazorExplicitExpression> ();
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test ()]
-		public void ExplicitExpressionWithNestedBrackets ()
-		{
-			parser.Parse ("@(Foo.Bar(a, b)$)$", () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertPath ("//@( )");
-				parser.AssertNodeIs<RazorExplicitExpression> ();
-			}, () => {
-				parser.AssertStateIs<RazorRootState> ();
-				parser.AssertPath ("/");
-			});
-		}
+    [Test ()]
+    public void ExplicitExpressionWithNestedBrackets ()
+    {
+      parser.Parse ("@(Foo.Bar(a, b)$)$", () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertPath ("//@( )");
+        parser.AssertNodeIs<RazorExplicitExpression> ();
+      }, () => {
+        parser.AssertStateIs<RazorRootState> ();
+        parser.AssertPath ("/");
+      });
+    }
 
-		[Test ()]
-		public void ExplicitExpressionInHtml ()
-		{
-			parser.Parse ("<p>@(FooBar$)</p>", () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorExplicitExpression> ();
-				parser.AssertPath ("//p/@( )");
-			});
-		}
+    [Test ()]
+    public void ExplicitExpressionInHtml ()
+    {
+      parser.Parse ("<p>@(FooBar$)</p>", () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorExplicitExpression> ();
+        parser.AssertPath ("//p/@( )");
+      });
+    }
 
-		[Test ()]
-		public void ExplicitExpressionInText ()
-		{
-			parser.Parse ("Lorem ipsum@(FooBar$)lorem", () => {
-				parser.AssertStateIs<RazorExpressionState> ();
-				parser.AssertNodeIs<RazorExplicitExpression> ();
-				parser.AssertPath ("//@( )");
-			});
-		}
-	}
+    [Test ()]
+    public void ExplicitExpressionInText ()
+    {
+      parser.Parse ("Lorem ipsum@(FooBar$)lorem", () => {
+        parser.AssertStateIs<RazorExpressionState> ();
+        parser.AssertNodeIs<RazorExplicitExpression> ();
+        parser.AssertPath ("//@( )");
+      });
+    }
+  }
 }

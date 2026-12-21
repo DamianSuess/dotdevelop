@@ -28,18 +28,18 @@ using System;
 
 namespace UserInterfaceTests
 {
-	public class UITestBase
-	{
-		public UITestBase ()
-		{
-		}
+  public class UITestBase
+  {
+    public UITestBase ()
+    {
+    }
 
-		public void ReproStep (string stepDescription, params object[] info)
-		{
-		}
+    public void ReproStep (string stepDescription, params object[] info)
+    {
+    }
 
-		public void TakeScreenShot (string stepName)
-		{
-		}
-	}
+    public void TakeScreenShot (string stepName)
+    {
+    }
+  }
 }

@@ -33,57 +33,57 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class ProjectProxy : IProject
-	{
-		Project project;
+  internal class ProjectProxy : IProject
+  {
+    Project project;
 
-		public ProjectProxy (Project project)
-		{
-			this.project = project;
-		}
+    public ProjectProxy (Project project)
+    {
+      this.project = project;
+    }
 
-		public string Name {
-			get { return project.Name; }
-		}
+    public string Name {
+      get { return project.Name; }
+    }
 
-		public FilePath FileName {
-			get { return project.FileName; }
-		}
+    public FilePath FileName {
+      get { return project.FileName; }
+    }
 
-		public FilePath BaseDirectory {
-			get { return project.BaseDirectory; }
-		}
+    public FilePath BaseDirectory {
+      get { return project.BaseDirectory; }
+    }
 
-		public FilePath BaseIntermediateOutputPath {
-			get { return project.BaseIntermediateOutputPath; }
-		}
+    public FilePath BaseIntermediateOutputPath {
+      get { return project.BaseIntermediateOutputPath; }
+    }
 
-		public ISolution ParentSolution {
-			get { return new SolutionProxy (project.ParentSolution); }
-		}
+    public ISolution ParentSolution {
+      get { return new SolutionProxy (project.ParentSolution); }
+    }
 
-		public IDictionary ExtendedProperties {
-			get { return project.ExtendedProperties; }
-		}
+    public IDictionary ExtendedProperties {
+      get { return project.ExtendedProperties; }
+    }
 
-		public IEnumerable<string> FlavorGuids {
-			get { return project.FlavorGuids; }
-		}
+    public IEnumerable<string> FlavorGuids {
+      get { return project.FlavorGuids; }
+    }
 
-		public IMSBuildEvaluatedPropertyCollection EvaluatedProperties {
-			get { return project.MSBuildProject?.EvaluatedProperties; }
-		}
+    public IMSBuildEvaluatedPropertyCollection EvaluatedProperties {
+      get { return project.MSBuildProject?.EvaluatedProperties; }
+    }
 
-		public bool IsReevaluating {
-			get { return project.IsReevaluating; }
-		}
+    public bool IsReevaluating {
+      get { return project.IsReevaluating; }
+    }
 
-		public async Task SaveAsync ()
-		{
-			using (var monitor = new ProgressMonitor ()) {
-				await project.SaveAsync (monitor);
-			}
-		}
-	}
+    public async Task SaveAsync ()
+    {
+      using (var monitor = new ProgressMonitor ()) {
+        await project.SaveAsync (monitor);
+      }
+    }
+  }
 }
 

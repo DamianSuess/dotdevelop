@@ -32,19 +32,19 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IProject
-	{
-		string Name { get; }
-		FilePath FileName { get; }
-		FilePath BaseDirectory { get; }
-		FilePath BaseIntermediateOutputPath { get; }
-		ISolution ParentSolution { get; }
-		IDictionary ExtendedProperties { get; }
-		IEnumerable<string> FlavorGuids { get; }
-		IMSBuildEvaluatedPropertyCollection EvaluatedProperties { get; }
-		bool IsReevaluating { get; }
+  internal interface IProject
+  {
+    string Name { get; }
+    FilePath FileName { get; }
+    FilePath BaseDirectory { get; }
+    FilePath BaseIntermediateOutputPath { get; }
+    ISolution ParentSolution { get; }
+    IDictionary ExtendedProperties { get; }
+    IEnumerable<string> FlavorGuids { get; }
+    IMSBuildEvaluatedPropertyCollection EvaluatedProperties { get; }
+    bool IsReevaluating { get; }
 
-		Task SaveAsync ();
-	}
+    Task SaveAsync ();
+  }
 }
 

@@ -32,46 +32,46 @@ using MonoDevelop.Ide.CodeCompletion;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public class EmptyXmlCompletionProvider : IXmlCompletionProvider
-	{
-		public Task<CompletionDataList> GetElementCompletionData (CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+  public class EmptyXmlCompletionProvider : IXmlCompletionProvider
+  {
+    public Task<CompletionDataList> GetElementCompletionData (CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetElementCompletionData (string namespacePrefix, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+    public Task<CompletionDataList> GetElementCompletionData (string namespacePrefix, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetChildElementCompletionData (XmlElementPath path, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+    public Task<CompletionDataList> GetChildElementCompletionData (XmlElementPath path, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetAttributeCompletionData (XmlElementPath path, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+    public Task<CompletionDataList> GetAttributeCompletionData (XmlElementPath path, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetAttributeValueCompletionData (XmlElementPath path, string name, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+    public Task<CompletionDataList> GetAttributeValueCompletionData (XmlElementPath path, string name, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetChildElementCompletionData (string tagName, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+    public Task<CompletionDataList> GetChildElementCompletionData (string tagName, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetAttributeCompletionData (string tagName, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
+    public Task<CompletionDataList> GetAttributeCompletionData (string tagName, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
 
-		public Task<CompletionDataList> GetAttributeValueCompletionData (string tagName, string name, CancellationToken token)
-		{
-			return Task.FromResult (new CompletionDataList ());
-		}
-	}
+    public Task<CompletionDataList> GetAttributeValueCompletionData (string tagName, string name, CancellationToken token)
+    {
+      return Task.FromResult (new CompletionDataList ());
+    }
+  }
 }

@@ -29,37 +29,37 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.DocFood
 {
-	class IfNotStatement : Node
-	{
-		public const string XmlTag = "IfNot";
-		
-		public override void Run (DocGenerator generator, ISymbol member)
-		{
-			if (!generator.EvaluateCondition (Attributes, member))
-				Children.ForEach (child => child.Run (generator, member));
-		}
-		
-		public override void Write (XmlWriter writer)
-		{
-			writer.WriteStartElement (XmlTag);
-			foreach (var pair in Attributes) {
-				writer.WriteAttributeString (pair.Key, pair.Value);
-			}
-			WriteNodeList (writer, Children);
-			writer.WriteEndElement ();
-		}
-		
-		public static IfNotStatement Read (XmlReader reader)
-		{
-			IfNotStatement result = new IfNotStatement ();
-			if (reader.MoveToFirstAttribute ()) {
-				do {
-					result.SetAttribute (reader.LocalName, reader.Value);
-				} while (reader.MoveToNextAttribute ());
-			}
-			result.Children = Node.ReadNodeList (reader, XmlTag);
-			return result;
-		}
-	}
+  class IfNotStatement : Node
+  {
+    public const string XmlTag = "IfNot";
+    
+    public override void Run (DocGenerator generator, ISymbol member)
+    {
+      if (!generator.EvaluateCondition (Attributes, member))
+        Children.ForEach (child => child.Run (generator, member));
+    }
+    
+    public override void Write (XmlWriter writer)
+    {
+      writer.WriteStartElement (XmlTag);
+      foreach (var pair in Attributes) {
+        writer.WriteAttributeString (pair.Key, pair.Value);
+      }
+      WriteNodeList (writer, Children);
+      writer.WriteEndElement ();
+    }
+    
+    public static IfNotStatement Read (XmlReader reader)
+    {
+      IfNotStatement result = new IfNotStatement ();
+      if (reader.MoveToFirstAttribute ()) {
+        do {
+          result.SetAttribute (reader.LocalName, reader.Value);
+        } while (reader.MoveToNextAttribute ());
+      }
+      result.Children = Node.ReadNodeList (reader, XmlTag);
+      return result;
+    }
+  }
 }
 

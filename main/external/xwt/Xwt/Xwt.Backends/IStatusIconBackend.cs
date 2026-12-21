@@ -29,11 +29,11 @@ using System.Collections.ObjectModel;
 
 namespace Xwt.Backends
 {
-	public interface IStatusIconBackend : IBackend, IDisposable
-	{
-		void SetMenu (object menuBackend);
-		
-		void SetImage (ImageDescription img);
-	}
+  public interface IStatusIconBackend : IBackend, IDisposable
+  {
+    void SetMenu (object menuBackend);
+    
+    void SetImage (ImageDescription img);
+  }
 }
 

@@ -27,16 +27,16 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	class WindowsSystemInformation : SystemInformation
-	{
-		internal override void AppendOperatingSystem (System.Text.StringBuilder sb)
-		{
-			sb.Append ("\tWindows ");
-			sb.Append (Environment.OSVersion.Version.ToString ());
-			if (IntPtr.Size == 8 || Environment.GetEnvironmentVariable ("PROCESSOR_ARCHITEW6432") != null)
-				sb.Append (" (64-bit)");
-			sb.AppendLine ();
-		}
-	}
+  class WindowsSystemInformation : SystemInformation
+  {
+    internal override void AppendOperatingSystem (System.Text.StringBuilder sb)
+    {
+      sb.Append ("\tWindows ");
+      sb.Append (Environment.OSVersion.Version.ToString ());
+      if (IntPtr.Size == 8 || Environment.GetEnvironmentVariable ("PROCESSOR_ARCHITEW6432") != null)
+        sb.Append (" (64-bit)");
+      sb.AppendLine ();
+    }
+  }
 }
 

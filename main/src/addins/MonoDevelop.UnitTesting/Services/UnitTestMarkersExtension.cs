@@ -28,26 +28,26 @@ using Mono.Addins;
 
 namespace MonoDevelop.UnitTesting
 {
-	class UnitTestMarkersExtension: ExtensionNode, IUnitTestMarkers2
-	{
-		[NodeAttribute ("testMethodAttributeMarker")]
-		public string TestMethodAttributeMarker { get; set; }
+  class UnitTestMarkersExtension: ExtensionNode, IUnitTestMarkers2
+  {
+    [NodeAttribute ("testMethodAttributeMarker")]
+    public string TestMethodAttributeMarker { get; set; }
 
-		[NodeAttribute ("testCaseMethodAttributeMarker")]
-		public string TestCaseMethodAttributeMarker { get; set; }
+    [NodeAttribute ("testCaseMethodAttributeMarker")]
+    public string TestCaseMethodAttributeMarker { get; set; }
 
-		[NodeAttribute ("testCaseSourceMethodAttributeMarker")]
-		public string TestCaseSourceAttributeMarker { get; set; }
+    [NodeAttribute ("testCaseSourceMethodAttributeMarker")]
+    public string TestCaseSourceAttributeMarker { get; set; }
 
-		[NodeAttribute ("ignoreTestMethodAttributeMarker")]
-		public string IgnoreTestMethodAttributeMarker { get; set; }
+    [NodeAttribute ("ignoreTestMethodAttributeMarker")]
+    public string IgnoreTestMethodAttributeMarker { get; set; }
 
-		[NodeAttribute ("ignoreTestClassAttributeMarker")]
-		public string IgnoreTestClassAttributeMarker { get; set; }
+    [NodeAttribute ("ignoreTestClassAttributeMarker")]
+    public string IgnoreTestClassAttributeMarker { get; set; }
 
-		public UnitTestMarkersExtension ()
-		{
-		}
-	}
+    public UnitTestMarkersExtension ()
+    {
+    }
+  }
 }
 

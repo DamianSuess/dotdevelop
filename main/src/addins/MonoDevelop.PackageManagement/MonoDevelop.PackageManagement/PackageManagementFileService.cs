@@ -33,47 +33,47 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementFileService : IPackageManagementFileService
-	{
-		IPackageManagementEvents packageManagementEvents;
+  internal class PackageManagementFileService : IPackageManagementFileService
+  {
+    IPackageManagementEvents packageManagementEvents;
 
-		public PackageManagementFileService ()
-			: this (PackageManagementServices.PackageManagementEvents)
-		{
-		}
+    public PackageManagementFileService ()
+      : this (PackageManagementServices.PackageManagementEvents)
+    {
+    }
 
-		public PackageManagementFileService (IPackageManagementEvents packageManagementEvents)
-		{
-			this.packageManagementEvents = packageManagementEvents;
-		}
+    public PackageManagementFileService (IPackageManagementEvents packageManagementEvents)
+    {
+      this.packageManagementEvents = packageManagementEvents;
+    }
 
-		public void RemoveFile(string path)
-		{
-			if (packageManagementEvents.OnFileRemoving (path)) {
-				FileService.DeleteFile (path);
-			}
-		}
-		
-		public void RemoveDirectory(string path)
-		{
-			FileService.DeleteDirectory(path);
-		}
+    public void RemoveFile(string path)
+    {
+      if (packageManagementEvents.OnFileRemoving (path)) {
+        FileService.DeleteFile (path);
+      }
+    }
+    
+    public void RemoveDirectory(string path)
+    {
+      FileService.DeleteDirectory(path);
+    }
 
-		public void OnFileChanged (string path)
-		{
-			packageManagementEvents.OnFileChanged (path);
-		}
+    public void OnFileChanged (string path)
+    {
+      packageManagementEvents.OnFileChanged (path);
+    }
 
-		public bool FileExists (string path)
-		{
-			return File.Exists (path);
-		}
+    public bool FileExists (string path)
+    {
+      return File.Exists (path);
+    }
 
-		public void OpenFile (string path)
-		{
-			Runtime.RunInMainThread (() => {
-				IdeApp.Workbench.OpenDocument (path, null, true);
-			}).Wait ();
-		}
-	}
+    public void OpenFile (string path)
+    {
+      Runtime.RunInMainThread (() => {
+        IdeApp.Workbench.OpenDocument (path, null, true);
+      }).Wait ();
+    }
+  }
 }

@@ -34,45 +34,45 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant operand in logical conditional expression",
-	                  Description= "Redundant operand in logical conditional expression",
-	                  Category = IssueCategories.RedundanciesInCode,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "RedundantLogicalConditionalExpressionOperand")]
-	public class RedundantLogicalConditionalExpressionOperandIssue: GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant operand in logical conditional expression",
+                    Description= "Redundant operand in logical conditional expression",
+                    Category = IssueCategories.RedundanciesInCode,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "RedundantLogicalConditionalExpressionOperand")]
+  public class RedundantLogicalConditionalExpressionOperandIssue: GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantLogicalConditionalExpressionOperandIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantLogicalConditionalExpressionOperandIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			static readonly AstNode pattern = new Choice {
-				PatternHelper.CommutativeOperator(new NamedNode ("redundant", PatternHelper.OptionalParentheses(new PrimitiveExpression(true))), BinaryOperatorType.ConditionalOr, new AnyNode("expr")),	
-				PatternHelper.CommutativeOperator(new NamedNode ("redundant", PatternHelper.OptionalParentheses(new PrimitiveExpression(false))), BinaryOperatorType.ConditionalAnd, new AnyNode("expr"))
-			};
+      static readonly AstNode pattern = new Choice {
+        PatternHelper.CommutativeOperator(new NamedNode ("redundant", PatternHelper.OptionalParentheses(new PrimitiveExpression(true))), BinaryOperatorType.ConditionalOr, new AnyNode("expr")),  
+        PatternHelper.CommutativeOperator(new NamedNode ("redundant", PatternHelper.OptionalParentheses(new PrimitiveExpression(false))), BinaryOperatorType.ConditionalAnd, new AnyNode("expr"))
+      };
 
-			public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
-			{
-				base.VisitBinaryOperatorExpression(binaryOperatorExpression);
-				var match = pattern.Match(binaryOperatorExpression);
-				if (!match.Success)
-					return;
-				var redundant = match.Get<Expression>("redundant").Single();
-				var expr = match.Get<Expression>("expr").Single();
-				AddIssue(new CodeIssue(
-					redundant,
-					ctx.TranslateString("Redundant operand in logical conditional expression"),
-					ctx.TranslateString("Remove expression"),
-					script => script.Replace(binaryOperatorExpression, expr.Clone())
-				) { IssueMarker = IssueMarker.GrayOut });
-			}
-		}
-	}
+      public override void VisitBinaryOperatorExpression(BinaryOperatorExpression binaryOperatorExpression)
+      {
+        base.VisitBinaryOperatorExpression(binaryOperatorExpression);
+        var match = pattern.Match(binaryOperatorExpression);
+        if (!match.Success)
+          return;
+        var redundant = match.Get<Expression>("redundant").Single();
+        var expr = match.Get<Expression>("expr").Single();
+        AddIssue(new CodeIssue(
+          redundant,
+          ctx.TranslateString("Redundant operand in logical conditional expression"),
+          ctx.TranslateString("Remove expression"),
+          script => script.Replace(binaryOperatorExpression, expr.Clone())
+        ) { IssueMarker = IssueMarker.GrayOut });
+      }
+    }
+  }
 }
 

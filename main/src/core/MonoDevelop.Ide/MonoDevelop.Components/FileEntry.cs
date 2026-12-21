@@ -30,33 +30,33 @@ using System.ComponentModel;
 
 namespace MonoDevelop.Components
 {
-	[Category ("MonoDevelop.Components")]
-	[ToolboxItem (true)]
-	public class FileEntry : BaseFileEntry
-	{
-		public FileEntry () : this ("")
-		{
-		}
+  [Category ("MonoDevelop.Components")]
+  [ToolboxItem (true)]
+  public class FileEntry : BaseFileEntry
+  {
+    public FileEntry () : this ("")
+    {
+    }
 
-		public FileEntry (string name) : base (name)
-		{
-			Action = FileChooserAction.Open;
-		}
+    public FileEntry (string name) : base (name)
+    {
+      Action = FileChooserAction.Open;
+    }
 
-		protected override string ShowBrowseDialog (string name, string startIn)
-		{
-			var fd = new SelectFileDialog (name, Action);
-			if (startIn != null)
-				fd.CurrentFolder = startIn;
+    protected override string ShowBrowseDialog (string name, string startIn)
+    {
+      var fd = new SelectFileDialog (name, Action);
+      if (startIn != null)
+        fd.CurrentFolder = startIn;
 
-			fd.SetFilters (FileFilters);
-			fd.TransientFor = GetTransientFor ();
+      fd.SetFilters (FileFilters);
+      fd.TransientFor = GetTransientFor ();
 
-			if (fd.Run ())
-				return fd.SelectedFile;
-			return null;
-		}
+      if (fd.Run ())
+        return fd.SelectedFile;
+      return null;
+    }
 
-		public new FileChooserAction Action { get; set; }
-	}
+    public new FileChooserAction Action { get; set; }
+  }
 }

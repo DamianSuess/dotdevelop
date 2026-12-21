@@ -33,43 +33,43 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.TextTemplating
 {
-	public class TextTemplatingFileGenerator : ISingleFileCustomTool
-	{
-		public Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
-		{
-			return Task.Run (delegate {
-				using (var host = new ProjectFileTemplatingHost (file, IdeApp.Workspace.ActiveConfiguration)) {
-					host.AddMonoDevelopHostImport ();
-					var defaultOutputName = file.FilePath.ChangeExtension (".cs"); //cs extension for VS compat
-					
-					string ns = CustomToolService.GetFileNamespace (file, defaultOutputName);
-					LogicalSetData ("NamespaceHint", ns);
-					
-					host.ProcessTemplate (file.FilePath, defaultOutputName);
-					result.GeneratedFilePath = host.OutputFile;
-					result.Errors.AddRange (host.Errors);
-					
-					foreach (var err in host.Errors)
-						monitor.Log.WriteLine (err);
-				}
-			});
-		}
+  public class TextTemplatingFileGenerator : ISingleFileCustomTool
+  {
+    public Task Generate (ProgressMonitor monitor, ProjectFile file, SingleFileCustomToolResult result)
+    {
+      return Task.Run (delegate {
+        using (var host = new ProjectFileTemplatingHost (file, IdeApp.Workspace.ActiveConfiguration)) {
+          host.AddMonoDevelopHostImport ();
+          var defaultOutputName = file.FilePath.ChangeExtension (".cs"); //cs extension for VS compat
+          
+          string ns = CustomToolService.GetFileNamespace (file, defaultOutputName);
+          LogicalSetData ("NamespaceHint", ns);
+          
+          host.ProcessTemplate (file.FilePath, defaultOutputName);
+          result.GeneratedFilePath = host.OutputFile;
+          result.Errors.AddRange (host.Errors);
+          
+          foreach (var err in host.Errors)
+            monitor.Log.WriteLine (err);
+        }
+      });
+    }
 
-		static bool warningLogged;
+    static bool warningLogged;
 
-		internal static void LogicalSetData (string name, object value)
-		{
-			if (warningLogged)
-				return;
+    internal static void LogicalSetData (string name, object value)
+    {
+      if (warningLogged)
+        return;
 
-			//FIXME: CallContext.LogicalSetData not implemented in Mono
-			try {
-				System.Runtime.Remoting.Messaging.CallContext.LogicalSetData (name, value);
-			} catch (NotImplementedException) {
-				LoggingService.LogWarning ("T4: CallContext.LogicalSetData not implemented in this Mono version");
-				warningLogged = true;
-			}
-		}
-	}
+      //FIXME: CallContext.LogicalSetData not implemented in Mono
+      try {
+        System.Runtime.Remoting.Messaging.CallContext.LogicalSetData (name, value);
+      } catch (NotImplementedException) {
+        LoggingService.LogWarning ("T4: CallContext.LogicalSetData not implemented in this Mono version");
+        warningLogged = true;
+      }
+    }
+  }
 }
 

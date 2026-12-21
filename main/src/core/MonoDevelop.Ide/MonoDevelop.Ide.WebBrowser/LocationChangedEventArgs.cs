@@ -30,20 +30,20 @@ using System;
 
 namespace MonoDevelop.Ide.WebBrowser
 {
-	
-	
-	public class LocationChangedEventArgs : EventArgs
-	{
-		
-		string url;
-		
-		public LocationChangedEventArgs (string url)
-		{
-			this.url = url;
-		}
-		
-		public string PreviousUrl {
-			get { return url; }
-		}
-	}
+  
+  
+  public class LocationChangedEventArgs : EventArgs
+  {
+    
+    string url;
+    
+    public LocationChangedEventArgs (string url)
+    {
+      this.url = url;
+    }
+    
+    public string PreviousUrl {
+      get { return url; }
+    }
+  }
 }

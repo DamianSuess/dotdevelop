@@ -36,76 +36,76 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Deployment.NodeBuilders
 {
-	internal class PackagingProjectNodeBuilder: TypeNodeBuilder
-	{
-		public override Type CommandHandlerType {
-			get { return typeof(PackagingProjectNodeCommandHandler); }
-		}
-		
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/Deployment/ContextMenu/ProjectPad/PackagingProject"; }
-		}
+  internal class PackagingProjectNodeBuilder: TypeNodeBuilder
+  {
+    public override Type CommandHandlerType {
+      get { return typeof(PackagingProjectNodeCommandHandler); }
+    }
+    
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/Deployment/ContextMenu/ProjectPad/PackagingProject"; }
+    }
 
-		public override Type NodeDataType {
-			get { return typeof(PackagingProject); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((PackagingProject)dataObject).Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			PackagingProject project = dataObject as PackagingProject;
-			nodeInfo.Label = project.Name;
-			nodeInfo.Icon = Context.GetIcon ("md-package-project");
-		}
+    public override Type NodeDataType {
+      get { return typeof(PackagingProject); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((PackagingProject)dataObject).Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      PackagingProject project = dataObject as PackagingProject;
+      nodeInfo.Label = project.Name;
+      nodeInfo.Icon = Context.GetIcon ("md-package-project");
+    }
 
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			PackagingProject project = dataObject as PackagingProject;
-			builder.AddChildren (project.Packages);
-		}
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      PackagingProject project = dataObject as PackagingProject;
+      builder.AddChildren (project.Packages);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			PackagingProject project = dataObject as PackagingProject;
-			return project.Packages.Count > 0;
-		}
-		
-		public override void OnNodeAdded (object dataObject)
-		{
-			PackagingProject project = dataObject as PackagingProject;
-			project.PackagesChanged += OnConfigurationsChanged;
-		}
-		
-		public override void OnNodeRemoved (object dataObject)
-		{
-			PackagingProject project = dataObject as PackagingProject;
-			project.PackagesChanged -= OnConfigurationsChanged;
-		}
-		
-		public void OnConfigurationsChanged (object sender, EventArgs args)
-		{
-			ITreeBuilder tb = Context.GetTreeBuilder (sender);
-			if (tb != null) tb.UpdateAll ();
-		}
-	}
-	
-	class PackagingProjectNodeCommandHandler: NodeCommandHandler
-	{
-		public override void DeleteItem ()
-		{
-			PackagingProject project = CurrentNode.DataItem as PackagingProject;
-			IdeApp.ProjectOperations.RemoveSolutionItem (project);
-		}
-		
-		[CommandHandler (ProjectCommands.Build)]
-		protected void OnBuild ()
-		{
-			PackagingProject project = CurrentNode.DataItem as PackagingProject;
-			DeployOperations.BuildPackages (project);
-		}
-	}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      PackagingProject project = dataObject as PackagingProject;
+      return project.Packages.Count > 0;
+    }
+    
+    public override void OnNodeAdded (object dataObject)
+    {
+      PackagingProject project = dataObject as PackagingProject;
+      project.PackagesChanged += OnConfigurationsChanged;
+    }
+    
+    public override void OnNodeRemoved (object dataObject)
+    {
+      PackagingProject project = dataObject as PackagingProject;
+      project.PackagesChanged -= OnConfigurationsChanged;
+    }
+    
+    public void OnConfigurationsChanged (object sender, EventArgs args)
+    {
+      ITreeBuilder tb = Context.GetTreeBuilder (sender);
+      if (tb != null) tb.UpdateAll ();
+    }
+  }
+  
+  class PackagingProjectNodeCommandHandler: NodeCommandHandler
+  {
+    public override void DeleteItem ()
+    {
+      PackagingProject project = CurrentNode.DataItem as PackagingProject;
+      IdeApp.ProjectOperations.RemoveSolutionItem (project);
+    }
+    
+    [CommandHandler (ProjectCommands.Build)]
+    protected void OnBuild ()
+    {
+      PackagingProject project = CurrentNode.DataItem as PackagingProject;
+      DeployOperations.BuildPackages (project);
+    }
+  }
 }

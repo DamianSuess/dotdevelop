@@ -2,7 +2,7 @@
 // RazorCodeFragment.cs
 //
 // Author:
-//		Piotr Dowgiallo <sparekd@gmail.com>
+//    Piotr Dowgiallo <sparekd@gmail.com>
 //
 // Copyright (c) 2012 Piotr Dowgiallo
 //
@@ -32,53 +32,53 @@ using MonoDevelop.Ide.Editor.Util;
 
 namespace MonoDevelop.AspNet.Razor.Dom
 {
-	public abstract class RazorCodeFragment : XContainer
-	{
-		protected RazorCodeFragment (DocumentLocation start) : base (start)
-		{
-		}
+  public abstract class RazorCodeFragment : XContainer
+  {
+    protected RazorCodeFragment (DocumentLocation start) : base (start)
+    {
+    }
 
-		protected RazorCodeFragment ()
-		{
-		}
+    protected RazorCodeFragment ()
+    {
+    }
 
-		public string Name { get; set; }
+    public string Name { get; set; }
 
-		public DocumentLocation? FirstBracket { get; set; }
+    public DocumentLocation? FirstBracket { get; set; }
 
-		public ITextDocument Document {
-			get {
-				return RazorWorkbenchService.ActiveDocument;
-			}
-		}
+    public ITextDocument Document {
+      get {
+        return RazorWorkbenchService.ActiveDocument;
+      }
+    }
 
-		public bool IsEndingBracket (DocumentLocation bracketLocation)
-		{
-			// If document isn't entirely loaded
-			if (Document == null || Document.LineCount < Region.BeginLine)
-				return false;
+    public bool IsEndingBracket (DocumentLocation bracketLocation)
+    {
+      // If document isn't entirely loaded
+      if (Document == null || Document.LineCount < Region.BeginLine)
+        return false;
 
-			if (!FirstBracket.HasValue && !FindFirstBracket (bracketLocation))
-				return false;
+      if (!FirstBracket.HasValue && !FindFirstBracket (bracketLocation))
+        return false;
 
-			int firstBracketOffset = Document.LocationToOffset (FirstBracket.Value);
-			int currentBracketOffset = Document.LocationToOffset (bracketLocation);
+      int firstBracketOffset = Document.LocationToOffset (FirstBracket.Value);
+      int currentBracketOffset = Document.LocationToOffset (bracketLocation);
 
-			return SimpleBracketMatcher.GetMatchingBracketOffset (Document, firstBracketOffset) == currentBracketOffset;
-		}
+      return SimpleBracketMatcher.GetMatchingBracketOffset (Document, firstBracketOffset) == currentBracketOffset;
+    }
 
-		public bool FindFirstBracket (DocumentLocation currentLocation)
-		{
-			if (Document == null || Document.LineCount < Region.BeginLine)
-				return false;
+    public bool FindFirstBracket (DocumentLocation currentLocation)
+    {
+      if (Document == null || Document.LineCount < Region.BeginLine)
+        return false;
 
-			int firstBracketPosition = Document.GetTextBetween (Region.Begin, currentLocation).IndexOf ('{');
-			if (firstBracketPosition == -1)
-				return false;
+      int firstBracketPosition = Document.GetTextBetween (Region.Begin, currentLocation).IndexOf ('{');
+      if (firstBracketPosition == -1)
+        return false;
 
-			int beginOffset = Document.LocationToOffset (Region.Begin);
-			FirstBracket = Document.OffsetToLocation (beginOffset + firstBracketPosition);
-			return true;
-		}
-	}
+      int beginOffset = Document.LocationToOffset (Region.Begin);
+      FirstBracket = Document.OffsetToLocation (beginOffset + firstBracketPosition);
+      return true;
+    }
+  }
 }

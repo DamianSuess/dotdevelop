@@ -31,54 +31,54 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription(
-		"Redundant anonymous type property name",
-		Description = "The name can be inferred from the initializer expression",
-		Category = IssueCategories.RedundanciesInCode,
-		Severity = Severity.Hint,
-		AnalysisDisableKeyword = "RedundantAnonymousTypePropertyName")]
-	public class RedundantAnonymousTypePropertyNameIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription(
+    "Redundant anonymous type property name",
+    Description = "The name can be inferred from the initializer expression",
+    Category = IssueCategories.RedundanciesInCode,
+    Severity = Severity.Hint,
+    AnalysisDisableKeyword = "RedundantAnonymousTypePropertyName")]
+  public class RedundantAnonymousTypePropertyNameIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantAnonymousTypePropertyNameIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantAnonymousTypePropertyNameIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			static string GetAnonymousTypePropertyName(Expression expr)
-			{
-				if (expr is MemberReferenceExpression) {
-					return ((MemberReferenceExpression)expr).MemberName;
-				}
-				if (expr is IdentifierExpression) {
-					return ((IdentifierExpression)expr).Identifier;
-				}
-				return null;
-			}
+      static string GetAnonymousTypePropertyName(Expression expr)
+      {
+        if (expr is MemberReferenceExpression) {
+          return ((MemberReferenceExpression)expr).MemberName;
+        }
+        if (expr is IdentifierExpression) {
+          return ((IdentifierExpression)expr).Identifier;
+        }
+        return null;
+      }
 
-			public override void VisitAnonymousTypeCreateExpression(AnonymousTypeCreateExpression anonymousTypeCreateExpression)
-			{
-				base.VisitAnonymousTypeCreateExpression(anonymousTypeCreateExpression);
-				foreach (var expr in anonymousTypeCreateExpression.Initializers) {
-					var na = expr as NamedExpression;
-					if (na == null)
-						continue;
-					if (na.Name == GetAnonymousTypePropertyName(na.Expression)) {
-						AddIssue(new CodeIssue(na.StartLocation, na.AssignToken.EndLocation,
-							ctx.TranslateString("Redundant explicit property name"),
-							ctx.TranslateString("Remove redundant name"),
-							s => s.Replace(na, na.Expression.Clone())
-						) { IssueMarker = IssueMarker.GrayOut });
-					}
-				}
-			}
-		}
-	}
+      public override void VisitAnonymousTypeCreateExpression(AnonymousTypeCreateExpression anonymousTypeCreateExpression)
+      {
+        base.VisitAnonymousTypeCreateExpression(anonymousTypeCreateExpression);
+        foreach (var expr in anonymousTypeCreateExpression.Initializers) {
+          var na = expr as NamedExpression;
+          if (na == null)
+            continue;
+          if (na.Name == GetAnonymousTypePropertyName(na.Expression)) {
+            AddIssue(new CodeIssue(na.StartLocation, na.AssignToken.EndLocation,
+              ctx.TranslateString("Redundant explicit property name"),
+              ctx.TranslateString("Remove redundant name"),
+              s => s.Replace(na, na.Expression.Clone())
+            ) { IssueMarker = IssueMarker.GrayOut });
+          }
+        }
+      }
+    }
+  }
 }
 

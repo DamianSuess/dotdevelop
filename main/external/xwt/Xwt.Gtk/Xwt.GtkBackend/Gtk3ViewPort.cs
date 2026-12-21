@@ -27,69 +27,69 @@ using System;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkViewPort: Gtk.Bin, Gtk.IScrollableImplementor
-	{
-		public GtkViewPort ()
-		{
-		}
+  public class GtkViewPort: Gtk.Bin, Gtk.IScrollableImplementor
+  {
+    public GtkViewPort ()
+    {
+    }
 
-		public GtkViewPort (IntPtr raw) : base (raw)
-		{
-		}
+    public GtkViewPort (IntPtr raw) : base (raw)
+    {
+    }
 
-		Gtk.Adjustment hadjustment;
-		public Gtk.Adjustment Hadjustment {
-			get {
-				return hadjustment;
-			}
-			set {
-				hadjustment = value;
-				if (vadjustment != null) {
-					OnSetScrollAdjustments (value, vadjustment);
-				}
-			}
-		}
+    Gtk.Adjustment hadjustment;
+    public Gtk.Adjustment Hadjustment {
+      get {
+        return hadjustment;
+      }
+      set {
+        hadjustment = value;
+        if (vadjustment != null) {
+          OnSetScrollAdjustments (value, vadjustment);
+        }
+      }
+    }
 
-		Gtk.Adjustment vadjustment;
-		public Gtk.Adjustment Vadjustment {
-			get {
-				return vadjustment;
-			}
-			set {
-				vadjustment = value;
-				if (hadjustment != null) {
-					OnSetScrollAdjustments (hadjustment, value);
-				}
-			}
-		}
+    Gtk.Adjustment vadjustment;
+    public Gtk.Adjustment Vadjustment {
+      get {
+        return vadjustment;
+      }
+      set {
+        vadjustment = value;
+        if (hadjustment != null) {
+          OnSetScrollAdjustments (hadjustment, value);
+        }
+      }
+    }
 
-		public Gtk.ScrollablePolicy HscrollPolicy { get; set; }
+    public Gtk.ScrollablePolicy HscrollPolicy { get; set; }
 
-		public Gtk.ScrollablePolicy VscrollPolicy { get; set; }
+    public Gtk.ScrollablePolicy VscrollPolicy { get; set; }
 
-		protected override void OnAdded (Gtk.Widget widget)
-		{
-			base.OnAdded (widget);
-			int width, height;
-			widget.GetSizeRequest (out width, out height);
-			SetSizeRequest (width, height);
-		}
+    protected override void OnAdded (Gtk.Widget widget)
+    {
+      base.OnAdded (widget);
+      int width, height;
+      widget.GetSizeRequest (out width, out height);
+      SetSizeRequest (width, height);
+    }
 
-		protected virtual void OnSetScrollAdjustments (Gtk.Adjustment hadj, Gtk.Adjustment vadj)
-		{
-		}
+    protected virtual void OnSetScrollAdjustments (Gtk.Adjustment hadj, Gtk.Adjustment vadj)
+    {
+    }
 
-		protected virtual void OnSizeRequested (ref Gtk.Requisition requisition)
-		{
-		}
-		
+    protected virtual void OnSizeRequested (ref Gtk.Requisition requisition)
+    {
+    }
+    
 #if XWT_GTKSHARP3
 
-		bool Gtk.IScrollableImplementor.GetBorder (out Gtk.Border border) {
-			border = new Gtk.Border ();
-			return true;
-		}
+    bool Gtk.IScrollableImplementor.GetBorder (out Gtk.Border border) {
+      border = new Gtk.Border ();
+      return true;
+    }
 #endif
-	}
+  }
 }
 

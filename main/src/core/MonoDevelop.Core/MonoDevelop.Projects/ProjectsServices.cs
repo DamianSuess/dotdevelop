@@ -30,16 +30,16 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public class Services
-	{
-		static ProjectService projectService;
-	
-		public static ProjectService ProjectService {
-			get {
-				if (projectService == null)
-					projectService = new ProjectService ();
-				return projectService;
-			}
-		}
-	}
+  public class Services
+  {
+    static ProjectService projectService;
+  
+    public static ProjectService ProjectService {
+      get {
+        if (projectService == null)
+          projectService = new ProjectService ();
+        return projectService;
+      }
+    }
+  }
 }

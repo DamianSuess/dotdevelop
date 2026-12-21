@@ -36,80 +36,80 @@ using MonoDevelop.Ide.Navigation;
 
 namespace MonoDevelop.Ide.Commands
 {
-	public enum NavigationCommands
-	{
-		NavigateBack,
-		NavigateForward,
-		NavigateHistory,
-		ClearNavigationHistory
-	}
-	
-	internal class NavigateBack : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeServices.NavigationHistoryService.MoveBack ();
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = IdeServices.NavigationHistoryService.CanMoveBack;
-		}
-	}
-	
-	internal class NavigateForward : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeServices.NavigationHistoryService.MoveForward ();
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = IdeServices.NavigationHistoryService.CanMoveForward;
-		}
-	}
-	
-	internal class NavigateHistory : CommandHandler
-	{
-		protected override void Run (object ob)
-		{
-			NavigationHistoryItem nav = ob as NavigationHistoryItem;
-			if (nav != null)
-				IdeServices.NavigationHistoryService.MoveTo (nav);
-		}
-		
-		protected override void Update (CommandArrayInfo info)
-		{
-			int currentIndex;
-			IList<NavigationHistoryItem> points = IdeServices.NavigationHistoryService.GetNavigationList (15, out currentIndex);
-			
-			if (points.Count < 1) {
-				Document doc = IdeApp.Workbench.ActiveDocument;
-				if (doc != null) {
-					CommandInfo item = info.Add (doc.Window.Title, null);
-					item.Checked = true;
-				}
-				return;
-			}
-			
-			for (int i = points.Count - 1; i >= 0; i--) {
-				CommandInfo item = info.Add (points[i].DisplayName, points[i]);
-				item.Checked = (i == currentIndex);
-			}
-		}
-	}
-	
-	internal class ClearNavigationHistory : CommandHandler
-	{
-		protected override void Run ()
-		{
-			IdeServices.NavigationHistoryService.Clear ();
-		}
-		
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = IdeServices.NavigationHistoryService.CanMoveForward || IdeServices.NavigationHistoryService.CanMoveBack;
-		}
-	}
+  public enum NavigationCommands
+  {
+    NavigateBack,
+    NavigateForward,
+    NavigateHistory,
+    ClearNavigationHistory
+  }
+  
+  internal class NavigateBack : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeServices.NavigationHistoryService.MoveBack ();
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = IdeServices.NavigationHistoryService.CanMoveBack;
+    }
+  }
+  
+  internal class NavigateForward : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeServices.NavigationHistoryService.MoveForward ();
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = IdeServices.NavigationHistoryService.CanMoveForward;
+    }
+  }
+  
+  internal class NavigateHistory : CommandHandler
+  {
+    protected override void Run (object ob)
+    {
+      NavigationHistoryItem nav = ob as NavigationHistoryItem;
+      if (nav != null)
+        IdeServices.NavigationHistoryService.MoveTo (nav);
+    }
+    
+    protected override void Update (CommandArrayInfo info)
+    {
+      int currentIndex;
+      IList<NavigationHistoryItem> points = IdeServices.NavigationHistoryService.GetNavigationList (15, out currentIndex);
+      
+      if (points.Count < 1) {
+        Document doc = IdeApp.Workbench.ActiveDocument;
+        if (doc != null) {
+          CommandInfo item = info.Add (doc.Window.Title, null);
+          item.Checked = true;
+        }
+        return;
+      }
+      
+      for (int i = points.Count - 1; i >= 0; i--) {
+        CommandInfo item = info.Add (points[i].DisplayName, points[i]);
+        item.Checked = (i == currentIndex);
+      }
+    }
+  }
+  
+  internal class ClearNavigationHistory : CommandHandler
+  {
+    protected override void Run ()
+    {
+      IdeServices.NavigationHistoryService.Clear ();
+    }
+    
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = IdeServices.NavigationHistoryService.CanMoveForward || IdeServices.NavigationHistoryService.CanMoveBack;
+    }
+  }
 }

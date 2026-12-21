@@ -31,94 +31,94 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.VersionControl.Git
 {
-	partial class EditRemoteDialog : Gtk.Dialog
-	{
-		GitRepository repo;
+  partial class EditRemoteDialog : Gtk.Dialog
+  {
+    GitRepository repo;
 
-		// TODO: Add user possibility to choose refspecs.
-		public EditRemoteDialog () : this (null, null)
-		{
-		}
+    // TODO: Add user possibility to choose refspecs.
+    public EditRemoteDialog () : this (null, null)
+    {
+    }
 
-		bool sameUrls;
-		public EditRemoteDialog (GitRepository repository, Remote remote)
-		{
-			this.Build ();
+    bool sameUrls;
+    public EditRemoteDialog (GitRepository repository, Remote remote)
+    {
+      this.Build ();
 
-			this.UseNativeContextMenus ();
+      this.UseNativeContextMenus ();
 
-			repo = repository;
+      repo = repository;
 
-			if (remote != null) {
-				entryName.Text = remote.Name;
-				entryUrl.Text = remote.Url ?? "";
-				entryPushUrl.Text = remote.PushUrl ?? "";
-			}
+      if (remote != null) {
+        entryName.Text = remote.Name;
+        entryUrl.Text = remote.Url ?? "";
+        entryPushUrl.Text = remote.PushUrl ?? "";
+      }
 
-			sameUrls = entryPushUrl.Text == entryUrl.Text;
-			SetPushUrlTextStyle (sameUrls);
+      sameUrls = entryPushUrl.Text == entryUrl.Text;
+      SetPushUrlTextStyle (sameUrls);
 
-			checkImportTags.Visible = remote == null;
-			UpdateButtons ();
-		}
+      checkImportTags.Visible = remote == null;
+      UpdateButtons ();
+    }
 
-		void SetPushUrlTextStyle (bool disabled)
-		{
-			//entryPushUrl.ModifyText (Gtk.StateType.Normal, entryUrl.Style.Text (disabled ? Gtk.StateType.Insensitive : Gtk.StateType.Normal));
-			//entryPushUrl.ModifyText (Gtk.StateType.Active, entryUrl.Style.Text (disabled ? Gtk.StateType.Insensitive : Gtk.StateType.Active));
-		}
+    void SetPushUrlTextStyle (bool disabled)
+    {
+      //entryPushUrl.ModifyText (Gtk.StateType.Normal, entryUrl.Style.Text (disabled ? Gtk.StateType.Insensitive : Gtk.StateType.Normal));
+      //entryPushUrl.ModifyText (Gtk.StateType.Active, entryUrl.Style.Text (disabled ? Gtk.StateType.Insensitive : Gtk.StateType.Active));
+    }
 
-		public string RemoteName {
-			get { return entryName.Text; }
-		}
+    public string RemoteName {
+      get { return entryName.Text; }
+    }
 
-		public string RemoteUrl {
-			get { return entryUrl.Text; }
-		}
+    public string RemoteUrl {
+      get { return entryUrl.Text; }
+    }
 
-		public string RemotePushUrl {
-			get { return entryPushUrl.Text; }
-		}
+    public string RemotePushUrl {
+      get { return entryPushUrl.Text; }
+    }
 
-		public bool ImportTags {
-			get { return checkImportTags.Active; }
-		}
+    public bool ImportTags {
+      get { return checkImportTags.Active; }
+    }
 
-		void UpdateButtons ()
-		{
-			buttonOk.Sensitive = entryName.Text.Length > 0 && IsValidUrl (entryUrl.Text) && IsValidUrl(entryPushUrl.Text);
-		}
+    void UpdateButtons ()
+    {
+      buttonOk.Sensitive = entryName.Text.Length > 0 && IsValidUrl (entryUrl.Text) && IsValidUrl(entryPushUrl.Text);
+    }
 
-		protected virtual void OnEntryNameChanged (object sender, System.EventArgs e)
-		{
-			UpdateButtons ();
-		}
+    protected virtual void OnEntryNameChanged (object sender, System.EventArgs e)
+    {
+      UpdateButtons ();
+    }
 
-		protected virtual void OnEntryUrlChanged (object sender, System.EventArgs e)
-		{
-			// If we had the same text or we're now having matching text, then change styling.
-			if (sameUrls || entryPushUrl.Text == entryUrl.Text) {
-				entryPushUrl.Text = entryUrl.Text;
-				sameUrls = true;
-				SetPushUrlTextStyle (sameUrls);
-			}
+    protected virtual void OnEntryUrlChanged (object sender, System.EventArgs e)
+    {
+      // If we had the same text or we're now having matching text, then change styling.
+      if (sameUrls || entryPushUrl.Text == entryUrl.Text) {
+        entryPushUrl.Text = entryUrl.Text;
+        sameUrls = true;
+        SetPushUrlTextStyle (sameUrls);
+      }
 
-			UpdateButtons ();
-		}
+      UpdateButtons ();
+    }
 
-		protected void OnEntryPushUrlChanged (object sender, System.EventArgs e)
-		{
-			sameUrls = entryPushUrl.Text == entryUrl.Text;
-			SetPushUrlTextStyle (sameUrls);
+    protected void OnEntryPushUrlChanged (object sender, System.EventArgs e)
+    {
+      sameUrls = entryPushUrl.Text == entryUrl.Text;
+      SetPushUrlTextStyle (sameUrls);
 
-			UpdateButtons ();
-		}
+      UpdateButtons ();
+    }
 
-		bool IsValidUrl (string url)
-		{
-			if (repo == null)
-				return url.Length > 0;
-			return repo.IsUrlValid (url);
-		}
-	}
+    bool IsValidUrl (string url)
+    {
+      if (repo == null)
+        return url.Length > 0;
+      return repo.IsUrlValid (url);
+    }
+  }
 }

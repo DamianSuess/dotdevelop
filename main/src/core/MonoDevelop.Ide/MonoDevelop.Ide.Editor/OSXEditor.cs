@@ -33,45 +33,45 @@ using MonoDevelop.Ide.Fonts;
 
 namespace MonoDevelop.Ide.Editor
 {
-	class OSXEditor
-	{
-		static bool hasLoaded;
-		static Xwt.Drawing.Image image;
-		static object loadLock = new object ();
+  class OSXEditor
+  {
+    static bool hasLoaded;
+    static Xwt.Drawing.Image image;
+    static object loadLock = new object ();
 
-		public static Xwt.Drawing.Image IBeamCursorImage {
-			get {
-				lock (loadLock) {
-					if (hasLoaded)
-						return image;
-					try {
-						var cacheFileName = Path.Combine (UserProfile.Current.CacheDir, "MacCursorImage.tiff");
-						if (!File.Exists (cacheFileName)) {
-							NSCursor.IBeamCursor.Image.AsTiff ().Save (cacheFileName, true);
-						}
-						var img = Xwt.Drawing.Image.FromFile (cacheFileName);
-						var size = NSCursor.IBeamCursor.Image.Size;
-						image = img.WithSize (size.Width, size.Height);
-						return image;
-					} catch (Exception e) {
-						LoggingService.LogError ("Error while getting IBeam cursor image.", e);
-						return null;
-					} finally {
-						hasLoaded = true;
-					}
-				}
-			}
-		}
+    public static Xwt.Drawing.Image IBeamCursorImage {
+      get {
+        lock (loadLock) {
+          if (hasLoaded)
+            return image;
+          try {
+            var cacheFileName = Path.Combine (UserProfile.Current.CacheDir, "MacCursorImage.tiff");
+            if (!File.Exists (cacheFileName)) {
+              NSCursor.IBeamCursor.Image.AsTiff ().Save (cacheFileName, true);
+            }
+            var img = Xwt.Drawing.Image.FromFile (cacheFileName);
+            var size = NSCursor.IBeamCursor.Image.Size;
+            image = img.WithSize (size.Width, size.Height);
+            return image;
+          } catch (Exception e) {
+            LoggingService.LogError ("Error while getting IBeam cursor image.", e);
+            return null;
+          } finally {
+            hasLoaded = true;
+          }
+        }
+      }
+    }
 
-		public static double GetLineHeight(Xwt.Drawing.Font font)
-		{
-			if (font is null) {
-				throw new ArgumentNullException (nameof (font));
-			}
+    public static double GetLineHeight(Xwt.Drawing.Font font)
+    {
+      if (font is null) {
+        throw new ArgumentNullException (nameof (font));
+      }
 
-			using (var lm = new NSLayoutManager ())
-				return lm.DefaultLineHeightForFont (font.ToNSFont ());
-		}
-	}
+      using (var lm = new NSLayoutManager ())
+        return lm.DefaultLineHeightForFont (font.ToNSFont ());
+    }
+  }
 }
 #endif

@@ -28,40 +28,40 @@ using Xwt;
 
 namespace Samples
 {
-	public class LinkLabels : VBox
-	{
-		public LinkLabels ()
-		{
-			var label = new LinkLabel ("This has no url and does nothing when clicked");
-			PackStart (label);
+  public class LinkLabels : VBox
+  {
+    public LinkLabels ()
+    {
+      var label = new LinkLabel ("This has no url and does nothing when clicked");
+      PackStart (label);
 
-			label = new LinkLabel ("This has no url and we've attached a handler");
-			label.NavigateToUrl += (o, e) => {
-				MessageDialog.ShowMessage ("You clicked me!");
-			};
-			PackStart (label);
+      label = new LinkLabel ("This has no url and we've attached a handler");
+      label.NavigateToUrl += (o, e) => {
+        MessageDialog.ShowMessage ("You clicked me!");
+      };
+      PackStart (label);
 
-			label = new LinkLabel ("Mono Url - Default Action") {
-				Uri = new Uri ("http://www.mono-project.com")
-			};
-			PackStart (label);
+      label = new LinkLabel ("Mono Url - Default Action") {
+        Uri = new Uri ("http://www.mono-project.com")
+      };
+      PackStart (label);
 
-			label = new LinkLabel ("Mono Url - Custom Action") {
-				Uri = new Uri ("http://mono-project.com")
-			};
-			label.NavigateToUrl += (o, e) => {
-				MessageDialog.ShowMessage ("You clicked me!");
-				e.SetHandled ();
-			};
-			PackStart (label);
+      label = new LinkLabel ("Mono Url - Custom Action") {
+        Uri = new Uri ("http://mono-project.com")
+      };
+      label.NavigateToUrl += (o, e) => {
+        MessageDialog.ShowMessage ("You clicked me!");
+        e.SetHandled ();
+      };
+      PackStart (label);
 
-			label = new LinkLabel ("Mono Url - Custom Action and default action") {
-				Uri = new Uri ("http://mono-project.com")
-			};
-			label.NavigateToUrl += (o, e) => {
-				MessageDialog.ShowMessage ("When this dialog closes, the default action will happen");
-			};
-			PackStart (label);
-		}
-	}
+      label = new LinkLabel ("Mono Url - Custom Action and default action") {
+        Uri = new Uri ("http://mono-project.com")
+      };
+      label.NavigateToUrl += (o, e) => {
+        MessageDialog.ShowMessage ("When this dialog closes, the default action will happen");
+      };
+      PackStart (label);
+    }
+  }
 }

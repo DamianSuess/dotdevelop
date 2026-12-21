@@ -32,112 +32,112 @@ using NuGet.Packaging.Core;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageCompatibility
-	{
-		PackageIdentity package;
-		string packageFileName;
-		IEnumerable<FrameworkSpecificGroup> libItemGroups;
-		IEnumerable<FrameworkSpecificGroup> referenceItemGroups;
-		IEnumerable<FrameworkSpecificGroup> frameworkReferenceGroups;		IEnumerable<FrameworkSpecificGroup> contentFileGroups;
-		IEnumerable<FrameworkSpecificGroup> buildFileGroups;
-		IEnumerable<FrameworkSpecificGroup> toolItemGroups;
-		NuGetFramework newProjectTargetFramework;
-		NuGetFramework oldProjectTargetFramework;
+  internal class PackageCompatibility
+  {
+    PackageIdentity package;
+    string packageFileName;
+    IEnumerable<FrameworkSpecificGroup> libItemGroups;
+    IEnumerable<FrameworkSpecificGroup> referenceItemGroups;
+    IEnumerable<FrameworkSpecificGroup> frameworkReferenceGroups;    IEnumerable<FrameworkSpecificGroup> contentFileGroups;
+    IEnumerable<FrameworkSpecificGroup> buildFileGroups;
+    IEnumerable<FrameworkSpecificGroup> toolItemGroups;
+    NuGetFramework newProjectTargetFramework;
+    NuGetFramework oldProjectTargetFramework;
 
-		public PackageCompatibility (
-			NuGetFramework projectTargetFramework,
-			PackageReference packageReference,
-			string packageFileName)
-		{
-			oldProjectTargetFramework = packageReference.TargetFramework;
-			newProjectTargetFramework = projectTargetFramework;
-			package = packageReference.PackageIdentity;
-			this.packageFileName = packageFileName;
-		}
+    public PackageCompatibility (
+      NuGetFramework projectTargetFramework,
+      PackageReference packageReference,
+      string packageFileName)
+    {
+      oldProjectTargetFramework = packageReference.TargetFramework;
+      newProjectTargetFramework = projectTargetFramework;
+      package = packageReference.PackageIdentity;
+      this.packageFileName = packageFileName;
+    }
 
-		public void CheckCompatibility ()
-		{
-			using (var packageArchiveReader = GetPackageFiles ()) {
+    public void CheckCompatibility ()
+    {
+      using (var packageArchiveReader = GetPackageFiles ()) {
 
-				IsCompatibleWithNewProjectTargetFramework = true;
+        IsCompatibleWithNewProjectTargetFramework = true;
 
-				CheckCompatibilityWithNewProjectTargetFramework ();
+        CheckCompatibilityWithNewProjectTargetFramework ();
 
-				ClearUp ();
-			}
-		}
+        ClearUp ();
+      }
+    }
 
-		public PackageIdentity Package {
-			get { return package; }
-		}
+    public PackageIdentity Package {
+      get { return package; }
+    }
 
-		public bool ShouldReinstallPackage { get; private set; }
-		public bool IsCompatibleWithNewProjectTargetFramework { get; private set; }
+    public bool ShouldReinstallPackage { get; private set; }
+    public bool IsCompatibleWithNewProjectTargetFramework { get; private set; }
 
-		IPackageFilesReader GetPackageFiles ()
-		{
-			var packageReader = CreatePackageFilesReader (packageFileName);
-			libItemGroups = packageReader.GetLibItems ();
-			referenceItemGroups = packageReader.GetReferenceItems ();
-			frameworkReferenceGroups = packageReader.GetFrameworkItems ();
-			contentFileGroups = packageReader.GetContentItems ();
-			buildFileGroups = packageReader.GetBuildItems ();
-			toolItemGroups = packageReader.GetToolItems ();
-			return packageReader;
-		}
+    IPackageFilesReader GetPackageFiles ()
+    {
+      var packageReader = CreatePackageFilesReader (packageFileName);
+      libItemGroups = packageReader.GetLibItems ();
+      referenceItemGroups = packageReader.GetReferenceItems ();
+      frameworkReferenceGroups = packageReader.GetFrameworkItems ();
+      contentFileGroups = packageReader.GetContentItems ();
+      buildFileGroups = packageReader.GetBuildItems ();
+      toolItemGroups = packageReader.GetToolItems ();
+      return packageReader;
+    }
 
-		protected virtual IPackageFilesReader CreatePackageFilesReader (string fileName)
-		{
-			return new PackageFilesReader (fileName);
-		}
+    protected virtual IPackageFilesReader CreatePackageFilesReader (string fileName)
+    {
+      return new PackageFilesReader (fileName);
+    }
 
-		void CheckCompatibilityWithNewProjectTargetFramework ()
-		{
-			CheckCompatibility (libItemGroups);
+    void CheckCompatibilityWithNewProjectTargetFramework ()
+    {
+      CheckCompatibility (libItemGroups);
 
-			if (!ShouldReinstallPackage)
-				CheckCompatibility (referenceItemGroups);
+      if (!ShouldReinstallPackage)
+        CheckCompatibility (referenceItemGroups);
 
-			if (!ShouldReinstallPackage)
-				CheckCompatibility (frameworkReferenceGroups);
+      if (!ShouldReinstallPackage)
+        CheckCompatibility (frameworkReferenceGroups);
 
-			if (!ShouldReinstallPackage)
-				CheckCompatibility (contentFileGroups);
+      if (!ShouldReinstallPackage)
+        CheckCompatibility (contentFileGroups);
 
-			if (!ShouldReinstallPackage)
-				CheckCompatibility (buildFileGroups);
+      if (!ShouldReinstallPackage)
+        CheckCompatibility (buildFileGroups);
 
-			if (!ShouldReinstallPackage)
-				CheckCompatibility (toolItemGroups);
-		}
+      if (!ShouldReinstallPackage)
+        CheckCompatibility (toolItemGroups);
+    }
 
-		void CheckCompatibility (IEnumerable<FrameworkSpecificGroup> items)
-		{
-			if (!items.Any ())
-				return;
+    void CheckCompatibility (IEnumerable<FrameworkSpecificGroup> items)
+    {
+      if (!items.Any ())
+        return;
 
-			var newNearestFramework = NuGetFrameworkUtility.GetNearest (items, newProjectTargetFramework);
-			var oldNearestFramework = NuGetFrameworkUtility.GetNearest (items, oldProjectTargetFramework);
+      var newNearestFramework = NuGetFrameworkUtility.GetNearest (items, newProjectTargetFramework);
+      var oldNearestFramework = NuGetFrameworkUtility.GetNearest (items, oldProjectTargetFramework);
 
-			if (newNearestFramework != null && oldNearestFramework != null) {
-				ShouldReinstallPackage = !newNearestFramework.Equals (oldNearestFramework);
-			} else if (newNearestFramework == null && oldNearestFramework == null) {
-				// Compatible.
-			} else {
-				ShouldReinstallPackage = true;
-				IsCompatibleWithNewProjectTargetFramework = false;
-			}
-		}
+      if (newNearestFramework != null && oldNearestFramework != null) {
+        ShouldReinstallPackage = !newNearestFramework.Equals (oldNearestFramework);
+      } else if (newNearestFramework == null && oldNearestFramework == null) {
+        // Compatible.
+      } else {
+        ShouldReinstallPackage = true;
+        IsCompatibleWithNewProjectTargetFramework = false;
+      }
+    }
 
-		void ClearUp ()
-		{
-			libItemGroups = null;
-			referenceItemGroups = null;
-			frameworkReferenceGroups = null;
-			contentFileGroups = null;
-			buildFileGroups = null;
-			toolItemGroups = null;
-		}
-	}
+    void ClearUp ()
+    {
+      libItemGroups = null;
+      referenceItemGroups = null;
+      frameworkReferenceGroups = null;
+      contentFileGroups = null;
+      buildFileGroups = null;
+      toolItemGroups = null;
+    }
+  }
 }
 

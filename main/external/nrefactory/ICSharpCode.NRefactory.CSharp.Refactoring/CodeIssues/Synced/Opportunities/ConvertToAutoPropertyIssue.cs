@@ -32,68 +32,68 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Convert property to auto property",
-		Description = "Convert property to auto property",
-		Category = IssueCategories.Opportunities,
-		Severity = Severity.Suggestion,
-		AnalysisDisableKeyword = "ConvertToAutoProperty")]
-	public class ConvertToAutoPropertyIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Convert property to auto property",
+    Description = "Convert property to auto property",
+    Category = IssueCategories.Opportunities,
+    Severity = Severity.Suggestion,
+    AnalysisDisableKeyword = "ConvertToAutoProperty")]
+  public class ConvertToAutoPropertyIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertToAutoPropertyIssue>
-		{
-			readonly Stack<TypeDeclaration> typeStack = new Stack<TypeDeclaration>();
+    class GatherVisitor : GatherVisitorBase<ConvertToAutoPropertyIssue>
+    {
+      readonly Stack<TypeDeclaration> typeStack = new Stack<TypeDeclaration>();
 
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitBlockStatement(BlockStatement blockStatement)
-			{
-				// SKIP
-			}
+      public override void VisitBlockStatement(BlockStatement blockStatement)
+      {
+        // SKIP
+      }
 
-			bool IsValidField(IField field)
-			{
-				if (field == null || field.Attributes.Count > 0 || field.IsVolatile)
-					return false;
-				foreach (var m in typeStack.Peek().Members.OfType<FieldDeclaration>()) {
-					foreach (var i in m.Variables) {
-						if (i.StartLocation == field.BodyRegion.Begin) {
-							if (!i.Initializer.IsNull)
-								return false;
-							break;
-						}
-					}
-				}
-				return true;
-			}
+      bool IsValidField(IField field)
+      {
+        if (field == null || field.Attributes.Count > 0 || field.IsVolatile)
+          return false;
+        foreach (var m in typeStack.Peek().Members.OfType<FieldDeclaration>()) {
+          foreach (var i in m.Variables) {
+            if (i.StartLocation == field.BodyRegion.Begin) {
+              if (!i.Initializer.IsNull)
+                return false;
+              break;
+            }
+          }
+        }
+        return true;
+      }
 
-			public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
-			{
-				var field = RemoveBackingStoreAction.GetBackingField(ctx, propertyDeclaration);
-				if (!IsValidField(field))
-					return;
-				AddIssue(new CodeIssue(
-					propertyDeclaration.NameToken,
-					ctx.TranslateString("Convert to auto property")
-				) {
-					ActionProvider = { typeof (RemoveBackingStoreAction) }
-				}
-				);
-			}
+      public override void VisitPropertyDeclaration(PropertyDeclaration propertyDeclaration)
+      {
+        var field = RemoveBackingStoreAction.GetBackingField(ctx, propertyDeclaration);
+        if (!IsValidField(field))
+          return;
+        AddIssue(new CodeIssue(
+          propertyDeclaration.NameToken,
+          ctx.TranslateString("Convert to auto property")
+        ) {
+          ActionProvider = { typeof (RemoveBackingStoreAction) }
+        }
+        );
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				typeStack.Push(typeDeclaration); 
-				base.VisitTypeDeclaration(typeDeclaration);
-				typeStack.Pop();
-			}
-		}
-	}
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        typeStack.Push(typeDeclaration); 
+        base.VisitTypeDeclaration(typeDeclaration);
+        typeStack.Pop();
+      }
+    }
+  }
 }
 

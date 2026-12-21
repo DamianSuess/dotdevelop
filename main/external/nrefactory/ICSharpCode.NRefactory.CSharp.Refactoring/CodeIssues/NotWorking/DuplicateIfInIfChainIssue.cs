@@ -30,52 +30,52 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-//	[IssueDescription("Else branch has some redundant if",
-//	                  Description = "One Else-if was checked before so is not be true",
-//	                  Category = IssueCategories.CodeQualityIssues,
-//	                  Severity = Severity.Warning,
-//	                  AnalysisDisableKeyword = "ConditionalTernaryEqualBranch")]
-	public class DuplicateIfInIfChainIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<DuplicateIfInIfChainIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
-			
-			public override void VisitIfElseStatement(IfElseStatement ifStatement)
-			{
-				base.VisitIfElseStatement(ifStatement);
-				var parentExpression = ifStatement.Parent as IfElseStatement;
-				//handle only parent sequence
-				if (parentExpression != null)
-					return;
-				var expressions = GetExpressions(ifStatement);
-				for(var i=0;i<expressions.Count-1;i++) {
-					for (var j = i+1; j < expressions.Count; j++) {
-						var leftCondition = expressions[i].Condition;
+//  [IssueDescription("Else branch has some redundant if",
+//                    Description = "One Else-if was checked before so is not be true",
+//                    Category = IssueCategories.CodeQualityIssues,
+//                    Severity = Severity.Warning,
+//                    AnalysisDisableKeyword = "ConditionalTernaryEqualBranch")]
+  public class DuplicateIfInIfChainIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<DuplicateIfInIfChainIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
+      
+      public override void VisitIfElseStatement(IfElseStatement ifStatement)
+      {
+        base.VisitIfElseStatement(ifStatement);
+        var parentExpression = ifStatement.Parent as IfElseStatement;
+        //handle only parent sequence
+        if (parentExpression != null)
+          return;
+        var expressions = GetExpressions(ifStatement);
+        for(var i=0;i<expressions.Count-1;i++) {
+          for (var j = i+1; j < expressions.Count; j++) {
+            var leftCondition = expressions[i].Condition;
                         var rightIf = expressions[j];
                         var rightCondition = rightIf.Condition;
-					    
-						if (!leftCondition.IsMatch(rightCondition))
-							continue;
-						var action = new CodeAction(ctx.TranslateString("Remove redundant expression"),
+              
+            if (!leftCondition.IsMatch(rightCondition))
+              continue;
+            var action = new CodeAction(ctx.TranslateString("Remove redundant expression"),
                                                     script => RemoveRedundantIf(script, rightIf),
-						                            rightCondition);
-						
-						AddIssue(new CodeIssue(rightCondition,
-						         ctx.TranslateString(string.Format("The expression '{0}' is identical in the left branch",
-								rightCondition)), action) { IssueMarker = IssueMarker.GrayOut });
-						
-					}
-				}
-			}
+                                        rightCondition);
+            
+            AddIssue(new CodeIssue(rightCondition,
+                     ctx.TranslateString(string.Format("The expression '{0}' is identical in the left branch",
+                rightCondition)), action) { IssueMarker = IssueMarker.GrayOut });
+            
+          }
+        }
+      }
 
             private static void RemoveRedundantIf(Script script, IfElseStatement expressionRight)
             {
@@ -87,25 +87,25 @@ namespace ICSharpCode.NRefactory.CSharp.Refactoring
                     script.Remove(parent.ElseToken);
                     script.Remove(parent.FalseStatement);
                     script.FormatText(parent);
-				} else {
-					script.Replace(parent.FalseStatement, expressionRight.FalseStatement.Clone());
-				}
+        } else {
+          script.Replace(parent.FalseStatement, expressionRight.FalseStatement.Clone());
+        }
             }
 
-		    private static List<IfElseStatement> GetExpressions(IfElseStatement expression)
-			{
-				var baseExpression = expression;
-				var falseExpression = baseExpression.FalseStatement as IfElseStatement;
+        private static List<IfElseStatement> GetExpressions(IfElseStatement expression)
+      {
+        var baseExpression = expression;
+        var falseExpression = baseExpression.FalseStatement as IfElseStatement;
                 var expressions = new List<IfElseStatement>();
-				while (falseExpression != null) {
-					expressions.Add(baseExpression);
-					baseExpression = falseExpression;
-					falseExpression = falseExpression.FalseStatement as IfElseStatement;
-				}
-				expressions.Add(baseExpression);
-				return expressions;
-			}
-		}
-	}
-	
+        while (falseExpression != null) {
+          expressions.Add(baseExpression);
+          baseExpression = falseExpression;
+          falseExpression = falseExpression.FalseStatement as IfElseStatement;
+        }
+        expressions.Add(baseExpression);
+        return expressions;
+      }
+    }
+  }
+  
 }

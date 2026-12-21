@@ -31,107 +31,107 @@ using System.Linq;
 
 namespace MonoDevelop.Core.Text
 {
-	/// <summary>
-	/// Provides ITextSourceVersion instances.
-	/// </summary>
-	[Obsolete ("Use the Microsoft.VisualStudio.Text APIs")] 
-	public class TextSourceVersionProvider
-	{
-		Version currentVersion;
+  /// <summary>
+  /// Provides ITextSourceVersion instances.
+  /// </summary>
+  [Obsolete ("Use the Microsoft.VisualStudio.Text APIs")] 
+  public class TextSourceVersionProvider
+  {
+    Version currentVersion;
 
-		public TextSourceVersionProvider ()
-		{
-			this.currentVersion = new Version (this);
-		}
+    public TextSourceVersionProvider ()
+    {
+      this.currentVersion = new Version (this);
+    }
 
-		/// <summary>
-		/// Gets the current version.
-		/// </summary>
-		public ITextSourceVersion CurrentVersion {
-			get { return currentVersion; }
-		}
+    /// <summary>
+    /// Gets the current version.
+    /// </summary>
+    public ITextSourceVersion CurrentVersion {
+      get { return currentVersion; }
+    }
 
-		/// <summary>
-		/// Replaces the current version with a new version.
-		/// </summary>
-		/// <param name="change">Change from current version to new version</param>
-		public void AppendChange (TextChangeEventArgs change)
-		{
-			if (change == null)
-				throw new ArgumentNullException ("change");
-			currentVersion.change = change;
-			currentVersion.next = new Version (currentVersion);
-			currentVersion = currentVersion.next;
-		}
+    /// <summary>
+    /// Replaces the current version with a new version.
+    /// </summary>
+    /// <param name="change">Change from current version to new version</param>
+    public void AppendChange (TextChangeEventArgs change)
+    {
+      if (change == null)
+        throw new ArgumentNullException ("change");
+      currentVersion.change = change;
+      currentVersion.next = new Version (currentVersion);
+      currentVersion = currentVersion.next;
+    }
 
-		sealed class Version : ITextSourceVersion
-		{
+    sealed class Version : ITextSourceVersion
+    {
 
-			// Reference back to the provider.
-			// Used to determine if two checkpoints belong to the same document.
-			readonly TextSourceVersionProvider provider;
-			// ID used for CompareAge()
-			readonly int id;
+      // Reference back to the provider.
+      // Used to determine if two checkpoints belong to the same document.
+      readonly TextSourceVersionProvider provider;
+      // ID used for CompareAge()
+      readonly int id;
 
-			// the change from this version to the next version
-			internal TextChangeEventArgs change;
-			internal Version next;
+      // the change from this version to the next version
+      internal TextChangeEventArgs change;
+      internal Version next;
 
-			internal Version (TextSourceVersionProvider provider)
-			{
-				this.provider = provider;
-			}
+      internal Version (TextSourceVersionProvider provider)
+      {
+        this.provider = provider;
+      }
 
-			internal Version (Version prev)
-			{
-				this.provider = prev.provider;
-				this.id = unchecked(prev.id + 1);
-			}
+      internal Version (Version prev)
+      {
+        this.provider = prev.provider;
+        this.id = unchecked(prev.id + 1);
+      }
 
-			public bool BelongsToSameDocumentAs (ITextSourceVersion other)
-			{
-				Version o = other as Version;
-				return o != null && provider == o.provider;
-			}
+      public bool BelongsToSameDocumentAs (ITextSourceVersion other)
+      {
+        Version o = other as Version;
+        return o != null && provider == o.provider;
+      }
 
-			public int CompareAge (ITextSourceVersion other)
-			{
-				if (other == null)
-					throw new ArgumentNullException ("other");
-				var o = other as Version;
-				if (o == null || provider != o.provider)
-					throw new ArgumentException ("Versions do not belong to the same document.");
-				// We will allow overflows, but assume that the maximum distance between checkpoints is 2^31-1.
-				// This is guaranteed on x86 because so many checkpoints don't fit into memory.
-				return Math.Sign (unchecked(this.id - o.id));
-			}
+      public int CompareAge (ITextSourceVersion other)
+      {
+        if (other == null)
+          throw new ArgumentNullException ("other");
+        var o = other as Version;
+        if (o == null || provider != o.provider)
+          throw new ArgumentException ("Versions do not belong to the same document.");
+        // We will allow overflows, but assume that the maximum distance between checkpoints is 2^31-1.
+        // This is guaranteed on x86 because so many checkpoints don't fit into memory.
+        return Math.Sign (unchecked(this.id - o.id));
+      }
 
-			public IEnumerable<TextChangeEventArgs> GetChangesTo (ITextSourceVersion other)
-			{
-				int result = CompareAge (other);
-				Version o = (Version)other;
-				if (result < 0)
-					return GetForwardChanges (o);
-				else if (result > 0)
-					return o.GetForwardChanges (this).Reverse ().Select (change => change.Invert ());
-				return Enumerable.Empty<TextChangeEventArgs> ();
-			}
+      public IEnumerable<TextChangeEventArgs> GetChangesTo (ITextSourceVersion other)
+      {
+        int result = CompareAge (other);
+        Version o = (Version)other;
+        if (result < 0)
+          return GetForwardChanges (o);
+        else if (result > 0)
+          return o.GetForwardChanges (this).Reverse ().Select (change => change.Invert ());
+        return Enumerable.Empty<TextChangeEventArgs> ();
+      }
 
-			IEnumerable<TextChangeEventArgs> GetForwardChanges (Version other)
-			{
-				for (Version node = this; node != other; node = node.next) {
-					yield return node.change;
-				}
-			}
+      IEnumerable<TextChangeEventArgs> GetForwardChanges (Version other)
+      {
+        for (Version node = this; node != other; node = node.next) {
+          yield return node.change;
+        }
+      }
 
-			public int MoveOffsetTo (ITextSourceVersion other, int oldOffset)
-			{
-				int offset = oldOffset;
-				foreach (var e in GetChangesTo(other)) {
-					offset = e.GetNewOffset (offset);
-				}
-				return offset;
-			}
-		}
-	}
+      public int MoveOffsetTo (ITextSourceVersion other, int oldOffset)
+      {
+        int offset = oldOffset;
+        foreach (var e in GetChangesTo(other)) {
+          offset = e.GetNewOffset (offset);
+        }
+        return offset;
+      }
+    }
+  }
 }

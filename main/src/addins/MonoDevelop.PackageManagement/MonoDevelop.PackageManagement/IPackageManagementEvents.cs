@@ -33,37 +33,37 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IPackageManagementEvents
-	{
-		event EventHandler PackageOperationsStarting;
-		event EventHandler PackageOperationsFinished;
-		event EventHandler<ResolveFileConflictEventArgs> ResolveFileConflict;
-		event EventHandler<PackageOperationExceptionEventArgs> PackageOperationError;
-		event EventHandler<PackageOperationMessageLoggedEventArgs> PackageOperationMessageLogged;
-		event EventHandler PackagesRestored;
-		event EventHandler<FileEventArgs> FileChanged;
-		event EventHandler<FileRemovingEventArgs> FileRemoving;
-		event EventHandler UpdatedPackagesAvailable;
-		event EventHandler<DotNetProjectReferenceEventArgs> ReferenceAdding;
-		event EventHandler<DotNetProjectReferenceEventArgs> ReferenceRemoving;
-		event EventHandler<DotNetProjectImportEventArgs> ImportRemoved;
-		event EventHandler<PackageManagementEventArgs> PackageInstalled;
-		event EventHandler<PackageManagementEventArgs> PackageUninstalling;
-		event EventHandler<PackageManagementEventArgs> PackageUninstalled;
-		event EventHandler<DotNetProjectEventArgs> NoUpdateFound;
+  internal interface IPackageManagementEvents
+  {
+    event EventHandler PackageOperationsStarting;
+    event EventHandler PackageOperationsFinished;
+    event EventHandler<ResolveFileConflictEventArgs> ResolveFileConflict;
+    event EventHandler<PackageOperationExceptionEventArgs> PackageOperationError;
+    event EventHandler<PackageOperationMessageLoggedEventArgs> PackageOperationMessageLogged;
+    event EventHandler PackagesRestored;
+    event EventHandler<FileEventArgs> FileChanged;
+    event EventHandler<FileRemovingEventArgs> FileRemoving;
+    event EventHandler UpdatedPackagesAvailable;
+    event EventHandler<DotNetProjectReferenceEventArgs> ReferenceAdding;
+    event EventHandler<DotNetProjectReferenceEventArgs> ReferenceRemoving;
+    event EventHandler<DotNetProjectImportEventArgs> ImportRemoved;
+    event EventHandler<PackageManagementEventArgs> PackageInstalled;
+    event EventHandler<PackageManagementEventArgs> PackageUninstalling;
+    event EventHandler<PackageManagementEventArgs> PackageUninstalled;
+    event EventHandler<DotNetProjectEventArgs> NoUpdateFound;
 
-		void OnPackageOperationsStarting();
-		void OnPackageOperationsFinished();
-		void OnPackageOperationError(Exception ex);
-		void OnPackageOperationMessageLogged (MessageLevel level, string message, params object[] args);
-		FileConflictAction OnResolveFileConflict(string message);
-		void OnPackagesRestored();
-		void OnFileChanged(string path);
-		void OnUpdatedPackagesAvailable ();
-		bool OnFileRemoving (string path);
-		void OnReferenceAdding (ProjectReference reference);
-		void OnReferenceRemoving (ProjectReference reference);
-		void OnImportRemoved (IDotNetProject project, string import);
-		void OnNoUpdateFound (IDotNetProject project);
-	}
+    void OnPackageOperationsStarting();
+    void OnPackageOperationsFinished();
+    void OnPackageOperationError(Exception ex);
+    void OnPackageOperationMessageLogged (MessageLevel level, string message, params object[] args);
+    FileConflictAction OnResolveFileConflict(string message);
+    void OnPackagesRestored();
+    void OnFileChanged(string path);
+    void OnUpdatedPackagesAvailable ();
+    bool OnFileRemoving (string path);
+    void OnReferenceAdding (ProjectReference reference);
+    void OnReferenceRemoving (ProjectReference reference);
+    void OnImportRemoved (IDotNetProject project, string import);
+    void OnNoUpdateFound (IDotNetProject project);
+  }
 }

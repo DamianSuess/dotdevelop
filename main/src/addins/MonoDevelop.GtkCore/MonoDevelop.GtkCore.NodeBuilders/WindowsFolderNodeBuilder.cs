@@ -37,78 +37,78 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.GtkCore.NodeBuilders
 {
-	public class WindowsFolderNodeBuilder: TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(WindowsFolder); }
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof(UserInterfaceCommandHandler); }
-		}
-		
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/GtkCore/ContextMenu/ProjectPad.UserInterfaceFolder"; }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return "UserInterface";
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			Project p = ((WindowsFolder)dataObject).Project;
-			GtkDesignInfo info = GtkDesignInfo.FromProject (p);
-			if (info.GuiBuilderProject.HasError) {
-				nodeInfo.Label = GettextCatalog.GetString ("User Interface (GUI project load failed)");
-			} else {
-				nodeInfo.Label = GettextCatalog.GetString ("User Interface");
-			}
-			nodeInfo.Icon = Context.GetIcon (Stock.OpenResourceFolder);
-			nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedResourceFolder);
-		}
+  public class WindowsFolderNodeBuilder: TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(WindowsFolder); }
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof(UserInterfaceCommandHandler); }
+    }
+    
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/GtkCore/ContextMenu/ProjectPad.UserInterfaceFolder"; }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return "UserInterface";
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      Project p = ((WindowsFolder)dataObject).Project;
+      GtkDesignInfo info = GtkDesignInfo.FromProject (p);
+      if (info.GuiBuilderProject.HasError) {
+        nodeInfo.Label = GettextCatalog.GetString ("User Interface (GUI project load failed)");
+      } else {
+        nodeInfo.Label = GettextCatalog.GetString ("User Interface");
+      }
+      nodeInfo.Icon = Context.GetIcon (Stock.OpenResourceFolder);
+      nodeInfo.ClosedIcon = Context.GetIcon (Stock.ClosedResourceFolder);
+    }
 
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			Project p = ((WindowsFolder)dataObject).Project;
-			GtkDesignInfo info = GtkDesignInfo.FromProject (p);
-			if (!info.GuiBuilderProject.HasError) {
-				builder.AddChild (new StockIconsNode (p));
-				builder.AddChildren (info.GuiBuilderProject.Windows);
-				builder.AddChildren (info.GuiBuilderProject.SteticProject.ActionGroups);
-			}
-		}
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      Project p = ((WindowsFolder)dataObject).Project;
+      GtkDesignInfo info = GtkDesignInfo.FromProject (p);
+      if (!info.GuiBuilderProject.HasError) {
+        builder.AddChild (new StockIconsNode (p));
+        builder.AddChildren (info.GuiBuilderProject.Windows);
+        builder.AddChildren (info.GuiBuilderProject.SteticProject.ActionGroups);
+      }
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -200;
-		}
-		
-		public override void OnNodeAdded (object dataObject)
-		{
-			WindowsFolder w = (WindowsFolder) dataObject;
-			w.Changed += OnUpdateFiles;
-		}
-		
-		public override void OnNodeRemoved (object dataObject)
-		{
-			WindowsFolder w = (WindowsFolder)dataObject;
-			w.Changed -= OnUpdateFiles;
-			w.Dispose ();
-		}
-		
-		void OnUpdateFiles (object s, EventArgs args)
-		{
-			ITreeBuilder tb = Context.GetTreeBuilder (s);
-			if (tb != null) {
-				tb.UpdateAll ();
-			}
-		}
-	}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -200;
+    }
+    
+    public override void OnNodeAdded (object dataObject)
+    {
+      WindowsFolder w = (WindowsFolder) dataObject;
+      w.Changed += OnUpdateFiles;
+    }
+    
+    public override void OnNodeRemoved (object dataObject)
+    {
+      WindowsFolder w = (WindowsFolder)dataObject;
+      w.Changed -= OnUpdateFiles;
+      w.Dispose ();
+    }
+    
+    void OnUpdateFiles (object s, EventArgs args)
+    {
+      ITreeBuilder tb = Context.GetTreeBuilder (s);
+      if (tb != null) {
+        tb.UpdateAll ();
+      }
+    }
+  }
 }

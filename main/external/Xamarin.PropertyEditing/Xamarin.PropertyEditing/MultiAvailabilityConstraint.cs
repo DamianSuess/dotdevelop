@@ -5,74 +5,74 @@ using System.Threading.Tasks;
 
 namespace Xamarin.PropertyEditing
 {
-	/// <summary>
-	/// Represents groups of availability constraints that are ORed together.
-	/// </summary>
-	/// <remarks>
-	/// The individual availability constraints are ANDed together within the group to produce the groups' result.
-	/// The groups are ORed together, so only one needs to have its constituents all true.
-	/// </remarks>
-	public class MultiAvailabilityConstraint
-		: IAvailabilityConstraint
-	{
-		public MultiAvailabilityConstraint (IEnumerable<IEnumerable<IAvailabilityConstraint>> constraintGroups)
-		{
-			if (constraintGroups == null)
-				throw new ArgumentNullException (nameof(constraintGroups));
+  /// <summary>
+  /// Represents groups of availability constraints that are ORed together.
+  /// </summary>
+  /// <remarks>
+  /// The individual availability constraints are ANDed together within the group to produce the groups' result.
+  /// The groups are ORed together, so only one needs to have its constituents all true.
+  /// </remarks>
+  public class MultiAvailabilityConstraint
+    : IAvailabilityConstraint
+  {
+    public MultiAvailabilityConstraint (IEnumerable<IEnumerable<IAvailabilityConstraint>> constraintGroups)
+    {
+      if (constraintGroups == null)
+        throw new ArgumentNullException (nameof(constraintGroups));
 
-			List<IPropertyInfo> properties = new List<IPropertyInfo> ();
-			this.constraints = new List<List<IAvailabilityConstraint>> ();
-			foreach (var g in constraintGroups) {
-				var group = new List<IAvailabilityConstraint> ();
-				foreach (var c in g) {
-					if (c.ConstrainingProperties != null) {
-						foreach (var p in c.ConstrainingProperties) {
-							if (!properties.Contains (p))
-								properties.Add (p);
-						}
-					}
+      List<IPropertyInfo> properties = new List<IPropertyInfo> ();
+      this.constraints = new List<List<IAvailabilityConstraint>> ();
+      foreach (var g in constraintGroups) {
+        var group = new List<IAvailabilityConstraint> ();
+        foreach (var c in g) {
+          if (c.ConstrainingProperties != null) {
+            foreach (var p in c.ConstrainingProperties) {
+              if (!properties.Contains (p))
+                properties.Add (p);
+            }
+          }
 
-					group.Add (c);
-				}
+          group.Add (c);
+        }
 
-				this.constraints.Add (group);
-			}
+        this.constraints.Add (group);
+      }
 
-			ConstrainingProperties = properties;
-		}
+      ConstrainingProperties = properties;
+    }
 
-		public IReadOnlyList<IPropertyInfo> ConstrainingProperties {
-			get;
-		}
+    public IReadOnlyList<IPropertyInfo> ConstrainingProperties {
+      get;
+    }
 
-		public async Task<bool> GetIsAvailableAsync (IObjectEditor editor)
-		{			
-			HashSet<Task<bool>> tasks = new HashSet<Task<bool>> ();
-			for (int i = 0; i < this.constraints.Count; i++) {
-				tasks.Add (Task.WhenAll (this.constraints[i].Select (c => c.GetIsAvailableAsync (editor)).ToArray ())
-					.ContinueWith (t => {
-						if (t.IsFaulted)
-							return false;
+    public async Task<bool> GetIsAvailableAsync (IObjectEditor editor)
+    {      
+      HashSet<Task<bool>> tasks = new HashSet<Task<bool>> ();
+      for (int i = 0; i < this.constraints.Count; i++) {
+        tasks.Add (Task.WhenAll (this.constraints[i].Select (c => c.GetIsAvailableAsync (editor)).ToArray ())
+          .ContinueWith (t => {
+            if (t.IsFaulted)
+              return false;
 
-						return Array.TrueForAll (t.Result, b => b);
-					}, TaskScheduler.Default));
-			}
+            return Array.TrueForAll (t.Result, b => b);
+          }, TaskScheduler.Default));
+      }
 
-			// The groups of constraints are ||ed, each group's constraints are &&ed
+      // The groups of constraints are ||ed, each group's constraints are &&ed
 
-			while (tasks.Count > 0) {
-				var task = await Task.WhenAny (tasks).ConfigureAwait (false);
-				if (task.IsFaulted)
-					return false;
-				if (task.Result)
-					return true;
+      while (tasks.Count > 0) {
+        var task = await Task.WhenAny (tasks).ConfigureAwait (false);
+        if (task.IsFaulted)
+          return false;
+        if (task.Result)
+          return true;
 
-				tasks.Remove (task);
-			}
+        tasks.Remove (task);
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		private readonly List<List<IAvailabilityConstraint>> constraints;
-	}
+    private readonly List<List<IAvailabilityConstraint>> constraints;
+  }
 }

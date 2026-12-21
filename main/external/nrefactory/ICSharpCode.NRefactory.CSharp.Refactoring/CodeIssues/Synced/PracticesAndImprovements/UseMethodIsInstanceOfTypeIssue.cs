@@ -39,50 +39,50 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Use method IsInstanceOfType",
-	                  Description = "Use method IsInstanceOfType",
-	                  Category = IssueCategories.PracticesAndImprovements,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "UseMethodIsInstanceOfType")]
-	public class UseMethodIsInstanceOfTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Use method IsInstanceOfType",
+                    Description = "Use method IsInstanceOfType",
+                    Category = IssueCategories.PracticesAndImprovements,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "UseMethodIsInstanceOfType")]
+  public class UseMethodIsInstanceOfTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<UseMethodIsInstanceOfTypeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext context) : base (context)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<UseMethodIsInstanceOfTypeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext context) : base (context)
+      {
+      }
 
-			static readonly Expression pattern = new InvocationExpression(
-				new MemberReferenceExpression(new AnyNode("target"), "IsAssignableFrom"),
-				new InvocationExpression(
-					new MemberReferenceExpression(new AnyNode("object"), "GetType")
-				)
-			);
+      static readonly Expression pattern = new InvocationExpression(
+        new MemberReferenceExpression(new AnyNode("target"), "IsAssignableFrom"),
+        new InvocationExpression(
+          new MemberReferenceExpression(new AnyNode("object"), "GetType")
+        )
+      );
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
-				var match = pattern.Match(invocationExpression);
-				if (match.Success) {
-					AddIssue(new CodeIssue(
-						invocationExpression,
-						ctx.TranslateString("Use method IsInstanceOfType (...)"),
-						ctx.TranslateString("Replace with call to IsInstanceOfType"),
-						s => {
-							s.Replace(invocationExpression, new InvocationExpression(
-								new MemberReferenceExpression(match.Get<Expression>("target").Single().Clone(), "IsInstanceOfType"),
-								match.Get<Expression>("object").Single().Clone()
-							));
-						}
-					));
-				}
-			}
-		}
-	}
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
+        var match = pattern.Match(invocationExpression);
+        if (match.Success) {
+          AddIssue(new CodeIssue(
+            invocationExpression,
+            ctx.TranslateString("Use method IsInstanceOfType (...)"),
+            ctx.TranslateString("Replace with call to IsInstanceOfType"),
+            s => {
+              s.Replace(invocationExpression, new InvocationExpression(
+                new MemberReferenceExpression(match.Get<Expression>("target").Single().Clone(), "IsInstanceOfType"),
+                match.Get<Expression>("object").Single().Clone()
+              ));
+            }
+          ));
+        }
+      }
+    }
+  }
 }
 

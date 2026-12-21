@@ -28,149 +28,149 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor
 {
-	public readonly struct Selection : IEquatable<Selection>
-	{
-		public static readonly Selection Empty = new Selection (true);
+  public readonly struct Selection : IEquatable<Selection>
+  {
+    public static readonly Selection Empty = new Selection (true);
 
-		public bool IsEmpty {
-			get {
-				return Anchor.IsEmpty;
-			}
-		}
-		public DocumentLocation Anchor { get; }
-		public DocumentLocation Lead { get; }
+    public bool IsEmpty {
+      get {
+        return Anchor.IsEmpty;
+      }
+    }
+    public DocumentLocation Anchor { get; }
+    public DocumentLocation Lead { get; }
 
 
-		public int MinLine {
-			get {
-				return System.Math.Min (Anchor.Line, Lead.Line);
-			}
-		}
+    public int MinLine {
+      get {
+        return System.Math.Min (Anchor.Line, Lead.Line);
+      }
+    }
 
-		public int MaxLine {
-			get {
-				return System.Math.Max (Anchor.Line, Lead.Line);
-			}
-		}
+    public int MaxLine {
+      get {
+        return System.Math.Max (Anchor.Line, Lead.Line);
+      }
+    }
 
-		public DocumentLocation Start {
-			get {
-				return Anchor < Lead ? Anchor : Lead;
-			}
-		}
+    public DocumentLocation Start {
+      get {
+        return Anchor < Lead ? Anchor : Lead;
+      }
+    }
 
-		public DocumentLocation End {
-			get {
-				return Anchor < Lead ? Lead : Anchor;
-			}
-		}
+    public DocumentLocation End {
+      get {
+        return Anchor < Lead ? Lead : Anchor;
+      }
+    }
 
-		readonly SelectionMode selectionMode;
-		public SelectionMode SelectionMode {
-			get {
-				return selectionMode;
-			}
-		}
+    readonly SelectionMode selectionMode;
+    public SelectionMode SelectionMode {
+      get {
+        return selectionMode;
+      }
+    }
 
-		public bool Contains (DocumentLocation loc)
-		{
-			return Anchor <= loc && loc <= Lead || Lead < loc && loc < Anchor;
-		}
+    public bool Contains (DocumentLocation loc)
+    {
+      return Anchor <= loc && loc <= Lead || Lead < loc && loc < Anchor;
+    }
 
-		public bool Contains (int line, int column)
-		{
-			return Contains (new DocumentLocation (line, column));
-		}
+    public bool Contains (int line, int column)
+    {
+      return Contains (new DocumentLocation (line, column));
+    }
 
-		Selection (bool empty)
-		{
-			Anchor = Lead = DocumentLocation.Empty;
-			selectionMode = SelectionMode.Normal;
-		}
+    Selection (bool empty)
+    {
+      Anchor = Lead = DocumentLocation.Empty;
+      selectionMode = SelectionMode.Normal;
+    }
 
-		public Selection (int anchorLine, int anchorColumn, int leadLine, int leadColumn, SelectionMode mode = SelectionMode.Normal) : this (new DocumentLocation (anchorLine, anchorColumn), new DocumentLocation (leadLine, leadColumn), mode)
-		{
-		}
+    public Selection (int anchorLine, int anchorColumn, int leadLine, int leadColumn, SelectionMode mode = SelectionMode.Normal) : this (new DocumentLocation (anchorLine, anchorColumn), new DocumentLocation (leadLine, leadColumn), mode)
+    {
+    }
 
-		public Selection (DocumentLocation anchor, DocumentLocation lead, SelectionMode selectionMode = SelectionMode.Normal)
-		{
-			if (anchor.Line < DocumentLocation.MinLine || anchor.Column < DocumentLocation.MinColumn)
-				throw new ArgumentOutOfRangeException ("anchor", anchor + " is out of range.");
-			if (lead.Line < DocumentLocation.MinLine || lead.Column < DocumentLocation.MinColumn)
-				throw new ArgumentOutOfRangeException ("lead", lead + " is out of range.");
-			this.Anchor = anchor;
-			this.Lead = lead;
-			this.selectionMode = selectionMode;
-		}
+    public Selection (DocumentLocation anchor, DocumentLocation lead, SelectionMode selectionMode = SelectionMode.Normal)
+    {
+      if (anchor.Line < DocumentLocation.MinLine || anchor.Column < DocumentLocation.MinColumn)
+        throw new ArgumentOutOfRangeException ("anchor", anchor + " is out of range.");
+      if (lead.Line < DocumentLocation.MinLine || lead.Column < DocumentLocation.MinColumn)
+        throw new ArgumentOutOfRangeException ("lead", lead + " is out of range.");
+      this.Anchor = anchor;
+      this.Lead = lead;
+      this.selectionMode = selectionMode;
+    }
 
-		public Selection WithLead (DocumentLocation newLead)
-		{
-			return new Selection (Anchor, newLead, SelectionMode);
-		}
+    public Selection WithLead (DocumentLocation newLead)
+    {
+      return new Selection (Anchor, newLead, SelectionMode);
+    }
 
-		public Selection WithAnchor (DocumentLocation newAnchor)
-		{
-			return new Selection (newAnchor, Lead, SelectionMode);
-		}
+    public Selection WithAnchor (DocumentLocation newAnchor)
+    {
+      return new Selection (newAnchor, Lead, SelectionMode);
+    }
 
-		public Selection WithRange (DocumentLocation newAnchor, DocumentLocation newLead)
-		{
-			return new Selection (newAnchor, newLead, SelectionMode);
-		}
+    public Selection WithRange (DocumentLocation newAnchor, DocumentLocation newLead)
+    {
+      return new Selection (newAnchor, newLead, SelectionMode);
+    }
 
-		public Selection WithSelectionMode (SelectionMode newSelectionMode)
-		{
-			return new Selection (Anchor, Lead, newSelectionMode);
-		}
+    public Selection WithSelectionMode (SelectionMode newSelectionMode)
+    {
+      return new Selection (Anchor, Lead, newSelectionMode);
+    }
 
-		public override bool Equals (object obj)
-		{
-			if (!(obj is Selection))
-				return false;
-			return Equals ((Selection)obj);
-		}
+    public override bool Equals (object obj)
+    {
+      if (!(obj is Selection))
+        return false;
+      return Equals ((Selection)obj);
+    }
 
-		public bool Equals (Selection other)
-		{
-			return Anchor == other.Anchor && Lead == other.Lead && SelectionMode == other.SelectionMode;
-		}
+    public bool Equals (Selection other)
+    {
+      return Anchor == other.Anchor && Lead == other.Lead && SelectionMode == other.SelectionMode;
+    }
 
-		public bool IsSelected (DocumentLocation loc)
-		{
-			return Anchor <= loc && loc <= Lead || Lead <= loc && loc <= Anchor;
-		}
+    public bool IsSelected (DocumentLocation loc)
+    {
+      return Anchor <= loc && loc <= Lead || Lead <= loc && loc <= Anchor;
+    }
 
-		public bool IsSelected (int line, int column)
-		{
-			return IsSelected (new DocumentLocation (line, column));
-		}
+    public bool IsSelected (int line, int column)
+    {
+      return IsSelected (new DocumentLocation (line, column));
+    }
 
-		public bool IsSelected (DocumentLocation start, DocumentLocation end)
-		{
-			return IsSelected (start) && IsSelected (end);
-		}
+    public bool IsSelected (DocumentLocation start, DocumentLocation end)
+    {
+      return IsSelected (start) && IsSelected (end);
+    }
 
-		public bool IsSelected (int startLine, int startColumn, int endLine, int endColumn)
-		{
-			return IsSelected (new DocumentLocation (startLine, startColumn), new DocumentLocation (endLine, endColumn));
-		}
+    public bool IsSelected (int startLine, int startColumn, int endLine, int endColumn)
+    {
+      return IsSelected (new DocumentLocation (startLine, startColumn), new DocumentLocation (endLine, endColumn));
+    }
 
-		public override int GetHashCode ()
-		{
-			unchecked {
-				return Anchor.GetHashCode () ^ Lead.GetHashCode ();
-			}
-		}
+    public override int GetHashCode ()
+    {
+      unchecked {
+        return Anchor.GetHashCode () ^ Lead.GetHashCode ();
+      }
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[Selection: Anchor={0}, Lead={1}, MinLine={2}, MaxLine={3}, SelectionMode={4}]", Anchor, Lead, MinLine, MaxLine, SelectionMode);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[Selection: Anchor={0}, Lead={1}, MinLine={2}, MaxLine={3}, SelectionMode={4}]", Anchor, Lead, MinLine, MaxLine, SelectionMode);
+    }
 
-		internal bool ContainsLine (int lineNr)
-		{
-			return Anchor.Line <= lineNr && lineNr <= Lead.Line || Lead.Line <= lineNr && lineNr <= Anchor.Line;
-		}
-	}
+    internal bool ContainsLine (int lineNr)
+    {
+      return Anchor.Line <= lineNr && lineNr <= Lead.Line || Lead.Line <= lineNr && lineNr <= Anchor.Line;
+    }
+  }
 }
 

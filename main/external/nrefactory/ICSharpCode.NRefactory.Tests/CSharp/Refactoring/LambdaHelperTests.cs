@@ -32,19 +32,19 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[TestFixture]
-	public class LambdaHelperTests
-	{
-		RefactoringContext MakeContext(string input, bool expectErrors = false)
-		{
-			var context = TestRefactoringContext.Create(input, expectErrors);
-			return context;
-		}
+  [TestFixture]
+  public class LambdaHelperTests
+  {
+    RefactoringContext MakeContext(string input, bool expectErrors = false)
+    {
+      var context = TestRefactoringContext.Create(input, expectErrors);
+      return context;
+    }
 
-		[Test]
-		public void TestExtensionMethod()
-		{
-			string input = @"
+    [Test]
+    public void TestExtensionMethod()
+    {
+      string input = @"
 using System.Linq;
 class Test
 {
@@ -54,12 +54,12 @@ class Test
 }
 ";
 
-			var context = MakeContext(input);
-			var lambda = context.GetSelectedNodes().OfType<LambdaExpression>().First();
-			var type = LambdaHelper.GetLambdaReturnType(context, lambda);
-			
-			Assert.AreEqual("System.Boolean", type.ReflectionName);
-		}
-	}
+      var context = MakeContext(input);
+      var lambda = context.GetSelectedNodes().OfType<LambdaExpression>().First();
+      var type = LambdaHelper.GetLambdaReturnType(context, lambda);
+      
+      Assert.AreEqual("System.Boolean", type.ReflectionName);
+    }
+  }
 }
 

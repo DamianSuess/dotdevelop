@@ -30,61 +30,61 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.StressTest
 {
-	class MainClass
-	{
-		static StressTestApp app;
+  class MainClass
+  {
+    static StressTestApp app;
 
-		public static int Main (string[] args)
-		{
-			try {
-				Run (args);
-			} catch (UserException ex) {
-				Console.WriteLine (ex.Message);
-				return -1;
-			} catch (Exception ex) {
-				Console.WriteLine (ex);
-				return -1;
-			}
+    public static int Main (string[] args)
+    {
+      try {
+        Run (args);
+      } catch (UserException ex) {
+        Console.WriteLine (ex.Message);
+        return -1;
+      } catch (Exception ex) {
+        Console.WriteLine (ex);
+        return -1;
+      }
 
-			return 0;
-		}
+      return 0;
+    }
 
-		static void Run (string[] args)
-		{
-			Console.CancelKeyPress += ConsoleCancelKeyPress;
-			var options = new StressTestOptions ();
-			options.Parse (args);
+    static void Run (string[] args)
+    {
+      Console.CancelKeyPress += ConsoleCancelKeyPress;
+      var options = new StressTestOptions ();
+      options.Parse (args);
 
-			if (options.Help) {
-				options.ShowHelp ();
-				return;
-			}
+      if (options.Help) {
+        options.ShowHelp ();
+        return;
+      }
 
-			bool success = true;
-			app = new StressTestApp (options);
+      bool success = true;
+      app = new StressTestApp (options);
 
-			try {
-				app.Start ();
-			} catch {
-				success = false;
+      try {
+        app.Start ();
+      } catch {
+        success = false;
 
-				using (var p = Process.Start ("/usr/sbin/screencapture", "screenshot-failure.png")) {
-					Console.WriteLine ("Taking screenshot at point of failure");
-					p.WaitForExit ();
-				}
-				throw;
-			} finally {
-				app.Stop (success);
-			}
-		}
+        using (var p = Process.Start ("/usr/sbin/screencapture", "screenshot-failure.png")) {
+          Console.WriteLine ("Taking screenshot at point of failure");
+          p.WaitForExit ();
+        }
+        throw;
+      } finally {
+        app.Stop (success);
+      }
+    }
 
-		static void ConsoleCancelKeyPress (object sender, ConsoleCancelEventArgs e)
-		{
-			try {
-				app?.Stop (false);
-			} catch (Exception ex) {
-				Console.WriteLine (ex);
-			}
-		}
-	}
+    static void ConsoleCancelKeyPress (object sender, ConsoleCancelEventArgs e)
+    {
+      try {
+        app?.Stop (false);
+      } catch (Exception ex) {
+        Console.WriteLine (ex);
+      }
+    }
+  }
 }

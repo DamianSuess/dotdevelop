@@ -31,72 +31,72 @@ using System.Collections.Generic;
 
 namespace Xwt.Drawing
 {
-	public sealed class ImageBuilder: XwtObject, IDisposable
-	{
-		Context ctx;
-		VectorBackend backend;
-		double width;
-		double height;
+  public sealed class ImageBuilder: XwtObject, IDisposable
+  {
+    Context ctx;
+    VectorBackend backend;
+    double width;
+    double height;
 
-		public ImageBuilder (double width, double height)
-		{
-			backend = new VectorContextBackend (ToolkitEngine, width, height);
+    public ImageBuilder (double width, double height)
+    {
+      backend = new VectorContextBackend (ToolkitEngine, width, height);
 
-			// Don't set the global styles to the context. The global styles will be used when rendering the image
-			ctx = new Context (backend, ToolkitEngine, ToolkitEngine.VectorImageRecorderContextHandler, false);
+      // Don't set the global styles to the context. The global styles will be used when rendering the image
+      ctx = new Context (backend, ToolkitEngine, ToolkitEngine.VectorImageRecorderContextHandler, false);
 
-			ctx.Reset (null);
-			this.width = width;
-			this.height = height;
-		}
-		
-		public double Width {
-			get { return width; } 
-		}
-		
-		public double Height {
-			get { return height; }
-		}
-		
-		public void Dispose ()
-		{
-			ctx.Dispose ();
-		}
+      ctx.Reset (null);
+      this.width = width;
+      this.height = height;
+    }
+    
+    public double Width {
+      get { return width; } 
+    }
+    
+    public double Height {
+      get { return height; }
+    }
+    
+    public void Dispose ()
+    {
+      ctx.Dispose ();
+    }
 
-		public Context Context {
-			get {
-				return ctx;
-			}
-		}
-		
-		public Image ToVectorImage ()
-		{
-			return new VectorImage (new Size (width, height), backend.ToVectorImageData ());
-		}
+    public Context Context {
+      get {
+        return ctx;
+      }
+    }
+    
+    public Image ToVectorImage ()
+    {
+      return new VectorImage (new Size (width, height), backend.ToVectorImageData ());
+    }
 
-		public BitmapImage ToBitmap (ImageFormat format = ImageFormat.ARGB32)
-		{
-			return ToVectorImage ().ToBitmap (format);
-		}
+    public BitmapImage ToBitmap (ImageFormat format = ImageFormat.ARGB32)
+    {
+      return ToVectorImage ().ToBitmap (format);
+    }
 
-		public BitmapImage ToBitmap (Widget renderTarget, ImageFormat format = ImageFormat.ARGB32)
-		{
-			return ToVectorImage ().ToBitmap (renderTarget, format);
-		}
+    public BitmapImage ToBitmap (Widget renderTarget, ImageFormat format = ImageFormat.ARGB32)
+    {
+      return ToVectorImage ().ToBitmap (renderTarget, format);
+    }
 
-		public BitmapImage ToBitmap (Window renderTarget, ImageFormat format = ImageFormat.ARGB32)
-		{
-			return ToVectorImage ().ToBitmap (renderTarget, format);
-		}
+    public BitmapImage ToBitmap (Window renderTarget, ImageFormat format = ImageFormat.ARGB32)
+    {
+      return ToVectorImage ().ToBitmap (renderTarget, format);
+    }
 
-		public BitmapImage ToBitmap (Screen renderTarget, ImageFormat format = ImageFormat.ARGB32)
-		{
-			return ToVectorImage ().ToBitmap (renderTarget, format);
-		}
+    public BitmapImage ToBitmap (Screen renderTarget, ImageFormat format = ImageFormat.ARGB32)
+    {
+      return ToVectorImage ().ToBitmap (renderTarget, format);
+    }
 
-		public BitmapImage ToBitmap (double scaleFactor, ImageFormat format = ImageFormat.ARGB32)
-		{
-			return ToVectorImage ().ToBitmap (scaleFactor, format);
-		}
-	}
+    public BitmapImage ToBitmap (double scaleFactor, ImageFormat format = ImageFormat.ARGB32)
+    {
+      return ToVectorImage ().ToBitmap (scaleFactor, format);
+    }
+  }
 }

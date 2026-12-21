@@ -2,7 +2,7 @@
 // Unit tests for DoNotReduceTypeSecurityOnMethodsRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2005,2008 Novell, Inc (http://www.novell.com)
 //
@@ -36,134 +36,134 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security.Cas {
 
-	[TestFixture]
-	public class DoNotReduceTypeSecurityOnMethodsTest : TypeRuleTestFixture<DoNotReduceTypeSecurityOnMethodsRule> {
+  [TestFixture]
+  public class DoNotReduceTypeSecurityOnMethodsTest : TypeRuleTestFixture<DoNotReduceTypeSecurityOnMethodsRule> {
 
-		public class NoSecurityClass {
+    public class NoSecurityClass {
 
-			public NoSecurityClass ()
-			{
-			}
-		}
+      public NoSecurityClass ()
+      {
+      }
+    }
 
-		[Test]
-		public void NoSecurity ()
-		{
-			AssertRuleDoesNotApply<NoSecurityClass> ();
-		}
+    [Test]
+    public void NoSecurity ()
+    {
+      AssertRuleDoesNotApply<NoSecurityClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
-		public class LinkDemandClass {
+    [SecurityPermission (SecurityAction.LinkDemand, ControlThread = true)]
+    public class LinkDemandClass {
 
-			public LinkDemandClass ()
-			{
-			}
+      public LinkDemandClass ()
+      {
+      }
 
-			[EnvironmentPermission (SecurityAction.LinkDemand, Unrestricted = true)]
-			public void Method ()
-			{
-			}
-		}
+      [EnvironmentPermission (SecurityAction.LinkDemand, Unrestricted = true)]
+      public void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void LinkDemand ()
-		{
-			AssertRuleDoesNotApply<LinkDemandClass> ();
-		}
+    [Test]
+    public void LinkDemand ()
+    {
+      AssertRuleDoesNotApply<LinkDemandClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.InheritanceDemand, ControlThread = true)]
-		public class InheritanceDemandClass {
+    [SecurityPermission (SecurityAction.InheritanceDemand, ControlThread = true)]
+    public class InheritanceDemandClass {
 
-			public InheritanceDemandClass ()
-			{
-			}
+      public InheritanceDemandClass ()
+      {
+      }
 
-			[EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
-			public void Method ()
-			{
-			}
-		}
+      [EnvironmentPermission (SecurityAction.InheritanceDemand, Unrestricted = true)]
+      public void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void InheritanceDemand ()
-		{
-			AssertRuleDoesNotApply<InheritanceDemandClass> ();
-		}
+    [Test]
+    public void InheritanceDemand ()
+    {
+      AssertRuleDoesNotApply<InheritanceDemandClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.Assert, ControlThread = true)]
-		public class AssertNotSubsetClass {
+    [SecurityPermission (SecurityAction.Assert, ControlThread = true)]
+    public class AssertNotSubsetClass {
 
-			public AssertNotSubsetClass ()
-			{
-			}
+      public AssertNotSubsetClass ()
+      {
+      }
 
-			[EnvironmentPermission (SecurityAction.Assert, Unrestricted = true)]
-			public void Method ()
-			{
-			}
-		}
+      [EnvironmentPermission (SecurityAction.Assert, Unrestricted = true)]
+      public void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void AssertNotSubset ()
-		{
-			AssertRuleFailure<AssertNotSubsetClass> (1);
-		}
+    [Test]
+    public void AssertNotSubset ()
+    {
+      AssertRuleFailure<AssertNotSubsetClass> (1);
+    }
 
-		[SecurityPermission (SecurityAction.Demand, ControlThread = true)]
-		public class DemandSubsetClass {
+    [SecurityPermission (SecurityAction.Demand, ControlThread = true)]
+    public class DemandSubsetClass {
 
-			public DemandSubsetClass ()
-			{
-			}
+      public DemandSubsetClass ()
+      {
+      }
 
-			[SecurityPermission (SecurityAction.Demand, ControlThread = true)]
-			public void Method ()
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.Demand, ControlThread = true)]
+      public void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void DemandSubset ()
-		{
-			AssertRuleSuccess<DemandSubsetClass> ();
-		}
+    [Test]
+    public void DemandSubset ()
+    {
+      AssertRuleSuccess<DemandSubsetClass> ();
+    }
 
-		[SecurityPermission (SecurityAction.Deny, Unrestricted = true)]
-		public class DenyNotSubsetClass {
+    [SecurityPermission (SecurityAction.Deny, Unrestricted = true)]
+    public class DenyNotSubsetClass {
 
-			public DenyNotSubsetClass ()
-			{
-			}
+      public DenyNotSubsetClass ()
+      {
+      }
 
-			[SecurityPermission (SecurityAction.Deny, ControlThread = true)]
-			public void Method ()
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.Deny, ControlThread = true)]
+      public void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void DenyNotSubset ()
-		{
-			AssertRuleFailure<DenyNotSubsetClass> (1);
-		}
+    [Test]
+    public void DenyNotSubset ()
+    {
+      AssertRuleFailure<DenyNotSubsetClass> (1);
+    }
 
-		[SecurityPermission (SecurityAction.PermitOnly, ControlThread = true)]
-		public class PermitOnlySubsetClass {
+    [SecurityPermission (SecurityAction.PermitOnly, ControlThread = true)]
+    public class PermitOnlySubsetClass {
 
-			public PermitOnlySubsetClass ()
-			{
-			}
+      public PermitOnlySubsetClass ()
+      {
+      }
 
-			[SecurityPermission (SecurityAction.PermitOnly, Unrestricted = true)]
-			public void Method ()
-			{
-			}
-		}
+      [SecurityPermission (SecurityAction.PermitOnly, Unrestricted = true)]
+      public void Method ()
+      {
+      }
+    }
 
-		[Test]
-		public void PermitOnlySubset ()
-		{
-			AssertRuleSuccess<PermitOnlySubsetClass> ();
-		}
-	}
+    [Test]
+    public void PermitOnlySubset ()
+    {
+      AssertRuleSuccess<PermitOnlySubsetClass> ();
+    }
+  }
 }

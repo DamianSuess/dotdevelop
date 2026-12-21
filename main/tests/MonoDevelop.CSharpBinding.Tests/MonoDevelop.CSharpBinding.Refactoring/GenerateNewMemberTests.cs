@@ -42,96 +42,96 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.CSharpBinding.Refactoring
 {
-	[TestFixture()]
-	[Ignore]
-	public class GenerateNewMemberTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture()]
+  [Ignore]
+  public class GenerateNewMemberTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		async Task TestInsertionPoints (string text)
-		{
-			MonoDevelop.AnalysisCore.AnalysisOptions.EnableUnitTestEditorIntegration.Set (true);
-			using (var testCase = await SetupTestCase ("")) {
-				var doc = testCase.Document;
-				var data = doc.Editor;
+    async Task TestInsertionPoints (string text)
+    {
+      MonoDevelop.AnalysisCore.AnalysisOptions.EnableUnitTestEditorIntegration.Set (true);
+      using (var testCase = await SetupTestCase ("")) {
+        var doc = testCase.Document;
+        var data = doc.Editor;
 
-				List<InsertionPoint> loc = new List<InsertionPoint> ();
-				for (int i = 0; i < text.Length; i++) {
-					char ch = text [i];
-					if (ch == '@') {
-						i++;
-						ch = text [i];
-						NewLineInsertion insertBefore = NewLineInsertion.None;
-						NewLineInsertion insertAfter = NewLineInsertion.None;
+        List<InsertionPoint> loc = new List<InsertionPoint> ();
+        for (int i = 0; i < text.Length; i++) {
+          char ch = text [i];
+          if (ch == '@') {
+            i++;
+            ch = text [i];
+            NewLineInsertion insertBefore = NewLineInsertion.None;
+            NewLineInsertion insertAfter = NewLineInsertion.None;
 
-						switch (ch) {
-						case 'n':
-							break;
-						case 'd':
-							insertAfter = NewLineInsertion.Eol;
-							break;
-						case 'D':
-							insertAfter = NewLineInsertion.BlankLine;
-							break;
-						case 'u':
-							insertBefore = NewLineInsertion.Eol;
-							break;
-						case 'U':
-							insertBefore = NewLineInsertion.BlankLine;
-							break;
-						case 's':
-							insertBefore = insertAfter = NewLineInsertion.Eol;
-							break;
-						case 'S':
-							insertBefore = insertAfter = NewLineInsertion.BlankLine;
-							break;
+            switch (ch) {
+            case 'n':
+              break;
+            case 'd':
+              insertAfter = NewLineInsertion.Eol;
+              break;
+            case 'D':
+              insertAfter = NewLineInsertion.BlankLine;
+              break;
+            case 'u':
+              insertBefore = NewLineInsertion.Eol;
+              break;
+            case 'U':
+              insertBefore = NewLineInsertion.BlankLine;
+              break;
+            case 's':
+              insertBefore = insertAfter = NewLineInsertion.Eol;
+              break;
+            case 'S':
+              insertBefore = insertAfter = NewLineInsertion.BlankLine;
+              break;
 
-						case 't':
-							insertBefore = NewLineInsertion.Eol;
-							insertAfter = NewLineInsertion.BlankLine;
-							break;
-						case 'T':
-							insertBefore = NewLineInsertion.None;
-							insertAfter = NewLineInsertion.BlankLine;
-							break;
-						case 'v':
-							insertBefore = NewLineInsertion.BlankLine;
-							insertAfter = NewLineInsertion.Eol;
-							break;
-						case 'V':
-							insertBefore = NewLineInsertion.None;
-							insertAfter = NewLineInsertion.Eol;
-							break;
-						default:
-							Assert.Fail ("unknown insertion point:" + ch);
-							break;
-						}
-						var vv = data.OffsetToLocation (data.Length);
-						loc.Add (new InsertionPoint (new DocumentLocation (vv.Line, vv.Column), insertBefore, insertAfter));
-					} else {
-						data.InsertText (data.Length, ch.ToString ());
-					}
-				}
-				var model = await doc.DocumentContext.AnalysisDocument.GetSemanticModelAsync ();
-				var sym = model?.GetEnclosingSymbol (data.Text.IndexOf ('{'));
-				var type = sym as INamedTypeSymbol ?? sym?.ContainingType;
-				if (type != null) {
-					var foundPoints = InsertionPointService.GetInsertionPoints (doc.Editor, model, type, type.Locations.First ());
-					Assert.AreEqual (loc.Count, foundPoints.Count, "point count doesn't match");
-					for (int i = 0; i < loc.Count; i++) {
-						Assert.AreEqual (loc [i].Location, foundPoints [i].Location, "point " + i + " doesn't match");
-						Assert.AreEqual (loc [i].LineAfter, foundPoints [i].LineAfter, "point " + i + " ShouldInsertNewLineAfter doesn't match");
-						Assert.AreEqual (loc [i].LineBefore, foundPoints [i].LineBefore, "point " + i + " ShouldInsertNewLineBefore doesn't match");
-					}
-				}
-			}
+            case 't':
+              insertBefore = NewLineInsertion.Eol;
+              insertAfter = NewLineInsertion.BlankLine;
+              break;
+            case 'T':
+              insertBefore = NewLineInsertion.None;
+              insertAfter = NewLineInsertion.BlankLine;
+              break;
+            case 'v':
+              insertBefore = NewLineInsertion.BlankLine;
+              insertAfter = NewLineInsertion.Eol;
+              break;
+            case 'V':
+              insertBefore = NewLineInsertion.None;
+              insertAfter = NewLineInsertion.Eol;
+              break;
+            default:
+              Assert.Fail ("unknown insertion point:" + ch);
+              break;
+            }
+            var vv = data.OffsetToLocation (data.Length);
+            loc.Add (new InsertionPoint (new DocumentLocation (vv.Line, vv.Column), insertBefore, insertAfter));
+          } else {
+            data.InsertText (data.Length, ch.ToString ());
+          }
+        }
+        var model = await doc.DocumentContext.AnalysisDocument.GetSemanticModelAsync ();
+        var sym = model?.GetEnclosingSymbol (data.Text.IndexOf ('{'));
+        var type = sym as INamedTypeSymbol ?? sym?.ContainingType;
+        if (type != null) {
+          var foundPoints = InsertionPointService.GetInsertionPoints (doc.Editor, model, type, type.Locations.First ());
+          Assert.AreEqual (loc.Count, foundPoints.Count, "point count doesn't match");
+          for (int i = 0; i < loc.Count; i++) {
+            Assert.AreEqual (loc [i].Location, foundPoints [i].Location, "point " + i + " doesn't match");
+            Assert.AreEqual (loc [i].LineAfter, foundPoints [i].LineAfter, "point " + i + " ShouldInsertNewLineAfter doesn't match");
+            Assert.AreEqual (loc [i].LineBefore, foundPoints [i].LineBefore, "point " + i + " ShouldInsertNewLineBefore doesn't match");
+          }
+        }
+      }
 
-		}
-		
-		[Test()]
-		public async Task TestBasicInsertionPoint ()
-		{
-			await TestInsertionPoints (@"
+    }
+    
+    [Test()]
+    public async Task TestBasicInsertionPoint ()
+    {
+      await TestInsertionPoints (@"
 class Test {
 @D	
 	void TestMe ()
@@ -140,12 +140,12 @@ class Test {
 	
 @d}
 ");
-		}
-		
-		[Test()]
-		public async Task TestBasicInsertionPoint2 ()
-		{
-			await TestInsertionPoints (@"
+    }
+    
+    [Test()]
+    public async Task TestBasicInsertionPoint2 ()
+    {
+      await TestInsertionPoints (@"
 class Test 
 {
 @D	
@@ -155,54 +155,54 @@ class Test
 	
 @d}
 ");
-		}
-		
-		
-		public async Task TestBasicInsertionPointWithoutEmpty ()
-		{
-			await TestInsertionPoints (@"
+    }
+    
+    
+    public async Task TestBasicInsertionPointWithoutEmpty ()
+    {
+      await TestInsertionPoints (@"
 class Test {
 	@Tvoid TestMe ()
 	{
 	}
 @V}
 ");
-		}
-		
-		[Test()]
-		public async Task TestBasicInsertionPointOneLineCase ()
-		{
-			await TestInsertionPoints (@"class Test {@tvoid TestMe () { }@v}");
-		}
-		
-		
-		[Test()]
-		public async Task TestEmptyClass ()
-		{
-			await TestInsertionPoints (@"class Test {@s}");
-		}
-		
-		[Test()]
-		public async Task TestEmptyClass2 ()
-		{
-			await TestInsertionPoints (@"class Test {
+    }
+    
+    [Test()]
+    public async Task TestBasicInsertionPointOneLineCase ()
+    {
+      await TestInsertionPoints (@"class Test {@tvoid TestMe () { }@v}");
+    }
+    
+    
+    [Test()]
+    public async Task TestEmptyClass ()
+    {
+      await TestInsertionPoints (@"class Test {@s}");
+    }
+    
+    [Test()]
+    public async Task TestEmptyClass2 ()
+    {
+      await TestInsertionPoints (@"class Test {
 @n
 }");
-		}
-		
-		[Test()]
-		public async Task TestEmptyClass3 ()
-		{
-			await TestInsertionPoints (@"class Test
+    }
+    
+    [Test()]
+    public async Task TestEmptyClass3 ()
+    {
+      await TestInsertionPoints (@"class Test
 {
 @n
 }");
-		}
-		
-		[Test()]
-		public async Task TestComplexInsertionPoint ()
-		{
-			await TestInsertionPoints (@"
+    }
+    
+    [Test()]
+    public async Task TestComplexInsertionPoint ()
+    {
+      await TestInsertionPoints (@"
 class Test {
 @D	
 	void TestMe ()
@@ -224,12 +224,12 @@ class Test {
 	
 @d}
 ");
-		}
-		
-		[Test()]
-		public async Task TestComplexInsertionPointCase2 ()
-		{
-			await TestInsertionPoints (@"class MainClass {
+    }
+    
+    [Test()]
+    public async Task TestComplexInsertionPointCase2 ()
+    {
+      await TestInsertionPoints (@"class MainClass {
 @D	static void A ()
 	{
 	}
@@ -248,40 +248,40 @@ class Test {
 @t	public delegate void Del(int a);
 @s}
 ");
-		}
-		
-		
-		[Test()]
-		public async Task TestEmptyClassInsertion ()
-		{
-			await TestInsertionPoints (@"
+    }
+    
+    
+    [Test()]
+    public async Task TestEmptyClassInsertion ()
+    {
+      await TestInsertionPoints (@"
 public class EmptyClass
 {@s}");
-			
-			await TestInsertionPoints (@"
+      
+      await TestInsertionPoints (@"
 public class EmptyClass : Base
 {@s}");
 
-		}
+    }
 
-		[Ignore()]
-		[Test()]
-		public async Task TestBrokenInsertionPoint ()
-		{
-			await TestInsertionPoints (@"
+    [Ignore()]
+    [Test()]
+    public async Task TestBrokenInsertionPoint ()
+    {
+      await TestInsertionPoints (@"
 public class EmptyClass
 }");
 
-		}
-		
+    }
+    
 
-		/// <summary>
-		/// Bug 5682 - insert method inserts two trailing tabs after } and has no trailing blank line
-		/// </summary>
-		[Test()]
-		public async Task Bug5682 ()
-		{
-			await TestInsertionPoints (@"class MainClass {
+    /// <summary>
+    /// Bug 5682 - insert method inserts two trailing tabs after } and has no trailing blank line
+    /// </summary>
+    [Test()]
+    public async Task Bug5682 ()
+    {
+      await TestInsertionPoints (@"class MainClass {
 @D	static void A ()
 	{
 	}
@@ -292,12 +292,12 @@ public class EmptyClass
 	}
 @s}
 ");
-		}
+    }
 
-		[Test]
-		public async Task TestComplexInsertionPOintCase3 ()
-		{
-			await TestInsertionPoints (@"using System;
+    [Test]
+    public async Task TestComplexInsertionPOintCase3 ()
+    {
+      await TestInsertionPoints (@"using System;
 class vaevle
 {
 @D    int fooBar = 0;
@@ -323,7 +323,7 @@ class vaevle
 @s}
 
 ");
-		}
-	}
+    }
+  }
 }
 

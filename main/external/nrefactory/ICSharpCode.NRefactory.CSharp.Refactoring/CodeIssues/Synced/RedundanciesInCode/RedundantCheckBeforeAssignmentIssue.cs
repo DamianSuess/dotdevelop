@@ -32,49 +32,49 @@ using ICSharpCode.NRefactory.PatternMatching;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Redundant condition check before assignment",
-	                   Description = "Check for inequality before assignment is redundant if (x != value) x = value;",
-	                   Category = IssueCategories.RedundanciesInCode,
-	                   Severity = Severity.Warning,
-	                   AnalysisDisableKeyword = "RedundantCheckBeforeAssignment")]
-	public class RedundantCheckBeforeAssignmentIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Redundant condition check before assignment",
+                     Description = "Check for inequality before assignment is redundant if (x != value) x = value;",
+                     Category = IssueCategories.RedundanciesInCode,
+                     Severity = Severity.Warning,
+                     AnalysisDisableKeyword = "RedundantCheckBeforeAssignment")]
+  public class RedundantCheckBeforeAssignmentIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<RedundantCheckBeforeAssignmentIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<RedundantCheckBeforeAssignmentIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			static readonly AstNode pattern = 
-				new IfElseStatement(
-					PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"), BinaryOperatorType.InEquality, new AnyNode("b")),
-					PatternHelper.EmbeddedStatement(new AssignmentExpression(new Backreference("a"), PatternHelper.OptionalParentheses(new Backreference("b"))))
-				);
+      static readonly AstNode pattern = 
+        new IfElseStatement(
+          PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"), BinaryOperatorType.InEquality, new AnyNode("b")),
+          PatternHelper.EmbeddedStatement(new AssignmentExpression(new Backreference("a"), PatternHelper.OptionalParentheses(new Backreference("b"))))
+        );
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
-				var m = pattern.Match(ifElseStatement);
-				if (!m.Success)
-					return;
-				AddIssue(new CodeIssue(
-					ifElseStatement.Condition,
-					ctx.TranslateString("Redundant condition check before assignment"),
-					ctx.TranslateString("Remove redundant check"),
-					script => {
-						var stmt = ifElseStatement.TrueStatement;
-						var block = stmt as BlockStatement;
-						if (block != null)
-							stmt = block.Statements.First();
-						script.Replace(ifElseStatement, stmt.Clone());
-					}
-				));
-			}
-		}
-	}
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
+        var m = pattern.Match(ifElseStatement);
+        if (!m.Success)
+          return;
+        AddIssue(new CodeIssue(
+          ifElseStatement.Condition,
+          ctx.TranslateString("Redundant condition check before assignment"),
+          ctx.TranslateString("Remove redundant check"),
+          script => {
+            var stmt = ifElseStatement.TrueStatement;
+            var block = stmt as BlockStatement;
+            if (block != null)
+              stmt = block.Statements.First();
+            script.Replace(ifElseStatement, stmt.Clone());
+          }
+        ));
+      }
+    }
+  }
 }

@@ -30,27 +30,27 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	[MessageDataTypeAttribute]
-	class MSBuildEvaluatedItem
-	{
-		public MSBuildEvaluatedItem ()
-		{
-		}
+  [MessageDataTypeAttribute]
+  class MSBuildEvaluatedItem
+  {
+    public MSBuildEvaluatedItem ()
+    {
+    }
 
-		public MSBuildEvaluatedItem (string name, string itemSpec)
-		{
-			Name = name;
-			ItemSpec = itemSpec;
-			Metadata = new Dictionary<string, string> ();
-		}
+    public MSBuildEvaluatedItem (string name, string itemSpec)
+    {
+      Name = name;
+      ItemSpec = itemSpec;
+      Metadata = new Dictionary<string, string> ();
+    }
 
-		[MessageDataProperty]
-		public Dictionary<string,string> Metadata { get; set; }
+    [MessageDataProperty]
+    public Dictionary<string,string> Metadata { get; set; }
 
-		[MessageDataProperty]
-		public string ItemSpec { get; set; }
+    [MessageDataProperty]
+    public string ItemSpec { get; set; }
 
-		[MessageDataProperty]
-		public string Name { get; set; }
-	}
+    [MessageDataProperty]
+    public string Name { get; set; }
+  }
 }

@@ -31,49 +31,49 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public delegate void BuildEventHandler (object sender, BuildEventArgs args);
-	
-	public class BuildEventArgs: EventArgs
-	{
-		ProgressMonitor monitor;
-		bool success;
-		
-		public BuildEventArgs (ProgressMonitor monitor, bool success)
-		{
-			this.monitor = monitor;
-			this.success = success;
-			this.WarningCount = -1;
-			this.ErrorCount = -1;
-			this.BuildCount = -1;
-			this.FailedBuildCount = -1;
-		}
-		
-		public ProgressMonitor ProgressMonitor {
-			get { return monitor; }
-		}
-		
-		public bool Success {
-			get { return success; }
-		}
-		
-		public int WarningCount {
-			get; set;
-		}
-		
-		public int ErrorCount {
-			get; set;
-		}
-		
-		public int BuildCount {
-			get; set;
-		}
-		
-		public int FailedBuildCount {
-			get; set;
-		}
-		
-		public SolutionFolderItem SolutionItem {
-			get; set;
-		}
-	}
+  public delegate void BuildEventHandler (object sender, BuildEventArgs args);
+  
+  public class BuildEventArgs: EventArgs
+  {
+    ProgressMonitor monitor;
+    bool success;
+    
+    public BuildEventArgs (ProgressMonitor monitor, bool success)
+    {
+      this.monitor = monitor;
+      this.success = success;
+      this.WarningCount = -1;
+      this.ErrorCount = -1;
+      this.BuildCount = -1;
+      this.FailedBuildCount = -1;
+    }
+    
+    public ProgressMonitor ProgressMonitor {
+      get { return monitor; }
+    }
+    
+    public bool Success {
+      get { return success; }
+    }
+    
+    public int WarningCount {
+      get; set;
+    }
+    
+    public int ErrorCount {
+      get; set;
+    }
+    
+    public int BuildCount {
+      get; set;
+    }
+    
+    public int FailedBuildCount {
+      get; set;
+    }
+    
+    public SolutionFolderItem SolutionItem {
+      get; set;
+    }
+  }
 }

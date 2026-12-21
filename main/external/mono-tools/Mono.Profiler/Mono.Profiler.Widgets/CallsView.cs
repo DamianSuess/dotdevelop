@@ -25,19 +25,19 @@ using Gtk;
 using Mono.Profiler;
 
 namespace Mono.Profiler.Widgets {
-	
-	internal class CallsView : ScrolledWindow {
-		
-		public CallsView (ProfilerEventHandler data, DisplayOptions options) : base ()
-		{
-			TreeView view = new TreeView (new TreeModelAdapter (new CallsStore (data, options)));
-			view.AppendColumn ("Cost", new CellRendererText (), "text", 1);
-			TreeViewColumn col = new TreeViewColumn ("Method", new CellRendererText (), "text", 0);
-			view.AppendColumn (col);
-			view.ExpanderColumn = col;
-			view.Show ();
-			options.Changed += delegate { view.Model = new TreeModelAdapter (new CallsStore (data, options)); };
-			Add (view);
-		}
-	}
+  
+  internal class CallsView : ScrolledWindow {
+    
+    public CallsView (ProfilerEventHandler data, DisplayOptions options) : base ()
+    {
+      TreeView view = new TreeView (new TreeModelAdapter (new CallsStore (data, options)));
+      view.AppendColumn ("Cost", new CellRendererText (), "text", 1);
+      TreeViewColumn col = new TreeViewColumn ("Method", new CellRendererText (), "text", 0);
+      view.AppendColumn (col);
+      view.ExpanderColumn = col;
+      view.Show ();
+      options.Changed += delegate { view.Model = new TreeModelAdapter (new CallsStore (data, options)); };
+      Add (view);
+    }
+  }
 }

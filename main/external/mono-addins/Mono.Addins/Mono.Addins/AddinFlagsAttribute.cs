@@ -28,27 +28,27 @@ using Mono.Addins.Description;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Addin flags attribute.
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=false)]
-	public class AddinFlagsAttribute: Attribute
-	{
-		/// <summary>
-		/// Initializes the attribute
-		/// </summary>
-		/// <param name="flags">
-		/// Add-in flags
-		/// </param>
-		public AddinFlagsAttribute (AddinFlags flags)
-		{
-			this.Flags = flags;
-		}
+  /// <summary>
+  /// Addin flags attribute.
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=false)]
+  public class AddinFlagsAttribute: Attribute
+  {
+    /// <summary>
+    /// Initializes the attribute
+    /// </summary>
+    /// <param name="flags">
+    /// Add-in flags
+    /// </param>
+    public AddinFlagsAttribute (AddinFlags flags)
+    {
+      this.Flags = flags;
+    }
 
-		/// <summary>
-		/// Add-in flags
-		/// </summary>
-		public AddinFlags Flags { get; set; }
-	}
+    /// <summary>
+    /// Add-in flags
+    /// </summary>
+    public AddinFlags Flags { get; set; }
+  }
 }
 

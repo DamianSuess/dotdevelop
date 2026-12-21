@@ -28,150 +28,150 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.Gui
 {
-	[TestFixture]
-	public class SearchPopupWindowTests
-	{
-		[Test]
-		public void TestEmptyPattern ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, ""), pattern);
-		}
+  [TestFixture]
+  public class SearchPopupWindowTests
+  {
+    [Test]
+    public void TestEmptyPattern ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, ""), pattern);
+    }
 
-		[Test]
-		public void TestSimplePattern ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", -1), pattern);
-		}
+    [Test]
+    public void TestSimplePattern ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", -1), pattern);
+    }
 
-		[Test]
-		public void TestLineNumber ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo:4711");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", 4711), pattern);
-		}
+    [Test]
+    public void TestLineNumber ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo:4711");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", 4711), pattern);
+    }
 
-		[Test]
-		public void TestLineNumberAndColumn ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo:4711,1174");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", 4711, 1174), pattern);
-		}
+    [Test]
+    public void TestLineNumberAndColumn ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo:4711,1174");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", 4711, 1174), pattern);
+    }
 
-		[Test]
-		public void TestLineNumberAndColumnFormat2 ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo:4711:1174");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", 4711, 1174), pattern);
-		}
+    [Test]
+    public void TestLineNumberAndColumnFormat2 ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo:4711:1174");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, "foo", 4711, 1174), pattern);
+    }
 
-		[Test]
-		public void TestLineNumberAndMissingColumn ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern (":4711:");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, null, 4711, 0), pattern);
-		}
+    [Test]
+    public void TestLineNumberAndMissingColumn ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern (":4711:");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, null, 4711, 0), pattern);
+    }
 
-		[Test]
-		public void TestEmptySecondPart ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo:");
-			Assert.AreEqual (new SearchPopupSearchPattern ("foo", "", -1), pattern);
-		}
+    [Test]
+    public void TestEmptySecondPart ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo:");
+      Assert.AreEqual (new SearchPopupSearchPattern ("foo", "", -1), pattern);
+    }
 
-		[Test]
-		public void TestEmptyThirdPart ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo:bar:");
-			Assert.AreEqual (new SearchPopupSearchPattern ("foo", "bar", 0), pattern);
-		}
+    [Test]
+    public void TestEmptyThirdPart ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo:bar:");
+      Assert.AreEqual (new SearchPopupSearchPattern ("foo", "bar", 0), pattern);
+    }
 
-		
-		[Test]
-		public void TestLineNumberOnly ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern (":4711");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, null, 4711), pattern);
-		}
+    
+    [Test]
+    public void TestLineNumberOnly ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern (":4711");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, null, 4711), pattern);
+    }
 
-		[Test]
-		public void TestLineNumberAndColumnOnly ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern (":5,8");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, null, 5, 8), pattern);
-		}
+    [Test]
+    public void TestLineNumberAndColumnOnly ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern (":5,8");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, null, 5, 8), pattern);
+    }
 
-		[Test]
-		public void TestLineNumberAndColumnOnlySyntax2 ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern (":5:8");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, null, 5, 8), pattern);
-		}
+    [Test]
+    public void TestLineNumberAndColumnOnlySyntax2 ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern (":5:8");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, null, 5, 8), pattern);
+    }
 
-		[Test]
-		public void TestCategory ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo");
-			Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", -1), pattern);
-		}
+    [Test]
+    public void TestCategory ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo");
+      Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", -1), pattern);
+    }
 
-		[Test]
-		public void TestCategoryAndLineNumber ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:1337");
-			Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 1337), pattern);
-		}
+    [Test]
+    public void TestCategoryAndLineNumber ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:1337");
+      Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 1337), pattern);
+    }
 
-		[Test]
-		public void TestCategoryAndLineNumberAndColumn ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:1337:5");
-			Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 1337, 5), pattern);
-		}
+    [Test]
+    public void TestCategoryAndLineNumberAndColumn ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:1337:5");
+      Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 1337, 5), pattern);
+    }
 
-		[Test]
-		public void TestInvalidLineNumber ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:bar");
-			Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 0), pattern);
-		}
+    [Test]
+    public void TestInvalidLineNumber ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:bar");
+      Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 0), pattern);
+    }
 
-		[Test]
-		public void TestLineStyle ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:line 1337");
-			Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 1337, -1), pattern);
-		}
+    [Test]
+    public void TestLineStyle ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("cat:foo:line 1337");
+      Assert.AreEqual (new SearchPopupSearchPattern ("cat", "foo", 1337, -1), pattern);
+    }
 
-		[Test]
-		public void TestGithub ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("ExceptionCaughtDialog.cs#L510");
-			Assert.AreEqual (new SearchPopupSearchPattern (null, "ExceptionCaughtDialog.cs", 510, -1), pattern);
-		}
+    [Test]
+    public void TestGithub ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("ExceptionCaughtDialog.cs#L510");
+      Assert.AreEqual (new SearchPopupSearchPattern (null, "ExceptionCaughtDialog.cs", 510, -1), pattern);
+    }
 
-		[Test]
-		public void TestOriginalSearchPatternStored ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("id:json");
-			Assert.AreEqual ("id:json", pattern.UnparsedPattern);
-		}
+    [Test]
+    public void TestOriginalSearchPatternStored ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("id:json");
+      Assert.AreEqual ("id:json", pattern.UnparsedPattern);
+    }
 
-		[Test]
-		public void TestIgnoreSpaces ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("foo : bar : 12");
-			Assert.AreEqual (new SearchPopupSearchPattern ("foo", "bar", 12), pattern);
-		}
+    [Test]
+    public void TestIgnoreSpaces ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("foo : bar : 12");
+      Assert.AreEqual (new SearchPopupSearchPattern ("foo", "bar", 12), pattern);
+    }
 
-		[Test]
-		public void TestIgnoreSpacesInCategory ()
-		{
-			var pattern = SearchPopupSearchPattern.ParsePattern ("file: MyClass.cs ");
-			Assert.AreEqual (new SearchPopupSearchPattern ("file", "MyClass.cs"), pattern);
-		}
+    [Test]
+    public void TestIgnoreSpacesInCategory ()
+    {
+      var pattern = SearchPopupSearchPattern.ParsePattern ("file: MyClass.cs ");
+      Assert.AreEqual (new SearchPopupSearchPattern ("file", "MyClass.cs"), pattern);
+    }
 
-	}
+  }
 }
 

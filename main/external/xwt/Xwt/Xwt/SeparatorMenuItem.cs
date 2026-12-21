@@ -28,12 +28,12 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof(ISeparatorMenuItemBackend))]
-	public class SeparatorMenuItem: MenuItem
-	{
-		public SeparatorMenuItem ()
-		{
-		}
-	}
+  [BackendType (typeof(ISeparatorMenuItemBackend))]
+  public class SeparatorMenuItem: MenuItem
+  {
+    public SeparatorMenuItem ()
+    {
+    }
+  }
 }
 

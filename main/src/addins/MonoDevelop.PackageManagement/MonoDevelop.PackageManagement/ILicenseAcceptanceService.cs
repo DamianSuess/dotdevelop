@@ -31,8 +31,8 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface ILicenseAcceptanceService
-	{
-		Task<bool> AcceptLicenses (IEnumerable<NuGetPackageLicense> licenses);
-	}
+  internal interface ILicenseAcceptanceService
+  {
+    Task<bool> AcceptLicenses (IEnumerable<NuGetPackageLicense> licenses);
+  }
 }

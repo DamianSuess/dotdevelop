@@ -39,89 +39,89 @@ using MonoDevelop.Refactoring;
 
 namespace MonoDevelop.CSharp
 {
-	class CSharpNavigationTextEditorExtension : AbstractNavigationExtension
-	{
-		static List<NavigationSegment> emptyList = new List<NavigationSegment> ();
+  class CSharpNavigationTextEditorExtension : AbstractNavigationExtension
+  {
+    static List<NavigationSegment> emptyList = new List<NavigationSegment> ();
 
-		protected override async Task<IEnumerable<NavigationSegment>> RequestLinksAsync (int offset, int length, CancellationToken token)
-		{
-			var analysisDocument = DocumentContext.AnalysisDocument;
-			if (analysisDocument == null)
-				return Enumerable.Empty<NavigationSegment> ();
-			var model = await analysisDocument.GetSemanticModelAsync(token);
-			if (model == null)
-				return Enumerable.Empty<NavigationSegment> ();
-			return await Task.Run (async delegate {
-				try {
-					var visitor = new NavigationVisitor (DocumentContext, model, new TextSpan (offset, length), token);
-					visitor.Visit (await model.SyntaxTree.GetRootAsync (token).ConfigureAwait (false));
-					return (IEnumerable<NavigationSegment>)visitor.result;
-				} catch (OperationCanceledException) {
-					return (IEnumerable<NavigationSegment>)emptyList;
-				}
-			});
-		}
+    protected override async Task<IEnumerable<NavigationSegment>> RequestLinksAsync (int offset, int length, CancellationToken token)
+    {
+      var analysisDocument = DocumentContext.AnalysisDocument;
+      if (analysisDocument == null)
+        return Enumerable.Empty<NavigationSegment> ();
+      var model = await analysisDocument.GetSemanticModelAsync(token);
+      if (model == null)
+        return Enumerable.Empty<NavigationSegment> ();
+      return await Task.Run (async delegate {
+        try {
+          var visitor = new NavigationVisitor (DocumentContext, model, new TextSpan (offset, length), token);
+          visitor.Visit (await model.SyntaxTree.GetRootAsync (token).ConfigureAwait (false));
+          return (IEnumerable<NavigationSegment>)visitor.result;
+        } catch (OperationCanceledException) {
+          return (IEnumerable<NavigationSegment>)emptyList;
+        }
+      });
+    }
 
-		class NavigationVisitor : CSharpSyntaxWalker
-		{
-			SemanticModel model;
-			internal List<NavigationSegment> result = new List<NavigationSegment> ();
+    class NavigationVisitor : CSharpSyntaxWalker
+    {
+      SemanticModel model;
+      internal List<NavigationSegment> result = new List<NavigationSegment> ();
 
-			TextSpan region;
-			DocumentContext documentContext;
-			CancellationToken token;
+      TextSpan region;
+      DocumentContext documentContext;
+      CancellationToken token;
 
-			public NavigationVisitor (DocumentContext documentContext, SemanticModel model, TextSpan region, CancellationToken token)
-			{
-				this.documentContext = documentContext;
-				this.model = model;
-				this.region = region;
-				this.token = token;
-			}
+      public NavigationVisitor (DocumentContext documentContext, SemanticModel model, TextSpan region, CancellationToken token)
+      {
+        this.documentContext = documentContext;
+        this.model = model;
+        this.region = region;
+        this.token = token;
+      }
 
-			public override void VisitCompilationUnit (CompilationUnitSyntax node)
-			{
-				var startNode = node.DescendantNodesAndSelf (n => region.Start <= n.SpanStart).FirstOrDefault ();
-				if (startNode == node || startNode == null) {
-					base.VisitCompilationUnit (node);
-				} else {
-					this.Visit (startNode);
-				}
-			}
+      public override void VisitCompilationUnit (CompilationUnitSyntax node)
+      {
+        var startNode = node.DescendantNodesAndSelf (n => region.Start <= n.SpanStart).FirstOrDefault ();
+        if (startNode == node || startNode == null) {
+          base.VisitCompilationUnit (node);
+        } else {
+          this.Visit (startNode);
+        }
+      }
 
-			public override void Visit (SyntaxNode node)
-			{
-				if (node.Span.End < region.Start)
-					return;
-				if (node.Span.Start > region.End)
-					return;
-				base.Visit(node);
-			}
+      public override void Visit (SyntaxNode node)
+      {
+        if (node.Span.End < region.Start)
+          return;
+        if (node.Span.Start > region.End)
+          return;
+        base.Visit(node);
+      }
 
-			public override void VisitIdentifierName (IdentifierNameSyntax node)
-			{
-				var info = model.GetSymbolInfo (node);
-				if (IsNavigatable (info)) {
-					result.Add (new NavigationSegment (node.Span.Start, node.Span.Length, delegate { 
-						GLib.Timeout.Add (50, delegate {
-							RefactoringService.RoslynJumpToDeclaration (info.Symbol, documentContext.Project);
-							return false;
-						});
-					}));
-				}
-			}
+      public override void VisitIdentifierName (IdentifierNameSyntax node)
+      {
+        var info = model.GetSymbolInfo (node);
+        if (IsNavigatable (info)) {
+          result.Add (new NavigationSegment (node.Span.Start, node.Span.Length, delegate { 
+            GLib.Timeout.Add (50, delegate {
+              RefactoringService.RoslynJumpToDeclaration (info.Symbol, documentContext.Project);
+              return false;
+            });
+          }));
+        }
+      }
 
-			static bool IsNavigatable (SymbolInfo info)
-			{
-				return info.Symbol != null && info.Symbol.Kind != SymbolKind.Namespace;
-			}
-			 
-			public override void VisitBlock (BlockSyntax node)
-			{
-				token.ThrowIfCancellationRequested ();
-				base.VisitBlock (node);
-			}
-		}
-	}
+      static bool IsNavigatable (SymbolInfo info)
+      {
+        return info.Symbol != null && info.Symbol.Kind != SymbolKind.Namespace;
+      }
+       
+      public override void VisitBlock (BlockSyntax node)
+      {
+        token.ThrowIfCancellationRequested ();
+        base.VisitBlock (node);
+      }
+    }
+  }
 }
 

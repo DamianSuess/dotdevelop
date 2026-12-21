@@ -33,40 +33,40 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("[Optional] attribute with 'ref' or 'out' parameter",
-	                  Description="C# doesn't support optional 'ref' or 'out' parameters",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "OptionalParameterRefOut")]
-	public class OptionalParameterRefOutIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("[Optional] attribute with 'ref' or 'out' parameter",
+                    Description="C# doesn't support optional 'ref' or 'out' parameters",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "OptionalParameterRefOut")]
+  public class OptionalParameterRefOutIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<OptionalParameterRefOutIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<OptionalParameterRefOutIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitParameterDeclaration(ParameterDeclaration parameterDeclaration)
-			{
-				base.VisitParameterDeclaration(parameterDeclaration);
-				if (parameterDeclaration.ParameterModifier != ParameterModifier.Ref && parameterDeclaration.ParameterModifier != ParameterModifier.Out)
-					return;
-				foreach (var sect in parameterDeclaration.Attributes) {
-					foreach (var attr in sect.Attributes) {
-						var rr = ctx.Resolve(attr);
-						if (rr.Type.Name == "OptionalAttribute" && rr.Type.Namespace == "System.Runtime.InteropServices") {
-							AddIssue(new CodeIssue(attr, ctx.TranslateString("A 'ref' or 'out' parameter can't be optional")));
-							return;
-						}
-					}
-				}
-			}
-		}
-	}
+      public override void VisitParameterDeclaration(ParameterDeclaration parameterDeclaration)
+      {
+        base.VisitParameterDeclaration(parameterDeclaration);
+        if (parameterDeclaration.ParameterModifier != ParameterModifier.Ref && parameterDeclaration.ParameterModifier != ParameterModifier.Out)
+          return;
+        foreach (var sect in parameterDeclaration.Attributes) {
+          foreach (var attr in sect.Attributes) {
+            var rr = ctx.Resolve(attr);
+            if (rr.Type.Name == "OptionalAttribute" && rr.Type.Namespace == "System.Runtime.InteropServices") {
+              AddIssue(new CodeIssue(attr, ctx.TranslateString("A 'ref' or 'out' parameter can't be optional")));
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
 }
 

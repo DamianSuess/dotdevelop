@@ -30,39 +30,39 @@ using Xwt.GtkBackend;
 
 namespace MacPlatform
 {
-	public class AccessibleGtkSearchEntryBackend : TextEntryBackend, ISearchTextEntryBackend
-	{
-		SearchEntry searchEntry;
+  public class AccessibleGtkSearchEntryBackend : TextEntryBackend, ISearchTextEntryBackend
+  {
+    SearchEntry searchEntry;
 
-		protected override Gtk.Entry TextEntry {
-			get {
-				return searchEntry.Entry;
-			}
-		}
+    protected override Gtk.Entry TextEntry {
+      get {
+        return searchEntry.Entry;
+      }
+    }
 
-		public override void Initialize ()
-		{
-			searchEntry = new SearchEntry ();
-			searchEntry.ForceFilterButtonVisible = true;
-			searchEntry.RoundedShape = true;
-			searchEntry.HasFrame = true;
-			((WidgetBackend)this).Widget = searchEntry;
-			searchEntry.Show ();
-		}
+    public override void Initialize ()
+    {
+      searchEntry = new SearchEntry ();
+      searchEntry.ForceFilterButtonVisible = true;
+      searchEntry.RoundedShape = true;
+      searchEntry.HasFrame = true;
+      ((WidgetBackend)this).Widget = searchEntry;
+      searchEntry.Show ();
+    }
 
-		public override void SetFocus ()
-		{
-			base.SetFocus ();
-			TextEntry.GrabFocus ();
-		}
+    public override void SetFocus ()
+    {
+      base.SetFocus ();
+      TextEntry.GrabFocus ();
+    }
 
-		public override bool ShowFrame {
-			get {
-				return searchEntry.HasFrame;
-			}
-			set {
-				searchEntry.HasFrame = value;
-			}
-		}
-	}
+    public override bool ShowFrame {
+      get {
+        return searchEntry.HasFrame;
+      }
+      set {
+        searchEntry.HasFrame = value;
+      }
+    }
+  }
 }

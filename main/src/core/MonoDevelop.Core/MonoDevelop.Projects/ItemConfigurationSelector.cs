@@ -26,28 +26,28 @@
 
 namespace MonoDevelop.Projects
 {
-	public sealed class ItemConfigurationSelector: ConfigurationSelector
-	{
-		public string Id { get; private set; }
-		
-		public ItemConfigurationSelector (string id)
-		{
-			Id = id;
-		}
-		
-		public static explicit operator ItemConfigurationSelector (string id)
-		{
-			return new ItemConfigurationSelector (id);
-		}
-		
-		public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
-		{
-			return target.Configurations [Id];
-		}
+  public sealed class ItemConfigurationSelector: ConfigurationSelector
+  {
+    public string Id { get; private set; }
+    
+    public ItemConfigurationSelector (string id)
+    {
+      Id = id;
+    }
+    
+    public static explicit operator ItemConfigurationSelector (string id)
+    {
+      return new ItemConfigurationSelector (id);
+    }
+    
+    public override ItemConfiguration GetConfiguration (IConfigurationTarget target)
+    {
+      return target.Configurations [Id];
+    }
 
-		public override string ToString ()
-		{
-			return Id;
-		}
-	}
+    public override string ToString ()
+    {
+      return Id;
+    }
+  }
 }

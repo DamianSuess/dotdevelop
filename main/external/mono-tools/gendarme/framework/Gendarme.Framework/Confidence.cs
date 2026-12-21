@@ -2,7 +2,7 @@
 // Gendarme.Framework.Confidence
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -28,32 +28,32 @@ using System;
 
 namespace Gendarme.Framework {
 
-	/// <summary>
-	/// The level of confidence about the rule results. The more 
-	/// confidence the less likely the rule will return false positives.
-	/// </summary>
-	[Serializable]
-	public enum Confidence {
-		/// <summary>
-		/// The rule is 100% certain of its result. 
-		/// There should never be false positives for Total.
-		/// </summary>
-		Total,
-		/// <summary>
-		/// The rule is near 100% certain of its result.
-		/// A few false-positives are possible.
-		/// </summary>
-		High,
-		/// <summary>
-		/// The rule has found a potential defect but cannot be certain of the result.
-		/// Some false positive are to be expected in the results.
-		/// </summary>
-		Normal,
-		/// <summary>
-		/// The rule doesn't have enough information to be certain about the defect.
-		/// Many of the results are likely to be false positives. 
-		/// By default some runners wont display results if the confidence on the defect is low.
-		/// </summary>
-		Low
-	}
+  /// <summary>
+  /// The level of confidence about the rule results. The more 
+  /// confidence the less likely the rule will return false positives.
+  /// </summary>
+  [Serializable]
+  public enum Confidence {
+    /// <summary>
+    /// The rule is 100% certain of its result. 
+    /// There should never be false positives for Total.
+    /// </summary>
+    Total,
+    /// <summary>
+    /// The rule is near 100% certain of its result.
+    /// A few false-positives are possible.
+    /// </summary>
+    High,
+    /// <summary>
+    /// The rule has found a potential defect but cannot be certain of the result.
+    /// Some false positive are to be expected in the results.
+    /// </summary>
+    Normal,
+    /// <summary>
+    /// The rule doesn't have enough information to be certain about the defect.
+    /// Many of the results are likely to be false positives. 
+    /// By default some runners wont display results if the confidence on the defect is low.
+    /// </summary>
+    Low
+  }
 }

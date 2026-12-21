@@ -31,35 +31,35 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	class CSharpFormattingPolicyPanel : MimeTypePolicyOptionsPanel<CSharpFormattingPolicy>
-	{
-		CSharpFormattingPolicyPanelWidget panel;
-		
-		public override Control CreatePanelWidget ()
-		{
-			return panel = new CSharpFormattingPolicyPanelWidget ();
-		}
-		
-		protected override void LoadFrom (CSharpFormattingPolicy policy)
-		{
-			panel.SetPolicy (policy.Clone (), GetCurrentOtherPolicy<TextStylePolicy> ());
-		}
+  class CSharpFormattingPolicyPanel : MimeTypePolicyOptionsPanel<CSharpFormattingPolicy>
+  {
+    CSharpFormattingPolicyPanelWidget panel;
+    
+    public override Control CreatePanelWidget ()
+    {
+      return panel = new CSharpFormattingPolicyPanelWidget ();
+    }
+    
+    protected override void LoadFrom (CSharpFormattingPolicy policy)
+    {
+      panel.SetPolicy (policy.Clone (), GetCurrentOtherPolicy<TextStylePolicy> ());
+    }
 
-		public override void PanelSelected ()
-		{
-			panel.SetPolicy (GetCurrentOtherPolicy<TextStylePolicy> ());
-		}
-		
-		protected override CSharpFormattingPolicy GetPolicy ()
-		{
-			// return cloned policy
-			return panel.Policy;
-		}
+    public override void PanelSelected ()
+    {
+      panel.SetPolicy (GetCurrentOtherPolicy<TextStylePolicy> ());
+    }
+    
+    protected override CSharpFormattingPolicy GetPolicy ()
+    {
+      // return cloned policy
+      return panel.Policy;
+    }
 
-		protected override void OnPolicyStored ()
-		{
-			base.OnPolicyStored ();
-			DefaultSourceEditorOptions.Instance.FireChange ();
-		}
-	}
+    protected override void OnPolicyStored ()
+    {
+      base.OnPolicyStored ();
+      DefaultSourceEditorOptions.Instance.FireChange ();
+    }
+  }
 }

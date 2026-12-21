@@ -4,7 +4,7 @@
  *
  * Authors:
  *  Michael Hutchinson <m.j.hutchinson@gmail.comk>
- * 	Eric Butler <eric@extremeboredom.net>
+ *   Eric Butler <eric@extremeboredom.net>
  *  Lluis Sanchez Gual <lluis@novell.com>
  *
  * Copyright (C) 2005 Michael Hutchinson
@@ -37,15 +37,15 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	public interface IPropertyGrid : IDisposable
-	{
-		bool IsEditing { get; }
-		void SetToolbarProvider (PropertyGrid.PropertyGrid.IToolbarProvider toolbarProvider);
-		void SetCurrentObject (object obj, object [] propertyProviders);
-		void BlankPad ();
-		void OnPadContentShown ();
-		void Populate (bool saveEditSession);
+  public interface IPropertyGrid : IDisposable
+  {
+    bool IsEditing { get; }
+    void SetToolbarProvider (PropertyGrid.PropertyGrid.IToolbarProvider toolbarProvider);
+    void SetCurrentObject (object obj, object [] propertyProviders);
+    void BlankPad ();
+    void OnPadContentShown ();
+    void Populate (bool saveEditSession);
 
-		public Gtk.Widget Widget { get; }
-	}
+    public Gtk.Widget Widget { get; }
+  }
 }

@@ -30,17 +30,17 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class FakeLicenseAcceptanceService : ILicenseAcceptanceService
-	{
-		public bool AcceptLicensesReturnValue = true;
+  class FakeLicenseAcceptanceService : ILicenseAcceptanceService
+  {
+    public bool AcceptLicensesReturnValue = true;
 
-		public List<NuGetPackageLicense> PackageLicensesAccepted;
+    public List<NuGetPackageLicense> PackageLicensesAccepted;
 
-		public Task<bool> AcceptLicenses (IEnumerable<NuGetPackageLicense> licenses)
-		{
-			PackageLicensesAccepted = licenses.ToList ();
-			return Task.FromResult (AcceptLicensesReturnValue);
-		}
-	}
+    public Task<bool> AcceptLicenses (IEnumerable<NuGetPackageLicense> licenses)
+    {
+      PackageLicensesAccepted = licenses.ToList ();
+      return Task.FromResult (AcceptLicensesReturnValue);
+    }
+  }
 }
 

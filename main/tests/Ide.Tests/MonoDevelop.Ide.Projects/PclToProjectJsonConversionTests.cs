@@ -35,30 +35,30 @@ using MonoDevelop.Ide.Projects.OptionPanels;
 
 namespace MonoDevelop.Ide.Projects
 {
-	[TestFixture]
-	public class PclToProjectJsonConversionTests : TestBase
-	{
-		/// <summary>
-		/// Tests that the project.json file is added to the project and the Xamarin.Forms
-		/// MSBuild import is removed.
-		/// </summary>
-		[Test]
-		public async Task MigrateXamarinFormsPclProjectToProjectJson ()
-		{
-			FilePath solFile = Util.GetSampleProject ("XamarinFormsPcl", "XamarinFormsPcl.sln");
+  [TestFixture]
+  public class PclToProjectJsonConversionTests : TestBase
+  {
+    /// <summary>
+    /// Tests that the project.json file is added to the project and the Xamarin.Forms
+    /// MSBuild import is removed.
+    /// </summary>
+    [Test]
+    public async Task MigrateXamarinFormsPclProjectToProjectJson ()
+    {
+      FilePath solFile = Util.GetSampleProject ("XamarinFormsPcl", "XamarinFormsPcl.sln");
 
-			using (var sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile)) {
-				var p = (DotNetProject)sol.Items [0];
-				string expectedProjectXml = File.ReadAllText (p.FileName.ChangeName ("XamarinFormsPcl-migrated"));
+      using (var sol = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solFile)) {
+        var p = (DotNetProject)sol.Items [0];
+        string expectedProjectXml = File.ReadAllText (p.FileName.ChangeName ("XamarinFormsPcl-migrated"));
 
-				var projectJsonFile = PortableRuntimeOptionsPanelWidget.MigrateToProjectJson (p);
-				await p.SaveAsync (Util.GetMonitor ());
+        var projectJsonFile = PortableRuntimeOptionsPanelWidget.MigrateToProjectJson (p);
+        await p.SaveAsync (Util.GetMonitor ());
 
-				string projectXml = File.ReadAllText (p.FileName);
-				Assert.AreEqual (BuildAction.None, projectJsonFile.BuildAction);
-				Assert.AreEqual (p.BaseDirectory.Combine ("project.json"), projectJsonFile.FilePath);
-				Assert.AreEqual (expectedProjectXml, projectXml);
-			}
-		}
-	}
+        string projectXml = File.ReadAllText (p.FileName);
+        Assert.AreEqual (BuildAction.None, projectJsonFile.BuildAction);
+        Assert.AreEqual (p.BaseDirectory.Combine ("project.json"), projectJsonFile.FilePath);
+        Assert.AreEqual (expectedProjectXml, projectXml);
+      }
+    }
+  }
 }

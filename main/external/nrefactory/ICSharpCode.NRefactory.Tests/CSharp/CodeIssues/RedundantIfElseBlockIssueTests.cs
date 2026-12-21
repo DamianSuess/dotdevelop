@@ -30,13 +30,13 @@ using System.Linq;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantIfElseBlockIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestReturn()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantIfElseBlockIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestReturn()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -47,7 +47,7 @@ class TestClass
 			return 0;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -57,13 +57,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 1, output);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			var input = @"
+    [Test]
+    public void TestDisable()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -75,13 +75,13 @@ class TestClass
 			return 0;
 	}
 }";
-			TestWrongContext<RedundantIfElseBlockIssue>(input);
-		}
+      TestWrongContext<RedundantIfElseBlockIssue>(input);
+    }
 
-		[Test]
-		public void TestBreakLoop()
-		{
-			var input = @"
+    [Test]
+    public void TestBreakLoop()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -95,7 +95,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -108,13 +108,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 1, output);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestContinueLoop()
-		{
-			var input = @"
+    [Test]
+    public void TestContinueLoop()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -128,7 +128,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod ()
@@ -141,13 +141,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 1, output);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestBlockStatement()
-		{
-			var input = @"
+    [Test]
+    public void TestBlockStatement()
+    {
+      var input = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -159,7 +159,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	int TestMethod (int i)
@@ -170,13 +170,13 @@ class TestClass
 		return 0;
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 1, output);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestEmptyFalseBlock()
-		{
-			var input = @"
+    [Test]
+    public void TestEmptyFalseBlock()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -187,7 +187,7 @@ class TestClass
 		else { }
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -197,14 +197,14 @@ class TestClass
 			a = 1;
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 1, output);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 1, output);
+    }
 
-		[Test]
-		public void TestNecessaryElse()
-		{
+    [Test]
+    public void TestNecessaryElse()
+    {
 
-			var input = @"
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -216,14 +216,14 @@ class TestClass
 			a = 0;
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 0);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNecessaryElseCase2()
-		{
+    [Test]
+    public void TestNecessaryElseCase2()
+    {
 
-			var input = @"
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -241,15 +241,15 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 0);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 0);
+    }
 
-		[Test]
+    [Test]
 
-		public void TestNecessaryElseBecauseOfVarDeclaration()
-		{
+    public void TestNecessaryElseBecauseOfVarDeclaration()
+    {
 
-			var input = @"
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -263,13 +263,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 0);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestNecessaryElseBecauseOfVarDeclarationInDifferentStatement()
-		{
-			var input = @"
+    [Test]
+    public void TestNecessaryElseBecauseOfVarDeclarationInDifferentStatement()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -285,13 +285,13 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 0);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 0);
+    }
 
-		[Test]
-		public void TestReturn2()
-		{
-			var input = @"
+    [Test]
+    public void TestReturn2()
+    {
+      var input = @"
 class TestClass
 {
 	bool? EvaluateCondition (Expression expr)
@@ -303,7 +303,7 @@ class TestClass
 			return null;
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	bool? EvaluateCondition (Expression expr)
@@ -314,8 +314,8 @@ class TestClass
 		return null;
 	}
 }";
-			Test<RedundantIfElseBlockIssue>(input, 1, output);
-		}
+      Test<RedundantIfElseBlockIssue>(input, 1, output);
+    }
 
-	}
+  }
 }

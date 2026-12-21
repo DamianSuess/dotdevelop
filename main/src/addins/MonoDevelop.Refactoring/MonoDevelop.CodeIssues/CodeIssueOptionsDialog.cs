@@ -35,49 +35,49 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace MonoDevelop.CodeIssues
 {
-	partial class CodeIssueOptionsDialog : Gtk.Dialog
-	{
-		readonly BaseCodeIssueProvider inspector;
-		
-		public CodeIssueOptionsDialog (BaseCodeIssueProvider inspector)
-		{
-			this.inspector = inspector;
-			Build ();
-			HasSeparator = false;
+  partial class CodeIssueOptionsDialog : Gtk.Dialog
+  {
+    readonly BaseCodeIssueProvider inspector;
+    
+    public CodeIssueOptionsDialog (BaseCodeIssueProvider inspector)
+    {
+      this.inspector = inspector;
+      Build ();
+      HasSeparator = false;
 
-			isEnabledCheckbutton.Active = inspector.GetIsEnabled ();
-			labelInspectionTitle.Text = inspector.Title;
-			var s = inspector.GetSeverity ();
-			radiobuttonHide.Active = s == Severity.None;
-			radiobuttonError.Active = s == Severity.Error;
-			radiobuttonWarning.Active = s == Severity.Warning;
-			radiobuttonHint.Active = s == Severity.Hint;
-			radiobuttonSuggestion.Active = s == Severity.Suggestion;
-			buttonOk.Clicked += HandleClicked;
-			buttonCancel.Clicked += (sender, e) => Destroy ();
-			Response += (o, args) => {
-				if (args.ResponseId == ResponseType.Close)
-					Destroy ();
-			};
-		}
+      isEnabledCheckbutton.Active = inspector.GetIsEnabled ();
+      labelInspectionTitle.Text = inspector.Title;
+      var s = inspector.GetSeverity ();
+      radiobuttonHide.Active = s == Severity.None;
+      radiobuttonError.Active = s == Severity.Error;
+      radiobuttonWarning.Active = s == Severity.Warning;
+      radiobuttonHint.Active = s == Severity.Hint;
+      radiobuttonSuggestion.Active = s == Severity.Suggestion;
+      buttonOk.Clicked += HandleClicked;
+      buttonCancel.Clicked += (sender, e) => Destroy ();
+      Response += (o, args) => {
+        if (args.ResponseId == ResponseType.Close)
+          Destroy ();
+      };
+    }
 
-		void HandleClicked (object sender, EventArgs e)
-		{
-			if (radiobuttonHide.Active) {
-				inspector.SetSeverity (Severity.None);
-			} else if (radiobuttonError.Active) {
-				inspector.SetSeverity (Severity.Error);
-			} else if (radiobuttonWarning.Active) {
-				inspector.SetSeverity (Severity.Warning);
-			} else if (radiobuttonHint.Active) {
-				inspector.SetSeverity (Severity.Hint);
-			} else if (radiobuttonSuggestion.Active) {
-				inspector.SetSeverity (Severity.Suggestion);
-			}
-			inspector.SetIsEnabled (isEnabledCheckbutton.Active);
-			MonoDevelop.SourceEditor.OptionPanels.ColorShemeEditor.RefreshAllColors ();
-			Destroy ();
-		}
-	}
+    void HandleClicked (object sender, EventArgs e)
+    {
+      if (radiobuttonHide.Active) {
+        inspector.SetSeverity (Severity.None);
+      } else if (radiobuttonError.Active) {
+        inspector.SetSeverity (Severity.Error);
+      } else if (radiobuttonWarning.Active) {
+        inspector.SetSeverity (Severity.Warning);
+      } else if (radiobuttonHint.Active) {
+        inspector.SetSeverity (Severity.Hint);
+      } else if (radiobuttonSuggestion.Active) {
+        inspector.SetSeverity (Severity.Suggestion);
+      }
+      inspector.SetIsEnabled (isEnabledCheckbutton.Active);
+      MonoDevelop.SourceEditor.OptionPanels.ColorShemeEditor.RefreshAllColors ();
+      Destroy ();
+    }
+  }
 }
 

@@ -34,45 +34,45 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Execution
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	partial class CustomExecutionModeWidget : Gtk.Bin, IExecutionConfigurationEditor
-	{
-		public CustomExecutionModeWidget ()
-		{
-			this.Build ();
+  [System.ComponentModel.ToolboxItem(true)]
+  partial class CustomExecutionModeWidget : Gtk.Bin, IExecutionConfigurationEditor
+  {
+    public CustomExecutionModeWidget ()
+    {
+      this.Build ();
 
-			folderEntry.EntryAccessible.SetCommonAttributes ("CustomExecutionMode.WorkingDirectory", null, 
-			                                                 GettextCatalog.GetString ("Select the working directory for execution"));
-			folderEntry.EntryAccessible.SetTitleUIElement (label2.Accessible);
-			label2.Accessible.SetTitleFor (folderEntry.EntryAccessible);
+      folderEntry.EntryAccessible.SetCommonAttributes ("CustomExecutionMode.WorkingDirectory", null, 
+                                                       GettextCatalog.GetString ("Select the working directory for execution"));
+      folderEntry.EntryAccessible.SetTitleUIElement (label2.Accessible);
+      label2.Accessible.SetTitleFor (folderEntry.EntryAccessible);
 
-			entryArgs.SetCommonAccessibilityAttributes ("CustomExecutionMode.Arguments", label4,
-			                                            GettextCatalog.GetString ("Enter any custom arguments to be passed to the executable"));
+      entryArgs.SetCommonAccessibilityAttributes ("CustomExecutionMode.Arguments", label4,
+                                                  GettextCatalog.GetString ("Enter any custom arguments to be passed to the executable"));
 
-			envVarList.SetCommonAccessibilityAttributes ("CustomExecutionMode.Variables", label3,
-			                                             GettextCatalog.GetString ("Enter any custom environment variables"));
-		}
-		
-		#region IExecutionModeEditor implementation
-		public Gtk.Widget Load (CommandExecutionContext ctx, object data)
-		{
-			if (data != null) {
-				CustomArgsExecutionModeData cdata = (CustomArgsExecutionModeData) data;
-				entryArgs.Text = cdata.Arguments;
-				folderEntry.Path = cdata.WorkingDirectory;
-				envVarList.LoadValues (cdata.EnvironmentVariables);
-			}
-			return this;
-		}
-		
-		public object Save ()
-		{
-			CustomArgsExecutionModeData cdata = new CustomArgsExecutionModeData ();
-			cdata.Arguments = entryArgs.Text;
-			cdata.WorkingDirectory = folderEntry.Path;
-			envVarList.StoreValues (cdata.EnvironmentVariables);
-			return cdata;
-		}
-		#endregion
-	}
+      envVarList.SetCommonAccessibilityAttributes ("CustomExecutionMode.Variables", label3,
+                                                   GettextCatalog.GetString ("Enter any custom environment variables"));
+    }
+    
+    #region IExecutionModeEditor implementation
+    public Gtk.Widget Load (CommandExecutionContext ctx, object data)
+    {
+      if (data != null) {
+        CustomArgsExecutionModeData cdata = (CustomArgsExecutionModeData) data;
+        entryArgs.Text = cdata.Arguments;
+        folderEntry.Path = cdata.WorkingDirectory;
+        envVarList.LoadValues (cdata.EnvironmentVariables);
+      }
+      return this;
+    }
+    
+    public object Save ()
+    {
+      CustomArgsExecutionModeData cdata = new CustomArgsExecutionModeData ();
+      cdata.Arguments = entryArgs.Text;
+      cdata.WorkingDirectory = folderEntry.Path;
+      envVarList.StoreValues (cdata.EnvironmentVariables);
+      return cdata;
+    }
+    #endregion
+  }
 }

@@ -29,20 +29,20 @@ using Mono.TextEditor.Highlighting;
 
 namespace MonoDevelop.SourceEditor
 {
-	class AsmLineMarker: TextLineMarker, MonoDevelop.Ide.Editor.ITextLineMarker
-	{
-		internal override MonoDevelop.Ide.Editor.Highlighting.ChunkStyle GetStyle (MonoDevelop.Ide.Editor.Highlighting.ChunkStyle baseStyle)
-		{
-			var st = new MonoDevelop.Ide.Editor.Highlighting.ChunkStyle (baseStyle);
-			st.Foreground = new Cairo.Color (125, 125, 125);
-			return st;
-		}
+  class AsmLineMarker: TextLineMarker, MonoDevelop.Ide.Editor.ITextLineMarker
+  {
+    internal override MonoDevelop.Ide.Editor.Highlighting.ChunkStyle GetStyle (MonoDevelop.Ide.Editor.Highlighting.ChunkStyle baseStyle)
+    {
+      var st = new MonoDevelop.Ide.Editor.Highlighting.ChunkStyle (baseStyle);
+      st.Foreground = new Cairo.Color (125, 125, 125);
+      return st;
+    }
 
-		MonoDevelop.Ide.Editor.IDocumentLine MonoDevelop.Ide.Editor.ITextLineMarker.Line {
-			get {
-				return LineSegment;
-			}
-		}
-	}
+    MonoDevelop.Ide.Editor.IDocumentLine MonoDevelop.Ide.Editor.ITextLineMarker.Line {
+      get {
+        return LineSegment;
+      }
+    }
+  }
 }
 

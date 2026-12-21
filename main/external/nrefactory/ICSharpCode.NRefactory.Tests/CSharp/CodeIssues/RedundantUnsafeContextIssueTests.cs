@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantUnsafeContextIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestUnsafeClass ()
-		{
-			Test<RedundantUnsafeContextIssue>(@"
+  [TestFixture]
+  public class RedundantUnsafeContextIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestUnsafeClass ()
+    {
+      Test<RedundantUnsafeContextIssue>(@"
 unsafe class Foo
 {
 	public static void Main (string[] args)
@@ -53,12 +53,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestUnsafeStatement ()
-		{
-			Test<RedundantUnsafeContextIssue>(@"
+    [Test]
+    public void TestUnsafeStatement ()
+    {
+      Test<RedundantUnsafeContextIssue>(@"
 class Foo
 {
 	public static void Main (string[] args)
@@ -79,12 +79,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestNestedUnsafeStatement ()
-		{
-			Test<RedundantUnsafeContextIssue>(@"
+    [Test]
+    public void TestNestedUnsafeStatement ()
+    {
+      Test<RedundantUnsafeContextIssue>(@"
 unsafe class Program
 {
 	static void Main(string str)
@@ -107,23 +107,23 @@ unsafe class Program
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestValidFixedPointer ()
-		{
-			TestWrongContext<RedundantUnsafeContextIssue>(@"
+    [Test]
+    public void TestValidFixedPointer ()
+    {
+      TestWrongContext<RedundantUnsafeContextIssue>(@"
 unsafe struct Foo {
 	public fixed char fixedBuffer[128];
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantUnsafeContextIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantUnsafeContextIssue>(@"
 unsafe class Foo
 {
 	public static void Main (string[] args)
@@ -133,12 +133,12 @@ unsafe class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestSizeOf ()
-		{
-			TestWrongContext<RedundantUnsafeContextIssue>(@"
+    [Test]
+    public void TestSizeOf ()
+    {
+      TestWrongContext<RedundantUnsafeContextIssue>(@"
 public static class TestClass
 {
 	struct TestStruct {
@@ -150,12 +150,12 @@ public static class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFixed ()
-		{
-			TestWrongContext<RedundantUnsafeContextIssue>(@"
+    [Test]
+    public void TestFixed ()
+    {
+      TestWrongContext<RedundantUnsafeContextIssue>(@"
 class Foo
 {
 	unsafe struct TestStruct
@@ -164,7 +164,7 @@ class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

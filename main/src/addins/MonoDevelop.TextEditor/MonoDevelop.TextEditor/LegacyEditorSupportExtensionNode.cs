@@ -23,14 +23,14 @@ using Mono.Addins;
 
 namespace MonoDevelop.TextEditor
 {
-	sealed class LegacyEditorSupportExtensionNode : MatchingFileTypeExtensionNode
-	{
-		[NodeAttribute("providerType", "Set this to the type name for a MonoDevelop.TextEditor.ILegacyEditorSupportProvider implementation, if more dynamic checking is required")]
-		public string ProviderType { get; private set; }
-	}
+  sealed class LegacyEditorSupportExtensionNode : MatchingFileTypeExtensionNode
+  {
+    [NodeAttribute("providerType", "Set this to the type name for a MonoDevelop.TextEditor.ILegacyEditorSupportProvider implementation, if more dynamic checking is required")]
+    public string ProviderType { get; private set; }
+  }
 
-	public interface ILegacyEditorSupportProvider
-	{
-		bool PreferLegacyEditor (Ide.Gui.Documents.FileDescriptor modelDescriptor);
-	}
+  public interface ILegacyEditorSupportProvider
+  {
+    bool PreferLegacyEditor (Ide.Gui.Documents.FileDescriptor modelDescriptor);
+  }
 }

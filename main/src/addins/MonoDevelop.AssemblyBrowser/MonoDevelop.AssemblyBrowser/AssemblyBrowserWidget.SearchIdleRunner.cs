@@ -28,7 +28,7 @@
 
 using System;
 using System.Collections.Generic;
-	
+  
 using MonoDevelop.Ide;
 using System.Threading;
 using MonoDevelop.Core.Text;
@@ -37,149 +37,149 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	partial class AssemblyBrowserWidget
-	{
-		class SearchIdleRunner
-		{
-			readonly AssemblyBrowserWidget assemblyBrowserWidget;
-			readonly CancellationToken token;
-			readonly List<IEntity> memberList = new List<IEntity> ();
-			readonly bool publicOnly;
-			readonly string pattern;
-			readonly ImmutableList<AssemblyLoader> definitions;
-			readonly SearchMode searchMode;
-			readonly StringMatcher matcher;
-			bool fillStepFinished;
-			int currentDefinition;
-			int i = 0;
-			IEnumerator<ITypeDefinition> currentTypeEnumerator;
+  partial class AssemblyBrowserWidget
+  {
+    class SearchIdleRunner
+    {
+      readonly AssemblyBrowserWidget assemblyBrowserWidget;
+      readonly CancellationToken token;
+      readonly List<IEntity> memberList = new List<IEntity> ();
+      readonly bool publicOnly;
+      readonly string pattern;
+      readonly ImmutableList<AssemblyLoader> definitions;
+      readonly SearchMode searchMode;
+      readonly StringMatcher matcher;
+      bool fillStepFinished;
+      int currentDefinition;
+      int i = 0;
+      IEnumerator<ITypeDefinition> currentTypeEnumerator;
 
-			public SearchIdleRunner (AssemblyBrowserWidget assemblyBrowserWidget, string pattern, CancellationToken token)
-			{
-				this.assemblyBrowserWidget = assemblyBrowserWidget;
-				this.publicOnly = assemblyBrowserWidget.PublicApiOnly;
-				this.token = token;
-				this.pattern = pattern;
-				this.definitions = assemblyBrowserWidget.definitions;
-				this.searchMode = assemblyBrowserWidget.searchMode;
-				matcher = StringMatcher.GetMatcher (pattern, true);
-			}
+      public SearchIdleRunner (AssemblyBrowserWidget assemblyBrowserWidget, string pattern, CancellationToken token)
+      {
+        this.assemblyBrowserWidget = assemblyBrowserWidget;
+        this.publicOnly = assemblyBrowserWidget.PublicApiOnly;
+        this.token = token;
+        this.pattern = pattern;
+        this.definitions = assemblyBrowserWidget.definitions;
+        this.searchMode = assemblyBrowserWidget.searchMode;
+        matcher = StringMatcher.GetMatcher (pattern, true);
+      }
 
-			public void Update ()
-			{
-				GLib.Idle.Add (IdleHandler);
-			}
+      public void Update ()
+      {
+        GLib.Idle.Add (IdleHandler);
+      }
 
-			int lastUpdateTick = Environment.TickCount;
-			bool IdleHandler ()
-			{
-				if (token.IsCancellationRequested || (fillStepFinished && i >= memberList.Count)) {
-					IdeApp.Workbench.StatusBar.EndProgress ();
-					IdeApp.Workbench.StatusBar.ShowReady ();
-					return false;
-				}
-				DoFillStep ();
-				if (i < memberList.Count) {
-					// only update if there are either many members or some time has passed
-					if (!fillStepFinished && (memberList.Count - i > 50 || (Environment.TickCount - lastUpdateTick) > 2000))
-						return true;
-					lastUpdateTick = Environment.TickCount;
-					assemblyBrowserWidget.searchTreeview.FreezeChildNotify ();
-					for (int j = 0; j < 50 && i < memberList.Count; j++) {
-						assemblyBrowserWidget.resultListStore.AppendValues (memberList [i++]);
-					}
-					assemblyBrowserWidget.searchTreeview.ThawChildNotify ();
-				}
-				return true;
-			}
+      int lastUpdateTick = Environment.TickCount;
+      bool IdleHandler ()
+      {
+        if (token.IsCancellationRequested || (fillStepFinished && i >= memberList.Count)) {
+          IdeApp.Workbench.StatusBar.EndProgress ();
+          IdeApp.Workbench.StatusBar.ShowReady ();
+          return false;
+        }
+        DoFillStep ();
+        if (i < memberList.Count) {
+          // only update if there are either many members or some time has passed
+          if (!fillStepFinished && (memberList.Count - i > 50 || (Environment.TickCount - lastUpdateTick) > 2000))
+            return true;
+          lastUpdateTick = Environment.TickCount;
+          assemblyBrowserWidget.searchTreeview.FreezeChildNotify ();
+          for (int j = 0; j < 50 && i < memberList.Count; j++) {
+            assemblyBrowserWidget.resultListStore.AppendValues (memberList [i++]);
+          }
+          assemblyBrowserWidget.searchTreeview.ThawChildNotify ();
+        }
+        return true;
+      }
 
-			void DoFillStep ()
-			{
-				if (fillStepFinished)
-					return;
-				if (currentDefinition >= definitions.Count) {
-					fillStepFinished = true;
-					return;
-				}
-				var unit = definitions [currentDefinition];
-				var typeSystem = unit.DecompilerTypeSystem;
-				if (currentTypeEnumerator == null) {
-					currentTypeEnumerator = typeSystem.GetAllTypeDefinitions ().GetEnumerator ();
-					if (!currentTypeEnumerator.MoveNext ()) {
-						currentTypeEnumerator = null;
-						currentDefinition++;
-						return;
-					}
-				}
-				var type = currentTypeEnumerator.Current;
+      void DoFillStep ()
+      {
+        if (fillStepFinished)
+          return;
+        if (currentDefinition >= definitions.Count) {
+          fillStepFinished = true;
+          return;
+        }
+        var unit = definitions [currentDefinition];
+        var typeSystem = unit.DecompilerTypeSystem;
+        if (currentTypeEnumerator == null) {
+          currentTypeEnumerator = typeSystem.GetAllTypeDefinitions ().GetEnumerator ();
+          if (!currentTypeEnumerator.MoveNext ()) {
+            currentTypeEnumerator = null;
+            currentDefinition++;
+            return;
+          }
+        }
+        var type = currentTypeEnumerator.Current;
 
-				if (!currentTypeEnumerator.MoveNext ()) {
-					currentTypeEnumerator = null;
-					currentDefinition++;
-				}
+        if (!currentTypeEnumerator.MoveNext ()) {
+          currentTypeEnumerator = null;
+          currentDefinition++;
+        }
 
-				switch (searchMode) {
-				case SearchMode.Member:
-					if (token.IsCancellationRequested)
-						return;
-					if (!type.IsPublic () && publicOnly)
-						return;
-					foreach (var member in type.Methods) {
-						if (token.IsCancellationRequested)
-							return;
-						if (!member.IsPublic () && publicOnly)
-							continue;
-						if (matcher.IsMatch (member.Name))
-							memberList.Add (member);
-					}
-					foreach (var member in type.Fields) {
-						if (token.IsCancellationRequested)
-							return;
-						if (!member.IsPublic () && publicOnly)
-							continue;
-						if (matcher.IsMatch (member.Name))
-							memberList.Add (member);
-					}
-					foreach (var member in type.Properties) {
-						if (token.IsCancellationRequested)
-							return;
-						var accessor = member.Getter ?? member.Setter;
-						if (!accessor.IsPublic () && publicOnly)
-							continue;
-						if (matcher.IsMatch (member.Name))
-							memberList.Add (member);
-					}
-					foreach (var member in type.Events) {
-						if (token.IsCancellationRequested)
-							return;
-						var accessor = member.AddAccessor ?? member.RemoveAccessor;
-						if (!accessor.IsPublic () && publicOnly)
-							continue;
-						if (matcher.IsMatch (member.Name))
-							memberList.Add (member);
-					}
-					break;
-				case SearchMode.Type:
-					if (!type.IsPublic () && publicOnly)
-						return;
-					if (type.Name == "<Module>")
-						return;
-					if (matcher.IsMatch (type.FullName))
-						memberList.Add (type);
-					break;
-				case SearchMode.TypeAndMembers:
-					if (token.IsCancellationRequested)
-						return;
-					if (!type.IsPublic () && publicOnly)
-						return;
-					if (type.Name == "<Module>")
-						return;
-					if (matcher.IsMatch (type.FullName))
-						memberList.Add (type);
-					goto case SearchMode.Member;
-				}
-			}
-		}
-	}
+        switch (searchMode) {
+        case SearchMode.Member:
+          if (token.IsCancellationRequested)
+            return;
+          if (!type.IsPublic () && publicOnly)
+            return;
+          foreach (var member in type.Methods) {
+            if (token.IsCancellationRequested)
+              return;
+            if (!member.IsPublic () && publicOnly)
+              continue;
+            if (matcher.IsMatch (member.Name))
+              memberList.Add (member);
+          }
+          foreach (var member in type.Fields) {
+            if (token.IsCancellationRequested)
+              return;
+            if (!member.IsPublic () && publicOnly)
+              continue;
+            if (matcher.IsMatch (member.Name))
+              memberList.Add (member);
+          }
+          foreach (var member in type.Properties) {
+            if (token.IsCancellationRequested)
+              return;
+            var accessor = member.Getter ?? member.Setter;
+            if (!accessor.IsPublic () && publicOnly)
+              continue;
+            if (matcher.IsMatch (member.Name))
+              memberList.Add (member);
+          }
+          foreach (var member in type.Events) {
+            if (token.IsCancellationRequested)
+              return;
+            var accessor = member.AddAccessor ?? member.RemoveAccessor;
+            if (!accessor.IsPublic () && publicOnly)
+              continue;
+            if (matcher.IsMatch (member.Name))
+              memberList.Add (member);
+          }
+          break;
+        case SearchMode.Type:
+          if (!type.IsPublic () && publicOnly)
+            return;
+          if (type.Name == "<Module>")
+            return;
+          if (matcher.IsMatch (type.FullName))
+            memberList.Add (type);
+          break;
+        case SearchMode.TypeAndMembers:
+          if (token.IsCancellationRequested)
+            return;
+          if (!type.IsPublic () && publicOnly)
+            return;
+          if (type.Name == "<Module>")
+            return;
+          if (matcher.IsMatch (type.FullName))
+            memberList.Add (type);
+          goto case SearchMode.Member;
+        }
+      }
+    }
+  }
 }
 

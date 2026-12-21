@@ -31,79 +31,79 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	public interface ITextSegmentMarker : ISegment
-	{
-		bool IsVisible {
-			get;
-			set;
-		}
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  public interface ITextSegmentMarker : ISegment
+  {
+    bool IsVisible {
+      get;
+      set;
+    }
 
-		object Tag {
-			get;
-			set;
-		}
+    object Tag {
+      get;
+      set;
+    }
 
-		event EventHandler<TextMarkerMouseEventArgs> MousePressed;
-		event EventHandler<TextMarkerMouseEventArgs> MouseHover;
-	}
+    event EventHandler<TextMarkerMouseEventArgs> MousePressed;
+    event EventHandler<TextMarkerMouseEventArgs> MouseHover;
+  }
 
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	public enum TextSegmentMarkerEffect
-	{
-		/// <summary>
-		/// The region is marked as waved underline.
-		/// </summary>
-		WavedLine,
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  public enum TextSegmentMarkerEffect
+  {
+    /// <summary>
+    /// The region is marked as waved underline.
+    /// </summary>
+    WavedLine,
 
-		/// <summary>
-		/// The region is marked as dotted line.
-		/// </summary>
-		DottedLine,
+    /// <summary>
+    /// The region is marked as dotted line.
+    /// </summary>
+    DottedLine,
 
-		/// <summary>
-		/// The text is grayed out.
-		/// </summary>
-		GrayOut,
+    /// <summary>
+    /// The text is grayed out.
+    /// </summary>
+    GrayOut,
 
-		/// <summary>
-		/// Just a simple underline
-		/// </summary>
-		Underline,
+    /// <summary>
+    /// Just a simple underline
+    /// </summary>
+    Underline,
 
-		/// <summary>
-		/// Marks the background of the text as block
-		/// </summary>
-		Background
-	}
+    /// <summary>
+    /// Marks the background of the text as block
+    /// </summary>
+    Background
+  }
 
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	public interface IGenericTextSegmentMarker : ITextSegmentMarker
-	{
-		TextSegmentMarkerEffect Effect { get; }
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  public interface IGenericTextSegmentMarker : ITextSegmentMarker
+  {
+    TextSegmentMarkerEffect Effect { get; }
 
-		HslColor Color { get; set; }
-	}
+    HslColor Color { get; set; }
+  }
 
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	public interface IErrorMarker : ITextSegmentMarker
-	{
-		Error Error { get; }
-	}
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  public interface IErrorMarker : ITextSegmentMarker
+  {
+    Error Error { get; }
+  }
 
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	public interface ISmartTagMarker : ITextSegmentMarker
-	{
-		bool IsInsideSmartTag (double x, double y);
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  public interface ISmartTagMarker : ITextSegmentMarker
+  {
+    bool IsInsideSmartTag (double x, double y);
 
-		event EventHandler ShowPopup;
-		event EventHandler CancelPopup;
-	}
+    event EventHandler ShowPopup;
+    event EventHandler CancelPopup;
+  }
 
-	[Obsolete ("Use Visual Studio Editor APIs")]
-	public interface ILinkTextMarker : ITextSegmentMarker
-	{
-		bool OnlyShowLinkOnHover { get; set; }
-	}
+  [Obsolete ("Use Visual Studio Editor APIs")]
+  public interface ILinkTextMarker : ITextSegmentMarker
+  {
+    bool OnlyShowLinkOnHover { get; set; }
+  }
 }
 

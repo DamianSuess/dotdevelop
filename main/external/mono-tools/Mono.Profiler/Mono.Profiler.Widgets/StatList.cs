@@ -25,32 +25,32 @@ using Gtk;
 using Mono.Profiler;
 
 namespace Mono.Profiler.Widgets {
-	
-	internal class StatList : TreeView {
-		
-		StatStore store;
+  
+  internal class StatList : TreeView {
+    
+    StatStore store;
 
-		public StatList (ProfilerEventHandler data, DisplayOptions options) : base ()
-		{
-			store = new StatStore (data, options);
-			Model = new TreeModelAdapter (store);
-			Selection.SelectPath (new TreePath ("0"));
-			AppendColumn ("Percent", new CellRendererText (), "text", 1);
-			TreeViewColumn col = new TreeViewColumn ("Method", new CellRendererText (), "text", 0);
-			AppendColumn (col);
-			ExpanderColumn = col;
-			options.Changed += delegate { Model = new TreeModelAdapter (new StatStore (data, options)); };
-		}
+    public StatList (ProfilerEventHandler data, DisplayOptions options) : base ()
+    {
+      store = new StatStore (data, options);
+      Model = new TreeModelAdapter (store);
+      Selection.SelectPath (new TreePath ("0"));
+      AppendColumn ("Percent", new CellRendererText (), "text", 1);
+      TreeViewColumn col = new TreeViewColumn ("Method", new CellRendererText (), "text", 0);
+      AppendColumn (col);
+      ExpanderColumn = col;
+      options.Changed += delegate { Model = new TreeModelAdapter (new StatStore (data, options)); };
+    }
 
-		public IStatisticalHitItem SelectedItem {
-			get { 
-				TreeModel model;
-				TreePath[] paths = Selection.GetSelectedRows (out model);
-				return store [paths [0].Indices [0]];
-			}
-			set {
-				throw new NotImplementedException ();
-			}
-		}
-	}
+    public IStatisticalHitItem SelectedItem {
+      get { 
+        TreeModel model;
+        TreePath[] paths = Selection.GetSelectedRows (out model);
+        return store [paths [0].Indices [0]];
+      }
+      set {
+        throw new NotImplementedException ();
+      }
+    }
+  }
 }

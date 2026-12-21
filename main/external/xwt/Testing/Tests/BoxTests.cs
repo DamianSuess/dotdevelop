@@ -28,66 +28,66 @@ using NUnit.Framework;
 
 namespace Xwt
 {
-	public abstract class BoxTests: ContainerTests
-	{
-		public override Widget CreateWidget ()
-		{
-			var box = CreateBox ();
-			box.PackStart (new Label ("Hello Worlds"));
-			return box;
-		}
-		
-		protected override void AddChild (Widget parent, Widget child)
-		{
-			((Box)parent).Clear ();
-			((Box)parent).PackStart (child, true);
-		}
+  public abstract class BoxTests: ContainerTests
+  {
+    public override Widget CreateWidget ()
+    {
+      var box = CreateBox ();
+      box.PackStart (new Label ("Hello Worlds"));
+      return box;
+    }
+    
+    protected override void AddChild (Widget parent, Widget child)
+    {
+      ((Box)parent).Clear ();
+      ((Box)parent).PackStart (child, true);
+    }
 
-		public abstract Box CreateBox ();
+    public abstract Box CreateBox ();
 
-		protected abstract Rectangle AdjustedRect (Rectangle r);
+    protected abstract Rectangle AdjustedRect (Rectangle r);
 
-		public Rectangle ToScreenBounds (Window w, Rectangle r)
-		{
-			r = AdjustedRect (r);
-			var wb = w.ScreenBounds;
-			return r.Offset (wb.Location);
-		}
+    public Rectangle ToScreenBounds (Window w, Rectangle r)
+    {
+      r = AdjustedRect (r);
+      var wb = w.ScreenBounds;
+      return r.Offset (wb.Location);
+    }
 
-		Box PrepareBox (Window win)
-		{
-			win.Padding = 0;
-			win.Size = new Size (100, 100);
-			var box = CreateBox ();
-			win.Content = box;
-			return box;
-		}
+    Box PrepareBox (Window win)
+    {
+      win.Padding = 0;
+      win.Size = new Size (100, 100);
+      var box = CreateBox ();
+      win.Content = box;
+      return box;
+    }
 
-		[Test]
-		public void SinglePack ()
-		{
-			using (Window win = new Window ()) {
-				var box = PrepareBox (win);
-				SquareBox c = new SquareBox ();
-				box.PackStart (c);
-				ShowWindow (win);
+    [Test]
+    public void SinglePack ()
+    {
+      using (Window win = new Window ()) {
+        var box = PrepareBox (win);
+        SquareBox c = new SquareBox ();
+        box.PackStart (c);
+        ShowWindow (win);
 
-				Assert.AreEqual (ToScreenBounds (win, new Rectangle (0, 0, 10, 100)), c.ScreenBounds);
-			}
-		}
+        Assert.AreEqual (ToScreenBounds (win, new Rectangle (0, 0, 10, 100)), c.ScreenBounds);
+      }
+    }
 
-		[Test]
-		public void SinglePackExpand ()
-		{
-			using (Window win = new Window ()) {
-				var box = PrepareBox (win);
-				SquareBox c = new SquareBox ();
-				box.PackStart (c, true);
-				ShowWindow (win);
+    [Test]
+    public void SinglePackExpand ()
+    {
+      using (Window win = new Window ()) {
+        var box = PrepareBox (win);
+        SquareBox c = new SquareBox ();
+        box.PackStart (c, true);
+        ShowWindow (win);
 
-				Assert.AreEqual (ToScreenBounds (win, new Rectangle (0, 0, 100, 100)), c.ScreenBounds);
-			}
-		}
-	}
+        Assert.AreEqual (ToScreenBounds (win, new Rectangle (0, 0, 100, 100)), c.ScreenBounds);
+      }
+    }
+  }
 }
 

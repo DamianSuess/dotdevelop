@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateChangedEventTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase ()
-		{
-			Test<CreateChangedEventAction> (@"class TestClass
+  [TestFixture]
+  public class CreateChangedEventTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase ()
+    {
+      Test<CreateChangedEventAction> (@"class TestClass
 {
 	string test;
 	public string $Test {
@@ -65,12 +65,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestStaticClassCase ()
-		{
-			Test<CreateChangedEventAction> (@"static class TestClass
+    [Test]
+    public void TestStaticClassCase ()
+    {
+      Test<CreateChangedEventAction> (@"static class TestClass
 {
 	static string test;
 	public static string $Test {
@@ -101,12 +101,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
-	
-		[Test]
-		public void TestSealedCase ()
-		{
-			Test<CreateChangedEventAction> (@"sealed class TestClass
+    }
+  
+    [Test]
+    public void TestSealedCase ()
+    {
+      Test<CreateChangedEventAction> (@"sealed class TestClass
 {
 	string test;
 	public string $Test {
@@ -137,12 +137,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestWrongLocation()
-		{
-			TestWrongContext<CreateChangedEventAction> (@"class TestClass
+    [Test]
+    public void TestWrongLocation()
+    {
+      TestWrongContext<CreateChangedEventAction> (@"class TestClass
 {
 	string test;
 	public $string Test {
@@ -155,7 +155,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<CreateChangedEventAction> (@"class TestClass
+      TestWrongContext<CreateChangedEventAction> (@"class TestClass
 {
 	string test;
 	public string $FooBar.Test {
@@ -168,7 +168,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<CreateChangedEventAction> (@"class TestClass
+      TestWrongContext<CreateChangedEventAction> (@"class TestClass
 {
 	string test;
 	public string Test ${
@@ -180,8 +180,8 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-	}
+  }
 }
 

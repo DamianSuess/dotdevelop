@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class EnumUnderlyingTypeIsIntTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestCase()
-		{
-			Test<EnumUnderlyingTypeIsIntIssue>(@"
+  [TestFixture]
+  public class EnumUnderlyingTypeIsIntTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestCase()
+    {
+      Test<EnumUnderlyingTypeIsIntIssue>(@"
 public enum Foo : int
 {
 	Bar
@@ -45,24 +45,24 @@ public enum Foo
 {
 	Bar
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<EnumUnderlyingTypeIsIntIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<EnumUnderlyingTypeIsIntIssue>(@"
 // ReSharper disable once EnumUnderlyingTypeIsInt
 public enum Foo : int
 {
     Bar
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestNestedCase()
-		{
-			Test<EnumUnderlyingTypeIsIntIssue>(@"
+    [Test]
+    public void TestNestedCase()
+    {
+      Test<EnumUnderlyingTypeIsIntIssue>(@"
 class Outer
 {
 	public enum Foo : int
@@ -77,26 +77,26 @@ class Outer
 		Bar
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisabledForNoUnderlyingType()
-		{
-			Test<EnumUnderlyingTypeIsIntIssue>(@"
+    [Test]
+    public void TestDisabledForNoUnderlyingType()
+    {
+      Test<EnumUnderlyingTypeIsIntIssue>(@"
 public enum Foo
 {
 	Bar
 }", 0);
-		}
+    }
 
-		[Test]
-		public void TestDisabledForOtherTypes()
-		{
-			Test<EnumUnderlyingTypeIsIntIssue>(@"
+    [Test]
+    public void TestDisabledForOtherTypes()
+    {
+      Test<EnumUnderlyingTypeIsIntIssue>(@"
 public enum Foo : byte
 {
 	Bar
 }", 0);
-		}
-	}
+    }
+  }
 }

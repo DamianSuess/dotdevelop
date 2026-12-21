@@ -29,14 +29,14 @@ using System;
 
 namespace CompletionDbTest
 {
-	[Serializable]
-	public partial class PartialTest: ICloneable
-	{
-		public string Field2;
-		public string Property2 { get { return ""; } }
-		public event EventHandler Event2;
-		public void Method2 () { }
-		public class Inner2 {
-		}
-	}
+  [Serializable]
+  public partial class PartialTest: ICloneable
+  {
+    public string Field2;
+    public string Property2 { get { return ""; } }
+    public event EventHandler Event2;
+    public void Method2 () { }
+    public class Inner2 {
+    }
+  }
 }

@@ -29,15 +29,15 @@ using NuGet.Versioning;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class PackageManagementPackageReferenceExtensions
-	{
-		public static NuGetVersion GetNuGetVersion (this PackageManagementPackageReference packageReference)
-		{
-			if (!String.IsNullOrEmpty (packageReference.Version)) {
-				return new NuGetVersion (packageReference.Version);
-			}
-			return null;
-		}
-	}
+  internal static class PackageManagementPackageReferenceExtensions
+  {
+    public static NuGetVersion GetNuGetVersion (this PackageManagementPackageReference packageReference)
+    {
+      if (!String.IsNullOrEmpty (packageReference.Version)) {
+        return new NuGetVersion (packageReference.Version);
+      }
+      return null;
+    }
+  }
 }
 

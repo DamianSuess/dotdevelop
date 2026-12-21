@@ -28,77 +28,77 @@ using System;
 
 namespace MonoDevelop.Core
 {
-	[System.Diagnostics.DebuggerDisplay ("{id}")]
-	public readonly struct IconId: IEquatable<IconId>
-	{
-		public static readonly IconId Null = new IconId (null);
+  [System.Diagnostics.DebuggerDisplay ("{id}")]
+  public readonly struct IconId: IEquatable<IconId>
+  {
+    public static readonly IconId Null = new IconId (null);
 
-		public IconId (string id)
-		{
-			this.Name = id;
-		}
+    public IconId (string id)
+    {
+      this.Name = id;
+    }
 
-		public bool IsNull {
-			get { return Name == null; }
-		}
+    public bool IsNull {
+      get { return Name == null; }
+    }
 
-		public string Name { get; }
+    public string Name { get; }
 
-		public static implicit operator IconId (string name)
-		{
-			return new IconId (name);
-		}
+    public static implicit operator IconId (string name)
+    {
+      return new IconId (name);
+    }
 
-		public static implicit operator string (IconId icon)
-		{
-			return icon.Name;
-		}
+    public static implicit operator string (IconId icon)
+    {
+      return icon.Name;
+    }
 
-		public static bool operator == (IconId name1, IconId name2)
-		{
-			return name1.Name == name2.Name;
-		}
+    public static bool operator == (IconId name1, IconId name2)
+    {
+      return name1.Name == name2.Name;
+    }
 
-		public static bool operator != (IconId name1, IconId name2)
-		{
-			return name1.Name != name2.Name;
-		}
+    public static bool operator != (IconId name1, IconId name2)
+    {
+      return name1.Name != name2.Name;
+    }
 
-		public static bool operator == (IconId name1, string name2)
-		{
-			return name1.Name == name2;
-		}
+    public static bool operator == (IconId name1, string name2)
+    {
+      return name1.Name == name2;
+    }
 
-		public static bool operator != (IconId name1, string name2)
-		{
-			return name1.Name != name2;
-		}
+    public static bool operator != (IconId name1, string name2)
+    {
+      return name1.Name != name2;
+    }
 
-		public override bool Equals (object obj)
-		{
-			if (!(obj is IconId))
-				return false;
+    public override bool Equals (object obj)
+    {
+      if (!(obj is IconId))
+        return false;
 
-			IconId fn = (IconId) obj;
-			return Name == fn.Name;
-		}
+      IconId fn = (IconId) obj;
+      return Name == fn.Name;
+    }
 
-		public override int GetHashCode ( )
-		{
-			if (Name == null)
-				return 0;
-			return Name.GetHashCode ();
-		}
+    public override int GetHashCode ( )
+    {
+      if (Name == null)
+        return 0;
+      return Name.GetHashCode ();
+    }
 
-		public override string ToString ()
-		{
-			return Name;
-		}
+    public override string ToString ()
+    {
+      return Name;
+    }
 
-		bool IEquatable<IconId>.Equals (IconId other)
-		{
-			return this.Name == other.Name;
-		}
-	}
+    bool IEquatable<IconId>.Equals (IconId other)
+    {
+      return this.Name == other.Name;
+    }
+  }
 }
 

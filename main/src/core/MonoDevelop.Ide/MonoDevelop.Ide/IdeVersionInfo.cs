@@ -29,113 +29,113 @@ using System.Reflection;
 
 namespace MonoDevelop.Ide
 {
-	class IdeVersionInfo : ProductInformationProvider
-	{
-		static bool IsMono ()
-		{
-			return Type.GetType ("Mono.Runtime") != null;
-		}
+  class IdeVersionInfo : ProductInformationProvider
+  {
+    static bool IsMono ()
+    {
+      return Type.GetType ("Mono.Runtime") != null;
+    }
 
-		static string GetMonoVersionNumber ()
-		{
-			var t = Type.GetType ("Mono.Runtime"); 
-			if (t == null)
-				return "unknown";
-			var mi = t.GetMethod ("GetDisplayName", BindingFlags.NonPublic | BindingFlags.Static);
-			if (mi == null) {
-				LoggingService.LogError ("No Mono.Runtime.GetDisplayName method found.");
-				return "error";
-			}
-			return (string)mi.Invoke (null, null); 
-		}
-		
-		public static string GetGtkVersion ()
-		{
-			return Gtk.Global.MajorVersion + "." + Gtk.Global.MinorVersion + "." + Gtk.Global.MicroVersion;
-		}
-		
-		static string GetGtkTheme ()
-		{
-			var settings = Gtk.Settings.Default;
-			return settings != null ? settings.ThemeName : null;
-		}
+    static string GetMonoVersionNumber ()
+    {
+      var t = Type.GetType ("Mono.Runtime"); 
+      if (t == null)
+        return "unknown";
+      var mi = t.GetMethod ("GetDisplayName", BindingFlags.NonPublic | BindingFlags.Static);
+      if (mi == null) {
+        LoggingService.LogError ("No Mono.Runtime.GetDisplayName method found.");
+        return "error";
+      }
+      return (string)mi.Invoke (null, null); 
+    }
+    
+    public static string GetGtkVersion ()
+    {
+      return Gtk.Global.MajorVersion + "." + Gtk.Global.MinorVersion + "." + Gtk.Global.MicroVersion;
+    }
+    
+    static string GetGtkTheme ()
+    {
+      var settings = Gtk.Settings.Default;
+      return settings != null ? settings.ThemeName : null;
+    }
 
-		static string GetMonoUpdateInfo ()
-		{
-			try {
-				FilePath mscorlib = typeof (object).Assembly.Location;
-				var updateinfo = mscorlib.ParentDirectory.Combine ("../../../updateinfo").FullPath;
-				if (!System.IO.File.Exists (updateinfo))
-					return null;
-				var s = System.IO.File.ReadAllText (updateinfo).Split (new char[] {' '}, StringSplitOptions.RemoveEmptyEntries);
-				return s[s.Length - 1].Trim ();
-			} catch {
-			}
-			return null;
+    static string GetMonoUpdateInfo ()
+    {
+      try {
+        FilePath mscorlib = typeof (object).Assembly.Location;
+        var updateinfo = mscorlib.ParentDirectory.Combine ("../../../updateinfo").FullPath;
+        if (!System.IO.File.Exists (updateinfo))
+          return null;
+        var s = System.IO.File.ReadAllText (updateinfo).Split (new char[] {' '}, StringSplitOptions.RemoveEmptyEntries);
+        return s[s.Length - 1].Trim ();
+      } catch {
+      }
+      return null;
 
-		}
+    }
 
-		public override string Title => BrandingService.ApplicationLongName;
+    public override string Title => BrandingService.ApplicationLongName;
 
-		public override string Description {
-			get {
-				var sb = new System.Text.StringBuilder ();
-				sb.Append ("Version ");
-				sb.AppendLine (MonoDevelopVersion);
-				
-				sb.Append ("Installation UUID: ");
-				sb.AppendLine (SystemInformation.InstallationUuid);
-							
-				sb.Append ("\tGTK+ ");
-				sb.Append (GetGtkVersion ());
-				var gtkTheme = GetGtkTheme ();
-				if (!string.IsNullOrEmpty (gtkTheme))
-					sb.Append (" (").Append (gtkTheme).AppendLine (" theme)");
-				else
-					sb.AppendLine ();
+    public override string Description {
+      get {
+        var sb = new System.Text.StringBuilder ();
+        sb.Append ("Version ");
+        sb.AppendLine (MonoDevelopVersion);
+        
+        sb.Append ("Installation UUID: ");
+        sb.AppendLine (SystemInformation.InstallationUuid);
+              
+        sb.Append ("\tGTK+ ");
+        sb.Append (GetGtkVersion ());
+        var gtkTheme = GetGtkTheme ();
+        if (!string.IsNullOrEmpty (gtkTheme))
+          sb.Append (" (").Append (gtkTheme).AppendLine (" theme)");
+        else
+          sb.AppendLine ();
 
-				var nativeRuntime = IdeServices.DesktopService.GetNativeRuntimeDescription ();
-				if (!string.IsNullOrEmpty (nativeRuntime)) {
-					sb.Append ('\t');
-					sb.AppendLine (nativeRuntime);
-				}
+        var nativeRuntime = IdeServices.DesktopService.GetNativeRuntimeDescription ();
+        if (!string.IsNullOrEmpty (nativeRuntime)) {
+          sb.Append ('\t');
+          sb.AppendLine (nativeRuntime);
+        }
 
-				sb.Append ("\tGtkSharp ").Append (typeof (Gtk.Application).Assembly.GetName ().Version);
-				if (Platform.IsMac && IsMono ()) {
-					var pkgVer = GetMonoUpdateInfo ();
-					if (!string.IsNullOrEmpty (pkgVer)) {
-						sb.AppendLine ();
-						sb.Append ("\tPackage version: ");
-						sb.Append (pkgVer);
-					}
-				}
+        sb.Append ("\tGtkSharp ").Append (typeof (Gtk.Application).Assembly.GetName ().Version);
+        if (Platform.IsMac && IsMono ()) {
+          var pkgVer = GetMonoUpdateInfo ();
+          if (!string.IsNullOrEmpty (pkgVer)) {
+            sb.AppendLine ();
+            sb.Append ("\tPackage version: ");
+            sb.Append (pkgVer);
+          }
+        }
 
-				return sb.ToString (); 
-			}
-		}
-		
-		public static string MonoDevelopVersion {
-			get {
-				string v = "";
+        return sb.ToString (); 
+      }
+    }
+    
+    public static string MonoDevelopVersion {
+      get {
+        string v = "";
 #pragma warning disable 162
-				if (BuildInfo.Version != BuildInfo.VersionLabel)
-					v += BuildInfo.Version;
+        if (BuildInfo.Version != BuildInfo.VersionLabel)
+          v += BuildInfo.Version;
 #pragma warning restore 162
-				if (Runtime.Version.Revision >= 0) {
-					if (v.Length > 0)
-						v += " ";
-					v += "build " + Runtime.Version.Revision;
-				}
-				if (v.Length == 0)
-					return BuildInfo.VersionLabel;
-				else
-					return BuildInfo.VersionLabel + " (" + v + ")";
-			}
-		}
+        if (Runtime.Version.Revision >= 0) {
+          if (v.Length > 0)
+            v += " ";
+          v += "build " + Runtime.Version.Revision;
+        }
+        if (v.Length == 0)
+          return BuildInfo.VersionLabel;
+        else
+          return BuildInfo.VersionLabel + " (" + v + ")";
+      }
+    }
 
-		public override string Version => BuildInfo.FullVersion;
+    public override string Version => BuildInfo.FullVersion;
 
-		protected override FilePath UpdateInfoFile => "./Contents/MacOS/updateinfo";
-	}
+    protected override FilePath UpdateInfoFile => "./Contents/MacOS/updateinfo";
+  }
 }
 

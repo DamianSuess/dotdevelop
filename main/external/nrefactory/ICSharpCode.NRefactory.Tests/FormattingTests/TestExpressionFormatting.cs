@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture]
-	public class TestExpressionFormatting : TestBase
-	{
-		[Test]
-		public void TestPointerType ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"unsafe class Test
+  [TestFixture]
+  public class TestExpressionFormatting : TestBase
+  {
+    [Test]
+    public void TestPointerType ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"unsafe class Test
 {
 	byte *foo;
 
@@ -54,13 +54,13 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		Test** bar;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNullableType ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"unsafe class Test
+    [Test]
+    public void TestNullableType ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"unsafe class Test
 {
 	byte ?foo;
 
@@ -77,15 +77,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		int? bar;
 	}
 }");
-		}
+    }
 
 
-		
-		[Test]
-		public void TestArrayInitializer ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"using System.Collections.Generic;
+    
+    [Test]
+    public void TestArrayInitializer ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"using System.Collections.Generic;
 
 class Test
 {
@@ -108,13 +108,13 @@ class Test
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestNoUneccessaryChangesToImplicitArrayInitializer ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			const string input = @"using System.Collections.Generic;
+    [Test]
+    public void TestNoUneccessaryChangesToImplicitArrayInitializer ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      const string input = @"using System.Collections.Generic;
 
 class Test
 {
@@ -124,16 +124,16 @@ class Test
 	}
 }";
 
-			TestNoUnnecessaryChanges(policy, input);
-		}
+      TestNoUnnecessaryChanges(policy, input);
+    }
 
 
-		[Test]
-		public void TestAllowOneLinedArrayInitialziers ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			policy.AllowOneLinedArrayInitialziers = true;
-			Test (policy, @"using System.Collections.Generic;
+    [Test]
+    public void TestAllowOneLinedArrayInitialziers ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      policy.AllowOneLinedArrayInitialziers = true;
+      Test (policy, @"using System.Collections.Generic;
 
 class Test
 {
@@ -150,13 +150,13 @@ class Test
 		var list = new List<int> { 1, 2, 3, 4 };
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestMemberReferenceFormatting ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"
+    [Test]
+    public void TestMemberReferenceFormatting ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"
 class Test
 {
 	void Init ()
@@ -171,15 +171,15 @@ class Test
 		System.Console.WriteLine ();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void AnonymousBlocksAsParameter ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
+    [Test]
+    public void AnonymousBlocksAsParameter ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -204,17 +204,17 @@ test
 		);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestAnonymousMethodBlocks ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+    [Test]
+    public void TestAnonymousMethodBlocks ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
 
-			policy.AnonymousMethodBraceStyle = BraceStyle.NextLine;
+      policy.AnonymousMethodBraceStyle = BraceStyle.NextLine;
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -229,16 +229,16 @@ test
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestLambdaBraceStyle ()
-		{
-			CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
+    [Test]
+    public void TestLambdaBraceStyle ()
+    {
+      CSharpFormattingOptions policy = FormattingOptionsFactory.CreateMono ();
 
-			policy.AnonymousMethodBraceStyle = BraceStyle.NextLine;
+      policy.AnonymousMethodBraceStyle = BraceStyle.NextLine;
 
-			Test (policy, @"class Test
+      Test (policy, @"class Test
 {
 	Test TestMethod ()
 	{
@@ -253,13 +253,13 @@ test
 		};
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestBinaryExpressionsInInitializer ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"class Test
+    [Test]
+    public void TestBinaryExpressionsInInitializer ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"class Test
 {
 	private void Foo ()
 	{
@@ -280,13 +280,13 @@ test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestBinaryExpressionsInInitializerBreakAfterAssign ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"class Test
+    [Test]
+    public void TestBinaryExpressionsInInitializerBreakAfterAssign ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"class Test
 {
 	private void Foo ()
 	{
@@ -315,13 +315,13 @@ test
 	}
 }
 ");
-			}
+      }
 
-		[Test]
-		public void TestBinaryExpressionsInInitializerWithParenthesizedExpr ()
-		{
-			var policy = FormattingOptionsFactory.CreateMono ();
-			Test (policy, @"class Test
+    [Test]
+    public void TestBinaryExpressionsInInitializerWithParenthesizedExpr ()
+    {
+      var policy = FormattingOptionsFactory.CreateMono ();
+      Test (policy, @"class Test
 {
 	private void Foo ()
 	{
@@ -342,13 +342,13 @@ test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestArrayInitializerFormattingBugSimple ()
-		{
-			var policy = FormattingOptionsFactory.CreateSharpDevelop ();
-			Test (policy, @"class Test
+    [Test]
+    public void TestArrayInitializerFormattingBugSimple ()
+    {
+      var policy = FormattingOptionsFactory.CreateSharpDevelop ();
+      Test (policy, @"class Test
 {
 	static readonly AstNode forPattern =
 		new Choice {
@@ -371,7 +371,7 @@ test
 		};
 }
 ");
-		}
-	}
+    }
+  }
 }
 

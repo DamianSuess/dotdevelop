@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertAsToCastTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<ConvertAsToCastAction> (@"
+  [TestFixture]
+  public class ConvertAsToCastTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<ConvertAsToCastAction> (@"
 using System;
 class TestClass
 {
@@ -53,46 +53,46 @@ class TestClass
 		var b = (Exception)a;
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemoveParentheses ()
-		{
-			string input = @"
+    [Test]
+    public void TestRemoveParentheses ()
+    {
+      string input = @"
 class TestClass {
 	void TestMethod (object o)
 	{
 		var b = 1 + (o $as TestClass);
 	}
 }";
-			string output = @"
+      string output = @"
 class TestClass {
 	void TestMethod (object o)
 	{
 		var b = 1 + (TestClass)o;
 	}
 }";
-			Test<ConvertAsToCastAction> (input, output);
-		}
+      Test<ConvertAsToCastAction> (input, output);
+    }
 
-		[Test]
-		public void TestInsertParentheses ()
-		{
-			string input = @"
+    [Test]
+    public void TestInsertParentheses ()
+    {
+      string input = @"
 class TestClass {
 	void TestMethod (object o)
 	{
 		var b = 1 + o $as TestClass;
 	}
 }";
-			string output = @"
+      string output = @"
 class TestClass {
 	void TestMethod (object o)
 	{
 		var b = (TestClass)(1 + o);
 	}
 }";
-			Test<ConvertAsToCastAction> (input, output);
-		}
-	}
+      Test<ConvertAsToCastAction> (input, output);
+    }
+  }
 }

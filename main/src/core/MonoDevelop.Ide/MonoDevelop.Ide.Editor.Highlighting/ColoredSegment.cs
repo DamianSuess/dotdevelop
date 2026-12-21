@@ -31,58 +31,58 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	/// <summary>
-	/// A colored segment is used in the highlighter to specify a color scheme style to a specfic part of text.
-	/// </summary>
-	[Obsolete ("Old editor")]
-	public sealed class ColoredSegment : AbstractSegment
-	{
-		readonly ScopeStack scopeStack;
+  /// <summary>
+  /// A colored segment is used in the highlighter to specify a color scheme style to a specfic part of text.
+  /// </summary>
+  [Obsolete ("Old editor")]
+  public sealed class ColoredSegment : AbstractSegment
+  {
+    readonly ScopeStack scopeStack;
 
-		/// <summary>
-		/// Gets the color style. The style is looked up in the current color scheme.
-		/// </summary>
-		public string ColorStyleKey {
-			get {
-				return scopeStack.IsEmpty ? "" : scopeStack.Peek ();
-			}
-		}
+    /// <summary>
+    /// Gets the color style. The style is looked up in the current color scheme.
+    /// </summary>
+    public string ColorStyleKey {
+      get {
+        return scopeStack.IsEmpty ? "" : scopeStack.Peek ();
+      }
+    }
 
-		internal ScopeStack ScopeStack {
-			get {
-				return scopeStack;
-			}
-		}
+    internal ScopeStack ScopeStack {
+      get {
+        return scopeStack;
+      }
+    }
 
-		public ColoredSegment (int offset, int length, ScopeStack scopeStack) : base (offset, length)
-		{
-			this.scopeStack = scopeStack;
-		}
+    public ColoredSegment (int offset, int length, ScopeStack scopeStack) : base (offset, length)
+    {
+      this.scopeStack = scopeStack;
+    }
 
-		public ColoredSegment (ISegment segment, ScopeStack scopeStack) : base (segment)
-		{
-			this.scopeStack = scopeStack;
-		}
+    public ColoredSegment (ISegment segment, ScopeStack scopeStack) : base (segment)
+    {
+      this.scopeStack = scopeStack;
+    }
 
-		public ColoredSegment WithOffsetAndLength (int offset, int length)
-		{
-			return new ColoredSegment (offset, length, scopeStack);
-		}
+    public ColoredSegment WithOffsetAndLength (int offset, int length)
+    {
+      return new ColoredSegment (offset, length, scopeStack);
+    }
 
-		public ColoredSegment WithOffset (int offset)
-		{
-			return new ColoredSegment (offset, Length, scopeStack);
-		}
+    public ColoredSegment WithOffset (int offset)
+    {
+      return new ColoredSegment (offset, Length, scopeStack);
+    }
 
-		public ColoredSegment WithLength (int length)
-		{
-			return new ColoredSegment (Offset, length, scopeStack);
-		}
+    public ColoredSegment WithLength (int length)
+    {
+      return new ColoredSegment (Offset, length, scopeStack);
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[ColoredSegment: Offset={0}, Length={1},ColorStyleKey={2}]", Offset, Length, ColorStyleKey);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[ColoredSegment: Offset={0}, Length={1},ColorStyleKey={2}]", Offset, Length, ColorStyleKey);
+    }
 
 }
 }

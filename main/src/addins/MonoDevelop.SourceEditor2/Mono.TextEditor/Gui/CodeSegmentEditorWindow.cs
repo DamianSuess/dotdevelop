@@ -28,85 +28,85 @@ using Mono.TextEditor.Highlighting;
 using MonoDevelop.Ide.Editor.Highlighting;
 namespace Mono.TextEditor
 {
-	class CodeSegmentEditorWindow : Gtk.Window
-	{
-		MonoTextEditor codeSegmentEditor = new MonoTextEditor ();
-		
-		internal ISyntaxHighlighting SyntaxMode {
-			get {
-				return codeSegmentEditor.Document.SyntaxMode;
-			}
-			set {
-				codeSegmentEditor.Document.SyntaxMode = value;
-			}
-		}
-		
-		public string Text {
-			get {
-				return codeSegmentEditor.Document.Text;
-			}
-			set {
-				codeSegmentEditor.Document.Text = value;
-			}
-		}
-		
-		public CodeSegmentEditorWindow (MonoTextEditor editor) : base (Gtk.WindowType.Toplevel)
-		{
-			Gtk.ScrolledWindow scrolledWindow = new Gtk.ScrolledWindow ();
-			scrolledWindow.Child = codeSegmentEditor;
-			scrolledWindow.ShadowType = Gtk.ShadowType.In;
-			Child = scrolledWindow;
-			codeSegmentEditor.Realize ();
-			((SimpleEditMode)codeSegmentEditor.CurrentMode).AddBinding (Gdk.Key.Escape, Close, true);
-			TextEditorOptions options = new TextEditorOptions (true);
-			options.FontName = editor.Options.FontName;
-			options.EditorThemeName = editor.Options.EditorThemeName;
-			options.ShowRuler =  false;
-			options.ShowLineNumberMargin = false;
-			options.ShowFoldMargin = false;
-			options.ShowIconMargin = false;
-			options.Zoom = 0.8;
-			codeSegmentEditor.Document.MimeType = editor.MimeType;
-			codeSegmentEditor.Document.IsReadOnly = true;
-			codeSegmentEditor.Options = options;
-			
-			codeSegmentEditor.KeyPressEvent += delegate(object o, Gtk.KeyPressEventArgs args) {
-				if (args.Event.Key == Gdk.Key.Escape)
-					Destroy ();
-				
-			};
-			Gtk.Widget parent = editor.Parent;
-			while (parent != null && !(parent is Gtk.Window))
-				parent = parent.Parent;
-			if (parent is Gtk.Window)
-				this.TransientFor = (Gtk.Window)parent;
-			this.SkipTaskbarHint = true;
-			this.Decorated = false;
-			Gdk.Pointer.Grab (this.GdkWindow, true, Gdk.EventMask.ButtonPressMask | Gdk.EventMask.ButtonReleaseMask | Gdk.EventMask.PointerMotionMask | Gdk.EventMask.EnterNotifyMask | Gdk.EventMask.LeaveNotifyMask, null, null, Gtk.Global.CurrentEventTime);
-			Gtk.Grab.Add (this);
-			GrabBrokenEvent += delegate {
-				Destroy ();
-			};
-			codeSegmentEditor.GrabFocus ();
-		}
-		
-		public void Close (TextEditorData data)
-		{
-			Destroy ();
-		}
-		
-		protected override bool OnFocusOutEvent (Gdk.EventFocus evnt)
-		{
-			Destroy ();
-			return base.OnFocusOutEvent (evnt);
-		}
+  class CodeSegmentEditorWindow : Gtk.Window
+  {
+    MonoTextEditor codeSegmentEditor = new MonoTextEditor ();
+    
+    internal ISyntaxHighlighting SyntaxMode {
+      get {
+        return codeSegmentEditor.Document.SyntaxMode;
+      }
+      set {
+        codeSegmentEditor.Document.SyntaxMode = value;
+      }
+    }
+    
+    public string Text {
+      get {
+        return codeSegmentEditor.Document.Text;
+      }
+      set {
+        codeSegmentEditor.Document.Text = value;
+      }
+    }
+    
+    public CodeSegmentEditorWindow (MonoTextEditor editor) : base (Gtk.WindowType.Toplevel)
+    {
+      Gtk.ScrolledWindow scrolledWindow = new Gtk.ScrolledWindow ();
+      scrolledWindow.Child = codeSegmentEditor;
+      scrolledWindow.ShadowType = Gtk.ShadowType.In;
+      Child = scrolledWindow;
+      codeSegmentEditor.Realize ();
+      ((SimpleEditMode)codeSegmentEditor.CurrentMode).AddBinding (Gdk.Key.Escape, Close, true);
+      TextEditorOptions options = new TextEditorOptions (true);
+      options.FontName = editor.Options.FontName;
+      options.EditorThemeName = editor.Options.EditorThemeName;
+      options.ShowRuler =  false;
+      options.ShowLineNumberMargin = false;
+      options.ShowFoldMargin = false;
+      options.ShowIconMargin = false;
+      options.Zoom = 0.8;
+      codeSegmentEditor.Document.MimeType = editor.MimeType;
+      codeSegmentEditor.Document.IsReadOnly = true;
+      codeSegmentEditor.Options = options;
+      
+      codeSegmentEditor.KeyPressEvent += delegate(object o, Gtk.KeyPressEventArgs args) {
+        if (args.Event.Key == Gdk.Key.Escape)
+          Destroy ();
+        
+      };
+      Gtk.Widget parent = editor.Parent;
+      while (parent != null && !(parent is Gtk.Window))
+        parent = parent.Parent;
+      if (parent is Gtk.Window)
+        this.TransientFor = (Gtk.Window)parent;
+      this.SkipTaskbarHint = true;
+      this.Decorated = false;
+      Gdk.Pointer.Grab (this.GdkWindow, true, Gdk.EventMask.ButtonPressMask | Gdk.EventMask.ButtonReleaseMask | Gdk.EventMask.PointerMotionMask | Gdk.EventMask.EnterNotifyMask | Gdk.EventMask.LeaveNotifyMask, null, null, Gtk.Global.CurrentEventTime);
+      Gtk.Grab.Add (this);
+      GrabBrokenEvent += delegate {
+        Destroy ();
+      };
+      codeSegmentEditor.GrabFocus ();
+    }
+    
+    public void Close (TextEditorData data)
+    {
+      Destroy ();
+    }
+    
+    protected override bool OnFocusOutEvent (Gdk.EventFocus evnt)
+    {
+      Destroy ();
+      return base.OnFocusOutEvent (evnt);
+    }
 
-		protected override void OnDestroyed ()
-		{
-			Gtk.Grab.Remove (this);
-			Gdk.Pointer.Ungrab (Gtk.Global.CurrentEventTime);
-			base.OnDestroyed ();
-		}
-	}
+    protected override void OnDestroyed ()
+    {
+      Gtk.Grab.Remove (this);
+      Gdk.Pointer.Ungrab (Gtk.Global.CurrentEventTime);
+      base.OnDestroyed ();
+    }
+  }
 }
 

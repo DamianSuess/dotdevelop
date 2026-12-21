@@ -55,89 +55,89 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class ToggleButtonBackend: ButtonBackend, IToggleButtonBackend
-	{
-		public ToggleButtonBackend ()
-		{
-		}
-		
-		public override void Initialize ()
-		{
-			Widget = new Gtk.ToggleButton ();
-			Widget.Show ();
-		}
-		
-		protected new Gtk.ToggleButton Widget {
-			get { return (Gtk.ToggleButton)base.Widget; }
-			set { base.Widget = value; }
-		}
-		
-		protected new IToggleButtonEventSink EventSink {
-			get { return (IToggleButtonEventSink)base.EventSink; }
-		}
-		
-		public bool Active {
-			get {
-				return Widget.Active;
-			}
-			set {
-				ignoreClickEvents = true;
-				if (value != Widget.Active)
-					ChangeImageIfDisclosure ();
-				Widget.Active = value;
-				ignoreClickEvents = false;
-			}
-		}
-		
-		public override void EnableEvent (object eventId)
-		{
-			base.EnableEvent (eventId);
-			if (eventId is ToggleButtonEvent) {
-				switch ((ToggleButtonEvent)eventId) {
-				case ToggleButtonEvent.Toggled: Widget.Toggled += HandleToggled; break;
-				}
-			}
-		}
-		
-		public override void DisableEvent (object eventId)
-		{
-			base.DisableEvent (eventId);
-			if (eventId is ToggleButtonEvent) {
-				switch ((ToggleButtonEvent)eventId) {
-				case ToggleButtonEvent.Toggled: Widget.Toggled -= HandleToggled; break;
-				}
-			}
-		}
+  public class ToggleButtonBackend: ButtonBackend, IToggleButtonBackend
+  {
+    public ToggleButtonBackend ()
+    {
+    }
+    
+    public override void Initialize ()
+    {
+      Widget = new Gtk.ToggleButton ();
+      Widget.Show ();
+    }
+    
+    protected new Gtk.ToggleButton Widget {
+      get { return (Gtk.ToggleButton)base.Widget; }
+      set { base.Widget = value; }
+    }
+    
+    protected new IToggleButtonEventSink EventSink {
+      get { return (IToggleButtonEventSink)base.EventSink; }
+    }
+    
+    public bool Active {
+      get {
+        return Widget.Active;
+      }
+      set {
+        ignoreClickEvents = true;
+        if (value != Widget.Active)
+          ChangeImageIfDisclosure ();
+        Widget.Active = value;
+        ignoreClickEvents = false;
+      }
+    }
+    
+    public override void EnableEvent (object eventId)
+    {
+      base.EnableEvent (eventId);
+      if (eventId is ToggleButtonEvent) {
+        switch ((ToggleButtonEvent)eventId) {
+        case ToggleButtonEvent.Toggled: Widget.Toggled += HandleToggled; break;
+        }
+      }
+    }
+    
+    public override void DisableEvent (object eventId)
+    {
+      base.DisableEvent (eventId);
+      if (eventId is ToggleButtonEvent) {
+        switch ((ToggleButtonEvent)eventId) {
+        case ToggleButtonEvent.Toggled: Widget.Toggled -= HandleToggled; break;
+        }
+      }
+    }
 
-		void HandleToggled (object sender, EventArgs e)
-		{
-			ChangeImageIfDisclosure ();
-			ApplicationContext.InvokeUserCode (EventSink.OnToggled);
-		}
-		
-		void ChangeImageIfDisclosure ()
-		{
-			if (((Button)Frontend).Type != ButtonType.Disclosure)
-				return;
-			
-			Gtk.ArrowType newArrowType = Gtk.ArrowType.None;
-			switch (((Gtk.Arrow)Widget.Image).ArrowType) {
-			case Gtk.ArrowType.Down:
-				newArrowType = Gtk.ArrowType.Up;
-				break;
-			case Gtk.ArrowType.Up:
-				newArrowType = Gtk.ArrowType.Down;
-				break;
-			case Gtk.ArrowType.Left:
-				newArrowType = Gtk.ArrowType.Right;
-				break;
-			case Gtk.ArrowType.Right:
-				newArrowType = Gtk.ArrowType.Left;
-				break;
-			}
-			Widget.Image = new Gtk.Arrow (newArrowType, Gtk.ShadowType.Out);
-			Widget.Image.ShowAll ();
-		}
-	}
+    void HandleToggled (object sender, EventArgs e)
+    {
+      ChangeImageIfDisclosure ();
+      ApplicationContext.InvokeUserCode (EventSink.OnToggled);
+    }
+    
+    void ChangeImageIfDisclosure ()
+    {
+      if (((Button)Frontend).Type != ButtonType.Disclosure)
+        return;
+      
+      Gtk.ArrowType newArrowType = Gtk.ArrowType.None;
+      switch (((Gtk.Arrow)Widget.Image).ArrowType) {
+      case Gtk.ArrowType.Down:
+        newArrowType = Gtk.ArrowType.Up;
+        break;
+      case Gtk.ArrowType.Up:
+        newArrowType = Gtk.ArrowType.Down;
+        break;
+      case Gtk.ArrowType.Left:
+        newArrowType = Gtk.ArrowType.Right;
+        break;
+      case Gtk.ArrowType.Right:
+        newArrowType = Gtk.ArrowType.Left;
+        break;
+      }
+      Widget.Image = new Gtk.Arrow (newArrowType, Gtk.ShadowType.Out);
+      Widget.Image.ShowAll ();
+    }
+  }
 }
 

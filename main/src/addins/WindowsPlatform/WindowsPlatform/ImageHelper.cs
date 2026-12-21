@@ -33,51 +33,51 @@ using Xwt.Drawing;
 
 namespace WindowsPlatform
 {
-	public static class ImageHelper
-	{
-		static Dictionary<string, Image> cachedIcons = new Dictionary<string, Image> ();
+  public static class ImageHelper
+  {
+    static Dictionary<string, Image> cachedIcons = new Dictionary<string, Image> ();
 
-		public static Image GetStockIcon (this IconId stockId)
-		{
-			if (stockId.IsNull)
-				return null;
-			Image image;
-			if (!cachedIcons.TryGetValue (stockId, out image)) {
-				var resourceName = stockId + ".png";
+    public static Image GetStockIcon (this IconId stockId)
+    {
+      if (stockId.IsNull)
+        return null;
+      Image image;
+      if (!cachedIcons.TryGetValue (stockId, out image)) {
+        var resourceName = stockId + ".png";
 
-				// first check if such a resource exists to avoid a first-chance exception
-				using (var stream = typeof (ImageHelper).Assembly.GetManifestResourceStream (resourceName)) {
-					if (stream != null) {
-						image = Image.FromResource (typeof (ImageHelper), resourceName);
-					}
-				}
+        // first check if such a resource exists to avoid a first-chance exception
+        using (var stream = typeof (ImageHelper).Assembly.GetManifestResourceStream (resourceName)) {
+          if (stream != null) {
+            image = Image.FromResource (typeof (ImageHelper), resourceName);
+          }
+        }
 
-				if (image == null) {
-					image = ImageService.GetIcon (stockId);
-				}
-			}
-			if (image == null)
-				throw new InvalidOperationException ("Icon not found: " + stockId);
-			cachedIcons [stockId] = image;
-			return image;
-		}
+        if (image == null) {
+          image = ImageService.GetIcon (stockId);
+        }
+      }
+      if (image == null)
+        throw new InvalidOperationException ("Icon not found: " + stockId);
+      cachedIcons [stockId] = image;
+      return image;
+    }
 
-		public static ImageSource GetImageSource (this IconId stockId, Xwt.IconSize size)
-		{
-			if (stockId.IsNull)
-				return null;
-			try {
-				return stockId.GetStockIcon ().WithSize (size).GetImageSource ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("Failed loading icon: " + stockId, ex);
-			}
-			return null;
-		}
+    public static ImageSource GetImageSource (this IconId stockId, Xwt.IconSize size)
+    {
+      if (stockId.IsNull)
+        return null;
+      try {
+        return stockId.GetStockIcon ().WithSize (size).GetImageSource ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("Failed loading icon: " + stockId, ex);
+      }
+      return null;
+    }
 
-		public static ImageSource GetImageSource (this Image image)
-		{
-			return (ImageSource)MonoDevelop.Platform.WindowsPlatform.WPFToolkit.GetNativeImage (image);
-		}
-	}
+    public static ImageSource GetImageSource (this Image image)
+    {
+      return (ImageSource)MonoDevelop.Platform.WindowsPlatform.WPFToolkit.GetNativeImage (image);
+    }
+  }
 }
 

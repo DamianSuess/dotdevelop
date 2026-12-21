@@ -30,27 +30,27 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class WorkspaceItemCreatedInformation
-	{
-		List<PackageReferencesForCreatedProject> packageReferencesForCreatedProjects = 
-			new List<PackageReferencesForCreatedProject> ();
+  class WorkspaceItemCreatedInformation
+  {
+    List<PackageReferencesForCreatedProject> packageReferencesForCreatedProjects = 
+      new List<PackageReferencesForCreatedProject> ();
 
-		public WorkspaceItemCreatedInformation (WorkspaceItem item)
-		{
-			WorkspaceItem = item;
-		}
+    public WorkspaceItemCreatedInformation (WorkspaceItem item)
+    {
+      WorkspaceItem = item;
+    }
 
-		public WorkspaceItem WorkspaceItem { get; private set; }
+    public WorkspaceItem WorkspaceItem { get; private set; }
 
-		public IList<PackageReferencesForCreatedProject> PackageReferencesForCreatedProjects {
-			get { return packageReferencesForCreatedProjects; }
-		}
+    public IList<PackageReferencesForCreatedProject> PackageReferencesForCreatedProjects {
+      get { return packageReferencesForCreatedProjects; }
+    }
 
-		public void AddPackageReferenceForCreatedProject (Project project, ProjectDescriptor projectDescriptor, ProjectCreateInformation createInfo)
-		{
-			var packageReference = new PackageReferencesForCreatedProject (project.Name, projectDescriptor.GetPackageReferences (createInfo));
-			packageReferencesForCreatedProjects.Add (packageReference);
-		}
-	}
+    public void AddPackageReferenceForCreatedProject (Project project, ProjectDescriptor projectDescriptor, ProjectCreateInformation createInfo)
+    {
+      var packageReference = new PackageReferencesForCreatedProject (project.Name, projectDescriptor.GetPackageReferences (createInfo));
+      packageReferencesForCreatedProjects.Add (packageReference);
+    }
+  }
 }
 

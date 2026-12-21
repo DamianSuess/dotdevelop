@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class MemberHidesStaticFromOuterClassIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			TestIssue<MemberHidesStaticFromOuterClassIssue>(@"
+  [TestFixture]
+  public class MemberHidesStaticFromOuterClassIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      TestIssue<MemberHidesStaticFromOuterClassIssue>(@"
 public class Foo
 {
 	public class Bar
@@ -45,13 +45,13 @@ public class Foo
 	public static string Test { get; set; }
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<MemberHidesStaticFromOuterClassIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<MemberHidesStaticFromOuterClassIssue>(@"
 public class Foo
 {
 	public class Bar
@@ -63,9 +63,9 @@ public class Foo
 	public static string Test { get; set; }
 }
 ");
-		}
+    }
 
 
-	}
+  }
 }
 

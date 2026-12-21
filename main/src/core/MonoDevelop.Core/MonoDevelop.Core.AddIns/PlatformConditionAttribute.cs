@@ -28,20 +28,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core
 {
-	public class PlatformConditionAttribute: CustomConditionAttribute
-	{
-		public PlatformConditionAttribute ([NodeAttribute ("value")] string platform)
-		{
-			this.Platform = platform;
-		}
+  public class PlatformConditionAttribute: CustomConditionAttribute
+  {
+    public PlatformConditionAttribute ([NodeAttribute ("value")] string platform)
+    {
+      this.Platform = platform;
+    }
 
-		[NodeAttribute ("value")]
-		public string Platform { get; set; }
+    [NodeAttribute ("value")]
+    public string Platform { get; set; }
 
-		[NodeAttribute ("minVersion")]
-		public string MinVersion { get; set; }
+    [NodeAttribute ("minVersion")]
+    public string MinVersion { get; set; }
 
-		[NodeAttribute ("maxVersion")]
-		public string MaxVersion { get; set; }
-	}
+    [NodeAttribute ("maxVersion")]
+    public string MaxVersion { get; set; }
+  }
 }

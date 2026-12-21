@@ -29,45 +29,45 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory
 {
-	[Serializable]
-	sealed class StructConstantValue<T> : IConstantValue, ISupportsInterning where T : struct
-	{
-		readonly ITypeReference type;
-		readonly T value;
+  [Serializable]
+  sealed class StructConstantValue<T> : IConstantValue, ISupportsInterning where T : struct
+  {
+    readonly ITypeReference type;
+    readonly T value;
 
-		public StructConstantValue(ITypeReference type, T value)
-		{
-			if (type == null)
-				throw new ArgumentNullException("type");
-			this.type = type;
-			this.value = value;
-		}
+    public StructConstantValue(ITypeReference type, T value)
+    {
+      if (type == null)
+        throw new ArgumentNullException("type");
+      this.type = type;
+      this.value = value;
+    }
 
-		public ResolveResult Resolve(ITypeResolveContext context)
-		{
-			return new ConstantResolveResult(type.Resolve(context), value);
-		}
+    public ResolveResult Resolve(ITypeResolveContext context)
+    {
+      return new ConstantResolveResult(type.Resolve(context), value);
+    }
 
-		[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase",
-			Justification = "The C# keyword is lower case")]
-		public override string ToString()
-		{
-			if (value is bool)
-				return value.ToString().ToLowerInvariant();
-			else
-				return value.ToString();
-		}
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Globalization", "CA1308:NormalizeStringsToUppercase",
+      Justification = "The C# keyword is lower case")]
+    public override string ToString()
+    {
+      if (value is bool)
+        return value.ToString().ToLowerInvariant();
+      else
+        return value.ToString();
+    }
 
-		int ISupportsInterning.GetHashCodeForInterning()
-		{
-			return type.GetHashCode() ^ value.GetHashCode ();
-		}
+    int ISupportsInterning.GetHashCodeForInterning()
+    {
+      return type.GetHashCode() ^ value.GetHashCode ();
+    }
 
-		bool ISupportsInterning.EqualsForInterning(ISupportsInterning other)
-		{
-			var scv = other as StructConstantValue<T>;
-			return scv != null && type == scv.type && Equals (value, scv.value);
-		}
-	}
+    bool ISupportsInterning.EqualsForInterning(ISupportsInterning other)
+    {
+      var scv = other as StructConstantValue<T>;
+      return scv != null && type == scv.type && Equals (value, scv.value);
+    }
+  }
 }
 

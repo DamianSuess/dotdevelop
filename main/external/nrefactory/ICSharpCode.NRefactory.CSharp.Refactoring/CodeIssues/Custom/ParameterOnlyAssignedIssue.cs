@@ -28,40 +28,40 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Parameter is only assigned",
-					   Description = "Parameter is assigned but its value is never used.",
-					   Category = IssueCategories.CodeQualityIssues,
-					   Severity = Severity.Warning)]
-	public class ParameterOnlyAssignedIssue : VariableOnlyAssignedIssue
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Parameter is only assigned",
+             Description = "Parameter is assigned but its value is never used.",
+             Category = IssueCategories.CodeQualityIssues,
+             Severity = Severity.Warning)]
+  public class ParameterOnlyAssignedIssue : VariableOnlyAssignedIssue
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		private class GatherVisitor : GatherVisitorBase<ParameterOnlyAssignedIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    private class GatherVisitor : GatherVisitorBase<ParameterOnlyAssignedIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitParameterDeclaration(ParameterDeclaration parameterDeclaration)
-			{
-				base.VisitParameterDeclaration(parameterDeclaration);
+      public override void VisitParameterDeclaration(ParameterDeclaration parameterDeclaration)
+      {
+        base.VisitParameterDeclaration(parameterDeclaration);
 
-				var resolveResult = ctx.Resolve(parameterDeclaration) as LocalResolveResult;
-				if (resolveResult == null)
-					return;
+        var resolveResult = ctx.Resolve(parameterDeclaration) as LocalResolveResult;
+        if (resolveResult == null)
+          return;
 
-				var parameterModifier = parameterDeclaration.ParameterModifier;
-				if (parameterModifier == ParameterModifier.Out || parameterModifier == ParameterModifier.Ref ||
-					!TestOnlyAssigned(ctx, parameterDeclaration.Parent, resolveResult.Variable)) {
-					return;
-				}
-				AddIssue(new CodeIssue(parameterDeclaration.NameToken, 
-					ctx.TranslateString("Parameter is assigned but its value is never used")));
-			}
-		}
-	}
+        var parameterModifier = parameterDeclaration.ParameterModifier;
+        if (parameterModifier == ParameterModifier.Out || parameterModifier == ParameterModifier.Ref ||
+          !TestOnlyAssigned(ctx, parameterDeclaration.Parent, resolveResult.Variable)) {
+          return;
+        }
+        AddIssue(new CodeIssue(parameterDeclaration.NameToken, 
+          ctx.TranslateString("Parameter is assigned but its value is never used")));
+      }
+    }
+  }
 }

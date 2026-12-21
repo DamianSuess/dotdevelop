@@ -33,41 +33,41 @@ using System.Text;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	/// <summary>
-	/// Tests that patches applied to Microsoft's XML Document Transformation (XDT)
-	/// library for Mono issues are working.
-	/// </summary>
-	[TestFixture]
-	public class XmlDocumentTransformTests
-	{
-		string RunTransform (string input, string xdt)
-		{
-			using (var transformation = new XmlTransformation (xdt, isTransformAFile: false, logger: null)) {
-				using (var document = new XmlTransformableDocument ()) {
-					document.PreserveWhitespace = true;
+  /// <summary>
+  /// Tests that patches applied to Microsoft's XML Document Transformation (XDT)
+  /// library for Mono issues are working.
+  /// </summary>
+  [TestFixture]
+  public class XmlDocumentTransformTests
+  {
+    string RunTransform (string input, string xdt)
+    {
+      using (var transformation = new XmlTransformation (xdt, isTransformAFile: false, logger: null)) {
+        using (var document = new XmlTransformableDocument ()) {
+          document.PreserveWhitespace = true;
 
-					document.Load (new StringReader (input));
+          document.Load (new StringReader (input));
 
-					bool succeeded = transformation.Apply(document);
-					if (succeeded) {
-						var writer = new StringWriter ();
-						document.Save (writer);
-						return writer.ToString ();
-					}
-					return null;
-				}
-			}
-		}
+          bool succeeded = transformation.Apply(document);
+          if (succeeded) {
+            var writer = new StringWriter ();
+            document.Save (writer);
+            return writer.ToString ();
+          }
+          return null;
+        }
+      }
+    }
 
-		/// <summary>
-		/// XDT change:
-		/// 
-		/// https://github.com/mrward/xdt/commit/b2c3b5383d589c3f79650a0cab93f88a8741b057
-		/// </summary>
-		[Test]
-		public void RemoveTransformShouldRemoveExistingXmlElements ()
-		{
-			string input =
+    /// <summary>
+    /// XDT change:
+    /// 
+    /// https://github.com/mrward/xdt/commit/b2c3b5383d589c3f79650a0cab93f88a8741b057
+    /// </summary>
+    [Test]
+    public void RemoveTransformShouldRemoveExistingXmlElements ()
+    {
+      string input =
 @"<?xml version=""1.0"" encoding=""utf-8""?>
 <configuration>
  <runtime>
@@ -81,7 +81,7 @@ namespace MonoDevelop.PackageManagement.Tests
 </configuration>
 ";
 
-				string xdt = 
+        string xdt = 
 @"<?xml version=""1.0"" encoding=""utf-8""?>
 <configuration xmlns:xdt=""http://schemas.microsoft.com/XML-Document-Transform"">
  <runtime>
@@ -93,23 +93,23 @@ namespace MonoDevelop.PackageManagement.Tests
   </runtime>
 </configuration>";
 
-			string output = RunTransform (input, xdt);
+      string output = RunTransform (input, xdt);
 
-			Assert.IsFalse (output.Contains ("WebPages"), output);
+      Assert.IsFalse (output.Contains ("WebPages"), output);
 
-			// Sanity check that the transform is returning something.
-			Assert.IsTrue (output.Contains ("assemblyBinding"), output);
-		}
+      // Sanity check that the transform is returning something.
+      Assert.IsTrue (output.Contains ("assemblyBinding"), output);
+    }
 
-		/// <summary>
-		/// XDT change:
-		/// 
-		/// https://github.com/mrward/xdt/commit/9ae2e113dc4140fa7da853436f42547795cfebb5
-		/// </summary>
-		[Test]
-		public void SetAttributesTransformShouldSetAttribute ()
-		{
-			string input =
+    /// <summary>
+    /// XDT change:
+    /// 
+    /// https://github.com/mrward/xdt/commit/9ae2e113dc4140fa7da853436f42547795cfebb5
+    /// </summary>
+    [Test]
+    public void SetAttributesTransformShouldSetAttribute ()
+    {
+      string input =
 @"<?xml version=""1.0"" encoding=""utf-8""?>
 <configuration>
 	<connectionStrings>
@@ -125,7 +125,7 @@ namespace MonoDevelop.PackageManagement.Tests
 </configuration>
 ";
 
-			string xdt = 
+      string xdt = 
 @"<?xml version=""1.0""?>
 <configuration xmlns:xdt=""http://schemas.microsoft.com/XML-Document-Transform"">
 	<connectionStrings>
@@ -138,10 +138,10 @@ namespace MonoDevelop.PackageManagement.Tests
 	</connectionStrings>
 </configuration>";
 
-			string output = RunTransform (input, xdt);
+      string output = RunTransform (input, xdt);
 
-			Assert.IsTrue (output.Contains ("deployed Web.config file"), output);
-		}
-	}
+      Assert.IsTrue (output.Contains ("deployed Web.config file"), output);
+    }
+  }
 }
 

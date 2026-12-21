@@ -31,115 +31,115 @@ using System.Collections.Generic;
 
 namespace Xwt.GtkBackend
 {
-	public class MenuBackend: IMenuBackend
-	{
-		Gtk.MenuShell menu;
-		
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			menu = new Gtk.Menu ();
-			menu.Visible = true;
-		}
+  public class MenuBackend: IMenuBackend
+  {
+    Gtk.MenuShell menu;
+    
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      menu = new Gtk.Menu ();
+      menu.Visible = true;
+    }
 
-		public Gtk.Menu Menu {
-			get {
-				if (menu is Gtk.Menu)
-					return (Gtk.Menu) menu;
-				Gtk.Menu newMenu = new Gtk.Menu ();
-				TransferProps (menu, newMenu);
-				foreach (var it in menu.Children) {
-					menu.Remove (it);
-					newMenu.Add (it);
-				}
-				menu = newMenu;
-				return newMenu;
-			}
-		}
-		
-		public Gtk.MenuBar MenuBar {
-			get {
-				if (menu is Gtk.MenuBar)
-					return (Gtk.MenuBar) menu;
-				Gtk.MenuBar bar = new Gtk.MenuBar ();
-				TransferProps (menu, bar);
-				foreach (var it in menu.Children) {
-					menu.Remove (it);
-					bar.Insert (it, -1);
-				}
-				menu = bar;
-				return bar;
-			}
-		}
+    public Gtk.Menu Menu {
+      get {
+        if (menu is Gtk.Menu)
+          return (Gtk.Menu) menu;
+        Gtk.Menu newMenu = new Gtk.Menu ();
+        TransferProps (menu, newMenu);
+        foreach (var it in menu.Children) {
+          menu.Remove (it);
+          newMenu.Add (it);
+        }
+        menu = newMenu;
+        return newMenu;
+      }
+    }
+    
+    public Gtk.MenuBar MenuBar {
+      get {
+        if (menu is Gtk.MenuBar)
+          return (Gtk.MenuBar) menu;
+        Gtk.MenuBar bar = new Gtk.MenuBar ();
+        TransferProps (menu, bar);
+        foreach (var it in menu.Children) {
+          menu.Remove (it);
+          bar.Insert (it, -1);
+        }
+        menu = bar;
+        return bar;
+      }
+    }
 
-		Pango.FontDescription customFont;
+    Pango.FontDescription customFont;
 
-		public virtual object Font {
-			get {
-#if XWT_GTKSHARP3				
-				return customFont ?? menu.Style.FontDesc;
+    public virtual object Font {
+      get {
+#if XWT_GTKSHARP3        
+        return customFont ?? menu.Style.FontDesc;
 #else
-				return customFont ?? menu.Style.FontDescription;
+        return customFont ?? menu.Style.FontDescription;
 #endif
-			}
-			set {
-				customFont = (Pango.FontDescription) value;
-				foreach (var item in menu.AllChildren) {
-					var bin = item as Gtk.Container;
-					if (bin != null)
-						foreach (Gtk.Widget w in bin.Children)
-							w.ModifyFont (customFont);
-				}
-			}
-		}
-		
-		void TransferProps (Gtk.MenuShell oldMenu, Gtk.MenuShell newMenu)
-		{
-			if (oldMenu.Visible)
-				newMenu.Show ();
-			if (!oldMenu.Sensitive)
-				newMenu.Sensitive = false;
-		}
+      }
+      set {
+        customFont = (Pango.FontDescription) value;
+        foreach (var item in menu.AllChildren) {
+          var bin = item as Gtk.Container;
+          if (bin != null)
+            foreach (Gtk.Widget w in bin.Children)
+              w.ModifyFont (customFont);
+        }
+      }
+    }
+    
+    void TransferProps (Gtk.MenuShell oldMenu, Gtk.MenuShell newMenu)
+    {
+      if (oldMenu.Visible)
+        newMenu.Show ();
+      if (!oldMenu.Sensitive)
+        newMenu.Sensitive = false;
+    }
 
-		public void InsertItem (int index, IMenuItemBackend menuItem)
-		{
-			Gtk.MenuItem item = ((MenuItemBackend)menuItem).MenuItem;
-			if (customFont != null)
-				foreach(Gtk.Widget w in item.AllChildren)
-					w.ModifyFont (customFont);
-			menu.Insert (item, index);
-		}
+    public void InsertItem (int index, IMenuItemBackend menuItem)
+    {
+      Gtk.MenuItem item = ((MenuItemBackend)menuItem).MenuItem;
+      if (customFont != null)
+        foreach(Gtk.Widget w in item.AllChildren)
+          w.ModifyFont (customFont);
+      menu.Insert (item, index);
+    }
 
-		public void RemoveItem (IMenuItemBackend menuItem)
-		{
-			Gtk.MenuItem item = ((MenuItemBackend)menuItem).MenuItem;
-			menu.Remove (item);
+    public void RemoveItem (IMenuItemBackend menuItem)
+    {
+      Gtk.MenuItem item = ((MenuItemBackend)menuItem).MenuItem;
+      menu.Remove (item);
 #if XWT_GTK3
-			item.Dispose ();
-#else			
-			item.Destroy ();
+      item.Dispose ();
+#else      
+      item.Destroy ();
 #endif
-		}
+    }
 
-		public void EnableEvent (object eventId)
-		{
-		}
+    public void EnableEvent (object eventId)
+    {
+    }
 
-		public void DisableEvent (object eventId)
-		{
-		}
-		
-		public void Popup ()
-		{
-			GtkWorkarounds.ShowContextMenu (Menu, null, Gdk.Rectangle.Zero);
-		}
-		
-		public void Popup (IWidgetBackend widget, double x, double y)
-		{
-			var target = widget as WidgetBackend;
-			if (target == null)
-				throw new ArgumentException ("Widget belongs to an unsupported Toolkit", nameof (widget));
-			GtkWorkarounds.ShowContextMenu (Menu, target.Widget, new Gdk.Rectangle ((int)x, (int)y, 0, 0));
-		}
-	}
+    public void DisableEvent (object eventId)
+    {
+    }
+    
+    public void Popup ()
+    {
+      GtkWorkarounds.ShowContextMenu (Menu, null, Gdk.Rectangle.Zero);
+    }
+    
+    public void Popup (IWidgetBackend widget, double x, double y)
+    {
+      var target = widget as WidgetBackend;
+      if (target == null)
+        throw new ArgumentException ("Widget belongs to an unsupported Toolkit", nameof (widget));
+      GtkWorkarounds.ShowContextMenu (Menu, target.Widget, new Gdk.Rectangle ((int)x, (int)y, 0, 0));
+    }
+  }
 }
 

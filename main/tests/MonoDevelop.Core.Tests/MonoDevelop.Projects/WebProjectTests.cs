@@ -31,24 +31,24 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	[TestFixture]
-	public class WebProjectTests : TestBase
-	{
-		/// <summary>
-		/// Package Management addin depends on the project type guids in the DotNetProject
-		/// so it can detect if a project is a web project or not.
-		/// </summary>
-		[Test]
-		public async Task LoadedWebProjectContainsWebProjectTypeGuid ()
-		{
-			string solutionFileName = Util.GetSampleProject ("WebProjectTest", "WebProjectTest.sln");
-			var solution = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			Project project = solution.GetAllProjects ().First ();
+  [TestFixture]
+  public class WebProjectTests : TestBase
+  {
+    /// <summary>
+    /// Package Management addin depends on the project type guids in the DotNetProject
+    /// so it can detect if a project is a web project or not.
+    /// </summary>
+    [Test]
+    public async Task LoadedWebProjectContainsWebProjectTypeGuid ()
+    {
+      string solutionFileName = Util.GetSampleProject ("WebProjectTest", "WebProjectTest.sln");
+      var solution = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      Project project = solution.GetAllProjects ().First ();
 
-			Assert.That (project.FlavorGuids, Contains.Item ("{349C5851-65DF-11DA-9384-00065B846F21}"));
+      Assert.That (project.FlavorGuids, Contains.Item ("{349C5851-65DF-11DA-9384-00065B846F21}"));
 
-			solution.Dispose ();
-		}
-	}
+      solution.Dispose ();
+    }
+  }
 }
 

@@ -30,33 +30,33 @@ using Microsoft.VisualStudio.LanguageServices.Implementation.Utilities;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	internal abstract class AbstractCheckBoxViewModel : AbstractNotifyPropertyChanged
-	{
-		private readonly string _truePreview;
-		private readonly string _falsePreview;
-		protected bool _isChecked;
+  internal abstract class AbstractCheckBoxViewModel : AbstractNotifyPropertyChanged
+  {
+    private readonly string _truePreview;
+    private readonly string _falsePreview;
+    protected bool _isChecked;
 
-		protected AbstractOptionPreviewViewModel Info { get; }
-		public IOption Option { get; }
-		public string Description { get; set; }
+    protected AbstractOptionPreviewViewModel Info { get; }
+    public IOption Option { get; }
+    public string Description { get; set; }
 
-		internal virtual string GetPreview () => _isChecked ? _truePreview : _falsePreview;
+    internal virtual string GetPreview () => _isChecked ? _truePreview : _falsePreview;
 
-		public AbstractCheckBoxViewModel (IOption option, string description, string preview, AbstractOptionPreviewViewModel info)
-			: this (option, description, preview, preview, info)
-		{
-		}
+    public AbstractCheckBoxViewModel (IOption option, string description, string preview, AbstractOptionPreviewViewModel info)
+      : this (option, description, preview, preview, info)
+    {
+    }
 
-		public AbstractCheckBoxViewModel (IOption option, string description, string truePreview, string falsePreview, AbstractOptionPreviewViewModel info)
-		{
-			_truePreview = truePreview;
-			_falsePreview = falsePreview;
+    public AbstractCheckBoxViewModel (IOption option, string description, string truePreview, string falsePreview, AbstractOptionPreviewViewModel info)
+    {
+      _truePreview = truePreview;
+      _falsePreview = falsePreview;
 
-			Info = info;
-			Option = option;
-			Description = description;
-		}
+      Info = info;
+      Option = option;
+      Description = description;
+    }
 
-		public abstract bool IsChecked { get; set; }
-	}
+    public abstract bool IsChecked { get; set; }
+  }
 }

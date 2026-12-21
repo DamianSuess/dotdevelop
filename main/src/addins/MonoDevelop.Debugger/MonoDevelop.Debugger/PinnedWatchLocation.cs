@@ -26,40 +26,40 @@
 
 namespace MonoDevelop.Debugger
 {
-	public class PinnedWatchLocation
-	{
-		public PinnedWatchLocation (string fileName)
-		{
-			FileName = fileName;
-		}
+  public class PinnedWatchLocation
+  {
+    public PinnedWatchLocation (string fileName)
+    {
+      FileName = fileName;
+    }
 
-		public PinnedWatchLocation (string fileName, int line, int column, int endLine, int endColumn)
-		{
-			FileName = fileName;
-			Line = line;
-			Column = column;
-			EndLine = endLine;
-			EndColumn = endColumn;
-		}
+    public PinnedWatchLocation (string fileName, int line, int column, int endLine, int endColumn)
+    {
+      FileName = fileName;
+      Line = line;
+      Column = column;
+      EndLine = endLine;
+      EndColumn = endColumn;
+    }
 
-		public string FileName {
-			get; private set;
-		}
+    public string FileName {
+      get; private set;
+    }
 
-		public int Line {
-			get; set;
-		}
+    public int Line {
+      get; set;
+    }
 
-		public int Column {
-			get; set;
-		}
+    public int Column {
+      get; set;
+    }
 
-		public int EndLine {
-			get; set;
-		}
+    public int EndLine {
+      get; set;
+    }
 
-		public int EndColumn {
-			get; set;
-		}
-	}
+    public int EndColumn {
+      get; set;
+    }
+  }
 }

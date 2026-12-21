@@ -23,52 +23,52 @@ using ICSharpCode.NRefactory.CSharp.TypeSystem;
 
 namespace ICSharpCode.NRefactory.TypeSystem
 {
-	public static class TypeSystemHelper
-	{
-		public static ICompilation CreateCompilation()
-		{
-			return CreateCompilation(new IUnresolvedFile[0]);
-		}
-		
-		public static ICompilation CreateCompilation(params IUnresolvedTypeDefinition[] unresolvedTypeDefinitions)
-		{
-			var unresolvedFile = new CSharpUnresolvedFile();
-			foreach (var typeDef in unresolvedTypeDefinitions)
-				unresolvedFile.TopLevelTypeDefinitions.Add(typeDef);
-			return CreateCompilation(unresolvedFile);
-		}
-		
-		public static ICompilation CreateCompilation(params IUnresolvedFile[] unresolvedFiles)
-		{
-			var pc = new CSharpProjectContent().AddOrUpdateFiles(unresolvedFiles);
-			pc = pc.AddAssemblyReferences(new [] { CecilLoaderTests.Mscorlib, CecilLoaderTests.SystemCore });
-			return pc.CreateCompilation();
-		}
-		
-		public static ITypeDefinition CreateCompilationAndResolve(IUnresolvedTypeDefinition unresolvedTypeDefinition)
-		{
-			var compilation = CreateCompilation(unresolvedTypeDefinition);
-			return compilation.MainAssembly.GetTypeDefinition(unresolvedTypeDefinition.FullTypeName);
-		}
-		
-		public static ICompilation CreateCompilationWithoutCorlib(params IUnresolvedTypeDefinition[] unresolvedTypeDefinitions)
-		{
-			var unresolvedFile = new CSharpUnresolvedFile();
-			foreach (var typeDef in unresolvedTypeDefinitions)
-				unresolvedFile.TopLevelTypeDefinitions.Add(typeDef);
-			return CreateCompilation(unresolvedFile);
-		}
-		
-		public static ICompilation CreateCompilationWithoutCorlib(params IUnresolvedFile[] unresolvedFiles)
-		{
-			var pc = new CSharpProjectContent().AddOrUpdateFiles(unresolvedFiles);
-			return pc.CreateCompilation();
-		}
-		
-		public static ITypeDefinition CreateCompilationWithoutCorlibAndResolve(IUnresolvedTypeDefinition unresolvedTypeDefinition)
-		{
-			var compilation = CreateCompilationWithoutCorlib(unresolvedTypeDefinition);
-			return compilation.MainAssembly.GetTypeDefinition(unresolvedTypeDefinition.FullTypeName);
-		}
-	}
+  public static class TypeSystemHelper
+  {
+    public static ICompilation CreateCompilation()
+    {
+      return CreateCompilation(new IUnresolvedFile[0]);
+    }
+    
+    public static ICompilation CreateCompilation(params IUnresolvedTypeDefinition[] unresolvedTypeDefinitions)
+    {
+      var unresolvedFile = new CSharpUnresolvedFile();
+      foreach (var typeDef in unresolvedTypeDefinitions)
+        unresolvedFile.TopLevelTypeDefinitions.Add(typeDef);
+      return CreateCompilation(unresolvedFile);
+    }
+    
+    public static ICompilation CreateCompilation(params IUnresolvedFile[] unresolvedFiles)
+    {
+      var pc = new CSharpProjectContent().AddOrUpdateFiles(unresolvedFiles);
+      pc = pc.AddAssemblyReferences(new [] { CecilLoaderTests.Mscorlib, CecilLoaderTests.SystemCore });
+      return pc.CreateCompilation();
+    }
+    
+    public static ITypeDefinition CreateCompilationAndResolve(IUnresolvedTypeDefinition unresolvedTypeDefinition)
+    {
+      var compilation = CreateCompilation(unresolvedTypeDefinition);
+      return compilation.MainAssembly.GetTypeDefinition(unresolvedTypeDefinition.FullTypeName);
+    }
+    
+    public static ICompilation CreateCompilationWithoutCorlib(params IUnresolvedTypeDefinition[] unresolvedTypeDefinitions)
+    {
+      var unresolvedFile = new CSharpUnresolvedFile();
+      foreach (var typeDef in unresolvedTypeDefinitions)
+        unresolvedFile.TopLevelTypeDefinitions.Add(typeDef);
+      return CreateCompilation(unresolvedFile);
+    }
+    
+    public static ICompilation CreateCompilationWithoutCorlib(params IUnresolvedFile[] unresolvedFiles)
+    {
+      var pc = new CSharpProjectContent().AddOrUpdateFiles(unresolvedFiles);
+      return pc.CreateCompilation();
+    }
+    
+    public static ITypeDefinition CreateCompilationWithoutCorlibAndResolve(IUnresolvedTypeDefinition unresolvedTypeDefinition)
+    {
+      var compilation = CreateCompilationWithoutCorlib(unresolvedTypeDefinition);
+      return compilation.MainAssembly.GetTypeDefinition(unresolvedTypeDefinition.FullTypeName);
+    }
+  }
 }

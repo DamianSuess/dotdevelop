@@ -35,35 +35,35 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads
 {
-	public class SolutionPad : TreeViewPad
-	{
-		public SolutionPad ()
-		{
-			IdeApp.Workspace.WorkspaceItemOpened += OnOpenWorkspace;
-			IdeApp.Workspace.WorkspaceItemClosed += OnCloseWorkspace;
-		}
-		
-		public override void Initialize (NodeBuilder[] builders, TreePadOption[] options, string contextMenuPath)
-		{
-			base.Initialize (builders, options, contextMenuPath);
-			foreach (WorkspaceItem it in IdeApp.Workspace.Items)
-				treeView.AddChild (it);
-			base.TreeView.Tree.Name = "solutionBrowserTree";
+  public class SolutionPad : TreeViewPad
+  {
+    public SolutionPad ()
+    {
+      IdeApp.Workspace.WorkspaceItemOpened += OnOpenWorkspace;
+      IdeApp.Workspace.WorkspaceItemClosed += OnCloseWorkspace;
+    }
+    
+    public override void Initialize (NodeBuilder[] builders, TreePadOption[] options, string contextMenuPath)
+    {
+      base.Initialize (builders, options, contextMenuPath);
+      foreach (WorkspaceItem it in IdeApp.Workspace.Items)
+        treeView.AddChild (it);
+      base.TreeView.Tree.Name = "solutionBrowserTree";
 
-			base.TreeView.Tree.SetCommonAccessibilityAttributes ("SolutionBrowserTree",
-			                                                     GettextCatalog.GetString ("Solution"),
-			                                                     GettextCatalog.GetString ("Explore the current solution's files and structure"));
-		}
-		
-		protected virtual void OnOpenWorkspace (object sender, WorkspaceItemEventArgs e)
-		{
-			if (treeView.GetNodeAtObject (e.Item) == null)
-				treeView.AddChild (e.Item);
-		}
+      base.TreeView.Tree.SetCommonAccessibilityAttributes ("SolutionBrowserTree",
+                                                           GettextCatalog.GetString ("Solution"),
+                                                           GettextCatalog.GetString ("Explore the current solution's files and structure"));
+    }
+    
+    protected virtual void OnOpenWorkspace (object sender, WorkspaceItemEventArgs e)
+    {
+      if (treeView.GetNodeAtObject (e.Item) == null)
+        treeView.AddChild (e.Item);
+    }
 
-		protected virtual void OnCloseWorkspace (object sender, WorkspaceItemEventArgs e)
-		{
-			treeView.RemoveChild (e.Item);
-		}
-	}
+    protected virtual void OnCloseWorkspace (object sender, WorkspaceItemEventArgs e)
+    {
+      treeView.RemoveChild (e.Item);
+    }
+  }
 }

@@ -30,13 +30,13 @@ using System.Text;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateMethodDeclarationTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestPrivateSimpleCreateMethod ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+  [TestFixture]
+  public class CreateMethodDeclarationTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestPrivateSimpleCreateMethod ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	int member = 5;
 	string Test { get; set; }
@@ -59,12 +59,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		NonExistantMethod (member, Test, 5);
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestStaticSimpleCreateMethod ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestStaticSimpleCreateMethod ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	public static void TestMethod ()
 	{
@@ -83,12 +83,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		NonExistantMethod (testLocalVar);
 	}
 }");
-		}
-		
-		[Test()]
-		public void TestGuessAssignmentReturnType ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    }
+    
+    [Test()]
+    public void TestGuessAssignmentReturnType ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	static void TestMethod ()
 	{
@@ -105,12 +105,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		int testLocalVar = NonExistantMethod ();
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestGuessAssignmentReturnTypeCase2 ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestGuessAssignmentReturnTypeCase2 ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	static void TestMethod ()
 	{
@@ -129,12 +129,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		testLocalVar = NonExistantMethod ();
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestGuessAssignmentReturnTypeCase3 ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestGuessAssignmentReturnTypeCase3 ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	static void TestMethod ()
 	{
@@ -151,13 +151,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		var testLocalVar = (string)NonExistantMethod ();
 	}
 }");
-		}
+    }
 
 
-		[Test()]
-		public void TestGuessParameterType ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestGuessParameterType ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -178,13 +178,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	void Test (int a) {}
 
 }");
-		}
+    }
 
 
-		[Test()]
-		public void TestCreateDelegateDeclarationIdentifierCase ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestCreateDelegateDeclarationIdentifierCase ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	public event MyDelegate MyEvent;
 
@@ -211,12 +211,12 @@ public delegate string MyDelegate (int a, object b);
 
 public delegate string MyDelegate (int a, object b);
 ");
-		}
+    }
 
-		[Test()]
-		public void TestCreateDelegateDeclarationMemberReferenceCase ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestCreateDelegateDeclarationMemberReferenceCase ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	public event MyDelegate MyEvent;
 
@@ -243,12 +243,12 @@ public delegate string MyDelegate (int a, object b);
 
 public delegate string MyDelegate (int a, object b);
 ");
-		}
-		
-		[Test()]
-		public void TestCreateDelegateDeclarationInOtherClassMemberReferenceCase ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class Foo {
+    }
+    
+    [Test()]
+    public void TestCreateDelegateDeclarationInOtherClassMemberReferenceCase ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class Foo {
 }
 
 class TestClass
@@ -281,12 +281,12 @@ class TestClass
 
 public delegate string MyDelegate (int a, object b);
 ");
-		}
+    }
 
-		[Test()]
-		public void TestRefOutCreateMethod ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestRefOutCreateMethod ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -305,12 +305,12 @@ public delegate string MyDelegate (int a, object b);
 		NonExistantMethod (ref a, out b);
 	}
 }");
-		}
-		
-		[Test()]
-		public void TestExternMethod ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    [Test()]
+    public void TestExternMethod ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"
 class FooBar
 {
@@ -342,12 +342,12 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		[Test()]
-		public void TestCreateInterfaceMethod ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    [Test()]
+    public void TestCreateInterfaceMethod ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"
 interface FooBar
 {
@@ -376,12 +376,12 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		[Test()]
-		public void TestCreateInStaticClassMethod ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    [Test()]
+    public void TestCreateInStaticClassMethod ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"
 static class FooBar
 {
@@ -411,17 +411,17 @@ class TestClass
 	}
 }
 ");
-		}
-		
+    }
+    
 
-		
-		/// <summary>
-		/// Bug 677522 - "Create Method" creates at wrong indent level
-		/// </summary>
-		[Test()]
-		public void TestBug677522 ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    
+    /// <summary>
+    /// Bug 677522 - "Create Method" creates at wrong indent level
+    /// </summary>
+    [Test()]
+    public void TestBug677522 ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"namespace Test {
 	class TestClass
 	{
@@ -445,15 +445,15 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		/// <summary>
-		/// Bug 677527 - "Create Method" uses fully qualified namespace when "using" statement exists
-		/// </summary>
-		[Test()]
-		public void TestBug677527 ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    /// <summary>
+    /// Bug 677527 - "Create Method" uses fully qualified namespace when "using" statement exists
+    /// </summary>
+    [Test()]
+    public void TestBug677527 ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"using System.Text;
 
 namespace Test {
@@ -483,18 +483,18 @@ namespace Test {
 	}
 }
 ");
-		}
-		
-		
-		/// <summary>
-		/// Bug 693949 - Create method uses the wrong type for param
-		/// </summary>
-		[Ignore("TODO")]
-		[Test()]
-		public void TestBug693949 ()
-		{
-			// the c# code isn't 100% correct since test isn't accessible in Main (can't call non static method from static member)
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    
+    /// <summary>
+    /// Bug 693949 - Create method uses the wrong type for param
+    /// </summary>
+    [Ignore("TODO")]
+    [Test()]
+    public void TestBug693949 ()
+    {
+      // the c# code isn't 100% correct since test isn't accessible in Main (can't call non static method from static member)
+      Test<CreateMethodDeclarationAction> (
 @"using System.Text;
 
 namespace Test {
@@ -531,15 +531,15 @@ namespace Test {
 	}
 }
 ");
-		}
-		
-		/// <summary>
-		/// Bug 469 - CreateMethod created a method incorrectly
-		/// </summary>
-		[Test()]
-		public void TestBug469 ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    /// <summary>
+    /// Bug 469 - CreateMethod created a method incorrectly
+    /// </summary>
+    [Test()]
+    public void TestBug469 ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"class Test
 {
 	public override string ToString ()
@@ -559,12 +559,12 @@ namespace Test {
 	}
 }
 ");
-		}
-		
-		[Test()]
-		public void TestTestGuessReturnReturnType ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    }
+    
+    [Test()]
+    public void TestTestGuessReturnReturnType ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"class Test
 {
 	public override string ToString ()
@@ -584,12 +584,12 @@ namespace Test {
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestStringParameterNameGuessing ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test()]
+    public void TestStringParameterNameGuessing ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	static void TestMethod ()
 	{
@@ -606,12 +606,12 @@ namespace Test {
 		NonExistantMethod (""Hello World!"");
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestMethodInFrameworkClass ()
-		{
-			TestWrongContext<CreateMethodDeclarationAction> (
+    [Test()]
+    public void TestMethodInFrameworkClass ()
+    {
+      TestWrongContext<CreateMethodDeclarationAction> (
 @"class TestClass
 {
 	void TestMethod ()
@@ -620,12 +620,12 @@ namespace Test {
 	}
 }
 ");
-		}
+    }
 
-		[Test()]
-		public void TestCreateMethodOutOfDelegateCreation ()
-		{
-			Test<CreateMethodDeclarationAction> (
+    [Test()]
+    public void TestCreateMethodOutOfDelegateCreation ()
+    {
+      Test<CreateMethodDeclarationAction> (
 @"using System;
 class Test
 {
@@ -647,13 +647,13 @@ class Test
 	}
 }
 ");
-		}
-		
-		[Test()]
-		public void TestStaticClassMethod ()
-		{
-			// Not 100% correct input code, but should work in that case as well.
-			Test<CreateMethodDeclarationAction> (@"static class TestClass
+    }
+    
+    [Test()]
+    public void TestStaticClassMethod ()
+    {
+      // Not 100% correct input code, but should work in that case as well.
+      Test<CreateMethodDeclarationAction> (@"static class TestClass
 {
 	public TestClass ()
 	{
@@ -670,13 +670,13 @@ class Test
 		Foo (5);
 	}
 }");
-		}
+    }
 
-		[Test()]
-		public void TestCreateFromIdentifierNestedInMethodCall ()
-		{
-			// Not 100% correct input code, but should work in that case as well.
-			Test<CreateMethodDeclarationAction> (@"namespace System {
+    [Test()]
+    public void TestCreateFromIdentifierNestedInMethodCall ()
+    {
+      // Not 100% correct input code, but should work in that case as well.
+      Test<CreateMethodDeclarationAction> (@"namespace System {
 	class TestClass
 	{
 		public void FooBar (object test)
@@ -697,12 +697,12 @@ class Test
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestEnumCase()
-		{
-			TestWrongContext<CreateMethodDeclarationAction>(@"
+    [Test]
+    public void TestEnumCase()
+    {
+      TestWrongContext<CreateMethodDeclarationAction>(@"
 enum AEnum { A }
 class Foo
 {
@@ -712,12 +712,12 @@ class Foo
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestPassNullArgument ()
-		{
-			Test<CreateMethodDeclarationAction> (@"class TestClass
+    [Test]
+    public void TestPassNullArgument ()
+    {
+      Test<CreateMethodDeclarationAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -734,10 +734,10 @@ class Foo
 		NonExistantMethod (null);
 	}
 }");
-		}
+    }
 
 
 
-	}
+  }
 }
 

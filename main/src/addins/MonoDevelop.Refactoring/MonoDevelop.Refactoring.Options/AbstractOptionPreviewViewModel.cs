@@ -47,238 +47,238 @@ using Roslyn.Utilities;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	internal abstract class AbstractOptionPreviewViewModel : AbstractNotifyPropertyChanged, IDisposable
-	{
-		private Ide.Editor.TextEditor _textViewHost;
-		private PreviewWorkspace curWorkspace;
-		private Microsoft.CodeAnalysis.Project project;
+  internal abstract class AbstractOptionPreviewViewModel : AbstractNotifyPropertyChanged, IDisposable
+  {
+    private Ide.Editor.TextEditor _textViewHost;
+    private PreviewWorkspace curWorkspace;
+    private Microsoft.CodeAnalysis.Project project;
 
-		public List<object> Items { get; set; }
-		public ObservableCollection<AbstractCodeStyleOptionViewModel> CodeStyleItems { get; set; }
+    public List<object> Items { get; set; }
+    public ObservableCollection<AbstractCodeStyleOptionViewModel> CodeStyleItems { get; set; }
 
-		public OptionSet Options { get; set; }
-		private readonly OptionSet _originalOptions;
+    public OptionSet Options { get; set; }
+    private readonly OptionSet _originalOptions;
 
-		protected AbstractOptionPreviewViewModel (OptionSet options, IServiceProvider serviceProvider, string language)
-		{
-			this.Options = options;
-			_originalOptions = options;
-			this.Items = new List<object> ();
-			this.CodeStyleItems = new ObservableCollection<AbstractCodeStyleOptionViewModel> ();
-			this.Language = language;
-			_textViewHost = TextEditorFactory.CreateNewEditor ();
-			_textViewHost.Options = DefaultSourceEditorOptions.PlainEditor;
-		}
+    protected AbstractOptionPreviewViewModel (OptionSet options, IServiceProvider serviceProvider, string language)
+    {
+      this.Options = options;
+      _originalOptions = options;
+      this.Items = new List<object> ();
+      this.CodeStyleItems = new ObservableCollection<AbstractCodeStyleOptionViewModel> ();
+      this.Language = language;
+      _textViewHost = TextEditorFactory.CreateNewEditor ();
+      _textViewHost.Options = DefaultSourceEditorOptions.PlainEditor;
+    }
 
-		internal OptionSet ApplyChangedOptions (OptionSet optionSet)
-		{
-			foreach (var optionKey in this.Options.GetChangedOptions (_originalOptions)) {
-				var value = this.Options.GetOption (optionKey);
-				if (value == null)
-					continue;
-				optionSet = optionSet.WithChangedOption (optionKey, value);
-			}
+    internal OptionSet ApplyChangedOptions (OptionSet optionSet)
+    {
+      foreach (var optionKey in this.Options.GetChangedOptions (_originalOptions)) {
+        var value = this.Options.GetOption (optionKey);
+        if (value == null)
+          continue;
+        optionSet = optionSet.WithChangedOption (optionKey, value);
+      }
 
-			return optionSet;
-		}
+      return optionSet;
+    }
 
-		public void SetOptionAndUpdatePreview<T> (T value, IOption option, string preview)
-		{
-			if (option is Option<CodeStyleOption<T>>) {
-				var opt = (CodeStyleOption<T>)BooleanCodeStyleOptionViewModel.GetOptionOrDefault (Options, option, Language);
-				opt.Value = value;
-				Options = Options.WithChangedOption ((Option<CodeStyleOption<T>>)option, opt);
-			} else if (option is PerLanguageOption<CodeStyleOption<T>>) {
-				var opt = (CodeStyleOption<T>)BooleanCodeStyleOptionViewModel.GetOptionOrDefault (Options, option, Language); // PerLanguageOption in unwrapped.
-				opt.Value = value;
-				Options = Options.WithChangedOption ((PerLanguageOption<CodeStyleOption<T>>)option, Language, opt);
-			} else if (option is Option<T>) {
-				Options = Options.WithChangedOption ((Option<T>)option, value);
-			} else if (option is PerLanguageOption<T>) {
-				Options = Options.WithChangedOption ((PerLanguageOption<T>)option, Language, value);
-			} else {
-				throw new InvalidOperationException ("Unexpected option type" + option);
-			}
+    public void SetOptionAndUpdatePreview<T> (T value, IOption option, string preview)
+    {
+      if (option is Option<CodeStyleOption<T>>) {
+        var opt = (CodeStyleOption<T>)BooleanCodeStyleOptionViewModel.GetOptionOrDefault (Options, option, Language);
+        opt.Value = value;
+        Options = Options.WithChangedOption ((Option<CodeStyleOption<T>>)option, opt);
+      } else if (option is PerLanguageOption<CodeStyleOption<T>>) {
+        var opt = (CodeStyleOption<T>)BooleanCodeStyleOptionViewModel.GetOptionOrDefault (Options, option, Language); // PerLanguageOption in unwrapped.
+        opt.Value = value;
+        Options = Options.WithChangedOption ((PerLanguageOption<CodeStyleOption<T>>)option, Language, opt);
+      } else if (option is Option<T>) {
+        Options = Options.WithChangedOption ((Option<T>)option, value);
+      } else if (option is PerLanguageOption<T>) {
+        Options = Options.WithChangedOption ((PerLanguageOption<T>)option, Language, value);
+      } else {
+        throw new InvalidOperationException ("Unexpected option type" + option);
+      }
 
-			UpdateDocument (preview);
-		}
+      UpdateDocument (preview);
+    }
 
-		public Ide.Editor.TextEditor TextViewHost {
-			get {
-				return _textViewHost;
-			}
+    public Ide.Editor.TextEditor TextViewHost {
+      get {
+        return _textViewHost;
+      }
 
-			private set {
-				// make sure we close previous view.
-				if (_textViewHost != null) {
-					_textViewHost.Dispose ();
-				}
+      private set {
+        // make sure we close previous view.
+        if (_textViewHost != null) {
+          _textViewHost.Dispose ();
+        }
 
-				SetProperty (ref _textViewHost, value);
-			}
-		}
+        SetProperty (ref _textViewHost, value);
+      }
+    }
 
-		public string Language { get; }
+    public string Language { get; }
 
-		public async void UpdatePreview (string text)
-		{
-			var workspace = new PreviewWorkspace (Ide.Composition.CompositionManager.Instance.HostServices);
-			var fileName = string.Format ("project.{0}", Language == "C#" ? "csproj" : "vbproj");
-			project = workspace.CurrentSolution.AddProject (fileName, "assembly.dll", Language);
+    public async void UpdatePreview (string text)
+    {
+      var workspace = new PreviewWorkspace (Ide.Composition.CompositionManager.Instance.HostServices);
+      var fileName = string.Format ("project.{0}", Language == "C#" ? "csproj" : "vbproj");
+      project = workspace.CurrentSolution.AddProject (fileName, "assembly.dll", Language);
 
-			// use the mscorlib, system, and system.core that are loaded in the current process.
-			string [] references =
-				{
-				"mscorlib",
-				"System",
-				"System.Core"
-			};
+      // use the mscorlib, system, and system.core that are loaded in the current process.
+      string [] references =
+        {
+        "mscorlib",
+        "System",
+        "System.Core"
+      };
 
-			var metadataService = workspace.Services.GetService<IMetadataService> ();
+      var metadataService = workspace.Services.GetService<IMetadataService> ();
 
-			var referenceAssemblies = Thread.GetDomain ().GetAssemblies ()
-				.Where (x => references.Contains (x.GetName (true).Name, StringComparer.OrdinalIgnoreCase))
-				.Select (a => metadataService.GetReference (a.Location, MetadataReferenceProperties.Assembly));
+      var referenceAssemblies = Thread.GetDomain ().GetAssemblies ()
+        .Where (x => references.Contains (x.GetName (true).Name, StringComparer.OrdinalIgnoreCase))
+        .Select (a => metadataService.GetReference (a.Location, MetadataReferenceProperties.Assembly));
 
-			project = project.WithMetadataReferences (referenceAssemblies);
+      project = project.WithMetadataReferences (referenceAssemblies);
 
-			var document = project.AddDocument ("document.cs", SourceText.From (text, Encoding.UTF8));
-			var formatted = Formatter.FormatAsync (document, this.Options).WaitAndGetResult (CancellationToken.None);
-			workspace.TryApplyChanges (project.Solution);
+      var document = project.AddDocument ("document.cs", SourceText.From (text, Encoding.UTF8));
+      var formatted = Formatter.FormatAsync (document, this.Options).WaitAndGetResult (CancellationToken.None);
+      workspace.TryApplyChanges (project.Solution);
 
-			TextViewHost.MimeType = "text/x-csharp";
-			TextViewHost.Text = (await document.GetTextAsync ()).ToString ();
-			TextViewHost.DocumentContext = new MyDocumentContext (workspace, document);
+      TextViewHost.MimeType = "text/x-csharp";
+      TextViewHost.Text = (await document.GetTextAsync ()).ToString ();
+      TextViewHost.DocumentContext = new MyDocumentContext (workspace, document);
 
-			TextViewHost.IsReadOnly = false;
-			for (int i = 1; i <= TextViewHost.LineCount; i++) {
-				var txt = TextViewHost.GetLineText (i);
-				if (txt == "//[" || txt == "//]") {
-					var line = TextViewHost.GetLine (i);
-					TextViewHost.RemoveText (line.Offset, line.LengthIncludingDelimiter);
-					i--;
-				}
-			}
-			TextViewHost.IsReadOnly = true;
-			if (curWorkspace != null) {
-				curWorkspace.Dispose ();
-			}
+      TextViewHost.IsReadOnly = false;
+      for (int i = 1; i <= TextViewHost.LineCount; i++) {
+        var txt = TextViewHost.GetLineText (i);
+        if (txt == "//[" || txt == "//]") {
+          var line = TextViewHost.GetLine (i);
+          TextViewHost.RemoveText (line.Offset, line.LengthIncludingDelimiter);
+          i--;
+        }
+      }
+      TextViewHost.IsReadOnly = true;
+      if (curWorkspace != null) {
+        curWorkspace.Dispose ();
+      }
 
-			this.curWorkspace = workspace;
-		}
+      this.curWorkspace = workspace;
+    }
 
-		class MyDocumentContext : DocumentContext
-		{
-			private PreviewWorkspace workspace;
-			private Document document;
+    class MyDocumentContext : DocumentContext
+    {
+      private PreviewWorkspace workspace;
+      private Document document;
 
-			public MyDocumentContext (PreviewWorkspace workspace, Document document)
-			{
-				this.workspace = workspace;
-				this.document = document;
-			}
+      public MyDocumentContext (PreviewWorkspace workspace, Document document)
+      {
+        this.workspace = workspace;
+        this.document = document;
+      }
 
-			public override string Name => document.Name;
+      public override string Name => document.Name;
 
-			public override MonoDevelop.Projects.Project Project => null;
+      public override MonoDevelop.Projects.Project Project => null;
 
-			[Obsolete]
-			public override Document AnalysisDocument => document;
+      [Obsolete]
+      public override Document AnalysisDocument => document;
 
-			[Obsolete]
-			public override ParsedDocument ParsedDocument => null;
+      [Obsolete]
+      public override ParsedDocument ParsedDocument => null;
 
-			public override void AttachToProject (MonoDevelop.Projects.Project project)
-			{
-			}
+      public override void AttachToProject (MonoDevelop.Projects.Project project)
+      {
+      }
 
-			public override OptionSet GetOptionSet ()
-			{
-				return null;
-			}
+      public override OptionSet GetOptionSet ()
+      {
+        return null;
+      }
 
-			[Obsolete]
-			public override void ReparseDocument ()
-			{
-			}
+      [Obsolete]
+      public override void ReparseDocument ()
+      {
+      }
 
-			[Obsolete]
-			public override Task<ParsedDocument> UpdateParseDocument ()
-			{
-				return new Task<ParsedDocument> (null);
-			}
-		}
+      [Obsolete]
+      public override Task<ParsedDocument> UpdateParseDocument ()
+      {
+        return new Task<ParsedDocument> (null);
+      }
+    }
 
-		//private static List<LineSpan> GetExposedLineSpans (ITextSnapshot textSnapshot)
-		//{
-		//	const string start = "//[";
-		//	const string end = "//]";
+    //private static List<LineSpan> GetExposedLineSpans (ITextSnapshot textSnapshot)
+    //{
+    //  const string start = "//[";
+    //  const string end = "//]";
 
-		//	var bufferText = textSnapshot.GetText ().ToString ();
+    //  var bufferText = textSnapshot.GetText ().ToString ();
 
-		//	var lineSpans = new List<LineSpan> ();
-		//	var lastEndIndex = 0;
+    //  var lineSpans = new List<LineSpan> ();
+    //  var lastEndIndex = 0;
 
-		//	while (true) {
-		//		var startIndex = bufferText.IndexOf (start, lastEndIndex, StringComparison.Ordinal);
-		//		if (startIndex == -1) {
-		//			break;
-		//		}
+    //  while (true) {
+    //    var startIndex = bufferText.IndexOf (start, lastEndIndex, StringComparison.Ordinal);
+    //    if (startIndex == -1) {
+    //      break;
+    //    }
 
-		//		var endIndex = bufferText.IndexOf (end, lastEndIndex, StringComparison.Ordinal);
+    //    var endIndex = bufferText.IndexOf (end, lastEndIndex, StringComparison.Ordinal);
 
-		//		var startLine = textSnapshot.GetLineNumberFromPosition (startIndex) + 1;
-		//		var endLine = textSnapshot.GetLineNumberFromPosition (endIndex);
+    //    var startLine = textSnapshot.GetLineNumberFromPosition (startIndex) + 1;
+    //    var endLine = textSnapshot.GetLineNumberFromPosition (endIndex);
 
-		//		lineSpans.Add (LineSpan.FromBounds (startLine, endLine));
-		//		lastEndIndex = endIndex + end.Length;
-		//	}
+    //    lineSpans.Add (LineSpan.FromBounds (startLine, endLine));
+    //    lastEndIndex = endIndex + end.Length;
+    //  }
 
-		//	return lineSpans;
-		//}
+    //  return lineSpans;
+    //}
 
-		public void Dispose ()
-		{
-			if (_textViewHost != null) {
-				_textViewHost.Dispose ();
-				_textViewHost = null;
-			}
-			if (curWorkspace != null) {
-				curWorkspace.Dispose ();
-				curWorkspace = null;
-			}
-		}
+    public void Dispose ()
+    {
+      if (_textViewHost != null) {
+        _textViewHost.Dispose ();
+        _textViewHost = null;
+      }
+      if (curWorkspace != null) {
+        curWorkspace.Dispose ();
+        curWorkspace = null;
+      }
+    }
 
-		private void UpdateDocument (string text)
-		{
-			UpdatePreview (text);
-		}
+    private void UpdateDocument (string text)
+    {
+      UpdatePreview (text);
+    }
 
-		//protected void AddParenthesesOption (
-		//	string language, OptionSet optionSet,
-		//	PerLanguageOption<CodeStyleOption<ParenthesesPreference>> languageOption,
-		//	string title, string [] examples, bool isIgnoreOption)
-		//{
-		//	var preferences = new List<ParenthesesPreference> ();
-		//	var codeStylePreferences = new List<CodeStylePreference> ();
+    //protected void AddParenthesesOption (
+    //  string language, OptionSet optionSet,
+    //  PerLanguageOption<CodeStyleOption<ParenthesesPreference>> languageOption,
+    //  string title, string [] examples, bool isIgnoreOption)
+    //{
+    //  var preferences = new List<ParenthesesPreference> ();
+    //  var codeStylePreferences = new List<CodeStylePreference> ();
 
-		//	if (isIgnoreOption) {
-		//		preferences.Add (ParenthesesPreference.Ignore);
-		//		codeStylePreferences.Add (new CodeStylePreference (ServicesVSResources.Ignore, isChecked: false));
-		//	} else {
-		//		preferences.Add (ParenthesesPreference.AlwaysForClarity);
-		//		codeStylePreferences.Add (new CodeStylePreference (ServicesVSResources.Always_for_clarity, isChecked: false));
-		//	}
+    //  if (isIgnoreOption) {
+    //    preferences.Add (ParenthesesPreference.Ignore);
+    //    codeStylePreferences.Add (new CodeStylePreference (ServicesVSResources.Ignore, isChecked: false));
+    //  } else {
+    //    preferences.Add (ParenthesesPreference.AlwaysForClarity);
+    //    codeStylePreferences.Add (new CodeStylePreference (ServicesVSResources.Always_for_clarity, isChecked: false));
+    //  }
 
-		//	preferences.Add (ParenthesesPreference.NeverIfUnnecessary);
-		//	codeStylePreferences.Add (new CodeStylePreference (
-		//		ServicesVSResources.Never_if_unnecessary,
-		//		isChecked: false));
+    //  preferences.Add (ParenthesesPreference.NeverIfUnnecessary);
+    //  codeStylePreferences.Add (new CodeStylePreference (
+    //    ServicesVSResources.Never_if_unnecessary,
+    //    isChecked: false));
 
-		//	CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ParenthesesPreference> (
-		//		languageOption, language, title, preferences.ToArray (),
-		//		examples, this, optionSet, ServicesVSResources.Parentheses_preferences_colon,
-		//		codeStylePreferences));
-		//}
-	}
+    //  CodeStyleItems.Add (new EnumCodeStyleOptionViewModel<ParenthesesPreference> (
+    //    languageOption, language, title, preferences.ToArray (),
+    //    examples, this, optionSet, ServicesVSResources.Parentheses_preferences_colon,
+    //    codeStylePreferences));
+    //}
+  }
 }

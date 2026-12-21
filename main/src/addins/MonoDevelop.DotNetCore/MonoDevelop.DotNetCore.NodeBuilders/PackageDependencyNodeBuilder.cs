@@ -32,67 +32,67 @@ using MonoDevelop.DotNetCore.Commands;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class PackageDependencyNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(PackageDependencyNode); }
-		}
+  class PackageDependencyNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(PackageDependencyNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var node = (PackageDependencyNode)dataObject;
-			return node.Name;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var node = (PackageDependencyNode)dataObject;
+      return node.Name;
+    }
 
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/DotNetCore/ContextMenu/ProjectPad/PackageDependency"; }
-		}
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/DotNetCore/ContextMenu/ProjectPad/PackageDependency"; }
+    }
 
-		public override Type CommandHandlerType {
-			get { return typeof(PackageDependencyNodeCommandHandler); }
-		}
+    public override Type CommandHandlerType {
+      get { return typeof(PackageDependencyNodeCommandHandler); }
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var node = (PackageDependencyNode)dataObject;
-			nodeInfo.Label = node.GetLabel ();
-			nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (node.GetIconId ());
-			nodeInfo.StatusSeverity = node.GetStatusSeverity ();
-			nodeInfo.StatusMessage = node.GetStatusMessage ();
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var node = (PackageDependencyNode)dataObject;
+      nodeInfo.Label = node.GetLabel ();
+      nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (node.GetIconId ());
+      nodeInfo.StatusSeverity = node.GetStatusSeverity ();
+      nodeInfo.StatusMessage = node.GetStatusMessage ();
 
-			IconId statusIconId = node.GetStatusIconId ();
-			if (statusIconId != IconId.Null)
-				nodeInfo.StatusIcon = Context.GetIcon (statusIconId);
-		}
+      IconId statusIconId = node.GetStatusIconId ();
+      if (statusIconId != IconId.Null)
+        nodeInfo.StatusIcon = Context.GetIcon (statusIconId);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			var node = (PackageDependencyNode)dataObject;
-			return node.HasDependencies ();
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      var node = (PackageDependencyNode)dataObject;
+      return node.HasDependencies ();
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			treeBuilder.AddChildren (GetPackageDependencyNodes (dataObject));
-		}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      treeBuilder.AddChildren (GetPackageDependencyNodes (dataObject));
+    }
 
-		IEnumerable<PackageDependencyNode> GetPackageDependencyNodes (object dataObject)
-		{
-			var node = (PackageDependencyNode)dataObject;
-			return node.GetDependencyNodes ();
-		}
+    IEnumerable<PackageDependencyNode> GetPackageDependencyNodes (object dataObject)
+    {
+      var node = (PackageDependencyNode)dataObject;
+      return node.GetDependencyNodes ();
+    }
 
-		/// <summary>
-		/// Ensure diagnostics appear first before NuGet package dependencies.
-		/// </summary>
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			var dependency = (PackageDependencyNode)node.DataItem;
-			if (dependency.IsDiagnostic)
-				return -500;
+    /// <summary>
+    /// Ensure diagnostics appear first before NuGet package dependencies.
+    /// </summary>
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      var dependency = (PackageDependencyNode)node.DataItem;
+      if (dependency.IsDiagnostic)
+        return -500;
 
-			return base.GetSortIndex (node);
-		}
-	}
+      return base.GetSortIndex (node);
+    }
+  }
 }

@@ -31,89 +31,89 @@ using System.Linq;
 
 namespace Xwt
 {
-	[BackendType (typeof(IRadioButtonMenuItemBackend))]
-	public class RadioButtonMenuItem: MenuItem
-	{
-		RadioButtonMenuItemGroup radioGroup;
+  [BackendType (typeof(IRadioButtonMenuItemBackend))]
+  public class RadioButtonMenuItem: MenuItem
+  {
+    RadioButtonMenuItemGroup radioGroup;
 
-		protected class RadioButtonMenuItemBackendHost: MenuItemBackendHost
-		{
-			protected override IEnumerable<object> GetDefaultEnabledEvents ()
-			{
-				// always enable clicked event for group logic
-				yield return MenuItemEvent.Clicked;
-			}
-		}
+    protected class RadioButtonMenuItemBackendHost: MenuItemBackendHost
+    {
+      protected override IEnumerable<object> GetDefaultEnabledEvents ()
+      {
+        // always enable clicked event for group logic
+        yield return MenuItemEvent.Clicked;
+      }
+    }
 
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new RadioButtonMenuItemBackendHost ();
-		}
-		
-		public RadioButtonMenuItem ()
-		{
-		}
-		
-		public RadioButtonMenuItem (Command command)
-		{
-			VerifyConstructorCall (this);
-			LoadCommandProperties (command);
-		}
-		
-		public RadioButtonMenuItem (string label)
-		{
-			VerifyConstructorCall (this);
-			Label = label;
-		}
-		
-		IRadioButtonMenuItemBackend Backend {
-			get { return (IRadioButtonMenuItemBackend) BackendHost.Backend; }
-		}
-		
-		[DefaultValue (true)]
-		public bool Checked {
-			get { return Backend.Checked; }
-			set {
-				Backend.Checked = value;
-				if (value)
-					ValidateCheckedValue ();
-			}
-		}
-		
-		public RadioButtonMenuItemGroup Group {
-			get { return radioGroup; }
-			set {
-				if (radioGroup != null)
-					radioGroup.Items.Remove (this);
-				radioGroup = value;
-				if (radioGroup != null) {
-					radioGroup.Items.Add (this);
-					if (Checked)
-						ValidateCheckedValue ();
-				}
-			}
-		}
-		
-		internal override void DoClick ()
-		{
-			ValidateCheckedValue ();
-			base.DoClick ();
-		}
-		
-		void ValidateCheckedValue ()
-		{
-			if (radioGroup != null) {
-				foreach (var rb in radioGroup.Items.OfType<RadioButtonMenuItem> ()) {
-					if (rb != this && rb.Checked)
-						rb.Checked = false;
-				}
-			}
-		}
-	}
-	
-	public class RadioButtonMenuItemGroup
-	{
-		internal List<object> Items = new List<object> ();
-	}
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new RadioButtonMenuItemBackendHost ();
+    }
+    
+    public RadioButtonMenuItem ()
+    {
+    }
+    
+    public RadioButtonMenuItem (Command command)
+    {
+      VerifyConstructorCall (this);
+      LoadCommandProperties (command);
+    }
+    
+    public RadioButtonMenuItem (string label)
+    {
+      VerifyConstructorCall (this);
+      Label = label;
+    }
+    
+    IRadioButtonMenuItemBackend Backend {
+      get { return (IRadioButtonMenuItemBackend) BackendHost.Backend; }
+    }
+    
+    [DefaultValue (true)]
+    public bool Checked {
+      get { return Backend.Checked; }
+      set {
+        Backend.Checked = value;
+        if (value)
+          ValidateCheckedValue ();
+      }
+    }
+    
+    public RadioButtonMenuItemGroup Group {
+      get { return radioGroup; }
+      set {
+        if (radioGroup != null)
+          radioGroup.Items.Remove (this);
+        radioGroup = value;
+        if (radioGroup != null) {
+          radioGroup.Items.Add (this);
+          if (Checked)
+            ValidateCheckedValue ();
+        }
+      }
+    }
+    
+    internal override void DoClick ()
+    {
+      ValidateCheckedValue ();
+      base.DoClick ();
+    }
+    
+    void ValidateCheckedValue ()
+    {
+      if (radioGroup != null) {
+        foreach (var rb in radioGroup.Items.OfType<RadioButtonMenuItem> ()) {
+          if (rb != this && rb.Checked)
+            rb.Checked = false;
+        }
+      }
+    }
+  }
+  
+  public class RadioButtonMenuItemGroup
+  {
+    internal List<object> Items = new List<object> ();
+  }
 }
 

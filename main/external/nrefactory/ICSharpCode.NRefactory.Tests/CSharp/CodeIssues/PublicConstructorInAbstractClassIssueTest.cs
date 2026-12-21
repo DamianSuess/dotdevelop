@@ -31,37 +31,37 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class PublicConstructorInAbstractClassIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"
+  [TestFixture]
+  public class PublicConstructorInAbstractClassIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"
 abstract class TestClass
 {
 	public TestClass ()
 	{
 	}
 }";
-			var output = @"
+      var output = @"
 abstract class TestClass
 {
 	protected TestClass ()
 	{
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			
-			CheckFix(context, issues, output);
-		}
-		
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      
+      CheckFix(context, issues, output);
+    }
+    
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"
 abstract class TestClass
 {
 	static TestClass ()
@@ -73,15 +73,15 @@ abstract class TestClass
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase3()
-		{
-			var input = @"
+      TestRefactoringContext context;
+      var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase3()
+    {
+      var input = @"
 abstract class TestClass
 {
 	public TestClass ()
@@ -97,7 +97,7 @@ abstract class TestClass
 		Console.WriteLine(str);
 	}
 }";
-			var output = @"
+      var output = @"
 abstract class TestClass
 {
 	protected TestClass ()
@@ -113,17 +113,17 @@ abstract class TestClass
 		Console.WriteLine(str);
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
-			Assert.AreEqual(2, issues.Count);
-			
-			CheckFix(context, issues, output);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
+      Assert.AreEqual(2, issues.Count);
+      
+      CheckFix(context, issues, output);
+    }
 
-		[Test]
-		public void TestResharperDisable()
-		{
-			var input = @"
+    [Test]
+    public void TestResharperDisable()
+    {
+      var input = @"
 //Resharper disable PublicConstructorInAbstractClass
 abstract class TestClass
 {
@@ -134,9 +134,9 @@ abstract class TestClass
 }
 ";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      TestRefactoringContext context;
+      var issues = GetIssues(new PublicConstructorInAbstractClassIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }

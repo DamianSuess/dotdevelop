@@ -26,18 +26,18 @@
 
 namespace MonoDevelop.AspNetCore.Scaffolding
 {
-	class FileField : ScaffolderField
-	{
-		public FileField (string commandLineName, string displayName, string filterWildcard) : base (commandLineName, displayName)
-		{
-			FilterWildcard = filterWildcard;
-		}
+  class FileField : ScaffolderField
+  {
+    public FileField (string commandLineName, string displayName, string filterWildcard) : base (commandLineName, displayName)
+    {
+      FilterWildcard = filterWildcard;
+    }
 
-		public string FilterWildcard { get; }
+    public string FilterWildcard { get; }
 
-		public override string SelectedValue {
-			get => string.IsNullOrWhiteSpace (base.SelectedValue) ? "" : "--layout " + base.SelectedValue;
-			set => base.SelectedValue = value;
+    public override string SelectedValue {
+      get => string.IsNullOrWhiteSpace (base.SelectedValue) ? "" : "--layout " + base.SelectedValue;
+      set => base.SelectedValue = value;
         }
-	}
+  }
 }

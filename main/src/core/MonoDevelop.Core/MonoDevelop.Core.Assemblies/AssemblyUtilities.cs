@@ -43,66 +43,66 @@ using System.Reflection.Metadata;
 
 namespace MonoDevelop.Core.Assemblies
 {
-	public static class AssemblyUtilities
-	{
-		static bool Is64BitPE (Machine machine)
-		{
-			return machine == Machine.Amd64 || machine == Machine.Arm64 || machine == Machine.IA64 || machine == Machine.Alpha64;
-		}
+  public static class AssemblyUtilities
+  {
+    static bool Is64BitPE (Machine machine)
+    {
+      return machine == Machine.Amd64 || machine == Machine.Arm64 || machine == Machine.IA64 || machine == Machine.Alpha64;
+    }
 
-		static bool TryReadPEHeaders (string assemblyPath, out PortableExecutableKinds peKind, out Machine machine)
-		{
-			peKind = default;
-			machine = default;
+    static bool TryReadPEHeaders (string assemblyPath, out PortableExecutableKinds peKind, out Machine machine)
+    {
+      peKind = default;
+      machine = default;
 
-			try {
-				if (!File.Exists (assemblyPath))
-					return false;
+      try {
+        if (!File.Exists (assemblyPath))
+          return false;
 
-				using (var reader = new PEReader (File.OpenRead (assemblyPath))) {
-					var peHeaders = reader.PEHeaders;
+        using (var reader = new PEReader (File.OpenRead (assemblyPath))) {
+          var peHeaders = reader.PEHeaders;
 
-					var corFlags = peHeaders.CorHeader.Flags;
-					if ((corFlags & CorFlags.ILOnly) != 0)
-						peKind |= PortableExecutableKinds.ILOnly;
+          var corFlags = peHeaders.CorHeader.Flags;
+          if ((corFlags & CorFlags.ILOnly) != 0)
+            peKind |= PortableExecutableKinds.ILOnly;
 
-					if ((corFlags & CorFlags.Prefers32Bit) != 0)
-						peKind |= PortableExecutableKinds.Preferred32Bit;
-					else if ((corFlags & CorFlags.Requires32Bit) != 0)
-						peKind |= PortableExecutableKinds.Required32Bit;
+          if ((corFlags & CorFlags.Prefers32Bit) != 0)
+            peKind |= PortableExecutableKinds.Preferred32Bit;
+          else if ((corFlags & CorFlags.Requires32Bit) != 0)
+            peKind |= PortableExecutableKinds.Required32Bit;
 
-					if (peHeaders.PEHeader.Magic == PEMagic.PE32Plus)
-						peKind |= PortableExecutableKinds.PE32Plus;
+          if (peHeaders.PEHeader.Magic == PEMagic.PE32Plus)
+            peKind |= PortableExecutableKinds.PE32Plus;
 
-					machine = peHeaders.CoffHeader.Machine;
-				}
+          machine = peHeaders.CoffHeader.Machine;
+        }
 
-				return true;
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while determining 64/32 bit assembly.", e);
-				return false;
-			}
-		}
+        return true;
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while determining 64/32 bit assembly.", e);
+        return false;
+      }
+    }
 
-		public static ProcessExecutionArchitecture GetProcessExecutionArchitectureForAssembly (string assemblyPath)
-		{
-			if (string.IsNullOrEmpty (assemblyPath))
-				throw new ArgumentNullException (nameof (assemblyPath));
+    public static ProcessExecutionArchitecture GetProcessExecutionArchitectureForAssembly (string assemblyPath)
+    {
+      if (string.IsNullOrEmpty (assemblyPath))
+        throw new ArgumentNullException (nameof (assemblyPath));
 
-			if (TryReadPEHeaders (assemblyPath, out var peKind, out var machine)) {
-				if ((peKind & PortableExecutableKinds.Preferred32Bit) != 0) {
-					// macOS has deprecated 32bit applications, so maintain running in 32bit for non-Mac platforms.
-					return Platform.IsMac ? ProcessExecutionArchitecture.X64 : ProcessExecutionArchitecture.X86;
-				}
+      if (TryReadPEHeaders (assemblyPath, out var peKind, out var machine)) {
+        if ((peKind & PortableExecutableKinds.Preferred32Bit) != 0) {
+          // macOS has deprecated 32bit applications, so maintain running in 32bit for non-Mac platforms.
+          return Platform.IsMac ? ProcessExecutionArchitecture.X64 : ProcessExecutionArchitecture.X86;
+        }
 
-				if ((peKind & PortableExecutableKinds.Required32Bit) != 0)
-					return ProcessExecutionArchitecture.X86;
+        if ((peKind & PortableExecutableKinds.Required32Bit) != 0)
+          return ProcessExecutionArchitecture.X86;
 
-				if ((peKind & PortableExecutableKinds.PE32Plus) != 0 || Is64BitPE (machine))
-					return ProcessExecutionArchitecture.X64;
-			}
+        if ((peKind & PortableExecutableKinds.PE32Plus) != 0 || Is64BitPE (machine))
+          return ProcessExecutionArchitecture.X64;
+      }
 
-			return ProcessExecutionArchitecture.Unspecified;
-		}
-	}
+      return ProcessExecutionArchitecture.Unspecified;
+    }
+  }
 }

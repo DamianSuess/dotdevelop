@@ -32,18 +32,18 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal static class ProgressMonitorExtensions
-	{
-		public static void ShowPackageConsole (this ProgressMonitor monitor)
-		{
-			Runtime.RunInMainThread (() => {
-				var aggregatedMonitor = (PackageManagementProgressMonitor)monitor;
-				Pad pad = IdeApp.Workbench.ProgressMonitors.GetPadForMonitor (aggregatedMonitor.ConsoleMonitor);
-				if (pad != null) {
-					pad.BringToFront ();
-				}
-			});
-		}
-	}
+  internal static class ProgressMonitorExtensions
+  {
+    public static void ShowPackageConsole (this ProgressMonitor monitor)
+    {
+      Runtime.RunInMainThread (() => {
+        var aggregatedMonitor = (PackageManagementProgressMonitor)monitor;
+        Pad pad = IdeApp.Workbench.ProgressMonitors.GetPadForMonitor (aggregatedMonitor.ConsoleMonitor);
+        if (pad != null) {
+          pad.BringToFront ();
+        }
+      });
+    }
+  }
 }
 

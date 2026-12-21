@@ -41,221 +41,221 @@ using NuGet.ProjectManagement.Projects;
 
 namespace MonoDevelop.PackageManagement.NodeBuilders
 {
-	internal class ProjectPackagesFolderNode
-	{
-		IDotNetProject project;
-		NuGetProject nugetProject;
-		FolderNuGetProject folder;
-		VersionFolderPathResolver packagePathResolver; 
-		IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace;
-		List<PackageReference> packageReferences = new List<PackageReference> ();
-		bool packageReferencesRefreshed;
+  internal class ProjectPackagesFolderNode
+  {
+    IDotNetProject project;
+    NuGetProject nugetProject;
+    FolderNuGetProject folder;
+    VersionFolderPathResolver packagePathResolver; 
+    IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace;
+    List<PackageReference> packageReferences = new List<PackageReference> ();
+    bool packageReferencesRefreshed;
 
-		CancellationTokenSource cancellationTokenSource;
+    CancellationTokenSource cancellationTokenSource;
 
-		public static readonly string NodeName = "Packages";
+    public static readonly string NodeName = "Packages";
 
-		public ProjectPackagesFolderNode (DotNetProject project)
-			: this (new DotNetProjectProxy (project), PackageManagementServices.UpdatedPackagesInWorkspace)
-		{
-		}
+    public ProjectPackagesFolderNode (DotNetProject project)
+      : this (new DotNetProjectProxy (project), PackageManagementServices.UpdatedPackagesInWorkspace)
+    {
+    }
 
-		public ProjectPackagesFolderNode (
-			IDotNetProject project,
-			IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
-			: this (project, updatedPackagesInWorkspace, true)
-		{
-		}
+    public ProjectPackagesFolderNode (
+      IDotNetProject project,
+      IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace)
+      : this (project, updatedPackagesInWorkspace, true)
+    {
+    }
 
-		protected ProjectPackagesFolderNode (
-			IDotNetProject project,
-			IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace,
-			bool createNuGetProject)
-		{
-			this.project = project;
-			this.updatedPackagesInWorkspace = updatedPackagesInWorkspace;
+    protected ProjectPackagesFolderNode (
+      IDotNetProject project,
+      IUpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace,
+      bool createNuGetProject)
+    {
+      this.project = project;
+      this.updatedPackagesInWorkspace = updatedPackagesInWorkspace;
 
-			if (createNuGetProject)
-				CreateInitNuGetProject ();
-		}
+      if (createNuGetProject)
+        CreateInitNuGetProject ();
+    }
 
-		protected void CreateInitNuGetProject ()
-		{
-			var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
-			nugetProject = solutionManager.GetNuGetProject (project);
+    protected void CreateInitNuGetProject ()
+    {
+      var solutionManager = PackageManagementServices.Workspace.GetSolutionManager (project.ParentSolution);
+      nugetProject = solutionManager.GetNuGetProject (project);
 
-			if (nugetProject is INuGetIntegratedProject) {
-				PackagesFolderPath = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings); 
-				packagePathResolver = new VersionFolderPathResolver ( 
-					PackagesFolderPath);
-			} else {
-				PackagesFolderPath = nugetProject.GetPackagesFolderPath (solutionManager);
-				folder = new FolderNuGetProject (PackagesFolderPath);
-			}
-		}
+      if (nugetProject is INuGetIntegratedProject) {
+        PackagesFolderPath = SettingsUtility.GetGlobalPackagesFolder (solutionManager.Settings); 
+        packagePathResolver = new VersionFolderPathResolver ( 
+          PackagesFolderPath);
+      } else {
+        PackagesFolderPath = nugetProject.GetPackagesFolderPath (solutionManager);
+        folder = new FolderNuGetProject (PackagesFolderPath);
+      }
+    }
 
-		public FilePath PackagesFolderPath { get; private set; }
+    public FilePath PackagesFolderPath { get; private set; }
 
-		public DotNetProject DotNetProject {
-			get { return project.DotNetProject; }
-		}
+    public DotNetProject DotNetProject {
+      get { return project.DotNetProject; }
+    }
 
-		internal IDotNetProject Project {
-			get { return project; }
-		}
+    internal IDotNetProject Project {
+      get { return project; }
+    }
 
-		public IconId Icon {
-			get { return Stock.OpenReferenceFolder; }
-		}
+    public IconId Icon {
+      get { return Stock.OpenReferenceFolder; }
+    }
 
-		public IconId ClosedIcon {
-			get { return Stock.ClosedReferenceFolder; }
-		}
+    public IconId ClosedIcon {
+      get { return Stock.ClosedReferenceFolder; }
+    }
 
-		public string GetLabel ()
-		{
-			return GettextCatalog.GetString ("Packages");
-		}
+    public string GetLabel ()
+    {
+      return GettextCatalog.GetString ("Packages");
+    }
 
-		public string GetSecondaryLabel ()
-		{
-			int count = GetUpdatedPackagesCount ();
-			if (count == 0) {
-				return String.Empty;
-			}
+    public string GetSecondaryLabel ()
+    {
+      int count = GetUpdatedPackagesCount ();
+      if (count == 0) {
+        return String.Empty;
+      }
 
-			return GetUpdatedPackagesCountLabel (count);
-		}
+      return GetUpdatedPackagesCountLabel (count);
+    }
 
-		string GetUpdatedPackagesCountLabel (int count)
-		{
-			return GettextCatalog.GetPluralString ("({0} update)", "({0} updates)", count, count);
-		}
+    string GetUpdatedPackagesCountLabel (int count)
+    {
+      return GettextCatalog.GetPluralString ("({0} update)", "({0} updates)", count, count);
+    }
 
-		int GetUpdatedPackagesCount ()
-		{
-			if (!packageReferencesRefreshed) {
-				return 0;
-			}
+    int GetUpdatedPackagesCount ()
+    {
+      if (!packageReferencesRefreshed) {
+        return 0;
+      }
 
-			UpdatedNuGetPackagesInProject updatedPackages = updatedPackagesInWorkspace.GetUpdatedPackages (project);
-			updatedPackages.RemoveUpdatedPackages (GetPackageReferences ());
+      UpdatedNuGetPackagesInProject updatedPackages = updatedPackagesInWorkspace.GetUpdatedPackages (project);
+      updatedPackages.RemoveUpdatedPackages (GetPackageReferences ());
 
-			return updatedPackages.GetPackages ().Count ();
-		}
+      return updatedPackages.GetPackages ().Count ();
+    }
 
-		public bool AnyPackageReferences ()
-		{
-			return packageReferences.Any ();
-		}
+    public bool AnyPackageReferences ()
+    {
+      return packageReferences.Any ();
+    }
 
-		public IEnumerable<PackageReferenceNode> GetPackageReferencesNodes ()
-		{
-			UpdatedNuGetPackagesInProject updatedPackages = updatedPackagesInWorkspace.GetUpdatedPackages (project);
-			return GetPackageReferences ().Select (reference => CreatePackageReferenceNode (reference, updatedPackages));
-		}
+    public IEnumerable<PackageReferenceNode> GetPackageReferencesNodes ()
+    {
+      UpdatedNuGetPackagesInProject updatedPackages = updatedPackagesInWorkspace.GetUpdatedPackages (project);
+      return GetPackageReferences ().Select (reference => CreatePackageReferenceNode (reference, updatedPackages));
+    }
 
-		protected virtual IEnumerable<PackageReference> GetPackageReferences ()
-		{
-			return packageReferences;
-		}
+    protected virtual IEnumerable<PackageReference> GetPackageReferences ()
+    {
+      return packageReferences;
+    }
 
-		PackageReferenceNode CreatePackageReferenceNode (PackageReference reference, UpdatedNuGetPackagesInProject updatedPackages)
-		{
-			// Floating package references (e.g. 1.0.1-*) are shown as installed.
-			// Currently the version being used can be found in the project.lock.json but
-			// reading this is not currently supported. So for now the package is shown
-			// as installed since without the full version it is not possible to check
-			// the NuGet package exists.
-			bool installed = reference.IsFloating () || IsPackageInstalled (reference);
+    PackageReferenceNode CreatePackageReferenceNode (PackageReference reference, UpdatedNuGetPackagesInProject updatedPackages)
+    {
+      // Floating package references (e.g. 1.0.1-*) are shown as installed.
+      // Currently the version being used can be found in the project.lock.json but
+      // reading this is not currently supported. So for now the package is shown
+      // as installed since without the full version it is not possible to check
+      // the NuGet package exists.
+      bool installed = reference.IsFloating () || IsPackageInstalled (reference);
 
-			return new PackageReferenceNode (
-				this,
-				reference,
-				installed,
-				false,
-				updatedPackages.GetUpdatedPackage (reference.PackageIdentity.Id));
-		}
+      return new PackageReferenceNode (
+        this,
+        reference,
+        installed,
+        false,
+        updatedPackages.GetUpdatedPackage (reference.PackageIdentity.Id));
+    }
 
-		public virtual bool IsPackageInstalled (PackageReference reference)
-		{
-			if (IsNuGetIntegratedProject ()) {
-				if (!reference.PackageIdentity.HasVersion)
-					return true;
+    public virtual bool IsPackageInstalled (PackageReference reference)
+    {
+      if (IsNuGetIntegratedProject ()) {
+        if (!reference.PackageIdentity.HasVersion)
+          return true;
 
-				string path = packagePathResolver.GetHashPath (reference.PackageIdentity.Id, reference.PackageIdentity.Version);
-				return File.Exists (path);
-			}
+        string path = packagePathResolver.GetHashPath (reference.PackageIdentity.Id, reference.PackageIdentity.Version);
+        return File.Exists (path);
+      }
 
-			return folder.PackageExists (reference.PackageIdentity);
-		}
+      return folder.PackageExists (reference.PackageIdentity);
+    }
 
-		public bool IsNuGetIntegratedProject ()
-		{
-			return nugetProject is INuGetIntegratedProject;
-		}
+    public bool IsNuGetIntegratedProject ()
+    {
+      return nugetProject is INuGetIntegratedProject;
+    }
 
-		public event EventHandler PackageReferencesChanged;
+    public event EventHandler PackageReferencesChanged;
 
-		void OnPackageReferencesChanged ()
-		{
-			var handler = PackageReferencesChanged;
-			if (handler != null) {
-				handler (this, new EventArgs ());
-			}
-		}
+    void OnPackageReferencesChanged ()
+    {
+      var handler = PackageReferencesChanged;
+      if (handler != null) {
+        handler (this, new EventArgs ());
+      }
+    }
 
-		public void RefreshPackages ()
-		{
-			try {
-				CancelCurrentRefresh ();
-				GetInstalledPackages ();
-			} catch (Exception ex) {
-				LoggingService.LogError ("Refresh packages folder error.", ex);
-			}
-		}
+    public void RefreshPackages ()
+    {
+      try {
+        CancelCurrentRefresh ();
+        GetInstalledPackages ();
+      } catch (Exception ex) {
+        LoggingService.LogError ("Refresh packages folder error.", ex);
+      }
+    }
 
-		void CancelCurrentRefresh ()
-		{
-			if (cancellationTokenSource != null) {
-				cancellationTokenSource.Cancel ();
-				cancellationTokenSource.Dispose ();
-				cancellationTokenSource = null;
-			}
-		}
+    void CancelCurrentRefresh ()
+    {
+      if (cancellationTokenSource != null) {
+        cancellationTokenSource.Cancel ();
+        cancellationTokenSource.Dispose ();
+        cancellationTokenSource = null;
+      }
+    }
 
-		void GetInstalledPackages ()
-		{
-			var tokenSource = new CancellationTokenSource ();
-			cancellationTokenSource = tokenSource;
-			GetInstalledPackagesAsync (tokenSource)
-				.ContinueWith (task => OnInstalledPackagesRead (task, tokenSource), TaskScheduler.FromCurrentSynchronizationContext ());
-		}
+    void GetInstalledPackages ()
+    {
+      var tokenSource = new CancellationTokenSource ();
+      cancellationTokenSource = tokenSource;
+      GetInstalledPackagesAsync (tokenSource)
+        .ContinueWith (task => OnInstalledPackagesRead (task, tokenSource), TaskScheduler.FromCurrentSynchronizationContext ());
+    }
 
-		protected virtual Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationTokenSource tokenSource)
-		{
-			return nugetProject.GetInstalledPackagesAsync (tokenSource.Token);
-		}
+    protected virtual Task<IEnumerable<PackageReference>> GetInstalledPackagesAsync (CancellationTokenSource tokenSource)
+    {
+      return nugetProject.GetInstalledPackagesAsync (tokenSource.Token);
+    }
 
-		protected virtual void OnInstalledPackagesRead (Task<IEnumerable<PackageReference>> task, CancellationTokenSource tokenSource)
-		{
-			try {
-				if (task.IsFaulted) {
-					LoggingService.LogError ("OnInstalledPackagesRead error.", task.Exception);
-				} else if (!tokenSource.IsCancellationRequested) {
-					packageReferencesRefreshed = true;
-					packageReferences = task.Result.ToList ();
-					OnPackageReferencesChanged ();
-				}
-			} catch (Exception ex) {
-				LoggingService.LogError ("OnInstalledPackagesRead error.", ex);
-			}
-		}
+    protected virtual void OnInstalledPackagesRead (Task<IEnumerable<PackageReference>> task, CancellationTokenSource tokenSource)
+    {
+      try {
+        if (task.IsFaulted) {
+          LoggingService.LogError ("OnInstalledPackagesRead error.", task.Exception);
+        } else if (!tokenSource.IsCancellationRequested) {
+          packageReferencesRefreshed = true;
+          packageReferences = task.Result.ToList ();
+          OnPackageReferencesChanged ();
+        }
+      } catch (Exception ex) {
+        LoggingService.LogError ("OnInstalledPackagesRead error.", ex);
+      }
+    }
 
-		public bool AnyPackageReferencesRequiringReinstallation ()
-		{
-			return GetPackageReferences ().Any (packageReference => packageReference.RequireReinstallation);
-		}
-	}
+    public bool AnyPackageReferencesRequiringReinstallation ()
+    {
+      return GetPackageReferences ().Any (packageReference => packageReference.RequireReinstallation);
+    }
+  }
 }
 

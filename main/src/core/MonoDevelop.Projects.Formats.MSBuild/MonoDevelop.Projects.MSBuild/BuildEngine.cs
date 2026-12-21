@@ -35,143 +35,143 @@ using System;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	partial class BuildEngine
-	{
-		static CultureInfo uiCulture;
-		readonly Dictionary<string, string> unsavedProjects = new Dictionary<string, string> ();
-		readonly ProjectCollection engine = ProjectCollection.GlobalProjectCollection;
-		MSBuildLoggerAdapter loggerAdapter;
+  partial class BuildEngine
+  {
+    static CultureInfo uiCulture;
+    readonly Dictionary<string, string> unsavedProjects = new Dictionary<string, string> ();
+    readonly ProjectCollection engine = ProjectCollection.GlobalProjectCollection;
+    MSBuildLoggerAdapter loggerAdapter;
 
-		IEngineLogWriter sessionLogWriter;
+    IEngineLogWriter sessionLogWriter;
 
-		public void SetCulture (CultureInfo uiCulture)
-		{
-			BuildEngine.uiCulture = uiCulture;
-		}
+    public void SetCulture (CultureInfo uiCulture)
+    {
+      BuildEngine.uiCulture = uiCulture;
+    }
 
-		public void SetGlobalProperties (IDictionary<string, string> properties)
-		{
-			foreach (var p in properties)
-				engine.SetGlobalProperty (p.Key, p.Value);
-		}
+    public void SetGlobalProperties (IDictionary<string, string> properties)
+    {
+      foreach (var p in properties)
+        engine.SetGlobalProperty (p.Key, p.Value);
+    }
 
-		public ProjectBuilder LoadProject (string file)
-		{
-			return new ProjectBuilder (this, engine, file);
-		}
-		
-		public void UnloadProject (ProjectBuilder pb)
-		{
-			pb.Dispose ();
-		}
+    public ProjectBuilder LoadProject (string file)
+    {
+      return new ProjectBuilder (this, engine, file);
+    }
+    
+    public void UnloadProject (ProjectBuilder pb)
+    {
+      pb.Dispose ();
+    }
 
-		internal void SetUnsavedProjectContent (string file, string content)
-		{
-			lock (unsavedProjects)
-				unsavedProjects[file] = content;
-		}
+    internal void SetUnsavedProjectContent (string file, string content)
+    {
+      lock (unsavedProjects)
+        unsavedProjects[file] = content;
+    }
 
-		internal string GetUnsavedProjectContent (string file)
-		{
-			lock (unsavedProjects) {
-				string content;
-				unsavedProjects.TryGetValue (file, out content);
-				return content;
-			}
-		}
+    internal string GetUnsavedProjectContent (string file)
+    {
+      lock (unsavedProjects) {
+        string content;
+        unsavedProjects.TryGetValue (file, out content);
+        return content;
+      }
+    }
 
-		internal void UnloadProject (string file)
-		{
-			lock (unsavedProjects) {
-				unsavedProjects.Remove (file);
-			}
+    internal void UnloadProject (string file)
+    {
+      lock (unsavedProjects) {
+        unsavedProjects.Remove (file);
+      }
 
-			RunSTA (delegate
-			{
-				// Unloading projects modifies the collection, so copy it
-				var loadedProjects = engine.GetLoadedProjects(file).ToArray();
+      RunSTA (delegate
+      {
+        // Unloading projects modifies the collection, so copy it
+        var loadedProjects = engine.GetLoadedProjects(file).ToArray();
 
-				if (loadedProjects.Length == 0)
-					return;
+        if (loadedProjects.Length == 0)
+          return;
 
-				var rootElement = loadedProjects[0].Xml;
+        var rootElement = loadedProjects[0].Xml;
 
-				foreach (var p in loadedProjects)
-					engine.UnloadProject(p);
+        foreach (var p in loadedProjects)
+          engine.UnloadProject(p);
 
-				// Try to unload the projects' XML from the cache
-				// This could fail if something else is referencing the xml somehow.
-				// But not a big deal, it's just a cache.
+        // Try to unload the projects' XML from the cache
+        // This could fail if something else is referencing the xml somehow.
+        // But not a big deal, it's just a cache.
 
-				engine.TryUnloadProject(rootElement);
-			});
-		}
+        engine.TryUnloadProject(rootElement);
+      });
+    }
 
-		public bool BuildOperationStarted { get; set; }
+    public bool BuildOperationStarted { get; set; }
 
-		void BeginBuildOperation (IEngineLogWriter logWriter, string binLogFilePath, MSBuildVerbosity verbosity, ProjectConfigurationInfo [] configurations)
-		{
-			// Start a new MSBuild build session, sending log to the provided writter
+    void BeginBuildOperation (IEngineLogWriter logWriter, string binLogFilePath, MSBuildVerbosity verbosity, ProjectConfigurationInfo [] configurations)
+    {
+      // Start a new MSBuild build session, sending log to the provided writter
 
-			RunSTA (delegate {
-				BuildOperationStarted = true;
-				// This property specifies the mapping between the solution configuration
-				// and the project configurations
-				engine.SetGlobalProperty ("CurrentSolutionConfigurationContents", ProjectBuilder.GenerateSolutionConfigurationContents (configurations));
-				BuildParameters parameters = new BuildParameters (engine);
-				sessionLogWriter = logWriter;
-				loggerAdapter = new MSBuildLoggerAdapter (logWriter, verbosity);
+      RunSTA (delegate {
+        BuildOperationStarted = true;
+        // This property specifies the mapping between the solution configuration
+        // and the project configurations
+        engine.SetGlobalProperty ("CurrentSolutionConfigurationContents", ProjectBuilder.GenerateSolutionConfigurationContents (configurations));
+        BuildParameters parameters = new BuildParameters (engine);
+        sessionLogWriter = logWriter;
+        loggerAdapter = new MSBuildLoggerAdapter (logWriter, verbosity);
 
-				if (!string.IsNullOrEmpty (binLogFilePath)) {
-					var binaryLogger = new BinaryLogger {
-						Parameters = binLogFilePath,
-						Verbosity = LoggerVerbosity.Diagnostic
-					};
+        if (!string.IsNullOrEmpty (binLogFilePath)) {
+          var binaryLogger = new BinaryLogger {
+            Parameters = binLogFilePath,
+            Verbosity = LoggerVerbosity.Diagnostic
+          };
 
-					var loggers = new List<ILogger> (loggerAdapter.Loggers);
-					loggers.Add (binaryLogger);
-					parameters.Loggers = loggers;
-				} else {
-					parameters.Loggers = loggerAdapter.Loggers;
-				}
+          var loggers = new List<ILogger> (loggerAdapter.Loggers);
+          loggers.Add (binaryLogger);
+          parameters.Loggers = loggers;
+        } else {
+          parameters.Loggers = loggerAdapter.Loggers;
+        }
 
-				BuildManager.DefaultBuildManager.BeginBuild (parameters);
-			});
-		}
+        BuildManager.DefaultBuildManager.BeginBuild (parameters);
+      });
+    }
 
-		void EndBuildOperation ()
-		{
-			// End the MSBuild build session started in BeginBuildOperation
+    void EndBuildOperation ()
+    {
+      // End the MSBuild build session started in BeginBuildOperation
 
-			RunSTA (delegate {
-				engine.RemoveGlobalProperty ("CurrentSolutionConfigurationContents");
-				BuildOperationStarted = false;
-				BuildManager.DefaultBuildManager.EndBuild ();
+      RunSTA (delegate {
+        engine.RemoveGlobalProperty ("CurrentSolutionConfigurationContents");
+        BuildOperationStarted = false;
+        BuildManager.DefaultBuildManager.EndBuild ();
 
-				// Dispose the loggers. This will flush pending output.
-				loggerAdapter.Dispose ();
-				loggerAdapter = null;
-				sessionLogWriter = null;
-			});
-		}
+        // Dispose the loggers. This will flush pending output.
+        loggerAdapter.Dispose ();
+        loggerAdapter = null;
+        sessionLogWriter = null;
+      });
+    }
 
-		public MSBuildLoggerAdapter StartProjectSessionBuild (IEngineLogWriter logWriter)
-		{
-			// Sets the client logger to which to send build output.
-			// In the client, each project has its own logger,
-			// but in the builder there is a single logger for the
-			// whole builder session. To send log to the correct
-			// client logger, the logger will be changed every time
-			// a new project build starts
+    public MSBuildLoggerAdapter StartProjectSessionBuild (IEngineLogWriter logWriter)
+    {
+      // Sets the client logger to which to send build output.
+      // In the client, each project has its own logger,
+      // but in the builder there is a single logger for the
+      // whole builder session. To send log to the correct
+      // client logger, the logger will be changed every time
+      // a new project build starts
 
-			loggerAdapter.BuildResult.Clear ();
-			loggerAdapter.EngineLogWriter = logWriter;
-			return loggerAdapter;
-		}
+      loggerAdapter.BuildResult.Clear ();
+      loggerAdapter.EngineLogWriter = logWriter;
+      return loggerAdapter;
+    }
 
-		public void EndProjectSessionBuild ()
-		{
-			loggerAdapter.EngineLogWriter = sessionLogWriter;
-		}
-	}
+    public void EndProjectSessionBuild ()
+    {
+      loggerAdapter.EngineLogWriter = sessionLogWriter;
+    }
+  }
 }

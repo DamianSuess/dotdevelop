@@ -32,257 +32,257 @@ using Xwt.Accessibility;
 using Xwt.Backends;
 namespace Xwt.Mac
 {
-	public interface INSAccessibleEventSource
-	{
-		Func<bool> PerformAccessiblePressDelegate { get; set; }
-	}
+  public interface INSAccessibleEventSource
+  {
+    Func<bool> PerformAccessiblePressDelegate { get; set; }
+  }
 
-	public partial class AccessibleBackend : IAccessibleBackend
-	{
-		INSAccessibleEventSource eventProxy;
-		INSAccessibility widget;
-		IAccessibleEventSink eventSink;
-		ApplicationContext context;
+  public partial class AccessibleBackend : IAccessibleBackend
+  {
+    INSAccessibleEventSource eventProxy;
+    INSAccessibility widget;
+    IAccessibleEventSink eventSink;
+    ApplicationContext context;
 
-		public void Initialize (IWidgetBackend parentWidget, IAccessibleEventSink eventSink)
-		{
-			var widget = (parentWidget as ICellSource)?.TableView ?? (parentWidget as ViewBackend)?.Widget;
-			Initialize (widget, eventSink);
-		}
+    public void Initialize (IWidgetBackend parentWidget, IAccessibleEventSink eventSink)
+    {
+      var widget = (parentWidget as ICellSource)?.TableView ?? (parentWidget as ViewBackend)?.Widget;
+      Initialize (widget, eventSink);
+    }
 
-		public void Initialize (IPopoverBackend parentPopover, IAccessibleEventSink eventSink)
-		{
-			// Not currently supported
-		}
+    public void Initialize (IPopoverBackend parentPopover, IAccessibleEventSink eventSink)
+    {
+      // Not currently supported
+    }
 
-		public void Initialize (IMenuBackend parentMenu, IAccessibleEventSink eventSink)
-		{
-			Initialize ((NSMenu)parentMenu, eventSink);
-		}
+    public void Initialize (IMenuBackend parentMenu, IAccessibleEventSink eventSink)
+    {
+      Initialize ((NSMenu)parentMenu, eventSink);
+    }
 
-		public void Initialize (IMenuItemBackend parentMenuItem, IAccessibleEventSink eventSink)
-		{
-			var parentBackend = parentMenuItem as MenuItemBackend;
-			Initialize (parentBackend?.Item, eventSink);
-		}
+    public void Initialize (IMenuItemBackend parentMenuItem, IAccessibleEventSink eventSink)
+    {
+      var parentBackend = parentMenuItem as MenuItemBackend;
+      Initialize (parentBackend?.Item, eventSink);
+    }
 
-		public void Initialize (object parentWidget, IAccessibleEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-			if (parentWidget is EmbedNativeWidgetBackend) // bypass embedding container and bind to the embedded view
-				widget = ((EmbedNativeWidgetBackend)parentWidget).EmbeddedView;
-			else if (parentWidget is CustomAlignedContainer) // bypass alignment containers
-				widget = ((CustomAlignedContainer)parentWidget).Child;
-			if (widget == null)
-				widget = parentWidget as INSAccessibility;
-			if (widget == null)
-				throw new ArgumentException ("The widget does not implement INSAccessibility.", nameof (parentWidget));
-			eventProxy = widget as INSAccessibleEventSource;
-		}
+    public void Initialize (object parentWidget, IAccessibleEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+      if (parentWidget is EmbedNativeWidgetBackend) // bypass embedding container and bind to the embedded view
+        widget = ((EmbedNativeWidgetBackend)parentWidget).EmbeddedView;
+      else if (parentWidget is CustomAlignedContainer) // bypass alignment containers
+        widget = ((CustomAlignedContainer)parentWidget).Child;
+      if (widget == null)
+        widget = parentWidget as INSAccessibility;
+      if (widget == null)
+        throw new ArgumentException ("The widget does not implement INSAccessibility.", nameof (parentWidget));
+      eventProxy = widget as INSAccessibleEventSource;
+    }
 
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.context = context;
-			if (!(frontend is Accessible))
-				throw new ArgumentException ("Invalid frontend type. Expected '" + typeof (Accessible) + "' found '" + frontend.GetType () + "'");
-		}
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.context = context;
+      if (!(frontend is Accessible))
+        throw new ArgumentException ("Invalid frontend type. Expected '" + typeof (Accessible) + "' found '" + frontend.GetType () + "'");
+    }
 
-		bool PerformPress ()
-		{
-			bool res = false;
-			context.InvokeUserCode (() => {
-				res = eventSink.OnPress ();
-			});
-			return res;
-		}
+    bool PerformPress ()
+    {
+      bool res = false;
+      context.InvokeUserCode (() => {
+        res = eventSink.OnPress ();
+      });
+      return res;
+    }
 
-		string IAccessibleBackend.Identifier {
-			get {
-				return widget.AccessibilityIdentifier;
-			}
-			set {
-				widget.AccessibilityIdentifier = value;
-			}
-		}
+    string IAccessibleBackend.Identifier {
+      get {
+        return widget.AccessibilityIdentifier;
+      }
+      set {
+        widget.AccessibilityIdentifier = value;
+      }
+    }
 
-		string IAccessibleBackend.Label {
-			get {
-				return widget.AccessibilityLabel;
-			}
-			set {
-				widget.AccessibilityLabel = value;
-			}
-		}
+    string IAccessibleBackend.Label {
+      get {
+        return widget.AccessibilityLabel;
+      }
+      set {
+        widget.AccessibilityLabel = value;
+      }
+    }
 
-		string IAccessibleBackend.Title {
-			get {
-				return widget.AccessibilityTitle;
-			}
-			set {
-				widget.AccessibilityTitle = value;
-			}
-		}
+    string IAccessibleBackend.Title {
+      get {
+        return widget.AccessibilityTitle;
+      }
+      set {
+        widget.AccessibilityTitle = value;
+      }
+    }
 
-		string IAccessibleBackend.Description {
-			get {
-				return widget.AccessibilityHelp;
-			}
-			set {
-				widget.AccessibilityHelp = value;
-			}
-		}
+    string IAccessibleBackend.Description {
+      get {
+        return widget.AccessibilityHelp;
+      }
+      set {
+        widget.AccessibilityHelp = value;
+      }
+    }
 
-		bool IAccessibleBackend.IsAccessible {
-			get {
-				return widget.AccessibilityElement;
-			}
+    bool IAccessibleBackend.IsAccessible {
+      get {
+        return widget.AccessibilityElement;
+      }
 
-			set {
-				widget.AccessibilityElement = value;
-			}
-		}
+      set {
+        widget.AccessibilityElement = value;
+      }
+    }
 
-		string IAccessibleBackend.Value {
-			get {
-				return widget.AccessibilityValue.ToString ();
-			}
+    string IAccessibleBackend.Value {
+      get {
+        return widget.AccessibilityValue.ToString ();
+      }
 
-			set {
-				widget.AccessibilityValue = new NSString (value);
-			}
-		}
+      set {
+        widget.AccessibilityValue = new NSString (value);
+      }
+    }
 
-		Uri IAccessibleBackend.Uri {
-			get {
-				return new Uri (widget.AccessibilityUrl.AbsoluteString);
-			}
+    Uri IAccessibleBackend.Uri {
+      get {
+        return new Uri (widget.AccessibilityUrl.AbsoluteString);
+      }
 
-			set {
-				widget.AccessibilityUrl = new NSUrl (value.AbsoluteUri);
-			}
-		}
+      set {
+        widget.AccessibilityUrl = new NSUrl (value.AbsoluteUri);
+      }
+    }
 
-		Rectangle IAccessibleBackend.Bounds {
-			get {
-				return widget.AccessibilityFrame.ToXwtRect ();
-			}
+    Rectangle IAccessibleBackend.Bounds {
+      get {
+        return widget.AccessibilityFrame.ToXwtRect ();
+      }
 
-			set {
-				widget.AccessibilityFrame = value.ToCGRect ();
-			}
-		}
+      set {
+        widget.AccessibilityFrame = value.ToCGRect ();
+      }
+    }
 
-		Role IAccessibleBackend.Role {
-			get {
-				return Util.GetXwtRole (widget);
-			}
-			set {
-				if (value == Role.Filler) {
-					widget.AccessibilityElement = false;
-				} else {
-					widget.AccessibilityElement = true;
-					widget.AccessibilityRole = value.GetMacRole ();
-					widget.AccessibilitySubrole = value.GetMacSubrole ();
-				}
-			}
-		}
+    Role IAccessibleBackend.Role {
+      get {
+        return Util.GetXwtRole (widget);
+      }
+      set {
+        if (value == Role.Filler) {
+          widget.AccessibilityElement = false;
+        } else {
+          widget.AccessibilityElement = true;
+          widget.AccessibilityRole = value.GetMacRole ();
+          widget.AccessibilitySubrole = value.GetMacSubrole ();
+        }
+      }
+    }
 
-		string IAccessibleBackend.RoleDescription {
-			get {
-				return widget.AccessibilityRoleDescription;
-			}
-			set {
-				widget.AccessibilityRoleDescription = value;
-			}
-		}
+    string IAccessibleBackend.RoleDescription {
+      get {
+        return widget.AccessibilityRoleDescription;
+      }
+      set {
+        widget.AccessibilityRoleDescription = value;
+      }
+    }
 
-		Widget IAccessibleBackend.LabelWidget {
-			set {
-				var view = value.Surface.ToolkitEngine.GetNativeWidget(value) as NSObject;
-				if (view is CustomAlignedContainer)
-					view = ((CustomAlignedContainer)view).Child;
-				widget.AccessibilityTitleUIElement = view;
-			}
-		}
+    Widget IAccessibleBackend.LabelWidget {
+      set {
+        var view = value.Surface.ToolkitEngine.GetNativeWidget(value) as NSObject;
+        if (view is CustomAlignedContainer)
+          view = ((CustomAlignedContainer)view).Child;
+        widget.AccessibilityTitleUIElement = view;
+      }
+    }
 
-		public void AddChild (object nativeChild)
-		{
-			var accessible = nativeChild as INSAccessibility;
-			if (accessible == null) {
-				throw new ArgumentException ($"{nativeChild.GetType ().ToString ()} - should be INSAccessibility", nameof (nativeChild));
-			}
+    public void AddChild (object nativeChild)
+    {
+      var accessible = nativeChild as INSAccessibility;
+      if (accessible == null) {
+        throw new ArgumentException ($"{nativeChild.GetType ().ToString ()} - should be INSAccessibility", nameof (nativeChild));
+      }
 
-			var child = nativeChild as NSAccessibilityElement;
-			var element = widget as NSAccessibilityElement;
-			if (element != null && child != null) {
-				element.AccessibilityAddChildElement (child);
-			} else {
-				var children = accessible.AccessibilityChildren;
-				if (children == null || children.Length == 0) {
-					accessible.AccessibilityChildren = new NSObject[] {(NSObject)accessible};
-				} else {
-					var length = children.Length;
-					var newChildren = new NSObject[children.Length + 1];
-					Array.Copy (children, newChildren, children.Length);
-					accessible.AccessibilityChildren = newChildren;
-				}
-			}
-		}
+      var child = nativeChild as NSAccessibilityElement;
+      var element = widget as NSAccessibilityElement;
+      if (element != null && child != null) {
+        element.AccessibilityAddChildElement (child);
+      } else {
+        var children = accessible.AccessibilityChildren;
+        if (children == null || children.Length == 0) {
+          accessible.AccessibilityChildren = new NSObject[] {(NSObject)accessible};
+        } else {
+          var length = children.Length;
+          var newChildren = new NSObject[children.Length + 1];
+          Array.Copy (children, newChildren, children.Length);
+          accessible.AccessibilityChildren = newChildren;
+        }
+      }
+    }
 
-		public void RemoveChild (object nativeChild)
-		{
-			var accessible = widget as INSAccessibility;
-			if (accessible == null) {
-				return;
-			}
+    public void RemoveChild (object nativeChild)
+    {
+      var accessible = widget as INSAccessibility;
+      if (accessible == null) {
+        return;
+      }
 
-			accessible.AccessibilityChildren = accessible.AccessibilityChildren.Where(c => c != nativeChild).ToArray ();
-		}
+      accessible.AccessibilityChildren = accessible.AccessibilityChildren.Where(c => c != nativeChild).ToArray ();
+    }
 
-		public void RemoveAllChildren ()
-		{
-			var accessible = widget as INSAccessibility;
-			if (accessible == null) {
-				return;
-			}
+    public void RemoveAllChildren ()
+    {
+      var accessible = widget as INSAccessibility;
+      if (accessible == null) {
+        return;
+      }
 
-			accessible.AccessibilityChildren = null;
-		}
+      accessible.AccessibilityChildren = null;
+    }
 
-		public IEnumerable<object> GetChildren ()
-		{
-			var accessible = widget as INSAccessibility;
-			if (accessible == null) {
-				return Enumerable.Empty<object>();
-			}
+    public IEnumerable<object> GetChildren ()
+    {
+      var accessible = widget as INSAccessibility;
+      if (accessible == null) {
+        return Enumerable.Empty<object>();
+      }
 
-			return accessible.AccessibilityChildren;
-		}
+      return accessible.AccessibilityChildren;
+    }
 
-		public void EnableEvent (object eventId)
-		{
-			if (eventId is AccessibleEvent) {
-				AccessibleEvent ev = (AccessibleEvent)eventId;
-				switch (ev) {
-					case AccessibleEvent.Press:
-						if (eventProxy != null)
-							eventProxy.PerformAccessiblePressDelegate = PerformPress;
-					break;
-				}
-			}
-		}
+    public void EnableEvent (object eventId)
+    {
+      if (eventId is AccessibleEvent) {
+        AccessibleEvent ev = (AccessibleEvent)eventId;
+        switch (ev) {
+          case AccessibleEvent.Press:
+            if (eventProxy != null)
+              eventProxy.PerformAccessiblePressDelegate = PerformPress;
+          break;
+        }
+      }
+    }
 
-		public void DisableEvent (object eventId)
-		{
-			if (eventId is AccessibleEvent) {
-				AccessibleEvent ev = (AccessibleEvent)eventId;
-				switch (ev) {
-					case AccessibleEvent.Press:
-						if (eventProxy != null)
-							eventProxy.PerformAccessiblePressDelegate = null;
-					break;
-				}
-			}
-		}
-	}
+    public void DisableEvent (object eventId)
+    {
+      if (eventId is AccessibleEvent) {
+        AccessibleEvent ev = (AccessibleEvent)eventId;
+        switch (ev) {
+          case AccessibleEvent.Press:
+            if (eventProxy != null)
+              eventProxy.PerformAccessiblePressDelegate = null;
+          break;
+        }
+      }
+    }
+  }
 }

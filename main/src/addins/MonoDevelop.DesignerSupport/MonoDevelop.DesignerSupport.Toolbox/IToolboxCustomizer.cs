@@ -28,15 +28,15 @@ using MonoDevelop.Ide.Gui;
 
 namespace MonoDevelop.DesignerSupport.Toolbox
 {
-	public interface IToolboxCustomizer
-	{
-		void Customize (IPadWindow padWindow, IToolboxConfiguration config);
-	}
-	
-	public interface IToolboxConfiguration
-	{
-		bool AllowEditingComponents { get; set; }
-		void SetCategoryPriority (string category, int priority);
-	}
+  public interface IToolboxCustomizer
+  {
+    void Customize (IPadWindow padWindow, IToolboxConfiguration config);
+  }
+  
+  public interface IToolboxConfiguration
+  {
+    bool AllowEditingComponents { get; set; }
+    void SetCategoryPriority (string category, int priority);
+  }
 }
 

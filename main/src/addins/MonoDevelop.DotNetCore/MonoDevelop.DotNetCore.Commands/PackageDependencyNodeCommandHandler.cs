@@ -36,89 +36,89 @@ using MonoDevelop.PackageManagement.Commands;
 
 namespace MonoDevelop.DotNetCore.Commands
 {
-	class PackageDependencyNodeCommandHandler : NodeCommandHandler
-	{
-		public override void DeleteItem ()
-		{
-			var node = (PackageDependencyNode)CurrentNode.DataItem;
-			ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRemoveSinglePackageMessage (node.Name);
+  class PackageDependencyNodeCommandHandler : NodeCommandHandler
+  {
+    public override void DeleteItem ()
+    {
+      var node = (PackageDependencyNode)CurrentNode.DataItem;
+      ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRemoveSinglePackageMessage (node.Name);
 
-			try {
-				RemovePackage (node, progressMessage);
-			} catch (Exception ex) {
-				PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
-			}
-		}
+      try {
+        RemovePackage (node, progressMessage);
+      } catch (Exception ex) {
+        PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
+      }
+    }
 
-		void RemovePackage (PackageDependencyNode node, ProgressMonitorStatusMessage progressMessage)
-		{
-			IPackageAction action = PackageReferenceNodeCommandHandler.CreateUninstallPackageAction (node.Project, node.Name);
-			PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
-		}
+    void RemovePackage (PackageDependencyNode node, ProgressMonitorStatusMessage progressMessage)
+    {
+      IPackageAction action = PackageReferenceNodeCommandHandler.CreateUninstallPackageAction (node.Project, node.Name);
+      PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
+    }
 
-		[CommandUpdateHandler (EditCommands.Delete)]
-		public void UpdateRemoveItem (CommandInfo info)
-		{
-			var node = (PackageDependencyNode)CurrentNode.DataItem;
-			if (!node.CanBeRemoved) {
-				info.Visible = false;
-			} else {
-				info.Enabled = CanDeleteMultipleItems ();
-				info.Text = GettextCatalog.GetString ("Remove");
-			}
-		}
+    [CommandUpdateHandler (EditCommands.Delete)]
+    public void UpdateRemoveItem (CommandInfo info)
+    {
+      var node = (PackageDependencyNode)CurrentNode.DataItem;
+      if (!node.CanBeRemoved) {
+        info.Visible = false;
+      } else {
+        info.Enabled = CanDeleteMultipleItems ();
+        info.Text = GettextCatalog.GetString ("Remove");
+      }
+    }
 
-		public override void DeleteMultipleItems ()
-		{
-			int nodeCount = CurrentNodes.Count ();
-			if (nodeCount == 1) {
-				DeleteItem ();
-			} else if (nodeCount > 0) {
-				var nodes = CurrentNodes.Select (node => (PackageDependencyNode)node.DataItem).ToArray ();
-				RemoveMultiplePackages (nodes);
-			}
-		}
+    public override void DeleteMultipleItems ()
+    {
+      int nodeCount = CurrentNodes.Count ();
+      if (nodeCount == 1) {
+        DeleteItem ();
+      } else if (nodeCount > 0) {
+        var nodes = CurrentNodes.Select (node => (PackageDependencyNode)node.DataItem).ToArray ();
+        RemoveMultiplePackages (nodes);
+      }
+    }
 
-		void RemoveMultiplePackages (PackageDependencyNode[] nodes)
-		{
-			ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRemovingPackagesFromProjectMessage (nodes.Length);
+    void RemoveMultiplePackages (PackageDependencyNode[] nodes)
+    {
+      ProgressMonitorStatusMessage progressMessage = ProgressMonitorStatusMessageFactory.CreateRemovingPackagesFromProjectMessage (nodes.Length);
 
-			try {
-				RemoveMultiplePackage (nodes, progressMessage);
-			} catch (Exception ex) {
-				PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
-			}
-		}
+      try {
+        RemoveMultiplePackage (nodes, progressMessage);
+      } catch (Exception ex) {
+        PackageManagementServices.BackgroundPackageActionRunner.ShowError (progressMessage, ex);
+      }
+    }
 
-		void RemoveMultiplePackage (PackageDependencyNode[] nodes, ProgressMonitorStatusMessage progressMessage)
-		{
-			var project = nodes[0].Project;
-			string[] packageIds = nodes.Select (node => node.Name).ToArray ();
-			IPackageAction action = PackageReferenceNodeCommandHandler.CreateUninstallPackagesAction (project, packageIds);
-			PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
-		}
+    void RemoveMultiplePackage (PackageDependencyNode[] nodes, ProgressMonitorStatusMessage progressMessage)
+    {
+      var project = nodes[0].Project;
+      string[] packageIds = nodes.Select (node => node.Name).ToArray ();
+      IPackageAction action = PackageReferenceNodeCommandHandler.CreateUninstallPackagesAction (project, packageIds);
+      PackageManagementServices.BackgroundPackageActionRunner.Run (progressMessage, action);
+    }
 
-		[CommandUpdateHandler (PackageReferenceNodeCommands.UpdatePackage)]
-		void CheckCanUpdatePackage (CommandInfo info)
-		{
-			var node = (PackageDependencyNode)CurrentNode.DataItem;
-			if (node.CanBeRemoved) {
-				info.Text = node.GetUpdateLabel ();
-			} else {
-				info.Visible = false;
-			}
-		}
+    [CommandUpdateHandler (PackageReferenceNodeCommands.UpdatePackage)]
+    void CheckCanUpdatePackage (CommandInfo info)
+    {
+      var node = (PackageDependencyNode)CurrentNode.DataItem;
+      if (node.CanBeRemoved) {
+        info.Text = node.GetUpdateLabel ();
+      } else {
+        info.Visible = false;
+      }
+    }
 
-		[CommandHandler (PackageReferenceNodeCommands.UpdatePackage)]
-		public void UpdatePackage ()
-		{
-			var node = (PackageDependencyNode)CurrentNode.DataItem;
-			var project = new DotNetProjectProxy (node.Project);
+    [CommandHandler (PackageReferenceNodeCommands.UpdatePackage)]
+    public void UpdatePackage ()
+    {
+      var node = (PackageDependencyNode)CurrentNode.DataItem;
+      var project = new DotNetProjectProxy (node.Project);
 
-			PackageReferenceNodeCommandHandler.UpdatePackage (
-				project,
-				node.Name,
-				!node.IsReleaseVersion ());
-		}
-	}
+      PackageReferenceNodeCommandHandler.UpdatePackage (
+        project,
+        node.Name,
+        !node.IsReleaseVersion ());
+    }
+  }
 }

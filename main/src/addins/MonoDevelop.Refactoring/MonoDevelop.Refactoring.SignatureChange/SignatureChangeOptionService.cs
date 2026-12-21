@@ -34,30 +34,30 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Refactoring.SignatureChange
 {
-	[ExportWorkspaceService (typeof (IChangeSignatureOptionsService), ServiceLayer.Host), Shared]
-	class SignatureChangeOptionService : IChangeSignatureOptionsService
-	{
-		static readonly ChangeSignatureOptionsResult cancelled = new ChangeSignatureOptionsResult { IsCancelled = true };
+  [ExportWorkspaceService (typeof (IChangeSignatureOptionsService), ServiceLayer.Host), Shared]
+  class SignatureChangeOptionService : IChangeSignatureOptionsService
+  {
+    static readonly ChangeSignatureOptionsResult cancelled = new ChangeSignatureOptionsResult { IsCancelled = true };
 
-		public ChangeSignatureOptionsResult GetChangeSignatureOptions (ISymbol symbol, ParameterConfiguration parameters, INotificationService notificationService)
-		{
-			var dialog = new SignatureChangeDialog ();
-			try {
-				dialog.Init (symbol, parameters); 
-				bool performChange = dialog.Run () == (int)Gtk.ResponseType.Ok;
-				if (!performChange)
-					return cancelled;
+    public ChangeSignatureOptionsResult GetChangeSignatureOptions (ISymbol symbol, ParameterConfiguration parameters, INotificationService notificationService)
+    {
+      var dialog = new SignatureChangeDialog ();
+      try {
+        dialog.Init (symbol, parameters); 
+        bool performChange = dialog.Run () == (int)Gtk.ResponseType.Ok;
+        if (!performChange)
+          return cancelled;
 
-				return new ChangeSignatureOptionsResult {
-					IsCancelled = false,
-					UpdatedSignature = new Microsoft.CodeAnalysis.ChangeSignature.SignatureChange (parameters, ParameterConfiguration.Create (dialog.ParameterList, parameters.ThisParameter != null, -1))
-				};
-			} catch (Exception ex) {
-				LoggingService.LogError ("Error while signature changing.", ex);
-				return cancelled;
-			} finally  {
-				dialog.Destroy ();
-			}
-		}
-	}
+        return new ChangeSignatureOptionsResult {
+          IsCancelled = false,
+          UpdatedSignature = new Microsoft.CodeAnalysis.ChangeSignature.SignatureChange (parameters, ParameterConfiguration.Create (dialog.ParameterList, parameters.ThisParameter != null, -1))
+        };
+      } catch (Exception ex) {
+        LoggingService.LogError ("Error while signature changing.", ex);
+        return cancelled;
+      } finally  {
+        dialog.Destroy ();
+      }
+    }
+  }
 }

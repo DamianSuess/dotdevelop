@@ -2,7 +2,7 @@
 // Unit tests for PreferEventsOverMethodsRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,81 +35,81 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Design {
 
-	[TestFixture]
-	public class PreferEventsOverMethodsTest : MethodRuleTestFixture<PreferEventsOverMethodsRule> {
+  [TestFixture]
+  public class PreferEventsOverMethodsTest : MethodRuleTestFixture<PreferEventsOverMethodsRule> {
 
-		public class DoesNotApplyCases {
-			public int AddOn {
-				get { return 0; }
-				set { ; }
-			}
+    public class DoesNotApplyCases {
+      public int AddOn {
+        get { return 0; }
+        set { ; }
+      }
 
-			public event EventHandler<EventArgs> RemoveOn;
-		}
+      public event EventHandler<EventArgs> RemoveOn;
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply<DoesNotApplyCases> ("get_AddOn");
-			AssertRuleDoesNotApply<DoesNotApplyCases> ("set_AddOn");
-			AssertRuleDoesNotApply<DoesNotApplyCases> ("add_RemoveOn");
-			AssertRuleDoesNotApply<DoesNotApplyCases> ("remove_RemoveOn");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply<DoesNotApplyCases> ("get_AddOn");
+      AssertRuleDoesNotApply<DoesNotApplyCases> ("set_AddOn");
+      AssertRuleDoesNotApply<DoesNotApplyCases> ("add_RemoveOn");
+      AssertRuleDoesNotApply<DoesNotApplyCases> ("remove_RemoveOn");
+    }
 
-		public class BadCases {
+    public class BadCases {
 
-			public void AddOn ()
-			{
-			}
+      public void AddOn ()
+      {
+      }
 
-			public void RemoveOn ()
-			{
-			}
+      public void RemoveOn ()
+      {
+      }
 
-			public void FireMissile ()
-			{
-			}
+      public void FireMissile ()
+      {
+      }
 
-			public void RaiseHell ()
-			{
-			}
-		}
+      public void RaiseHell ()
+      {
+      }
+    }
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<BadCases> ("AddOn", 1);
-			AssertRuleFailure<BadCases> ("RemoveOn", 1);
-			AssertRuleFailure<BadCases> ("FireMissile", 1);
-			AssertRuleFailure<BadCases> ("RaiseHell", 1);
-		}
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<BadCases> ("AddOn", 1);
+      AssertRuleFailure<BadCases> ("RemoveOn", 1);
+      AssertRuleFailure<BadCases> ("FireMissile", 1);
+      AssertRuleFailure<BadCases> ("RaiseHell", 1);
+    }
 
-		public class GoodCases {
+    public class GoodCases {
 
-			public void GetAddOn ()
-			{
-			}
+      public void GetAddOn ()
+      {
+      }
 
-			public void SetRemoveOn ()
-			{
-			}
+      public void SetRemoveOn ()
+      {
+      }
 
-			public void MoonFire ()
-			{
-			}
+      public void MoonFire ()
+      {
+      }
 
-			public void LowRaise ()
-			{
-			}
-		}
+      public void LowRaise ()
+      {
+      }
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<GoodCases> ("GetAddOn");
-			AssertRuleSuccess<GoodCases> ("SetRemoveOn");
-			AssertRuleSuccess<GoodCases> ("MoonFire");
-			AssertRuleSuccess<GoodCases> ("LowRaise");
-		}
-	}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<GoodCases> ("GetAddOn");
+      AssertRuleSuccess<GoodCases> ("SetRemoveOn");
+      AssertRuleSuccess<GoodCases> ("MoonFire");
+      AssertRuleSuccess<GoodCases> ("LowRaise");
+    }
+  }
 }

@@ -38,140 +38,140 @@ using MonoDevelop.Ide.Gui.Documents;
 
 namespace MonoDevelop.SourceEditor
 {
-	[TestFixture]
-	[RequireService(typeof(TextEditorService))]
-	public class JSonIndentEngineTests : IdeTestBase
-	{
-		const string indentString = "\t";
+  [TestFixture]
+  [RequireService(typeof(TextEditorService))]
+  public class JSonIndentEngineTests : IdeTestBase
+  {
+    const string indentString = "\t";
 
-		class TestCase : IDisposable
-		{
-			TextEditorExtensionTestCase testCase;
+    class TestCase : IDisposable
+    {
+      TextEditorExtensionTestCase testCase;
 
-			public IDocumentIndentEngine Engine { get; set; }
+      public IDocumentIndentEngine Engine { get; set; }
 
-			public static async Task<TestCase> Create (string text, bool tabsToSpaces = false)
-			{
-				var test = new TestCase ();
-				var sb = new StringBuilder ();
-				int offset = 0;
-				for (int i = 0; i < text.Length; i++) {
-					var ch = text [i];
-					if (ch == '$') {
-						offset = i;
-						continue;
-					}
-					sb.Append (ch);
-				}
+      public static async Task<TestCase> Create (string text, bool tabsToSpaces = false)
+      {
+        var test = new TestCase ();
+        var sb = new StringBuilder ();
+        int offset = 0;
+        for (int i = 0; i < text.Length; i++) {
+          var ch = text [i];
+          if (ch == '$') {
+            offset = i;
+            continue;
+          }
+          sb.Append (ch);
+        }
 
-				var content = new TestViewContent ();
-				await content.Initialize (new FileDescriptor ("/a.json", null, null));
-				content.Editor.MimeType = "application/json";
+        var content = new TestViewContent ();
+        await content.Initialize (new FileDescriptor ("/a.json", null, null));
+        content.Editor.MimeType = "application/json";
 
-				content.Editor.Text = sb.ToString ();
+        content.Editor.Text = sb.ToString ();
 
-				test.testCase = await TextEditorExtensionTestCase.Create (content, null, false);
+        test.testCase = await TextEditorExtensionTestCase.Create (content, null, false);
 
-				test.testCase.Document.Editor.Options = new CustomEditorOptions {
-					TabsToSpaces = tabsToSpaces,
-					TabSize = 4
-				};
+        test.testCase.Document.Editor.Options = new CustomEditorOptions {
+          TabsToSpaces = tabsToSpaces,
+          TabSize = 4
+        };
 
-				var csi = new JSonIndentEngine (content.Editor);
-				var result = new CacheIndentEngine (csi);
-				result.Update (content.Editor, offset);
-				test.Engine = result;
+        var csi = new JSonIndentEngine (content.Editor);
+        var result = new CacheIndentEngine (csi);
+        result.Update (content.Editor, offset);
+        test.Engine = result;
 
-				return test;
-			}
+        return test;
+      }
 
-			public void Dispose ()
-			{
-				testCase.Dispose ();
-			}
-		}
+      public void Dispose ()
+      {
+        testCase.Dispose ();
+      }
+    }
 
-		[Test]
-		public async Task TestBracketIndentation ()
-		{
-			using (var testCase = await TestCase.Create (
-				@"
+    [Test]
+    public async Task TestBracketIndentation ()
+    {
+      using (var testCase = await TestCase.Create (
+        @"
 {
 $
 ")) {
-				Assert.AreEqual (indentString, testCase.Engine.ThisLineIndent);
-				Assert.AreEqual (indentString, testCase.Engine.NextLineIndent);
-			}
-		}
+        Assert.AreEqual (indentString, testCase.Engine.ThisLineIndent);
+        Assert.AreEqual (indentString, testCase.Engine.NextLineIndent);
+      }
+    }
 
-		[Test]
-		public async Task TestBodyIndentation ()
-		{
-			using (var testCase = await TestCase.Create (
-				@"
+    [Test]
+    public async Task TestBodyIndentation ()
+    {
+      using (var testCase = await TestCase.Create (
+        @"
 {
 " + indentString + @"""foo"":""bar"",
 $
 ")) {
-				Assert.AreEqual (indentString, testCase.Engine.ThisLineIndent);
-				Assert.AreEqual (indentString, testCase.Engine.NextLineIndent);
-			}
-		}
+        Assert.AreEqual (indentString, testCase.Engine.ThisLineIndent);
+        Assert.AreEqual (indentString, testCase.Engine.NextLineIndent);
+      }
+    }
 
-		[Test]
-		public async Task TestArrayIndentation ()
-		{
-			using (var testCase = await TestCase.Create (
-				@"
+    [Test]
+    public async Task TestArrayIndentation ()
+    {
+      using (var testCase = await TestCase.Create (
+        @"
 {
 " + indentString + @"""test"":[
 $
 ")) {
-				Assert.AreEqual (indentString + indentString, testCase.Engine.ThisLineIndent);
-				Assert.AreEqual (indentString + indentString, testCase.Engine.NextLineIndent);
-			}
-		}
+        Assert.AreEqual (indentString + indentString, testCase.Engine.ThisLineIndent);
+        Assert.AreEqual (indentString + indentString, testCase.Engine.NextLineIndent);
+      }
+    }
 
-		[Test]
-		public async Task TestWindowsEOL ()
-		{
-			using (var testCase = await TestCase.Create ("\r\n{\r\n$\r\n")) {
-				Assert.AreEqual (indentString, testCase.Engine.ThisLineIndent);
-				Assert.AreEqual (indentString, testCase.Engine.NextLineIndent);
-			}
-		}
+    [Test]
+    public async Task TestWindowsEOL ()
+    {
+      using (var testCase = await TestCase.Create ("\r\n{\r\n$\r\n")) {
+        Assert.AreEqual (indentString, testCase.Engine.ThisLineIndent);
+        Assert.AreEqual (indentString, testCase.Engine.NextLineIndent);
+      }
+    }
 
-		/// <summary>
-		/// Bug 40892 - json indenter should not indent multi-line strings
-		/// </summary>
-		[Test]
-		public async Task TestBug40892 ()
-		{
-			using (var testCase = await TestCase.Create (
-				@"
+    /// <summary>
+    /// Bug 40892 - json indenter should not indent multi-line strings
+    /// </summary>
+    [Test]
+    public async Task TestBug40892 ()
+    {
+      using (var testCase = await TestCase.Create (
+        @"
 {
 " + indentString + @"""test"":""
 $
 ")) {
-				Assert.AreEqual ("", testCase.Engine.ThisLineIndent);
-				Assert.AreEqual ("", testCase.Engine.NextLineIndent);
-			}
-		}
+        Assert.AreEqual ("", testCase.Engine.ThisLineIndent);
+        Assert.AreEqual ("", testCase.Engine.NextLineIndent);
+      }
+    }
 
 
-		[Test]
-		public async Task TestSpaceIndentation ()
-		{
-			using (var testCase = await TestCase.Create (
-				@"
+    [Test]
+    public async Task TestSpaceIndentation ()
+    {
+      using (var testCase = await TestCase.Create (
+        @"
 {
 $
 ", true)) {
-				Assert.AreEqual ("    ", testCase.Engine.ThisLineIndent);
-				Assert.AreEqual (testCase.Engine.ThisLineIndent, testCase.Engine.NextLineIndent);
-			}
-		}
+        Assert.AreEqual ("    ", testCase.Engine.ThisLineIndent);
+        Assert.AreEqual (testCase.Engine.ThisLineIndent, testCase.Engine.NextLineIndent);
+      }
+    }
 
-	}
+  }
 }
 

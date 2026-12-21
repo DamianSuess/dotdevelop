@@ -1,6 +1,6 @@
 namespace System.Windows.Automation.Provider
 {
-	public  interface IValueProvider 
-	{
-	}
+  public  interface IValueProvider 
+  {
+  }
 }

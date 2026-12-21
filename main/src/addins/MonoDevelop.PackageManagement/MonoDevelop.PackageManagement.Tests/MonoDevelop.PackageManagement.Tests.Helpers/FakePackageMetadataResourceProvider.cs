@@ -31,19 +31,19 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	public class FakePackageMetadataResourceProvider : ResourceProvider
-	{
-		public FakePackageMetadataResourceProvider ()
-			: base (typeof(PackageMetadataResource))
-		{
-		}
+  public class FakePackageMetadataResourceProvider : ResourceProvider
+  {
+    public FakePackageMetadataResourceProvider ()
+      : base (typeof(PackageMetadataResource))
+    {
+    }
 
-		public FakePackageMetadataResource PackageMetadataResource = new FakePackageMetadataResource ();
+    public FakePackageMetadataResource PackageMetadataResource = new FakePackageMetadataResource ();
 
-		public override Task<Tuple<bool, INuGetResource>> TryCreate (SourceRepository source, CancellationToken token)
-		{
-			return Task.FromResult (Tuple.Create<bool, INuGetResource> (true, PackageMetadataResource));
-		}
-	}
+    public override Task<Tuple<bool, INuGetResource>> TryCreate (SourceRepository source, CancellationToken token)
+    {
+      return Task.FromResult (Tuple.Create<bool, INuGetResource> (true, PackageMetadataResource));
+    }
+  }
 }
 

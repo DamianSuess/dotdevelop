@@ -32,64 +32,64 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	[TestFixture]
-	public class RoslynPreferencesTests : OptionsTestBase
-	{
-		[Test]
-		public void TestRoslynPropertyMigration ()
-		{
-			var preferences = new RoslynPreferences ();
+  [TestFixture]
+  public class RoslynPreferencesTests : OptionsTestBase
+  {
+    [Test]
+    public void TestRoslynPropertyMigration ()
+    {
+      var preferences = new RoslynPreferences ();
 
-			const string mdKey = "TEST_ROSLYN_MIGRATION_KEY";
+      const string mdKey = "TEST_ROSLYN_MIGRATION_KEY";
 
-			foreach (var option in GetOptionKeys<bool> ()) {
-				PropertyService.Set (mdKey, true);
-				var prop = preferences.Wrap (option, default(bool), mdKey);
+      foreach (var option in GetOptionKeys<bool> ()) {
+        PropertyService.Set (mdKey, true);
+        var prop = preferences.Wrap (option, default(bool), mdKey);
 
-				Assert.AreEqual (true, PropertyService.Get<bool> (option.GetPropertyName ()));
-				Assert.AreEqual (true, prop.Value);
+        Assert.AreEqual (true, PropertyService.Get<bool> (option.GetPropertyName ()));
+        Assert.AreEqual (true, prop.Value);
 
-				Assert.AreEqual (false, PropertyService.HasValue (mdKey));
+        Assert.AreEqual (false, PropertyService.HasValue (mdKey));
 
-				prop.Value = false;
-				Assert.AreEqual (false, PropertyService.Get<bool> (option.GetPropertyName ()));
-				Assert.AreEqual (false, prop.Value);
-			}
-		}
+        prop.Value = false;
+        Assert.AreEqual (false, PropertyService.Get<bool> (option.GetPropertyName ()));
+        Assert.AreEqual (false, prop.Value);
+      }
+    }
 
-		[Test]
-		public void UnknownLanguageNameDoesNotCrash ()
-		{
-			var preferences = new RoslynPreferences ();
+    [Test]
+    public void UnknownLanguageNameDoesNotCrash ()
+    {
+      var preferences = new RoslynPreferences ();
 
-			Assert.IsNotNull (preferences.CSharp);
-			Assert.AreSame (preferences.CSharp, preferences.For (LanguageNames.CSharp));
+      Assert.IsNotNull (preferences.CSharp);
+      Assert.AreSame (preferences.CSharp, preferences.For (LanguageNames.CSharp));
 
-			var xaml = preferences.For ("XAML");
+      var xaml = preferences.For ("XAML");
 
-			Assert.IsNotNull (xaml);
-			Assert.AreSame (xaml, preferences.For ("XAML"));
+      Assert.IsNotNull (xaml);
+      Assert.AreSame (xaml, preferences.For ("XAML"));
 
-		}
+    }
 
-		[Test]
-		public void TestRoslynPropertyWithMultipleKeys ()
-		{
-			var (preferences, persister) = Setup ();
+    [Test]
+    public void TestRoslynPropertyWithMultipleKeys ()
+    {
+      var (preferences, persister) = Setup ();
 
-			var option = new PerLanguageOption<bool> ("test", "name", false, new RoamingProfileStorageLocation ("feature.%LANGUAGE%.test"), new RoamingProfileStorageLocation ("feature.test"));
-			var optionKey = new OptionKey (option, LanguageNames.CSharp);
+      var option = new PerLanguageOption<bool> ("test", "name", false, new RoamingProfileStorageLocation ("feature.%LANGUAGE%.test"), new RoamingProfileStorageLocation ("feature.test"));
+      var optionKey = new OptionKey (option, LanguageNames.CSharp);
 
-			var propertyNames = optionKey.GetPropertyNames ().ToArray ();
-			Assert.AreEqual (2, propertyNames.Length);
-			Assert.AreEqual ("feature.CSharp.test", propertyNames [0]);
-			Assert.AreEqual ("feature.test", propertyNames [1]);
+      var propertyNames = optionKey.GetPropertyNames ().ToArray ();
+      Assert.AreEqual (2, propertyNames.Length);
+      Assert.AreEqual ("feature.CSharp.test", propertyNames [0]);
+      Assert.AreEqual ("feature.test", propertyNames [1]);
 
-			PropertyService.Set (propertyNames [1], true);
+      PropertyService.Set (propertyNames [1], true);
 
-			var success = persister.TryFetch (optionKey, out object value);
-			Assert.AreEqual (true, success);
-			Assert.AreEqual (true, value);
-		}
-	}
+      var success = persister.TryFetch (optionKey, out object value);
+      Assert.AreEqual (true, success);
+      Assert.AreEqual (true, value);
+    }
+  }
 }

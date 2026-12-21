@@ -30,14 +30,14 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantCheckBeforeAssignmentTests : InspectionActionTestBase
-	{
-		
-		[Test]
-		public void TestInspectorCase1()
-		{
-			Test<RedundantCheckBeforeAssignmentIssue>(@"using System;
+  [TestFixture]
+  public class RedundantCheckBeforeAssignmentTests : InspectionActionTestBase
+  {
+    
+    [Test]
+    public void TestInspectorCase1()
+    {
+      Test<RedundantCheckBeforeAssignmentIssue>(@"using System;
 class baseClass
 {
 	public void method()
@@ -58,12 +58,12 @@ class baseClass
 	}
 }
 ");
-		}
-		
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"using System;
+    }
+    
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"using System;
 namespace resharper_test
 {
 	public class baseClass
@@ -77,16 +77,16 @@ namespace resharper_test
 	}
 }
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase3()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase3()
+    {
+      var input = @"using System;
 namespace resharper_test
 {
 	public class baseClass
@@ -104,16 +104,16 @@ namespace resharper_test
 	}
 }
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void TestInspectorCase4()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void TestInspectorCase4()
+    {
+      var input = @"using System;
 namespace resharper_test
 {
 	public class baseClass
@@ -131,16 +131,16 @@ namespace resharper_test
 	}
 }
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-		
-		[Test]
-		public void TestResharperDisableRestore()
-		{
-			var input = @"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+    
+    [Test]
+    public void TestResharperDisableRestore()
+    {
+      var input = @"using System;
 namespace resharper_test
 {
 	public class baseClass
@@ -158,10 +158,10 @@ namespace resharper_test
 	}
 }
 ";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
-	}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantCheckBeforeAssignmentIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
+  }
 }

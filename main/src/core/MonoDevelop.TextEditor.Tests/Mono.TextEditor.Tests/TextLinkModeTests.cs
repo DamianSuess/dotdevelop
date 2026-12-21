@@ -34,104 +34,104 @@ using System.Text;
 
 namespace Mono.TextEditor.Tests
 {
-	[TestFixture]
-	class TextLinkModeTests : TextEditorTestBase
-	{
-		MonoTextEditor CreateEditorWithLinks (string input, out List<TextLink> links)
-		{
-			links = new List<TextLink> ();
-			var segments = new List<List<ISegment>> ();
-			int caretOffset = 0;
-			var text = new StringBuilder ();
-			int curLink = -1, linkStart = 0;
-			for (int i = 0; i < input.Length; i++) {
-				char ch = input [i];
-				switch (ch) {
-				case '[':
-					i++; // skip number
-					curLink = (int)(input[i] - '0');
-					if (segments.Count - 1 < curLink) // links need to be defined in order
-						segments.Add (new List<ISegment> ());
-					linkStart = text.Length;
-					break;
-				case ']':
-					if (curLink < 0)
-						goto default;
-					segments [curLink].Add (TextSegment.FromBounds (linkStart, text.Length));
-					curLink = -1;
-					break;
-				case '$':
-					caretOffset = text.Length;
-					break;
-				default:
-					text.Append (ch);
-					break;
-				}
-			}
+  [TestFixture]
+  class TextLinkModeTests : TextEditorTestBase
+  {
+    MonoTextEditor CreateEditorWithLinks (string input, out List<TextLink> links)
+    {
+      links = new List<TextLink> ();
+      var segments = new List<List<ISegment>> ();
+      int caretOffset = 0;
+      var text = new StringBuilder ();
+      int curLink = -1, linkStart = 0;
+      for (int i = 0; i < input.Length; i++) {
+        char ch = input [i];
+        switch (ch) {
+        case '[':
+          i++; // skip number
+          curLink = (int)(input[i] - '0');
+          if (segments.Count - 1 < curLink) // links need to be defined in order
+            segments.Add (new List<ISegment> ());
+          linkStart = text.Length;
+          break;
+        case ']':
+          if (curLink < 0)
+            goto default;
+          segments [curLink].Add (TextSegment.FromBounds (linkStart, text.Length));
+          curLink = -1;
+          break;
+        case '$':
+          caretOffset = text.Length;
+          break;
+        default:
+          text.Append (ch);
+          break;
+        }
+      }
 
-			for (int i = 0; i < segments.Count; i++) {
-				links.Add (new TextLink (i.ToString ()) {
-					Links = segments [i]
-				});
-			}
+      for (int i = 0; i < segments.Count; i++) {
+        links.Add (new TextLink (i.ToString ()) {
+          Links = segments [i]
+        });
+      }
 
-			var result = new MonoTextEditor ();
-			result.Text = text.ToString ();
-			result.Caret.Offset = caretOffset;
-			return result;
-		}
+      var result = new MonoTextEditor ();
+      result.Text = text.ToString ();
+      result.Caret.Offset = caretOffset;
+      return result;
+    }
 
-		[Test]
-		public void TestLinkRemoval ()
-		{
-			var editor = CreateEditorWithLinks (@"[0foo] [0foo] [0foo]", out var links);
-			editor.Options.IndentStyle = IndentStyle.Auto;
-			var oldLocation = editor.Caret.Location; 
+    [Test]
+    public void TestLinkRemoval ()
+    {
+      var editor = CreateEditorWithLinks (@"[0foo] [0foo] [0foo]", out var links);
+      editor.Options.IndentStyle = IndentStyle.Auto;
+      var oldLocation = editor.Caret.Location; 
 
-			var tle = new TextLinkEditMode (editor, 0, links);
-			tle.StartMode ();
-			DeleteActions.Backspace (editor.GetTextEditorData ());
-			tle.ExitTextLinkMode ();
-			Assert.AreEqual ("  ", editor.Text);
-		}
+      var tle = new TextLinkEditMode (editor, 0, links);
+      tle.StartMode ();
+      DeleteActions.Backspace (editor.GetTextEditorData ());
+      tle.ExitTextLinkMode ();
+      Assert.AreEqual ("  ", editor.Text);
+    }
 
-		[Test]
-		public void TestLinkReplace ()
-		{
-			var editor = CreateEditorWithLinks (@"[0foo] [0foo] [0foo]", out var links);
-			editor.Options.IndentStyle = IndentStyle.Auto;
-			var oldLocation = editor.Caret.Location; 
+    [Test]
+    public void TestLinkReplace ()
+    {
+      var editor = CreateEditorWithLinks (@"[0foo] [0foo] [0foo]", out var links);
+      editor.Options.IndentStyle = IndentStyle.Auto;
+      var oldLocation = editor.Caret.Location; 
 
-			var tle = new TextLinkEditMode (editor, 0, links);
-			tle.StartMode ();
-			editor.InsertAtCaret ("bar");
-			tle.ExitTextLinkMode ();
-			Assert.AreEqual ("bar bar bar", editor.Text);
-		}
+      var tle = new TextLinkEditMode (editor, 0, links);
+      tle.StartMode ();
+      editor.InsertAtCaret ("bar");
+      tle.ExitTextLinkMode ();
+      Assert.AreEqual ("bar bar bar", editor.Text);
+    }
 
 
-		/// <summary>
-		/// Bug 627497: [Feedback] code snippet cursor in wrong location after setting condition
-		/// </summary>
-		[Test]
-		public void TestVSTS627497 ()
-		{
-			var editor = CreateEditorWithLinks (@"[0class] Test
+    /// <summary>
+    /// Bug 627497: [Feedback] code snippet cursor in wrong location after setting condition
+    /// </summary>
+    [Test]
+    public void TestVSTS627497 ()
+    {
+      var editor = CreateEditorWithLinks (@"[0class] Test
 {
 	void TestMethod ()
 	{
 		$
 	}
 }", out var links);
-			var oldLocation = editor.Caret.Location;
+      var oldLocation = editor.Caret.Location;
 
-			var tle = new TextLinkEditMode (editor, 0, links);
-			tle.StartMode ();
-			DeleteActions.Backspace (editor.GetTextEditorData ());
-			editor.InsertAtCaret ("struct");
-			tle.ExitTextLinkMode ();
+      var tle = new TextLinkEditMode (editor, 0, links);
+      tle.StartMode ();
+      DeleteActions.Backspace (editor.GetTextEditorData ());
+      editor.InsertAtCaret ("struct");
+      tle.ExitTextLinkMode ();
 
-			Assert.AreEqual (oldLocation, editor.Caret.Location);
-		}
-	}
+      Assert.AreEqual (oldLocation, editor.Caret.Location);
+    }
+  }
 }

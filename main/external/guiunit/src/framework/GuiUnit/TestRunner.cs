@@ -35,387 +35,387 @@ using System.Net;
 
 namespace GuiUnit
 {
-	public class TestRunner : ITestListener
-	{
-		internal static MethodInfo LoadFileMethod;
-		public static int ExitCode = 0;
-		static bool initialized = false;
-		static IMainLoopIntegration mainLoop;
-		public static event EventHandler BeforeShutdown;
+  public class TestRunner : ITestListener
+  {
+    internal static MethodInfo LoadFileMethod;
+    public static int ExitCode = 0;
+    static bool initialized = false;
+    static IMainLoopIntegration mainLoop;
+    public static event EventHandler BeforeShutdown;
 
-		static TestRunner ()
-		{
-			LoadFileMethod = typeof(Assembly).GetMethods ().FirstOrDefault (m => {
-				return m.Name == "LoadFile" && m.GetParameters ().Length == 1 && m.GetParameters () [0].ParameterType == typeof(string);
-			});
-		}
+    static TestRunner ()
+    {
+      LoadFileMethod = typeof(Assembly).GetMethods ().FirstOrDefault (m => {
+        return m.Name == "LoadFile" && m.GetParameters ().Length == 1 && m.GetParameters () [0].ParameterType == typeof(string);
+      });
+    }
 
-		public static IMainLoopIntegration MainLoop {
-			get {
-				if (initialized)
-					return mainLoop;
+    public static IMainLoopIntegration MainLoop {
+      get {
+        if (initialized)
+          return mainLoop;
 
-				initialized = true;
-				try { mainLoop = mainLoop ?? new XwtMainLoopIntegration (); } catch { }
-				try { mainLoop = mainLoop ?? new MonoMacMainLoopIntegration (); } catch { }
-				try { mainLoop = mainLoop ?? new GtkMainLoopIntegration (); } catch { }
-				return mainLoop;
-			} set {
-				mainLoop = value;
-			}
-		}
+        initialized = true;
+        try { mainLoop = mainLoop ?? new XwtMainLoopIntegration (); } catch { }
+        try { mainLoop = mainLoop ?? new MonoMacMainLoopIntegration (); } catch { }
+        try { mainLoop = mainLoop ?? new GtkMainLoopIntegration (); } catch { }
+        return mainLoop;
+      } set {
+        mainLoop = value;
+      }
+    }
 
-		[STAThread]
-		public static int Main (string[] args)
-		{
-			new TestRunner ().Execute (args);
-			return ExitCode;
-		}
+    [STAThread]
+    public static int Main (string[] args)
+    {
+      new TestRunner ().Execute (args);
+      return ExitCode;
+    }
 
-		private CommandLineOptions commandLineOptions;
+    private CommandLineOptions commandLineOptions;
 
-		private NUnit.ObjectList assemblies = new NUnit.ObjectList();
+    private NUnit.ObjectList assemblies = new NUnit.ObjectList();
 
-		private TextWriter writer;
+    private TextWriter writer;
 
-		private ITestListener listener;
+    private ITestListener listener;
 
-		private ITestAssemblyRunner runner;
+    private ITestAssemblyRunner runner;
 
-		#region Constructors
+    #region Constructors
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="TextUI"/> class.
-		/// </summary>
-		public TestRunner() : this(ConsoleWriter.Out, TestListener.NULL) { }
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextUI"/> class.
+    /// </summary>
+    public TestRunner() : this(ConsoleWriter.Out, TestListener.NULL) { }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="TextUI"/> class.
-		/// </summary>
-		/// <param name="writer">The TextWriter to use.</param>
-		public TestRunner(TextWriter writer) : this(writer, TestListener.NULL) { }
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextUI"/> class.
+    /// </summary>
+    /// <param name="writer">The TextWriter to use.</param>
+    public TestRunner(TextWriter writer) : this(writer, TestListener.NULL) { }
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="TextUI"/> class.
-		/// </summary>
-		/// <param name="writer">The TextWriter to use.</param>
-		/// <param name="listener">The Test listener to use.</param>
-		public TestRunner(TextWriter writer, ITestListener listener)
-		{
-			// Set the default writer - may be overridden by the args specified
-			this.writer = writer;
-			this.runner = new NUnitLiteTestAssemblyRunner(new NUnitLiteTestAssemblyBuilder());
-			this.listener = listener;
-		}
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TextUI"/> class.
+    /// </summary>
+    /// <param name="writer">The TextWriter to use.</param>
+    /// <param name="listener">The Test listener to use.</param>
+    public TestRunner(TextWriter writer, ITestListener listener)
+    {
+      // Set the default writer - may be overridden by the args specified
+      this.writer = writer;
+      this.runner = new NUnitLiteTestAssemblyRunner(new NUnitLiteTestAssemblyBuilder());
+      this.listener = listener;
+    }
 
-		#endregion
+    #endregion
 
-		#region Public Methods
+    #region Public Methods
 
-		/// <summary>
-		/// Execute a test run based on the aruments passed
-		/// from Main.
-		/// </summary>
-		/// <param name="args">An array of arguments</param>
-		public void Execute(string[] args)
-		{
-			this.commandLineOptions = new CommandLineOptions();
-			commandLineOptions.Parse(args);
+    /// <summary>
+    /// Execute a test run based on the aruments passed
+    /// from Main.
+    /// </summary>
+    /// <param name="args">An array of arguments</param>
+    public void Execute(string[] args)
+    {
+      this.commandLineOptions = new CommandLineOptions();
+      commandLineOptions.Parse(args);
 
-			if (commandLineOptions.OutFile != null)
-				this.writer = new StreamWriter(commandLineOptions.OutFile);
-			
-			
-			TcpWriter tcpWriter = null;
-			if (listener == TestListener.NULL && commandLineOptions.Port != -1) {
-				tcpWriter = new TcpWriter (new IPEndPoint (IPAddress.Loopback, commandLineOptions.Port));
-				listener = new XmlTestListener (tcpWriter);
-			}
+      if (commandLineOptions.OutFile != null)
+        this.writer = new StreamWriter(commandLineOptions.OutFile);
+      
+      
+      TcpWriter tcpWriter = null;
+      if (listener == TestListener.NULL && commandLineOptions.Port != -1) {
+        tcpWriter = new TcpWriter (new IPEndPoint (IPAddress.Loopback, commandLineOptions.Port));
+        listener = new XmlTestListener (tcpWriter);
+      }
 
-			// Ensure we always dispose the socket correctly.
-			using (tcpWriter)
-				ExecuteWithListener (args, tcpWriter);
-		}
+      // Ensure we always dispose the socket correctly.
+      using (tcpWriter)
+        ExecuteWithListener (args, tcpWriter);
+    }
 
-		void ExecuteWithListener (string[] args, TcpWriter tcpWriter)
-		{
-			if (!commandLineOptions.NoHeader)
-				WriteHeader(this.writer);
+    void ExecuteWithListener (string[] args, TcpWriter tcpWriter)
+    {
+      if (!commandLineOptions.NoHeader)
+        WriteHeader(this.writer);
 
-			if (commandLineOptions.ShowHelp)
-				writer.Write(commandLineOptions.HelpText);
-			else if (commandLineOptions.Error)
-			{
-				writer.WriteLine(commandLineOptions.ErrorMessage);
-				writer.WriteLine(commandLineOptions.HelpText);
-			}
-			else
-			{
-				WriteRuntimeEnvironment(this.writer);
+      if (commandLineOptions.ShowHelp)
+        writer.Write(commandLineOptions.HelpText);
+      else if (commandLineOptions.Error)
+      {
+        writer.WriteLine(commandLineOptions.ErrorMessage);
+        writer.WriteLine(commandLineOptions.HelpText);
+      }
+      else
+      {
+        WriteRuntimeEnvironment(this.writer);
 
-				if (commandLineOptions.Wait && commandLineOptions.OutFile != null)
-					writer.WriteLine("Ignoring /wait option - only valid for Console");
+        if (commandLineOptions.Wait && commandLineOptions.OutFile != null)
+          writer.WriteLine("Ignoring /wait option - only valid for Console");
 
-				#if SILVERLIGHT
-				IDictionary loadOptions = new System.Collections.Generic.Dictionary<string, string>();
-				#else
-				IDictionary loadOptions = new Hashtable();
-				#endif
-				//if (options.Load.Count > 0)
-				//    loadOptions["LOAD"] = options.Load;
+        #if SILVERLIGHT
+        IDictionary loadOptions = new System.Collections.Generic.Dictionary<string, string>();
+        #else
+        IDictionary loadOptions = new Hashtable();
+        #endif
+        //if (options.Load.Count > 0)
+        //    loadOptions["LOAD"] = options.Load;
 
-				//IDictionary runOptions = new Hashtable();
-				//if (commandLineOptions.TestCount > 0)
-				//    runOptions["RUN"] = commandLineOptions.Tests;
+        //IDictionary runOptions = new Hashtable();
+        //if (commandLineOptions.TestCount > 0)
+        //    runOptions["RUN"] = commandLineOptions.Tests;
 
-				ITestFilter filter = commandLineOptions.TestCount > 0
-					? new SimpleNameFilter(commandLineOptions.Tests)
-						: TestFilter.Empty;
+        ITestFilter filter = commandLineOptions.TestCount > 0
+          ? new SimpleNameFilter(commandLineOptions.Tests)
+            : TestFilter.Empty;
 
-				try
-				{
-					if (TestRunner.LoadFileMethod != null) {
-						foreach (string name in commandLineOptions.Parameters)
-							assemblies.Add (TestRunner.LoadFileMethod.Invoke (null, new[] { Path.GetFullPath (name) }));
-					}
+        try
+        {
+          if (TestRunner.LoadFileMethod != null) {
+            foreach (string name in commandLineOptions.Parameters)
+              assemblies.Add (TestRunner.LoadFileMethod.Invoke (null, new[] { Path.GetFullPath (name) }));
+          }
 
-					if (assemblies.Count == 0)
-						assemblies.Add (Assembly.GetEntryAssembly ());
+          if (assemblies.Count == 0)
+            assemblies.Add (Assembly.GetEntryAssembly ());
 
-					// TODO: For now, ignore all but first assembly
-					Assembly assembly = assemblies[0] as Assembly;
+          // TODO: For now, ignore all but first assembly
+          Assembly assembly = assemblies[0] as Assembly;
 
-					if (!runner.Load(assembly, loadOptions))
-					{
-						AssemblyName assemblyName = AssemblyHelper.GetAssemblyName(assembly);
-						Console.WriteLine("No tests found in assembly {0}", assemblyName.Name);
-						return;
-					}
+          if (!runner.Load(assembly, loadOptions))
+          {
+            AssemblyName assemblyName = AssemblyHelper.GetAssemblyName(assembly);
+            Console.WriteLine("No tests found in assembly {0}", assemblyName.Name);
+            return;
+          }
 
-					if (commandLineOptions.Explore)
-						ExploreTests();
-					else
-					{
-						if (commandLineOptions.Include != null && commandLineOptions.Include != string.Empty)
-						{
-							TestFilter includeFilter = new SimpleCategoryExpression(commandLineOptions.Include).Filter;
+          if (commandLineOptions.Explore)
+            ExploreTests();
+          else
+          {
+            if (commandLineOptions.Include != null && commandLineOptions.Include != string.Empty)
+            {
+              TestFilter includeFilter = new SimpleCategoryExpression(commandLineOptions.Include).Filter;
 
-							if (filter.IsEmpty)
-								filter = includeFilter;
-							else
-								filter = new AndFilter(filter, includeFilter);
-						}
+              if (filter.IsEmpty)
+                filter = includeFilter;
+              else
+                filter = new AndFilter(filter, includeFilter);
+            }
 
-						if (commandLineOptions.Exclude != null && commandLineOptions.Exclude != string.Empty)
-						{
-							TestFilter excludeFilter = new NotFilter(new SimpleCategoryExpression(commandLineOptions.Exclude).Filter);
+            if (commandLineOptions.Exclude != null && commandLineOptions.Exclude != string.Empty)
+            {
+              TestFilter excludeFilter = new NotFilter(new SimpleCategoryExpression(commandLineOptions.Exclude).Filter);
 
-							if (filter.IsEmpty)
-								filter = excludeFilter;
-							else if (filter is AndFilter)
-								((AndFilter)filter).Add(excludeFilter);
-							else
-								filter = new AndFilter(filter, excludeFilter);
-						}
+              if (filter.IsEmpty)
+                filter = excludeFilter;
+              else if (filter is AndFilter)
+                ((AndFilter)filter).Add(excludeFilter);
+              else
+                filter = new AndFilter(filter, excludeFilter);
+            }
 
-						if (MainLoop == null) {
-							RunTests (filter);
-						} else {
-							MainLoop.InitializeToolkit ();
-							System.Threading.ThreadPool.QueueUserWorkItem (d => {
-								try {
-									RunTests (filter);
-								} catch (Exception ex) {
-									Console.WriteLine ("Unexpected error while running the tests: {0}", ex);
-								} finally {
-									Shutdown ();
-								}
-							});
-							MainLoop.RunMainLoop ();
-						}
-					}
-				}
-				catch (FileNotFoundException ex)
-				{
-					writer.WriteLine(ex.Message);
-				}
-				catch (Exception ex)
-				{
-					writer.WriteLine(ex.ToString());
-					ExitCode = 1;
-				}
-				finally
-				{
-					if (commandLineOptions.OutFile == null)
-					{
-						if (commandLineOptions.Wait)
-						{
-							Console.WriteLine("Press Enter key to continue . . .");
-							Console.ReadLine();
-						}
-					}
-					else
-					{
-						writer.Close();
-					}
-				}
-			}
-		}
+            if (MainLoop == null) {
+              RunTests (filter);
+            } else {
+              MainLoop.InitializeToolkit ();
+              System.Threading.ThreadPool.QueueUserWorkItem (d => {
+                try {
+                  RunTests (filter);
+                } catch (Exception ex) {
+                  Console.WriteLine ("Unexpected error while running the tests: {0}", ex);
+                } finally {
+                  Shutdown ();
+                }
+              });
+              MainLoop.RunMainLoop ();
+            }
+          }
+        }
+        catch (FileNotFoundException ex)
+        {
+          writer.WriteLine(ex.Message);
+        }
+        catch (Exception ex)
+        {
+          writer.WriteLine(ex.ToString());
+          ExitCode = 1;
+        }
+        finally
+        {
+          if (commandLineOptions.OutFile == null)
+          {
+            if (commandLineOptions.Wait)
+            {
+              Console.WriteLine("Press Enter key to continue . . .");
+              Console.ReadLine();
+            }
+          }
+          else
+          {
+            writer.Close();
+          }
+        }
+      }
+    }
 
-		static void Shutdown ()
-		{
-			// Run the shutdown method on the main thread
-			var helper = new InvokerHelper {
-				Func = () => {
-					try {
-						if (BeforeShutdown != null)
-							BeforeShutdown (null, EventArgs.Empty);
-					} catch (Exception ex) {
-						Console.WriteLine ("Unexpected error during `BeforeShutdown`: {0}", ex);
-					} finally {
-						MainLoop.Shutdown ();
-					}
-					return null;
-				}
-			};
-			MainLoop.InvokeOnMainLoop (helper);
-		}
+    static void Shutdown ()
+    {
+      // Run the shutdown method on the main thread
+      var helper = new InvokerHelper {
+        Func = () => {
+          try {
+            if (BeforeShutdown != null)
+              BeforeShutdown (null, EventArgs.Empty);
+          } catch (Exception ex) {
+            Console.WriteLine ("Unexpected error during `BeforeShutdown`: {0}", ex);
+          } finally {
+            MainLoop.Shutdown ();
+          }
+          return null;
+        }
+      };
+      MainLoop.InvokeOnMainLoop (helper);
+    }
 
-		/// <summary>
-		/// Write the standard header information to a TextWriter.
-		/// </summary>
-		/// <param name="writer">The TextWriter to use</param>
-		public static void WriteHeader(TextWriter writer)
-		{
-			Assembly executingAssembly = Assembly.GetExecutingAssembly();
-			#if NUNITLITE
-			string title = "NUnitLite";
-			#else
-			string title = "NUNit Framework";
-			#endif
-			AssemblyName assemblyName = AssemblyHelper.GetAssemblyName(executingAssembly);
-			System.Version version = assemblyName.Version;
-			string copyright = "Copyright (C) 2012, Charlie Poole";
-			string build = "";
+    /// <summary>
+    /// Write the standard header information to a TextWriter.
+    /// </summary>
+    /// <param name="writer">The TextWriter to use</param>
+    public static void WriteHeader(TextWriter writer)
+    {
+      Assembly executingAssembly = Assembly.GetExecutingAssembly();
+      #if NUNITLITE
+      string title = "NUnitLite";
+      #else
+      string title = "NUNit Framework";
+      #endif
+      AssemblyName assemblyName = AssemblyHelper.GetAssemblyName(executingAssembly);
+      System.Version version = assemblyName.Version;
+      string copyright = "Copyright (C) 2012, Charlie Poole";
+      string build = "";
 
-			object[] attrs = executingAssembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false);
-			if (attrs.Length > 0)
-			{
-				AssemblyTitleAttribute titleAttr = (AssemblyTitleAttribute)attrs[0];
-				title = titleAttr.Title;
-			}
+      object[] attrs = executingAssembly.GetCustomAttributes(typeof(AssemblyTitleAttribute), false);
+      if (attrs.Length > 0)
+      {
+        AssemblyTitleAttribute titleAttr = (AssemblyTitleAttribute)attrs[0];
+        title = titleAttr.Title;
+      }
 
-			attrs = executingAssembly.GetCustomAttributes(typeof(AssemblyCopyrightAttribute), false);
-			if (attrs.Length > 0)
-			{
-				AssemblyCopyrightAttribute copyrightAttr = (AssemblyCopyrightAttribute)attrs[0];
-				copyright = copyrightAttr.Copyright;
-			}
+      attrs = executingAssembly.GetCustomAttributes(typeof(AssemblyCopyrightAttribute), false);
+      if (attrs.Length > 0)
+      {
+        AssemblyCopyrightAttribute copyrightAttr = (AssemblyCopyrightAttribute)attrs[0];
+        copyright = copyrightAttr.Copyright;
+      }
 
-			attrs = executingAssembly.GetCustomAttributes(typeof(AssemblyConfigurationAttribute), false);
-			if (attrs.Length > 0)
-			{
-				AssemblyConfigurationAttribute configAttr = (AssemblyConfigurationAttribute)attrs[0];
-				if (configAttr.Configuration.Length > 0)
-					build = string.Format("({0})", configAttr.Configuration);
-			}
+      attrs = executingAssembly.GetCustomAttributes(typeof(AssemblyConfigurationAttribute), false);
+      if (attrs.Length > 0)
+      {
+        AssemblyConfigurationAttribute configAttr = (AssemblyConfigurationAttribute)attrs[0];
+        if (configAttr.Configuration.Length > 0)
+          build = string.Format("({0})", configAttr.Configuration);
+      }
 
-			writer.WriteLine(String.Format("{0} {1} {2}", title, version.ToString(3), build));
-			writer.WriteLine(copyright);
-			writer.WriteLine();
-		}
+      writer.WriteLine(String.Format("{0} {1} {2}", title, version.ToString(3), build));
+      writer.WriteLine(copyright);
+      writer.WriteLine();
+    }
 
-		/// <summary>
-		/// Write information about the current runtime environment
-		/// </summary>
-		/// <param name="writer">The TextWriter to be used</param>
-		public static void WriteRuntimeEnvironment(TextWriter writer)
-		{
-			string clrPlatform = Type.GetType("Mono.Runtime", false) == null ? ".NET" : "Mono";
+    /// <summary>
+    /// Write information about the current runtime environment
+    /// </summary>
+    /// <param name="writer">The TextWriter to be used</param>
+    public static void WriteRuntimeEnvironment(TextWriter writer)
+    {
+      string clrPlatform = Type.GetType("Mono.Runtime", false) == null ? ".NET" : "Mono";
 
-			writer.WriteLine("Runtime Environment -");
-			writer.WriteLine("    OS Version: {0}", Environment.OSVersion);
-			writer.WriteLine("  {0} Version: {1}", clrPlatform, Environment.Version);
-			writer.WriteLine();
-		}
+      writer.WriteLine("Runtime Environment -");
+      writer.WriteLine("    OS Version: {0}", Environment.OSVersion);
+      writer.WriteLine("  {0} Version: {1}", clrPlatform, Environment.Version);
+      writer.WriteLine();
+    }
 
-		#endregion
+    #endregion
 
-		#region Helper Methods
+    #region Helper Methods
 
-		private void RunTests(ITestFilter filter)
-		{
-			ITestResult result = runner.Run(this, filter);
-			ExitCode = result.FailCount > 0 ? 1 : 0;
-			new ResultReporter(result, writer).ReportResults();
-			if (commandLineOptions.ResultFile != null)
-			{
-				new NUnit2XmlOutputWriter().WriteResultFile (result, commandLineOptions.ResultFile);
+    private void RunTests(ITestFilter filter)
+    {
+      ITestResult result = runner.Run(this, filter);
+      ExitCode = result.FailCount > 0 ? 1 : 0;
+      new ResultReporter(result, writer).ReportResults();
+      if (commandLineOptions.ResultFile != null)
+      {
+        new NUnit2XmlOutputWriter().WriteResultFile (result, commandLineOptions.ResultFile);
 
-				Console.WriteLine();
-				Console.WriteLine("Results saved as {0}.", commandLineOptions.ResultFile);
-			}
-		}
+        Console.WriteLine();
+        Console.WriteLine("Results saved as {0}.", commandLineOptions.ResultFile);
+      }
+    }
 
-		private void ExploreTests()
-		{
-			XmlNode testNode = runner.LoadedTest.ToXml(true);
+    private void ExploreTests()
+    {
+      XmlNode testNode = runner.LoadedTest.ToXml(true);
 
-			string listFile = commandLineOptions.ExploreFile;
-			TextWriter textWriter = listFile != null && listFile.Length > 0
-				? new StreamWriter(listFile)
-					: Console.Out;
+      string listFile = commandLineOptions.ExploreFile;
+      TextWriter textWriter = listFile != null && listFile.Length > 0
+        ? new StreamWriter(listFile)
+          : Console.Out;
 
-			#if CLR_2_0 || CLR_4_0
-			System.Xml.XmlWriterSettings settings = new System.Xml.XmlWriterSettings();
-			settings.Indent = true;
-			settings.Encoding = System.Text.Encoding.UTF8;
-			System.Xml.XmlWriter testWriter = System.Xml.XmlWriter.Create(textWriter, settings);
-			#else
-			System.Xml.XmlTextWriter testWriter = new System.Xml.XmlTextWriter(textWriter);
-			testWriter.Formatting = System.Xml.Formatting.Indented;
-			#endif
+      #if CLR_2_0 || CLR_4_0
+      System.Xml.XmlWriterSettings settings = new System.Xml.XmlWriterSettings();
+      settings.Indent = true;
+      settings.Encoding = System.Text.Encoding.UTF8;
+      System.Xml.XmlWriter testWriter = System.Xml.XmlWriter.Create(textWriter, settings);
+      #else
+      System.Xml.XmlTextWriter testWriter = new System.Xml.XmlTextWriter(textWriter);
+      testWriter.Formatting = System.Xml.Formatting.Indented;
+      #endif
 
-			testNode.WriteTo(testWriter);
-			testWriter.Close();
+      testNode.WriteTo(testWriter);
+      testWriter.Close();
 
-			Console.WriteLine();
-			Console.WriteLine("Test info saved as {0}.", listFile);
-		}
+      Console.WriteLine();
+      Console.WriteLine("Test info saved as {0}.", listFile);
+    }
 
-		#endregion
+    #endregion
 
-		#region ITestListener Members
+    #region ITestListener Members
 
-		/// <summary>
-		/// A test has just started
-		/// </summary>
-		/// <param name="test">The test</param>
-		public void TestStarted(ITest test)
-		{
-			if (commandLineOptions.LabelTestsInOutput)
-				writer.WriteLine("***** {0}", test.Name);
-			listener.TestStarted (test);
-		}
+    /// <summary>
+    /// A test has just started
+    /// </summary>
+    /// <param name="test">The test</param>
+    public void TestStarted(ITest test)
+    {
+      if (commandLineOptions.LabelTestsInOutput)
+        writer.WriteLine("***** {0}", test.Name);
+      listener.TestStarted (test);
+    }
 
-		/// <summary>
-		/// A test has just finished
-		/// </summary>
-		/// <param name="result">The result of the test</param>
-		public void TestFinished(ITestResult result)
-		{
-			listener.TestFinished (result);
-		}
+    /// <summary>
+    /// A test has just finished
+    /// </summary>
+    /// <param name="result">The result of the test</param>
+    public void TestFinished(ITestResult result)
+    {
+      listener.TestFinished (result);
+    }
 
-		/// <summary>
-		/// A test has produced some text output
-		/// </summary>
-		/// <param name="testOutput">A TestOutput object holding the text that was written</param>
-		public void TestOutput(TestOutput testOutput)
-		{
-			listener.TestOutput (testOutput);
-		}
+    /// <summary>
+    /// A test has produced some text output
+    /// </summary>
+    /// <param name="testOutput">A TestOutput object holding the text that was written</param>
+    public void TestOutput(TestOutput testOutput)
+    {
+      listener.TestOutput (testOutput);
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

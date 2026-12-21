@@ -36,98 +36,98 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.VersionControl.Subversion.Tests
 {
-	[TestFixture]
-	sealed class SharpSvnUtilsTest : BaseSvnUtilsTest
-	{
-		[SetUp]
-		public override void Setup ()
-		{
-			RemotePath = new FilePath (FileService.CreateTempDirectory ());
-			RemoteUrl = "file://" + RemotePath + "/repo";
-			base.Setup ();
-		}
+  [TestFixture]
+  sealed class SharpSvnUtilsTest : BaseSvnUtilsTest
+  {
+    [SetUp]
+    public override void Setup ()
+    {
+      RemotePath = new FilePath (FileService.CreateTempDirectory ());
+      RemoteUrl = "file://" + RemotePath + "/repo";
+      base.Setup ();
+    }
 
-		protected override async Task TestDiff ()
-		{
-			string difftext = @"--- testfile	(revision 1)
+    protected override async Task TestDiff ()
+    {
+      string difftext = @"--- testfile	(revision 1)
 +++ testfile	(working copy)
 @@ -0,0 +1 @@
 +text
 \ No newline at end of file
 ";
-			Assert.AreEqual (difftext, await Repo.GenerateDiffAsync (LocalPath + "testfile", await Repo.GetVersionInfoAsync (LocalPath + "testfile", VersionInfoQueryFlags.IgnoreCache)).Content.Replace ("\n", "\r\n"));
-		}
+      Assert.AreEqual (difftext, await Repo.GenerateDiffAsync (LocalPath + "testfile", await Repo.GetVersionInfoAsync (LocalPath + "testfile", VersionInfoQueryFlags.IgnoreCache)).Content.Replace ("\n", "\r\n"));
+    }
 
-		// Tests that fail due to SvnSharp giving wrong data.
-		[Test]
-		[Ignore ("Fix SvnSharp")]
-		public override void MovesDirectory ()
-		{
-			base.MovesDirectory ();
-		}
+    // Tests that fail due to SvnSharp giving wrong data.
+    [Test]
+    [Ignore ("Fix SvnSharp")]
+    public override void MovesDirectory ()
+    {
+      base.MovesDirectory ();
+    }
 
-		[Test]
-		[Ignore ("Fix SvnSharp")]
-		public override void DeletesDirectory ()
-		{
-			base.DeletesDirectory ();
-		}
+    [Test]
+    [Ignore ("Fix SvnSharp")]
+    public override void DeletesDirectory ()
+    {
+      base.DeletesDirectory ();
+    }
 
-		[Test]
-		[Ignore ("Throws SvnAuthorizationException on Lock")]
-		public override void LocksEntities ()
-		{
-			base.LocksEntities ();
-		}
+    [Test]
+    [Ignore ("Throws SvnAuthorizationException on Lock")]
+    public override void LocksEntities ()
+    {
+      base.LocksEntities ();
+    }
 
-		protected override void PostLock ()
-		{
-			string added = LocalPath + "testfile";
-			Assert.Throws<Exception> (delegate {
-				File.WriteAllText (added, "text");
-			});
-		}
+    protected override void PostLock ()
+    {
+      string added = LocalPath + "testfile";
+      Assert.Throws<Exception> (delegate {
+        File.WriteAllText (added, "text");
+      });
+    }
 
-		[Test]
-		[Ignore ("Throws SvnAuthorizationException on Lock")]
-		public override void UnlocksEntities ()
-		{
-			base.UnlocksEntities ();
-		}
+    [Test]
+    [Ignore ("Throws SvnAuthorizationException on Lock")]
+    public override void UnlocksEntities ()
+    {
+      base.UnlocksEntities ();
+    }
 
-		protected override void PostUnlock ()
-		{
-			string added = LocalPath + "testfile";
-			Assert.DoesNotThrow (delegate {
-				File.WriteAllText (added, "text");
-			});
-		}
+    protected override void PostUnlock ()
+    {
+      string added = LocalPath + "testfile";
+      Assert.DoesNotThrow (delegate {
+        File.WriteAllText (added, "text");
+      });
+    }
 
-		protected override void TestValidUrl ()
-		{
-			base.TestValidUrl ();
+    protected override void TestValidUrl ()
+    {
+      base.TestValidUrl ();
 
-			Assert.Ignore ("File scheme is broken on Windows");
-			var repo2 = (SubversionRepository)Repo;
-			Assert.IsTrue (repo2.IsUrlValid ("file:///c:/dir/repo"));
-		}
+      Assert.Ignore ("File scheme is broken on Windows");
+      var repo2 = (SubversionRepository)Repo;
+      Assert.IsTrue (repo2.IsUrlValid ("file:///c:/dir/repo"));
+    }
 
-		[Test]
-		[Ignore ("Url gets broken. ")]
-		public override void CorrectTextAtRevision ()
-		{
-			base.CorrectTextAtRevision ();
-		}
+    [Test]
+    [Ignore ("Url gets broken. ")]
+    public override void CorrectTextAtRevision ()
+    {
+      base.CorrectTextAtRevision ();
+    }
 
-		protected override Repository GetRepo (string path, string url)
-		{
-			return new SubversionRepository (new SvnSharpClient (), url, path);
-		}
+    protected override Repository GetRepo (string path, string url)
+    {
+      return new SubversionRepository (new SvnSharpClient (), url, path);
+    }
 
-		protected override Repository GetRepo ()
-		{
-			return new SubversionRepository (new SvnSharpClient (), string.Empty, FilePath.Empty);
-		}
-	}
+    protected override Repository GetRepo ()
+    {
+      return new SubversionRepository (new SvnSharpClient (), string.Empty, FilePath.Empty);
+    }
+  }
 }
 

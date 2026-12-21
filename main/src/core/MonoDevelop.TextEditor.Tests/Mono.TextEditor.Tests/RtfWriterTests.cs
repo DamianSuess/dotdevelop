@@ -31,21 +31,21 @@ using MonoDevelop.Core;
 
 namespace Mono.TextEditor.Tests
 {
-	[Ignore("Port to new engine")]
-	[TestFixture]
-	class RtfWriterTests : TextEditorTestBase
-	{
-		[Test]
-		public void TestSimpleCSharpRtf ()
-		{
-			if (Platform.IsWindows)
-				Assert.Inconclusive ();
-			var data = Create ("class Foo {}");
-			//data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
-			//data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "text/x-csharp");
-			string generatedRtf = RtfWriter.GenerateRtf (data);
-			Assert.AreEqual (
-				@"{\rtf1\ansi\deff0\adeflang1025
+  [Ignore("Port to new engine")]
+  [TestFixture]
+  class RtfWriterTests : TextEditorTestBase
+  {
+    [Test]
+    public void TestSimpleCSharpRtf ()
+    {
+      if (Platform.IsWindows)
+        Assert.Inconclusive ();
+      var data = Create ("class Foo {}");
+      //data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
+      //data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "text/x-csharp");
+      string generatedRtf = RtfWriter.GenerateRtf (data);
+      Assert.AreEqual (
+        @"{\rtf1\ansi\deff0\adeflang1025
 {\fonttbl
 {\f0\fnil\fprq1\fcharset128 Mono;}
 }
@@ -54,21 +54,21 @@ namespace Mono.TextEditor.Tests
 \fs20\cf1
 \cf1 class\cf2  Foo \{\}\line
 }", generatedRtf);
-		}
+    }
 
-		/// <summary>
-		/// Bug 5628 - Error while pasting text/rtf
-		/// </summary>
-		[Test]
-		public void TestBug5628 ()
-		{
-			if (Platform.IsWindows)
-				Assert.Inconclusive ();
-			var data = Create ("class Foo {}");
-			//data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
-			string generatedRtf = RtfWriter.GenerateRtf (data);
-			Assert.AreEqual (
-				@"{\rtf1\ansi\deff0\adeflang1025
+    /// <summary>
+    /// Bug 5628 - Error while pasting text/rtf
+    /// </summary>
+    [Test]
+    public void TestBug5628 ()
+    {
+      if (Platform.IsWindows)
+        Assert.Inconclusive ();
+      var data = Create ("class Foo {}");
+      //data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
+      string generatedRtf = RtfWriter.GenerateRtf (data);
+      Assert.AreEqual (
+        @"{\rtf1\ansi\deff0\adeflang1025
 {\fonttbl
 {\f0\fnil\fprq1\fcharset128 Mono;}
 }
@@ -77,21 +77,21 @@ namespace Mono.TextEditor.Tests
 \fs20\cf1
 \cf1 class Foo \{\}\line
 }", generatedRtf);
-		}
+    }
 
-		/// <summary>
-		/// Bug 7386 - Copy-paste from MonoDevelop into LibreOffice is broken
-		/// </summary>
-		[Test]
-		public void TestBug7386 ()
-		{
-			if (Platform.IsWindows)
-				Assert.Inconclusive ();
-			var data = Create ("✔");
-			//data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
-			string generatedRtf = RtfWriter.GenerateRtf (data);
-			Assert.AreEqual (
-				@"{\rtf1\ansi\deff0\adeflang1025
+    /// <summary>
+    /// Bug 7386 - Copy-paste from MonoDevelop into LibreOffice is broken
+    /// </summary>
+    [Test]
+    public void TestBug7386 ()
+    {
+      if (Platform.IsWindows)
+        Assert.Inconclusive ();
+      var data = Create ("✔");
+      //data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
+      string generatedRtf = RtfWriter.GenerateRtf (data);
+      Assert.AreEqual (
+        @"{\rtf1\ansi\deff0\adeflang1025
 {\fonttbl
 {\f0\fnil\fprq1\fcharset128 Mono;}
 }
@@ -100,26 +100,26 @@ namespace Mono.TextEditor.Tests
 \fs20\cf1
 \cf1 \uc1\u10004*\line
 }", generatedRtf);
-		}
+    }
 
-		[Ignore("Fixme")]
-		[Test]
-		public void TestXml ()
-		{
-			if (Platform.IsWindows)
-				Assert.Inconclusive ();
-			var data = Create (
-				@"<foo
+    [Ignore("Fixme")]
+    [Test]
+    public void TestXml ()
+    {
+      if (Platform.IsWindows)
+        Assert.Inconclusive ();
+      var data = Create (
+        @"<foo
 	attr1 = ""1""
 	attr2 = ""2""
 />");
-			//data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
-			//data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "application/xml");
+      //data.ColorStyle = SyntaxModeService.GetColorStyle ("Tango");
+      //data.Document.SyntaxMode = SyntaxModeService.GetSyntaxMode (data.Document, "application/xml");
 
-			string generatedRtf = RtfWriter.GenerateRtf (data);
+      string generatedRtf = RtfWriter.GenerateRtf (data);
 
-			Assert.AreEqual (
-				@"{\rtf1\ansi\deff0\adeflang1025
+      Assert.AreEqual (
+        @"{\rtf1\ansi\deff0\adeflang1025
 {\fonttbl
 {\f0\fnil\fprq1\fcharset128 Mono;}
 }
@@ -131,9 +131,9 @@ namespace Mono.TextEditor.Tests
 \cf2\tab\cf1 attr2 =\cf2  \cf3 ""2""\line
 \cf1 />\line
 }"
-				, generatedRtf);
-		}
+        , generatedRtf);
+    }
 
-	}
+  }
 }
 

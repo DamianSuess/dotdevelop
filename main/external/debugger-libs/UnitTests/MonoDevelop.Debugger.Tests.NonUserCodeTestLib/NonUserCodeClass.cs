@@ -28,26 +28,26 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Debugger.Tests.NonUserCodeTestLib
 {
-	public class NonUserCodeClass
-	{
-		// Trick with NonUserCode is that we are referencing output.dll instead of project
-		// in MonoDevelop.Debugger.Tests.TestApp.
+  public class NonUserCodeClass
+  {
+    // Trick with NonUserCode is that we are referencing output.dll instead of project
+    // in MonoDevelop.Debugger.Tests.TestApp.
 
-		//We must delay exception so stacktrace is not getting back to user code(in TestApp)
-		public static void ThrowDelayedHandledException ()
-		{
-			Task.Delay (100).ContinueWith ((obj) => {
-				try {
-					throw new Exception ("3913936e-3f89-4f07-a863-7275aaaa5fc9");
-				} catch {
-				}
-			});
-		}
+    //We must delay exception so stacktrace is not getting back to user code(in TestApp)
+    public static void ThrowDelayedHandledException ()
+    {
+      Task.Delay (100).ContinueWith ((obj) => {
+        try {
+          throw new Exception ("3913936e-3f89-4f07-a863-7275aaaa5fc9");
+        } catch {
+        }
+      });
+    }
 
-		public static void NonUserMethod()
-		{
-			new NonUserCodeClass();/*ce16b8fd-dd76-440e-886a-8278820ce908*/
-		}
-	}
+    public static void NonUserMethod()
+    {
+      new NonUserCodeClass();/*ce16b8fd-dd76-440e-886a-8278820ce908*/
+    }
+  }
 }
 

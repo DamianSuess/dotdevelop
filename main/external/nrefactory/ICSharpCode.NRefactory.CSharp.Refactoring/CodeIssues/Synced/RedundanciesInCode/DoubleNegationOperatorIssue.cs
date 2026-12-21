@@ -30,50 +30,50 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Double negation operator",
-						Description = "Double negation is meaningless.",
-						Category = IssueCategories.RedundanciesInCode,
-						Severity = Severity.Warning,
+  [IssueDescription ("Double negation operator",
+            Description = "Double negation is meaningless.",
+            Category = IssueCategories.RedundanciesInCode,
+            Severity = Severity.Warning,
                         AnalysisDisableKeyword = "DoubleNegationOperator")]
     public class DoubleNegationOperatorIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<DoubleNegationOperatorIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<DoubleNegationOperatorIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			static Expression RemoveParentheses (Expression expr)
-			{
-				while (expr is ParenthesizedExpression)
-					expr = ((ParenthesizedExpression) expr).Expression;
-				return expr;
-			}
+      static Expression RemoveParentheses (Expression expr)
+      {
+        while (expr is ParenthesizedExpression)
+          expr = ((ParenthesizedExpression) expr).Expression;
+        return expr;
+      }
 
-			public override void VisitUnaryOperatorExpression (UnaryOperatorExpression unaryOperatorExpression)
-			{
-				base.VisitUnaryOperatorExpression (unaryOperatorExpression);
+      public override void VisitUnaryOperatorExpression (UnaryOperatorExpression unaryOperatorExpression)
+      {
+        base.VisitUnaryOperatorExpression (unaryOperatorExpression);
 
-				if (unaryOperatorExpression.Operator != UnaryOperatorType.Not)
-					return;
+        if (unaryOperatorExpression.Operator != UnaryOperatorType.Not)
+          return;
 
-				var innerUnaryOperatorExpr = 
-					RemoveParentheses (unaryOperatorExpression.Expression) as UnaryOperatorExpression;
-				if (innerUnaryOperatorExpr == null || innerUnaryOperatorExpr.Operator != UnaryOperatorType.Not)
-					return;
+        var innerUnaryOperatorExpr = 
+          RemoveParentheses (unaryOperatorExpression.Expression) as UnaryOperatorExpression;
+        if (innerUnaryOperatorExpr == null || innerUnaryOperatorExpr.Operator != UnaryOperatorType.Not)
+          return;
 
-				var expression = RemoveParentheses (innerUnaryOperatorExpr.Expression);
-				if (expression.IsNull)
-					return;
-				AddIssue(new CodeIssue(unaryOperatorExpression, ctx.TranslateString ("Double negation is redundant"), ctx.TranslateString ("Remove '!!'"),
-					script => script.Replace (unaryOperatorExpression, expression.Clone ())));
-			}
-		}
-	}
+        var expression = RemoveParentheses (innerUnaryOperatorExpr.Expression);
+        if (expression.IsNull)
+          return;
+        AddIssue(new CodeIssue(unaryOperatorExpression, ctx.TranslateString ("Double negation is redundant"), ctx.TranslateString ("Remove '!!'"),
+          script => script.Replace (unaryOperatorExpression, expression.Clone ())));
+      }
+    }
+  }
 }

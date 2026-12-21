@@ -30,25 +30,25 @@ using MonoDevelop.Components.Extensions;
 
 namespace MonoDevelop.Components
 {
-	[BackendType (typeof(IExtendedTitleBarWindowBackend))]
-	public class ExtendedTitleBarWindow: Xwt.Window
-	{
-		Widget content;
+  [BackendType (typeof(IExtendedTitleBarWindowBackend))]
+  public class ExtendedTitleBarWindow: Xwt.Window
+  {
+    Widget content;
 
-		public ExtendedTitleBarWindow ()
-		{
-		}
+    public ExtendedTitleBarWindow ()
+    {
+    }
 
-		IExtendedTitleBarWindowBackend Backend {
-			get { return (IExtendedTitleBarWindowBackend) BackendHost.Backend; } 
-		}
+    IExtendedTitleBarWindowBackend Backend {
+      get { return (IExtendedTitleBarWindowBackend) BackendHost.Backend; } 
+    }
 
-		public Widget HeaderContent {
-			get { return content; }
-			set {
-				content = value;
-				Backend.SetHeaderContent (content.GetBackend ());
-			}
-		}
-	}
+    public Widget HeaderContent {
+      get { return content; }
+      set {
+        content = value;
+        Backend.SetHeaderContent (content.GetBackend ());
+      }
+    }
+  }
 }

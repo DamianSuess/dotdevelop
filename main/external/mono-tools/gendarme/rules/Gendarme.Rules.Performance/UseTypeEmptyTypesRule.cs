@@ -2,7 +2,7 @@
 // Gendarme.Rules.Performance.UseTypeEmptyTypesRule
 //
 // Authors:
-//	Jb Evain <jbevain@novell.com>
+//  Jb Evain <jbevain@novell.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -38,69 +38,69 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Performance {
 
-	/// <summary>
-	/// This rule fires if a zero length array of <c>System.Type</c> is created.
-	/// This value is so often required by the framework API that the <c>System.Type</c> includes 
-	/// an <c>EmptyTypes</c> field. Using this field avoids the memory allocation (and GC tracking)
-	/// of your own array.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// ConstructorInfo ci = type.GetConstructor (new Type[0]);
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// ConstructorInfo ci = type.GetConstructor (Type.EmptyTypes);
-	/// </code>
-	/// </example>
-	/// <remarks>This rule is available since Gendarme 2.0</remarks>
+  /// <summary>
+  /// This rule fires if a zero length array of <c>System.Type</c> is created.
+  /// This value is so often required by the framework API that the <c>System.Type</c> includes 
+  /// an <c>EmptyTypes</c> field. Using this field avoids the memory allocation (and GC tracking)
+  /// of your own array.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// ConstructorInfo ci = type.GetConstructor (new Type[0]);
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// ConstructorInfo ci = type.GetConstructor (Type.EmptyTypes);
+  /// </code>
+  /// </example>
+  /// <remarks>This rule is available since Gendarme 2.0</remarks>
 
-	[Problem ("The method creates an empty System.Type array instead of using Type.EmptyTypes.")]
-	[Solution ("Use Type.EmptyTypes instead of creating your own array.")]
-	[EngineDependency (typeof (OpCodeEngine))]
-	public class UseTypeEmptyTypesRule : Rule, IMethodRule {
+  [Problem ("The method creates an empty System.Type array instead of using Type.EmptyTypes.")]
+  [Solution ("Use Type.EmptyTypes instead of creating your own array.")]
+  [EngineDependency (typeof (OpCodeEngine))]
+  public class UseTypeEmptyTypesRule : Rule, IMethodRule {
 
-		static OpCodeBitmask zero = new OpCodeBitmask (0x180400000, 0x0, 0x0, 0x0);
+    static OpCodeBitmask zero = new OpCodeBitmask (0x180400000, 0x0, 0x0, 0x0);
 
-		public RuleResult CheckMethod (MethodDefinition method)
-		{
-			if (!method.HasBody)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckMethod (MethodDefinition method)
+    {
+      if (!method.HasBody)
+        return RuleResult.DoesNotApply;
 
-			// check if the method creates array (Newarr)
-			OpCodeBitmask bitmask = OpCodeEngine.GetBitmask (method);
-			if (!bitmask.Get (Code.Newarr))
-				return RuleResult.DoesNotApply;
-			// check if the method loads the 0 constant
-			if (!bitmask.Intersect (zero))
-				return RuleResult.DoesNotApply;
+      // check if the method creates array (Newarr)
+      OpCodeBitmask bitmask = OpCodeEngine.GetBitmask (method);
+      if (!bitmask.Get (Code.Newarr))
+        return RuleResult.DoesNotApply;
+      // check if the method loads the 0 constant
+      if (!bitmask.Intersect (zero))
+        return RuleResult.DoesNotApply;
 
-			// look for array of Type creation
-			foreach (Instruction ins in method.Body.Instructions) {
-				if (ins.OpCode != OpCodes.Newarr)
-					continue;
+      // look for array of Type creation
+      foreach (Instruction ins in method.Body.Instructions) {
+        if (ins.OpCode != OpCodes.Newarr)
+          continue;
 
-				if (!(ins.Operand as TypeReference).IsNamed ("System", "Type"))
-					continue;
+        if (!(ins.Operand as TypeReference).IsNamed ("System", "Type"))
+          continue;
 
-				if (ins.Previous.IsOperandZero ())
-					Runner.Report (method, ins, Severity.Medium, Confidence.High);
-			}
+        if (ins.Previous.IsOperandZero ())
+          Runner.Report (method, ins, Severity.Medium, Confidence.High);
+      }
 
-			return Runner.CurrentRuleResult;
-		}
+      return Runner.CurrentRuleResult;
+    }
 #if false
-		public void Bitmask ()
-		{
-			OpCodeBitmask zero = new OpCodeBitmask ();
-			zero.Set (Code.Ldc_I4);
-			zero.Set (Code.Ldc_I4_S);
-			zero.Set (Code.Ldc_I4_0);
-			Console.WriteLine (zero);
-		}
+    public void Bitmask ()
+    {
+      OpCodeBitmask zero = new OpCodeBitmask ();
+      zero.Set (Code.Ldc_I4);
+      zero.Set (Code.Ldc_I4_S);
+      zero.Set (Code.Ldc_I4_0);
+      Console.WriteLine (zero);
+    }
 #endif
-	}
+  }
 }

@@ -30,9 +30,9 @@ using System;
 
 namespace MonoDevelop.Components.Commands
 {
-	public enum CommandSystemCommands
-	{
-		ToolbarList
-	}
+  public enum CommandSystemCommands
+  {
+    ToolbarList
+  }
 }
 

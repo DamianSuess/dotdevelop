@@ -32,39 +32,39 @@ using Gtk;
 
 namespace MonoDevelop.Components.Docking
 {
-	interface ISplitterWidget
-	{
-		Gtk.Widget Parent { get; }
-		void Init (DockGroup grp, int index);
-		void SizeAllocate (Gdk.Rectangle rect);
-		bool Visible { get; set; }
-		void Hide ();
-		void Show ();
-		Gtk.Widget Widget { get; }
-	}
+  interface ISplitterWidget
+  {
+    Gtk.Widget Parent { get; }
+    void Init (DockGroup grp, int index);
+    void SizeAllocate (Gdk.Rectangle rect);
+    bool Visible { get; set; }
+    void Hide ();
+    void Show ();
+    Gtk.Widget Widget { get; }
+  }
 
-	class SplitterWidgetWrapper : ISplitterWidget
-	{
-		public Gtk.Widget Parent => nativeWidget.Parent;
-		public Gtk.Widget Widget => nativeWidget.Widget;
+  class SplitterWidgetWrapper : ISplitterWidget
+  {
+    public Gtk.Widget Parent => nativeWidget.Parent;
+    public Gtk.Widget Widget => nativeWidget.Widget;
 
-		public bool Visible {
-			get => nativeWidget.Visible;
-			set => nativeWidget.Visible = value;
-		}
+    public bool Visible {
+      get => nativeWidget.Visible;
+      set => nativeWidget.Visible = value;
+    }
 
-		ISplitterWidget nativeWidget;
+    ISplitterWidget nativeWidget;
 
-		public SplitterWidgetWrapper (ISplitterWidget splitterWidget)
-		{
-			nativeWidget = splitterWidget;
-		}
+    public SplitterWidgetWrapper (ISplitterWidget splitterWidget)
+    {
+      nativeWidget = splitterWidget;
+    }
 
-		public void Init (DockGroup grp, int index) => nativeWidget.Init (grp, index);
+    public void Init (DockGroup grp, int index) => nativeWidget.Init (grp, index);
 
-		public void SizeAllocate (Rectangle rect) => nativeWidget.SizeAllocate (rect);
+    public void SizeAllocate (Rectangle rect) => nativeWidget.SizeAllocate (rect);
 
-		public void Show () => nativeWidget.Show ();
-		public void Hide () => nativeWidget.Hide ();
-	}
+    public void Show () => nativeWidget.Show ();
+    public void Hide () => nativeWidget.Hide ();
+  }
 }

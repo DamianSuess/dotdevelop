@@ -29,78 +29,78 @@ using System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	public class ScrollControlBackend: Backend, IScrollControlBackend
-	{
-		double scrollValue;
-		bool isVertical;
-		ScrollViewer targetScrollViewer;
+  public class ScrollControlBackend: Backend, IScrollControlBackend
+  {
+    double scrollValue;
+    bool isVertical;
+    ScrollViewer targetScrollViewer;
 
-		public ScrollControlBackend()
-		{
-		}
+    public ScrollControlBackend()
+    {
+    }
 
-		public ScrollControlBackend (ScrollViewer s, bool isVertical)
-		{
-			targetScrollViewer = s;
-			this.isVertical = isVertical;
-			scrollValue = Value;
-			targetScrollViewer.ScrollChanged += HandleScrollChanged;
-		}
+    public ScrollControlBackend (ScrollViewer s, bool isVertical)
+    {
+      targetScrollViewer = s;
+      this.isVertical = isVertical;
+      scrollValue = Value;
+      targetScrollViewer.ScrollChanged += HandleScrollChanged;
+    }
 
-		void HandleScrollChanged (object sender, ScrollChangedEventArgs e)
-		{
-			if (Value != scrollValue) {
-				scrollValue = Value;
-				Context.InvokeUserCode (EventSink.OnValueChanged);
-			}
-		}
+    void HandleScrollChanged (object sender, ScrollChangedEventArgs e)
+    {
+      if (Value != scrollValue) {
+        scrollValue = Value;
+        Context.InvokeUserCode (EventSink.OnValueChanged);
+      }
+    }
 
-		public void Initialize(IScrollControlEventSink eventSink)
-		{
-			EventSink = eventSink;
-		}
+    public void Initialize(IScrollControlEventSink eventSink)
+    {
+      EventSink = eventSink;
+    }
 
-		public double Value
-		{
-			get { return isVertical ? targetScrollViewer.VerticalOffset : targetScrollViewer.HorizontalOffset; }
-			set {
-				if (isVertical)
-					targetScrollViewer.ScrollToVerticalOffset(value);
-				else
-					targetScrollViewer.ScrollToHorizontalOffset(value);
-			}
-		}
+    public double Value
+    {
+      get { return isVertical ? targetScrollViewer.VerticalOffset : targetScrollViewer.HorizontalOffset; }
+      set {
+        if (isVertical)
+          targetScrollViewer.ScrollToVerticalOffset(value);
+        else
+          targetScrollViewer.ScrollToHorizontalOffset(value);
+      }
+    }
 
-		public double LowerValue
-		{
-			get { return 0; }
-		}
+    public double LowerValue
+    {
+      get { return 0; }
+    }
 
-		public double UpperValue
-		{
-			get { return isVertical ? targetScrollViewer.ScrollableHeight : targetScrollViewer.ScrollableWidth; }
-		}
+    public double UpperValue
+    {
+      get { return isVertical ? targetScrollViewer.ScrollableHeight : targetScrollViewer.ScrollableWidth; }
+    }
 
-		public double PageIncrement
-		{
-			get { return PageSize; }
-		}
+    public double PageIncrement
+    {
+      get { return PageSize; }
+    }
 
-		public double StepIncrement
-		{
-			get { return 1; }
-		}
+    public double StepIncrement
+    {
+      get { return 1; }
+    }
 
-		public double PageSize
-		{
-			get { return isVertical ? targetScrollViewer.ViewportWidth : targetScrollViewer.ViewportHeight; }
-		}
+    public double PageSize
+    {
+      get { return isVertical ? targetScrollViewer.ViewportWidth : targetScrollViewer.ViewportHeight; }
+    }
 
-		internal IScrollControlEventSink EventSink
-		{
-			get;
-			private set;
-		}
-	}
+    internal IScrollControlEventSink EventSink
+    {
+      get;
+      private set;
+    }
+  }
 }
 

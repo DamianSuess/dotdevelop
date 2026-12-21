@@ -104,16 +104,16 @@ namespace NUnit.Framework.Constraints
                 remainingDelay -= pollingInterval;
                 Thread.Sleep(pollingInterval);
                 this.actual = InvokeDelegate(del);
-				
-				try
-				{
-	                if (baseConstraint.Matches(actual))
-	                    return true;
-				}
-				catch
-				{
-					// Ignore any exceptions when polling
-				}
+        
+        try
+        {
+                  if (baseConstraint.Matches(actual))
+                      return true;
+        }
+        catch
+        {
+          // Ignore any exceptions when polling
+        }
             }
 
             if (remainingDelay > 0)
@@ -191,7 +191,7 @@ namespace NUnit.Framework.Constraints
                 remainingDelay -= pollingInterval;
                 Thread.Sleep(pollingInterval);
                 this.actual = actual;
-				
+        
                 if (baseConstraint.Matches(actual))
                     return true;
             }

@@ -40,231 +40,231 @@ using System.Threading;
 
 namespace MonoDevelop.Ide
 {
-	class StatusBarContextImpl: StatusBarContext
-	{
-		IconId image;
-		string message;
-		bool isMarkup;
-		double progressFraction;
-		bool showProgress;
-		Pad sourcePad;
-		bool autoPulse;
-		protected StatusBar statusBar;
-		protected StatusBarContextHandler statusHandler;
+  class StatusBarContextImpl: StatusBarContext
+  {
+    IconId image;
+    string message;
+    bool isMarkup;
+    double progressFraction;
+    bool showProgress;
+    Pad sourcePad;
+    bool autoPulse;
+    protected StatusBar statusBar;
+    protected StatusBarContextHandler statusHandler;
 
-		// The last time any status bar context changed the status area message
-		static DateTime globalLastChangeTime;
-		static bool lastMessageIsTransient;
+    // The last time any status bar context changed the status area message
+    static DateTime globalLastChangeTime;
+    static bool lastMessageIsTransient;
 
-		// The last time this context changed the status area message
-		DateTime lastChangeTime;
-		bool messageShownAfterProgress;
+    // The last time this context changed the status area message
+    DateTime lastChangeTime;
+    bool messageShownAfterProgress;
 
-		internal bool StatusChanged { get; set; }
+    internal bool StatusChanged { get; set; }
 
-		internal StatusBarContextImpl (StatusBarContextHandler statusHandler)
-		{
-			this.statusHandler = statusHandler;
-			this.statusBar = statusHandler.StatusBar;
-		}
-		
-		public void Dispose ()
-		{
-			statusHandler.Remove (this);
-		}
-		
-		public void ShowError (string error)
-		{
-			ShowMessage (StockIcons.StatusError, error, false, (icon, message, markup) => statusBar.ShowError (message));
-		}
-		
-		public void ShowWarning (string warning)
-		{
-			ShowMessage (StockIcons.StatusWarning, warning, false, (icon, message, markup) => statusBar.ShowWarning (message));
-		}
+    internal StatusBarContextImpl (StatusBarContextHandler statusHandler)
+    {
+      this.statusHandler = statusHandler;
+      this.statusBar = statusHandler.StatusBar;
+    }
+    
+    public void Dispose ()
+    {
+      statusHandler.Remove (this);
+    }
+    
+    public void ShowError (string error)
+    {
+      ShowMessage (StockIcons.StatusError, error, false, (icon, message, markup) => statusBar.ShowError (message));
+    }
+    
+    public void ShowWarning (string warning)
+    {
+      ShowMessage (StockIcons.StatusWarning, warning, false, (icon, message, markup) => statusBar.ShowWarning (message));
+    }
 
-		public void ShowMessage (string message)
-		{
-			ShowMessage (null, message, false);
-		}
-		
-		public void ShowMessage (string message, bool isMarkup)
-		{
-			ShowMessage (null, message, isMarkup);
-		}
-		
-		public void ShowMessage (IconId image, string message)
-		{
-			ShowMessage (image, message, false);
-		}
-		
-		bool InitialSetup ()
-		{
-			if (!StatusChanged) {
-				StatusChanged = true;
-				statusHandler.UpdateActiveContext ();
-				return true;
-			} else
-				return false;
-		}
-		
-		public void ShowMessage (IconId image, string message, bool isMarkup)
-		{
-			ShowMessage (image, message, isMarkup, statusBar.ShowMessage);
-		}
+    public void ShowMessage (string message)
+    {
+      ShowMessage (null, message, false);
+    }
+    
+    public void ShowMessage (string message, bool isMarkup)
+    {
+      ShowMessage (null, message, isMarkup);
+    }
+    
+    public void ShowMessage (IconId image, string message)
+    {
+      ShowMessage (image, message, false);
+    }
+    
+    bool InitialSetup ()
+    {
+      if (!StatusChanged) {
+        StatusChanged = true;
+        statusHandler.UpdateActiveContext ();
+        return true;
+      } else
+        return false;
+    }
+    
+    public void ShowMessage (IconId image, string message, bool isMarkup)
+    {
+      ShowMessage (image, message, isMarkup, statusBar.ShowMessage);
+    }
 
-		void ShowMessage (IconId image, string message, bool isMarkup, Action<IconId, string, bool> action)
-		{
-			if (!showProgress)
-				messageShownAfterProgress = true;
-			this.image = image;
-			this.message = message;
-			this.isMarkup = isMarkup;
-			if (InitialSetup ())
-				return;
-			if (statusHandler.IsCurrentContext (this)) {
-				OnMessageChanged ();
-				globalLastChangeTime = DateTime.Now;
-				action (image, message, isMarkup);
-				statusBar.SetMessageSourcePad (sourcePad);
-				if (showProgress)
-					lastMessageIsTransient = true;
-				else {
-					lastMessageIsTransient = false;
-					ResetMessage (); // Once the message is shown, don't show it again
-				}
-			} else
-				lastChangeTime = DateTime.Now;
-		}
-		
-		public void BeginProgress (string name)
-		{
-			messageShownAfterProgress = false;
-			image = null;
-			isMarkup = false;
-			progressFraction = 0;
-			message = name;
-			showProgress = true;
-			if (InitialSetup ())
-				return;
-			if (statusHandler.IsCurrentContext (this)) {
-				OnMessageChanged ();
-				statusBar.SetCancellationTokenSource (CancellationTokenSource);
-				statusBar.BeginProgress (name);
-				statusBar.SetMessageSourcePad (sourcePad);
-				lastMessageIsTransient = true;
-			}
-		}
-		
-		public void BeginProgress (IconId image, string name)
-		{
-			messageShownAfterProgress = false;
-			this.image = image;
-			isMarkup = false;
-			progressFraction = 0;
-			message = name;
-			showProgress = true;
-			if (InitialSetup ())
-				return;
-			if (statusHandler.IsCurrentContext (this)) {
-				OnMessageChanged ();
-				statusBar.SetCancellationTokenSource (CancellationTokenSource);
-				statusBar.BeginProgress (name);
-				statusBar.SetMessageSourcePad (sourcePad);
-				lastMessageIsTransient = true;
-			}
-		}
-		
-		public void SetProgressFraction (double work)
-		{
-			progressFraction = work;
-			if (InitialSetup ())
-				return;
-			if (statusHandler.IsCurrentContext (this))
-				statusBar.SetProgressFraction (work);
-		}
-		
-		public void EndProgress ()
-		{
-			showProgress = false;
-			ResetMessage ();
-			progressFraction = 0;
-			if (InitialSetup ())
-				return;
-			if (statusHandler.IsCurrentContext (this))
-				statusBar.EndProgress ();
-		}
-		
-		public void Pulse ()
-		{
-			showProgress = true;
-			if (InitialSetup ())
-				return;
-			if (statusHandler.IsCurrentContext (this))
-				statusBar.Pulse ();
-		}
-		
-		public bool AutoPulse {
-			get {
-				return autoPulse;
-			}
-			set {
-				if (value)
-					showProgress = true;
-				autoPulse = value;
-				if (InitialSetup ())
-					return;
-				if (statusHandler.IsCurrentContext (this))
-					statusBar.AutoPulse = value;
-			}
-		}
-		
-		internal void Update ()
-		{
-			if (showProgress) {
-				statusBar.AutoPulse = autoPulse;
-				statusBar.SetCancellationTokenSource (CancellationTokenSource);
-				statusBar.BeginProgress (image, message);
-				statusBar.SetProgressFraction (progressFraction);
-				statusBar.SetMessageSourcePad (sourcePad);
-				lastMessageIsTransient = true;
-			} else {
-				statusBar.SetCancellationTokenSource (null);
-				statusBar.EndProgress ();
-				if (globalLastChangeTime < lastChangeTime && messageShownAfterProgress) {
-					globalLastChangeTime = lastChangeTime;
-					statusBar.ShowMessage (image, message, isMarkup);
-					statusBar.SetMessageSourcePad (sourcePad);
-					ResetMessage (); // Once the message is shown, don't show it again
-					lastMessageIsTransient = !messageShownAfterProgress;
-				} else if (lastMessageIsTransient)
-					statusBar.ShowReady ();
-			}
-		}
+    void ShowMessage (IconId image, string message, bool isMarkup, Action<IconId, string, bool> action)
+    {
+      if (!showProgress)
+        messageShownAfterProgress = true;
+      this.image = image;
+      this.message = message;
+      this.isMarkup = isMarkup;
+      if (InitialSetup ())
+        return;
+      if (statusHandler.IsCurrentContext (this)) {
+        OnMessageChanged ();
+        globalLastChangeTime = DateTime.Now;
+        action (image, message, isMarkup);
+        statusBar.SetMessageSourcePad (sourcePad);
+        if (showProgress)
+          lastMessageIsTransient = true;
+        else {
+          lastMessageIsTransient = false;
+          ResetMessage (); // Once the message is shown, don't show it again
+        }
+      } else
+        lastChangeTime = DateTime.Now;
+    }
+    
+    public void BeginProgress (string name)
+    {
+      messageShownAfterProgress = false;
+      image = null;
+      isMarkup = false;
+      progressFraction = 0;
+      message = name;
+      showProgress = true;
+      if (InitialSetup ())
+        return;
+      if (statusHandler.IsCurrentContext (this)) {
+        OnMessageChanged ();
+        statusBar.SetCancellationTokenSource (CancellationTokenSource);
+        statusBar.BeginProgress (name);
+        statusBar.SetMessageSourcePad (sourcePad);
+        lastMessageIsTransient = true;
+      }
+    }
+    
+    public void BeginProgress (IconId image, string name)
+    {
+      messageShownAfterProgress = false;
+      this.image = image;
+      isMarkup = false;
+      progressFraction = 0;
+      message = name;
+      showProgress = true;
+      if (InitialSetup ())
+        return;
+      if (statusHandler.IsCurrentContext (this)) {
+        OnMessageChanged ();
+        statusBar.SetCancellationTokenSource (CancellationTokenSource);
+        statusBar.BeginProgress (name);
+        statusBar.SetMessageSourcePad (sourcePad);
+        lastMessageIsTransient = true;
+      }
+    }
+    
+    public void SetProgressFraction (double work)
+    {
+      progressFraction = work;
+      if (InitialSetup ())
+        return;
+      if (statusHandler.IsCurrentContext (this))
+        statusBar.SetProgressFraction (work);
+    }
+    
+    public void EndProgress ()
+    {
+      showProgress = false;
+      ResetMessage ();
+      progressFraction = 0;
+      if (InitialSetup ())
+        return;
+      if (statusHandler.IsCurrentContext (this))
+        statusBar.EndProgress ();
+    }
+    
+    public void Pulse ()
+    {
+      showProgress = true;
+      if (InitialSetup ())
+        return;
+      if (statusHandler.IsCurrentContext (this))
+        statusBar.Pulse ();
+    }
+    
+    public bool AutoPulse {
+      get {
+        return autoPulse;
+      }
+      set {
+        if (value)
+          showProgress = true;
+        autoPulse = value;
+        if (InitialSetup ())
+          return;
+        if (statusHandler.IsCurrentContext (this))
+          statusBar.AutoPulse = value;
+      }
+    }
+    
+    internal void Update ()
+    {
+      if (showProgress) {
+        statusBar.AutoPulse = autoPulse;
+        statusBar.SetCancellationTokenSource (CancellationTokenSource);
+        statusBar.BeginProgress (image, message);
+        statusBar.SetProgressFraction (progressFraction);
+        statusBar.SetMessageSourcePad (sourcePad);
+        lastMessageIsTransient = true;
+      } else {
+        statusBar.SetCancellationTokenSource (null);
+        statusBar.EndProgress ();
+        if (globalLastChangeTime < lastChangeTime && messageShownAfterProgress) {
+          globalLastChangeTime = lastChangeTime;
+          statusBar.ShowMessage (image, message, isMarkup);
+          statusBar.SetMessageSourcePad (sourcePad);
+          ResetMessage (); // Once the message is shown, don't show it again
+          lastMessageIsTransient = !messageShownAfterProgress;
+        } else if (lastMessageIsTransient)
+          statusBar.ShowReady ();
+      }
+    }
 
-		void ResetMessage ()
-		{
-			image = IconId.Null;
-			message = string.Empty;
-		}
-		
-		public Pad StatusSourcePad {
-			get {
-				return sourcePad;
-			}
-			set {
-				sourcePad = value;
-			}
-		}
+    void ResetMessage ()
+    {
+      image = IconId.Null;
+      message = string.Empty;
+    }
+    
+    public Pad StatusSourcePad {
+      get {
+        return sourcePad;
+      }
+      set {
+        sourcePad = value;
+      }
+    }
 
-		public CancellationTokenSource CancellationTokenSource {
-			get;
-			set;
-		}
+    public CancellationTokenSource CancellationTokenSource {
+      get;
+      set;
+    }
 
-		protected virtual void OnMessageChanged ()
-		{
-		}
-	}
-	
+    protected virtual void OnMessageChanged ()
+    {
+    }
+  }
+  
 }

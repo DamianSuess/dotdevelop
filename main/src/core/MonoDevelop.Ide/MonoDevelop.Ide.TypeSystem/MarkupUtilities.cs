@@ -32,53 +32,53 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.TypeSystem
 {
-	internal static class MarkupUtilities
-	{
-		static string EscapedLessThan = "&lt;";
-		static string EscapedGreaterThan = "&gt;";
-		static string EscapedAmpersand = "&amp;";
-		static string EscapedApostrophe = "&apos;";
-		static string EscapedQuote = "&quot;";
+  internal static class MarkupUtilities
+  {
+    static string EscapedLessThan = "&lt;";
+    static string EscapedGreaterThan = "&gt;";
+    static string EscapedAmpersand = "&amp;";
+    static string EscapedApostrophe = "&apos;";
+    static string EscapedQuote = "&quot;";
 
-		public static void AppendEscapedString (StringBuilder builder, string toEscape, int start, int count)
-		{
-			if (toEscape == null)
-				return;
-			
-			for (int i = 0; i < count; i++) {
-				char c = toEscape[start + i];
-				switch (c) {
-				case '<':
-					builder.Append (EscapedLessThan);
-					break;
-				case '>':
-					builder.Append (EscapedGreaterThan);
-					break;
-				case '&':
-					builder.Append (EscapedAmpersand);
-					break;
-				case '\'':
-					builder.Append (EscapedApostrophe);
-					break;
-				case '"':
-					builder.Append (EscapedQuote);
-					break;
-				default:
-					builder.Append (c);
-					break;
-				}
-			}
-		}
+    public static void AppendEscapedString (StringBuilder builder, string toEscape, int start, int count)
+    {
+      if (toEscape == null)
+        return;
+      
+      for (int i = 0; i < count; i++) {
+        char c = toEscape[start + i];
+        switch (c) {
+        case '<':
+          builder.Append (EscapedLessThan);
+          break;
+        case '>':
+          builder.Append (EscapedGreaterThan);
+          break;
+        case '&':
+          builder.Append (EscapedAmpersand);
+          break;
+        case '\'':
+          builder.Append (EscapedApostrophe);
+          break;
+        case '"':
+          builder.Append (EscapedQuote);
+          break;
+        default:
+          builder.Append (c);
+          break;
+        }
+      }
+    }
 
-		public static string UnescapeString (string text)
-		{
-			if (string.IsNullOrEmpty (text))
-				return text;
-			return text.Replace (EscapedLessThan, "<")
-				       .Replace (EscapedGreaterThan, ">")
-				       .Replace (EscapedAmpersand, "&")
-				       .Replace (EscapedApostrophe, "'")
-				       .Replace (EscapedQuote, "\"");
-		}
-	}
+    public static string UnescapeString (string text)
+    {
+      if (string.IsNullOrEmpty (text))
+        return text;
+      return text.Replace (EscapedLessThan, "<")
+               .Replace (EscapedGreaterThan, ">")
+               .Replace (EscapedAmpersand, "&")
+               .Replace (EscapedApostrophe, "'")
+               .Replace (EscapedQuote, "\"");
+    }
+  }
 }

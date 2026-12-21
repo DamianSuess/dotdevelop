@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantExplicitArraySizeIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestSimpleCase()
-		{
-			Test<RedundantExplicitArraySizeIssue>(@"
+  [TestFixture]
+  public class RedundantExplicitArraySizeIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestSimpleCase()
+    {
+      Test<RedundantExplicitArraySizeIssue>(@"
 class Test
 {
 	void Foo ()
@@ -53,12 +53,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase1()
-		{
-			TestWrongContext<RedundantExplicitArraySizeIssue>(@"
+    [Test]
+    public void TestInvalidCase1()
+    {
+      TestWrongContext<RedundantExplicitArraySizeIssue>(@"
 class Test
 {
 	void Foo (int i)
@@ -67,12 +67,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase2()
-		{
-			TestWrongContext<RedundantExplicitArraySizeIssue>(@"
+    [Test]
+    public void TestInvalidCase2()
+    {
+      TestWrongContext<RedundantExplicitArraySizeIssue>(@"
 class Test
 {
 	void Foo ()
@@ -81,12 +81,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestInvalidCase3()
-		{
-			TestWrongContext<RedundantExplicitArraySizeIssue>(@"
+    [Test]
+    public void TestInvalidCase3()
+    {
+      TestWrongContext<RedundantExplicitArraySizeIssue>(@"
 class Test
 {
 	void Foo ()
@@ -95,12 +95,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantExplicitArraySizeIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantExplicitArraySizeIssue>(@"
 class Test
 {
 	void Foo ()
@@ -110,7 +110,7 @@ class Test
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

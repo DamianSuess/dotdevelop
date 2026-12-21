@@ -29,43 +29,43 @@ using NUnit.Framework;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class PackageOperationMessageTests
-	{
-		[Test]
-		public void Level_CreateInfoMessage_CreatesMessageWithMessageLevelSetToInfo ()
-		{
-			var message = new PackageOperationMessage (MessageLevel.Info, "test");
+  [TestFixture]
+  public class PackageOperationMessageTests
+  {
+    [Test]
+    public void Level_CreateInfoMessage_CreatesMessageWithMessageLevelSetToInfo ()
+    {
+      var message = new PackageOperationMessage (MessageLevel.Info, "test");
 
-			Assert.AreEqual (MessageLevel.Info, message.Level);
-		}
+      Assert.AreEqual (MessageLevel.Info, message.Level);
+    }
 
-		[Test]
-		public void Level_CreateWarningMessage_CreatesMessageWithMessageLevelSetToWarning ()
-		{
-			var message = new PackageOperationMessage (MessageLevel.Warning, "test");
+    [Test]
+    public void Level_CreateWarningMessage_CreatesMessageWithMessageLevelSetToWarning ()
+    {
+      var message = new PackageOperationMessage (MessageLevel.Warning, "test");
 
-			Assert.AreEqual (MessageLevel.Warning, message.Level);
-		}
+      Assert.AreEqual (MessageLevel.Warning, message.Level);
+    }
 
-		[Test]
-		public void ToString_CreateWarningMessage_ReturnsMessage ()
-		{
-			var message = new PackageOperationMessage (MessageLevel.Warning, "test");
-			var text = message.ToString ();
+    [Test]
+    public void ToString_CreateWarningMessage_ReturnsMessage ()
+    {
+      var message = new PackageOperationMessage (MessageLevel.Warning, "test");
+      var text = message.ToString ();
 
-			Assert.AreEqual ("test", text);
-		}
+      Assert.AreEqual ("test", text);
+    }
 
-		[Test]
-		public void ToString_CreateFormattedWarningMessage_ReturnsFormattedMessage ()
-		{
-			string format = "Test '{0}'.";
-			var message = new PackageOperationMessage (MessageLevel.Warning, format, "A");
-			var text = message.ToString ();
+    [Test]
+    public void ToString_CreateFormattedWarningMessage_ReturnsFormattedMessage ()
+    {
+      string format = "Test '{0}'.";
+      var message = new PackageOperationMessage (MessageLevel.Warning, format, "A");
+      var text = message.ToString ();
 
-			var expectedText = "Test 'A'.";
-			Assert.AreEqual (expectedText, text);
-		}
-	}
+      var expectedText = "Test 'A'.";
+      Assert.AreEqual (expectedText, text);
+    }
+  }
 }

@@ -7,9 +7,9 @@ using NUnit.TestUtilities;
 
 namespace NUnit.Framework.Internal
 {
-	[TestFixture]
-	public class NUnitTestCaseBuilderTests
-	{
+  [TestFixture]
+  public class NUnitTestCaseBuilderTests
+  {
         private static readonly System.Type fixtureType = typeof(AsyncDummyFixture);
 
         [TestCase("AsyncVoid", RunState.Runnable)]

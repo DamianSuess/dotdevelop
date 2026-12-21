@@ -31,30 +31,30 @@ using System;
 
 namespace Mono.Addins.Description
 {
-	/// <summary>
-	/// A collection of node attributes
-	/// </summary>
-	public class NodeTypeAttributeCollection: ObjectDescriptionCollection<NodeTypeAttribute>
-	{
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Mono.Addins.Description.NodeTypeAttributeCollection"/> class.
-		/// </summary>
-		public NodeTypeAttributeCollection ()
-		{
-		}
-		
-		internal NodeTypeAttributeCollection (object owner): base (owner)
-		{
-		}
-		
-		/// <summary>
-		/// Gets the <see cref="Mono.Addins.Description.NodeTypeAttribute"/> at the specified index.
-		/// </summary>
-		/// <param name='n'>
-		/// The index.
-		/// </param>
-		public NodeTypeAttribute this [int n] {
-			get { return (NodeTypeAttribute) List [n]; }
-		}
-	}
+  /// <summary>
+  /// A collection of node attributes
+  /// </summary>
+  public class NodeTypeAttributeCollection: ObjectDescriptionCollection<NodeTypeAttribute>
+  {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Mono.Addins.Description.NodeTypeAttributeCollection"/> class.
+    /// </summary>
+    public NodeTypeAttributeCollection ()
+    {
+    }
+    
+    internal NodeTypeAttributeCollection (object owner): base (owner)
+    {
+    }
+    
+    /// <summary>
+    /// Gets the <see cref="Mono.Addins.Description.NodeTypeAttribute"/> at the specified index.
+    /// </summary>
+    /// <param name='n'>
+    /// The index.
+    /// </param>
+    public NodeTypeAttribute this [int n] {
+      get { return (NodeTypeAttribute) List [n]; }
+    }
+  }
 }

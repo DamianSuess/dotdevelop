@@ -7,7 +7,7 @@ using System.Windows;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	class ThicknessEditorControl : PropertyEditorControl
-	{
-	}
+  class ThicknessEditorControl : PropertyEditorControl
+  {
+  }
 }

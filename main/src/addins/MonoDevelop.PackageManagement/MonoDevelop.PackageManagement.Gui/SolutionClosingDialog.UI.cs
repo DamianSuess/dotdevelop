@@ -29,68 +29,68 @@ using Xwt;
 
 namespace MonoDevelop.PackageManagement.Gui
 {
-	partial class SolutionClosingDialog : Dialog
-	{
-		DialogButton yesButton;
-		Spinner spinner;
+  partial class SolutionClosingDialog : Dialog
+  {
+    DialogButton yesButton;
+    Spinner spinner;
 
-		void Build (bool installing)
-		{
-			var mainVBox = new VBox ();
-			mainVBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			Content = mainVBox;
+    void Build (bool installing)
+    {
+      var mainVBox = new VBox ();
+      mainVBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      Content = mainVBox;
 
-			var label = new Label ();
-			label.Margin = new WidgetSpacing (10, 10, 10, 0);
-			label.Text = GetMainLabelText (installing);
+      var label = new Label ();
+      label.Margin = new WidgetSpacing (10, 10, 10, 0);
+      label.Text = GetMainLabelText (installing);
 
-			mainVBox.PackStart (label);
+      mainVBox.PackStart (label);
 
-			var middleHBox = new HBox ();
-			middleHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
-			mainVBox.PackStart (middleHBox);
+      var middleHBox = new HBox ();
+      middleHBox.Accessible.Role = Xwt.Accessibility.Role.Filler;
+      mainVBox.PackStart (middleHBox);
 
-			var questionLabel = new Label ();
-			questionLabel.Margin = 10;
-			questionLabel.Text = GetQuestionLabelText (installing);
-			middleHBox.PackStart (questionLabel);
+      var questionLabel = new Label ();
+      questionLabel.Margin = 10;
+      questionLabel.Text = GetQuestionLabelText (installing);
+      middleHBox.PackStart (questionLabel);
 
-			spinner = new Spinner ();
-			middleHBox.PackStart (spinner);
-			spinner.Accessible.Identifier = "busySpinner";
-			spinner.Accessible.Description =  GettextCatalog.GetString ("Busy indicator shown whilst waiting stopping for NuGet package processing to stop");
-			spinner.Visible = false;
+      spinner = new Spinner ();
+      middleHBox.PackStart (spinner);
+      spinner.Accessible.Identifier = "busySpinner";
+      spinner.Accessible.Description =  GettextCatalog.GetString ("Busy indicator shown whilst waiting stopping for NuGet package processing to stop");
+      spinner.Visible = false;
 
-			var noButton = new DialogButton (Command.No);
-			yesButton = new DialogButton (Command.Yes);
-			Buttons.Add (noButton);
-			Buttons.Add (yesButton);
-		}
+      var noButton = new DialogButton (Command.No);
+      yesButton = new DialogButton (Command.Yes);
+      Buttons.Add (noButton);
+      Buttons.Add (yesButton);
+    }
 
-		static string GetMainLabelText (bool installing)
-		{
-			if (installing)
-				return GettextCatalog.GetString ("Unable to close the solution when NuGet packages are being installed.");
+    static string GetMainLabelText (bool installing)
+    {
+      if (installing)
+        return GettextCatalog.GetString ("Unable to close the solution when NuGet packages are being installed.");
 
-			return  GettextCatalog.GetString ("Unable to close the solution when NuGet packages are being uninstalled.");
-		}
+      return  GettextCatalog.GetString ("Unable to close the solution when NuGet packages are being uninstalled.");
+    }
 
-		static string GetQuestionLabelText (bool installing)
-		{
-			if (installing)
-				return GettextCatalog.GetString ("Stop installing NuGet packages?");
+    static string GetQuestionLabelText (bool installing)
+    {
+      if (installing)
+        return GettextCatalog.GetString ("Stop installing NuGet packages?");
 
-			return GettextCatalog.GetString ("Stop uninstalling NuGet packages?");
-		}
+      return GettextCatalog.GetString ("Stop uninstalling NuGet packages?");
+    }
 
-		/// <summary>
-		/// Do not immediately close the dialog if the Yes button is clicked.
-		/// The dialog will wait until the NuGet package action has stopped.
-		/// </summary>
-		protected override void OnCommandActivated (Command cmd)
-		{
-			if (cmd != Command.Yes)
-				base.OnCommandActivated (cmd);
-		}
-	}
+    /// <summary>
+    /// Do not immediately close the dialog if the Yes button is clicked.
+    /// The dialog will wait until the NuGet package action has stopped.
+    /// </summary>
+    protected override void OnCommandActivated (Command cmd)
+    {
+      if (cmd != Command.Yes)
+        base.OnCommandActivated (cmd);
+    }
+  }
 }

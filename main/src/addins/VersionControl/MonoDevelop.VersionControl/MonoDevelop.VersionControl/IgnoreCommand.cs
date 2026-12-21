@@ -33,137 +33,137 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.VersionControl
 {
-	class IgnoreCommand
-	{
-		public static Task<bool> IgnoreAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken) => IgnoreInternalAsync (items, test, cancellationToken);
+  class IgnoreCommand
+  {
+    public static Task<bool> IgnoreAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken) => IgnoreInternalAsync (items, test, cancellationToken);
 
-		static async Task<bool> IgnoreInternalAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
-		{
-			try {
-				if (test) {
-					foreach (var item in items) {
-						var info = await item.GetVersionInfoAsync (cancellationToken);
-						if (info.Status != VersionStatus.Unversioned)
-							return false;
-					}
-					return true;
-				}
+    static async Task<bool> IgnoreInternalAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
+    {
+      try {
+        if (test) {
+          foreach (var item in items) {
+            var info = await item.GetVersionInfoAsync (cancellationToken);
+            if (info.Status != VersionStatus.Unversioned)
+              return false;
+          }
+          return true;
+        }
 
-				if (MessageService.AskQuestion (GettextCatalog.GetString ("Are you sure you want to ignore the selected files?"),
-												AlertButton.No, AlertButton.Yes) != AlertButton.Yes)
-					return false;
+        if (MessageService.AskQuestion (GettextCatalog.GetString ("Are you sure you want to ignore the selected files?"),
+                        AlertButton.No, AlertButton.Yes) != AlertButton.Yes)
+          return false;
 
-				await new IgnoreWorker (items).StartAsync (cancellationToken).ConfigureAwait (false);
-				return true;
-			} catch (OperationCanceledException) {
-				return false;
-			} catch (Exception ex) {
-				if (test)
-					LoggingService.LogError (ex.ToString ());
-				else
-					MessageService.ShowError (GettextCatalog.GetString ("Version control command failed."), ex);
-				return false;
-			}
-		}
+        await new IgnoreWorker (items).StartAsync (cancellationToken).ConfigureAwait (false);
+        return true;
+      } catch (OperationCanceledException) {
+        return false;
+      } catch (Exception ex) {
+        if (test)
+          LoggingService.LogError (ex.ToString ());
+        else
+          MessageService.ShowError (GettextCatalog.GetString ("Version control command failed."), ex);
+        return false;
+      }
+    }
 
-		private class IgnoreWorker : VersionControlTask
-		{
-			VersionControlItemList items;
+    private class IgnoreWorker : VersionControlTask
+    {
+      VersionControlItemList items;
 
-			public IgnoreWorker (VersionControlItemList items)
-			{
-				this.items = items;
-			}
+      public IgnoreWorker (VersionControlItemList items)
+      {
+        this.items = items;
+      }
 
-			protected override string GetDescription()
-			{
-				return GettextCatalog.GetString ("Ignoring ...");
-			}
+      protected override string GetDescription()
+      {
+        return GettextCatalog.GetString ("Ignoring ...");
+      }
 
-			protected override async Task RunAsync ()
-			{
-				foreach (VersionControlItemList list in items.SplitByRepository ()) {
-					try {
-						await list[0].Repository.IgnoreAsync (list.Paths);
-					} catch (Exception ex) {
-						LoggingService.LogError ("Ignore operation failed", ex);
-						Monitor.ReportError (ex.Message, null);
-						return;
-					}
-				}
-				Gtk.Application.Invoke ((o, args) => {
-					VersionControlService.NotifyFileStatusChanged (items);
-				});
-				Monitor.ReportSuccess (GettextCatalog.GetString ("Ignore operation completed."));
-			}
-		}
-	}
+      protected override async Task RunAsync ()
+      {
+        foreach (VersionControlItemList list in items.SplitByRepository ()) {
+          try {
+            await list[0].Repository.IgnoreAsync (list.Paths);
+          } catch (Exception ex) {
+            LoggingService.LogError ("Ignore operation failed", ex);
+            Monitor.ReportError (ex.Message, null);
+            return;
+          }
+        }
+        Gtk.Application.Invoke ((o, args) => {
+          VersionControlService.NotifyFileStatusChanged (items);
+        });
+        Monitor.ReportSuccess (GettextCatalog.GetString ("Ignore operation completed."));
+      }
+    }
+  }
 
-	class UnignoreCommand
-	{
-		public static Task<bool> UnignoreAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken) => UnignoreInternalAsync (items, test, cancellationToken);
+  class UnignoreCommand
+  {
+    public static Task<bool> UnignoreAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken) => UnignoreInternalAsync (items, test, cancellationToken);
 
-		static async Task<bool> UnignoreInternalAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
-		{
-			try {
-				// NGit doesn't return a version info for ignored files.
-				if (test) {
-					foreach (var item in items) {
-						var info = await item.GetVersionInfoAsync (cancellationToken);
-						if ((info.Status & (VersionStatus.ScheduledIgnore | VersionStatus.Ignored)) == VersionStatus.Unversioned)
-							return false;
-					}
-					return true;
-				}
+    static async Task<bool> UnignoreInternalAsync (VersionControlItemList items, bool test, CancellationToken cancellationToken)
+    {
+      try {
+        // NGit doesn't return a version info for ignored files.
+        if (test) {
+          foreach (var item in items) {
+            var info = await item.GetVersionInfoAsync (cancellationToken);
+            if ((info.Status & (VersionStatus.ScheduledIgnore | VersionStatus.Ignored)) == VersionStatus.Unversioned)
+              return false;
+          }
+          return true;
+        }
 
-				if (MessageService.AskQuestion (GettextCatalog.GetString ("Are you sure you want to unignore the selected files?"),
-												AlertButton.No, AlertButton.Yes) != AlertButton.Yes)
-					return false;
+        if (MessageService.AskQuestion (GettextCatalog.GetString ("Are you sure you want to unignore the selected files?"),
+                        AlertButton.No, AlertButton.Yes) != AlertButton.Yes)
+          return false;
 
-				await new UnignoreWorker (items).StartAsync (cancellationToken).ConfigureAwait (false);
-				return true;
-			} catch (OperationCanceledException) {
-				return false;
-			} catch (Exception ex) {
-				if (test)
-					LoggingService.LogError (ex.ToString ());
-				else
-					MessageService.ShowError (GettextCatalog.GetString ("Version control command failed."), ex);
-				return false;
-			}
-		}
+        await new UnignoreWorker (items).StartAsync (cancellationToken).ConfigureAwait (false);
+        return true;
+      } catch (OperationCanceledException) {
+        return false;
+      } catch (Exception ex) {
+        if (test)
+          LoggingService.LogError (ex.ToString ());
+        else
+          MessageService.ShowError (GettextCatalog.GetString ("Version control command failed."), ex);
+        return false;
+      }
+    }
 
-		private class UnignoreWorker : VersionControlTask
-		{
-			VersionControlItemList items;
+    private class UnignoreWorker : VersionControlTask
+    {
+      VersionControlItemList items;
 
-			public UnignoreWorker (VersionControlItemList items)
-			{
-				this.items = items;
-			}
+      public UnignoreWorker (VersionControlItemList items)
+      {
+        this.items = items;
+      }
 
-			protected override string GetDescription()
-			{
-				return GettextCatalog.GetString ("Unignoring ...");
-			}
+      protected override string GetDescription()
+      {
+        return GettextCatalog.GetString ("Unignoring ...");
+      }
 
-			protected override async Task RunAsync ()
-			{
-				foreach (VersionControlItemList list in items.SplitByRepository ()) {
-					try {
-						await list[0].Repository.UnignoreAsync (list.Paths);
-					} catch (Exception ex) {
-						LoggingService.LogError ("Unignore operation failed", ex);
-						Monitor.ReportError (ex.Message, null);
-						return;
-					}
-				}
+      protected override async Task RunAsync ()
+      {
+        foreach (VersionControlItemList list in items.SplitByRepository ()) {
+          try {
+            await list[0].Repository.UnignoreAsync (list.Paths);
+          } catch (Exception ex) {
+            LoggingService.LogError ("Unignore operation failed", ex);
+            Monitor.ReportError (ex.Message, null);
+            return;
+          }
+        }
 
-				Gtk.Application.Invoke ((o, args) => {
-					VersionControlService.NotifyFileStatusChanged (items);
-				});
-				Monitor.ReportSuccess (GettextCatalog.GetString ("Unignore operation completed."));
-			}
-		}
-	}
+        Gtk.Application.Invoke ((o, args) => {
+          VersionControlService.NotifyFileStatusChanged (items);
+        });
+        Monitor.ReportSuccess (GettextCatalog.GetString ("Unignore operation completed."));
+      }
+    }
+  }
 }

@@ -20,11 +20,11 @@ using System.Net;
 
 namespace MonoDevelop.Core.Web
 {
-	class NullCredentialProvider : ICredentialProvider
-	{
-		public ICredentials GetCredentials(Uri uri, IWebProxy proxy, CredentialType credentialType, bool retrying)
-		{
-			return null;
-		}
-	}
+  class NullCredentialProvider : ICredentialProvider
+  {
+    public ICredentials GetCredentials(Uri uri, IWebProxy proxy, CredentialType credentialType, bool retrying)
+    {
+      return null;
+    }
+  }
 }

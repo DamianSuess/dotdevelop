@@ -32,45 +32,45 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Projects.OptionPanels
 {
-	class CombineBuildOptions : ItemOptionsPanel
-	{
-		CombineBuildOptionsWidget widget;
-		
-		public override Control CreatePanelWidget()
-		{
-			return widget = new  CombineBuildOptionsWidget (ConfiguredSolution);
-		}
-		
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
+  class CombineBuildOptions : ItemOptionsPanel
+  {
+    CombineBuildOptionsWidget widget;
+    
+    public override Control CreatePanelWidget()
+    {
+      return widget = new  CombineBuildOptionsWidget (ConfiguredSolution);
+    }
+    
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
 
-	partial class CombineBuildOptionsWidget : Gtk.Bin 
-	{
-		readonly Solution solution;
-		
-		public CombineBuildOptionsWidget (Solution solution)
-		{
-			Build ();
-			this.solution = solution;
-			folderEntry.Path = solution.OutputDirectory;
-			SetupAccessibility ();
-		}
+  partial class CombineBuildOptionsWidget : Gtk.Bin 
+  {
+    readonly Solution solution;
+    
+    public CombineBuildOptionsWidget (Solution solution)
+    {
+      Build ();
+      this.solution = solution;
+      folderEntry.Path = solution.OutputDirectory;
+      SetupAccessibility ();
+    }
 
-		private void SetupAccessibility ()
-		{
-			
-			folderEntry.SetCommonAccessibilityAttributes ("CombineBuildOptions.folderEntry", 
-			                                              "", 
-			                                              GettextCatalog.GetString ("Enter the output directory"));
-			folderEntry.SetAccessibilityLabelRelationship (this.label73);
-		}
-		
-		public void Store()
-		{
-			solution.OutputDirectory = folderEntry.Path;
-		}
-	}
+    private void SetupAccessibility ()
+    {
+      
+      folderEntry.SetCommonAccessibilityAttributes ("CombineBuildOptions.folderEntry", 
+                                                    "", 
+                                                    GettextCatalog.GetString ("Enter the output directory"));
+      folderEntry.SetAccessibilityLabelRelationship (this.label73);
+    }
+    
+    public void Store()
+    {
+      solution.OutputDirectory = folderEntry.Path;
+    }
+  }
 }

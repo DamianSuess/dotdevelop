@@ -33,43 +33,43 @@ using MonoDevelop.VersionControl.Views;
 
 namespace MonoDevelop.VersionControl
 {
-	public class LogCommand
-	{
-		internal static readonly string LogViewHandlers = "/MonoDevelop/VersionControl/LogViewHandler";
-		
-		static async Task<bool> CanShowAsync (VersionControlItem item)
-		{
-			// We want directories to be able to view the log for an entire directory
-			// by selecting it from the solution pane
-			return (await item.GetVersionInfoAsync()).IsVersioned && 
-				       AddinManager.GetExtensionObjects<IVersionControlViewHandler> (LogViewHandlers).Any (h => h.CanHandle (item, null));
-		}
-		
-		public static async Task<bool> Show (VersionControlItemList items, bool test)
-		{
-			if (test) {
-				foreach (var item in items) {
-					if (!await CanShowAsync (item))
-						return false;
-				}
-				return true;
-			}
+  public class LogCommand
+  {
+    internal static readonly string LogViewHandlers = "/MonoDevelop/VersionControl/LogViewHandler";
+    
+    static async Task<bool> CanShowAsync (VersionControlItem item)
+    {
+      // We want directories to be able to view the log for an entire directory
+      // by selecting it from the solution pane
+      return (await item.GetVersionInfoAsync()).IsVersioned && 
+               AddinManager.GetExtensionObjects<IVersionControlViewHandler> (LogViewHandlers).Any (h => h.CanHandle (item, null));
+    }
+    
+    public static async Task<bool> Show (VersionControlItemList items, bool test)
+    {
+      if (test) {
+        foreach (var item in items) {
+          if (!await CanShowAsync (item))
+            return false;
+        }
+        return true;
+      }
 
-			foreach (var item in items) {
-				if (!item.IsDirectory) {
-					Document document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
-					document?.GetContent<VersionControlDocumentController> ()?.ShowLogView ();
-					continue;
-				}
+      foreach (var item in items) {
+        if (!item.IsDirectory) {
+          Document document = await IdeApp.Workbench.OpenDocument (item.Path, item.ContainerProject, OpenDocumentOptions.Default | OpenDocumentOptions.OnlyInternalViewer);
+          document?.GetContent<VersionControlDocumentController> ()?.ShowLogView ();
+          continue;
+        }
 
-				var info = new VersionControlDocumentInfo (null, null, item, item.Repository);
-				var logView = new LogView (info);
-				info.Document = await IdeApp.Workbench.OpenDocument (logView, true);
-				logView.Init ();
-			}
-			
-			return true;
-		}
-	}
+        var info = new VersionControlDocumentInfo (null, null, item, item.Repository);
+        var logView = new LogView (info);
+        info.Document = await IdeApp.Workbench.OpenDocument (logView, true);
+        logView.Init ();
+      }
+      
+      return true;
+    }
+  }
 }
 

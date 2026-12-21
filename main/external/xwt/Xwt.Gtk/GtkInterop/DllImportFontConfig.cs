@@ -9,8 +9,8 @@ namespace Xwt.Interop {
 
         public static d_FcConfigAppFontAddFile FcConfigAppFontAddFile = FuncLoader.LoadFunction<d_FcConfigAppFontAddFile>(FuncLoader.GetProcAddress(GLibrary.Load(Library.Fontconfig), "FcConfigAppFontAddFile"));
 #else
-		[System.Runtime.InteropServices.DllImport (GtkInterop.LIBFONTCONFIG)]
-		public static extern bool FcConfigAppFontAddFile (System.IntPtr config, string fontPath);
+    [System.Runtime.InteropServices.DllImport (GtkInterop.LIBFONTCONFIG)]
+    public static extern bool FcConfigAppFontAddFile (System.IntPtr config, string fontPath);
 #endif
     }
 }

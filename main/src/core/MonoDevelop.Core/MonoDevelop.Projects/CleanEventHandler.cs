@@ -29,21 +29,21 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public delegate void CleanEventHandler (object sender, CleanEventArgs args);
-	
-	public class CleanEventArgs : EventArgs
-	{
-		ProgressMonitor monitor;
-		
-		public CleanEventArgs (ProgressMonitor monitor)
-		{
-			this.monitor = monitor;
-		}
-		
-		public ProgressMonitor Monitor {
-			get {
-				return monitor;
-			}
-		}
-	}
+  public delegate void CleanEventHandler (object sender, CleanEventArgs args);
+  
+  public class CleanEventArgs : EventArgs
+  {
+    ProgressMonitor monitor;
+    
+    public CleanEventArgs (ProgressMonitor monitor)
+    {
+      this.monitor = monitor;
+    }
+    
+    public ProgressMonitor Monitor {
+      get {
+        return monitor;
+      }
+    }
+  }
 }

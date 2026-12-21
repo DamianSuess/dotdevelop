@@ -32,20 +32,20 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	static class TestPackageReferenceFactory
-	{
-		public static PackageReference CreatePackageReferenceWithProjectJsonWildcardVersion (
-			string package,
-			string version)
-		{
-			string json = "{ \"dependencies\": { \"" + package + "\": \"" + version + "\" } }";
-			var jsonObject = JObject.Parse (json);
+  static class TestPackageReferenceFactory
+  {
+    public static PackageReference CreatePackageReferenceWithProjectJsonWildcardVersion (
+      string package,
+      string version)
+    {
+      string json = "{ \"dependencies\": { \"" + package + "\": \"" + version + "\" } }";
+      var jsonObject = JObject.Parse (json);
 
-			var dependency = JsonConfigUtility.GetDependencies (jsonObject).First ();
-			var identity = new PackageIdentity (dependency.Id, dependency.VersionRange.MinVersion);
+      var dependency = JsonConfigUtility.GetDependencies (jsonObject).First ();
+      var identity = new PackageIdentity (dependency.Id, dependency.VersionRange.MinVersion);
 
-			return new PackageReference (identity, null, true, false, false, dependency.VersionRange);
-		}
-	}
+      return new PackageReference (identity, null, true, false, false, dependency.VersionRange);
+    }
+  }
 }
 

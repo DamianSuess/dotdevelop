@@ -34,147 +34,147 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.RoslynServices.Options
 {
-	partial class RoslynPreferences
-	{
-		// Holds the mapping of key -> property updater
-		readonly Dictionary<string, Action<object>> wrapMap = new Dictionary<string, Action<object>> ();
+  partial class RoslynPreferences
+  {
+    // Holds the mapping of key -> property updater
+    readonly Dictionary<string, Action<object>> wrapMap = new Dictionary<string, Action<object>> ();
 
-		internal bool TryGet (OptionKey key, out string propertyKey, out object value)
-		{
-			propertyKey = null;
-			value = null;
+    internal bool TryGet (OptionKey key, out string propertyKey, out object value)
+    {
+      propertyKey = null;
+      value = null;
 
-			var type = key.Option.Type;
-			var defaultValue = key.Option.DefaultValue;
-			if (TryGetSerializationMethods<object> (type, out var serializer, out var deserializer)) {
-				defaultValue = serializer (defaultValue);
-				type = typeof (object);
-			}
+      var type = key.Option.Type;
+      var defaultValue = key.Option.DefaultValue;
+      if (TryGetSerializationMethods<object> (type, out var serializer, out var deserializer)) {
+        defaultValue = serializer (defaultValue);
+        type = typeof (object);
+      }
 
-			// Check for roaming/profile properties
-			foreach (var keyToCheck in key.GetPropertyNames ()) {
-				propertyKey = propertyKey ?? keyToCheck;
-				value = value ?? defaultValue;
-				if (keyToCheck == null)
-					continue;
+      // Check for roaming/profile properties
+      foreach (var keyToCheck in key.GetPropertyNames ()) {
+        propertyKey = propertyKey ?? keyToCheck;
+        value = value ?? defaultValue;
+        if (keyToCheck == null)
+          continue;
 
-				if (PropertyService.HasValue (keyToCheck)) {
-					value = PropertyService.GlobalInstance.Get (keyToCheck, defaultValue, type);
-					return true;
-				}
-			}
+        if (PropertyService.HasValue (keyToCheck)) {
+          value = PropertyService.GlobalInstance.Get (keyToCheck, defaultValue, type);
+          return true;
+        }
+      }
 
-			return propertyKey != null;
-		}
+      return propertyKey != null;
+    }
 
-		internal bool TryGetUpdater (OptionKey key, out string propertyKey, out Action<object> updater) {
-			propertyKey = key.GetPropertyName ();
-			if (propertyKey != null)
-				return wrapMap.TryGetValue (propertyKey, out updater);
+    internal bool TryGetUpdater (OptionKey key, out string propertyKey, out Action<object> updater) {
+      propertyKey = key.GetPropertyName ();
+      if (propertyKey != null)
+        return wrapMap.TryGetValue (propertyKey, out updater);
 
-			updater = null;
-			return false;
-		}
+      updater = null;
+      return false;
+    }
 
-		/// <summary>
-		/// Wrap the specified <see cref="IOption"/> using its default value, optionally migrating an old <see cref="ConfigurationProperty{T}"/>.
-		/// This is a two-way binding of a property, both update sources (roslyn, IDE) update the other.
-		/// The key for the property is computed by the underlying option's <see cref="OptionStorageLocation"/>s.
-		/// </summary>
-		/// <returns>The configuration property.</returns>
-		/// <param name="optionKey">Roslyn option.</param>
-		/// <param name="monodevelopPropertyName">The property name to migrate from.</param>
-		/// <typeparam name="T">The property type</typeparam>
-		public ConfigurationProperty<T> Wrap<T> (OptionKey optionKey, string monodevelopPropertyName = null)
-			=> Wrap (optionKey, (T)optionKey.Option.DefaultValue, monodevelopPropertyName);
+    /// <summary>
+    /// Wrap the specified <see cref="IOption"/> using its default value, optionally migrating an old <see cref="ConfigurationProperty{T}"/>.
+    /// This is a two-way binding of a property, both update sources (roslyn, IDE) update the other.
+    /// The key for the property is computed by the underlying option's <see cref="OptionStorageLocation"/>s.
+    /// </summary>
+    /// <returns>The configuration property.</returns>
+    /// <param name="optionKey">Roslyn option.</param>
+    /// <param name="monodevelopPropertyName">The property name to migrate from.</param>
+    /// <typeparam name="T">The property type</typeparam>
+    public ConfigurationProperty<T> Wrap<T> (OptionKey optionKey, string monodevelopPropertyName = null)
+      => Wrap (optionKey, (T)optionKey.Option.DefaultValue, monodevelopPropertyName);
 
-		/// <summary>
-		/// Wrap the specified <see cref="IOption"/> using its default value, optionally migrating an old <see cref="ConfigurationProperty{T}"/>.
-		/// This is a two-way binding of a property, both update sources (roslyn, IDE) update the other.
-		/// The key for the property is computed by the underlying option's <see cref="OptionStorageLocation"/>s.
-		/// </summary>
-		/// <returns>The configuration property.</returns>
-		/// <param name="optionKey">Roslyn option.</param>
-		/// <param name="defaultValue">The overridden default value.</param>
-		/// <param name="monodevelopPropertyName">The property name to migrate from.</param>
-		/// <typeparam name="T">The property type</typeparam>
-		public ConfigurationProperty<T> Wrap<T> (OptionKey optionKey, T defaultValue, string monodevelopPropertyName = null)
-		{
-			var name = optionKey.GetPropertyName ();
+    /// <summary>
+    /// Wrap the specified <see cref="IOption"/> using its default value, optionally migrating an old <see cref="ConfigurationProperty{T}"/>.
+    /// This is a two-way binding of a property, both update sources (roslyn, IDE) update the other.
+    /// The key for the property is computed by the underlying option's <see cref="OptionStorageLocation"/>s.
+    /// </summary>
+    /// <returns>The configuration property.</returns>
+    /// <param name="optionKey">Roslyn option.</param>
+    /// <param name="defaultValue">The overridden default value.</param>
+    /// <param name="monodevelopPropertyName">The property name to migrate from.</param>
+    /// <typeparam name="T">The property type</typeparam>
+    public ConfigurationProperty<T> Wrap<T> (OptionKey optionKey, T defaultValue, string monodevelopPropertyName = null)
+    {
+      var name = optionKey.GetPropertyName ();
 
-			ConfigurationProperty<T> result;
+      ConfigurationProperty<T> result;
 
-			// It is unfortunate, but roslyn has a special serialization mechanism, so use that.
-			if (TryGetSerializationMethods<T> (optionKey.Option.Type, out var serializer, out var deserializer)) {
-				var prop = new WrappedConfigurationProperty<T> (name, monodevelopPropertyName, defaultValue, serializer, deserializer);
-				wrapMap.Add (name, value => prop.SetSerializedValue ((string)value));
-				result = prop;
-			} else {
-				result = ConfigurationProperty.Create (name, defaultValue, monodevelopPropertyName);
-				wrapMap.Add (name, value => result.Value = (T)value);
-			}
+      // It is unfortunate, but roslyn has a special serialization mechanism, so use that.
+      if (TryGetSerializationMethods<T> (optionKey.Option.Type, out var serializer, out var deserializer)) {
+        var prop = new WrappedConfigurationProperty<T> (name, monodevelopPropertyName, defaultValue, serializer, deserializer);
+        wrapMap.Add (name, value => prop.SetSerializedValue ((string)value));
+        result = prop;
+      } else {
+        result = ConfigurationProperty.Create (name, defaultValue, monodevelopPropertyName);
+        wrapMap.Add (name, value => result.Value = (T)value);
+      }
 
-			return result;
-		}
+      return result;
+    }
 
-		internal static bool TryGetSerializationMethods<T> (Type type, out Func<T, string> serializer, out Func<string, T> deserializer)
-		{
-			// It is unfortunate, but roslyn has a special serialization mechanism, so use that.
-			if (IsOfGenericType (type, typeof (CodeStyleOption<>))) {
-				var fromXElement = type.GetMethod ("FromXElement", BindingFlags.Public | BindingFlags.Static);
+    internal static bool TryGetSerializationMethods<T> (Type type, out Func<T, string> serializer, out Func<string, T> deserializer)
+    {
+      // It is unfortunate, but roslyn has a special serialization mechanism, so use that.
+      if (IsOfGenericType (type, typeof (CodeStyleOption<>))) {
+        var fromXElement = type.GetMethod ("FromXElement", BindingFlags.Public | BindingFlags.Static);
 
-				serializer = value => ((ICodeStyleOption)value)?.ToXElement ().ToString ();
-				deserializer = serializedValue => serializedValue != null ? (T)fromXElement.Invoke (null, new object [] { XElement.Parse (serializedValue) }) : default(T);
-				return true;
-			}
+        serializer = value => ((ICodeStyleOption)value)?.ToXElement ().ToString ();
+        deserializer = serializedValue => serializedValue != null ? (T)fromXElement.Invoke (null, new object [] { XElement.Parse (serializedValue) }) : default(T);
+        return true;
+      }
 
-			if (typeof (NamingStylePreferences) == type) {
-				serializer = value => ((NamingStylePreferences)(object)value)?.CreateXElement ().ToString ();
-				deserializer = serializedValue => serializedValue != null ? (T)(object)NamingStylePreferences.FromXElement (XElement.Parse (serializedValue)) : default(T);
-				return true;
-			}
+      if (typeof (NamingStylePreferences) == type) {
+        serializer = value => ((NamingStylePreferences)(object)value)?.CreateXElement ().ToString ();
+        deserializer = serializedValue => serializedValue != null ? (T)(object)NamingStylePreferences.FromXElement (XElement.Parse (serializedValue)) : default(T);
+        return true;
+      }
 
-			serializer = null;
-			deserializer = null;
-			return false;
-		}
+      serializer = null;
+      deserializer = null;
+      return false;
+    }
 
-		static bool IsOfGenericType (Type type, Type genericType)
-		{
-			while (type != null && type != typeof (object)) {
-				var cur = type.IsGenericType ? type.GetGenericTypeDefinition () : type;
-				if (genericType == cur)
-					return true;
+    static bool IsOfGenericType (Type type, Type genericType)
+    {
+      while (type != null && type != typeof (object)) {
+        var cur = type.IsGenericType ? type.GetGenericTypeDefinition () : type;
+        if (genericType == cur)
+          return true;
 
-				type = type.BaseType;
-			}
-			return false;
-		}
+        type = type.BaseType;
+      }
+      return false;
+    }
 
-		class WrappedConfigurationProperty<T> : ConfigurationProperty<T>
-		{
-			readonly ConfigurationProperty<string> underlying;
-			readonly Func<T, string> serializer;
-			readonly Func<string, T> deserializer;
+    class WrappedConfigurationProperty<T> : ConfigurationProperty<T>
+    {
+      readonly ConfigurationProperty<string> underlying;
+      readonly Func<T, string> serializer;
+      readonly Func<string, T> deserializer;
 
-			public WrappedConfigurationProperty (string name, string monodevelopPropertyName, T defaultValue, Func<T, string> serializer, Func<string, T> deserializer)
-			{
-				this.serializer = serializer;
-				this.deserializer = deserializer;
+      public WrappedConfigurationProperty (string name, string monodevelopPropertyName, T defaultValue, Func<T, string> serializer, Func<string, T> deserializer)
+      {
+        this.serializer = serializer;
+        this.deserializer = deserializer;
 
-				underlying = ConfigurationProperty.Create(name, serializer (defaultValue), monodevelopPropertyName);
-			}
+        underlying = ConfigurationProperty.Create(name, serializer (defaultValue), monodevelopPropertyName);
+      }
 
-			protected sealed override T OnGetValue () => deserializer (underlying.Value);
-			protected sealed override bool OnSetValue (T value)
-			{
-				return underlying.Set (serializer (value));
-			}
+      protected sealed override T OnGetValue () => deserializer (underlying.Value);
+      protected sealed override bool OnSetValue (T value)
+      {
+        return underlying.Set (serializer (value));
+      }
 
-			internal void SetSerializedValue (string value)
-			{
-				underlying.Value = value;
-			}
-		}
-	}
+      internal void SetSerializedValue (string value)
+      {
+        underlying.Value = value;
+      }
+    }
+  }
 }

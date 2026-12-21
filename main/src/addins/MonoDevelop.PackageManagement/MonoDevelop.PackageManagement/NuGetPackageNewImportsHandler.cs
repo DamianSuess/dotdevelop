@@ -30,36 +30,36 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class NuGetPackageNewImportsHandler : INuGetPackageNewImportsHandler
-	{
-		string name;
-		string condition;
-		ImportLocation location;
+  internal class NuGetPackageNewImportsHandler : INuGetPackageNewImportsHandler
+  {
+    string name;
+    string condition;
+    ImportLocation location;
 
-		public NuGetPackageNewImportsHandler ()
-		{
-			PackageManagementMSBuildExtension.NewImportsHandler = this;
-		}
+    public NuGetPackageNewImportsHandler ()
+    {
+      PackageManagementMSBuildExtension.NewImportsHandler = this;
+    }
 
-		public void Dispose ()
-		{
-			PackageManagementMSBuildExtension.NewImportsHandler = null;
-		}
+    public void Dispose ()
+    {
+      PackageManagementMSBuildExtension.NewImportsHandler = null;
+    }
 
-		public void AddImportIfMissing (string name, string condition, ImportLocation location)
-		{
-			this.name = name;
-			this.condition = condition;
-			this.location = location;
-		}
+    public void AddImportIfMissing (string name, string condition, ImportLocation location)
+    {
+      this.name = name;
+      this.condition = condition;
+      this.location = location;
+    }
 
-		public void UpdateProject (MSBuildProject project)
-		{
-			if (String.IsNullOrEmpty (name))
-				return;
+    public void UpdateProject (MSBuildProject project)
+    {
+      if (String.IsNullOrEmpty (name))
+        return;
 
-			project.AddImportIfMissing (name, location, condition);
-		}
-	}
+      project.AddImportIfMissing (name, location, condition);
+    }
+  }
 }
 

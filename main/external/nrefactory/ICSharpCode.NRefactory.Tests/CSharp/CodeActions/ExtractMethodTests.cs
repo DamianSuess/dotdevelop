@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring.ExtractMethod;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ExtractMethodTests : ContextActionTestBase
-	{
-		[Test]
-		public void SimpleArgument()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+  [TestFixture]
+  public class ExtractMethodTests : ContextActionTestBase
+  {
+    [Test]
+    public void SimpleArgument()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -55,12 +55,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void NoArgument()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    [Test]
+    public void NoArgument()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -81,12 +81,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void ExtractMethodResultStatementTest()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    [Test]
+    public void ExtractMethodResultStatementTest()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	int member = 5;
 	void TestMethod ()
@@ -111,12 +111,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
-		
-		[Test]
-		public void ExtractMethodResultExpressionTest()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    [Test]
+    public void ExtractMethodResultExpressionTest()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	int member = 5;
 	void TestMethod ()
@@ -139,12 +139,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
-		
-		[Test]
-		public void ExtractMethodStaticResultStatementTest()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    [Test]
+    public void ExtractMethodStaticResultStatementTest()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -167,12 +167,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
-		
-		[Test]
-		public void ExtractMethodStaticResultExpressionTest()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    [Test]
+    public void ExtractMethodStaticResultExpressionTest()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -193,12 +193,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
-		
-		[Test]
-		public void ExtractMethodMultiVariableTest()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    [Test]
+    public void ExtractMethodMultiVariableTest()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	int member;
 	void TestMethod ()
@@ -227,15 +227,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }
 ");
-		}
-		
-		/// <summary>
-		/// Bug 607990 - "Extract Method" refactoring sometimes tries to pass in unnecessary parameter depending on selection
-		/// </summary>
-		[Test]
-		public void TestBug607990()
-		{
-			Test<ExtractMethodAction>(@"using System;
+    }
+    
+    /// <summary>
+    /// Bug 607990 - "Extract Method" refactoring sometimes tries to pass in unnecessary parameter depending on selection
+    /// </summary>
+    [Test]
+    public void TestBug607990()
+    {
+      Test<ExtractMethodAction>(@"using System;
 class TestClass
 {
 	void TestMethod ()
@@ -258,16 +258,16 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		
-		/// <summary>
-		/// Bug 616193 - Extract method passes param with does not exists any more in main method
-		/// </summary>
-		[Test]
-		public void TestBug616193()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    
+    /// <summary>
+    /// Bug 616193 - Extract method passes param with does not exists any more in main method
+    /// </summary>
+    [Test]
+    public void TestBug616193()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -296,15 +296,15 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		/// <summary>
-		/// Bug 616199 - Extract method forgets to return a local var which is used in main method
-		/// </summary>
-		[Test]
-		public void TestBug616199()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    /// <summary>
+    /// Bug 616199 - Extract method forgets to return a local var which is used in main method
+    /// </summary>
+    [Test]
+    public void TestBug616199()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -326,15 +326,15 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		/// <summary>
-		/// Bug 666271 - "Extract Method" on single line adds two semi-colons in method, none in replaced text
-		/// </summary>
-		[Test]
-		public void TestBug666271()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    /// <summary>
+    /// Bug 666271 - "Extract Method" on single line adds two semi-colons in method, none in replaced text
+    /// </summary>
+    [Test]
+    public void TestBug666271()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -353,16 +353,16 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		
-		/// <summary>
-		/// Bug 693944 - Extracted method returns void instead of the correct type
-		/// </summary>
-		[Test]
-		public void TestBug693944()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    
+    /// <summary>
+    /// Bug 693944 - Extracted method returns void instead of the correct type
+    /// </summary>
+    [Test]
+    public void TestBug693944()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -381,13 +381,13 @@ class TestClass
 	}
 }
 ");
-		}
-		
-		[Ignore("Fix me!")]
-		[Test]
-		public void ExtractMethodMultiVariableWithLocalReturnVariableTest()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    }
+    
+    [Ignore("Fix me!")]
+    [Test]
+    public void ExtractMethodMultiVariableWithLocalReturnVariableTest()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	int member;
 	void TestMethod ()
@@ -418,15 +418,15 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 8835 - missing "extract method" in the code editor
-		/// </summary>
-		[Test]
-		public void TestBug8835 ()
-		{
-			Test<ExtractMethodAction>(@"class TestClass
+    /// <summary>
+    /// Bug 8835 - missing "extract method" in the code editor
+    /// </summary>
+    [Test]
+    public void TestBug8835 ()
+    {
+      Test<ExtractMethodAction>(@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -447,15 +447,15 @@ class TestClass
 	}
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 9881 - Extract method is broken
-		/// </summary>
-		[Test]
-		public void TestBug9881()
-		{
-			Test<ExtractMethodAction>(@"using System.Linq;
+    /// <summary>
+    /// Bug 9881 - Extract method is broken
+    /// </summary>
+    [Test]
+    public void TestBug9881()
+    {
+      Test<ExtractMethodAction>(@"using System.Linq;
 class TestClass
 {
 	void Foo ()
@@ -490,12 +490,12 @@ class TestClass
 		}
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestStaticSimpleExtractMethodFromExpression ()
-		{
-			Test<ExtractMethodAction> (@"class TestClass
+    [Test]
+    public void TestStaticSimpleExtractMethodFromExpression ()
+    {
+      Test<ExtractMethodAction> (@"class TestClass
 {
 	public static void TestMethod ()
 	{
@@ -514,15 +514,15 @@ class TestClass
 		var f = NewMethod (i);
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 10858 - Extract Method should use return, not out
-		/// </summary>
-		[Test]
-		public void TestBug10858 ()
-		{
-			Test<ExtractMethodAction> (@"class TestClass
+    /// <summary>
+    /// Bug 10858 - Extract Method should use return, not out
+    /// </summary>
+    [Test]
+    public void TestBug10858 ()
+    {
+      Test<ExtractMethodAction> (@"class TestClass
 {
 	public static void TestMethod ()
 	{
@@ -551,15 +551,15 @@ class TestClass
 
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 13054 - Extract method creates params on new method for params declared on lambdas in method body
-		/// </summary>
-		[Test]
-		public void TestBug13054 ()
-		{
-			Test<ExtractMethodAction> (@"class TestClass
+    /// <summary>
+    /// Bug 13054 - Extract method creates params on new method for params declared on lambdas in method body
+    /// </summary>
+    [Test]
+    public void TestBug13054 ()
+    {
+      Test<ExtractMethodAction> (@"class TestClass
 {
 	public static void TestMethod ()
 	{
@@ -582,15 +582,15 @@ class TestClass
 		NewMethod ();
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 13539 - Extracting method where last line is comment leaves comment outside new method
-		/// </summary>
-		[Test]
-		public void TestBug13539 ()
-		{
-			Test<ExtractMethodAction> (@"class TestClass
+    /// <summary>
+    /// Bug 13539 - Extracting method where last line is comment leaves comment outside new method
+    /// </summary>
+    [Test]
+    public void TestBug13539 ()
+    {
+      Test<ExtractMethodAction> (@"class TestClass
 {
 	public static void TestMethod ()
 	{
@@ -611,15 +611,15 @@ class TestClass
 		NewMethod ();
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 11948 - Extract method incorrectly extracts code that contains yield return
-		/// </summary>
-		[Test]
-		public void TestBug11948()
-		{
-			TestWrongContext<ExtractMethodAction>(@"class TestClass
+    /// <summary>
+    /// Bug 11948 - Extract method incorrectly extracts code that contains yield return
+    /// </summary>
+    [Test]
+    public void TestBug11948()
+    {
+      TestWrongContext<ExtractMethodAction>(@"class TestClass
 {
 	int member = 5;
 	IEnumerable<int> TestMethod ()
@@ -629,7 +629,7 @@ class TestClass
 		Console.WriteLine (i);
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

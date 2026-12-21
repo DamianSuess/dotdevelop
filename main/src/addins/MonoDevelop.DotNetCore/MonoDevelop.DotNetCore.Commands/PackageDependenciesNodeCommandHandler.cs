@@ -30,12 +30,12 @@ using MonoDevelop.PackageManagement;
 
 namespace MonoDevelop.DotNetCore.Commands
 {
-	class PackageDependenciesNodeCommandHandler : NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			var runner = new ManagePackagesDialogRunner ();
-			runner.Run (IdeApp.ProjectOperations.CurrentSelectedProject);
-		}
-	}
+  class PackageDependenciesNodeCommandHandler : NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      var runner = new ManagePackagesDialogRunner ();
+      runner.Run (IdeApp.ProjectOperations.CurrentSelectedProject);
+    }
+  }
 }

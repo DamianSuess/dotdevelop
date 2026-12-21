@@ -31,12 +31,12 @@
 
 namespace MonoDevelop.Gettext
 {
-	enum Commands
-	{
-		AddTranslation,
-		IncludeInTranslation,
-		UpdateTranslations,
-		UpdateTranslation,
-		ScanForTranslations
-	}
+  enum Commands
+  {
+    AddTranslation,
+    IncludeInTranslation,
+    UpdateTranslations,
+    UpdateTranslation,
+    ScanForTranslations
+  }
 }

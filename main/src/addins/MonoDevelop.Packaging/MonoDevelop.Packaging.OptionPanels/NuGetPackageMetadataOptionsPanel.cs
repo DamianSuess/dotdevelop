@@ -31,37 +31,37 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging.OptionPanels
 {
-	class NuGetPackageMetadataOptionsPanel : OptionsPanel
-	{
-		GtkNuGetPackageMetadataOptionsPanelWidget widget;
-		PackagingProject packagingProject;
-		DotNetProject project;
+  class NuGetPackageMetadataOptionsPanel : OptionsPanel
+  {
+    GtkNuGetPackageMetadataOptionsPanelWidget widget;
+    PackagingProject packagingProject;
+    DotNetProject project;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new GtkNuGetPackageMetadataOptionsPanelWidget ();
-			if (packagingProject != null)
-				widget.Load (packagingProject);
-			else
-				widget.Load (project);
+    public override Control CreatePanelWidget ()
+    {
+      widget = new GtkNuGetPackageMetadataOptionsPanelWidget ();
+      if (packagingProject != null)
+        widget.Load (packagingProject);
+      else
+        widget.Load (project);
 
-			return widget;
-		}
+      return widget;
+    }
 
-		public override void Initialize (OptionsDialog dialog, object dataObject)
-		{
-			packagingProject = dataObject as PackagingProject;
-			project = dataObject as DotNetProject;
-			base.Initialize (dialog, dataObject);
-		}
+    public override void Initialize (OptionsDialog dialog, object dataObject)
+    {
+      packagingProject = dataObject as PackagingProject;
+      project = dataObject as DotNetProject;
+      base.Initialize (dialog, dataObject);
+    }
 
-		public override void ApplyChanges ()
-		{
-			if (packagingProject != null)
-				widget.Save (packagingProject);
-			else
-				widget.Save (project);
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      if (packagingProject != null)
+        widget.Save (packagingProject);
+      else
+        widget.Save (project);
+    }
+  }
 }
 

@@ -28,99 +28,99 @@ using Xwt.Backends;
 
 namespace Xwt.WPFBackend
 {
-	class ExpanderBackend : WidgetBackend, IExpanderBackend
-	{
-		public ExpanderBackend()
-		{
-			Widget = new SWC.Expander();
+  class ExpanderBackend : WidgetBackend, IExpanderBackend
+  {
+    public ExpanderBackend()
+    {
+      Widget = new SWC.Expander();
 
-			Widget.Expanded += delegate {
-				System.Windows.Application.Current.Dispatcher.BeginInvoke ((System.Action)delegate ()
-				{
-					EventSink.OnPreferredSizeChanged ();
-				});
-			};
-			Widget.Collapsed += delegate {
-				System.Windows.Application.Current.Dispatcher.BeginInvoke ((System.Action)delegate ()
-				{
-					EventSink.OnPreferredSizeChanged ();
-				});
-			};
-		}
+      Widget.Expanded += delegate {
+        System.Windows.Application.Current.Dispatcher.BeginInvoke ((System.Action)delegate ()
+        {
+          EventSink.OnPreferredSizeChanged ();
+        });
+      };
+      Widget.Collapsed += delegate {
+        System.Windows.Application.Current.Dispatcher.BeginInvoke ((System.Action)delegate ()
+        {
+          EventSink.OnPreferredSizeChanged ();
+        });
+      };
+    }
 
-		protected new SWC.Expander Widget
-		{
-			get { return (SWC.Expander)base.Widget; }
-			set { base.Widget = value; }
-		}
+    protected new SWC.Expander Widget
+    {
+      get { return (SWC.Expander)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		protected new IExpandEventSink EventSink
-		{
-			get { return (IExpandEventSink)base.EventSink; }
-		}
+    protected new IExpandEventSink EventSink
+    {
+      get { return (IExpandEventSink)base.EventSink; }
+    }
 
-		public string Label
-		{
-			get {
-				return Widget.Header.ToString();
-			}
-			set {
-				Widget.Header = value;
-			}
-		}
+    public string Label
+    {
+      get {
+        return Widget.Header.ToString();
+      }
+      set {
+        Widget.Header = value;
+      }
+    }
 
-		public bool Expanded
-		{
-			get {
-				return Widget.IsExpanded;
-			}
-			set {
-				Widget.IsExpanded = value;
-			}
-		}
+    public bool Expanded
+    {
+      get {
+        return Widget.IsExpanded;
+      }
+      set {
+        Widget.IsExpanded = value;
+      }
+    }
 
-		public void SetContent(IWidgetBackend child)
-		{
-			if (child == null)
-				Widget.Content = null;
-			else
-				Widget.Content = child.NativeWidget;
-		}
+    public void SetContent(IWidgetBackend child)
+    {
+      if (child == null)
+        Widget.Content = null;
+      else
+        Widget.Content = child.NativeWidget;
+    }
 
-		public override void EnableEvent(object eventId)
-		{
-			base.EnableEvent(eventId);
+    public override void EnableEvent(object eventId)
+    {
+      base.EnableEvent(eventId);
 
-			if (eventId is ExpandEvent)
-			{
-				if ((ExpandEvent)eventId == ExpandEvent.ExpandChanged)
-				{
-					Widget.Expanded += HandleExpandedChanged;
-					Widget.Collapsed += HandleExpandedChanged;
-				}
-			}
-		}
+      if (eventId is ExpandEvent)
+      {
+        if ((ExpandEvent)eventId == ExpandEvent.ExpandChanged)
+        {
+          Widget.Expanded += HandleExpandedChanged;
+          Widget.Collapsed += HandleExpandedChanged;
+        }
+      }
+    }
 
-		public override void DisableEvent(object eventId)
-		{
-			base.DisableEvent(eventId);
+    public override void DisableEvent(object eventId)
+    {
+      base.DisableEvent(eventId);
 
-			if (eventId is ExpandEvent)
-			{
-				if ((ExpandEvent)eventId == ExpandEvent.ExpandChanged)
-				{
-					Widget.Expanded -= HandleExpandedChanged;
-					Widget.Collapsed -= HandleExpandedChanged;
-				}
-			}
-		}
+      if (eventId is ExpandEvent)
+      {
+        if ((ExpandEvent)eventId == ExpandEvent.ExpandChanged)
+        {
+          Widget.Expanded -= HandleExpandedChanged;
+          Widget.Collapsed -= HandleExpandedChanged;
+        }
+      }
+    }
 
-		void HandleExpandedChanged(object sender, System.Windows.RoutedEventArgs e)
-		{
-			Context.InvokeUserCode(delegate
-			{
-				EventSink.ExpandChanged();
-			});
-		}
-	}
+    void HandleExpandedChanged(object sender, System.Windows.RoutedEventArgs e)
+    {
+      Context.InvokeUserCode(delegate
+      {
+        EventSink.ExpandChanged();
+      });
+    }
+  }
 }

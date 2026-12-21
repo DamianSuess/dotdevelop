@@ -27,29 +27,29 @@ using System;
 
 namespace Xwt
 {
-	public enum CheckBoxState : byte
-	{
-		Off = 0,
-		On = 1,
-		Mixed = 2
-	}
+  public enum CheckBoxState : byte
+  {
+    Off = 0,
+    On = 1,
+    Mixed = 2
+  }
 
-	internal static class CheckBoxStateOperations
-	{
-		public static bool IsValid (this CheckBoxState state) {
-			switch(state) {
-			case CheckBoxState.Off:
-			case CheckBoxState.On:
-			case CheckBoxState.Mixed:
-				return true;
-			default:
-				return false;
-			}
-		}
+  internal static class CheckBoxStateOperations
+  {
+    public static bool IsValid (this CheckBoxState state) {
+      switch(state) {
+      case CheckBoxState.Off:
+      case CheckBoxState.On:
+      case CheckBoxState.Mixed:
+        return true;
+      default:
+        return false;
+      }
+    }
 
-		public static CheckBoxState ToCheckBoxState (this bool active) {
-			return active ? CheckBoxState.On : CheckBoxState.Off;
-		}
-	}
+    public static CheckBoxState ToCheckBoxState (this bool active) {
+      return active ? CheckBoxState.On : CheckBoxState.Off;
+    }
+  }
 }
 

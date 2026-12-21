@@ -1,9 +1,9 @@
 namespace System.Windows
 {
-	public  enum ResourceDictionaryLocation 
-	{		None,
-		SourceAssembly,
-		ExternalAssembly,
+  public  enum ResourceDictionaryLocation 
+  {    None,
+    SourceAssembly,
+    ExternalAssembly,
 
-	}
+  }
 }

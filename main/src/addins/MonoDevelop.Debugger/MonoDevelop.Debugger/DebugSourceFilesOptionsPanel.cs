@@ -34,50 +34,50 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Debugger
 {
-	class DebugSourceFilesOptionsPanel : ItemOptionsPanel
-	{
-		DebugSourceFilesOptionsPanelWidget widget;
+  class DebugSourceFilesOptionsPanel : ItemOptionsPanel
+  {
+    DebugSourceFilesOptionsPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			return widget = new DebugSourceFilesOptionsPanelWidget (this.ConfiguredSolution);
-		}
+    public override Control CreatePanelWidget ()
+    {
+      return widget = new DebugSourceFilesOptionsPanelWidget (this.ConfiguredSolution);
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.Store ();
-		}
-	}
+    public override void ApplyChanges ()
+    {
+      widget.Store ();
+    }
+  }
 
-	class DebugSourceFilesOptionsPanelWidget : VBox
-	{
-		Solution solution;
-		Label label;
-		FolderListSelector selector = new FolderListSelector ();
+  class DebugSourceFilesOptionsPanelWidget : VBox
+  {
+    Solution solution;
+    Label label;
+    FolderListSelector selector = new FolderListSelector ();
 
-		public DebugSourceFilesOptionsPanelWidget (Solution solution)
-		{
-			this.solution = solution;
+    public DebugSourceFilesOptionsPanelWidget (Solution solution)
+    {
+      this.solution = solution;
 
-			label = new Label (BrandingService.BrandApplicationName (GettextCatalog.GetString ("Folders where MonoDevelop should look for debug source files:")));
-			label.Xalign = 0;
-			PackStart (label, false, false, 0);
-			selector.Directories = new List<string> (SourceCodeLookup.GetDebugSourceFolders (solution));
-			PackStart (selector, true, true, 0);
-			ShowAll ();
-			SetupAccessibility ();
-		}
+      label = new Label (BrandingService.BrandApplicationName (GettextCatalog.GetString ("Folders where MonoDevelop should look for debug source files:")));
+      label.Xalign = 0;
+      PackStart (label, false, false, 0);
+      selector.Directories = new List<string> (SourceCodeLookup.GetDebugSourceFolders (solution));
+      PackStart (selector, true, true, 0);
+      ShowAll ();
+      SetupAccessibility ();
+    }
 
-		void SetupAccessibility ()
-		{
-			selector.EntryAccessible.SetCommonAttributes (null, null, GettextCatalog.GetString ("Enter a folder to search for debug source files"));
-			selector.EntryAccessible.SetTitleUIElement (label.Accessible);
-			label.Accessible.SetTitleFor (selector.EntryAccessible);
-		}
+    void SetupAccessibility ()
+    {
+      selector.EntryAccessible.SetCommonAttributes (null, null, GettextCatalog.GetString ("Enter a folder to search for debug source files"));
+      selector.EntryAccessible.SetTitleUIElement (label.Accessible);
+      label.Accessible.SetTitleFor (selector.EntryAccessible);
+    }
 
-		public void Store ()
-		{
-			SourceCodeLookup.SetDebugSourceFolders (solution, selector.Directories.ToArray ());
-		}
-	}
+    public void Store ()
+    {
+      SourceCodeLookup.SetDebugSourceFolders (solution, selector.Directories.ToArray ());
+    }
+  }
 }

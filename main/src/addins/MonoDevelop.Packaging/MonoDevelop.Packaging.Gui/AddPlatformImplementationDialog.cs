@@ -30,65 +30,65 @@ using Xwt;
 
 namespace MonoDevelop.Packaging.Gui
 {
-	partial class AddPlatformImplementationDialog
-	{
-		AddPlatformImplementationViewModel viewModel;
+  partial class AddPlatformImplementationDialog
+  {
+    AddPlatformImplementationViewModel viewModel;
 
-		public AddPlatformImplementationDialog (AddPlatformImplementationViewModel viewModel)
-		{
-			this.viewModel = viewModel;
+    public AddPlatformImplementationDialog (AddPlatformImplementationViewModel viewModel)
+    {
+      this.viewModel = viewModel;
 
-			Build ();
+      Build ();
 
-			androidCheckBox.Active = viewModel.CreateAndroidProject;
-			androidCheckBox.Sensitive = viewModel.IsCreateAndroidProjectEnabled;
+      androidCheckBox.Active = viewModel.CreateAndroidProject;
+      androidCheckBox.Sensitive = viewModel.IsCreateAndroidProjectEnabled;
 
-			iosCheckBox.Active = viewModel.CreateIOSProject;
-			iosCheckBox.Sensitive = viewModel.IsCreateIOSProjectEnabled;
+      iosCheckBox.Active = viewModel.CreateIOSProject;
+      iosCheckBox.Sensitive = viewModel.IsCreateIOSProjectEnabled;
 
-			useSharedProjectCheckBox.Active = viewModel.CreateSharedProject;
-			useSharedProjectCheckBox.Sensitive = viewModel.IsCreateSharedProjectEnabled;
+      useSharedProjectCheckBox.Active = viewModel.CreateSharedProject;
+      useSharedProjectCheckBox.Sensitive = viewModel.IsCreateSharedProjectEnabled;
 
-			UpdateOkButton ();
+      UpdateOkButton ();
 
-			androidCheckBox.Clicked += AndroidCheckBoxClicked;
-			iosCheckBox.Clicked += IOSCheckBoxClicked;
-			useSharedProjectCheckBox.Clicked += UseSharedProjectCheckBoxClicked;
-			okButton.Clicked += OkButtonClicked;
-		}
+      androidCheckBox.Clicked += AndroidCheckBoxClicked;
+      iosCheckBox.Clicked += IOSCheckBoxClicked;
+      useSharedProjectCheckBox.Clicked += UseSharedProjectCheckBoxClicked;
+      okButton.Clicked += OkButtonClicked;
+    }
 
-		public Command ShowWithParent ()
-		{
-			WindowFrame parent = Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
-			return Run (parent);
-		}
+    public Command ShowWithParent ()
+    {
+      WindowFrame parent = Toolkit.CurrentEngine.WrapWindow (IdeApp.Workbench.RootWindow);
+      return Run (parent);
+    }
 
-		void UpdateOkButton ()
-		{
-			okButton.Sensitive = viewModel.AnyItemsToCreate ();
-		}
+    void UpdateOkButton ()
+    {
+      okButton.Sensitive = viewModel.AnyItemsToCreate ();
+    }
 
-		void OkButtonClicked (object sender, EventArgs e)
-		{
-			Close ();
-		}
+    void OkButtonClicked (object sender, EventArgs e)
+    {
+      Close ();
+    }
 
-		void AndroidCheckBoxClicked (object sender, EventArgs e)
-		{
-			viewModel.CreateAndroidProject = androidCheckBox.Active;
-			UpdateOkButton ();
-		}
+    void AndroidCheckBoxClicked (object sender, EventArgs e)
+    {
+      viewModel.CreateAndroidProject = androidCheckBox.Active;
+      UpdateOkButton ();
+    }
 
-		void IOSCheckBoxClicked (object sender, EventArgs e)
-		{
-			viewModel.CreateIOSProject = iosCheckBox.Active;
-			UpdateOkButton ();
-		}
+    void IOSCheckBoxClicked (object sender, EventArgs e)
+    {
+      viewModel.CreateIOSProject = iosCheckBox.Active;
+      UpdateOkButton ();
+    }
 
-		void UseSharedProjectCheckBoxClicked (object sender, EventArgs e)
-		{
-			viewModel.CreateSharedProject = useSharedProjectCheckBox.Active;
-			UpdateOkButton ();
-		}
-	}
+    void UseSharedProjectCheckBoxClicked (object sender, EventArgs e)
+    {
+      viewModel.CreateSharedProject = useSharedProjectCheckBox.Active;
+      UpdateOkButton ();
+    }
+  }
 }

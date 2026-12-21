@@ -4,8 +4,8 @@ using Mono.Addins;
 
 namespace TextEditor
 {
-	public abstract class ToolbarNode: ExtensionNode
-	{
-		public abstract Gtk.ToolItem GetToolItem ();
-	}
+  public abstract class ToolbarNode: ExtensionNode
+  {
+    public abstract Gtk.ToolItem GetToolItem ();
+  }
 }

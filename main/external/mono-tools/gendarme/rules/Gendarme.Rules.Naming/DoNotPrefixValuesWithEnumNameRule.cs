@@ -2,7 +2,7 @@
 // Gendarme.Rules.Naming.DoNotPrefixValuesWithEnumNameRule
 //
 // Authors:
-//	Andreas Noever <andreas.noever@gmail.com>
+//  Andreas Noever <andreas.noever@gmail.com>
 //
 //  (C) 2008 Andreas Noever
 //
@@ -33,53 +33,53 @@ using Gendarme.Framework.Rocks;
 
 namespace Gendarme.Rules.Naming {
 
-	/// <summary>
-	/// This rule checks for <c>enum</c> values that are prefixed with the enumeration type
-	/// name. This is typical in C/C++ application but unneeded in .NET since the <c>enum</c> 
-	/// type name must be specified anyway when used.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public enum Answer {
-	///	AnswerYes,
-	///	AnswerNo,
-	///	AnswerMaybe,
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// public enum Answer {
-	///	Yes,
-	///	No,
-	///	Maybe
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule checks for <c>enum</c> values that are prefixed with the enumeration type
+  /// name. This is typical in C/C++ application but unneeded in .NET since the <c>enum</c> 
+  /// type name must be specified anyway when used.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public enum Answer {
+  ///  AnswerYes,
+  ///  AnswerNo,
+  ///  AnswerMaybe,
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// public enum Answer {
+  ///  Yes,
+  ///  No,
+  ///  Maybe
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This enumeration contains value names that start with the enum's name.")]
-	[Solution ("Change the values so that they do not include the enum's type name.")]
-	[FxCopCompatibility ("Microsoft.Naming", "CA1712:DoNotPrefixEnumValuesWithTypeName")]
-	public class DoNotPrefixValuesWithEnumNameRule : Rule, ITypeRule {
+  [Problem ("This enumeration contains value names that start with the enum's name.")]
+  [Solution ("Change the values so that they do not include the enum's type name.")]
+  [FxCopCompatibility ("Microsoft.Naming", "CA1712:DoNotPrefixEnumValuesWithTypeName")]
+  public class DoNotPrefixValuesWithEnumNameRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			if (!type.IsEnum)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      if (!type.IsEnum)
+        return RuleResult.DoesNotApply;
 
-			foreach (FieldDefinition field in type.Fields) {
-				// this excludes special "value__"
-				if (!field.IsStatic)
-					continue;
+      foreach (FieldDefinition field in type.Fields) {
+        // this excludes special "value__"
+        if (!field.IsStatic)
+          continue;
 
-				if (field.Name.StartsWith (type.Name, StringComparison.OrdinalIgnoreCase)) {
-					Runner.Report (field, Severity.Medium, Confidence.High);
-				}
-			}
+        if (field.Name.StartsWith (type.Name, StringComparison.OrdinalIgnoreCase)) {
+          Runner.Report (field, Severity.Medium, Confidence.High);
+        }
+      }
 
-			return Runner.CurrentRuleResult;
-		}
-	}
+      return Runner.CurrentRuleResult;
+    }
+  }
 }

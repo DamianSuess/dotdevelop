@@ -39,98 +39,98 @@ using Xwt.Drawing;
 
 namespace MonoDevelop.Ide.Fonts
 {
-	public partial class FontChooserPanelWidget : Gtk.Bin
-	{
-		Dictionary<string, string> selectedFonts = new Dictionary<string, string> ();
-		Dictionary<string, string> customFonts = new Dictionary<string, string> ();
+  public partial class FontChooserPanelWidget : Gtk.Bin
+  {
+    Dictionary<string, string> selectedFonts = new Dictionary<string, string> ();
+    Dictionary<string, string> customFonts = new Dictionary<string, string> ();
 
 
-		public void SetFont (string fontName, string fontDescription)
-		{
-			customFonts [fontName] = fontDescription;
-			IdeServices.FontService.SetFont (fontName, fontDescription);
-		}
+    public void SetFont (string fontName, string fontDescription)
+    {
+      customFonts [fontName] = fontDescription;
+      IdeServices.FontService.SetFont (fontName, fontDescription);
+    }
 
 
-		public string GetFont (string fontName)
-		{
-			if (customFonts.ContainsKey (fontName))
-				return customFonts [fontName];
+    public string GetFont (string fontName)
+    {
+      if (customFonts.ContainsKey (fontName))
+        return customFonts [fontName];
 
-			return IdeServices.FontService.GetUnderlyingFontName (fontName);
-		}
+      return IdeServices.FontService.GetUnderlyingFontName (fontName);
+    }
 
-		public void Store ()
-		{
-			foreach (var val in customFonts) {
-				selectedFonts[val.Key] = val.Value;
-			}
-		}
+    public void Store ()
+    {
+      foreach (var val in customFonts) {
+        selectedFonts[val.Key] = val.Value;
+      }
+    }
 
-		protected override void OnDestroyed ()
-		{
-			foreach (var val in selectedFonts) {
-				IdeServices.FontService.SetFont (val.Key, val.Value);
-			}
-			base.OnDestroyed ();
-		}
+    protected override void OnDestroyed ()
+    {
+      foreach (var val in selectedFonts) {
+        IdeServices.FontService.SetFont (val.Key, val.Value);
+      }
+      base.OnDestroyed ();
+    }
 
-		public FontChooserPanelWidget ()
-		{
-			this.Build ();
+    public FontChooserPanelWidget ()
+    {
+      this.Build ();
 
-			foreach (var desc in IdeServices.FontService.FontDescriptions) {
-				selectedFonts [desc.Name] = IdeServices.FontService.GetUnderlyingFontName (desc.Name);
-				var fontNameLabel = new Label (desc.DisplayName);
-				fontNameLabel.Justify = Justification.Left;
-				fontNameLabel.Xalign = 0;
-				mainBox.PackStart (fontNameLabel, false, false, 0);
-				var hBox = new HBox ();
-				var setFontButton = new Button ();
-				setFontButton.Label = GetDisplayDescription (IdeServices.FontService.GetFont (desc.Name));
+      foreach (var desc in IdeServices.FontService.FontDescriptions) {
+        selectedFonts [desc.Name] = IdeServices.FontService.GetUnderlyingFontName (desc.Name);
+        var fontNameLabel = new Label (desc.DisplayName);
+        fontNameLabel.Justify = Justification.Left;
+        fontNameLabel.Xalign = 0;
+        mainBox.PackStart (fontNameLabel, false, false, 0);
+        var hBox = new HBox ();
+        var setFontButton = new Button ();
+        setFontButton.Label = GetDisplayDescription (IdeServices.FontService.GetFont (desc.Name));
 
-				var descStr = GettextCatalog.GetString ("Set the font options for {0}", desc.DisplayName);
-				setFontButton.Accessible.Description = descStr;
-				setFontButton.Clicked += delegate {
+        var descStr = GettextCatalog.GetString ("Set the font options for {0}", desc.DisplayName);
+        setFontButton.Accessible.Description = descStr;
+        setFontButton.Clicked += delegate {
 
-					// var xwtParent = Xwt.Toolkit.CurrentEngine.WrapWindow (this.Toplevel);
-					Xwt.Toolkit.NativeEngine.Invoke (() => {
-						var selectionDialog = new Xwt.SelectFontDialog (GettextCatalog.GetString ("Select Font"));
-						string fontValue = IdeServices.FontService.FilterFontName (GetFont (desc.Name));
-						selectionDialog.SelectedFont = Xwt.Drawing.Font.FromName (fontValue);
-						if (!selectionDialog.Run ()) {
-							return;
-						}
-						fontValue = selectionDialog.SelectedFont.ToString ();
-						if (fontValue == IdeServices.FontService.FilterFontName (IdeServices.FontService.GetFontDescriptionCodon (desc.Name).FontDescription))
-							fontValue = IdeServices.FontService.GetFontDescriptionCodon (desc.Name).FontDescription;
-						SetFont (desc.Name, fontValue);
-						setFontButton.Label = GetDisplayDescription (selectionDialog.SelectedFont);
-					});
-				};
-				hBox.PackStart (setFontButton, true, true, 0);
+          // var xwtParent = Xwt.Toolkit.CurrentEngine.WrapWindow (this.Toplevel);
+          Xwt.Toolkit.NativeEngine.Invoke (() => {
+            var selectionDialog = new Xwt.SelectFontDialog (GettextCatalog.GetString ("Select Font"));
+            string fontValue = IdeServices.FontService.FilterFontName (GetFont (desc.Name));
+            selectionDialog.SelectedFont = Xwt.Drawing.Font.FromName (fontValue);
+            if (!selectionDialog.Run ()) {
+              return;
+            }
+            fontValue = selectionDialog.SelectedFont.ToString ();
+            if (fontValue == IdeServices.FontService.FilterFontName (IdeServices.FontService.GetFontDescriptionCodon (desc.Name).FontDescription))
+              fontValue = IdeServices.FontService.GetFontDescriptionCodon (desc.Name).FontDescription;
+            SetFont (desc.Name, fontValue);
+            setFontButton.Label = GetDisplayDescription (selectionDialog.SelectedFont);
+          });
+        };
+        hBox.PackStart (setFontButton, true, true, 0);
 
-				var setDefaultFontButton = new Button ();
-				setDefaultFontButton.Label = GettextCatalog.GetString ("Set To Default");
-				setDefaultFontButton.Clicked += delegate {
-					SetFont (desc.Name, IdeServices.FontService.GetFontDescriptionCodon (desc.Name).FontDescription);
-					setFontButton.Label = GetDisplayDescription (IdeServices.FontService.GetFont (desc.Name));
-				};
-				hBox.PackStart (setDefaultFontButton, false, false, 0);
-				mainBox.PackStart (hBox, false, false, 0);
-			}
-			mainBox.ShowAll ();
-		}
+        var setDefaultFontButton = new Button ();
+        setDefaultFontButton.Label = GettextCatalog.GetString ("Set To Default");
+        setDefaultFontButton.Clicked += delegate {
+          SetFont (desc.Name, IdeServices.FontService.GetFontDescriptionCodon (desc.Name).FontDescription);
+          setFontButton.Label = GetDisplayDescription (IdeServices.FontService.GetFont (desc.Name));
+        };
+        hBox.PackStart (setDefaultFontButton, false, false, 0);
+        mainBox.PackStart (hBox, false, false, 0);
+      }
+      mainBox.ShowAll ();
+    }
 
-		private string GetDisplayDescription (Font selectedFont)
-		{
+    private string GetDisplayDescription (Font selectedFont)
+    {
 #if MAC
-			var nsFont = selectedFont.ToNSFont ();
-			return nsFont.DisplayName + " " + nsFont.PointSize;
+      var nsFont = selectedFont.ToNSFont ();
+      return nsFont.DisplayName + " " + nsFont.PointSize;
 #else
-			return selectedFont.ToString ();
+      return selectedFont.ToString ();
 #endif
-		}
-	}
+    }
+  }
 }
 

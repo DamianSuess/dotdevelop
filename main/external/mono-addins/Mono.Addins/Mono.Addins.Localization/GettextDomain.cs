@@ -37,104 +37,104 @@ using System.Text;
 
 namespace Mono.Addins.Localization
 {
-	class GettextDomain
-	{
-		[DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr bindtextdomain (IntPtr domainname, IntPtr dirname);
-		[DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr bind_textdomain_codeset (IntPtr domainname, IntPtr codeset);
-		[DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr dgettext (IntPtr domainname, IntPtr instring);
-		[DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
-		static extern IntPtr dngettext (IntPtr domainname, IntPtr instring, IntPtr plural, int n);
-		
-		IntPtr ipackage;
-		
-		public void Init (String package, string localedir)
-		{
-			if (localedir == null) {
-				localedir = System.Reflection.Assembly.GetEntryAssembly ().CodeBase;
-				FileInfo f = new FileInfo (localedir);
-				string prefix = f.Directory.Parent.Parent.Parent.ToString ();
-				prefix = Path.Combine (Path.Combine (prefix, "share"), "locale");
-			}
-			
-			ipackage = StringToPtr (package);
-			IntPtr ilocaledir = StringToPtr (localedir);
-			IntPtr iutf8 = StringToPtr ("UTF-8");
-			
-			try {
-				if (bindtextdomain (ipackage, ilocaledir) == IntPtr.Zero)
-					throw new InvalidOperationException ("Gettext localizer: bindtextdomain failed");
-				if (bind_textdomain_codeset (ipackage, iutf8) == IntPtr.Zero)
-					throw new InvalidOperationException ("Gettext localizer: bind_textdomain_codeset failed");
-			}
-			finally {
-				Marshal.FreeHGlobal (ilocaledir);
-				Marshal.FreeHGlobal (iutf8);
-			}
-		}
-		
-		~GettextDomain ()
-		{
-			Marshal.FreeHGlobal (ipackage);
-		}
+  class GettextDomain
+  {
+    [DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr bindtextdomain (IntPtr domainname, IntPtr dirname);
+    [DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr bind_textdomain_codeset (IntPtr domainname, IntPtr codeset);
+    [DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr dgettext (IntPtr domainname, IntPtr instring);
+    [DllImport("intl", CallingConvention = CallingConvention.Cdecl)]
+    static extern IntPtr dngettext (IntPtr domainname, IntPtr instring, IntPtr plural, int n);
+    
+    IntPtr ipackage;
+    
+    public void Init (String package, string localedir)
+    {
+      if (localedir == null) {
+        localedir = System.Reflection.Assembly.GetEntryAssembly ().CodeBase;
+        FileInfo f = new FileInfo (localedir);
+        string prefix = f.Directory.Parent.Parent.Parent.ToString ();
+        prefix = Path.Combine (Path.Combine (prefix, "share"), "locale");
+      }
+      
+      ipackage = StringToPtr (package);
+      IntPtr ilocaledir = StringToPtr (localedir);
+      IntPtr iutf8 = StringToPtr ("UTF-8");
+      
+      try {
+        if (bindtextdomain (ipackage, ilocaledir) == IntPtr.Zero)
+          throw new InvalidOperationException ("Gettext localizer: bindtextdomain failed");
+        if (bind_textdomain_codeset (ipackage, iutf8) == IntPtr.Zero)
+          throw new InvalidOperationException ("Gettext localizer: bind_textdomain_codeset failed");
+      }
+      finally {
+        Marshal.FreeHGlobal (ilocaledir);
+        Marshal.FreeHGlobal (iutf8);
+      }
+    }
+    
+    ~GettextDomain ()
+    {
+      Marshal.FreeHGlobal (ipackage);
+    }
 
-		public String GetString (String s)
-		{
-			IntPtr ints = StringToPtr (s);
-			try {
-				// gettext(3) returns the input pointer if no translation is found
-				IntPtr r = dgettext (ipackage, ints);
-				if (r != ints)
-					return PtrToString (r);
-				return s;
-			}
-			finally {
-				Marshal.FreeHGlobal (ints);
-			}
-		}
-		
-		public String GetPluralString (String singular, String defaultPlural, int n)
-		{
-			IntPtr ints = StringToPtr (singular);
-			IntPtr intp = StringToPtr (defaultPlural);
-			try {
-				// gettext(3) returns the input pointer if no translation is found
-				IntPtr r = dngettext (ipackage, ints, intp, n);
-				if (r == ints)
-					return singular;
-				if (r == intp)
-					return defaultPlural;
-				return PtrToString (r);
-			}
-			finally {
-				Marshal.FreeHGlobal (ints);
-				Marshal.FreeHGlobal (intp);
-			}
-		}
-		
-		static IntPtr StringToPtr (string s)
-		{
-			if (s == null)
-				return IntPtr.Zero;
+    public String GetString (String s)
+    {
+      IntPtr ints = StringToPtr (s);
+      try {
+        // gettext(3) returns the input pointer if no translation is found
+        IntPtr r = dgettext (ipackage, ints);
+        if (r != ints)
+          return PtrToString (r);
+        return s;
+      }
+      finally {
+        Marshal.FreeHGlobal (ints);
+      }
+    }
+    
+    public String GetPluralString (String singular, String defaultPlural, int n)
+    {
+      IntPtr ints = StringToPtr (singular);
+      IntPtr intp = StringToPtr (defaultPlural);
+      try {
+        // gettext(3) returns the input pointer if no translation is found
+        IntPtr r = dngettext (ipackage, ints, intp, n);
+        if (r == ints)
+          return singular;
+        if (r == intp)
+          return defaultPlural;
+        return PtrToString (r);
+      }
+      finally {
+        Marshal.FreeHGlobal (ints);
+        Marshal.FreeHGlobal (intp);
+      }
+    }
+    
+    static IntPtr StringToPtr (string s)
+    {
+      if (s == null)
+        return IntPtr.Zero;
             byte[] marshal = Encoding.UTF8.GetBytes (s);
             IntPtr mem = Marshal.AllocHGlobal (marshal.Length + 1);
             Marshal.Copy (marshal, 0, mem, marshal.Length);
             Marshal.WriteByte (mem, marshal.Length, 0);
-            return mem;		
-		}
-		
-		static string PtrToString (IntPtr ptr)
-		{
+            return mem;    
+    }
+    
+    static string PtrToString (IntPtr ptr)
+    {
             if (ptr == IntPtr.Zero)
                 return null;
-			int sz = 0;
-			while (Marshal.ReadByte (ptr, sz) != 0)
-				sz++;
+      int sz = 0;
+      while (Marshal.ReadByte (ptr, sz) != 0)
+        sz++;
             byte[] bytes = new byte [sz];
             Marshal.Copy (ptr, bytes, 0, sz);
             return Encoding.UTF8.GetString (bytes);
-		}
-	}
+    }
+  }
 }

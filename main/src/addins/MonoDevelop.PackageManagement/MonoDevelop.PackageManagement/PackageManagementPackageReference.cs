@@ -26,27 +26,27 @@
 
 namespace MonoDevelop.PackageManagement
 {
-	public class PackageManagementPackageReference
-	{
-		public PackageManagementPackageReference (string id, string version)
-			: this (id, version, null)
-		{
-		}
+  public class PackageManagementPackageReference
+  {
+    public PackageManagementPackageReference (string id, string version)
+      : this (id, version, null)
+    {
+    }
 
-		internal PackageManagementPackageReference (string id, string version, string installPath)
-		{
-			Id = id;
-			Version = version;
-			InstallPath = installPath;
-		}
+    internal PackageManagementPackageReference (string id, string version, string installPath)
+    {
+      Id = id;
+      Version = version;
+      InstallPath = installPath;
+    }
 
-		public string Id { get; set; }
-		public string Version { get; set; }
+    public string Id { get; set; }
+    public string Version { get; set; }
 
-		/// <summary>
-		/// Returns the directory where the NuGet package is installed.
-		/// </summary>
-		public string InstallPath { get; private set; }
-	}
+    /// <summary>
+    /// Returns the directory where the NuGet package is installed.
+    /// </summary>
+    public string InstallPath { get; private set; }
+  }
 }
 

@@ -31,53 +31,53 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Class can be converted to static",
-	                  Description = "If all fields, properties and methods members are static, the class can be made static.",
-	                  Category = IssueCategories.Opportunities,
-	                  Severity = Severity.Hint,
-	                  AnalysisDisableKeyword = "ConvertToStaticType")]
-	public class ConvertToStaticTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Class can be converted to static",
+                    Description = "If all fields, properties and methods members are static, the class can be made static.",
+                    Category = IssueCategories.Opportunities,
+                    Severity = Severity.Hint,
+                    AnalysisDisableKeyword = "ConvertToStaticType")]
+  public class ConvertToStaticTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertToStaticTypeIssue>
-		{
-			public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConvertToStaticTypeIssue>
+    {
+      public GatherVisitor(BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			static bool IsMainMethod(IMember f)
-			{
-				return 
-					f.SymbolKind == SymbolKind.Method &&
-					(f.ReturnType.IsKnownType(KnownTypeCode.Void) || f.ReturnType.IsKnownType(KnownTypeCode.Int32)) &&
-					f.IsStatic &&
-					f.Name == "Main";
-			}
+      static bool IsMainMethod(IMember f)
+      {
+        return 
+          f.SymbolKind == SymbolKind.Method &&
+          (f.ReturnType.IsKnownType(KnownTypeCode.Void) || f.ReturnType.IsKnownType(KnownTypeCode.Int32)) &&
+          f.IsStatic &&
+          f.Name == "Main";
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				base.VisitTypeDeclaration(typeDeclaration);
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        base.VisitTypeDeclaration(typeDeclaration);
 
-				if (typeDeclaration == null || typeDeclaration.ClassType != ClassType.Class || typeDeclaration.HasModifier(Modifiers.Static))
-					return;
-				if (!typeDeclaration.Members.Any() || typeDeclaration.HasModifier(Modifiers.Abstract) || typeDeclaration.HasModifier(Modifiers.Partial))
-					return;
-				if (typeDeclaration.Members.Where(m => !(m is TypeDeclaration)).Any(f => !f.HasModifier(Modifiers.Static) && !f.HasModifier(Modifiers.Const)))
-					return;
-				var rr = ctx.Resolve(typeDeclaration);
-				if (rr.IsError || rr.Type.GetMembers().Any(IsMainMethod))
-					return;
-				AddIssue(new CodeIssue(
-					typeDeclaration.NameToken, 
-					ctx.TranslateString("This class is recommended to be defined as static"),
-					ctx.TranslateString("Make class static"),
-					s => s.ChangeModifier(typeDeclaration, (typeDeclaration.Modifiers & ~Modifiers.Sealed) | Modifiers.Static)
-				));
-			}
-		}
-	}
+        if (typeDeclaration == null || typeDeclaration.ClassType != ClassType.Class || typeDeclaration.HasModifier(Modifiers.Static))
+          return;
+        if (!typeDeclaration.Members.Any() || typeDeclaration.HasModifier(Modifiers.Abstract) || typeDeclaration.HasModifier(Modifiers.Partial))
+          return;
+        if (typeDeclaration.Members.Where(m => !(m is TypeDeclaration)).Any(f => !f.HasModifier(Modifiers.Static) && !f.HasModifier(Modifiers.Const)))
+          return;
+        var rr = ctx.Resolve(typeDeclaration);
+        if (rr.IsError || rr.Type.GetMembers().Any(IsMainMethod))
+          return;
+        AddIssue(new CodeIssue(
+          typeDeclaration.NameToken, 
+          ctx.TranslateString("This class is recommended to be defined as static"),
+          ctx.TranslateString("Make class static"),
+          s => s.ChangeModifier(typeDeclaration, (typeDeclaration.Modifiers & ~Modifiers.Sealed) | Modifiers.Static)
+        ));
+      }
+    }
+  }
 }

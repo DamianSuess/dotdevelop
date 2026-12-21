@@ -37,349 +37,349 @@ using ICSharpCode.NRefactory.CSharp.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeCompletion
 {
-	[TestFixture]
-	public class ParameterCompletionTests : TestBase
-	{
-		internal class TestFactory : IParameterCompletionDataFactory
-		{
-//			IProjectContent ctx;
-			
-			public TestFactory (IProjectContent ctx)
-			{
-//				this.ctx = ctx;
-			}
-			
-			internal class Provider : IParameterDataProvider
-			{
-				public IEnumerable<IMethod> Data { get; set; }
-				#region IParameterDataProvider implementation
-				public int StartOffset { get { return 0; } }
-				
-				public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
-				{
-					return "";
-				}
+  [TestFixture]
+  public class ParameterCompletionTests : TestBase
+  {
+    internal class TestFactory : IParameterCompletionDataFactory
+    {
+//      IProjectContent ctx;
+      
+      public TestFactory (IProjectContent ctx)
+      {
+//        this.ctx = ctx;
+      }
+      
+      internal class Provider : IParameterDataProvider
+      {
+        public IEnumerable<IMethod> Data { get; set; }
+        #region IParameterDataProvider implementation
+        public int StartOffset { get { return 0; } }
+        
+        public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
+        {
+          return "";
+        }
 
-				public string GetDescription (int overload, int currentParameter)
-				{
-					return "";
-				}
+        public string GetDescription (int overload, int currentParameter)
+        {
+          return "";
+        }
 
-				public string GetParameterDescription (int overload, int paramIndex)
-				{
-					return "";
-				}
+        public string GetParameterDescription (int overload, int paramIndex)
+        {
+          return "";
+        }
 
-				public string GetParameterName(int overload, int currentParameter)
-				{
-					return "";
-				}
+        public string GetParameterName(int overload, int currentParameter)
+        {
+          return "";
+        }
 
-				public int GetParameterCount (int overload)
-				{
-					var method = Data.ElementAt (overload);
-					return method.Parameters.Count;
-				}
+        public int GetParameterCount (int overload)
+        {
+          var method = Data.ElementAt (overload);
+          return method.Parameters.Count;
+        }
 
-				public bool AllowParameterList (int overload)
-				{
-					return false;
-				}
+        public bool AllowParameterList (int overload)
+        {
+          return false;
+        }
 
-				public int Count {
-					get {
-						return Data.Count ();
-					}
-				}
-				#endregion
-			}
-			
-			class IndexerProvider : IParameterDataProvider
-			{
-				public IEnumerable<IProperty> Data { get; set; }
-				
-				#region IParameterDataProvider implementation
-				public int StartOffset { get { return 0; } }
+        public int Count {
+          get {
+            return Data.Count ();
+          }
+        }
+        #endregion
+      }
+      
+      class IndexerProvider : IParameterDataProvider
+      {
+        public IEnumerable<IProperty> Data { get; set; }
+        
+        #region IParameterDataProvider implementation
+        public int StartOffset { get { return 0; } }
 
-				public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
-				{
-					return "";
-				}
+        public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
+        {
+          return "";
+        }
 
-				public string GetDescription (int overload, int currentParameter)
-				{
-					return "";
-				}
+        public string GetDescription (int overload, int currentParameter)
+        {
+          return "";
+        }
 
-				public string GetParameterDescription (int overload, int paramIndex)
-				{
-					return "";
-				}
+        public string GetParameterDescription (int overload, int paramIndex)
+        {
+          return "";
+        }
 
-				public string GetParameterName(int overload, int currentParameter)
-				{
-					return "";
-				}
+        public string GetParameterName(int overload, int currentParameter)
+        {
+          return "";
+        }
 
-				public int GetParameterCount (int overload)
-				{
-					var method = Data.ElementAt (overload);
-					return method.Parameters.Count;
-				}
+        public int GetParameterCount (int overload)
+        {
+          var method = Data.ElementAt (overload);
+          return method.Parameters.Count;
+        }
 
-				public bool AllowParameterList (int overload)
-				{
-					return false;
-				}
+        public bool AllowParameterList (int overload)
+        {
+          return false;
+        }
 
-				public int Count {
-					get {
-						return Data.Count ();
-					}
-				}
-				#endregion
-			}
-			
-			
-			class ArrayProvider : IParameterDataProvider
-			{
-				#region IParameterDataProvider implementation
-				public int StartOffset { get { return 0; } }
+        public int Count {
+          get {
+            return Data.Count ();
+          }
+        }
+        #endregion
+      }
+      
+      
+      class ArrayProvider : IParameterDataProvider
+      {
+        #region IParameterDataProvider implementation
+        public int StartOffset { get { return 0; } }
 
-				public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
-				{
-					return "";
-				}
+        public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
+        {
+          return "";
+        }
 
-				public string GetDescription (int overload, int currentParameter)
-				{
-					return "";
-				}
+        public string GetDescription (int overload, int currentParameter)
+        {
+          return "";
+        }
 
-				public string GetParameterDescription (int overload, int paramIndex)
-				{
-					return "";
-				}
+        public string GetParameterDescription (int overload, int paramIndex)
+        {
+          return "";
+        }
 
-				public int GetParameterCount (int overload)
-				{
-					return 1;
-				}
-				public string GetParameterName(int overload, int currentParameter)
-				{
-					return "";
-				}
+        public int GetParameterCount (int overload)
+        {
+          return 1;
+        }
+        public string GetParameterName(int overload, int currentParameter)
+        {
+          return "";
+        }
 
-				public bool AllowParameterList (int overload)
-				{
-					return false;
-				}
+        public bool AllowParameterList (int overload)
+        {
+          return false;
+        }
 
-				public int Count {
-					get {
-						return 1;
-					}
-				}
-				#endregion
-			}
-			
-			class TypeParameterDataProvider : IParameterDataProvider
-			{
-				public IEnumerable<IType> Data { get; set; }
-				#region IParameterDataProvider implementation
-				public int StartOffset { get { return 0; } }
-				
-				public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
-				{
-					return "";
-				}
-				
-				public string GetDescription (int overload, int currentParameter)
-				{
-					return "";
-				}
-				
-				public string GetParameterDescription (int overload, int paramIndex)
-				{
-					return "";
-				}
-				
-				public string GetParameterName(int overload, int currentParameter)
-				{
-					return "";
-				}
-				
-				public int GetParameterCount (int overload)
-				{
-					var data = Data.ElementAt (overload);
-					return data.TypeParameterCount;
-				}
-				
-				public bool AllowParameterList (int overload)
-				{
-					return false;
-				}
-				
-				public int Count {
-					get {
-						return Data.Count ();
-					}
-				}
-				#endregion
-			}
+        public int Count {
+          get {
+            return 1;
+          }
+        }
+        #endregion
+      }
+      
+      class TypeParameterDataProvider : IParameterDataProvider
+      {
+        public IEnumerable<IType> Data { get; set; }
+        #region IParameterDataProvider implementation
+        public int StartOffset { get { return 0; } }
+        
+        public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
+        {
+          return "";
+        }
+        
+        public string GetDescription (int overload, int currentParameter)
+        {
+          return "";
+        }
+        
+        public string GetParameterDescription (int overload, int paramIndex)
+        {
+          return "";
+        }
+        
+        public string GetParameterName(int overload, int currentParameter)
+        {
+          return "";
+        }
+        
+        public int GetParameterCount (int overload)
+        {
+          var data = Data.ElementAt (overload);
+          return data.TypeParameterCount;
+        }
+        
+        public bool AllowParameterList (int overload)
+        {
+          return false;
+        }
+        
+        public int Count {
+          get {
+            return Data.Count ();
+          }
+        }
+        #endregion
+      }
 
-			class MethodTypeParameterDataProvider : IParameterDataProvider
-			{
-				public IEnumerable<IMethod> Data { get; set; }
-				#region IParameterDataProvider implementation
-				public int StartOffset { get { return 0; } }
-				
-				public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
-				{
-					return "";
-				}
-				
-				public string GetDescription (int overload, int currentParameter)
-				{
-					return "";
-				}
-				
-				public string GetParameterDescription (int overload, int paramIndex)
-				{
-					return "";
-				}
-				
-				public string GetParameterName(int overload, int currentParameter)
-				{
-					return "";
-				}
-				
-				public int GetParameterCount (int overload)
-				{
-					var data = Data.ElementAt (overload);
-					return data.TypeArguments.Count;
-				}
-				
-				public bool AllowParameterList (int overload)
-				{
-					return false;
-				}
-				
-				public int Count {
-					get {
-						return Data.Count ();
-					}
-				}
-				#endregion
-			}
-			
-			#region IParameterCompletionDataFactory implementation
-			public IParameterDataProvider CreateConstructorProvider(int startOffset, IType type)
-			{
-				Assert.IsTrue(type.Kind != TypeKind.Unknown);
-				return new Provider {
-					Data = type.GetConstructors (m => m.Accessibility == Accessibility.Public)
-				};
-			}
+      class MethodTypeParameterDataProvider : IParameterDataProvider
+      {
+        public IEnumerable<IMethod> Data { get; set; }
+        #region IParameterDataProvider implementation
+        public int StartOffset { get { return 0; } }
+        
+        public string GetHeading (int overload, string[] parameterDescription, int currentParameter)
+        {
+          return "";
+        }
+        
+        public string GetDescription (int overload, int currentParameter)
+        {
+          return "";
+        }
+        
+        public string GetParameterDescription (int overload, int paramIndex)
+        {
+          return "";
+        }
+        
+        public string GetParameterName(int overload, int currentParameter)
+        {
+          return "";
+        }
+        
+        public int GetParameterCount (int overload)
+        {
+          var data = Data.ElementAt (overload);
+          return data.TypeArguments.Count;
+        }
+        
+        public bool AllowParameterList (int overload)
+        {
+          return false;
+        }
+        
+        public int Count {
+          get {
+            return Data.Count ();
+          }
+        }
+        #endregion
+      }
+      
+      #region IParameterCompletionDataFactory implementation
+      public IParameterDataProvider CreateConstructorProvider(int startOffset, IType type)
+      {
+        Assert.IsTrue(type.Kind != TypeKind.Unknown);
+        return new Provider {
+          Data = type.GetConstructors (m => m.Accessibility == Accessibility.Public)
+        };
+      }
 
-			public IParameterDataProvider CreateConstructorProvider(int startOffset, IType type, AstNode skipNode)
-			{
-				Assert.IsTrue(type.Kind != TypeKind.Unknown);
-				return new Provider {
-					Data = type.GetConstructors (m => m.Accessibility == Accessibility.Public)
-				};
-			}
+      public IParameterDataProvider CreateConstructorProvider(int startOffset, IType type, AstNode skipNode)
+      {
+        Assert.IsTrue(type.Kind != TypeKind.Unknown);
+        return new Provider {
+          Data = type.GetConstructors (m => m.Accessibility == Accessibility.Public)
+        };
+      }
 
-			public IParameterDataProvider CreateMethodDataProvider (int startOffset, IEnumerable<IMethod> methods)
-			{
-				return new Provider {
-					Data = methods
-				};
-			}
+      public IParameterDataProvider CreateMethodDataProvider (int startOffset, IEnumerable<IMethod> methods)
+      {
+        return new Provider {
+          Data = methods
+        };
+      }
 
-			public IParameterDataProvider CreateDelegateDataProvider(int startOffset, IType type)
-			{
-				Assert.IsTrue(type.Kind != TypeKind.Unknown);
-				return new Provider {
-					Data = new [] { type.GetDelegateInvokeMethod () }
-				};
-			}
-			
-			public IParameterDataProvider CreateIndexerParameterDataProvider(int startOffset, IType type, IEnumerable<IProperty> accessibleIndexers, AstNode resolvedNode)
-			{
-				Assert.IsTrue(type.Kind != TypeKind.Unknown);
-				if (type.Kind == TypeKind.Array)
-					return new ArrayProvider ();
-				return new IndexerProvider {
-					Data = accessibleIndexers
-				};
-			}
-			
-			public IParameterDataProvider CreateTypeParameterDataProvider (int startOffset, IEnumerable<IType> types)
-			{
-				return new TypeParameterDataProvider {
-					Data = types
-				};
-			}
+      public IParameterDataProvider CreateDelegateDataProvider(int startOffset, IType type)
+      {
+        Assert.IsTrue(type.Kind != TypeKind.Unknown);
+        return new Provider {
+          Data = new [] { type.GetDelegateInvokeMethod () }
+        };
+      }
+      
+      public IParameterDataProvider CreateIndexerParameterDataProvider(int startOffset, IType type, IEnumerable<IProperty> accessibleIndexers, AstNode resolvedNode)
+      {
+        Assert.IsTrue(type.Kind != TypeKind.Unknown);
+        if (type.Kind == TypeKind.Array)
+          return new ArrayProvider ();
+        return new IndexerProvider {
+          Data = accessibleIndexers
+        };
+      }
+      
+      public IParameterDataProvider CreateTypeParameterDataProvider (int startOffset, IEnumerable<IType> types)
+      {
+        return new TypeParameterDataProvider {
+          Data = types
+        };
+      }
 
-			public IParameterDataProvider CreateTypeParameterDataProvider (int startOffset, IEnumerable<IMethod> methods)
-			{
-				return new MethodTypeParameterDataProvider {
-					Data = methods
-				};
-			}
-			#endregion
-		}
-		
-		internal static IParameterDataProvider CreateProvider(string text)
-		{
-			string parsedText;
-			string editorText;
-			int cursorPosition = text.IndexOf('$');
-			int endPos = text.IndexOf('$', cursorPosition + 1);
-			if (endPos == -1) {
-				parsedText = editorText = text.Substring(0, cursorPosition) + text.Substring(cursorPosition + 1);
-			} else {
-				parsedText = text.Substring(0, cursorPosition) + new string(' ', endPos - cursorPosition) + text.Substring(endPos + 1);
-				editorText = text.Substring(0, cursorPosition) + text.Substring(cursorPosition + 1, endPos - cursorPosition - 1) + text.Substring(endPos + 1);
-				cursorPosition = endPos - 1; 
-			}
-			var doc = new ReadOnlyDocument(editorText);
+      public IParameterDataProvider CreateTypeParameterDataProvider (int startOffset, IEnumerable<IMethod> methods)
+      {
+        return new MethodTypeParameterDataProvider {
+          Data = methods
+        };
+      }
+      #endregion
+    }
+    
+    internal static IParameterDataProvider CreateProvider(string text)
+    {
+      string parsedText;
+      string editorText;
+      int cursorPosition = text.IndexOf('$');
+      int endPos = text.IndexOf('$', cursorPosition + 1);
+      if (endPos == -1) {
+        parsedText = editorText = text.Substring(0, cursorPosition) + text.Substring(cursorPosition + 1);
+      } else {
+        parsedText = text.Substring(0, cursorPosition) + new string(' ', endPos - cursorPosition) + text.Substring(endPos + 1);
+        editorText = text.Substring(0, cursorPosition) + text.Substring(cursorPosition + 1, endPos - cursorPosition - 1) + text.Substring(endPos + 1);
+        cursorPosition = endPos - 1; 
+      }
+      var doc = new ReadOnlyDocument(editorText);
 
-			IProjectContent pctx = new CSharpProjectContent();
-			pctx = pctx.AddAssemblyReferences(new [] { CecilLoaderTests.Mscorlib, CecilLoaderTests.SystemCore });
-			
-			var syntaxTree = new CSharpParser().Parse(parsedText, "program.cs");
-			syntaxTree.Freeze();
-			
-			var unresolvedFile = syntaxTree.ToTypeSystem();
-			pctx = pctx.AddOrUpdateFiles(unresolvedFile);
-			var cmp = pctx.CreateCompilation();
-			var loc = doc.GetLocation(cursorPosition);
-			
-			
-			var rctx = new CSharpTypeResolveContext(cmp.MainAssembly);
-			rctx = rctx.WithUsingScope(unresolvedFile.GetUsingScope(loc).Resolve(cmp));
-			var curDef = unresolvedFile.GetInnermostTypeDefinition(loc);
-			if (curDef != null) {
-				rctx = rctx.WithCurrentTypeDefinition(curDef.Resolve(rctx).GetDefinition());
-				var curMember = unresolvedFile.GetMember(loc);
-				if (curMember != null) {
-					rctx = rctx.WithCurrentMember(curMember.CreateResolved(rctx));
-				}
-			}
-			var mb = new DefaultCompletionContextProvider(doc, unresolvedFile);
-			var engine = new CSharpParameterCompletionEngine (doc, mb, new TestFactory (pctx), pctx, rctx);
-			return engine.GetParameterDataProvider (cursorPosition, doc.GetCharAt (cursorPosition - 1));
-		}
-		
-		/// <summary>
-		/// Bug 427448 - Code Completion: completion of constructor parameters not working
-		/// </summary>
-		[Test]
-		public void TestBug427448 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      IProjectContent pctx = new CSharpProjectContent();
+      pctx = pctx.AddAssemblyReferences(new [] { CecilLoaderTests.Mscorlib, CecilLoaderTests.SystemCore });
+      
+      var syntaxTree = new CSharpParser().Parse(parsedText, "program.cs");
+      syntaxTree.Freeze();
+      
+      var unresolvedFile = syntaxTree.ToTypeSystem();
+      pctx = pctx.AddOrUpdateFiles(unresolvedFile);
+      var cmp = pctx.CreateCompilation();
+      var loc = doc.GetLocation(cursorPosition);
+      
+      
+      var rctx = new CSharpTypeResolveContext(cmp.MainAssembly);
+      rctx = rctx.WithUsingScope(unresolvedFile.GetUsingScope(loc).Resolve(cmp));
+      var curDef = unresolvedFile.GetInnermostTypeDefinition(loc);
+      if (curDef != null) {
+        rctx = rctx.WithCurrentTypeDefinition(curDef.Resolve(rctx).GetDefinition());
+        var curMember = unresolvedFile.GetMember(loc);
+        if (curMember != null) {
+          rctx = rctx.WithCurrentMember(curMember.CreateResolved(rctx));
+        }
+      }
+      var mb = new DefaultCompletionContextProvider(doc, unresolvedFile);
+      var engine = new CSharpParameterCompletionEngine (doc, mb, new TestFactory (pctx), pctx, rctx);
+      return engine.GetParameterDataProvider (cursorPosition, doc.GetCharAt (cursorPosition - 1));
+    }
+    
+    /// <summary>
+    /// Bug 427448 - Code Completion: completion of constructor parameters not working
+    /// </summary>
+    [Test]
+    public void TestBug427448 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class Test
 {
 	public Test (int a)
@@ -404,17 +404,17 @@ class AClass
 		$Test t = new Test ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (2, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (2, provider.Count);
+    }
 
-		/// <summary>
-		/// Bug 432437 - No completion when invoking delegates
-		/// </summary>
-		[Test]
-		public void TestBug432437 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+    /// <summary>
+    /// Bug 432437 - No completion when invoking delegates
+    /// </summary>
+    [Test]
+    public void TestBug432437 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"public delegate void MyDel (int value);
 
 class Test
@@ -426,17 +426,17 @@ class Test
 		$d ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		/// <summary>
-		/// Bug 432658 - Incorrect completion when calling an extension method from inside another extension method
-		/// </summary>
-		[Test]
-		public void TestBug432658 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+    /// <summary>
+    /// Bug 432658 - Incorrect completion when calling an extension method from inside another extension method
+    /// </summary>
+    [Test]
+    public void TestBug432658 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"static class Extensions
 {
 	public static void Ext1 (this int start)
@@ -447,18 +447,18 @@ class Test
 		$Ext1($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count, "There should be one overload");
-			Assert.AreEqual (1, provider.GetParameterCount(0), "Parameter 'start' should exist");
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count, "There should be one overload");
+      Assert.AreEqual (1, provider.GetParameterCount(0), "Parameter 'start' should exist");
+    }
 
-		/// <summary>
-		/// Bug 432727 - No completion if no constructor
-		/// </summary>
-		[Test]
-		public void TestBug432727 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+    /// <summary>
+    /// Bug 432727 - No completion if no constructor
+    /// </summary>
+    [Test]
+    public void TestBug432727 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class A
 {
 	void Method ()
@@ -466,17 +466,17 @@ class Test
 		$A aTest = new A ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		/// <summary>
-		/// Bug 434705 - No autocomplete offered if not assigning result of 'new' to a variable
-		/// </summary>
-		[Test]
-		public void TestBug434705 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+    /// <summary>
+    /// Bug 434705 - No autocomplete offered if not assigning result of 'new' to a variable
+    /// </summary>
+    [Test]
+    public void TestBug434705 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class Test
 {
 	public Test (int a)
@@ -491,17 +491,17 @@ class AClass
 		$return new Test ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		/// <summary>
-		/// Bug 434705 - No autocomplete offered if not assigning result of 'new' to a variable
-		/// </summary>
-		[Test]
-		public void TestBug434705B ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    /// <summary>
+    /// Bug 434705 - No autocomplete offered if not assigning result of 'new' to a variable
+    /// </summary>
+    [Test]
+    public void TestBug434705B ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"
 class Test<T>
 {
@@ -516,18 +516,18 @@ class TestClass
 		$Test<int> l = new Test<int> ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-	
-		
-		/// <summary>
-		/// Bug 434701 - No autocomplete in attributes
-		/// </summary>
-		[Test]
-		public void TestBug434701 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+  
+    
+    /// <summary>
+    /// Bug 434701 - No autocomplete in attributes
+    /// </summary>
+    [Test]
+    public void TestBug434701 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"namespace Test {
 class TestAttribute : System.Attribute
 {
@@ -541,17 +541,17 @@ class AClass
 {
 }
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		/// <summary>
-		/// Bug 447985 - Exception display tip is inaccurate for derived (custom) exceptions
-		/// </summary>
-		[Test]
-		public void TestBug447985 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    /// <summary>
+    /// Bug 447985 - Exception display tip is inaccurate for derived (custom) exceptions
+    /// </summary>
+    [Test]
+    public void TestBug447985 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"
 namespace System {
 	public class Exception
@@ -574,19 +574,19 @@ class AClass
 	}
 
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-			Assert.AreEqual (1, provider.GetParameterCount(0), "Parameter 'test' should exist");
-		}
-		
-		
-		/// <summary>
-		/// Bug 1760 - [New Resolver] Parameter tooltip not shown for indexers 
-		/// </summary>
-		[Test]
-		public void Test1760 ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+      Assert.AreEqual (1, provider.GetParameterCount(0), "Parameter 'test' should exist");
+    }
+    
+    
+    /// <summary>
+    /// Bug 1760 - [New Resolver] Parameter tooltip not shown for indexers 
+    /// </summary>
+    [Test]
+    public void Test1760 ()
+    {
+      var provider = CreateProvider (
 @"
 class TestClass
 {
@@ -595,14 +595,14 @@ class TestClass
 		$args[$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		[Test]
-		public void TestSecondIndexerParameter ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    [Test]
+    public void TestSecondIndexerParameter ()
+    {
+      var provider = CreateProvider (
 @"
 class TestClass
 {
@@ -612,14 +612,14 @@ class TestClass
 		$this[1,$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		[Test]
-		public void TestSecondMethodParameter ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    [Test]
+    public void TestSecondMethodParameter ()
+    {
+      var provider = CreateProvider (
 @"
 class TestClass
 {
@@ -629,14 +629,14 @@ class TestClass
 		$TestMe (1,$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		[Test]
-		public void TestMethodParameterWithSpacesTabsNewLines ()
-		{
-			var provider = CreateProvider (@"class TestClass
+    [Test]
+    public void TestMethodParameterWithSpacesTabsNewLines ()
+    {
+      var provider = CreateProvider (@"class TestClass
 {
 	public int TestMe (int x) { return 0; } 
 	public void Test ()
@@ -646,14 +646,14 @@ class TestClass
  $
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
         
-		[Test]
-		public void TestMethodParameterNestedArray ()
-		{
-		    var provider = CreateProvider (@"using System;
+    [Test]
+    public void TestMethodParameterNestedArray ()
+    {
+        var provider = CreateProvider (@"using System;
 
 class TestClass
 {
@@ -664,16 +664,16 @@ class TestClass
 	}
 }
 ");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		
-		/// Bug 599 - Regression: No intellisense over Func delegate
-		[Test]
-		public void TestBug599 ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    
+    /// Bug 599 - Regression: No intellisense over Func delegate
+    [Test]
+    public void TestBug599 ()
+    {
+      var provider = CreateProvider (
 @"using System;
 using System.Core;
 
@@ -684,15 +684,15 @@ class TestClass
 		$f ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		/// Bug 3307 - Chained linq methods do not work correctly
-		[Test]
-		public void TestBug3307 ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    /// Bug 3307 - Chained linq methods do not work correctly
+    [Test]
+    public void TestBug3307 ()
+    {
+      var provider = CreateProvider (
 @"using System;
 using System.Linq;
 
@@ -703,14 +703,14 @@ class TestClass
 		$args.Select ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.IsTrue (provider.Count > 0);
-		}
-		
-		[Test]
-		public void TestBug3307FollowUp ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.IsTrue (provider.Count > 0);
+    }
+    
+    [Test]
+    public void TestBug3307FollowUp ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
 @"using System;
 using System.Linq;
 
@@ -725,14 +725,14 @@ public class MainClass
 		$TestMe (x$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.IsFalse (provider.AutoSelect, "auto select enabled !");
-		}
-		
-		[Test]
-		public void TestBug3307FollowUp2 ()
-		{
-			var provider = CodeCompletionBugTests.CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.IsFalse (provider.AutoSelect, "auto select enabled !");
+    }
+    
+    [Test]
+    public void TestBug3307FollowUp2 ()
+    {
+      var provider = CodeCompletionBugTests.CreateProvider (
 @"using System;
 using System.Linq;
 
@@ -743,14 +743,14 @@ public class MainClass
 		$args.Select (x$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.IsFalse (provider.AutoSelect, "auto select enabled !");
-		}
-		
-		[Test]
-		public void TestConstructor ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.IsFalse (provider.AutoSelect, "auto select enabled !");
+    }
+    
+    [Test]
+    public void TestConstructor ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class Foo { public Foo (int a) {} }
 
 class A
@@ -760,15 +760,15 @@ class A
 		$Bar = new Foo ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		
-		[Test]
-		public void TestConstructorCase2 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    
+    [Test]
+    public void TestConstructorCase2 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"
 namespace Test 
 {
@@ -787,14 +787,14 @@ namespace Test
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (2, provider.Count);
-		}
-		
-		[Test]
-		public void TestTypeParameter ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (2, provider.Count);
+    }
+    
+    [Test]
+    public void TestTypeParameter ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"using System;
 
 namespace Test 
@@ -807,14 +807,14 @@ namespace Test
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (16, provider.Count);
-		}
-		
-		[Test]
-		public void TestSecondTypeParameter ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (16, provider.Count);
+    }
+    
+    [Test]
+    public void TestSecondTypeParameter ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"using System;
 
 namespace Test 
@@ -827,15 +827,15 @@ namespace Test
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (16, provider.Count);
-		}
-		
-		[Ignore("TODO")]
-		[Test]
-		public void TestMethodTypeParameter ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (16, provider.Count);
+    }
+    
+    [Ignore("TODO")]
+    [Test]
+    public void TestMethodTypeParameter ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"using System;
 
 namespace Test 
@@ -852,15 +852,15 @@ namespace Test
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		[Ignore("TODO")]
-		[Test]
-		public void TestSecondMethodTypeParameter ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    [Ignore("TODO")]
+    [Test]
+    public void TestSecondMethodTypeParameter ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"using System;
 
 namespace Test 
@@ -877,14 +877,14 @@ namespace Test
 		}
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}		
-	
-		[Test]
-		public void TestArrayParameter ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }    
+  
+    [Test]
+    public void TestArrayParameter ()
+    {
+      var provider = CreateProvider (
 @"
 class TestClass
 {
@@ -894,14 +894,14 @@ class TestClass
 		$arr[$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		[Test]
-		public void TestSecondArrayParameter ()
-		{
-			var provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    [Test]
+    public void TestSecondArrayParameter ()
+    {
+      var provider = CreateProvider (
 @"
 class TestClass
 {
@@ -911,30 +911,30 @@ class TestClass
 		$arr[5,$
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		[Ignore("TODO!")]
-		[Test]
-		public void TestTypeParameterInBaseType ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    [Ignore("TODO!")]
+    [Test]
+    public void TestTypeParameterInBaseType ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"using System;
 
 namespace Test 
 {
 	$class A : Tuple<$
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (16, provider.Count);
-		}
-		
-		
-		[Test]
-		public void TestBaseConstructorCall ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (16, provider.Count);
+    }
+    
+    
+    [Test]
+    public void TestBaseConstructorCall ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class Base
 {
 	public Base (int i)
@@ -954,14 +954,14 @@ namespace Test
 		$public A () : base($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (2, provider.Count);
-		}
-		
-		[Test]
-		public void TestThisConstructorCall ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (2, provider.Count);
+    }
+    
+    [Test]
+    public void TestThisConstructorCall ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class Base
 {
 	public Base (int i)
@@ -983,17 +983,17 @@ namespace Test
 		$public A () : this($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
-		
-		/// <summary>
-		/// Bug 3645 - [New Resolver]Parameter completion shows all static and non-static overloads
-		/// </summary>
-		[Test]
-		public void TestBug3645 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
+    
+    /// <summary>
+    /// Bug 3645 - [New Resolver]Parameter completion shows all static and non-static overloads
+    /// </summary>
+    [Test]
+    public void TestBug3645 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"class Main
 {
 	public static void FooBar (string str)
@@ -1010,17 +1010,17 @@ namespace Test
 		$FooBar ($
 	}
 }");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		/// <summary>
-		/// Bug 3991 - constructor argument completion not working for attributes applied to methods or parameters
-		/// </summary>
-		[Test]
-		public void TestBug3991()
-		{
-			IParameterDataProvider provider = CreateProvider(
+    /// <summary>
+    /// Bug 3991 - constructor argument completion not working for attributes applied to methods or parameters
+    /// </summary>
+    [Test]
+    public void TestBug3991()
+    {
+      IParameterDataProvider provider = CreateProvider(
 @"using System;
 namespace Test
 {
@@ -1033,17 +1033,17 @@ namespace Test
 	}
 }
 ");
-			Assert.IsNotNull(provider, "provider was not created.");
-			Assert.Greater(provider.Count, 0);
-		}
+      Assert.IsNotNull(provider, "provider was not created.");
+      Assert.Greater(provider.Count, 0);
+    }
 
-		/// <summary>
-		/// Bug 4087 - code completion handles object and collection initializers (braces) incorrectly in method calls
-		/// </summary>
-		[Test]
-		public void TestBug4087()
-		{
-			IParameterDataProvider provider = CreateProvider(
+    /// <summary>
+    /// Bug 4087 - code completion handles object and collection initializers (braces) incorrectly in method calls
+    /// </summary>
+    [Test]
+    public void TestBug4087()
+    {
+      IParameterDataProvider provider = CreateProvider(
 @"using System;
 class TestClass
 {
@@ -1053,16 +1053,16 @@ class TestClass
 	}
 }
 ");
-			Assert.IsTrue (provider == null || provider.Count == 0);
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0);
+    }
 
-		/// <summary>
-		/// Bug 4927 - [New Resolver] Autocomplete shows non-static methods when using class name
-		/// </summary>
-		[Test]
-		public void TestBug4927 ()
-		{
-			IParameterDataProvider provider = CreateProvider (
+    /// <summary>
+    /// Bug 4927 - [New Resolver] Autocomplete shows non-static methods when using class name
+    /// </summary>
+    [Test]
+    public void TestBug4927 ()
+    {
+      IParameterDataProvider provider = CreateProvider (
 @"
 public class A
 {
@@ -1086,16 +1086,16 @@ public class B
   }
 }
 ");
-			Assert.IsNotNull (provider, "provider was not created.");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.IsNotNull (provider, "provider was not created.");
+      Assert.AreEqual (1, provider.Count);
+    }
 
 
-		[Test]
-		public void TestLambdaCase()
-		{
-			IParameterDataProvider provider = CreateProvider(
-				@"using System;
+    [Test]
+    public void TestLambdaCase()
+    {
+      IParameterDataProvider provider = CreateProvider(
+        @"using System;
 class TestClass
 {    
 	void F (Action i, int foo)
@@ -1105,14 +1105,14 @@ class TestClass
 	}
 }
 ");
-			Assert.IsTrue (provider != null && provider.Count == 1);
-		}
+      Assert.IsTrue (provider != null && provider.Count == 1);
+    }
 
-		[Test]
-		public void TestJaggedArrayCreation()
-		{
-			IParameterDataProvider provider = CreateProvider(
-				@"using System;
+    [Test]
+    public void TestJaggedArrayCreation()
+    {
+      IParameterDataProvider provider = CreateProvider(
+        @"using System;
 class TestClass
 {    
 	void F (Action i, int foo)
@@ -1122,14 +1122,14 @@ class TestClass
 	}
 }
 ");
-			Assert.IsTrue (provider == null || provider.Count == 0);
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0);
+    }
 
-		[Test]
-		public void TestJaggedArrayCreationCase2()
-		{
-			IParameterDataProvider provider = CreateProvider(
-				@"using System;
+    [Test]
+    public void TestJaggedArrayCreationCase2()
+    {
+      IParameterDataProvider provider = CreateProvider(
+        @"using System;
 class TestClass
 {    
 	void F (Action i, int foo)
@@ -1139,17 +1139,17 @@ class TestClass
 	}
 }
 ");
-			Assert.IsTrue (provider == null || provider.Count == 0);
-		}
+      Assert.IsTrue (provider == null || provider.Count == 0);
+    }
 
-		/// <summary>
-		/// Bug 9301 - Inaccessible indexer overload in completion 
-		/// </summary>
-		[Test]
-		public void TestBug9301()
-		{
-			IParameterDataProvider provider = CreateProvider(
-				@"using System;
+    /// <summary>
+    /// Bug 9301 - Inaccessible indexer overload in completion 
+    /// </summary>
+    [Test]
+    public void TestBug9301()
+    {
+      IParameterDataProvider provider = CreateProvider(
+        @"using System;
 
 public class A
 {
@@ -1179,14 +1179,14 @@ public class Test
 	}
 }
 ");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		[Test]
-		public void TestBug9301Case2()
-		{
-			IParameterDataProvider provider = CreateProvider(
-				@"using System;
+    [Test]
+    public void TestBug9301Case2()
+    {
+      IParameterDataProvider provider = CreateProvider(
+        @"using System;
 
 public class A
 {
@@ -1212,13 +1212,13 @@ public class Test
 	}
 }
 ");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		[Test]
-		public void TestExtensionMethod()
-		{
-			var provider = CreateProvider(@"static class Ext { public static void Foo(this object o, string str) {} }
+    [Test]
+    public void TestExtensionMethod()
+    {
+      var provider = CreateProvider(@"static class Ext { public static void Foo(this object o, string str) {} }
 class Test
 {
 	public static void Main (string[] args)
@@ -1226,15 +1226,15 @@ class Test
 		$args.Foo($
 	}
 }");
-			Assert.AreEqual (1, provider.Count);
-			Assert.AreEqual (1, provider.GetParameterCount (0));
-		}
-		
-		
-		[Test]
-		public void TestExtensionMethodStaticInvocation()
-		{
-			var provider = CreateProvider(@"static class Ext { public static void Foo(this object o, string str) {} }
+      Assert.AreEqual (1, provider.Count);
+      Assert.AreEqual (1, provider.GetParameterCount (0));
+    }
+    
+    
+    [Test]
+    public void TestExtensionMethodStaticInvocation()
+    {
+      var provider = CreateProvider(@"static class Ext { public static void Foo(this object o, string str) {} }
 class Test
 {
 	public static void Main (string[] args)
@@ -1242,15 +1242,15 @@ class Test
 		$Ext.Foo($
 	}
 }");
-			Assert.AreEqual (1, provider.Count);
-			Assert.AreEqual (2, provider.GetParameterCount (0));
-		}
+      Assert.AreEqual (1, provider.Count);
+      Assert.AreEqual (2, provider.GetParameterCount (0));
+    }
 
-		[Test]
-		public void TypeArgumentsInIncompleteMethodCall ()
-		{
-			var provider = CreateProvider (
-				@"using System.Collections.Generic;
+    [Test]
+    public void TypeArgumentsInIncompleteMethodCall ()
+    {
+      var provider = CreateProvider (
+        @"using System.Collections.Generic;
 using System.Linq;
 class NUnitTestClass {
     public ICollection<ITest> NestedTestCollection { get; set; }
@@ -1259,17 +1259,17 @@ class NUnitTestClass {
         this.NestedTestCollection$.OfType<$.LastOrDefault(
     }
 }");
-			Assert.AreEqual (1, provider.Count);
-		}
+      Assert.AreEqual (1, provider.Count);
+    }
 
-		/// <summary>
-		/// Bug 12824 - Invalid argument intellisense inside lambda
-		/// </summary>
-		[Test]
-		public void TestBug12824 ()
-		{
-			var provider = (TestFactory.Provider)CreateProvider (
-				@"using System.Threading.Tasks;
+    /// <summary>
+    /// Bug 12824 - Invalid argument intellisense inside lambda
+    /// </summary>
+    [Test]
+    public void TestBug12824 ()
+    {
+      var provider = (TestFactory.Provider)CreateProvider (
+        @"using System.Threading.Tasks;
 using System;
 
 public class MyEventArgs 
@@ -1281,14 +1281,14 @@ public class MyEventArgs
 		});
 	}
 }");
-			string name = provider.Data.First().FullName;
-			Assert.AreEqual ("System.Exception..ctor", name);
-		}
+      string name = provider.Data.First().FullName;
+      Assert.AreEqual ("System.Exception..ctor", name);
+    }
 
-		[Test]
-		public void TestAfterGreaterSign ()
-		{
-			var provider = CreateProvider (@"
+    [Test]
+    public void TestAfterGreaterSign ()
+    {
+      var provider = CreateProvider (@"
 class Test
 {
 	static void Foo (int num) {}
@@ -1299,8 +1299,8 @@ class Test
 			Foo ($
 	}
 }");
-			Assert.AreEqual (1, provider.Count);
-			Assert.AreEqual (1, provider.GetParameterCount (0));
-		}
-	}
+      Assert.AreEqual (1, provider.Count);
+      Assert.AreEqual (1, provider.GetParameterCount (0));
+    }
+  }
 }

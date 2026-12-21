@@ -30,24 +30,24 @@ using System;
 
 namespace MonoDevelop.Core.Serialization
 {
-	public class EnumDataType: DataType
-	{
-		public EnumDataType (Type propType): base (propType)
-		{
-		}
-		
-		public override bool IsSimpleType { get { return true; } }
-		public override bool CanCreateInstance { get { return true; } }
-		public override bool CanReuseInstance { get { return false; } }
-		
-		internal protected override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
-		{
-			return new DataValue (Name, value.ToString ());
-		}
-		
-		internal protected override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
-		{
-			return Enum.Parse (ValueType, ((DataValue)data).Value, true);
-		}
-	}
+  public class EnumDataType: DataType
+  {
+    public EnumDataType (Type propType): base (propType)
+    {
+    }
+    
+    public override bool IsSimpleType { get { return true; } }
+    public override bool CanCreateInstance { get { return true; } }
+    public override bool CanReuseInstance { get { return false; } }
+    
+    internal protected override DataNode OnSerialize (SerializationContext serCtx, object mapData, object value)
+    {
+      return new DataValue (Name, value.ToString ());
+    }
+    
+    internal protected override object OnDeserialize (SerializationContext serCtx, object mapData, DataNode data)
+    {
+      return Enum.Parse (ValueType, ((DataValue)data).Value, true);
+    }
+  }
 }

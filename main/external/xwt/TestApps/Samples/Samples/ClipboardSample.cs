@@ -29,81 +29,81 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class ClipboardSample: VBox
-	{
-		public ClipboardSample ()
-		{
-			HBox box = new HBox ();
-			var source = new TextEntry ();
-			box.PackStart (source);
-			Button b = new Button ("Copy");
-			box.PackStart (b);
-			b.Clicked += delegate {
-				Clipboard.SetText (source.Text);
-			};
-			PackStart (box);
-			
-			box = new HBox ();
-			var dest = new TextEntry ();
-			box.PackStart (dest);
-			b = new Button ("Paste");
-			box.PackStart (b);
-			b.Clicked += delegate {
-				dest.Text = Clipboard.GetText ();
-			};
-			PackStart (box);
-			PackStart (new HSeparator ());
-			
-			box = new HBox ();
-			b = new Button ("Copy complex object");
-			box.PackStart (b);
-			int n = 0;
-			b.Clicked += delegate {
-				Clipboard.SetData (new ComplexObject () { Data = "Hello world " + (++n) });
-			};
-			PackStart (box);
-			
-			box = new HBox ();
-			var destComplex = new TextEntry ();
-			box.PackStart (destComplex);
-			b = new Button ("Paste complex object");
-			box.PackStart (b);
-			b.Clicked += delegate {
-				ComplexObject ob = Clipboard.GetData<ComplexObject> ();
-				if (ob != null)
-					destComplex.Text = ob.Data;
-				else
-					destComplex.Text = "Data not found";
-			};
-			PackStart (box);
-			PackStart (new HSeparator ());
+  public class ClipboardSample: VBox
+  {
+    public ClipboardSample ()
+    {
+      HBox box = new HBox ();
+      var source = new TextEntry ();
+      box.PackStart (source);
+      Button b = new Button ("Copy");
+      box.PackStart (b);
+      b.Clicked += delegate {
+        Clipboard.SetText (source.Text);
+      };
+      PackStart (box);
+      
+      box = new HBox ();
+      var dest = new TextEntry ();
+      box.PackStart (dest);
+      b = new Button ("Paste");
+      box.PackStart (b);
+      b.Clicked += delegate {
+        dest.Text = Clipboard.GetText ();
+      };
+      PackStart (box);
+      PackStart (new HSeparator ());
+      
+      box = new HBox ();
+      b = new Button ("Copy complex object");
+      box.PackStart (b);
+      int n = 0;
+      b.Clicked += delegate {
+        Clipboard.SetData (new ComplexObject () { Data = "Hello world " + (++n) });
+      };
+      PackStart (box);
+      
+      box = new HBox ();
+      var destComplex = new TextEntry ();
+      box.PackStart (destComplex);
+      b = new Button ("Paste complex object");
+      box.PackStart (b);
+      b.Clicked += delegate {
+        ComplexObject ob = Clipboard.GetData<ComplexObject> ();
+        if (ob != null)
+          destComplex.Text = ob.Data;
+        else
+          destComplex.Text = "Data not found";
+      };
+      PackStart (box);
+      PackStart (new HSeparator ());
 
-			var destImage = new ImageView (Image.FromResource (GetType (), "cow.jpg"));
-			box = new HBox ();
-			b = new Button ("Copy Image");
-			box.PackStart (b);
-			b.Clicked += delegate {
-				Clipboard.SetData (TransferDataType.Image, destImage.Image);
-			};
-			b = new Button ("Paste Image");
-			box.PackStart (b);
-			b.Clicked += delegate {
-				Image img = Clipboard.GetImage ();
-				if (img != null)
-					destImage.Image = img;
-			};
-			PackStart (box);
+      var destImage = new ImageView (Image.FromResource (GetType (), "cow.jpg"));
+      box = new HBox ();
+      b = new Button ("Copy Image");
+      box.PackStart (b);
+      b.Clicked += delegate {
+        Clipboard.SetData (TransferDataType.Image, destImage.Image);
+      };
+      b = new Button ("Paste Image");
+      box.PackStart (b);
+      b.Clicked += delegate {
+        Image img = Clipboard.GetImage ();
+        if (img != null)
+          destImage.Image = img;
+      };
+      PackStart (box);
 
-			box = new HBox ();
-			box.PackStart (destImage);
-			PackStart (box);
-		}
-	}
-	
-	[Serializable]
-	class ComplexObject
-	{
-		public string Data;
-	}
+      box = new HBox ();
+      box.PackStart (destImage);
+      PackStart (box);
+    }
+  }
+  
+  [Serializable]
+  class ComplexObject
+  {
+    public string Data;
+  }
 }
 

@@ -2,7 +2,7 @@
 // Unit tests for AvoidDeclaringCustomDelegatesRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2010 Novell, Inc (http://www.novell.com)
 //
@@ -38,92 +38,92 @@ using Test.Rules.Helpers;
 
 namespace Test.Rules.Design.Generic {
 
-	[TestFixture]
-	public class AvoidDeclaringCustomDelegatesTest : TypeRuleTestFixture<AvoidDeclaringCustomDelegatesRule> {
+  [TestFixture]
+  public class AvoidDeclaringCustomDelegatesTest : TypeRuleTestFixture<AvoidDeclaringCustomDelegatesRule> {
 
-		[Test]
-		public void NotApplicableBefore2_0 ()
-		{
-			// ensure that the rule does not apply for types defined in 1.x assemblies
-			TypeDefinition violator = DefinitionLoader.GetTypeDefinition<AvoidDeclaringCustomDelegatesRule> ();
-			TargetRuntime realRuntime = violator.Module.Runtime;
-			try {
+    [Test]
+    public void NotApplicableBefore2_0 ()
+    {
+      // ensure that the rule does not apply for types defined in 1.x assemblies
+      TypeDefinition violator = DefinitionLoader.GetTypeDefinition<AvoidDeclaringCustomDelegatesRule> ();
+      TargetRuntime realRuntime = violator.Module.Runtime;
+      try {
 
-				// fake assembly runtime version and do the check
-				violator.Module.Runtime = TargetRuntime.Net_1_1;
-				Rule.Active = true;
-				Rule.Initialize (Runner);
-				Assert.IsFalse (Rule.Active, "Active");
-			}
-			catch {
-				// rollback
-				violator.Module.Runtime = realRuntime;
-				Rule.Active = true;
-			}
-		}
+        // fake assembly runtime version and do the check
+        violator.Module.Runtime = TargetRuntime.Net_1_1;
+        Rule.Active = true;
+        Rule.Initialize (Runner);
+        Assert.IsFalse (Rule.Active, "Active");
+      }
+      catch {
+        // rollback
+        violator.Module.Runtime = realRuntime;
+        Rule.Active = true;
+      }
+    }
 
-		[Test]
-		public void NotApplicable ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Class);
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
-			AssertRuleDoesNotApply (SimpleTypes.Structure);
-		}
+    [Test]
+    public void NotApplicable ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Class);
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
+      AssertRuleDoesNotApply (SimpleTypes.Structure);
+    }
 
-		delegate void VoidNoParameter ();
-		delegate void VoidOneParameter (int a);
-		delegate void VoidTwoParameters (int a, string b);
-		delegate void VoidThreeParameters (int a, string b, object c);
-		delegate void VoidFourParameters (int a, string b, object c, float d);
-		delegate void Void17Parameters (int a, string b, object c, float d, double e, short f, byte g, long h,
-			int i, string j, object k, float l, double m, short n, byte o, long p, DateTime q);
+    delegate void VoidNoParameter ();
+    delegate void VoidOneParameter (int a);
+    delegate void VoidTwoParameters (int a, string b);
+    delegate void VoidThreeParameters (int a, string b, object c);
+    delegate void VoidFourParameters (int a, string b, object c, float d);
+    delegate void Void17Parameters (int a, string b, object c, float d, double e, short f, byte g, long h,
+      int i, string j, object k, float l, double m, short n, byte o, long p, DateTime q);
 
-		[Test]
-		public void ReplaceWithAction ()
-		{
-			AssertRuleFailure<VoidNoParameter> ();
-			AssertRuleFailure<VoidOneParameter> ();
-			AssertRuleFailure<VoidTwoParameters> ();
-			AssertRuleFailure<VoidThreeParameters> ();
-			AssertRuleFailure<VoidFourParameters> ();
-			// we don't test 5-16 since they will be valid for NET_4_0
-			// having more than 16 parameters is another issue (unrelated to this rule)
-			AssertRuleFailure<Void17Parameters> ();
-		}
+    [Test]
+    public void ReplaceWithAction ()
+    {
+      AssertRuleFailure<VoidNoParameter> ();
+      AssertRuleFailure<VoidOneParameter> ();
+      AssertRuleFailure<VoidTwoParameters> ();
+      AssertRuleFailure<VoidThreeParameters> ();
+      AssertRuleFailure<VoidFourParameters> ();
+      // we don't test 5-16 since they will be valid for NET_4_0
+      // having more than 16 parameters is another issue (unrelated to this rule)
+      AssertRuleFailure<Void17Parameters> ();
+    }
 
-		delegate int NonVoidNoParameter ();
-		delegate int NonVoidOneParameter (int a);
-		delegate int NonVoidTwoParameters (int a, string b);
-		delegate int NonVoidThreeParameters (int a, string b, object c);
-		delegate int NonVoidFourParameters (int a, string b, object c, float d);
-		delegate long NonVoid17Parameters (int a, string b, object c, float d, double e, short f, byte g, long h,
-			int i, string j, object k, float l, double m, short n, byte o, long p, DateTime q);
+    delegate int NonVoidNoParameter ();
+    delegate int NonVoidOneParameter (int a);
+    delegate int NonVoidTwoParameters (int a, string b);
+    delegate int NonVoidThreeParameters (int a, string b, object c);
+    delegate int NonVoidFourParameters (int a, string b, object c, float d);
+    delegate long NonVoid17Parameters (int a, string b, object c, float d, double e, short f, byte g, long h,
+      int i, string j, object k, float l, double m, short n, byte o, long p, DateTime q);
 
-		[Test]
-		public void ReplaceWithFunc ()
-		{
-			AssertRuleFailure<NonVoidNoParameter> ();
-			AssertRuleFailure<NonVoidOneParameter> ();
-			AssertRuleFailure<NonVoidTwoParameters> ();
-			AssertRuleFailure<NonVoidThreeParameters> ();
-			AssertRuleFailure<NonVoidFourParameters> ();
-			// we don't test 5-16 since they will be valid for NET_4_0
-			// having more than 16 parameters is another issue (unrelated to this rule)
-			AssertRuleFailure<NonVoid17Parameters> ();
-		}
+    [Test]
+    public void ReplaceWithFunc ()
+    {
+      AssertRuleFailure<NonVoidNoParameter> ();
+      AssertRuleFailure<NonVoidOneParameter> ();
+      AssertRuleFailure<NonVoidTwoParameters> ();
+      AssertRuleFailure<NonVoidThreeParameters> ();
+      AssertRuleFailure<NonVoidFourParameters> ();
+      // we don't test 5-16 since they will be valid for NET_4_0
+      // having more than 16 parameters is another issue (unrelated to this rule)
+      AssertRuleFailure<NonVoid17Parameters> ();
+    }
 
-		delegate int RefDelegate (ref int a);
-		delegate void OutDelegate (out int a);
-		delegate void ParamsDelegate (params object[] args);
+    delegate int RefDelegate (ref int a);
+    delegate void OutDelegate (out int a);
+    delegate void ParamsDelegate (params object[] args);
 
-		[Test]
-		public void SpecialCases ()
-		{
-			AssertRuleSuccess<RefDelegate> ();
-			AssertRuleSuccess<OutDelegate> ();
-			AssertRuleSuccess<ParamsDelegate> ();
-		}
-	}
+    [Test]
+    public void SpecialCases ()
+    {
+      AssertRuleSuccess<RefDelegate> ();
+      AssertRuleSuccess<OutDelegate> ();
+      AssertRuleSuccess<ParamsDelegate> ();
+    }
+  }
 }
 

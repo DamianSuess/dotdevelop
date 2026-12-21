@@ -32,40 +32,40 @@ using ICSharpCode.NRefactory.Semantics;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("Event unsubscription via anonymous delegate",
-	                  Description="Event unsubscription via anonymous delegate is useless",
-	                  Category = IssueCategories.CodeQualityIssues,
-	                  Severity = Severity.Warning,
-	                  AnalysisDisableKeyword = "EventUnsubscriptionViaAnonymousDelegate")]
-	public class EventUnsubscriptionViaAnonymousDelegateIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("Event unsubscription via anonymous delegate",
+                    Description="Event unsubscription via anonymous delegate is useless",
+                    Category = IssueCategories.CodeQualityIssues,
+                    Severity = Severity.Warning,
+                    AnalysisDisableKeyword = "EventUnsubscriptionViaAnonymousDelegate")]
+  public class EventUnsubscriptionViaAnonymousDelegateIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<EventUnsubscriptionViaAnonymousDelegateIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<EventUnsubscriptionViaAnonymousDelegateIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
-			{
-				base.VisitAssignmentExpression(assignmentExpression);
-				if (assignmentExpression.Operator != AssignmentOperatorType.Subtract)
-					return;
-				if (!(assignmentExpression.Right is AnonymousMethodExpression || assignmentExpression.Right is LambdaExpression))
-					return;
-				var rr = ctx.Resolve(assignmentExpression.Left) as MemberResolveResult;
-				if (rr == null || rr.Member.SymbolKind != ICSharpCode.NRefactory.TypeSystem.SymbolKind.Event)
-					return;
-				AddIssue(new CodeIssue(
-					assignmentExpression.OperatorToken,
-					ctx.TranslateString("Event unsubscription via anonymous delegate is useless")
-				));
-			}
-		}
-	}
+      public override void VisitAssignmentExpression(AssignmentExpression assignmentExpression)
+      {
+        base.VisitAssignmentExpression(assignmentExpression);
+        if (assignmentExpression.Operator != AssignmentOperatorType.Subtract)
+          return;
+        if (!(assignmentExpression.Right is AnonymousMethodExpression || assignmentExpression.Right is LambdaExpression))
+          return;
+        var rr = ctx.Resolve(assignmentExpression.Left) as MemberResolveResult;
+        if (rr == null || rr.Member.SymbolKind != ICSharpCode.NRefactory.TypeSystem.SymbolKind.Event)
+          return;
+        AddIssue(new CodeIssue(
+          assignmentExpression.OperatorToken,
+          ctx.TranslateString("Event unsubscription via anonymous delegate is useless")
+        ));
+      }
+    }
+  }
 }
 

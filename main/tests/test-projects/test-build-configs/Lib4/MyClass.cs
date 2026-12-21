@@ -29,13 +29,13 @@ using System;
 
 namespace Lib4
 {
-	
-	
-	public class MyClass
-	{
-		
-		public MyClass()
-		{
-		}
-	}
+  
+  
+  public class MyClass
+  {
+    
+    public MyClass()
+    {
+    }
+  }
 }

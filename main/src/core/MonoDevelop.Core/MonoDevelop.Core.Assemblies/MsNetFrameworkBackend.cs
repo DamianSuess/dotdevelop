@@ -29,35 +29,35 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Core.Assemblies
 {
-	public class MsNetFrameworkBackend: TargetFrameworkBackend<MsNetTargetRuntime>
-	{
-		public override Dictionary<string, string> GetToolsEnvironmentVariables ()
-		{
-			var vars = new Dictionary<string, string> ();
-			var path = new System.Text.StringBuilder ();
-			path.Append (Environment.GetEnvironmentVariable ("PATH"));
-			vars["PATH"] = path.ToString ();
-			return vars;
-		}
+  public class MsNetFrameworkBackend: TargetFrameworkBackend<MsNetTargetRuntime>
+  {
+    public override Dictionary<string, string> GetToolsEnvironmentVariables ()
+    {
+      var vars = new Dictionary<string, string> ();
+      var path = new System.Text.StringBuilder ();
+      path.Append (Environment.GetEnvironmentVariable ("PATH"));
+      vars["PATH"] = path.ToString ();
+      return vars;
+    }
 
-		public override IEnumerable<string> GetToolsPaths ()
-		{
-			foreach (string s in BaseGetToolsPaths ())
-				yield return s;
-			yield return PropertyService.EntryAssemblyPath;
-		}
+    public override IEnumerable<string> GetToolsPaths ()
+    {
+      foreach (string s in BaseGetToolsPaths ())
+        yield return s;
+      yield return PropertyService.EntryAssemblyPath;
+    }
 
-		// ProgramFilesX86 is broken on 32-bit WinXP, this is a workaround
-		static string GetProgramFilesX86 ()
-		{
-			return Environment.GetFolderPath (IntPtr.Size == 8?
-				Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.ProgramFiles);
-		}
+    // ProgramFilesX86 is broken on 32-bit WinXP, this is a workaround
+    static string GetProgramFilesX86 ()
+    {
+      return Environment.GetFolderPath (IntPtr.Size == 8?
+        Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.ProgramFiles);
+    }
 
-		//base isn't verifiably accessible from the enumerator so use this private helper
-		IEnumerable<string> BaseGetToolsPaths ()
-		{
-			return base.GetToolsPaths ();
-		}
-	}
+    //base isn't verifiably accessible from the enumerator so use this private helper
+    IEnumerable<string> BaseGetToolsPaths ()
+    {
+      return base.GetToolsPaths ();
+    }
+  }
 }

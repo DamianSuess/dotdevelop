@@ -14,72 +14,72 @@ using System;
 
 namespace MonoDevelop.AspNet.Razor.Generator
 {
-	static class PreprocessedTemplateCodeTransformers
-	{
-		public static void MakePartialAndRemoveCtor (CodeTypeDeclaration generatedClass)
-		{
-			generatedClass.IsPartial = true;
-			// The generated class has a constructor in there by default.
-			generatedClass.Members.Remove (generatedClass.Members.OfType<CodeConstructor> ().Single ());
-		}
+  static class PreprocessedTemplateCodeTransformers
+  {
+    public static void MakePartialAndRemoveCtor (CodeTypeDeclaration generatedClass)
+    {
+      generatedClass.IsPartial = true;
+      // The generated class has a constructor in there by default.
+      generatedClass.Members.Remove (generatedClass.Members.OfType<CodeConstructor> ().Single ());
+    }
 
-		public static void AddGeneratedTemplateClassAttribute (CodeTypeDeclaration generatedClass)
-		{
-			string tool = "RazorTemplatePreprocessor";
-			Version version = typeof(PreprocessedTemplateCodeTransformers).Assembly.GetName ().Version;
-			generatedClass.CustomAttributes.Add (
-				new CodeAttributeDeclaration (typeof(System.CodeDom.Compiler.GeneratedCodeAttribute).FullName,
-					new CodeAttributeArgument (new CodePrimitiveExpression (tool)),
-					new CodeAttributeArgument (new CodePrimitiveExpression (version.ToString ()))
-				));
-		}
+    public static void AddGeneratedTemplateClassAttribute (CodeTypeDeclaration generatedClass)
+    {
+      string tool = "RazorTemplatePreprocessor";
+      Version version = typeof(PreprocessedTemplateCodeTransformers).Assembly.GetName ().Version;
+      generatedClass.CustomAttributes.Add (
+        new CodeAttributeDeclaration (typeof(System.CodeDom.Compiler.GeneratedCodeAttribute).FullName,
+          new CodeAttributeArgument (new CodePrimitiveExpression (tool)),
+          new CodeAttributeArgument (new CodePrimitiveExpression (version.ToString ()))
+        ));
+    }
 
-		static void AddComments (CodeTypeMember member, bool docComment, params string[] comments)
-		{
-			foreach (var c in comments) {
-				member.Comments.Add (new CodeCommentStatement (c, docComment));
-			}
-		}
+    static void AddComments (CodeTypeMember member, bool docComment, params string[] comments)
+    {
+      foreach (var c in comments) {
+        member.Comments.Add (new CodeCommentStatement (c, docComment));
+      }
+    }
 
-		public static void InjectBaseClass (CodeNamespace generatedNamespace, CodeTypeDeclaration generatedClass, CodeMemberMethod executeMethod)
-		{
-			bool generateBaseClass = generatedClass.BaseTypes.Count == 0;
-			bool integrateHelpers = !generateBaseClass && generatedClass.BaseTypes [0].BaseType == "object";
-			if (!generateBaseClass && !integrateHelpers)
-				return;
+    public static void InjectBaseClass (CodeNamespace generatedNamespace, CodeTypeDeclaration generatedClass, CodeMemberMethod executeMethod)
+    {
+      bool generateBaseClass = generatedClass.BaseTypes.Count == 0;
+      bool integrateHelpers = !generateBaseClass && generatedClass.BaseTypes [0].BaseType == "object";
+      if (!generateBaseClass && !integrateHelpers)
+        return;
 
-			if (generateBaseClass) {
-				var baseName = generatedClass.Name + "Base";
-				generatedClass.BaseTypes.Add (new CodeTypeReference (baseName));
+      if (generateBaseClass) {
+        var baseName = generatedClass.Name + "Base";
+        generatedClass.BaseTypes.Add (new CodeTypeReference (baseName));
 
-				var baseClass = new CodeTypeDeclaration (baseName) {
-					TypeAttributes = generatedClass.TypeAttributes | System.Reflection.TypeAttributes.Abstract,
-				};
-				AddComments (baseClass, false,
-					"NOTE: this is the default generated helper class. You may choose to extract it to a separate file ",
-					"in order to customize it or share it between multiple templates, and specify the template's base ",
-					"class via the @inherits directive."
-				);
-				generatedNamespace.Types.Add (baseClass);
+        var baseClass = new CodeTypeDeclaration (baseName) {
+          TypeAttributes = generatedClass.TypeAttributes | System.Reflection.TypeAttributes.Abstract,
+        };
+        AddComments (baseClass, false,
+          "NOTE: this is the default generated helper class. You may choose to extract it to a separate file ",
+          "in order to customize it or share it between multiple templates, and specify the template's base ",
+          "class via the @inherits directive."
+        );
+        generatedNamespace.Types.Add (baseClass);
 
-				baseClass.Members.Add (new CodeSnippetTypeMember (baseMembersString));
-				baseClass.Members.Add (new CodeSnippetTypeMember (baseExecuteMethodString));
-			} else {
-				generatedClass.BaseTypes [0].BaseType = "System.Object";
-				executeMethod.Attributes = (executeMethod.Attributes & (~MemberAttributes.AccessMask | ~MemberAttributes.Override))
-				| MemberAttributes.Private | MemberAttributes.Final;
-				generatedClass.Members.Add (new CodeSnippetTypeMember (baseMembersString));
-			}
-		}
+        baseClass.Members.Add (new CodeSnippetTypeMember (baseMembersString));
+        baseClass.Members.Add (new CodeSnippetTypeMember (baseExecuteMethodString));
+      } else {
+        generatedClass.BaseTypes [0].BaseType = "System.Object";
+        executeMethod.Attributes = (executeMethod.Attributes & (~MemberAttributes.AccessMask | ~MemberAttributes.Override))
+        | MemberAttributes.Private | MemberAttributes.Final;
+        generatedClass.Members.Add (new CodeSnippetTypeMember (baseMembersString));
+      }
+    }
 
-		const string baseExecuteMethodString =
+    const string baseExecuteMethodString =
 @"		// This method is REQUIRED. The generated Razor subclass will override it with the generated code.
 		//
 		///<summary>Executes the template, writing output to the Write and WriteLiteral methods.</summary>.
 		///<remarks>Not intended to be called directly. Call the Generate method instead.</remarks>
 		public abstract void Execute ();
 ";
-		const string baseMembersString =
+    const string baseMembersString =
 @"		// This field is OPTIONAL, but used by the default implementation of Generate, Write, WriteAttribute and WriteLiteral
 		//
 		System.IO.TextWriter __razor_writer;
@@ -243,5 +243,5 @@ namespace MonoDevelop.AspNet.Razor.Generator
 				writer.Write (suffix);
 			}
 		}";
-	}
+  }
 }

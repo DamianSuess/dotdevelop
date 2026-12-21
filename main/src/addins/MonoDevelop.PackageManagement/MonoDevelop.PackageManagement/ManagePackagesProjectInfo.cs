@@ -33,40 +33,40 @@ using System.Collections.Immutable;
 
 namespace MonoDevelop.PackageManagement
 {
-	class ManagePackagesProjectInfo : IComparable<ManagePackagesProjectInfo>
-	{
-		readonly ImmutableArray<PackageReference> packages;
+  class ManagePackagesProjectInfo : IComparable<ManagePackagesProjectInfo>
+  {
+    readonly ImmutableArray<PackageReference> packages;
 
-		public ManagePackagesProjectInfo (IDotNetProject project, IEnumerable<PackageReference> packages)
-		{
-			Project = project;
-			this.packages = ImmutableArray<PackageReference>.Empty.AddRange (packages);
-		}
+    public ManagePackagesProjectInfo (IDotNetProject project, IEnumerable<PackageReference> packages)
+    {
+      Project = project;
+      this.packages = ImmutableArray<PackageReference>.Empty.AddRange (packages);
+    }
 
-		public IDotNetProject Project { get; }
+    public IDotNetProject Project { get; }
 
-		public IEnumerable<PackageIdentity> Packages {
-			get { return packages.Select (p => p.PackageIdentity); }
-		}
+    public IEnumerable<PackageIdentity> Packages {
+      get { return packages.Select (p => p.PackageIdentity); }
+    }
 
-		public int CompareTo (ManagePackagesProjectInfo other)
-		{
-			if (other == null)
-				return 1;
+    public int CompareTo (ManagePackagesProjectInfo other)
+    {
+      if (other == null)
+        return 1;
 
-			return string.Compare (Project.Name, other.Project.Name, StringComparison.CurrentCulture);
-		}
+      return string.Compare (Project.Name, other.Project.Name, StringComparison.CurrentCulture);
+    }
 
-		public bool HasAnyPackage (IEnumerable<string> packageIds)
-		{
-			foreach (PackageIdentity package in Packages) {
-				foreach (string packageId in packageIds) {
-					if (StringComparer.OrdinalIgnoreCase.Equals (package.Id, packageId)) {
-						return true;
-					}
-				}
-			}
-			return false;
-		}
-	}
+    public bool HasAnyPackage (IEnumerable<string> packageIds)
+    {
+      foreach (PackageIdentity package in Packages) {
+        foreach (string packageId in packageIds) {
+          if (StringComparer.OrdinalIgnoreCase.Equals (package.Id, packageId)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+  }
 }

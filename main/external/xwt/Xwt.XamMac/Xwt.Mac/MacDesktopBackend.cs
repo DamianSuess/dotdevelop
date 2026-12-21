@@ -32,96 +32,96 @@ using Xwt.Backends;
 
 namespace Xwt.Mac
 {
-	public class MacDesktopBackend: DesktopBackend
-	{
-		#region implemented abstract members of DesktopBackend
+  public class MacDesktopBackend: DesktopBackend
+  {
+    #region implemented abstract members of DesktopBackend
 
-		internal static MacDesktopBackend Instance;
-		internal static Rectangle desktopBounds;
+    internal static MacDesktopBackend Instance;
+    internal static Rectangle desktopBounds;
 
-		public MacDesktopBackend ()
-		{
-			Instance = this;
-			CalcDesktopBounds ();
-		}
+    public MacDesktopBackend ()
+    {
+      Instance = this;
+      CalcDesktopBounds ();
+    }
 
-		internal void NotifyScreensChanged ()
-		{
-			CalcDesktopBounds ();
-			OnScreensChanged ();
-		}
+    internal void NotifyScreensChanged ()
+    {
+      CalcDesktopBounds ();
+      OnScreensChanged ();
+    }
 
-		static void CalcDesktopBounds ()
-		{
-			desktopBounds = new Rectangle ();
-			foreach (var s in NSScreen.Screens) {
-				var r = s.Frame;
-				desktopBounds = desktopBounds.Union (new Rectangle (r.X, r.Y, r.Width, r.Height));
-			}
-		}
+    static void CalcDesktopBounds ()
+    {
+      desktopBounds = new Rectangle ();
+      foreach (var s in NSScreen.Screens) {
+        var r = s.Frame;
+        desktopBounds = desktopBounds.Union (new Rectangle (r.X, r.Y, r.Width, r.Height));
+      }
+    }
 
-		public override Point GetMouseLocation ()
-		{
-			return ToDesktopPoint (NSEvent.CurrentMouseLocation);
-		}
+    public override Point GetMouseLocation ()
+    {
+      return ToDesktopPoint (NSEvent.CurrentMouseLocation);
+    }
 
-		public override IEnumerable<object> GetScreens ()
-		{
-			return NSScreen.Screens;
-		}
+    public override IEnumerable<object> GetScreens ()
+    {
+      return NSScreen.Screens;
+    }
 
-		public override bool IsPrimaryScreen (object backend)
-		{
-			return NSScreen.Screens[0] == (NSScreen) backend;
-		}
+    public override bool IsPrimaryScreen (object backend)
+    {
+      return NSScreen.Screens[0] == (NSScreen) backend;
+    }
 
-		public static Point ToDesktopPoint (CGPoint loc)
-		{
-			var result = new Point (loc.X, desktopBounds.Height - loc.Y);
-			if (desktopBounds.Y < 0)
-				result.Y += desktopBounds.Y;
-			return result;
-		}
+    public static Point ToDesktopPoint (CGPoint loc)
+    {
+      var result = new Point (loc.X, desktopBounds.Height - loc.Y);
+      if (desktopBounds.Y < 0)
+        result.Y += desktopBounds.Y;
+      return result;
+    }
 
-		public static Rectangle ToDesktopRect (CGRect r)
-		{
-			r.Y = (nfloat)desktopBounds.Height - r.Y - r.Height;
-			if (desktopBounds.Y < 0)
-				r.Y += (nfloat)desktopBounds.Y;
-			return new Rectangle (r.X, r.Y, r.Width, r.Height);
-		}
+    public static Rectangle ToDesktopRect (CGRect r)
+    {
+      r.Y = (nfloat)desktopBounds.Height - r.Y - r.Height;
+      if (desktopBounds.Y < 0)
+        r.Y += (nfloat)desktopBounds.Y;
+      return new Rectangle (r.X, r.Y, r.Width, r.Height);
+    }
 
-		public static CGRect FromDesktopRect (Rectangle r)
-		{
-			r.Y = (float)desktopBounds.Height - r.Y - r.Height;
-			if (desktopBounds.Y < 0)
-				r.Y += (float)desktopBounds.Y;
-			return new CGRect ((nfloat)r.X, (nfloat)r.Y, (nfloat)r.Width, (nfloat)r.Height);
-		}
-		
-		public override Rectangle GetScreenBounds (object backend)
-		{
-			var r = ((NSScreen)backend).Frame;
-			return ToDesktopRect (r);
-		}
+    public static CGRect FromDesktopRect (Rectangle r)
+    {
+      r.Y = (float)desktopBounds.Height - r.Y - r.Height;
+      if (desktopBounds.Y < 0)
+        r.Y += (float)desktopBounds.Y;
+      return new CGRect ((nfloat)r.X, (nfloat)r.Y, (nfloat)r.Width, (nfloat)r.Height);
+    }
+    
+    public override Rectangle GetScreenBounds (object backend)
+    {
+      var r = ((NSScreen)backend).Frame;
+      return ToDesktopRect (r);
+    }
 
-		public override Rectangle GetScreenVisibleBounds (object backend)
-		{
-			var r = ((NSScreen)backend).VisibleFrame;
-			return ToDesktopRect (r);
-		}
+    public override Rectangle GetScreenVisibleBounds (object backend)
+    {
+      var r = ((NSScreen)backend).VisibleFrame;
+      return ToDesktopRect (r);
+    }
 
-		public override string GetScreenDeviceName (object backend)
-		{
-			return ((NSScreen)backend).DeviceDescription ["NSScreenNumber"].ToString ();
-		}
+    public override string GetScreenDeviceName (object backend)
+    {
+      return ((NSScreen)backend).DeviceDescription ["NSScreenNumber"].ToString ();
+    }
 
-		public override double GetScaleFactor (object backend)
-		{
-			return ((NSScreen)backend).BackingScaleFactor;
-		}
-		
-		#endregion
-	}
+    public override double GetScaleFactor (object backend)
+    {
+      return ((NSScreen)backend).BackingScaleFactor;
+    }
+    
+    #endregion
+  }
 }
 

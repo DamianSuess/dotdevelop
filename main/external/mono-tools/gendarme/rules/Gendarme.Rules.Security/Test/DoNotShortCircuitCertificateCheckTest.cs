@@ -2,7 +2,7 @@
 // Unit tests for DoNotShortCircuitCertificateCheckRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -37,204 +37,204 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Security {
 
-	[TestFixture]
-	public class DoNotShortCircuitCertificateCheckTest : MethodRuleTestFixture<DoNotShortCircuitCertificateCheckRule> {
+  [TestFixture]
+  public class DoNotShortCircuitCertificateCheckTest : MethodRuleTestFixture<DoNotShortCircuitCertificateCheckRule> {
 
-		public void NonBoolReturnValue (int a, int b, int c, int d)
-		{
-		}
+    public void NonBoolReturnValue (int a, int b, int c, int d)
+    {
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
-			AssertRuleDoesNotApply<DoNotShortCircuitCertificateCheckTest> ("NonBoolReturnValue");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleMethods.ExternalMethod);
+      AssertRuleDoesNotApply<DoNotShortCircuitCertificateCheckTest> ("NonBoolReturnValue");
+    }
 
-		// e.g. an application where the local time source cannot be trusted
-		public class AllowExpiredCertificatePolicy : ICertificatePolicy {
+    // e.g. an application where the local time source cannot be trusted
+    public class AllowExpiredCertificatePolicy : ICertificatePolicy {
 
-			public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return ((uint) certificateProblem == ((uint) 0x800B0101));
-			}
-		}
+      public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return ((uint) certificateProblem == ((uint) 0x800B0101));
+      }
+    }
 
-		// e.g. an application that is specific to a (service using a) specific certificate
-		public class AllowSpecificCertificatePolicy : ICertificatePolicy {
+    // e.g. an application that is specific to a (service using a) specific certificate
+    public class AllowSpecificCertificatePolicy : ICertificatePolicy {
 
-			bool ICertificatePolicy.CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return (certificate.GetCertHashString () == "D62F48D013EE7FB58B79074512670D9C5B3A5DA9");
-			}
-		}
+      bool ICertificatePolicy.CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return (certificate.GetCertHashString () == "D62F48D013EE7FB58B79074512670D9C5B3A5DA9");
+      }
+    }
 
-		[Test]
-		public void PolicySuccess ()
-		{
-			AssertRuleSuccess<AllowExpiredCertificatePolicy> ("CheckValidationResult");
-			AssertRuleSuccess<AllowSpecificCertificatePolicy> ("System.Net.ICertificatePolicy.CheckValidationResult");
-		}
+    [Test]
+    public void PolicySuccess ()
+    {
+      AssertRuleSuccess<AllowExpiredCertificatePolicy> ("CheckValidationResult");
+      AssertRuleSuccess<AllowSpecificCertificatePolicy> ("System.Net.ICertificatePolicy.CheckValidationResult");
+    }
 
-		public class NotImplementedCertificatePolicy : ICertificatePolicy {
+    public class NotImplementedCertificatePolicy : ICertificatePolicy {
 
-			public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				throw new NotImplementedException ();
-			}
-		}
+      public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        throw new NotImplementedException ();
+      }
+    }
 
-		public class NullCertificatePolicy : ICertificatePolicy {
+    public class NullCertificatePolicy : ICertificatePolicy {
 
-			public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return true;
-			}
-		}
+      public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return true;
+      }
+    }
 
-		public class DualCertificatePolicy : ICertificatePolicy {
+    public class DualCertificatePolicy : ICertificatePolicy {
 
-			public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return true;
-			}
-		
-			bool ICertificatePolicy.CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return (request != null);
-			}
-		}
+      public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return true;
+      }
+    
+      bool ICertificatePolicy.CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return (request != null);
+      }
+    }
 
-		[Test]
-		public void PolicyFailure ()
-		{
-			AssertRuleFailure<NotImplementedCertificatePolicy> ("CheckValidationResult", 1);
-			AssertRuleFailure<NullCertificatePolicy> ("CheckValidationResult", 1);
-			AssertRuleFailure<DualCertificatePolicy> ("CheckValidationResult", 1);
-			AssertRuleFailure<DualCertificatePolicy> ("System.Net.ICertificatePolicy.CheckValidationResult", 1);
-		}
+    [Test]
+    public void PolicyFailure ()
+    {
+      AssertRuleFailure<NotImplementedCertificatePolicy> ("CheckValidationResult", 1);
+      AssertRuleFailure<NullCertificatePolicy> ("CheckValidationResult", 1);
+      AssertRuleFailure<DualCertificatePolicy> ("CheckValidationResult", 1);
+      AssertRuleFailure<DualCertificatePolicy> ("System.Net.ICertificatePolicy.CheckValidationResult", 1);
+    }
 
-		public class DoesNotImplementICertificatePolicy {
+    public class DoesNotImplementICertificatePolicy {
 
-			public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return true;
-			}
-		}
+      public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return true;
+      }
+    }
 
-		public class ImplementICertificatePolicy : ICertificatePolicy {
+    public class ImplementICertificatePolicy : ICertificatePolicy {
 
-			public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return true;
-			}
+      public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return true;
+      }
 
-			public bool CheckValidationResultFalse (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return false;
-			}
-		}
+      public bool CheckValidationResultFalse (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return false;
+      }
+    }
 
-		[Test]
-		public void PolicyMisnamed ()
-		{
-			AssertRuleSuccess<DoesNotImplementICertificatePolicy> ("CheckValidationResult");
-			AssertRuleSuccess<ImplementICertificatePolicy> ("CheckValidationResultFalse");
-		}
+    [Test]
+    public void PolicyMisnamed ()
+    {
+      AssertRuleSuccess<DoesNotImplementICertificatePolicy> ("CheckValidationResult");
+      AssertRuleSuccess<ImplementICertificatePolicy> ("CheckValidationResultFalse");
+    }
 
-		public interface IMyPolicy : ICertificatePolicy {
-			string Name { get; }
-		}
+    public interface IMyPolicy : ICertificatePolicy {
+      string Name { get; }
+    }
 
-		abstract public class AbstractIndirectPolicy : IMyPolicy {
+    abstract public class AbstractIndirectPolicy : IMyPolicy {
 
-			bool result;
+      bool result;
 
-			public AbstractIndirectPolicy (bool value)
-			{
-				result = value;
-			}
+      public AbstractIndirectPolicy (bool value)
+      {
+        result = value;
+      }
 
-			public string Name {
-				get { return "My Policy"; }
-			}
+      public string Name {
+        get { return "My Policy"; }
+      }
 
-			protected bool Result {
-				get { return result; }
-			}
+      protected bool Result {
+        get { return result; }
+      }
 
-			abstract public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem);
-		}
+      abstract public bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem);
+    }
 
-		public class IndirectPolicy : AbstractIndirectPolicy {
+    public class IndirectPolicy : AbstractIndirectPolicy {
 
-			public IndirectPolicy ()
-				: base (false)
-			{
-			}
+      public IndirectPolicy ()
+        : base (false)
+      {
+      }
 
-			public override bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
-			{
-				return Result;
-			}
-		}
+      public override bool CheckValidationResult (ServicePoint srvPoint, X509Certificate certificate, WebRequest request, int certificateProblem)
+      {
+        return Result;
+      }
+    }
 
-		[Test]
-		public void PolicyIndirect ()
-		{
-			AssertRuleDoesNotApply<AbstractIndirectPolicy> ("CheckValidationResult");
-			AssertRuleFailure<IndirectPolicy> ("CheckValidationResult", 1);
-		}
+    [Test]
+    public void PolicyIndirect ()
+    {
+      AssertRuleDoesNotApply<AbstractIndirectPolicy> ("CheckValidationResult");
+      AssertRuleFailure<IndirectPolicy> ("CheckValidationResult", 1);
+    }
 
-		public bool AllowAnyNameRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
-		{
-			return (sslPolicyErrors == SslPolicyErrors.RemoteCertificateNameMismatch);
-		}
+    public bool AllowAnyNameRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+      return (sslPolicyErrors == SslPolicyErrors.RemoteCertificateNameMismatch);
+    }
 
-		public bool AllowExpiredRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
-		{
-			return (chain.ChainStatus [0].Status == X509ChainStatusFlags.NotTimeValid); 
-		}
+    public bool AllowExpiredRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+      return (chain.ChainStatus [0].Status == X509ChainStatusFlags.NotTimeValid); 
+    }
 
-		public bool AllowSpecificCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
-		{
-			return (certificate.GetCertHashString () == "D62F48D013EE7FB58B79074512670D9C5B3A5DA9");
-		}
+    public bool AllowSpecificCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+      return (certificate.GetCertHashString () == "D62F48D013EE7FB58B79074512670D9C5B3A5DA9");
+    }
 
-		[Test]
-		public void CallbackSuccess ()
-		{
-			AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("AllowAnyNameRemoteCertificateValidation");
-			AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("AllowExpiredRemoteCertificateValidation");
-			AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("AllowSpecificCertificateValidation");
-		}
+    [Test]
+    public void CallbackSuccess ()
+    {
+      AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("AllowAnyNameRemoteCertificateValidation");
+      AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("AllowExpiredRemoteCertificateValidation");
+      AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("AllowSpecificCertificateValidation");
+    }
 
-		public bool NotImplementedRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
-		{
-			throw new NotImplementedException ();
-		}
+    public bool NotImplementedRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+      throw new NotImplementedException ();
+    }
 
-		public bool NullRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
-		{
-			return true;
-		}
+    public bool NullRemoteCertificateValidation (object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    {
+      return true;
+    }
 
-		[Test]
-		public void CallbackFailure ()
-		{
-			AssertRuleFailure<DoNotShortCircuitCertificateCheckTest> ("NotImplementedRemoteCertificateValidation", 1);
-			AssertRuleFailure<DoNotShortCircuitCertificateCheckTest> ("NullRemoteCertificateValidation", 1);
-		}
+    [Test]
+    public void CallbackFailure ()
+    {
+      AssertRuleFailure<DoNotShortCircuitCertificateCheckTest> ("NotImplementedRemoteCertificateValidation", 1);
+      AssertRuleFailure<DoNotShortCircuitCertificateCheckTest> ("NullRemoteCertificateValidation", 1);
+    }
 
-		public bool BoolReturnValue (int a, int b, int c, int d)
-		{
-			return false;
-		}
+    public bool BoolReturnValue (int a, int b, int c, int d)
+    {
+      return false;
+    }
 
-		[Test]
-		public void NoneSuccess ()
-		{
-			AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("BoolReturnValue");
-		}
-	}
+    [Test]
+    public void NoneSuccess ()
+    {
+      AssertRuleSuccess<DoNotShortCircuitCertificateCheckTest> ("BoolReturnValue");
+    }
+  }
 }

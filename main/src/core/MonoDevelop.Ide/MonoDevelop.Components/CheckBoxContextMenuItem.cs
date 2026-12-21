@@ -28,23 +28,23 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	public class CheckBoxContextMenuItem: ContextMenuItem
-	{
-		public CheckBoxContextMenuItem ()
-		{
-		}
+  public class CheckBoxContextMenuItem: ContextMenuItem
+  {
+    public CheckBoxContextMenuItem ()
+    {
+    }
 
-		public CheckBoxContextMenuItem (string label)
-		{
-			Label = label;
-		}
+    public CheckBoxContextMenuItem (string label)
+    {
+      Label = label;
+    }
 
-		public bool Checked { get; set; }
+    public bool Checked { get; set; }
 
-		protected override void DoClick ()
-		{
-			this.Checked = !this.Checked;
-			base.DoClick ();
-		}
-	}
+    protected override void DoClick ()
+    {
+      this.Checked = !this.Checked;
+      base.DoClick ();
+    }
+  }
 }

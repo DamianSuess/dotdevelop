@@ -35,205 +35,205 @@ using UnitTests;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class ProgressMonitorTests
-	{
-		[Test]
-		public void TestReportObject ()
-		{
-			var m = new ReportObjectMonitor ();
-			var foo = new object ();
-			m.ReportObject (foo);
-			Assert.IsTrue (m.ReportedObjects.Contains (foo));
-		}
+  [TestFixture]
+  public class ProgressMonitorTests
+  {
+    [Test]
+    public void TestReportObject ()
+    {
+      var m = new ReportObjectMonitor ();
+      var foo = new object ();
+      m.ReportObject (foo);
+      Assert.IsTrue (m.ReportedObjects.Contains (foo));
+    }
 
-		[Test]
-		public void TestReportObjectToFollowers ()
-		{
-			var main = new ProgressMonitor ();
-			var m = new ReportObjectMonitor ();
-			var agr = new AggregatedProgressMonitor (main, m);
-			var foo = new object ();
-			agr.ReportObject (foo);
-			Assert.IsTrue (m.ReportedObjects.Contains (foo));
-		}
+    [Test]
+    public void TestReportObjectToFollowers ()
+    {
+      var main = new ProgressMonitor ();
+      var m = new ReportObjectMonitor ();
+      var agr = new AggregatedProgressMonitor (main, m);
+      var foo = new object ();
+      agr.ReportObject (foo);
+      Assert.IsTrue (m.ReportedObjects.Contains (foo));
+    }
 
-		[Test]
-		public void TestLogObject ()
-		{
-			var m = new ReportObjectMonitor ();
-			var foo = new object ();
-			m.Log.Write ("one");
-			m.LogObject (foo);
-			m.Log.Write ("two");
-			Assert.AreEqual (3, m.LoggedObjects.Count);
-			Assert.AreEqual ("one", m.LoggedObjects [0]);
-			Assert.AreSame (foo, m.LoggedObjects [1]);
-			Assert.AreEqual ("two", m.LoggedObjects [2]);
-		}
+    [Test]
+    public void TestLogObject ()
+    {
+      var m = new ReportObjectMonitor ();
+      var foo = new object ();
+      m.Log.Write ("one");
+      m.LogObject (foo);
+      m.Log.Write ("two");
+      Assert.AreEqual (3, m.LoggedObjects.Count);
+      Assert.AreEqual ("one", m.LoggedObjects [0]);
+      Assert.AreSame (foo, m.LoggedObjects [1]);
+      Assert.AreEqual ("two", m.LoggedObjects [2]);
+    }
 
-		[Test]
-		public void TestLogObjectToFollowers ()
-		{
-			var main = new ProgressMonitor ();
-			var m = new ReportObjectMonitor ();
-			var agr = new AggregatedProgressMonitor (main, m);
-			var foo = new object ();
-			agr.Log.Write ("one");
-			agr.LogObject (foo);
-			agr.Log.Write ("two");
-			Assert.AreEqual (3, m.LoggedObjects.Count);
-			Assert.AreEqual ("one", m.LoggedObjects [0]);
-			Assert.AreSame (foo, m.LoggedObjects [1]);
-			Assert.AreEqual ("two", m.LoggedObjects [2]);
-		}
+    [Test]
+    public void TestLogObjectToFollowers ()
+    {
+      var main = new ProgressMonitor ();
+      var m = new ReportObjectMonitor ();
+      var agr = new AggregatedProgressMonitor (main, m);
+      var foo = new object ();
+      agr.Log.Write ("one");
+      agr.LogObject (foo);
+      agr.Log.Write ("two");
+      Assert.AreEqual (3, m.LoggedObjects.Count);
+      Assert.AreEqual ("one", m.LoggedObjects [0]);
+      Assert.AreSame (foo, m.LoggedObjects [1]);
+      Assert.AreEqual ("two", m.LoggedObjects [2]);
+    }
 
-		[Test]
-		public void TestLogObjectSplit ()
-		{
-			var m = new ReportObjectMonitor ();
-			m.BeginTask (2);
-			var p1 = m.BeginAsyncStep (1);
-			var p2 = m.BeginAsyncStep (1);
+    [Test]
+    public void TestLogObjectSplit ()
+    {
+      var m = new ReportObjectMonitor ();
+      m.BeginTask (2);
+      var p1 = m.BeginAsyncStep (1);
+      var p2 = m.BeginAsyncStep (1);
 
-			var foo = new object ();
-			p2.LogObject (foo);
-			p2.Log.Write ("two");
-			p1.Log.Write ("one");
+      var foo = new object ();
+      p2.LogObject (foo);
+      p2.Log.Write ("two");
+      p1.Log.Write ("one");
 
-			p1.Dispose ();
-			p2.Dispose ();
+      p1.Dispose ();
+      p2.Dispose ();
 
-			Assert.AreEqual (3, m.LoggedObjects.Count);
-			Assert.AreEqual ("one", m.LoggedObjects [0]);
-			Assert.AreSame (foo, m.LoggedObjects [1]);
-			Assert.AreEqual ("two", m.LoggedObjects [2]);
-		}
+      Assert.AreEqual (3, m.LoggedObjects.Count);
+      Assert.AreEqual ("one", m.LoggedObjects [0]);
+      Assert.AreSame (foo, m.LoggedObjects [1]);
+      Assert.AreEqual ("two", m.LoggedObjects [2]);
+    }
 
-		[Test]
-		public void TestLogSynchronizationContextThroughWrites ()
-		{
-			using (var ctx = new TestSingleThreadSynchronizationContext ()) {
-				int offset;
+    [Test]
+    public void TestLogSynchronizationContextThroughWrites ()
+    {
+      using (var ctx = new TestSingleThreadSynchronizationContext ()) {
+        int offset;
 
-				using (var mon = new ChainedProgressMonitor (ctx)) {
-					// These call once into Write.
-					mon.Log.Write ("a");
-					Assert.AreEqual (1, ctx.CallCount);
+        using (var mon = new ChainedProgressMonitor (ctx)) {
+          // These call once into Write.
+          mon.Log.Write ("a");
+          Assert.AreEqual (1, ctx.CallCount);
 
-					mon.Log.Write ('a');
-					Assert.AreEqual (2, ctx.CallCount);
+          mon.Log.Write ('a');
+          Assert.AreEqual (2, ctx.CallCount);
 
-					mon.Log.Write (new [] { 'a' }, 0, 1);
-					Assert.AreEqual (3, ctx.CallCount);
+          mon.Log.Write (new [] { 'a' }, 0, 1);
+          Assert.AreEqual (3, ctx.CallCount);
 
-					offset = 3;
+          offset = 3;
 
-					// This calls twice into Write in newer versions of the BCL,
-					//  and once in older versions.
-					mon.Log.WriteLine ("a");
-					Assert.IsTrue (ctx.CallCount - offset <= 2, "WriteLine should produce 1-2 calls");
-					offset = ctx.CallCount;
+          // This calls twice into Write in newer versions of the BCL,
+          //  and once in older versions.
+          mon.Log.WriteLine ("a");
+          Assert.IsTrue (ctx.CallCount - offset <= 2, "WriteLine should produce 1-2 calls");
+          offset = ctx.CallCount;
 
-					// These 2 call twice into Write.
-					mon.Log.WriteLine ('a');
-					Assert.AreEqual (2, ctx.CallCount - offset);
-					offset = ctx.CallCount;
+          // These 2 call twice into Write.
+          mon.Log.WriteLine ('a');
+          Assert.AreEqual (2, ctx.CallCount - offset);
+          offset = ctx.CallCount;
 
-					mon.Log.WriteLine (new [] { 'a' }, 0, 1);
-					Assert.AreEqual (2, ctx.CallCount - offset);
-					offset = ctx.CallCount;
+          mon.Log.WriteLine (new [] { 'a' }, 0, 1);
+          Assert.AreEqual (2, ctx.CallCount - offset);
+          offset = ctx.CallCount;
 
-					// Flush performs one call
-					mon.Log.Flush ();
-					Assert.AreEqual (1, ctx.CallCount - offset);
-					offset = ctx.CallCount;
-				}
+          // Flush performs one call
+          mon.Log.Flush ();
+          Assert.AreEqual (1, ctx.CallCount - offset);
+          offset = ctx.CallCount;
+        }
 
-				// Once for completed, once for Dispose.
-				Assert.AreEqual (2, ctx.CallCount - offset);
-			}
-		}
-	}
+        // Once for completed, once for Dispose.
+        Assert.AreEqual (2, ctx.CallCount - offset);
+      }
+    }
+  }
 
-	class ChainedProgressMonitor : ProgressMonitor
-	{
-		readonly CustomWriter underlyingLog;
-		public ChainedProgressMonitor (TestSingleThreadSynchronizationContext ctx) : base (ctx)
-		{
-			Log = underlyingLog = new CustomWriter (ctx);
-		}
+  class ChainedProgressMonitor : ProgressMonitor
+  {
+    readonly CustomWriter underlyingLog;
+    public ChainedProgressMonitor (TestSingleThreadSynchronizationContext ctx) : base (ctx)
+    {
+      Log = underlyingLog = new CustomWriter (ctx);
+    }
 
-		protected override void OnDispose (bool disposing)
-		{
-			underlyingLog.Dispose ();
-			base.OnDispose (disposing);
-		}
+    protected override void OnDispose (bool disposing)
+    {
+      underlyingLog.Dispose ();
+      base.OnDispose (disposing);
+    }
 
-		class CustomWriter : System.IO.TextWriter
-		{
-			TestSingleThreadSynchronizationContext ctx;
-			public CustomWriter (TestSingleThreadSynchronizationContext ctx)
-			{
-				this.ctx = ctx;
-			}
+    class CustomWriter : System.IO.TextWriter
+    {
+      TestSingleThreadSynchronizationContext ctx;
+      public CustomWriter (TestSingleThreadSynchronizationContext ctx)
+      {
+        this.ctx = ctx;
+      }
 
-			public override void Flush ()
-			{
-				Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
-				base.Flush ();
-			}
+      public override void Flush ()
+      {
+        Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
+        base.Flush ();
+      }
 
-			public override void Write (char value)
-			{
-				Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
-				base.Write (value);
-			}
+      public override void Write (char value)
+      {
+        Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
+        base.Write (value);
+      }
 
-			public override void Close ()
-			{
-				Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
-				base.Close ();
-			}
+      public override void Close ()
+      {
+        Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
+        base.Close ();
+      }
 
-			public override void Write (string value)
-			{
-				Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
-				base.Write (value);
-			}
+      public override void Write (string value)
+      {
+        Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
+        base.Write (value);
+      }
 
-			public override void Write (char [] buffer, int index, int count)
-			{
-				Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
-				base.Write (buffer, index, count);
-			}
+      public override void Write (char [] buffer, int index, int count)
+      {
+        Assert.AreEqual (ctx.Thread, Thread.CurrentThread);
+        base.Write (buffer, index, count);
+      }
 
-			public override Encoding Encoding => Encoding.Default;
-		}
-	}
+      public override Encoding Encoding => Encoding.Default;
+    }
+  }
 
-	class ReportObjectMonitor: ProgressMonitor
-	{
-		public List<object> ReportedObjects = new List<object> ();
+  class ReportObjectMonitor: ProgressMonitor
+  {
+    public List<object> ReportedObjects = new List<object> ();
 
-		public List<object> LoggedObjects = new List<object> ();
+    public List<object> LoggedObjects = new List<object> ();
 
         protected override void OnObjectReported(object statusObject)
         {
-			ReportedObjects.Add (statusObject);
-			base.OnObjectReported(statusObject);
+      ReportedObjects.Add (statusObject);
+      base.OnObjectReported(statusObject);
         }
 
         protected override void OnWriteLog(string message)
         {
-			LoggedObjects.Add (message);
-			base.OnWriteLog(message);
+      LoggedObjects.Add (message);
+      base.OnWriteLog(message);
         }
 
         protected override void OnWriteLogObject(object logObject)
         {
-			LoggedObjects.Add (logObject);
-			base.OnWriteLogObject(logObject);
+      LoggedObjects.Add (logObject);
+      base.OnWriteLogObject(logObject);
         }
     }
 }

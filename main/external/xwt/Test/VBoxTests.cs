@@ -27,12 +27,12 @@ using System;
 
 namespace Xwt
 {
-	public class VBoxTests: WidgetTests
-	{
-		public override Widget CreateWidget ()
-		{
-			return new VBox ();
-		}
-	}
+  public class VBoxTests: WidgetTests
+  {
+    public override Widget CreateWidget ()
+    {
+      return new VBox ();
+    }
+  }
 }
 

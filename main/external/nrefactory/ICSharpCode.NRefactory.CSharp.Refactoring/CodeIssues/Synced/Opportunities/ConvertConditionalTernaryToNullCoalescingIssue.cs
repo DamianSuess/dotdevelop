@@ -31,84 +31,84 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	/// <summary>
-	/// Checks for "a != null ? a : other"<expr>
-	/// Converts to: "a ?? other"<expr>
-	/// </summary>
-	[IssueDescription("'?:' expression can be converted to '??' expression",
-	                  Description="'?:' expression can be converted to '??' expression.",
-	                  Category = IssueCategories.Opportunities,
-	                  Severity = Severity.Suggestion,
-	                  AnalysisDisableKeyword = "ConvertConditionalTernaryToNullCoalescing")]
-	public class ConvertConditionalTernaryToNullCoalescingIssue : GatherVisitorCodeIssueProvider
-	{
-		static readonly Pattern unequalPattern = new Choice {
-			// a != null ? a : other
-			new ConditionalExpression(
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"), BinaryOperatorType.InEquality, new NullReferenceExpression()),
-				new Backreference("a"),
-				new AnyNode("other")
-			),
+  /// <summary>
+  /// Checks for "a != null ? a : other"<expr>
+  /// Converts to: "a ?? other"<expr>
+  /// </summary>
+  [IssueDescription("'?:' expression can be converted to '??' expression",
+                    Description="'?:' expression can be converted to '??' expression.",
+                    Category = IssueCategories.Opportunities,
+                    Severity = Severity.Suggestion,
+                    AnalysisDisableKeyword = "ConvertConditionalTernaryToNullCoalescing")]
+  public class ConvertConditionalTernaryToNullCoalescingIssue : GatherVisitorCodeIssueProvider
+  {
+    static readonly Pattern unequalPattern = new Choice {
+      // a != null ? a : other
+      new ConditionalExpression(
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"), BinaryOperatorType.InEquality, new NullReferenceExpression()),
+        new Backreference("a"),
+        new AnyNode("other")
+      ),
 
-			// obj != null ? (Type)obj : other
-			new ConditionalExpression(
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("obj"), BinaryOperatorType.InEquality, new NullReferenceExpression()),
-				new NamedNode("a", new CastExpression(new AnyNode(), new Backreference("obj"))),
-				new AnyNode("other")
-			)
+      // obj != null ? (Type)obj : other
+      new ConditionalExpression(
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("obj"), BinaryOperatorType.InEquality, new NullReferenceExpression()),
+        new NamedNode("a", new CastExpression(new AnyNode(), new Backreference("obj"))),
+        new AnyNode("other")
+      )
 
-		};
+    };
 
-		static readonly Pattern equalPattern = new Choice {
-			// a == null ? other : a
-			new ConditionalExpression(
-				PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"), BinaryOperatorType.Equality, new NullReferenceExpression()),
-				new AnyNode("other"),
-				new Backreference("a")
-			)
-		};
+    static readonly Pattern equalPattern = new Choice {
+      // a == null ? other : a
+      new ConditionalExpression(
+        PatternHelper.CommutativeOperatorWithOptionalParentheses(new AnyNode("a"), BinaryOperatorType.Equality, new NullReferenceExpression()),
+        new AnyNode("other"),
+        new Backreference("a")
+      )
+    };
 
-		
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
-		
-		class GatherVisitor : GatherVisitorBase<ConvertConditionalTernaryToNullCoalescingIssue>
-		{
+    
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
+    
+    class GatherVisitor : GatherVisitorBase<ConvertConditionalTernaryToNullCoalescingIssue>
+    {
 
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
-			{
-				Match m = unequalPattern.Match(conditionalExpression);
-				bool isEqual = false;
-				if (!m.Success) {
-					isEqual = true;
-					m = equalPattern.Match(conditionalExpression);
-				}
-				if (m.Success) {
-					var a = m.Get<Expression>("a").Single();
-					var other = m.Get<Expression>("other").Single();
+      public override void VisitConditionalExpression(ConditionalExpression conditionalExpression)
+      {
+        Match m = unequalPattern.Match(conditionalExpression);
+        bool isEqual = false;
+        if (!m.Success) {
+          isEqual = true;
+          m = equalPattern.Match(conditionalExpression);
+        }
+        if (m.Success) {
+          var a = m.Get<Expression>("a").Single();
+          var other = m.Get<Expression>("other").Single();
 
-					if (isEqual) {
-						var castExpression = other as CastExpression;
-						if (castExpression != null) {
-							a = new CastExpression(castExpression.Type.Clone(), a.Clone());
-							other = castExpression.Expression;
-						}
-					}
+          if (isEqual) {
+            var castExpression = other as CastExpression;
+            if (castExpression != null) {
+              a = new CastExpression(castExpression.Type.Clone(), a.Clone());
+              other = castExpression.Expression;
+            }
+          }
 
-					AddIssue(new CodeIssue(conditionalExpression, ctx.TranslateString("'?:' expression can be re-written as '??' expression"), new CodeAction (
-						ctx.TranslateString("Replace '?:'  operator with '??"), script => {
-							var expr = new BinaryOperatorExpression (a.Clone (), BinaryOperatorType.NullCoalescing, other.Clone ());
-							script.Replace (conditionalExpression, expr);
-						}, conditionalExpression)));
-				}
-				base.VisitConditionalExpression (conditionalExpression);
-			}
-		}
-	}
+          AddIssue(new CodeIssue(conditionalExpression, ctx.TranslateString("'?:' expression can be re-written as '??' expression"), new CodeAction (
+            ctx.TranslateString("Replace '?:'  operator with '??"), script => {
+              var expr = new BinaryOperatorExpression (a.Clone (), BinaryOperatorType.NullCoalescing, other.Clone ());
+              script.Replace (conditionalExpression, expr);
+            }, conditionalExpression)));
+        }
+        base.VisitConditionalExpression (conditionalExpression);
+      }
+    }
+  }
 }

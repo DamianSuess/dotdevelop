@@ -31,10 +31,10 @@ using ICSharpCode.NRefactory6.CSharp;
 
 namespace MonoDevelop.JSon
 {
-	class JSonIndentationTracker : IndentationTracker
-	{
-		readonly Ide.Editor.TextEditor data;
-		readonly CacheIndentEngine stateTracker;
+  class JSonIndentationTracker : IndentationTracker
+  {
+    readonly Ide.Editor.TextEditor data;
+    readonly CacheIndentEngine stateTracker;
 
         public override IndentationTrackerFeatures SupportedFeatures { 
             get {
@@ -42,35 +42,35 @@ namespace MonoDevelop.JSon
             }
         }
 
-		public JSonIndentationTracker(Ide.Editor.TextEditor data, CacheIndentEngine stateTracker)
-		{
-			this.data = data;
-			this.stateTracker = stateTracker;
-		}
+    public JSonIndentationTracker(Ide.Editor.TextEditor data, CacheIndentEngine stateTracker)
+    {
+      this.data = data;
+      this.stateTracker = stateTracker;
+    }
 
-		string GetIndentationString (DocumentLocation loc)
-		{
-			var line = data.GetLine (loc.Line);
-			if (line == null)
-				return "";
-			// Get context to the end of the line w/o changing the main engine's state
-			var offset = line.Offset;
-			string curIndent = line.GetIndentation (data);
-			try {
-				stateTracker.Update (data, Math.Min (data.Length, offset + Math.Min (line.Length, loc.Column - 1)));
-				int nlwsp = curIndent.Length;
-				if (!stateTracker.LineBeganInsideMultiLineComment || (nlwsp < line.LengthIncludingDelimiter && data.GetCharAt (offset + nlwsp) == '*'))
-					return stateTracker.ThisLineIndent;
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while indenting at "+ loc, e); 
-			}
-			return curIndent;
-		}
+    string GetIndentationString (DocumentLocation loc)
+    {
+      var line = data.GetLine (loc.Line);
+      if (line == null)
+        return "";
+      // Get context to the end of the line w/o changing the main engine's state
+      var offset = line.Offset;
+      string curIndent = line.GetIndentation (data);
+      try {
+        stateTracker.Update (data, Math.Min (data.Length, offset + Math.Min (line.Length, loc.Column - 1)));
+        int nlwsp = curIndent.Length;
+        if (!stateTracker.LineBeganInsideMultiLineComment || (nlwsp < line.LengthIncludingDelimiter && data.GetCharAt (offset + nlwsp) == '*'))
+          return stateTracker.ThisLineIndent;
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while indenting at "+ loc, e); 
+      }
+      return curIndent;
+    }
 
-		public override string GetIndentationString (int lineNumber)
-		{
-			return GetIndentationString (new DocumentLocation (lineNumber, 1));
-		}
-	}
+    public override string GetIndentationString (int lineNumber)
+    {
+      return GetIndentationString (new DocumentLocation (lineNumber, 1));
+    }
+  }
 }
 

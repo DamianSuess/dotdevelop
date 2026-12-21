@@ -32,14 +32,14 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.AddIns
 {
-	[ExtensionNode("Assembly")]
-	public class AssemblyExtensionNode: TypeExtensionNode
-	{
-		[NodeAttribute ("file", Required=true)]
-		string file = null;
-		
-		public string FileName {
-			get { return file; }
-		}
-	}
+  [ExtensionNode("Assembly")]
+  public class AssemblyExtensionNode: TypeExtensionNode
+  {
+    [NodeAttribute ("file", Required=true)]
+    string file = null;
+    
+    public string FileName {
+      get { return file; }
+    }
+  }
 }

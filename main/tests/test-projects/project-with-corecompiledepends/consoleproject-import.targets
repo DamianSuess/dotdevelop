@@ -9,7 +9,7 @@
     <WriteLinesToFile File="GeneratedFile.g.cs" Lines="hello" Overwrite="true" />
     <ItemGroup Condition="Exists('GeneratedFile.g.cs')">
         <Compile Include="GeneratedFile.g.cs" />
-		<Analyzer Include="GeneratedAnalyzer.g.dll" />
+    <Analyzer Include="GeneratedAnalyzer.g.dll" />
     </ItemGroup>
   </Target>
 </Project>

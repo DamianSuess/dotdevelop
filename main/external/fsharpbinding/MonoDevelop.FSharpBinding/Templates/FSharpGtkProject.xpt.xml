@@ -2,48 +2,48 @@
 
 <Template originator="Ihor Sihuta" created="2012/08/05">
 
-	<TemplateConfiguration>
-		<_Name>Gtk# 2.0 Project</_Name>
-		<_Description>Create an F# desktop application (using Gtk# 2.0 and .NET 4.0).</_Description>
-		<Category>other/net/general</Category>
-		<Icon>md-gui-project</Icon>
-		<Image id="md-gui-project" />
-		<LanguageName>F#</LanguageName>
-		<GroupId>md-gtk-project</GroupId>
-	</TemplateConfiguration>
+  <TemplateConfiguration>
+    <_Name>Gtk# 2.0 Project</_Name>
+    <_Description>Create an F# desktop application (using Gtk# 2.0 and .NET 4.0).</_Description>
+    <Category>other/net/general</Category>
+    <Icon>md-gui-project</Icon>
+    <Image id="md-gui-project" />
+    <LanguageName>F#</LanguageName>
+    <GroupId>md-gtk-project</GroupId>
+  </TemplateConfiguration>
 
-	<Actions>
-		<Open filename="Main.fs" />
-	</Actions>
+  <Actions>
+    <Open filename="Main.fs" />
+  </Actions>
 
-	<Combine name="${ProjectName}" directory=".">
-		<Options>
-			<StartupProject>${ProjectName}</StartupProject>
-		</Options>
+  <Combine name="${ProjectName}" directory=".">
+    <Options>
+      <StartupProject>${ProjectName}</StartupProject>
+    </Options>
 
-		<Project name = "${ProjectName}" directory = ".">
-			<Options Target = "WinExe" TargetFrameworkVersion="4.5.1" />
+    <Project name = "${ProjectName}" directory = ".">
+      <Options Target = "WinExe" TargetFrameworkVersion="4.5.1" />
 
-			<References>
+      <References>
         <Reference type="Package" refto="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-				<Reference type="Package" refto="System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+        <Reference type="Package" refto="System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
         <Reference type="Package" refto="System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-				<Reference type="Package" SpecificVersion="false" refto="gtk-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
-				<Reference type="Package" SpecificVersion="false" refto="gdk-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
-				<Reference type="Package" SpecificVersion="false" refto="glib-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
-				<Reference type="Package" SpecificVersion="false" refto="glade-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
-				<Reference type="Package" SpecificVersion="false" refto="pango-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
-				<Reference type="Package" SpecificVersion="false" refto="atk-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
-			</References>
+        <Reference type="Package" SpecificVersion="false" refto="gtk-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
+        <Reference type="Package" SpecificVersion="false" refto="gdk-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
+        <Reference type="Package" SpecificVersion="false" refto="glib-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
+        <Reference type="Package" SpecificVersion="false" refto="glade-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
+        <Reference type="Package" SpecificVersion="false" refto="pango-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
+        <Reference type="Package" SpecificVersion="false" refto="atk-sharp, Version=2.4.0.0, Culture=neutral, PublicKeyToken=35e10195dab3c99f" />
+      </References>
 
       <Packages requireLicenseAcceptance="false">
         <Package Id="FSharp.Core" Version="4.5.4" local="true" />
       </Packages>
-			<Files>
+      <Files>
 
-			<!-- A window template -->
+      <!-- A window template -->
 
-				<FileTemplateReference TemplateID="FSharpAssemblyInfo" name="AssemblyInfo.fs" />
+        <FileTemplateReference TemplateID="FSharpAssemblyInfo" name="AssemblyInfo.fs" />
                 <File name="MainWindow.fs">
 <![CDATA[namespace ${Namespace}
 
@@ -62,7 +62,7 @@
             member this.OnDeleteEvent(o,e:DeleteEventArgs) =
                 Application.Quit ()
                 e.RetVal <- true]]>
-				</File>
+        </File>
 
              <File name="Main.fs">
                 <![CDATA[namespace ${ProjectName}
@@ -80,7 +80,7 @@
             0
 ]]>
              </File>
-			</Files>
-		</Project>
-	</Combine>
+      </Files>
+    </Project>
+  </Combine>
 </Template>

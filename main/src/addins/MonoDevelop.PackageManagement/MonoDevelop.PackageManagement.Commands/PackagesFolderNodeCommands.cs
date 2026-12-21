@@ -26,9 +26,9 @@
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal enum PackagesFolderNodeCommands
-	{
-		ReinstallAllPackagesInProject
-	}
+  internal enum PackagesFolderNodeCommands
+  {
+    ReinstallAllPackagesInProject
+  }
 }
 

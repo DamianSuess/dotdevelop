@@ -30,42 +30,42 @@ using System.Linq;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	class TextEditorExtensionNode: TypeExtensionNode
-	{
-		[NodeAttribute (Description="Comma separated list of file extensions to which this editor extension applies. It applies to all if none is specified.")]
-		string[] fileExtensions;
-		
-		[NodeAttribute (Description="Comma separated list of mime types to which this editor extension applies. It applies to all if none is specified.")]
-		string[] mimeTypes;
-		
-		public string[] FileExtensions {
-			get { return this.fileExtensions; }
-			set { this.fileExtensions = value; }
-		}
+  class TextEditorExtensionNode: TypeExtensionNode
+  {
+    [NodeAttribute (Description="Comma separated list of file extensions to which this editor extension applies. It applies to all if none is specified.")]
+    string[] fileExtensions;
+    
+    [NodeAttribute (Description="Comma separated list of mime types to which this editor extension applies. It applies to all if none is specified.")]
+    string[] mimeTypes;
+    
+    public string[] FileExtensions {
+      get { return this.fileExtensions; }
+      set { this.fileExtensions = value; }
+    }
 
-		public string[] MimeTypes {
-			get { return this.mimeTypes; }
-			set { this.mimeTypes = value; }
-		}
-		
-		public bool Supports (string fileName, string[] mimetypeChain)
-		{
-			if (fileExtensions != null && fileExtensions.Length > 0) {
-				string ext = System.IO.Path.GetExtension (fileName);
-				return fileExtensions.Any (fe => string.Compare (fe, ext, StringComparison.OrdinalIgnoreCase) == 0);
-			}
+    public string[] MimeTypes {
+      get { return this.mimeTypes; }
+      set { this.mimeTypes = value; }
+    }
+    
+    public bool Supports (string fileName, string[] mimetypeChain)
+    {
+      if (fileExtensions != null && fileExtensions.Length > 0) {
+        string ext = System.IO.Path.GetExtension (fileName);
+        return fileExtensions.Any (fe => string.Compare (fe, ext, StringComparison.OrdinalIgnoreCase) == 0);
+      }
 
-			if (mimeTypes != null && mimeTypes.Length > 0) {
-				foreach (string t in mimeTypes)
-					foreach (string m in mimetypeChain)
-						if (m == t)
-							return true;
-				return false;
-			}
-			
-			// No constraints on the file
-			return true;
-		}
-	}
+      if (mimeTypes != null && mimeTypes.Length > 0) {
+        foreach (string t in mimeTypes)
+          foreach (string m in mimetypeChain)
+            if (m == t)
+              return true;
+        return false;
+      }
+      
+      // No constraints on the file
+      return true;
+    }
+  }
 }
 

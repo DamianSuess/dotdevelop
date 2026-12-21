@@ -29,80 +29,80 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class ConvertForeachToForTests : ContextActionTestBase
-	{
-		[Test]
-		public void TestArray ()
-		{
-			string result = RunContextAction (
-				new ConvertForeachToForAction (),
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (string[] args)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		$foreach (var v in args) {" + Environment.NewLine +
-				"			Console.WriteLine (v);" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (string[] args)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		for (int i = 0; i < args.Length; i++) {" + Environment.NewLine +
-				"			var v = args [i];" + Environment.NewLine +
-				"			Console.WriteLine (v);" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		[Test]
-		public void TestListOfT ()
-		{
-			string result = RunContextAction (
-				new ConvertForeachToForAction (),
-				"using System;" + Environment.NewLine +
-				"using System.Collections.Generic;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (List<string> args)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		$foreach (var v in args) {" + Environment.NewLine +
-				"			Console.WriteLine (v);" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"using System;" + Environment.NewLine +
-				"using System.Collections.Generic;" + Environment.NewLine +
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	void Test (List<string> args)" + Environment.NewLine +
-				"	{" + Environment.NewLine +
-				"		for (int i = 0; i < args.Count; i++) {" + Environment.NewLine +
-				"			var v = args [i];" + Environment.NewLine +
-				"			Console.WriteLine (v);" + Environment.NewLine +
-				"		}" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
+  [TestFixture]
+  public class ConvertForeachToForTests : ContextActionTestBase
+  {
+    [Test]
+    public void TestArray ()
+    {
+      string result = RunContextAction (
+        new ConvertForeachToForAction (),
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (string[] args)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		$foreach (var v in args) {" + Environment.NewLine +
+        "			Console.WriteLine (v);" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (string[] args)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		for (int i = 0; i < args.Length; i++) {" + Environment.NewLine +
+        "			var v = args [i];" + Environment.NewLine +
+        "			Console.WriteLine (v);" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    [Test]
+    public void TestListOfT ()
+    {
+      string result = RunContextAction (
+        new ConvertForeachToForAction (),
+        "using System;" + Environment.NewLine +
+        "using System.Collections.Generic;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (List<string> args)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		$foreach (var v in args) {" + Environment.NewLine +
+        "			Console.WriteLine (v);" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "using System;" + Environment.NewLine +
+        "using System.Collections.Generic;" + Environment.NewLine +
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	void Test (List<string> args)" + Environment.NewLine +
+        "	{" + Environment.NewLine +
+        "		for (int i = 0; i < args.Count; i++) {" + Environment.NewLine +
+        "			var v = args [i];" + Environment.NewLine +
+        "			Console.WriteLine (v);" + Environment.NewLine +
+        "		}" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
 
-		/// <summary>
-		/// Bug 9876 - Convert to for loop created invalid code if iteration variable is called i
-		/// </summary>
-		[Test]
-		public void TestBug9876 ()
-		{
-			Test<ConvertForeachToForAction> (@"class TestClass
+    /// <summary>
+    /// Bug 9876 - Convert to for loop created invalid code if iteration variable is called i
+    /// </summary>
+    [Test]
+    public void TestBug9876 ()
+    {
+      Test<ConvertForeachToForAction> (@"class TestClass
 {
 	void TestMethod ()
 	{
@@ -125,12 +125,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
-	
-		[Test]
-		public void TestOptimizedForLoop ()
-		{
-			Test<ConvertForeachToForAction>(@"
+    }
+  
+    [Test]
+    public void TestOptimizedForLoop ()
+    {
+      Test<ConvertForeachToForAction>(@"
 class Test
 {
 	void Foo (object[] o)
@@ -150,12 +150,12 @@ class Test
 		}
 	}
 }", 1);
-		}
+    }
 
-		[Test]
-		public void TestEnumerableConversion ()
-		{
-			Test<ConvertForeachToForAction>(@"
+    [Test]
+    public void TestEnumerableConversion ()
+    {
+      Test<ConvertForeachToForAction>(@"
 using System;
 using System.Collections.Generic;
 
@@ -181,6 +181,6 @@ class Test
 		}
 	}
 }");
-		}
-	}
+    }
+  }
 }

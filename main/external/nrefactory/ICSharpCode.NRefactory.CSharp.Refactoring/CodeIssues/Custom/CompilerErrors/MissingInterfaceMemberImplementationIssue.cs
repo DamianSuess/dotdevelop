@@ -29,45 +29,45 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Missing interface members",
-		Description = "Searches for missing interface implementations",
-		Category = IssueCategories.CompilerErrors,
-		Severity = Severity.Error)]
-	public class MissingInterfaceMemberImplementationIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Missing interface members",
+    Description = "Searches for missing interface implementations",
+    Category = IssueCategories.CompilerErrors,
+    Severity = Severity.Error)]
+  public class MissingInterfaceMemberImplementationIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<MissingInterfaceMemberImplementationIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx)
-				: base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<MissingInterfaceMemberImplementationIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx)
+        : base (ctx)
+      {
+      }
 
-			public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
-			{
-				if (typeDeclaration.ClassType == ClassType.Interface || typeDeclaration.ClassType == ClassType.Enum)
-					return;
-				base.VisitTypeDeclaration(typeDeclaration);
-				var rr = ctx.Resolve(typeDeclaration);
-				if (rr.IsError)
-					return;
-				foreach (var baseType in typeDeclaration.BaseTypes) {
-					var bt = ctx.Resolve(baseType);
-					if (bt.IsError || bt.Type.Kind != TypeKind.Interface)
-						continue;
-					bool interfaceMissing;
-					var toImplement = ImplementInterfaceAction.CollectMembersToImplement(rr.Type.GetDefinition(), bt.Type, false, out interfaceMissing);
-					if (toImplement.Count == 0)
-						continue;
+      public override void VisitTypeDeclaration(TypeDeclaration typeDeclaration)
+      {
+        if (typeDeclaration.ClassType == ClassType.Interface || typeDeclaration.ClassType == ClassType.Enum)
+          return;
+        base.VisitTypeDeclaration(typeDeclaration);
+        var rr = ctx.Resolve(typeDeclaration);
+        if (rr.IsError)
+          return;
+        foreach (var baseType in typeDeclaration.BaseTypes) {
+          var bt = ctx.Resolve(baseType);
+          if (bt.IsError || bt.Type.Kind != TypeKind.Interface)
+            continue;
+          bool interfaceMissing;
+          var toImplement = ImplementInterfaceAction.CollectMembersToImplement(rr.Type.GetDefinition(), bt.Type, false, out interfaceMissing);
+          if (toImplement.Count == 0)
+            continue;
 
-					AddIssue(new CodeIssue(baseType, ctx.TranslateString("Missing interface member implementations")) { ActionProvider = { typeof(ImplementInterfaceAction), typeof(ImplementInterfaceExplicitAction)} });
-				}
-			}
-		}
-	}
+          AddIssue(new CodeIssue(baseType, ctx.TranslateString("Missing interface member implementations")) { ActionProvider = { typeof(ImplementInterfaceAction), typeof(ImplementInterfaceExplicitAction)} });
+        }
+      }
+    }
+  }
 }
 

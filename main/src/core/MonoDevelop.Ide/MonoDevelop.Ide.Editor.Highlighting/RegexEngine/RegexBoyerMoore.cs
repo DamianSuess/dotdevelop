@@ -15,16 +15,16 @@
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
 {
-	using System;
-	using System.Text;
-	using System.Collections;
-	using System.Diagnostics;
-	using System.Globalization;
-	using MonoDevelop.Core.Text;
+  using System;
+  using System.Text;
+  using System.Collections;
+  using System.Diagnostics;
+  using System.Globalization;
+  using MonoDevelop.Core.Text;
 
-	[Obsolete ("Old editor")]
-	internal sealed class RegexBoyerMoore
-	{
+  [Obsolete ("Old editor")]
+  internal sealed class RegexBoyerMoore
+  {
         internal int[] _positive;
         internal int[] _negativeASCII;
         internal int[][] _negativeUnicode;
@@ -247,7 +247,7 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine
                     return true;
                 }
                 else {
-				return(0 == String.CompareOrdinal(_pattern, text.Substring (index, _pattern.Length)));
+        return(0 == String.CompareOrdinal(_pattern, text.Substring (index, _pattern.Length)));
                 }                            
         }
         

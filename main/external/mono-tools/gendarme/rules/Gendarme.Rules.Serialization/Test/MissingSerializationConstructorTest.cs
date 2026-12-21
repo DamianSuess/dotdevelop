@@ -2,7 +2,7 @@
 // Unit tests for MissingSerializationConstructorRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -35,87 +35,87 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Serialization {
 
-	[Serializable]
-	public class ClassWithoutConstructor : ISerializable {
+  [Serializable]
+  public class ClassWithoutConstructor : ISerializable {
 
-		public void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	[Serializable]
-	public class UnsealedClassWrongCtorVisibility : ISerializable {
+  [Serializable]
+  public class UnsealedClassWrongCtorVisibility : ISerializable {
 
-		public UnsealedClassWrongCtorVisibility (SerializationInfo info, StreamingContext context)
-		{
-		}
+    public UnsealedClassWrongCtorVisibility (SerializationInfo info, StreamingContext context)
+    {
+    }
 
-		public void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	[Serializable]
-	public sealed class SealedClassWrongCtorVisibility : ISerializable {
+  [Serializable]
+  public sealed class SealedClassWrongCtorVisibility : ISerializable {
 
-		protected SealedClassWrongCtorVisibility (SerializationInfo info, StreamingContext context)
-		{
-		}
+    protected SealedClassWrongCtorVisibility (SerializationInfo info, StreamingContext context)
+    {
+    }
 
-		public void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	[Serializable]
-	public class PerfectUnsealedClass : ISerializable {
+  [Serializable]
+  public class PerfectUnsealedClass : ISerializable {
 
-		protected PerfectUnsealedClass (SerializationInfo info, StreamingContext context)
-		{
-		}
+    protected PerfectUnsealedClass (SerializationInfo info, StreamingContext context)
+    {
+    }
 
-		public void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	[Serializable]
-	public sealed class PerfectSealedClass : ISerializable {
+  [Serializable]
+  public sealed class PerfectSealedClass : ISerializable {
 
-		private PerfectSealedClass (SerializationInfo info, StreamingContext context)
-		{
-		}
+    private PerfectSealedClass (SerializationInfo info, StreamingContext context)
+    {
+    }
 
-		public void GetObjectData (SerializationInfo info, StreamingContext context)
-		{
-		}
-	}
+    public void GetObjectData (SerializationInfo info, StreamingContext context)
+    {
+    }
+  }
 
-	[TestFixture]
-	public class MissingSerializationConstructorTest : TypeRuleTestFixture<MissingSerializationConstructorRule> {
+  [TestFixture]
+  public class MissingSerializationConstructorTest : TypeRuleTestFixture<MissingSerializationConstructorRule> {
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Delegate);
-			AssertRuleDoesNotApply (SimpleTypes.Interface);
+    [Test]
+    public void DoesNotApply ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Delegate);
+      AssertRuleDoesNotApply (SimpleTypes.Interface);
 
-			AssertRuleDoesNotApply<MissingSerializationConstructorTest> ();
-		}
+      AssertRuleDoesNotApply<MissingSerializationConstructorTest> ();
+    }
 
-		[Test]
-		public void Success ()
-		{
-			AssertRuleSuccess<PerfectUnsealedClass> ();
-			AssertRuleSuccess<PerfectSealedClass> ();
-		}
+    [Test]
+    public void Success ()
+    {
+      AssertRuleSuccess<PerfectUnsealedClass> ();
+      AssertRuleSuccess<PerfectSealedClass> ();
+    }
 
-		[Test]
-		public void Failure ()
-		{
-			AssertRuleFailure<ClassWithoutConstructor> (1);
-			AssertRuleFailure<UnsealedClassWrongCtorVisibility> (1);
-			AssertRuleFailure<SealedClassWrongCtorVisibility> (1);
-		}
-	}
+    [Test]
+    public void Failure ()
+    {
+      AssertRuleFailure<ClassWithoutConstructor> (1);
+      AssertRuleFailure<UnsealedClassWrongCtorVisibility> (1);
+      AssertRuleFailure<SealedClassWrongCtorVisibility> (1);
+    }
+  }
 }

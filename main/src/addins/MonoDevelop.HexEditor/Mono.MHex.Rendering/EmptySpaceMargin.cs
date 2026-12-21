@@ -30,32 +30,32 @@ using Xwt;
 
 namespace Mono.MHex.Rendering
 {
-	class EmptySpaceMargin : Margin
-	{
-		public override double Width {
-			get { 
-				return Editor.Bounds.Width - XOffset; 
-			}
-		}
+  class EmptySpaceMargin : Margin
+  {
+    public override double Width {
+      get { 
+        return Editor.Bounds.Width - XOffset; 
+      }
+    }
 
-		public override double CalculateWidth (int bytesInRow)
-		{
-			return 0;
-		}
+    public override double CalculateWidth (int bytesInRow)
+    {
+      return 0;
+    }
 
-		public EmptySpaceMargin (HexEditor hexEditor) : base (hexEditor)
-		{
-		}
+    public EmptySpaceMargin (HexEditor hexEditor) : base (hexEditor)
+    {
+    }
 
-		internal protected override void OptionsChanged ()
-		{
-		}
+    internal protected override void OptionsChanged ()
+    {
+    }
 
-		protected internal override void Draw (Context drawable, Rectangle area, long line, double x, double y)
-		{
-			drawable.Rectangle (x, y, Width, Editor.LineHeight);
-			drawable.SetColor (Style.HexDigitBg);
-			drawable.Fill ();
-		}
-	}
+    protected internal override void Draw (Context drawable, Rectangle area, long line, double x, double y)
+    {
+      drawable.Rectangle (x, y, Width, Editor.LineHeight);
+      drawable.SetColor (Style.HexDigitBg);
+      drawable.Fill ();
+    }
+  }
 }

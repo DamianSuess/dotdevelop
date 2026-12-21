@@ -41,127 +41,127 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Updater
 {
-	[Extension("/MonoDevelop/Ide/Updater/UpdateHandlers", Id="DefaultUpdateHandler")]
-	public class AddinsUpdateHandler: IUpdateHandler
-	{
-		AddinRepositoryEntry[] updates;
-		static StatusBarIcon updateIcon;
-		internal static AddinsUpdateHandler Instance;
+  [Extension("/MonoDevelop/Ide/Updater/UpdateHandlers", Id="DefaultUpdateHandler")]
+  public class AddinsUpdateHandler: IUpdateHandler
+  {
+    AddinRepositoryEntry[] updates;
+    static StatusBarIcon updateIcon;
+    internal static AddinsUpdateHandler Instance;
 
-		ProgressMonitor updateMonitor;
-		Task currentTask = null;
+    ProgressMonitor updateMonitor;
+    Task currentTask = null;
 
-		public AddinsUpdateHandler ()
-		{
-			Instance = this;
-		}
+    public AddinsUpdateHandler ()
+    {
+      Instance = this;
+    }
 
-		public async Task CheckUpdates (ProgressMonitor monitor, bool automatic)
-		{
-			updateMonitor = monitor;
-			try {
-				if (UpdateService.UpdateLevel == UpdateLevel.Test)
-					Runtime.AddinSetupService.RegisterMainRepository (UpdateLevel.Test, true);
+    public async Task CheckUpdates (ProgressMonitor monitor, bool automatic)
+    {
+      updateMonitor = monitor;
+      try {
+        if (UpdateService.UpdateLevel == UpdateLevel.Test)
+          Runtime.AddinSetupService.RegisterMainRepository (UpdateLevel.Test, true);
 
-				currentTask = Task.Run (delegate {
-					using (ProgressStatusMonitor pm = new ProgressStatusMonitor (monitor)) {
-						Runtime.AddinSetupService.Repositories.UpdateAllRepositories (pm);
-						updates = Runtime.AddinSetupService.Repositories.GetAvailableUpdates ();
-					}
-				});
-				await currentTask;
-				if (!automatic && !monitor.HasErrors && !monitor.CancellationToken.IsCancellationRequested) {
-					if (updates.Length == 0)
-						MessageService.ShowMessage (GettextCatalog.GetString ("No extension updates are available."));
-					else
-						MessageService.ShowMessage (GettextCatalog.GetString ("Extension updates are available."), GettextCatalog.GetString ("Open Tools > Extensions and select Updates to install them."));
-				}
-				if (updates.Length > 0)
-					WarnAvailableUpdates ();
-			} finally {
-				updateMonitor = null;
-				currentTask = null;
-			}
-		}
+        currentTask = Task.Run (delegate {
+          using (ProgressStatusMonitor pm = new ProgressStatusMonitor (monitor)) {
+            Runtime.AddinSetupService.Repositories.UpdateAllRepositories (pm);
+            updates = Runtime.AddinSetupService.Repositories.GetAvailableUpdates ();
+          }
+        });
+        await currentTask;
+        if (!automatic && !monitor.HasErrors && !monitor.CancellationToken.IsCancellationRequested) {
+          if (updates.Length == 0)
+            MessageService.ShowMessage (GettextCatalog.GetString ("No extension updates are available."));
+          else
+            MessageService.ShowMessage (GettextCatalog.GetString ("Extension updates are available."), GettextCatalog.GetString ("Open Tools > Extensions and select Updates to install them."));
+        }
+        if (updates.Length > 0)
+          WarnAvailableUpdates ();
+      } finally {
+        updateMonitor = null;
+        currentTask = null;
+      }
+    }
 
-		void WarnAvailableUpdates ()
-		{
-			if (!UpdateService.NotifyAddinUpdates)
-				return;
+    void WarnAvailableUpdates ()
+    {
+      if (!UpdateService.NotifyAddinUpdates)
+        return;
 
-			updateIcon = IdeApp.Workbench.StatusBar.ShowStatusIcon (ImageService.GetIcon (Gui.Stock.Updates, IconSize.Menu));
-			string s = GettextCatalog.GetString ("New extension updates are available:");
-			for (int n=0; n<updates.Length && n < 10; n++)
-				s += "\n" + updates [n].Addin.Name;
+      updateIcon = IdeApp.Workbench.StatusBar.ShowStatusIcon (ImageService.GetIcon (Gui.Stock.Updates, IconSize.Menu));
+      string s = GettextCatalog.GetString ("New extension updates are available:");
+      for (int n=0; n<updates.Length && n < 10; n++)
+        s += "\n" + updates [n].Addin.Name;
 
-			if (updates.Length > 10)
-				s += "\n...";
+      if (updates.Length > 10)
+        s += "\n...";
 
-			updateIcon.ToolTip = s;
-			updateIcon.Title = GettextCatalog.GetString ("Updates");
-			updateIcon.Help = GettextCatalog.GetString ("Indicates that there are updates available to be installed");
-			updateIcon.SetAlertMode (20);
-			updateIcon.Clicked += OnUpdateClicked;
-		}
+      updateIcon.ToolTip = s;
+      updateIcon.Title = GettextCatalog.GetString ("Updates");
+      updateIcon.Help = GettextCatalog.GetString ("Indicates that there are updates available to be installed");
+      updateIcon.SetAlertMode (20);
+      updateIcon.Clicked += OnUpdateClicked;
+    }
 
-		void OnUpdateClicked (object s, StatusBarIconClickedEventArgs args)
-		{
-			if (args.Button == Xwt.PointerButton.Left) {
-				HideAlert ();
-			//oe	OpenAddinManagerWindow ();
-				AddinManagerWindow.Run (IdeApp.Workbench.RootWindow.Visible ? IdeApp.Workbench.RootWindow : null);
-			}
-		}
+    void OnUpdateClicked (object s, StatusBarIconClickedEventArgs args)
+    {
+      if (args.Button == Xwt.PointerButton.Left) {
+        HideAlert ();
+      //oe  OpenAddinManagerWindow ();
+        AddinManagerWindow.Run (IdeApp.Workbench.RootWindow.Visible ? IdeApp.Workbench.RootWindow : null);
+      }
+    }
 
-	//oe	static void OpenAddinManagerWindow ()
-	//oe	{
-	//oe		if (!IdeApp.Workbench.RootWindow.Visible && WelcomePage.WelcomePageService.WelcomeWindow.nativeWidget is AppKit.NSWindow parentNsWindow) {
-	//oe			var dlg = AddinManagerWindow.Create ();
-	//oe
-	//oe			EventHandler shownEvent = null;
-	//oe			shownEvent = (s, e) => {
-	//oe				dlg.Shown -= shownEvent;
-	//oe				try {
-	//oe					var nativeWindow = Components.Mac.GtkMacInterop.GetNSWindow (dlg);
-	//oe					MessageService.CenterWindow (nativeWindow, parentNsWindow);
-	//oe					parentNsWindow.AddChildWindow (nativeWindow, AppKit.NSWindowOrderingMode.Above);
-	//oe				} catch (Exception ex) {
-	//oe					LoggingService.LogInternalError (ex);
-	//oe				}
-	//oe			};
-	//oe
-	//oe			dlg.Shown += shownEvent;
-	//oe			try {
-	//oe				dlg.Run ();
-	//oe			} finally {
-	//oe				dlg.Destroy ();
-	//oe			}
-	//oe		} else {
-	//oe			AddinManagerWindow.Run (IdeApp.Workbench.RootWindow);
-	//oe		}
-	//oe	}
+  //oe  static void OpenAddinManagerWindow ()
+  //oe  {
+  //oe    if (!IdeApp.Workbench.RootWindow.Visible && WelcomePage.WelcomePageService.WelcomeWindow.nativeWidget is AppKit.NSWindow parentNsWindow) {
+  //oe      var dlg = AddinManagerWindow.Create ();
+  //oe
+  //oe      EventHandler shownEvent = null;
+  //oe      shownEvent = (s, e) => {
+  //oe        dlg.Shown -= shownEvent;
+  //oe        try {
+  //oe          var nativeWindow = Components.Mac.GtkMacInterop.GetNSWindow (dlg);
+  //oe          MessageService.CenterWindow (nativeWindow, parentNsWindow);
+  //oe          parentNsWindow.AddChildWindow (nativeWindow, AppKit.NSWindowOrderingMode.Above);
+  //oe        } catch (Exception ex) {
+  //oe          LoggingService.LogInternalError (ex);
+  //oe        }
+  //oe      };
+  //oe
+  //oe      dlg.Shown += shownEvent;
+  //oe      try {
+  //oe        dlg.Run ();
+  //oe      } finally {
+  //oe        dlg.Destroy ();
+  //oe      }
+  //oe    } else {
+  //oe      AddinManagerWindow.Run (IdeApp.Workbench.RootWindow);
+  //oe    }
+  //oe  }
 
-		public async static void ShowManager ()
-		{
-			Task t = Instance != null ? Instance.currentTask : null;
+    public async static void ShowManager ()
+    {
+      Task t = Instance != null ? Instance.currentTask : null;
 
-			if (t != null && t.IsCompleted) {
-				AggregatedProgressMonitor monitor = new AggregatedProgressMonitor (Instance.updateMonitor);
-				monitor.AddFollowerMonitor (new MessageDialogProgressMonitor (true, true, false));
-				await t;
-			}
-			HideAlert ();
-		//oe	OpenAddinManagerWindow ();
-			AddinManagerWindow.Run (IdeApp.Workbench.RootWindow.Visible ? IdeApp.Workbench.RootWindow : null);
-		}
+      if (t != null && t.IsCompleted) {
+        AggregatedProgressMonitor monitor = new AggregatedProgressMonitor (Instance.updateMonitor);
+        monitor.AddFollowerMonitor (new MessageDialogProgressMonitor (true, true, false));
+        await t;
+      }
+      HideAlert ();
+    //oe  OpenAddinManagerWindow ();
+      AddinManagerWindow.Run (IdeApp.Workbench.RootWindow.Visible ? IdeApp.Workbench.RootWindow : null);
+    }
 
-		public static void HideAlert ()
-		{
-			if (updateIcon != null) {
-				updateIcon.Dispose ();
-				updateIcon = null;
-			}
-		}
-	}
+    public static void HideAlert ()
+    {
+      if (updateIcon != null) {
+        updateIcon.Dispose ();
+        updateIcon = null;
+      }
+    }
+  }
 }
 

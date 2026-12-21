@@ -33,62 +33,62 @@ using ICSharpCode.NRefactory.CSharp.Resolver;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class SupportsIndexingCriterionTests
-	{
-		ITypeResolveContext typeResolveContext;
+  [TestFixture]
+  public class SupportsIndexingCriterionTests
+  {
+    ITypeResolveContext typeResolveContext;
 
-		IType intType;
+    IType intType;
 
-		ICompilation compilation;
+    ICompilation compilation;
 
-		[SetUp]
-		public void SetUp()
-		{
-			compilation = TestRefactoringContext.Create("").Compilation;
-			typeResolveContext = compilation.TypeResolveContext;
-			intType = GetIType<int>();
-		}
+    [SetUp]
+    public void SetUp()
+    {
+      compilation = TestRefactoringContext.Create("").Compilation;
+      typeResolveContext = compilation.TypeResolveContext;
+      intType = GetIType<int>();
+    }
 
-		IType GetIType<T>()
-		{
-			return typeof(T).ToTypeReference().Resolve(typeResolveContext);
-		}
-		
-		void AssertMatches(IType candidateType, IType elementType, bool isWriteAccess, params IType[] indexTypes)
-		{
-			var criterion = new SupportsIndexingCriterion(elementType, indexTypes, CSharpConversions.Get(compilation), isWriteAccess);
-			Assert.IsTrue(criterion.SatisfiedBy(candidateType));
-		}
-		
-		void AssertDoesNotMatch(IType candidateType, IType elementType, bool isWriteAccess, params IType[] indexTypes)
-		{
-			var criterion = new SupportsIndexingCriterion(elementType, indexTypes, CSharpConversions.Get(compilation), isWriteAccess);
-			Assert.IsFalse(criterion.SatisfiedBy(candidateType));
-		}
-		
-		[Test]
-		public void ListWithOneIntegerIndex()
-		{
-			var intListType = GetIType<IList<int>>();
-			AssertMatches(intListType, intType, false, intType);
-			AssertMatches(intListType, intType, true, intType);
-		}
+    IType GetIType<T>()
+    {
+      return typeof(T).ToTypeReference().Resolve(typeResolveContext);
+    }
+    
+    void AssertMatches(IType candidateType, IType elementType, bool isWriteAccess, params IType[] indexTypes)
+    {
+      var criterion = new SupportsIndexingCriterion(elementType, indexTypes, CSharpConversions.Get(compilation), isWriteAccess);
+      Assert.IsTrue(criterion.SatisfiedBy(candidateType));
+    }
+    
+    void AssertDoesNotMatch(IType candidateType, IType elementType, bool isWriteAccess, params IType[] indexTypes)
+    {
+      var criterion = new SupportsIndexingCriterion(elementType, indexTypes, CSharpConversions.Get(compilation), isWriteAccess);
+      Assert.IsFalse(criterion.SatisfiedBy(candidateType));
+    }
+    
+    [Test]
+    public void ListWithOneIntegerIndex()
+    {
+      var intListType = GetIType<IList<int>>();
+      AssertMatches(intListType, intType, false, intType);
+      AssertMatches(intListType, intType, true, intType);
+    }
 
-		[Test]
-		public void ListWithTwoIntegerIndexes()
-		{
-			var intListType = GetIType<IList<int>>();
-			AssertDoesNotMatch(intListType, intType, false, intType, intType);
-			AssertDoesNotMatch(intListType, intType, true, intType, intType);
-		}
-		
-		[Test]
-		public void ObjectCandidate()
-		{
-			AssertDoesNotMatch(GetIType<object>(), intType, false, intType);
-			AssertDoesNotMatch(GetIType<object>(), intType, true, intType);
-		}
-	}
+    [Test]
+    public void ListWithTwoIntegerIndexes()
+    {
+      var intListType = GetIType<IList<int>>();
+      AssertDoesNotMatch(intListType, intType, false, intType, intType);
+      AssertDoesNotMatch(intListType, intType, true, intType, intType);
+    }
+    
+    [Test]
+    public void ObjectCandidate()
+    {
+      AssertDoesNotMatch(GetIType<object>(), intType, false, intType);
+      AssertDoesNotMatch(GetIType<object>(), intType, true, intType);
+    }
+  }
 }
 

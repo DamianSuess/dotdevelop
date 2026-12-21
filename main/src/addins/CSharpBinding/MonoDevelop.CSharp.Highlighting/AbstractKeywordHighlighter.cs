@@ -9,68 +9,68 @@ using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Editor.Implementation.Highlighting
 {
-	interface IHighlighter
-	{
-		IEnumerable<TextSpan> GetHighlights (
-			SyntaxNode root, int position, CancellationToken cancellationToken);
+  interface IHighlighter
+  {
+    IEnumerable<TextSpan> GetHighlights (
+      SyntaxNode root, int position, CancellationToken cancellationToken);
 
-	}
-	internal abstract class AbstractKeywordHighlighter<TNode> : IHighlighter
-		where TNode : SyntaxNode
-	{
-		public IEnumerable<TextSpan> GetHighlights(
-			SyntaxNode root, int position, CancellationToken cancellationToken)
-		{
-			foreach (var token in GetTokens(root, position))
-			{
-				for (var parent = token.Parent; parent != null; parent = parent.Parent)
-				{
-					if (parent is TNode)
-					{
-						var highlights = GetHighlights((TNode)parent, cancellationToken);
+  }
+  internal abstract class AbstractKeywordHighlighter<TNode> : IHighlighter
+    where TNode : SyntaxNode
+  {
+    public IEnumerable<TextSpan> GetHighlights(
+      SyntaxNode root, int position, CancellationToken cancellationToken)
+    {
+      foreach (var token in GetTokens(root, position))
+      {
+        for (var parent = token.Parent; parent != null; parent = parent.Parent)
+        {
+          if (parent is TNode)
+          {
+            var highlights = GetHighlights((TNode)parent, cancellationToken);
 
-						// Only return them if any of them matched
-						if (highlights.Any(span => span.IntersectsWith(position)))
-						{
-							// Return the non-empty spans
-							return highlights.Where(s => !s.IsEmpty).Distinct();
-						}
-					}
-				}
-			}
+            // Only return them if any of them matched
+            if (highlights.Any(span => span.IntersectsWith(position)))
+            {
+              // Return the non-empty spans
+              return highlights.Where(s => !s.IsEmpty).Distinct();
+            }
+          }
+        }
+      }
 
-			return SpecializedCollections.EmptyEnumerable<TextSpan>();
-		}
+      return SpecializedCollections.EmptyEnumerable<TextSpan>();
+    }
 
-		protected abstract IEnumerable<TextSpan> GetHighlights(TNode node, CancellationToken cancellationToken);
+    protected abstract IEnumerable<TextSpan> GetHighlights(TNode node, CancellationToken cancellationToken);
 
-		protected TextSpan EmptySpan(int position)
-		{
-			return new TextSpan(position, 0);
-		}
+    protected TextSpan EmptySpan(int position)
+    {
+      return new TextSpan(position, 0);
+    }
 
-		internal static IEnumerable<SyntaxToken> GetTokens(
-			SyntaxNode root,
-			int position)
-		{
-			foreach (var token in GetTokens (root, position, findInsideTrivia: true))
-				yield return token;
+    internal static IEnumerable<SyntaxToken> GetTokens(
+      SyntaxNode root,
+      int position)
+    {
+      foreach (var token in GetTokens (root, position, findInsideTrivia: true))
+        yield return token;
 
-			foreach (var token in GetTokens (root, position, findInsideTrivia: false))
-				yield return token;
-		}
+      foreach (var token in GetTokens (root, position, findInsideTrivia: false))
+        yield return token;
+    }
 
-		private static IEnumerable<SyntaxToken> GetTokens(
-			SyntaxNode root,
-			int position,
-			bool findInsideTrivia)
-		{
-			yield return root.FindToken(position - 0, findInsideTrivia);
+    private static IEnumerable<SyntaxToken> GetTokens(
+      SyntaxNode root,
+      int position,
+      bool findInsideTrivia)
+    {
+      yield return root.FindToken(position - 0, findInsideTrivia);
 
-			if (position > 0)
-			{
-				yield return root.FindToken(position - 1, findInsideTrivia);
-			}
-		}
-	}
+      if (position > 0)
+      {
+        yield return root.FindToken(position - 1, findInsideTrivia);
+      }
+    }
+  }
 }

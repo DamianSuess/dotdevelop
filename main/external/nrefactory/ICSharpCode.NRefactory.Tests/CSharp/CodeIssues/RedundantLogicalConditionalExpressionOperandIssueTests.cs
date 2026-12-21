@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantLogicalConditionalExpressionOperandIssueTests: InspectionActionTestBase
-	{
-		[Test]
-		public void TestTrue()
-		{
-			Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
+  [TestFixture]
+  public class RedundantLogicalConditionalExpressionOperandIssueTests: InspectionActionTestBase
+  {
+    [Test]
+    public void TestTrue()
+    {
+      Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
 class Test
 {
 	void Foo ()
@@ -55,12 +55,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestTrueCase2()
-		{
-			Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
+    [Test]
+    public void TestTrueCase2()
+    {
+      Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
 class Test
 {
 	void Foo ()
@@ -79,12 +79,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestFalse()
-		{
-			Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
+    [Test]
+    public void TestFalse()
+    {
+      Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
 class Test
 {
 	void Foo ()
@@ -103,12 +103,12 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-		[Test]
-		public void TestFalseCase2()
-		{
-			Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
+    [Test]
+    public void TestFalseCase2()
+    {
+      Test<RedundantLogicalConditionalExpressionOperandIssue>(@"
 class Test
 {
 	void Foo ()
@@ -127,13 +127,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestInvalid()
-		{
-			TestWrongContext<RedundantLogicalConditionalExpressionOperandIssue>(@"
+    [Test]
+    public void TestInvalid()
+    {
+      TestWrongContext<RedundantLogicalConditionalExpressionOperandIssue>(@"
 class Test
 {
 	void Foo ()
@@ -145,13 +145,13 @@ class Test
 	}
 }
 ");
-		}
+    }
 
 
-		[Test]
-		public void TestDisable()
-		{
-			TestWrongContext<RedundantLogicalConditionalExpressionOperandIssue>(@"
+    [Test]
+    public void TestDisable()
+    {
+      TestWrongContext<RedundantLogicalConditionalExpressionOperandIssue>(@"
 class Test
 {
 	void Foo ()
@@ -162,8 +162,8 @@ class Test
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

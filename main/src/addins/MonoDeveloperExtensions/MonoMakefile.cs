@@ -35,50 +35,50 @@ using MonoDevelop.Projects;
 
 namespace MonoDeveloper
 {
-	class MonoMakefile
-	{
-		string content;
-		string multilineMatch = @"(((?<content>.*)(?<!\\)\n)|((?<content>.*?)\\\n(\t(?<content>.*?)\\\n)*\t(?<content>.*?)(?<!\\)\n))";
-		string fileName;
-		
-		public static string[] MonoConfigurations = { "default", "net_4_0" };
+  class MonoMakefile
+  {
+    string content;
+    string multilineMatch = @"(((?<content>.*)(?<!\\)\n)|((?<content>.*?)\\\n(\t(?<content>.*?)\\\n)*\t(?<content>.*?)(?<!\\)\n))";
+    string fileName;
+    
+    public static string[] MonoConfigurations = { "default", "net_4_0" };
 
-		public MonoMakefile (string file)
-		{
-			this.fileName = file;
-			StreamReader sr = new StreamReader (file);
-			content = sr.ReadToEnd ();
-			sr.Close ();
-		}
-		
-		public string FileName {
-			get { return fileName; }
-		}
-		
-		public string Content {
-			get { return content; }
-		}
-		
-		public string GetVariable (string var)
-		{
-			Regex varExp = new Regex(@"[.|\n]*^" + var + @"(?<sep>\s*:?=\s*)" + multilineMatch, RegexOptions.Multiline);
-			return GetValue (var, varExp);
-		}
-		
-		public string GetTarget (string var)
-		{
-			Regex targetExp = new Regex(@"[.|\n]*^" + var + @"(?<sep>\s*:\s*)" + multilineMatch + @"\t" + multilineMatch, RegexOptions.Multiline);
-			return GetValue (var, targetExp);
-		}
-		
-		string GetValue (string var, Regex exp)
-		{
-			Match match = exp.Match (content);
-			if (!match.Success) return null;
-			string value = "";
-			foreach (Capture c in match.Groups["content"].Captures)
-				value += c.Value;
-			return value;
-		}
-	}
+    public MonoMakefile (string file)
+    {
+      this.fileName = file;
+      StreamReader sr = new StreamReader (file);
+      content = sr.ReadToEnd ();
+      sr.Close ();
+    }
+    
+    public string FileName {
+      get { return fileName; }
+    }
+    
+    public string Content {
+      get { return content; }
+    }
+    
+    public string GetVariable (string var)
+    {
+      Regex varExp = new Regex(@"[.|\n]*^" + var + @"(?<sep>\s*:?=\s*)" + multilineMatch, RegexOptions.Multiline);
+      return GetValue (var, varExp);
+    }
+    
+    public string GetTarget (string var)
+    {
+      Regex targetExp = new Regex(@"[.|\n]*^" + var + @"(?<sep>\s*:\s*)" + multilineMatch + @"\t" + multilineMatch, RegexOptions.Multiline);
+      return GetValue (var, targetExp);
+    }
+    
+    string GetValue (string var, Regex exp)
+    {
+      Match match = exp.Match (content);
+      if (!match.Success) return null;
+      string value = "";
+      foreach (Capture c in match.Groups["content"].Captures)
+        value += c.Value;
+      return value;
+    }
+  }
 }

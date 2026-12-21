@@ -29,76 +29,76 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class RemoveBackingStoreTests : ContextActionTestBase
-	{
-		[Test()]
-		public void TestSimpleStore ()
-		{
-			string result = RunContextAction (
-				new RemoveBackingStoreAction (),
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int $Field {" + Environment.NewLine +
-				"		get { return field; }" + Environment.NewLine +
-				"		set { field = value; }" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-			
-			Assert.AreEqual (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	public int Field {" + Environment.NewLine +
-				"		get;" + Environment.NewLine +
-				"		set;" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}", result);
-		}
-		
-		/// <summary>
-		/// Bug 3292 -Error in analysis service
-		/// </summary>
-		[Test()]
-		public void TestBug3292 ()
-		{
-			TestWrongContext<RemoveBackingStoreAction> (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int $Field {" + Environment.NewLine +
-				"		get { " +
-				"			Console.WriteLine(field);" +
-				"		}" + Environment.NewLine +
-				"		set { field = value; }" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-		}
-		
-		[Test()]
-		public void TestBug3292Case2 ()
-		{
-			TestWrongContext<RemoveBackingStoreAction> (
-				"class TestClass" + Environment.NewLine +
-				"{" + Environment.NewLine +
-				"	int field;" + Environment.NewLine +
-				"	public int $Field {" + Environment.NewLine +
-				"		get { " +
-				"			return field;" +
-				"		}" + Environment.NewLine +
-				"		set { Console.WriteLine(field); }" + Environment.NewLine +
-				"	}" + Environment.NewLine +
-				"}"
-			);
-		}
+  [TestFixture]
+  public class RemoveBackingStoreTests : ContextActionTestBase
+  {
+    [Test()]
+    public void TestSimpleStore ()
+    {
+      string result = RunContextAction (
+        new RemoveBackingStoreAction (),
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int $Field {" + Environment.NewLine +
+        "		get { return field; }" + Environment.NewLine +
+        "		set { field = value; }" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+      
+      Assert.AreEqual (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	public int Field {" + Environment.NewLine +
+        "		get;" + Environment.NewLine +
+        "		set;" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}", result);
+    }
+    
+    /// <summary>
+    /// Bug 3292 -Error in analysis service
+    /// </summary>
+    [Test()]
+    public void TestBug3292 ()
+    {
+      TestWrongContext<RemoveBackingStoreAction> (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int $Field {" + Environment.NewLine +
+        "		get { " +
+        "			Console.WriteLine(field);" +
+        "		}" + Environment.NewLine +
+        "		set { field = value; }" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+    }
+    
+    [Test()]
+    public void TestBug3292Case2 ()
+    {
+      TestWrongContext<RemoveBackingStoreAction> (
+        "class TestClass" + Environment.NewLine +
+        "{" + Environment.NewLine +
+        "	int field;" + Environment.NewLine +
+        "	public int $Field {" + Environment.NewLine +
+        "		get { " +
+        "			return field;" +
+        "		}" + Environment.NewLine +
+        "		set { Console.WriteLine(field); }" + Environment.NewLine +
+        "	}" + Environment.NewLine +
+        "}"
+      );
+    }
 
 
-		[Test]
-		public void TestWrongLocation()
-		{
-			TestWrongContext<RemoveBackingStoreAction> (@"class TestClass
+    [Test]
+    public void TestWrongLocation()
+    {
+      TestWrongContext<RemoveBackingStoreAction> (@"class TestClass
 {
 	string test;
 	public $string Test {
@@ -111,7 +111,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<RemoveBackingStoreAction> (@"class TestClass
+      TestWrongContext<RemoveBackingStoreAction> (@"class TestClass
 {
 	string test;
 	public string $FooBar.Test {
@@ -124,7 +124,7 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 	}
 }");
 
-			TestWrongContext<RemoveBackingStoreAction> (@"class TestClass
+      TestWrongContext<RemoveBackingStoreAction> (@"class TestClass
 {
 	string test;
 	public string Test ${
@@ -136,15 +136,15 @@ namespace ICSharpCode.NRefactory.CSharp.CodeActions
 		}
 	}
 }");
-		}
+    }
 
-		/// <summary>
-		/// Bug 16108 - Convert to autoproperty issues
-		/// </summary>
-		[Test]
-		public void TestBug16108Case1 ()
-		{
-			TestWrongContext<RemoveBackingStoreAction>(@"
+    /// <summary>
+    /// Bug 16108 - Convert to autoproperty issues
+    /// </summary>
+    [Test]
+    public void TestBug16108Case1 ()
+    {
+      TestWrongContext<RemoveBackingStoreAction>(@"
 class MyClass
 {
     [DebuggerHiddenAttribute]
@@ -155,15 +155,15 @@ class MyClass
     }
 }
 ");
-		}
+    }
 
-		/// <summary>
-		/// Bug 16108 - Convert to autoproperty issues
-		/// </summary>
-		[Test]
-		public void TestBug16108Case2 ()
-		{
-			TestWrongContext<RemoveBackingStoreAction>(@"
+    /// <summary>
+    /// Bug 16108 - Convert to autoproperty issues
+    /// </summary>
+    [Test]
+    public void TestBug16108Case2 ()
+    {
+      TestWrongContext<RemoveBackingStoreAction>(@"
 class MyClass
 {
     int a = 4;
@@ -173,16 +173,16 @@ class MyClass
     }
 }
 ");
-		}
+    }
 
 
-		/// <summary>
-		/// Bug 16447 - Convert to Auto Property removes multiple variable if declared inline
-		/// </summary>
-		[Test]
-		public void TestBug16447 ()
-		{
-			Test<RemoveBackingStoreAction>(@"
+    /// <summary>
+    /// Bug 16447 - Convert to Auto Property removes multiple variable if declared inline
+    /// </summary>
+    [Test]
+    public void TestBug16447 ()
+    {
+      Test<RemoveBackingStoreAction>(@"
 public class Foo
 {
 	int _bpm = 120, _index = 1, _count;
@@ -201,7 +201,7 @@ public class Foo
 	}
 }
 ");
-		}
-	}
+    }
+  }
 }
 

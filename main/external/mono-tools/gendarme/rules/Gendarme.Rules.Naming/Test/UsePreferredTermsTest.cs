@@ -3,7 +3,7 @@
 //
 // Authors:
 //      Abramov Daniel <ex@vingrad.ru>
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 //  (C) 2007 Abramov Daniel
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
@@ -41,117 +41,117 @@ using Test.Rules.Fixtures;
 // note: ShouldntBe needs to be in one word (no dot) otherwise UseCoorectCasingRule will spot it (same assembly)
 namespace Cancelled.ComPlus.Indices.ShouldntBe.Writeable {
 
-	public class WouldntLogOutOrSignOff {
+  public class WouldntLogOutOrSignOff {
 
-		public bool WontAllowIt;
+    public bool WontAllowIt;
 
-		public bool arentBad;
+    public bool arentBad;
 
-		public bool AccessWerentLogged {
-			get { return true; }
-		}
+    public bool AccessWerentLogged {
+      get { return true; }
+    }
 
-		internal void HadntThinkOfIt ()
-		{
-		}
+    internal void HadntThinkOfIt ()
+    {
+    }
 
-		void CantArgueAboutThat ()
-		{
-		}
-	}
+    void CantArgueAboutThat ()
+    {
+    }
+  }
 
-	abstract public class CouldntLogInOrSignOn {
+  abstract public class CouldntLogInOrSignOn {
 
-		WouldntLogOutOrSignOff DoesntMatterAnymore;
+    WouldntLogOutOrSignOff DoesntMatterAnymore;
 
-		abstract public bool WasntHere { get; }
+    abstract public bool WasntHere { get; }
 
-		internal void DontTryThisAtHome ()
-		{
-		}
+    internal void DontTryThisAtHome ()
+    {
+    }
 
-		public event EventHandler<EventArgs> HaventVoted;
-	}
+    public event EventHandler<EventArgs> HaventVoted;
+  }
 }
 
 namespace Test.Rules.Naming {
 
-	[TestFixture]
-	public class UsePreferredTermsAssemblyTest : AssemblyRuleTestFixture<UsePreferredTermsRule> {
+  [TestFixture]
+  public class UsePreferredTermsAssemblyTest : AssemblyRuleTestFixture<UsePreferredTermsRule> {
 
-		AssemblyDefinition assembly;
-		bool parentMatches;
+    AssemblyDefinition assembly;
+    bool parentMatches;
 
-		[TestFixtureSetUp]
-		public void FixtureSetup ()
-		{
-			string unit = Assembly.GetExecutingAssembly ().Location;
-			assembly = AssemblyDefinition.ReadAssembly (unit);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetup ()
+    {
+      string unit = Assembly.GetExecutingAssembly ().Location;
+      assembly = AssemblyDefinition.ReadAssembly (unit);
+    }
 
-		[Test]
-		public void AssemblyName ()
-		{
-			string name = assembly.Name.Name;
-			try {
-				assembly.Name.Name = "This.Isnt.A.Nice.Assembly.Name";
-				// bad name and one bad namespace with 5 failures
-				AssertRuleFailure (assembly, 6);
-			}
-			finally {
-				assembly.Name.Name = name;
-			}
-		}
+    [Test]
+    public void AssemblyName ()
+    {
+      string name = assembly.Name.Name;
+      try {
+        assembly.Name.Name = "This.Isnt.A.Nice.Assembly.Name";
+        // bad name and one bad namespace with 5 failures
+        AssertRuleFailure (assembly, 6);
+      }
+      finally {
+        assembly.Name.Name = name;
+      }
+    }
 
-		[Test]
-		public void Namespace ()
-		{
-			// Type_With_Underscore
-			AssertRuleFailure (assembly, 5);
-		}
-	}
+    [Test]
+    public void Namespace ()
+    {
+      // Type_With_Underscore
+      AssertRuleFailure (assembly, 5);
+    }
+  }
 
-	[TestFixture]
-	public class UsePreferredTermsTypeTest : TypeRuleTestFixture<UsePreferredTermsRule> {
+  [TestFixture]
+  public class UsePreferredTermsTypeTest : TypeRuleTestFixture<UsePreferredTermsRule> {
 
-		[Test]
-		public void Bad ()
-		{
-			// 3 failures in the type name, 2 in fields (including one event)
-			AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.CouldntLogInOrSignOn> (5);
-			// 3 failures in the type name, 2 in a field
-			AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> (5);
-		}
+    [Test]
+    public void Bad ()
+    {
+      // 3 failures in the type name, 2 in fields (including one event)
+      AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.CouldntLogInOrSignOn> (5);
+      // 3 failures in the type name, 2 in a field
+      AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> (5);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			// good type name and good fields names
-			AssertRuleSuccess<UsePreferredTermsAssemblyTest> ();
-		}
-	}
+    [Test]
+    public void Good ()
+    {
+      // good type name and good fields names
+      AssertRuleSuccess<UsePreferredTermsAssemblyTest> ();
+    }
+  }
 
-	[TestFixture]
-	public class UsePreferredTermsMethodTest : MethodRuleTestFixture<UsePreferredTermsRule> {
+  [TestFixture]
+  public class UsePreferredTermsMethodTest : MethodRuleTestFixture<UsePreferredTermsRule> {
 
-		[Test]
-		public void Bad ()
-		{
-			AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> ("get_AccessWerentLogged", 1);
-			AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> ("HadntThinkOfIt", 1);
-			AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> ("CantArgueAboutThat", 1);
+    [Test]
+    public void Bad ()
+    {
+      AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> ("get_AccessWerentLogged", 1);
+      AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> ("HadntThinkOfIt", 1);
+      AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.WouldntLogOutOrSignOff> ("CantArgueAboutThat", 1);
 
-			AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.CouldntLogInOrSignOn> ("DontTryThisAtHome", 1);
-		}
+      AssertRuleFailure<Cancelled.ComPlus.Indices.ShouldntBe.Writeable.CouldntLogInOrSignOn> ("DontTryThisAtHome", 1);
+    }
 
-		[Test]
-		public void Good ()
-		{
-			AssertRuleSuccess<UsePreferredTermsMethodTest> ("Bad");
-			AssertRuleSuccess<UsePreferredTermsMethodTest> ("GetParentFoo");
-		}
+    [Test]
+    public void Good ()
+    {
+      AssertRuleSuccess<UsePreferredTermsMethodTest> ("Bad");
+      AssertRuleSuccess<UsePreferredTermsMethodTest> ("GetParentFoo");
+    }
 
-		private void GetParentFoo () {
-		}
-	}
+    private void GetParentFoo () {
+    }
+  }
 }

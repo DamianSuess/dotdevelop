@@ -1,7 +1,7 @@
 <ExtensionModel>
 
-	<Extension path = "/MonoDevelop/UnitTesting/TestProviders">
-		<Class id = "MonoTestProvider" class = "MonoDeveloper.MonoTestProvider"/>
-	</Extension>
+  <Extension path = "/MonoDevelop/UnitTesting/TestProviders">
+    <Class id = "MonoTestProvider" class = "MonoDeveloper.MonoTestProvider"/>
+  </Extension>
 
 </ExtensionModel>

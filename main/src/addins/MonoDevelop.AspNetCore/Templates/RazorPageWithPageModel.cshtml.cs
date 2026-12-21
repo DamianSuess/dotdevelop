@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace ${Namespace}
 {
-	public class ${EscapedIdentifier}Model : PageModel
+  public class ${EscapedIdentifier}Model : PageModel
     {
         public void OnGet()
         {

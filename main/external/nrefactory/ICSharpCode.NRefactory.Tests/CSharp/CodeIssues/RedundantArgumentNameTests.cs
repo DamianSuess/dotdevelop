@@ -27,13 +27,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantArgumentNameTests : InspectionActionTestBase
-	{
-		[Test]
-		public void MethodInvocation1()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantArgumentNameTests : InspectionActionTestBase
+  {
+    [Test]
+    public void MethodInvocation1()
+    {
+      var input = @"
 class TestClass
 {
 	public void Foo(int a, int b, double c = 0.1){}
@@ -43,7 +43,7 @@ class TestClass
 	}
 }
 ";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	public void Foo(int a, int b, double c = 0.1){}
@@ -53,13 +53,13 @@ class TestClass
 	}
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 1, output);
-		}
-		
-		[Test]
-		public void MethodInvocation2()
-		{
-			var input = @"
+      Test<RedundantArgumentNameIssue>(input, 1, output);
+    }
+    
+    [Test]
+    public void MethodInvocation2()
+    {
+      var input = @"
 class TestClass
 {
 	public void Foo(int a, int b, double c = 0.1){}
@@ -69,7 +69,7 @@ class TestClass
 	}
 }
 ";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	public void Foo(int a, int b, double c = 0.1){}
@@ -79,13 +79,13 @@ class TestClass
 	}
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 3, output, 0);
-		}
-		
-		[Test]
-		public void MethodInvocation3()
-		{
-			var input = @"
+      Test<RedundantArgumentNameIssue>(input, 3, output, 0);
+    }
+    
+    [Test]
+    public void MethodInvocation3()
+    {
+      var input = @"
 class TestClass
 {
 	public void Foo(int a, int b, double c = 0.1){}
@@ -95,7 +95,7 @@ class TestClass
 	}
 }
 ";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	public void Foo(int a, int b, double c = 0.1){}
@@ -105,14 +105,14 @@ class TestClass
 	}
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 3, output, 1);
-		}
+      Test<RedundantArgumentNameIssue>(input, 3, output, 1);
+    }
 
 
-		[Test]
-		public void MethodInvocation4()
-		{
-			Test<RedundantArgumentNameIssue>(@"
+    [Test]
+    public void MethodInvocation4()
+    {
+      Test<RedundantArgumentNameIssue>(@"
 class TestClass
 {
 	public void Foo (int a = 2, int b = 3, int c = 4, int d = 5, int e = 5)
@@ -137,13 +137,13 @@ class TestClass
 	}
 }
 ");
-		}
-	
+    }
+  
 
-		[Test]
-		public void IndexerExpression() 
-		{
-			var input = @"
+    [Test]
+    public void IndexerExpression() 
+    {
+      var input = @"
 public class TestClass
 {
 	public int this[int i, int j]
@@ -161,7 +161,7 @@ internal class Test
 	}
 }
 ";
-			var output = @"
+      var output = @"
 public class TestClass
 {
 	public int this[int i, int j]
@@ -179,13 +179,13 @@ internal class Test
 	}
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 2, output, 0);
-		}
-		
-		[Test]
-		public void TestAttributes()
-		{
-			var input = @"using System;
+      Test<RedundantArgumentNameIssue>(input, 2, output, 0);
+    }
+    
+    [Test]
+    public void TestAttributes()
+    {
+      var input = @"using System;
 class MyAttribute : Attribute
 {
 	public MyAttribute(int x, int y) {}
@@ -197,7 +197,7 @@ class TestClass
 {
 }
 ";
-			var output = @"using System;
+      var output = @"using System;
 class MyAttribute : Attribute
 {
 	public MyAttribute(int x, int y) {}
@@ -209,13 +209,13 @@ class TestClass
 {
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 2, output, 1);
-		}
-		
-		[Test]
-		public void TestObjectCreation()
-		{
-			var input = @"
+      Test<RedundantArgumentNameIssue>(input, 2, output, 1);
+    }
+    
+    [Test]
+    public void TestObjectCreation()
+    {
+      var input = @"
 class TestClass
 {
 	public TestClass (int x, int y)
@@ -228,8 +228,8 @@ class TestClass
 	}
 }
 "
-				;
-			var output = @"
+        ;
+      var output = @"
 class TestClass
 {
 	public TestClass (int x, int y)
@@ -242,14 +242,14 @@ class TestClass
 	}
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 1, output);
-		}
-		
-		
-		[Test]
-		public void Invalid()
-		{
-			var input = @"
+      Test<RedundantArgumentNameIssue>(input, 1, output);
+    }
+    
+    
+    [Test]
+    public void Invalid()
+    {
+      var input = @"
 public class TestClass
 {
 	public int this[int i, int j , int k]
@@ -267,8 +267,8 @@ internal class Test
 	}
 }
 ";
-			Test<RedundantArgumentNameIssue>(input, 0);
-		}
+      Test<RedundantArgumentNameIssue>(input, 0);
+    }
 
-	}
+  }
 }

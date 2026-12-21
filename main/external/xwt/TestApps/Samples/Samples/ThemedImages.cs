@@ -29,40 +29,40 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class ThemedImages: VBox
-	{
-		public ThemedImages ()
-		{
-			Context.RegisterStyles ("dark", "sel");
+  public class ThemedImages: VBox
+  {
+    public ThemedImages ()
+    {
+      Context.RegisterStyles ("dark", "sel");
 
-			var img = Image.FromResource ("zoom-in-16.png");
-			var img_sel = Image.FromResource ("zoom-in-16.png").WithStyles("sel");
-			var img_dark = Image.FromResource ("zoom-in-16.png").WithStyles("dark");
-			var img_dark_sel = Image.FromResource ("zoom-in-16.png").WithStyles("dark", "sel");
+      var img = Image.FromResource ("zoom-in-16.png");
+      var img_sel = Image.FromResource ("zoom-in-16.png").WithStyles("sel");
+      var img_dark = Image.FromResource ("zoom-in-16.png").WithStyles("dark");
+      var img_dark_sel = Image.FromResource ("zoom-in-16.png").WithStyles("dark", "sel");
 
 
-			var img_row = new HBox ();
-			ImageView imgv = new ImageView () { Image = img };
-			ImageView imgv_sel = new ImageView () { Image = img_sel };
-			ImageView imgv_dark = new ImageView () { Image = img_dark };
-			ImageView imgv_dark_sel = new ImageView () { Image = img_dark_sel };
-			img_row.PackStart (imgv);
-			img_row.PackStart (imgv_sel);
-			img_row.PackStart (imgv_dark);
-			img_row.PackStart (imgv_dark_sel);
-			PackStart (img_row);
+      var img_row = new HBox ();
+      ImageView imgv = new ImageView () { Image = img };
+      ImageView imgv_sel = new ImageView () { Image = img_sel };
+      ImageView imgv_dark = new ImageView () { Image = img_dark };
+      ImageView imgv_dark_sel = new ImageView () { Image = img_dark_sel };
+      img_row.PackStart (imgv);
+      img_row.PackStart (imgv_sel);
+      img_row.PackStart (imgv_dark);
+      img_row.PackStart (imgv_dark_sel);
+      PackStart (img_row);
 
-			var btn_row = new HBox ();
-			Button btn = new Button (img);
-			Button btn_sel = new Button (img_sel);
-			Button btn_dark = new Button (img_dark);
-			Button btn_dark_sel = new Button (img_dark_sel);
-			btn_row.PackStart (btn);
-			btn_row.PackStart (btn_sel);
-			btn_row.PackStart (btn_dark);
-			btn_row.PackStart (btn_dark_sel);
-			PackStart (btn_row);
-		}
-	}
+      var btn_row = new HBox ();
+      Button btn = new Button (img);
+      Button btn_sel = new Button (img_sel);
+      Button btn_dark = new Button (img_dark);
+      Button btn_dark_sel = new Button (img_dark_sel);
+      btn_row.PackStart (btn);
+      btn_row.PackStart (btn_sel);
+      btn_row.PackStart (btn_dark);
+      btn_row.PackStart (btn_dark_sel);
+      PackStart (btn_row);
+    }
+  }
 }
 

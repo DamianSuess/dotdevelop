@@ -38,70 +38,70 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.CSharp.Navigation
 {
-	class FindExtensionMethodsHandler : CommandHandler
-	{
-		protected override async Task UpdateAsync (CommandInfo info, CancellationToken cancelToken)
-		{
-			var sym = await GetNamedTypeAtCaret (IdeApp.Workbench.ActiveDocument, cancelToken);
-			info.Enabled = sym != null && sym.IsKind (SymbolKind.NamedType);
-			info.Bypass = !info.Enabled;
-		}
+  class FindExtensionMethodsHandler : CommandHandler
+  {
+    protected override async Task UpdateAsync (CommandInfo info, CancellationToken cancelToken)
+    {
+      var sym = await GetNamedTypeAtCaret (IdeApp.Workbench.ActiveDocument, cancelToken);
+      info.Enabled = sym != null && sym.IsKind (SymbolKind.NamedType);
+      info.Bypass = !info.Enabled;
+    }
 
-		protected async override void Run ()
-		{
-			var metadata = Counters.CreateNavigateToMetadata ("ExtensionMethods");
-			using (var timer = Counters.NavigateTo.BeginTiming (metadata)) {
-				var doc = IdeApp.Workbench.ActiveDocument;
-				var sym = await GetNamedTypeAtCaret (doc);
-				if (sym == null) {
-					metadata.SetUserFault ();
-					return;
-				}
+    protected async override void Run ()
+    {
+      var metadata = Counters.CreateNavigateToMetadata ("ExtensionMethods");
+      using (var timer = Counters.NavigateTo.BeginTiming (metadata)) {
+        var doc = IdeApp.Workbench.ActiveDocument;
+        var sym = await GetNamedTypeAtCaret (doc);
+        if (sym == null) {
+          metadata.SetUserFault ();
+          return;
+        }
 
-				using (var source = new CancellationTokenSource ()) {
-					try {
-						FindExtensionMethods (await doc.GetCompilationAsync (), sym, source);
-						metadata.SetResult (true);
-					} finally {
-						metadata.UpdateUserCancellation (source.Token);
-					}
-				}
-			}
-		}
+        using (var source = new CancellationTokenSource ()) {
+          try {
+            FindExtensionMethods (await doc.GetCompilationAsync (), sym, source);
+            metadata.SetResult (true);
+          } finally {
+            metadata.UpdateUserCancellation (source.Token);
+          }
+        }
+      }
+    }
 
-		internal static async System.Threading.Tasks.Task<INamedTypeSymbol> GetNamedTypeAtCaret (Ide.Gui.Document doc, CancellationToken cancellationToken = default)
-		{
-			if (doc == null || doc.Editor == null)
-				return null;
-			var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor, cancellationToken);
-			var sym = info.Symbol ?? info.DeclaredSymbol;
-			return sym as INamedTypeSymbol;
-		}
+    internal static async System.Threading.Tasks.Task<INamedTypeSymbol> GetNamedTypeAtCaret (Ide.Gui.Document doc, CancellationToken cancellationToken = default)
+    {
+      if (doc == null || doc.Editor == null)
+        return null;
+      var info = await RefactoringSymbolInfo.GetSymbolInfoAsync (doc.DocumentContext, doc.Editor, cancellationToken);
+      var sym = info.Symbol ?? info.DeclaredSymbol;
+      return sym as INamedTypeSymbol;
+    }
 
-		void FindExtensionMethods (Compilation compilation, ISymbol sym, CancellationTokenSource cancellationTokenSource)
-		{
-			var symType = sym as ITypeSymbol;
-			if (symType == null)
-				return;
+    void FindExtensionMethods (Compilation compilation, ISymbol sym, CancellationTokenSource cancellationTokenSource)
+    {
+      var symType = sym as ITypeSymbol;
+      if (symType == null)
+        return;
 
-			var searchMonitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true);
-			using (var monitor = searchMonitor.WithCancellationSource (cancellationTokenSource)) {
-				foreach (var type in compilation.Assembly.GlobalNamespace.GetAllTypes (monitor.CancellationToken)) {
-					if (!type.MightContainExtensionMethods)
-						continue;
+      var searchMonitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true);
+      using (var monitor = searchMonitor.WithCancellationSource (cancellationTokenSource)) {
+        foreach (var type in compilation.Assembly.GlobalNamespace.GetAllTypes (monitor.CancellationToken)) {
+          if (!type.MightContainExtensionMethods)
+            continue;
 
-					foreach (var extMethod in type.GetMembers ().OfType<IMethodSymbol> ().Where (method => method.IsExtensionMethod)) {
-						if (monitor.CancellationToken.IsCancellationRequested)
-							break;
+          foreach (var extMethod in type.GetMembers ().OfType<IMethodSymbol> ().Where (method => method.IsExtensionMethod)) {
+            if (monitor.CancellationToken.IsCancellationRequested)
+              break;
 
-						var reducedMethod = extMethod.ReduceExtensionMethod (symType);
-						if (reducedMethod != null) {
-							var loc = extMethod.Locations.First ();
-							searchMonitor.ReportResult (new MemberReference (extMethod, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
-						}
-					}
-				}
-			}
-		}
-	}
+            var reducedMethod = extMethod.ReduceExtensionMethod (symType);
+            if (reducedMethod != null) {
+              var loc = extMethod.Locations.First ();
+              searchMonitor.ReportResult (new MemberReference (extMethod, loc.SourceTree.FilePath, loc.SourceSpan.Start, loc.SourceSpan.Length));
+            }
+          }
+        }
+      }
+    }
+  }
 }

@@ -30,31 +30,31 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	class FileFormatNode: TypeExtensionNode
-	{
-		#pragma warning disable 649
+  class FileFormatNode: TypeExtensionNode
+  {
+    #pragma warning disable 649
 
-		[NodeAttribute]
-		string name;
-		
-		[NodeAttribute]
-		bool canDefault;
+    [NodeAttribute]
+    string name;
+    
+    [NodeAttribute]
+    bool canDefault;
 
-		#pragma warning restore 649
-		
-		public string Name {
-			get {
-				return name;
-			}
-			set {
-				name = value;
-			}
-		}
-		
-		public bool CanDefault {
-			get {
-				return canDefault;
-			}
-		}
-	}
+    #pragma warning restore 649
+    
+    public string Name {
+      get {
+        return name;
+      }
+      set {
+        name = value;
+      }
+    }
+    
+    public bool CanDefault {
+      get {
+        return canDefault;
+      }
+    }
+  }
 }

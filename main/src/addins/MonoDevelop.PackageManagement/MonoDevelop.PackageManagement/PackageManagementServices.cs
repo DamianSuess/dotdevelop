@@ -34,114 +34,114 @@ using NuGet.Protocol.Plugins;
 
 namespace MonoDevelop.PackageManagement
 {
-	public static class PackageManagementServices
-	{
-		static readonly PackageManagementOptions options;
-		static readonly PackageManagementEvents packageManagementEvents = new PackageManagementEvents();
-		static readonly PackageManagementProjectService projectService = new PackageManagementProjectService();
-		static readonly BackgroundPackageActionRunner backgroundPackageActionRunner;
-		static readonly IPackageManagementProgressMonitorFactory progressMonitorFactory;
-		static readonly ProjectTargetFrameworkMonitor projectTargetFrameworkMonitor;
-		static readonly PackageCompatibilityHandler packageCompatibilityHandler;
-		static readonly UpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace;
-		static readonly PackageManagementProjectOperations projectOperations;
-		static readonly PackageManagementWorkspace workspace;
-		static readonly PackageManagementCredentialService credentialService;
-		//static readonly AnalyzerPackageMonitor analyzerPackageMonitor;
-		static readonly MonoDevelopHttpUserAgent userAgent = new MonoDevelopHttpUserAgent ();
-		static readonly NuGetConfigFileChangedMonitor nuGetConfigFileChangedMonitor = new NuGetConfigFileChangedMonitor ();
-		static readonly PluginManager pluginManager;
+  public static class PackageManagementServices
+  {
+    static readonly PackageManagementOptions options;
+    static readonly PackageManagementEvents packageManagementEvents = new PackageManagementEvents();
+    static readonly PackageManagementProjectService projectService = new PackageManagementProjectService();
+    static readonly BackgroundPackageActionRunner backgroundPackageActionRunner;
+    static readonly IPackageManagementProgressMonitorFactory progressMonitorFactory;
+    static readonly ProjectTargetFrameworkMonitor projectTargetFrameworkMonitor;
+    static readonly PackageCompatibilityHandler packageCompatibilityHandler;
+    static readonly UpdatedNuGetPackagesInWorkspace updatedPackagesInWorkspace;
+    static readonly PackageManagementProjectOperations projectOperations;
+    static readonly PackageManagementWorkspace workspace;
+    static readonly PackageManagementCredentialService credentialService;
+    //static readonly AnalyzerPackageMonitor analyzerPackageMonitor;
+    static readonly MonoDevelopHttpUserAgent userAgent = new MonoDevelopHttpUserAgent ();
+    static readonly NuGetConfigFileChangedMonitor nuGetConfigFileChangedMonitor = new NuGetConfigFileChangedMonitor ();
+    static readonly PluginManager pluginManager;
 
-		static PackageManagementServices()
-		{
-			options = new PackageManagementOptions();
+    static PackageManagementServices()
+    {
+      options = new PackageManagementOptions();
 
-			progressMonitorFactory = new PackageManagementProgressMonitorFactory ();
-			backgroundPackageActionRunner = new BackgroundPackageActionRunner (progressMonitorFactory, packageManagementEvents);
+      progressMonitorFactory = new PackageManagementProgressMonitorFactory ();
+      backgroundPackageActionRunner = new BackgroundPackageActionRunner (progressMonitorFactory, packageManagementEvents);
 
-			projectTargetFrameworkMonitor = new ProjectTargetFrameworkMonitor (projectService);
-			packageCompatibilityHandler = new PackageCompatibilityHandler ();
-			packageCompatibilityHandler.MonitorTargetFrameworkChanges (projectTargetFrameworkMonitor);
+      projectTargetFrameworkMonitor = new ProjectTargetFrameworkMonitor (projectService);
+      packageCompatibilityHandler = new PackageCompatibilityHandler ();
+      packageCompatibilityHandler.MonitorTargetFrameworkChanges (projectTargetFrameworkMonitor);
 
-			updatedPackagesInWorkspace = new UpdatedNuGetPackagesInWorkspace (packageManagementEvents);
+      updatedPackagesInWorkspace = new UpdatedNuGetPackagesInWorkspace (packageManagementEvents);
 
-			projectOperations = new PackageManagementProjectOperations (backgroundPackageActionRunner, packageManagementEvents);
+      projectOperations = new PackageManagementProjectOperations (backgroundPackageActionRunner, packageManagementEvents);
 
-			workspace = new PackageManagementWorkspace ();
+      workspace = new PackageManagementWorkspace ();
 
-			pluginManager = CreatePluginManager ();
+      pluginManager = CreatePluginManager ();
 
-			credentialService = new PackageManagementCredentialService ();
-			credentialService.Initialize ();
+      credentialService = new PackageManagementCredentialService ();
+      credentialService.Initialize ();
 
-			PackageManagementBackgroundDispatcher.Initialize ();
+      PackageManagementBackgroundDispatcher.Initialize ();
 
-			nuGetConfigFileChangedMonitor.MonitorFileChanges ();
+      nuGetConfigFileChangedMonitor.MonitorFileChanges ();
 
-			//analyzerPackageMonitor = new AnalyzerPackageMonitor ();
-			MonoDevelop.Refactoring.PackageInstaller.PackageInstallerServiceFactory.PackageServices = new MonoDevelop.PackageManagement.Refactoring.NuGetPackageServicesProxy ();
-		}
+      //analyzerPackageMonitor = new AnalyzerPackageMonitor ();
+      MonoDevelop.Refactoring.PackageInstaller.PackageInstallerServiceFactory.PackageServices = new MonoDevelop.PackageManagement.Refactoring.NuGetPackageServicesProxy ();
+    }
 
-		static PluginManager CreatePluginManager ()
-		{
-			return new PluginManager (
-				EnvironmentVariableWrapper.Instance,
-				new Lazy<IPluginDiscoverer> (InitializeDiscoverer),
-				(TimeSpan idleTimeout) => new MonoDevelopPluginFactory (idleTimeout),
-				new Lazy<string> (() => SettingsUtility.GetPluginsCacheFolder ()));
-		}
+    static PluginManager CreatePluginManager ()
+    {
+      return new PluginManager (
+        EnvironmentVariableWrapper.Instance,
+        new Lazy<IPluginDiscoverer> (InitializeDiscoverer),
+        (TimeSpan idleTimeout) => new MonoDevelopPluginFactory (idleTimeout),
+        new Lazy<string> (() => SettingsUtility.GetPluginsCacheFolder ()));
+    }
 
-		static PluginDiscoverer InitializeDiscoverer ()
-		{
-			var verifier = EmbeddedSignatureVerifier.Create ();
+    static PluginDiscoverer InitializeDiscoverer ()
+    {
+      var verifier = EmbeddedSignatureVerifier.Create ();
 
-			string pluginPaths = EnvironmentVariableWrapper.Instance.GetEnvironmentVariable ("NUGET_PLUGIN_PATHS");
-			return new PluginDiscoverer (pluginPaths, verifier);
-		}
+      string pluginPaths = EnvironmentVariableWrapper.Instance.GetEnvironmentVariable ("NUGET_PLUGIN_PATHS");
+      return new PluginDiscoverer (pluginPaths, verifier);
+    }
 
-		internal static void InitializeCredentialService ()
-		{
-			credentialService.Initialize ();
-		}
+    internal static void InitializeCredentialService ()
+    {
+      credentialService.Initialize ();
+    }
 
-		internal static PackageManagementOptions Options {
-			get { return options; }
-		}
-		
-		internal static IPackageManagementEvents PackageManagementEvents {
-			get { return packageManagementEvents; }
-		}
-		
-		internal static IPackageManagementProjectService ProjectService {
-			get { return projectService; }
-		}
+    internal static PackageManagementOptions Options {
+      get { return options; }
+    }
+    
+    internal static IPackageManagementEvents PackageManagementEvents {
+      get { return packageManagementEvents; }
+    }
+    
+    internal static IPackageManagementProjectService ProjectService {
+      get { return projectService; }
+    }
 
-		internal static IBackgroundPackageActionRunner BackgroundPackageActionRunner {
-			get { return backgroundPackageActionRunner; }
-		}
+    internal static IBackgroundPackageActionRunner BackgroundPackageActionRunner {
+      get { return backgroundPackageActionRunner; }
+    }
 
-		internal static IPackageManagementProgressMonitorFactory ProgressMonitorFactory {
-			get { return progressMonitorFactory; }
-		}
+    internal static IPackageManagementProgressMonitorFactory ProgressMonitorFactory {
+      get { return progressMonitorFactory; }
+    }
 
-		internal static IUpdatedNuGetPackagesInWorkspace UpdatedPackagesInWorkspace {
-			get { return updatedPackagesInWorkspace; }
-		}
+    internal static IUpdatedNuGetPackagesInWorkspace UpdatedPackagesInWorkspace {
+      get { return updatedPackagesInWorkspace; }
+    }
 
-		public static IPackageManagementProjectOperations ProjectOperations {
-			get { return projectOperations; }
-		}
+    public static IPackageManagementProjectOperations ProjectOperations {
+      get { return projectOperations; }
+    }
 
-		internal static PackageManagementWorkspace Workspace {
-			get { return workspace; }
-		}
+    internal static PackageManagementWorkspace Workspace {
+      get { return workspace; }
+    }
 
-		internal static ProjectTargetFrameworkMonitor ProjectTargetFrameworkMonitor {
-			get { return projectTargetFrameworkMonitor;  }
-		}
+    internal static ProjectTargetFrameworkMonitor ProjectTargetFrameworkMonitor {
+      get { return projectTargetFrameworkMonitor;  }
+    }
 
-		internal static IPluginManager PluginManager {
-			get { return pluginManager; }
-		}
-	}
+    internal static IPluginManager PluginManager {
+      get { return pluginManager; }
+    }
+  }
 }

@@ -13,7 +13,7 @@ namespace Microsoft.Samples.Debugging.CorSymbolStore
 
     // Interface does not need to be marked with the serializable attribute
     using System;
-	using System.Text;
+  using System.Text;
     using System.Runtime.InteropServices;
     using System.Runtime.InteropServices.ComTypes;
 

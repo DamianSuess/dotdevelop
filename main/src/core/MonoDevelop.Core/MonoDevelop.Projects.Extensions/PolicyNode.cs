@@ -33,16 +33,16 @@ using MonoDevelop.Projects.Policies;
 
 namespace MonoDevelop.Projects.Extensions
 {
-	class PolicyResourceNode : ExtensionNode
-	{
-		[NodeAttribute]
-		protected string resource = null;
-		
-		public StreamReader GetStream ()
-		{
-			return new StreamReader (Addin.GetResource (resource, true));
-		}
+  class PolicyResourceNode : ExtensionNode
+  {
+    [NodeAttribute]
+    protected string resource = null;
+    
+    public StreamReader GetStream ()
+    {
+      return new StreamReader (Addin.GetResource (resource, true));
+    }
 
-		public PolicyKey[] AddedKeys { get; set; }
-	}
+    public PolicyKey[] AddedKeys { get; set; }
+  }
 }

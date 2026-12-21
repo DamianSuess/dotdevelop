@@ -28,13 +28,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class CS0169FieldIsNeverUsedIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInitializedField ()
-		{
-			TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"class Test
+  [TestFixture]
+  public class CS0169FieldIsNeverUsedIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInitializedField ()
+    {
+      TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"class Test
 {
 	object fooBar = new object ();
 	public static void Main (string[] args)
@@ -42,12 +42,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestFieldAssignedInConstructor ()
-		{
-			TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"class Test
+    [Test]
+    public void TestFieldAssignedInConstructor ()
+    {
+      TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"class Test
 {
 	object fooBar;
 	public Test ()
@@ -59,23 +59,23 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
-	
-		[Test]
-		public void TestUnassignedField ()
-		{
-			TestIssue<CS0169FieldIsNeverUsedIssue>(@"class Test
+    }
+  
+    [Test]
+    public void TestUnassignedField ()
+    {
+      TestIssue<CS0169FieldIsNeverUsedIssue>(@"class Test
 {
 	object fooBar;
 }");
-		}
+    }
 
 
 
-		[Test]
-		public void TestFieldOnlyUsed ()
-		{
-			TestIssue<CS0169FieldIsNeverUsedIssue>(@"class Test
+    [Test]
+    public void TestFieldOnlyUsed ()
+    {
+      TestIssue<CS0169FieldIsNeverUsedIssue>(@"class Test
 {
 	object fooBar;
 	public Test ()
@@ -83,23 +83,23 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestReadonlyField ()
-		{
-			TestIssue<CS0169FieldIsNeverUsedIssue>(@"class Test
+    [Test]
+    public void TestReadonlyField ()
+    {
+      TestIssue<CS0169FieldIsNeverUsedIssue>(@"class Test
 {
 	readonly object fooBar;
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestPragmaDisable ()
-		{
-			TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"class Test
+    [Test]
+    public void TestPragmaDisable ()
+    {
+      TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"class Test
 {
 #pragma warning disable 169
 	object fooBar;
@@ -109,19 +109,19 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		Console.WriteLine (fooBar);
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestPartial ()
-		{
-			TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"partial class Test
+    [Test]
+    public void TestPartial ()
+    {
+      TestWrongContext<CS0169FieldIsNeverUsedIssue>(@"partial class Test
 {
 	object fooBar;
 }");
-		}
+    }
 
 
 
-	}
+  }
 }
 

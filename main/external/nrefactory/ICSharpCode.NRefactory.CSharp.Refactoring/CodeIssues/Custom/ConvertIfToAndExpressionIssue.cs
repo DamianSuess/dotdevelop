@@ -31,105 +31,105 @@ using ICSharpCode.NRefactory.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription("'if' statement can be re-written as '&&' expression",
-	                  Description = "Convert 'if' to '&&' expression",
-	                  Category = IssueCategories.Opportunities,
-	                  Severity = Severity.Hint)]
-	public class ConvertIfToAndExpressionIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription("'if' statement can be re-written as '&&' expression",
+                    Description = "Convert 'if' to '&&' expression",
+                    Category = IssueCategories.Opportunities,
+                    Severity = Severity.Hint)]
+  public class ConvertIfToAndExpressionIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<ConvertIfToAndExpressionIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<ConvertIfToAndExpressionIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			static readonly AstNode ifPattern = 
-				new IfElseStatement(
-					new AnyNode ("condition"),
-					PatternHelper.EmbeddedStatement (
-						new AssignmentExpression(
-							new AnyNode("target"),
-							new PrimitiveExpression (false)
-						)
-					)
-				);
+      static readonly AstNode ifPattern = 
+        new IfElseStatement(
+          new AnyNode ("condition"),
+          PatternHelper.EmbeddedStatement (
+            new AssignmentExpression(
+              new AnyNode("target"),
+              new PrimitiveExpression (false)
+            )
+          )
+        );
 
-			static readonly AstNode varDelarationPattern = 
-				new VariableDeclarationStatement(new AnyNode("type"), Pattern.AnyString, new AnyNode("initializer"));
+      static readonly AstNode varDelarationPattern = 
+        new VariableDeclarationStatement(new AnyNode("type"), Pattern.AnyString, new AnyNode("initializer"));
 
-			void AddTo(IfElseStatement ifElseStatement, VariableDeclarationStatement varDeclaration, Expression expr)
-			{
-			}
+      void AddTo(IfElseStatement ifElseStatement, VariableDeclarationStatement varDeclaration, Expression expr)
+      {
+      }
 
-			public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
-			{
-				base.VisitIfElseStatement(ifElseStatement);
+      public override void VisitIfElseStatement(IfElseStatement ifElseStatement)
+      {
+        base.VisitIfElseStatement(ifElseStatement);
 
-				var match = ifPattern.Match(ifElseStatement);
-				if (match.Success) {
-					var varDeclaration = ifElseStatement.GetPrevSibling(s => s.Role == BlockStatement.StatementRole) as VariableDeclarationStatement;
-					var target = match.Get<Expression>("target").Single();
-					var match2 = varDelarationPattern.Match(varDeclaration);
-					if (match2.Success) {
-						var initializer = varDeclaration.Variables.FirstOrDefault();
-						if (initializer != null && target is IdentifierExpression && ((IdentifierExpression)target).Identifier != initializer.Name)
-							return;
-						var expr = match.Get<Expression>("condition").Single();
-						if (!ConvertIfToOrExpressionIssue.CheckTarget(target, expr))
-							return;
-						AddIssue(new CodeIssue(
-							ifElseStatement.IfToken,
-							ctx.TranslateString("Convert to '&&' expresssion"),
-							ctx.TranslateString("Replace with '&&'"),
-							script => {
-								var variable = initializer;
-								var initalizerExpression = variable.Initializer.Clone();
-								var bOp = initalizerExpression as BinaryOperatorExpression;
-								if (bOp != null && bOp.Operator == BinaryOperatorType.ConditionalOr)
-									initalizerExpression = new ParenthesizedExpression (initalizerExpression);
-								script.Replace(
-									varDeclaration, 
-									new VariableDeclarationStatement(
-										varDeclaration.Type.Clone(),
-										variable.Name,
-										new BinaryOperatorExpression(initalizerExpression, BinaryOperatorType.ConditionalAnd, CSharpUtil.InvertCondition(expr)) 
-									)
-								);
-							script.Remove(ifElseStatement); 
-						}
-						) {
-							IssueMarker = IssueMarker.DottedLine
-						});
-						return;
-					} else {
-						var expr = match.Get<Expression>("condition").Single();
-						if (!ConvertIfToOrExpressionIssue.CheckTarget(target, expr))
-							return;
-						AddIssue(new CodeIssue(
-							ifElseStatement.IfToken,
-							ctx.TranslateString("Convert to '&=' expresssion"),
-							ctx.TranslateString("Replace with '&='"),
-							script =>
-								script.Replace(
-									ifElseStatement, 
-									new ExpressionStatement(
-										new AssignmentExpression(
-											target.Clone(),
-											AssignmentOperatorType.BitwiseAnd,
-											CSharpUtil.InvertCondition(expr)
-										) 
-									)
-								)
-						) { IssueMarker = IssueMarker.DottedLine });
-					}
-				}
-			}
-		}
-	}
+        var match = ifPattern.Match(ifElseStatement);
+        if (match.Success) {
+          var varDeclaration = ifElseStatement.GetPrevSibling(s => s.Role == BlockStatement.StatementRole) as VariableDeclarationStatement;
+          var target = match.Get<Expression>("target").Single();
+          var match2 = varDelarationPattern.Match(varDeclaration);
+          if (match2.Success) {
+            var initializer = varDeclaration.Variables.FirstOrDefault();
+            if (initializer != null && target is IdentifierExpression && ((IdentifierExpression)target).Identifier != initializer.Name)
+              return;
+            var expr = match.Get<Expression>("condition").Single();
+            if (!ConvertIfToOrExpressionIssue.CheckTarget(target, expr))
+              return;
+            AddIssue(new CodeIssue(
+              ifElseStatement.IfToken,
+              ctx.TranslateString("Convert to '&&' expresssion"),
+              ctx.TranslateString("Replace with '&&'"),
+              script => {
+                var variable = initializer;
+                var initalizerExpression = variable.Initializer.Clone();
+                var bOp = initalizerExpression as BinaryOperatorExpression;
+                if (bOp != null && bOp.Operator == BinaryOperatorType.ConditionalOr)
+                  initalizerExpression = new ParenthesizedExpression (initalizerExpression);
+                script.Replace(
+                  varDeclaration, 
+                  new VariableDeclarationStatement(
+                    varDeclaration.Type.Clone(),
+                    variable.Name,
+                    new BinaryOperatorExpression(initalizerExpression, BinaryOperatorType.ConditionalAnd, CSharpUtil.InvertCondition(expr)) 
+                  )
+                );
+              script.Remove(ifElseStatement); 
+            }
+            ) {
+              IssueMarker = IssueMarker.DottedLine
+            });
+            return;
+          } else {
+            var expr = match.Get<Expression>("condition").Single();
+            if (!ConvertIfToOrExpressionIssue.CheckTarget(target, expr))
+              return;
+            AddIssue(new CodeIssue(
+              ifElseStatement.IfToken,
+              ctx.TranslateString("Convert to '&=' expresssion"),
+              ctx.TranslateString("Replace with '&='"),
+              script =>
+                script.Replace(
+                  ifElseStatement, 
+                  new ExpressionStatement(
+                    new AssignmentExpression(
+                      target.Clone(),
+                      AssignmentOperatorType.BitwiseAnd,
+                      CSharpUtil.InvertCondition(expr)
+                    ) 
+                  )
+                )
+            ) { IssueMarker = IssueMarker.DottedLine });
+          }
+        }
+      }
+    }
+  }
 }
 

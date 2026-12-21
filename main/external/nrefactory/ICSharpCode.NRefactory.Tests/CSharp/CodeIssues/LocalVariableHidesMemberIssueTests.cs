@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class LocalVariableHidesMemberIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestField ()
-		{
-		    const string input = @"
+  [TestFixture]
+  public class LocalVariableHidesMemberIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestField ()
+    {
+        const string input = @"
 class TestClass
 {
 	int i;
@@ -44,12 +44,12 @@ class TestClass
 		int i, j;
 	}
 }";
-		    Test<LocalVariableHidesMemberIssue>(input, 1);
-		}
+        Test<LocalVariableHidesMemberIssue>(input, 1);
+    }
 
-	    public void TestDisable()
-	    {
-	        var input = @"class TestClass
+      public void TestDisable()
+      {
+          var input = @"class TestClass
 {
     int i;
     void TestMethod()
@@ -59,12 +59,12 @@ class TestClass
     }
 }";
             TestWrongContext<LocalVariableHidesMemberIssue>(input);
-	    }
+      }
 
-		[Test]
-		public void TestMethod ()
-		{
-			var input = @"
+    [Test]
+    public void TestMethod ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod ()
@@ -72,13 +72,13 @@ class TestClass
 		int TestMethod;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 1);
-		}
+      Test<LocalVariableHidesMemberIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestForeach ()
-		{
-			var input = @"
+    [Test]
+    public void TestForeach ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -88,13 +88,13 @@ class TestClass
 		foreach (var i in array) ;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 1);
-		}
+      Test<LocalVariableHidesMemberIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestStatic ()
-		{
-			var input = @"
+    [Test]
+    public void TestStatic ()
+    {
+      var input = @"
 class TestClass
 {
 	static int i;
@@ -103,13 +103,13 @@ class TestClass
 		int i;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 1);
-		}
+      Test<LocalVariableHidesMemberIssue> (input, 1);
+    }
 
-		[Test]
-		public void TestStaticNoIssue ()
-		{
-			var input = @"
+    [Test]
+    public void TestStaticNoIssue ()
+    {
+      var input = @"
 class TestClass
 {
 	static int i;
@@ -123,13 +123,13 @@ class TestClass
 		int j;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 0);
-		}
-		
-		[Test]
-		public void TestAccessiblePrivate ()
-		{
-			var input = @"
+      Test<LocalVariableHidesMemberIssue> (input, 0);
+    }
+    
+    [Test]
+    public void TestAccessiblePrivate ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -139,13 +139,13 @@ class TestClass
 		int i = 0;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestAccessiblePrivateDueToTypeNesting ()
-		{
-			var input = @"
+      Test<LocalVariableHidesMemberIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestAccessiblePrivateDueToTypeNesting ()
+    {
+      var input = @"
 class RootClass
 {
 	int i;
@@ -168,13 +168,13 @@ class RootClass
 		}
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 2);
-		}
-		
-		[Test]
-		public void TestInternalAccessibility ()
-		{
-			var input = @"
+      Test<LocalVariableHidesMemberIssue> (input, 2);
+    }
+    
+    [Test]
+    public void TestInternalAccessibility ()
+    {
+      var input = @"
 class BaseClass
 {
 	internal int i;
@@ -186,13 +186,13 @@ class TestClass : BaseClass
 		int i = 0;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 1);
-		}
-		
-		[Test]
-		public void TestInaccessiblePrivate ()
-		{
-			var input = @"
+      Test<LocalVariableHidesMemberIssue> (input, 1);
+    }
+    
+    [Test]
+    public void TestInaccessiblePrivate ()
+    {
+      var input = @"
 class BaseClass
 {
 	int i;
@@ -204,13 +204,13 @@ class TestClass : BaseClass
 		int i = 0;
 	}
 }";
-			Test<LocalVariableHidesMemberIssue> (input, 0);
-		}
-		
-		[Test]
-		public void SuppressIssueIfVariableInitializedFromField ()
-		{
-			var input = @"
+      Test<LocalVariableHidesMemberIssue> (input, 0);
+    }
+    
+    [Test]
+    public void SuppressIssueIfVariableInitializedFromField ()
+    {
+      var input = @"
 class TestClass
 {
 	int i;
@@ -220,9 +220,9 @@ class TestClass
 		int i = this.i;
 	}
 }";
-			// Given the initializer, member hiding is obviously intended in this case;
-			// so we suppress the warning.
-			Test<LocalVariableHidesMemberIssue> (input, 0);
-		}
-	}
+      // Given the initializer, member hiding is obviously intended in this case;
+      // so we suppress the warning.
+      Test<LocalVariableHidesMemberIssue> (input, 0);
+    }
+  }
 }

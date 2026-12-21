@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary
-	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-	xmlns:l="clr-namespace:Xwt.WPFBackend;assembly=Xwt.WPF">
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="clr-namespace:Xwt.WPFBackend;assembly=Xwt.WPF">
 
     <Style TargetType="{x:Type l:ExScrollViewer}">
         <Setter Property="Template">

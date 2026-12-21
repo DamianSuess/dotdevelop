@@ -31,147 +31,147 @@ using System.Runtime.InteropServices;
 
 namespace MonoDevelop.Components
 {
-	public class CellRendererImage: Gtk.CellRenderer
-	{
-		Image image;
-		Image imageOpen;
-		Image imageClosed;
-		IconId icon;
-		Gtk.IconSize stockSize = Gtk.IconSize.Menu;
+  public class CellRendererImage: Gtk.CellRenderer
+  {
+    Image image;
+    Image imageOpen;
+    Image imageClosed;
+    IconId icon;
+    Gtk.IconSize stockSize = Gtk.IconSize.Menu;
 
-		/// <summary>
-		/// Image to be used to represent "no image". This is necessary since GLib.Value can't hold
-		/// null values for object that are not of subclasses of GLib.Object
-		/// </summary>
-		public static readonly Xwt.Drawing.Image NullImage = ImageService.GetIcon ("md-empty", Gtk.IconSize.Menu);
+    /// <summary>
+    /// Image to be used to represent "no image". This is necessary since GLib.Value can't hold
+    /// null values for object that are not of subclasses of GLib.Object
+    /// </summary>
+    public static readonly Xwt.Drawing.Image NullImage = ImageService.GetIcon ("md-empty", Gtk.IconSize.Menu);
 
-		public CellRendererImage ()
-		{
-		}
+    public CellRendererImage ()
+    {
+    }
 
-		[GLib.Property ("stock-size")]
-		int StockSizeInt {
-			get {
-				return (int)stockSize;
-			}
-			set {
-				stockSize = (Gtk.IconSize) value;
-			}
-		}
+    [GLib.Property ("stock-size")]
+    int StockSizeInt {
+      get {
+        return (int)stockSize;
+      }
+      set {
+        stockSize = (Gtk.IconSize) value;
+      }
+    }
 
-		public Gtk.IconSize StockSize {
-			get {
-				return stockSize;
-			}
-			set {
-				stockSize = value;
-			}
-		}
+    public Gtk.IconSize StockSize {
+      get {
+        return stockSize;
+      }
+      set {
+        stockSize = value;
+      }
+    }
 
-		[GLib.Property ("icon-id")]
-		public IconId IconId {
-			get {
-				return icon;
-			}
-			set {
-				icon = value;
-			}
-		}
+    [GLib.Property ("icon-id")]
+    public IconId IconId {
+      get {
+        return icon;
+      }
+      set {
+        icon = value;
+      }
+    }
 
-		[GLib.Property ("stock_id")]
-		string StockIdInt {
-			get {
-				return StockId;
-			}
-			set {
-				StockId = value;
-			}
-		}
+    [GLib.Property ("stock_id")]
+    string StockIdInt {
+      get {
+        return StockId;
+      }
+      set {
+        StockId = value;
+      }
+    }
 
-		[GLib.Property ("stock-id")]
-		public string StockId {
-			get {
-				return icon;
-			}
-			set {
-				icon = value;
-			}
-		}
+    [GLib.Property ("stock-id")]
+    public string StockId {
+      get {
+        return icon;
+      }
+      set {
+        icon = value;
+      }
+    }
 
-		[GLib.Property ("image")]
-		public virtual Image Image {
-			get {
-				return image;
-			}
-			set {
-				image = value;
-			}
-		}
-		
-		[GLib.Property ("image-expander-open")]
-		public virtual Image ImageExpanderOpen {
-			get {
-				return imageOpen;
-			}
-			set {
-				imageOpen = value;
-			}
-		}
+    [GLib.Property ("image")]
+    public virtual Image Image {
+      get {
+        return image;
+      }
+      set {
+        image = value;
+      }
+    }
+    
+    [GLib.Property ("image-expander-open")]
+    public virtual Image ImageExpanderOpen {
+      get {
+        return imageOpen;
+      }
+      set {
+        imageOpen = value;
+      }
+    }
 
-		[GLib.Property ("image-expander-closed")]
-		public virtual Image ImageExpanderClosed {
-			get {
-				return imageClosed;
-			}
-			set {
-				imageClosed = value;
-			}
-		}
+    [GLib.Property ("image-expander-closed")]
+    public virtual Image ImageExpanderClosed {
+      get {
+        return imageClosed;
+      }
+      set {
+        imageClosed = value;
+      }
+    }
 
-		protected override void OnRender (Cairo.Context ctx, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gtk.CellRendererState flags)
-		{
-			GetImageInfo (cell_area, out var img, out int x, out int y);
-			if (img == null)
-				return;
-			if ((flags & Gtk.CellRendererState.Selected) != 0)
-				img = img.WithStyles ("sel");
-			ctx.DrawImage (widget, img, x, y);
-		}
+    protected override void OnRender (Cairo.Context ctx, Gtk.Widget widget, Gdk.Rectangle background_area, Gdk.Rectangle cell_area, Gtk.CellRendererState flags)
+    {
+      GetImageInfo (cell_area, out var img, out int x, out int y);
+      if (img == null)
+        return;
+      if ((flags & Gtk.CellRendererState.Selected) != 0)
+        img = img.WithStyles ("sel");
+      ctx.DrawImage (widget, img, x, y);
+    }
 
-		protected void GetImageInfo (Gdk.Rectangle cell_area, out Image img, out int x, out int y)
-		{
-			img = GetImage ();
-			if (img == null) {
-				x = (int)(cell_area.X + cell_area.Width / 2);
-				y = (int)(cell_area.Y + cell_area.Height / 2);
-			} else {
-				x = (int)(cell_area.X + cell_area.Width / 2 - (int)(img.Width / 2));
-				y = (int)(cell_area.Y + cell_area.Height / 2 - (int)(img.Height / 2));
-			}
-		}
+    protected void GetImageInfo (Gdk.Rectangle cell_area, out Image img, out int x, out int y)
+    {
+      img = GetImage ();
+      if (img == null) {
+        x = (int)(cell_area.X + cell_area.Width / 2);
+        y = (int)(cell_area.Y + cell_area.Height / 2);
+      } else {
+        x = (int)(cell_area.X + cell_area.Width / 2 - (int)(img.Width / 2));
+        y = (int)(cell_area.Y + cell_area.Height / 2 - (int)(img.Height / 2));
+      }
+    }
 
-		protected override void OnGetPreferredWidth (Gtk.Widget widget, out int minimum, out int natural)
-		{
-			minimum = natural = (int)(GetImage ()?.Width ?? 0) + 2 * (int)Xpad;
-		}
+    protected override void OnGetPreferredWidth (Gtk.Widget widget, out int minimum, out int natural)
+    {
+      minimum = natural = (int)(GetImage ()?.Width ?? 0) + 2 * (int)Xpad;
+    }
 
-		protected override void OnGetPreferredHeight (Gtk.Widget widget, out int minimum, out int natural)
-		{
-			minimum = natural = (int)(GetImage ()?.Height ?? 0) + 2 * (int)Ypad;
-		}
+    protected override void OnGetPreferredHeight (Gtk.Widget widget, out int minimum, out int natural)
+    {
+      minimum = natural = (int)(GetImage ()?.Height ?? 0) + 2 * (int)Ypad;
+    }
 
-		Image GetImage ()
-		{
-			Image img;
-			if (icon.IsNull)
-				img = IsExpanded ? (imageOpen ?? image) : (imageClosed ?? image);
-			else
-				img = ImageService.GetIcon (icon, stockSize);
+    Image GetImage ()
+    {
+      Image img;
+      if (icon.IsNull)
+        img = IsExpanded ? (imageOpen ?? image) : (imageClosed ?? image);
+      else
+        img = ImageService.GetIcon (icon, stockSize);
 
-			if (img == null || img == NullImage)
-				return null;
-			return img.HasFixedSize ? img : img.WithSize (stockSize);
-		}
-	}
+      if (img == null || img == NullImage)
+        return null;
+      return img.HasFixedSize ? img : img.WithSize (stockSize);
+    }
+  }
 }
 

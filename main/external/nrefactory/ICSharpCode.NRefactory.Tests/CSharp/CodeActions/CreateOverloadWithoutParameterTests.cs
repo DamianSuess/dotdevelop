@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeActions
 {
-	[TestFixture]
-	public class CreateOverloadWithoutParameterTests : ContextActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			Test<CreateOverloadWithoutParameterAction> (@"
+  [TestFixture]
+  public class CreateOverloadWithoutParameterTests : ContextActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      Test<CreateOverloadWithoutParameterAction> (@"
 class Test
 {
 	void TestMethod (int $i)
@@ -53,19 +53,19 @@ class Test
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestByRefParameter ()
-		{
-			Test<CreateOverloadWithoutParameterAction> (
-				@"class Test
+    [Test]
+    public void TestByRefParameter ()
+    {
+      Test<CreateOverloadWithoutParameterAction> (
+        @"class Test
 {
 	void TestMethod (ref int $i)
 	{
 	}
 }",
-				@"class Test
+        @"class Test
 {
 	void TestMethod ()
 	{
@@ -76,19 +76,19 @@ class Test
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void TestOutParameter ()
-		{
-			Test<CreateOverloadWithoutParameterAction> (
-				@"class Test
+    }
+    
+    [Test]
+    public void TestOutParameter ()
+    {
+      Test<CreateOverloadWithoutParameterAction> (
+        @"class Test
 {
 	void TestMethod (out int $i)
 	{
 	}
 }",
-				@"class Test
+        @"class Test
 {
 	void TestMethod ()
 	{
@@ -99,20 +99,20 @@ class Test
 	{
 	}
 }");
-		}
-		
-		[Test]
-		public void TestDefaultValue ()
-		{
-			TestDefaultValue ("object", "null");
-			TestDefaultValue ("dynamic", "null");
-			TestDefaultValue ("int?", "null");
-			TestDefaultValue ("bool", "false");
-			TestDefaultValue ("double", "0");
-			TestDefaultValue ("char", "'\\0'");
-			TestDefaultValue ("System.DateTime", "new System.DateTime ()");
+    }
+    
+    [Test]
+    public void TestDefaultValue ()
+    {
+      TestDefaultValue ("object", "null");
+      TestDefaultValue ("dynamic", "null");
+      TestDefaultValue ("int?", "null");
+      TestDefaultValue ("bool", "false");
+      TestDefaultValue ("double", "0");
+      TestDefaultValue ("char", "'\\0'");
+      TestDefaultValue ("System.DateTime", "new System.DateTime ()");
 
-			Test<CreateOverloadWithoutParameterAction> (@"
+      Test<CreateOverloadWithoutParameterAction> (@"
 class Test
 {
 	void TestMethod<T> (T $i)
@@ -129,11 +129,11 @@ class Test
 	{
 	}
 }");
-		}
+    }
 
-		void TestDefaultValue (string type, string expectedValue)
-		{
-			Test<CreateOverloadWithoutParameterAction> (@"
+    void TestDefaultValue (string type, string expectedValue)
+    {
+      Test<CreateOverloadWithoutParameterAction> (@"
 class Test
 {
 	void TestMethod (" + type + @" $i)
@@ -150,25 +150,25 @@ class Test
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestOptionalParameter ()
-		{
-			TestWrongContext<CreateOverloadWithoutParameterAction> (
-				@"class Test
+    [Test]
+    public void TestOptionalParameter ()
+    {
+      TestWrongContext<CreateOverloadWithoutParameterAction> (
+        @"class Test
 {
 	void TestMethod (int $i = 0)
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestExistingMethod ()
-		{
-			TestWrongContext<CreateOverloadWithoutParameterAction> (
-				@"class Test
+    [Test]
+    public void TestExistingMethod ()
+    {
+      TestWrongContext<CreateOverloadWithoutParameterAction> (
+        @"class Test
 {
 	void TestMethod (int c)
 	{
@@ -177,8 +177,8 @@ class Test
 	{
 	}
 }");
-			TestWrongContext<CreateOverloadWithoutParameterAction> (
-				@"class Test
+      TestWrongContext<CreateOverloadWithoutParameterAction> (
+        @"class Test
 {
 	void TestMethod <T> (T c)
 	{
@@ -187,13 +187,13 @@ class Test
 	{
 	}
 }");
-		}
-	
-		[Test]
-		public void TestExplicitImpl ()
-		{
-			TestWrongContext<CreateOverloadWithoutParameterAction> (
-				@"
+    }
+  
+    [Test]
+    public void TestExplicitImpl ()
+    {
+      TestWrongContext<CreateOverloadWithoutParameterAction> (
+        @"
 interface ITest
 {
 	void Test (int a, int b);
@@ -204,19 +204,19 @@ class Test : ITest
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestGenereatedCall ()
-		{
-			Test<CreateOverloadWithoutParameterAction> (
-				@"class Test
+    [Test]
+    public void TestGenereatedCall ()
+    {
+      Test<CreateOverloadWithoutParameterAction> (
+        @"class Test
 {
 	void TestMethod (ref int $i, ref int j, out int k)
 	{
 	}
 }",
-				@"class Test
+        @"class Test
 {
 	void TestMethod (ref int j, out int k)
 	{
@@ -227,6 +227,6 @@ class Test : ITest
 	{
 	}
 }");
-		}
-	}
+    }
+  }
 }

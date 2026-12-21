@@ -35,64 +35,64 @@ using MonoDevelop.AspNet.WebForms;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	class ASPNetReferenceFinder : ReferenceFinder
-	{
-		public ASPNetReferenceFinder ()
-		{
-			IncludeDocumentation = true;
-		}
-		
-		IEnumerable<DomRegion> SearchMember (IEntity member, ITypeResolveContext dom, FilePath fileName, TextEditor editor, ITextDocument buildDocument, List<LocalDocumentInfo.OffsetInfo> offsetInfos, ParsedDocument parsedDocument)
-		{ // TODO: Type system conversion.
-			yield break;
-//			var resolver = new NRefactoryResolver (dom, parsedDocument.CompilationUnit, ICSharpCode.OldNRefactory.SupportedLanguage.CSharp, editor, fileName);
-//			
-//			var visitor = new FindMemberAstVisitor (buildDocument, member);
-//			visitor.IncludeXmlDocumentation = IncludeDocumentation;
-//			visitor.RunVisitor (resolver);
-//			
-//			foreach (var result in visitor.FoundReferences) {
-//				var offsetInfo = offsetInfos.FirstOrDefault (info => info.ToOffset <= result.Position && result.Position < info.ToOffset + info.Length);
-//				if (offsetInfo == null)
-//					continue;
-//				var offset = offsetInfo.FromOffset + result.Position - offsetInfo.ToOffset;
-//				var loc = editor.OffsetToLocation (offset);
-//				yield return new DomRegion (fileName, loc.Line, loc.Column, loc.Line, loc.Column + result.Name.Lenhth);
-//			}
-		}
-		public override IEnumerable<MemberReference> FindReferences (MonoDevelop.Projects.Project project, IProjectContent content, IEnumerable<FilePath> files, ProgressMonitor monitor, IEnumerable<object> searchedMembers)
-		{ // TODO: Type system conversion.
-			yield break;
-//			var editor = TextFileProvider.Instance.GetTextEditorData (fileName);
-//			AspNetAppProject project = dom.Project as AspNetAppProject;
-//			if (project == null)
-//				yield break;
-//			
-//			var unit = AspNetParserService.GetCompileUnit (project, fileName, true);
-//			if (unit == null)
-//				yield break;
-//			var refman = new DocumentReferenceManager (project);
-//			
-//			var parsedAspDocument = (AspNetParsedDocument)new AspNetParser ().Parse (dom, fileName, editor.Text);
-//			refman.Doc = parsedAspDocument;
-//			
-//			var usings = refman.GetUsings ();
-//			var documentInfo = new DocumentInfo (dom, unit, usings, refman.GetDoms ());
-//			
-//			var builder = new AspLanguageBuilder ();
-//			
-//			
-//			var buildDocument = new Mono.TextEditor.TextDocument ();
-//			var offsetInfos = new List<LocalDocumentInfo.OffsetInfo> ();
-//			buildDocument.Text = builder.BuildDocumentString (documentInfo, editor, offsetInfos, true);
-//			var parsedDocument = AspLanguageBuilder.Parse (dom, fileName, buildDocument.Text);
-//			foreach (var member in searchedMembers) {
-//				foreach (var reference in SearchMember (member, dom, fileName, editor, buildDocument, offsetInfos, parsedDocument)) {
-//					yield return reference;
-//				}
-//			}
-		}
-	}
+  class ASPNetReferenceFinder : ReferenceFinder
+  {
+    public ASPNetReferenceFinder ()
+    {
+      IncludeDocumentation = true;
+    }
+    
+    IEnumerable<DomRegion> SearchMember (IEntity member, ITypeResolveContext dom, FilePath fileName, TextEditor editor, ITextDocument buildDocument, List<LocalDocumentInfo.OffsetInfo> offsetInfos, ParsedDocument parsedDocument)
+    { // TODO: Type system conversion.
+      yield break;
+//      var resolver = new NRefactoryResolver (dom, parsedDocument.CompilationUnit, ICSharpCode.OldNRefactory.SupportedLanguage.CSharp, editor, fileName);
+//      
+//      var visitor = new FindMemberAstVisitor (buildDocument, member);
+//      visitor.IncludeXmlDocumentation = IncludeDocumentation;
+//      visitor.RunVisitor (resolver);
+//      
+//      foreach (var result in visitor.FoundReferences) {
+//        var offsetInfo = offsetInfos.FirstOrDefault (info => info.ToOffset <= result.Position && result.Position < info.ToOffset + info.Length);
+//        if (offsetInfo == null)
+//          continue;
+//        var offset = offsetInfo.FromOffset + result.Position - offsetInfo.ToOffset;
+//        var loc = editor.OffsetToLocation (offset);
+//        yield return new DomRegion (fileName, loc.Line, loc.Column, loc.Line, loc.Column + result.Name.Lenhth);
+//      }
+    }
+    public override IEnumerable<MemberReference> FindReferences (MonoDevelop.Projects.Project project, IProjectContent content, IEnumerable<FilePath> files, ProgressMonitor monitor, IEnumerable<object> searchedMembers)
+    { // TODO: Type system conversion.
+      yield break;
+//      var editor = TextFileProvider.Instance.GetTextEditorData (fileName);
+//      AspNetAppProject project = dom.Project as AspNetAppProject;
+//      if (project == null)
+//        yield break;
+//      
+//      var unit = AspNetParserService.GetCompileUnit (project, fileName, true);
+//      if (unit == null)
+//        yield break;
+//      var refman = new DocumentReferenceManager (project);
+//      
+//      var parsedAspDocument = (AspNetParsedDocument)new AspNetParser ().Parse (dom, fileName, editor.Text);
+//      refman.Doc = parsedAspDocument;
+//      
+//      var usings = refman.GetUsings ();
+//      var documentInfo = new DocumentInfo (dom, unit, usings, refman.GetDoms ());
+//      
+//      var builder = new AspLanguageBuilder ();
+//      
+//      
+//      var buildDocument = new Mono.TextEditor.TextDocument ();
+//      var offsetInfos = new List<LocalDocumentInfo.OffsetInfo> ();
+//      buildDocument.Text = builder.BuildDocumentString (documentInfo, editor, offsetInfos, true);
+//      var parsedDocument = AspLanguageBuilder.Parse (dom, fileName, buildDocument.Text);
+//      foreach (var member in searchedMembers) {
+//        foreach (var reference in SearchMember (member, dom, fileName, editor, buildDocument, offsetInfos, parsedDocument)) {
+//          yield return reference;
+//        }
+//      }
+    }
+  }
 }
 
 */

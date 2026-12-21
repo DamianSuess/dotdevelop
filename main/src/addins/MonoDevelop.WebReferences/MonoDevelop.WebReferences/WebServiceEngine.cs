@@ -31,31 +31,31 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.WebReferences
 {
-	public abstract class WebServiceEngine
-	{
-		public abstract WebServiceDiscoveryResult Discover (string url);
-		public abstract WebServiceDiscoveryResult Load (WebReferenceItem item);
-		public abstract IEnumerable<WebReferenceItem> GetReferenceItems (DotNetProject project);
-		
-		public virtual void Delete (WebReferenceItem item)
-		{
-			var toRemove = new List<ProjectFile> (item.Project.Files.GetFilesInPath (item.BasePath));
-			foreach (ProjectFile file in toRemove)
-				item.Project.Files.Remove (file);
-			FileService.DeleteDirectory (item.BasePath);
-		}
-		
-		protected DiscoveryClientProtocol DiscoResolve (string url)
-		{
-			// Checks the availablity of any services
-			var protocol = new MonoDevelopDiscoveryClientProtocol ();
-			protocol.DiscoverAny (url);
+  public abstract class WebServiceEngine
+  {
+    public abstract WebServiceDiscoveryResult Discover (string url);
+    public abstract WebServiceDiscoveryResult Load (WebReferenceItem item);
+    public abstract IEnumerable<WebReferenceItem> GetReferenceItems (DotNetProject project);
+    
+    public virtual void Delete (WebReferenceItem item)
+    {
+      var toRemove = new List<ProjectFile> (item.Project.Files.GetFilesInPath (item.BasePath));
+      foreach (ProjectFile file in toRemove)
+        item.Project.Files.Remove (file);
+      FileService.DeleteDirectory (item.BasePath);
+    }
+    
+    protected DiscoveryClientProtocol DiscoResolve (string url)
+    {
+      // Checks the availablity of any services
+      var protocol = new MonoDevelopDiscoveryClientProtocol ();
+      protocol.DiscoverAny (url);
 
-			if (protocol.References.Count == 0)
-				return null;
+      if (protocol.References.Count == 0)
+        return null;
 
-			return protocol;
-		}
-	}
+      return protocol;
+    }
+  }
 }
 

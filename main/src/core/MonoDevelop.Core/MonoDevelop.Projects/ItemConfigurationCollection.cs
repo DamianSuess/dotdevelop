@@ -35,101 +35,101 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	public interface IItemConfigurationCollection: ICollection<ItemConfiguration>
-	{
-		ItemConfiguration this [string name] { get; }
-	}
-	
-	public class ItemConfigurationCollection<T> : ItemCollection<T>, IItemConfigurationCollection where T: ItemConfiguration
-	{
-		public T this [string name] {
-			get {
-				foreach (T c in this)
-					if (c.Id == name)
-						return c;
-				return null;
-			}
-		}
-		
-		public void Remove (string name)
-		{
-			for (int n=0; n<Count; n++) {
-				if (this [n].Id == name) {
-					RemoveAt (n);
-					return;
-				}
-			}
-		}
+  public interface IItemConfigurationCollection: ICollection<ItemConfiguration>
+  {
+    ItemConfiguration this [string name] { get; }
+  }
+  
+  public class ItemConfigurationCollection<T> : ItemCollection<T>, IItemConfigurationCollection where T: ItemConfiguration
+  {
+    public T this [string name] {
+      get {
+        foreach (T c in this)
+          if (c.Id == name)
+            return c;
+        return null;
+      }
+    }
+    
+    public void Remove (string name)
+    {
+      for (int n=0; n<Count; n++) {
+        if (this [n].Id == name) {
+          RemoveAt (n);
+          return;
+        }
+      }
+    }
 
 #region IItemConfigurationCollection implementation
-		
-		ItemConfiguration IItemConfigurationCollection.this [string name] {
-			get {
-				return this [name];
-			}
-		}
+    
+    ItemConfiguration IItemConfigurationCollection.this [string name] {
+      get {
+        return this [name];
+      }
+    }
 
-		bool ICollection<ItemConfiguration>.IsReadOnly {
-			get {
-				return false;
-			}
-		}
+    bool ICollection<ItemConfiguration>.IsReadOnly {
+      get {
+        return false;
+      }
+    }
 
-		IEnumerator<ItemConfiguration> IEnumerable<ItemConfiguration>.GetEnumerator ()
-		{
-			foreach (ItemConfiguration item in this)
-				yield return item;
-		}
+    IEnumerator<ItemConfiguration> IEnumerable<ItemConfiguration>.GetEnumerator ()
+    {
+      foreach (ItemConfiguration item in this)
+        yield return item;
+    }
 
-		void ICollection<ItemConfiguration>.Add (ItemConfiguration item)
-		{
-			Add ((T)item);
-		}
+    void ICollection<ItemConfiguration>.Add (ItemConfiguration item)
+    {
+      Add ((T)item);
+    }
 
-		void ICollection<ItemConfiguration>.Clear ()
-		{
-			Clear ();
-		}
+    void ICollection<ItemConfiguration>.Clear ()
+    {
+      Clear ();
+    }
 
-		bool ICollection<ItemConfiguration>.Contains (ItemConfiguration item)
-		{
-			return Contains ((T)item);
-		}
+    bool ICollection<ItemConfiguration>.Contains (ItemConfiguration item)
+    {
+      return Contains ((T)item);
+    }
 
-		void ICollection<ItemConfiguration>.CopyTo (ItemConfiguration[] array, int arrayIndex)
-		{
-			for (int n=0; n<Count; n++)
-				array [arrayIndex + n] = this [n];
-		}
+    void ICollection<ItemConfiguration>.CopyTo (ItemConfiguration[] array, int arrayIndex)
+    {
+      for (int n=0; n<Count; n++)
+        array [arrayIndex + n] = this [n];
+    }
 
-		bool ICollection<ItemConfiguration>.Remove (ItemConfiguration item)
-		{
-			return Remove ((T)item);
-		}
-		
+    bool ICollection<ItemConfiguration>.Remove (ItemConfiguration item)
+    {
+      return Remove ((T)item);
+    }
+    
 #endregion
-		
-		protected override void OnItemsAdded (IEnumerable<T> confs)
-		{
-			foreach (var conf in confs) {
-				if (ConfigurationAdded != null)
-					ConfigurationAdded (this, new ConfigurationEventArgs (null, conf));
-			}
-		}
-		
-		protected override void OnItemsRemoved (IEnumerable<T> confs)
-		{
-			foreach (var conf in confs) {
-				if (ConfigurationRemoved != null)
-					ConfigurationRemoved (this, new ConfigurationEventArgs (null, conf));
-			}
-		}
-		
+    
+    protected override void OnItemsAdded (IEnumerable<T> confs)
+    {
+      foreach (var conf in confs) {
+        if (ConfigurationAdded != null)
+          ConfigurationAdded (this, new ConfigurationEventArgs (null, conf));
+      }
+    }
+    
+    protected override void OnItemsRemoved (IEnumerable<T> confs)
+    {
+      foreach (var conf in confs) {
+        if (ConfigurationRemoved != null)
+          ConfigurationRemoved (this, new ConfigurationEventArgs (null, conf));
+      }
+    }
+    
 #pragma warning disable 67
-		// MCS mistakenly reports a warning for those events
-		public event ConfigurationEventHandler ConfigurationAdded;
-		public event ConfigurationEventHandler ConfigurationRemoved;
+    // MCS mistakenly reports a warning for those events
+    public event ConfigurationEventHandler ConfigurationAdded;
+    public event ConfigurationEventHandler ConfigurationRemoved;
 #pragma warning restore 67
-	}
+  }
 }
 

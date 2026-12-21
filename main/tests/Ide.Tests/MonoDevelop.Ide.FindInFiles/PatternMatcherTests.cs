@@ -31,54 +31,54 @@ using MonoDevelop.Ide.FindInFiles;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	[TestFixture]
-	public class PatternMatcherTests
-	{
-		[Test]
-		public void TestPattern ()
-		{
-			var matcher = new PatternMatcher ("a.cs");
-			Assert.IsTrue (matcher.Match ("a.cs"));
-			Assert.IsFalse (matcher.Match ("abcd.cs"));
-			Assert.IsFalse (matcher.Match ("1234.cs"));
-		}
+  [TestFixture]
+  public class PatternMatcherTests
+  {
+    [Test]
+    public void TestPattern ()
+    {
+      var matcher = new PatternMatcher ("a.cs");
+      Assert.IsTrue (matcher.Match ("a.cs"));
+      Assert.IsFalse (matcher.Match ("abcd.cs"));
+      Assert.IsFalse (matcher.Match ("1234.cs"));
+    }
 
-		[Test]
-		public void TestAnyChar ()
-		{
-			var matcher = new PatternMatcher ("???.cs");
-			Assert.IsTrue (matcher.Match ("abc.cs"));
-			Assert.IsTrue (matcher.Match ("123.cs"));
-			Assert.IsFalse (matcher.Match ("abcd.cs"));
-			Assert.IsFalse (matcher.Match ("1234.cs"));
-		}
+    [Test]
+    public void TestAnyChar ()
+    {
+      var matcher = new PatternMatcher ("???.cs");
+      Assert.IsTrue (matcher.Match ("abc.cs"));
+      Assert.IsTrue (matcher.Match ("123.cs"));
+      Assert.IsFalse (matcher.Match ("abcd.cs"));
+      Assert.IsFalse (matcher.Match ("1234.cs"));
+    }
 
-		[Test]
-		public void TestZeroOrMoreChar ()
-		{
-			var matcher = new PatternMatcher ("*");
-			Assert.IsTrue (matcher.Match ("abc.cs"));
-			Assert.IsTrue (matcher.Match ("abcd.cs"));
-		}
+    [Test]
+    public void TestZeroOrMoreChar ()
+    {
+      var matcher = new PatternMatcher ("*");
+      Assert.IsTrue (matcher.Match ("abc.cs"));
+      Assert.IsTrue (matcher.Match ("abcd.cs"));
+    }
 
-		[Test]
-		public void TestExtension ()
-		{
-			var matcher = new PatternMatcher ("*.cs");
-			Assert.IsTrue (matcher.Match ("foo.cs"));
-			Assert.IsFalse (matcher.Match ("foo.cs.other"));
-		}
+    [Test]
+    public void TestExtension ()
+    {
+      var matcher = new PatternMatcher ("*.cs");
+      Assert.IsTrue (matcher.Match ("foo.cs"));
+      Assert.IsFalse (matcher.Match ("foo.cs.other"));
+    }
 
 
-		/// <summary>
-		/// Bug 844872: [Feedback] Find in files file mask not correct
-		/// </summary>
-		[Test]
-		public void TestVSTS844872 ()
-		{
-			var matcher = new PatternMatcher ("*.*");
-			Assert.IsTrue (matcher.Match ("foo.cs"));
-			Assert.IsTrue (matcher.Match ("foo.cs.other"));
-		}
-	}
+    /// <summary>
+    /// Bug 844872: [Feedback] Find in files file mask not correct
+    /// </summary>
+    [Test]
+    public void TestVSTS844872 ()
+    {
+      var matcher = new PatternMatcher ("*.*");
+      Assert.IsTrue (matcher.Match ("foo.cs"));
+      Assert.IsTrue (matcher.Match ("foo.cs.other"));
+    }
+  }
 }

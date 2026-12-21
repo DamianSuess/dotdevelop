@@ -32,15 +32,15 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface IMonoDevelopSolutionManager : ISolutionManager
-	{
-		Solution Solution { get; }
-		ISettings Settings { get; }
-		ConfigurationSelector Configuration { get; }
-		NuGetProject GetNuGetProject (IDotNetProject project);
-		ISourceRepositoryProvider CreateSourceRepositoryProvider ();
-		void ReloadSettings ();
-		void ClearProjectCache ();
-	}
+  internal interface IMonoDevelopSolutionManager : ISolutionManager
+  {
+    Solution Solution { get; }
+    ISettings Settings { get; }
+    ConfigurationSelector Configuration { get; }
+    NuGetProject GetNuGetProject (IDotNetProject project);
+    ISourceRepositoryProvider CreateSourceRepositoryProvider ();
+    void ReloadSettings ();
+    void ClearProjectCache ();
+  }
 }
 

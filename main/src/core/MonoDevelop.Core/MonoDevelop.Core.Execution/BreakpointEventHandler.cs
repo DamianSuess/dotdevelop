@@ -30,19 +30,19 @@ using System;
 
 namespace MonoDevelop.Core.Execution
 {
-	public delegate void BreakpointEventHandler (object sender, BreakpointEventArgs args);
-	
-	public class BreakpointEventArgs: EventArgs
-	{
-		IBreakpoint breakpoint;
-		
-		public BreakpointEventArgs (IBreakpoint breakpoint)
-		{
-			this.breakpoint = breakpoint;
-		}
-		
-		public IBreakpoint Breakpoint {
-			get { return breakpoint; }
-		}
-	}
+  public delegate void BreakpointEventHandler (object sender, BreakpointEventArgs args);
+  
+  public class BreakpointEventArgs: EventArgs
+  {
+    IBreakpoint breakpoint;
+    
+    public BreakpointEventArgs (IBreakpoint breakpoint)
+    {
+      this.breakpoint = breakpoint;
+    }
+    
+    public IBreakpoint Breakpoint {
+      get { return breakpoint; }
+    }
+  }
 }

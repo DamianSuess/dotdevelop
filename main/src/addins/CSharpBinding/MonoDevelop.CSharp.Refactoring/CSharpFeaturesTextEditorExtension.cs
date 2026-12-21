@@ -42,120 +42,120 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.CSharp.Refactoring
 {
-	sealed class CSharpFeaturesTextEditorExtension : TextEditorExtension
-	{
-		static CSharpFeaturesTextEditorExtension ()
-		{
-			GoToDefinitionService.TryNavigateToSymbol = delegate (ISymbol symbol, Microsoft.CodeAnalysis.Project project, bool usePreviewTab) {
-				RefactoringService.RoslynJumpToDeclaration (symbol, IdeApp.TypeSystemService.GetMonoProject (project));
-				return true;
-			};
+  sealed class CSharpFeaturesTextEditorExtension : TextEditorExtension
+  {
+    static CSharpFeaturesTextEditorExtension ()
+    {
+      GoToDefinitionService.TryNavigateToSymbol = delegate (ISymbol symbol, Microsoft.CodeAnalysis.Project project, bool usePreviewTab) {
+        RefactoringService.RoslynJumpToDeclaration (symbol, IdeApp.TypeSystemService.GetMonoProject (project));
+        return true;
+      };
 
-			GoToDefinitionService.TryNavigateToSpan = delegate (Workspace workspace, DocumentId documentId, Microsoft.CodeAnalysis.Text.TextSpan textSpan, bool usePreviewTab) {
-				var project = workspace.CurrentSolution.GetProject (documentId.ProjectId);
-				if (project == null)
-					return false;
-				var fileName = project.GetDocument (documentId).FilePath;
-				var offset = textSpan.Start;
-				string projectedName;
-				int projectedOffset;
-				if (IdeApp.TypeSystemService.GetWorkspace (IdeApp.TypeSystemService.GetMonoProject(project).ParentSolution).TryGetOriginalFileFromProjection (fileName, offset, out projectedName, out projectedOffset)) {
-					fileName = projectedName;
-					offset = projectedOffset;
-				}
-				IdeApp.Workbench.OpenDocument (new FileOpenInformation (fileName, IdeApp.TypeSystemService.GetMonoProject (project)) {
-					Offset = offset
-				});
-				return true;
-			};
+      GoToDefinitionService.TryNavigateToSpan = delegate (Workspace workspace, DocumentId documentId, Microsoft.CodeAnalysis.Text.TextSpan textSpan, bool usePreviewTab) {
+        var project = workspace.CurrentSolution.GetProject (documentId.ProjectId);
+        if (project == null)
+          return false;
+        var fileName = project.GetDocument (documentId).FilePath;
+        var offset = textSpan.Start;
+        string projectedName;
+        int projectedOffset;
+        if (IdeApp.TypeSystemService.GetWorkspace (IdeApp.TypeSystemService.GetMonoProject(project).ParentSolution).TryGetOriginalFileFromProjection (fileName, offset, out projectedName, out projectedOffset)) {
+          fileName = projectedName;
+          offset = projectedOffset;
+        }
+        IdeApp.Workbench.OpenDocument (new FileOpenInformation (fileName, IdeApp.TypeSystemService.GetMonoProject (project)) {
+          Offset = offset
+        });
+        return true;
+      };
 
-			GoToDefinitionService.DisplayMultiple = delegate (IEnumerable<Tuple<Solution, ISymbol, Location>> list) {
-				using (var monitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true)) {
-					foreach (var part in list) {
-						if (monitor.CancellationToken.IsCancellationRequested)
-							return;
+      GoToDefinitionService.DisplayMultiple = delegate (IEnumerable<Tuple<Solution, ISymbol, Location>> list) {
+        using (var monitor = IdeApp.Workbench.ProgressMonitors.GetSearchProgressMonitor (true, true)) {
+          foreach (var part in list) {
+            if (monitor.CancellationToken.IsCancellationRequested)
+              return;
 
-						monitor.ReportResult (GotoDeclarationHandler.GetJumpTypePartSearchResult (part.Item2, part.Item3));
-					}
-				}
-			};
-		}
+            monitor.ReportResult (GotoDeclarationHandler.GetJumpTypePartSearchResult (part.Item2, part.Item3));
+          }
+        }
+      };
+    }
 
 
-		public override bool IsValidInContext (MonoDevelop.Ide.Editor.DocumentContext context)
-		{
-			return context.Name != null && context.Name.EndsWith (".cs", FilePath.PathComparison);
-		}
+    public override bool IsValidInContext (MonoDevelop.Ide.Editor.DocumentContext context)
+    {
+      return context.Name != null && context.Name.EndsWith (".cs", FilePath.PathComparison);
+    }
 
-		[CommandUpdateHandler (EditCommands.Rename)]
-		public void RenameCommand_Update (CommandInfo ci)
-		{
-			new RenameHandler ().UpdateCommandInfo (ci);
-		}
+    [CommandUpdateHandler (EditCommands.Rename)]
+    public void RenameCommand_Update (CommandInfo ci)
+    {
+      new RenameHandler ().UpdateCommandInfo (ci);
+    }
 
-		[CommandHandler (EditCommands.Rename)]
-		public async void RenameCommand ()
-		{
-			await new RenameHandler ().Run (Editor, DocumentContext);
-		}
+    [CommandHandler (EditCommands.Rename)]
+    public async void RenameCommand ()
+    {
+      await new RenameHandler ().Run (Editor, DocumentContext);
+    }
 
-		[CommandHandler (TextEditorCommands.ExpandSelection)]
-		public void ExpandSelection ()
-		{
-			ExpandSelectionHandler.Run ();
-		}
+    [CommandHandler (TextEditorCommands.ExpandSelection)]
+    public void ExpandSelection ()
+    {
+      ExpandSelectionHandler.Run ();
+    }
 
-		[CommandHandler (TextEditorCommands.ShrinkSelection)]
-		public void ShrinkSelection ()
-		{
-			ShrinkSelectionHandler.Run ();
-		}
+    [CommandHandler (TextEditorCommands.ShrinkSelection)]
+    public void ShrinkSelection ()
+    {
+      ShrinkSelectionHandler.Run ();
+    }
 
-		[CommandUpdateHandler (RefactoryCommands.GotoDeclaration)]
-		public async Task GotoDeclaration_Update (CommandInfo ci, CancellationToken cancellationToken)
-		{
-			var doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.FileName == FilePath.Null)
-				return;
-			if (DocumentContext.AnalysisDocument == null) {
-				ci.Enabled = false;
-				return;
-			}
-			var symbol = await GoToDefinitionService.FindSymbolAsync (base.DocumentContext.AnalysisDocument, Editor.CaretOffset, cancellationToken);
-			ci.Enabled = symbol != null;
-		}
+    [CommandUpdateHandler (RefactoryCommands.GotoDeclaration)]
+    public async Task GotoDeclaration_Update (CommandInfo ci, CancellationToken cancellationToken)
+    {
+      var doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.FileName == FilePath.Null)
+        return;
+      if (DocumentContext.AnalysisDocument == null) {
+        ci.Enabled = false;
+        return;
+      }
+      var symbol = await GoToDefinitionService.FindSymbolAsync (base.DocumentContext.AnalysisDocument, Editor.CaretOffset, cancellationToken);
+      ci.Enabled = symbol != null;
+    }
 
-		[CommandHandler (RefactoryCommands.GotoDeclaration)]
-		public void GotoDeclaration ()
-		{
-			GoToDefinitionService.TryGoToDefinition (base.DocumentContext.AnalysisDocument, Editor.CaretOffset, default(CancellationToken));
-		}
+    [CommandHandler (RefactoryCommands.GotoDeclaration)]
+    public void GotoDeclaration ()
+    {
+      GoToDefinitionService.TryGoToDefinition (base.DocumentContext.AnalysisDocument, Editor.CaretOffset, default(CancellationToken));
+    }
 
-		static readonly FindReferencesHandler findReferencesHandler = new FindReferencesHandler ();
-		[CommandUpdateHandler (RefactoryCommands.FindReferences)]
-		public void FindReferences_Update (CommandInfo ci)
-		{
-			findReferencesHandler.Update (ci);
-		}
+    static readonly FindReferencesHandler findReferencesHandler = new FindReferencesHandler ();
+    [CommandUpdateHandler (RefactoryCommands.FindReferences)]
+    public void FindReferences_Update (CommandInfo ci)
+    {
+      findReferencesHandler.Update (ci);
+    }
 
-		[CommandHandler (RefactoryCommands.FindReferences)]
-		public void FindReferences ()
-		{
-			findReferencesHandler.Run (null);
-		}
+    [CommandHandler (RefactoryCommands.FindReferences)]
+    public void FindReferences ()
+    {
+      findReferencesHandler.Run (null);
+    }
 
-		static readonly FindAllReferencesHandler findAllReferencesHandler = new FindAllReferencesHandler ();
-		[CommandUpdateHandler (RefactoryCommands.FindAllReferences)]
-		public void FindAllReferencesHandler_Update (CommandInfo ci)
-		{
-			findAllReferencesHandler.Update (ci);
-		}
+    static readonly FindAllReferencesHandler findAllReferencesHandler = new FindAllReferencesHandler ();
+    [CommandUpdateHandler (RefactoryCommands.FindAllReferences)]
+    public void FindAllReferencesHandler_Update (CommandInfo ci)
+    {
+      findAllReferencesHandler.Update (ci);
+    }
 
-		[CommandHandler (RefactoryCommands.FindAllReferences)]
-		public void FindAllReferences ()
-		{
-			findAllReferencesHandler.Run (null);
-		}
-	}
+    [CommandHandler (RefactoryCommands.FindAllReferences)]
+    public void FindAllReferences ()
+    {
+      findAllReferencesHandler.Run (null);
+    }
+  }
 }
 

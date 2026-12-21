@@ -33,20 +33,20 @@ using Foundation;
 
 namespace MonoDevelop.DesignerSupport.Toolbox.NativeViews
 {
-	class SearchTextField : NSSearchField
-	{
-		public event EventHandler Focused;
+  class SearchTextField : NSSearchField
+  {
+    public event EventHandler Focused;
 
-		public SearchTextField ()
-		{
-		
-		}
+    public SearchTextField ()
+    {
+    
+    }
 
-		public override bool BecomeFirstResponder ()
-		{
-			Focused?.Invoke (this, EventArgs.Empty);
-			return base.BecomeFirstResponder ();
-		}
-	}
+    public override bool BecomeFirstResponder ()
+    {
+      Focused?.Invoke (this, EventArgs.Empty);
+      return base.BecomeFirstResponder ();
+    }
+  }
 }
 #endif

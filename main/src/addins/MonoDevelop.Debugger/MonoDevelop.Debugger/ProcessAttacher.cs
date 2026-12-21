@@ -28,19 +28,19 @@ using Mono.Debugging.Client;
 
 namespace MonoDevelop.Debugger
 {
-	public delegate void AttachableProcessesChangedDelegate (ProcessAttacher sender);
+  public delegate void AttachableProcessesChangedDelegate (ProcessAttacher sender);
 
-	public abstract class ProcessAttacher : IDisposable
-	{
-		public abstract ProcessInfo [] GetAttachableProcesses ();
+  public abstract class ProcessAttacher : IDisposable
+  {
+    public abstract ProcessInfo [] GetAttachableProcesses ();
 
-		public event AttachableProcessesChangedDelegate AttachableProcessesChanged;
+    public event AttachableProcessesChangedDelegate AttachableProcessesChanged;
 
-		protected void OnAttachableProcessesChanged ()
-		{
-			AttachableProcessesChanged (this);
-		}
+    protected void OnAttachableProcessesChanged ()
+    {
+      AttachableProcessesChanged (this);
+    }
 
-		public abstract void Dispose ();
-	}
+    public abstract void Dispose ();
+  }
 }

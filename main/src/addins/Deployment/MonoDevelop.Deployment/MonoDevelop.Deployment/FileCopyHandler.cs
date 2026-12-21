@@ -35,33 +35,33 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Deployment
 {
-	public class FileCopyHandler
-	{
-		IFileCopyHandler handler;
-		
-		internal FileCopyHandler (IFileCopyHandler handler)
-		{
-			this.handler = handler;
-		}
-		
-		public string Name {
-			get { return handler.Name; }
-		}
-		
-		public string Id {
-			get { return handler.Id; }
-		}
-		
-		public FileCopyConfiguration CreateConfiguration ()
-		{
-			FileCopyConfiguration c = handler.CreateConfiguration ();
-			c.Bind (this);
-			return c;
-		}
-		
-		internal void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, FileCopyConfiguration copyConfig, DeployFileCollection files, DeployContext context)
-		{
-			handler.CopyFiles (monitor, replacePolicy, copyConfig, files, context);
-		}
-	}
+  public class FileCopyHandler
+  {
+    IFileCopyHandler handler;
+    
+    internal FileCopyHandler (IFileCopyHandler handler)
+    {
+      this.handler = handler;
+    }
+    
+    public string Name {
+      get { return handler.Name; }
+    }
+    
+    public string Id {
+      get { return handler.Id; }
+    }
+    
+    public FileCopyConfiguration CreateConfiguration ()
+    {
+      FileCopyConfiguration c = handler.CreateConfiguration ();
+      c.Bind (this);
+      return c;
+    }
+    
+    internal void CopyFiles (ProgressMonitor monitor, IFileReplacePolicy replacePolicy, FileCopyConfiguration copyConfig, DeployFileCollection files, DeployContext context)
+    {
+      handler.CopyFiles (monitor, replacePolicy, copyConfig, files, context);
+    }
+  }
 }

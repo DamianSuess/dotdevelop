@@ -34,158 +34,158 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementEventsMonitor : IDisposable
-	{
-		ProgressMonitor progressMonitor;
-		IPackageManagementEvents packageManagementEvents;
-		FileConflictAction lastFileConflictResolution;
-		IFileConflictResolver fileConflictResolver = new FileConflictResolver ();
-		List<FileEventArgs> fileChangedEvents = new List<FileEventArgs> ();
-		ISolution solutionContainingProjectBuildersToDispose;
-		TaskCompletionSource<bool> taskCompletionSource;
+  internal class PackageManagementEventsMonitor : IDisposable
+  {
+    ProgressMonitor progressMonitor;
+    IPackageManagementEvents packageManagementEvents;
+    FileConflictAction lastFileConflictResolution;
+    IFileConflictResolver fileConflictResolver = new FileConflictResolver ();
+    List<FileEventArgs> fileChangedEvents = new List<FileEventArgs> ();
+    ISolution solutionContainingProjectBuildersToDispose;
+    TaskCompletionSource<bool> taskCompletionSource;
 
-		public PackageManagementEventsMonitor (
-			ProgressMonitor progressMonitor,
-			IPackageManagementEvents packageManagementEvents)
-			: this (progressMonitor, packageManagementEvents, null)
-		{
-		}
+    public PackageManagementEventsMonitor (
+      ProgressMonitor progressMonitor,
+      IPackageManagementEvents packageManagementEvents)
+      : this (progressMonitor, packageManagementEvents, null)
+    {
+    }
 
-		public PackageManagementEventsMonitor (
-			ProgressMonitor progressMonitor,
-			IPackageManagementEvents packageManagementEvents,
-			TaskCompletionSource<bool> taskCompletionSource)
-		{
-			this.progressMonitor = progressMonitor;
-			this.packageManagementEvents = packageManagementEvents;
-			this.taskCompletionSource = taskCompletionSource;
+    public PackageManagementEventsMonitor (
+      ProgressMonitor progressMonitor,
+      IPackageManagementEvents packageManagementEvents,
+      TaskCompletionSource<bool> taskCompletionSource)
+    {
+      this.progressMonitor = progressMonitor;
+      this.packageManagementEvents = packageManagementEvents;
+      this.taskCompletionSource = taskCompletionSource;
 
-			packageManagementEvents.PackageOperationMessageLogged += PackageOperationMessageLogged;
-			packageManagementEvents.ResolveFileConflict += ResolveFileConflict;
-			packageManagementEvents.ImportRemoved += ImportRemoved;
-		}
+      packageManagementEvents.PackageOperationMessageLogged += PackageOperationMessageLogged;
+      packageManagementEvents.ResolveFileConflict += ResolveFileConflict;
+      packageManagementEvents.ImportRemoved += ImportRemoved;
+    }
 
-		public void Dispose ()
-		{
-			packageManagementEvents.ImportRemoved -= ImportRemoved;
-			packageManagementEvents.ResolveFileConflict -= ResolveFileConflict;
-			packageManagementEvents.PackageOperationMessageLogged -= PackageOperationMessageLogged;
+    public void Dispose ()
+    {
+      packageManagementEvents.ImportRemoved -= ImportRemoved;
+      packageManagementEvents.ResolveFileConflict -= ResolveFileConflict;
+      packageManagementEvents.PackageOperationMessageLogged -= PackageOperationMessageLogged;
 
-			if (taskCompletionSource != null && taskCompletionSource.Task == PackageManagementMSBuildExtension.PackageRestoreTask) {
-				PackageManagementMSBuildExtension.PackageRestoreTask = null;
-			}
+      if (taskCompletionSource != null && taskCompletionSource.Task == PackageManagementMSBuildExtension.PackageRestoreTask) {
+        PackageManagementMSBuildExtension.PackageRestoreTask = null;
+      }
 
-			UnloadMSBuildHost ();
-		}
+      UnloadMSBuildHost ();
+    }
 
-		void ResolveFileConflict(object sender, ResolveFileConflictEventArgs e)
-		{
-			if (UserPreviouslySelectedOverwriteAllOrIgnoreAll ()) {
-				e.Resolution = lastFileConflictResolution;
-			} else {
-				GuiSyncDispatch (() => {
-					e.Resolution = fileConflictResolver.ResolveFileConflict (e.Message);
-				});
-				lastFileConflictResolution = e.Resolution;
-			}
-		}
+    void ResolveFileConflict(object sender, ResolveFileConflictEventArgs e)
+    {
+      if (UserPreviouslySelectedOverwriteAllOrIgnoreAll ()) {
+        e.Resolution = lastFileConflictResolution;
+      } else {
+        GuiSyncDispatch (() => {
+          e.Resolution = fileConflictResolver.ResolveFileConflict (e.Message);
+        });
+        lastFileConflictResolution = e.Resolution;
+      }
+    }
 
-		bool UserPreviouslySelectedOverwriteAllOrIgnoreAll()
-		{
-			return
-				(lastFileConflictResolution == FileConflictAction.IgnoreAll) ||
-				(lastFileConflictResolution == FileConflictAction.OverwriteAll);
-		}
+    bool UserPreviouslySelectedOverwriteAllOrIgnoreAll()
+    {
+      return
+        (lastFileConflictResolution == FileConflictAction.IgnoreAll) ||
+        (lastFileConflictResolution == FileConflictAction.OverwriteAll);
+    }
 
-		protected virtual void GuiSyncDispatch (Action action)
-		{
-			Runtime.RunInMainThread (action).Wait ();
-		}
+    protected virtual void GuiSyncDispatch (Action action)
+    {
+      Runtime.RunInMainThread (action).Wait ();
+    }
 
-		void PackageOperationMessageLogged (object sender, PackageOperationMessageLoggedEventArgs e)
-		{
-			if (e.Message.Level == MessageLevel.Warning) {
-				ReportWarning (e.Message.ToString ());
-			} else {
-				LogMessage (e.Message.ToString ());
-			}
-		}
+    void PackageOperationMessageLogged (object sender, PackageOperationMessageLoggedEventArgs e)
+    {
+      if (e.Message.Level == MessageLevel.Warning) {
+        ReportWarning (e.Message.ToString ());
+      } else {
+        LogMessage (e.Message.ToString ());
+      }
+    }
 
-		void ReportWarning (string message)
-		{
-			progressMonitor.ReportWarning (message);
-			LogMessage (message);
+    void ReportWarning (string message)
+    {
+      progressMonitor.ReportWarning (message);
+      LogMessage (message);
 
-			HasWarnings = true;
-		}
+      HasWarnings = true;
+    }
 
-		void LogMessage (string message)
-		{
-			progressMonitor.Log.WriteLine (message);
-		}
+    void LogMessage (string message)
+    {
+      progressMonitor.Log.WriteLine (message);
+    }
 
-		public bool HasWarnings { get; private set; }
+    public bool HasWarnings { get; private set; }
 
-		public void ReportResult (ProgressMonitorStatusMessage progressMessage)
-		{
-			if (HasWarnings) {
-				progressMonitor.ReportWarning (progressMessage.Warning);
-			} else {
-				progressMonitor.ReportSuccess (progressMessage.Success);
-			}
+    public void ReportResult (ProgressMonitorStatusMessage progressMessage)
+    {
+      if (HasWarnings) {
+        progressMonitor.ReportWarning (progressMessage.Warning);
+      } else {
+        progressMonitor.ReportSuccess (progressMessage.Success);
+      }
 
-			if (taskCompletionSource != null) {
-				taskCompletionSource.TrySetResult (true);
-			}
-		}
+      if (taskCompletionSource != null) {
+        taskCompletionSource.TrySetResult (true);
+      }
+    }
 
-		public void ReportError (ProgressMonitorStatusMessage progressMessage, Exception ex, bool showPackageConsole = true)
-		{
-			if (!ex.IsOperationCanceledException ())
-				LoggingService.LogError (progressMessage.Error, ex);
+    public void ReportError (ProgressMonitorStatusMessage progressMessage, Exception ex, bool showPackageConsole = true)
+    {
+      if (!ex.IsOperationCanceledException ())
+        LoggingService.LogError (progressMessage.Error, ex);
 
-			progressMonitor.Log.WriteLine (GetErrorMessageForPackageConsole (ex));
-			progressMonitor.ReportError (progressMessage.Error, null);
-			if (showPackageConsole)
-				ShowPackageConsole (progressMonitor);
-			packageManagementEvents.OnPackageOperationError (ex);
+      progressMonitor.Log.WriteLine (GetErrorMessageForPackageConsole (ex));
+      progressMonitor.ReportError (progressMessage.Error, null);
+      if (showPackageConsole)
+        ShowPackageConsole (progressMonitor);
+      packageManagementEvents.OnPackageOperationError (ex);
 
-			if (taskCompletionSource != null) {
-				taskCompletionSource.TrySetException (ExceptionUtility.Unwrap (ex));
-			}
-		}
+      if (taskCompletionSource != null) {
+        taskCompletionSource.TrySetException (ExceptionUtility.Unwrap (ex));
+      }
+    }
 
-		static string GetErrorMessageForPackageConsole (Exception ex)
-		{
-			var aggregateEx = ex as AggregateException;
-			if (aggregateEx != null) {
-				var message = new AggregateExceptionErrorMessage (aggregateEx);
-				return message.ToString ();
-			}
-			return ex.Message;
-		}
+    static string GetErrorMessageForPackageConsole (Exception ex)
+    {
+      var aggregateEx = ex as AggregateException;
+      if (aggregateEx != null) {
+        var message = new AggregateExceptionErrorMessage (aggregateEx);
+        return message.ToString ();
+      }
+      return ex.Message;
+    }
 
-		protected virtual void ShowPackageConsole (ProgressMonitor progressMonitor)
-		{
-			progressMonitor.ShowPackageConsole ();
-		}
+    protected virtual void ShowPackageConsole (ProgressMonitor progressMonitor)
+    {
+      progressMonitor.ShowPackageConsole ();
+    }
 
-		void ImportRemoved (object sender, DotNetProjectImportEventArgs e)
-		{
-			solutionContainingProjectBuildersToDispose = e.Project.ParentSolution;
-		}
+    void ImportRemoved (object sender, DotNetProjectImportEventArgs e)
+    {
+      solutionContainingProjectBuildersToDispose = e.Project.ParentSolution;
+    }
 
-		void UnloadMSBuildHost ()
-		{
-			if (solutionContainingProjectBuildersToDispose == null)
-				return;
+    void UnloadMSBuildHost ()
+    {
+      if (solutionContainingProjectBuildersToDispose == null)
+        return;
 
-			GuiSyncDispatch (() => {
-				foreach (IDotNetProject project in solutionContainingProjectBuildersToDispose.GetAllProjects ()) {
-					project.DisposeProjectBuilder ();
-				}
-			});
-		}
-	}
+      GuiSyncDispatch (() => {
+        foreach (IDotNetProject project in solutionContainingProjectBuildersToDispose.GetAllProjects ()) {
+          project.DisposeProjectBuilder ();
+        }
+      });
+    }
+  }
 }
 

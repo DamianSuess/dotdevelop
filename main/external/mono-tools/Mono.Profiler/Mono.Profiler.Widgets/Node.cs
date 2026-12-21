@@ -25,62 +25,62 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
 namespace Mono.Profiler.Widgets {
-	
-	internal abstract class Node {
-		
-		public static Comparison<Node> DescendingValue = delegate (Node a, Node b) {
-			return b.Value.CompareTo (a.Value);
-		};
+  
+  internal abstract class Node {
+    
+    public static Comparison<Node> DescendingValue = delegate (Node a, Node b) {
+      return b.Value.CompareTo (a.Value);
+    };
 
-		ProfileStore store;
-		Node parent;
-		GCHandle gch;
-		
-		public Node (ProfileStore store, Node parent)
-		{
-			this.store = store;
-			this.parent = parent;
-			gch = GCHandle.Alloc (this, GCHandleType.Weak);
-		}
-		
-		public abstract List<Node> Children { get; }
-		
-		public abstract string Name { get; }
-		
-		public abstract ulong Value { get; }
+    ProfileStore store;
+    Node parent;
+    GCHandle gch;
+    
+    public Node (ProfileStore store, Node parent)
+    {
+      this.store = store;
+      this.parent = parent;
+      gch = GCHandle.Alloc (this, GCHandleType.Weak);
+    }
+    
+    public abstract List<Node> Children { get; }
+    
+    public abstract string Name { get; }
+    
+    public abstract ulong Value { get; }
 
-		public Node Parent {
-			get { return parent; }
-		}
+    public Node Parent {
+      get { return parent; }
+    }
 
-		protected ProfileStore Store {
-			get { return store; }
-		}
-		
-		public void Dispose ()
-		{
-			foreach (Node n in Children)
-				n.Dispose ();
-			gch.Free ();
-		}
-		
-		public static explicit operator Node (Gtk.TreeIter iter)
-		{
-			if (iter.UserData == IntPtr.Zero)
-				return null;
-			
-			GCHandle gch = (GCHandle) iter.UserData;
-			return gch.Target as Node;
-		}
+    protected ProfileStore Store {
+      get { return store; }
+    }
+    
+    public void Dispose ()
+    {
+      foreach (Node n in Children)
+        n.Dispose ();
+      gch.Free ();
+    }
+    
+    public static explicit operator Node (Gtk.TreeIter iter)
+    {
+      if (iter.UserData == IntPtr.Zero)
+        return null;
+      
+      GCHandle gch = (GCHandle) iter.UserData;
+      return gch.Target as Node;
+    }
 
-		public static explicit operator Gtk.TreeIter (Node node)
-		{
-			if (node == null)
-				return Gtk.TreeIter.Zero;
-			
-			Gtk.TreeIter result = Gtk.TreeIter.Zero;
-			result.UserData = (IntPtr) node.gch;
-			return result;
-		}
-	}		
+    public static explicit operator Gtk.TreeIter (Node node)
+    {
+      if (node == null)
+        return Gtk.TreeIter.Zero;
+      
+      Gtk.TreeIter result = Gtk.TreeIter.Zero;
+      result.UserData = (IntPtr) node.gch;
+      return result;
+    }
+  }    
 }

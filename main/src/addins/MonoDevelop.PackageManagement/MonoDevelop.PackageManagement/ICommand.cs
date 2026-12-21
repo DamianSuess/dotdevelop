@@ -30,11 +30,11 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal interface ICommand
-	{
-		bool CanExecute(object parameter);
-		void Execute(object parameter);
-		
-		event EventHandler CanExecuteChanged;
-	}
+  internal interface ICommand
+  {
+    bool CanExecute(object parameter);
+    void Execute(object parameter);
+    
+    event EventHandler CanExecuteChanged;
+  }
 }

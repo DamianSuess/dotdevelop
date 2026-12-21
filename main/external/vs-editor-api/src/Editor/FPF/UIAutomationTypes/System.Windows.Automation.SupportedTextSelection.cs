@@ -1,9 +1,9 @@
 namespace System.Windows.Automation
 {
-	public  enum SupportedTextSelection 
-	{		None,
-		Single,
-		Multiple,
+  public  enum SupportedTextSelection 
+  {    None,
+    Single,
+    Multiple,
 
-	}
+  }
 }

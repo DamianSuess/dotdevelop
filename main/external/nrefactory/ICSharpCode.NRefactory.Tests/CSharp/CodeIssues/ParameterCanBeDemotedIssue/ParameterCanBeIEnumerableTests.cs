@@ -31,13 +31,13 @@ using ICSharpCode.NRefactory.CSharp.Refactoring;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class ParameterCanBeIEnumerableTests : InspectionActionTestBase
-	{
-		[Test]
-		public void CheckIEnumerable()
-		{
-			var input = @"
+  [TestFixture]
+  public class ParameterCanBeIEnumerableTests : InspectionActionTestBase
+  {
+    [Test]
+    public void CheckIEnumerable()
+    {
+      var input = @"
 using System.Collections.Generic;
 class TestClass
 {
@@ -46,12 +46,12 @@ class TestClass
 		foreach(var item in texts) { }
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new ParameterCanBeIEnumerableIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			var issue = issues[0];
-			// Suggested types: IList<T> and IReadOnlyList<T>
-			Assert.AreEqual(1, issue.Actions.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new ParameterCanBeIEnumerableIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      var issue = issues[0];
+      // Suggested types: IList<T> and IReadOnlyList<T>
+      Assert.AreEqual(1, issue.Actions.Count);
 
             CheckFix(context, issues[0], @"
 using System.Collections.Generic;
@@ -62,7 +62,7 @@ class TestClass
 		foreach(var item in texts) { }
 	}
 }");
-		}
+    }
         [Test]
         public void CheckIList()
         {
@@ -95,11 +95,11 @@ class TestClass
 }");
         }
 
-		[Ignore("Bug")]
-		[Test]
-		public void TestBug()
-		{
-			var input = @"
+    [Ignore("Bug")]
+    [Test]
+    public void TestBug()
+    {
+      var input = @"
 using System;
 class TestClass
 {
@@ -109,8 +109,8 @@ class TestClass
 		Console.WriteLine (x);
 	}
 }";
-			TestWrongContext <ParameterCanBeIEnumerableIssue> (input);
-		}
+      TestWrongContext <ParameterCanBeIEnumerableIssue> (input);
+    }
 
-	}
+  }
 }

@@ -36,46 +36,46 @@ using ICSharpCode.Decompiler.TypeSystem;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class ModuleReferenceNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(IModule); }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var reference = (IModule)dataObject;
-			return reference.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var reference = (IModule)dataObject;
-			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (reference.Name);
-			nodeInfo.Icon = Context.GetIcon (Stock.GenericFile);
-		}
-		
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			try {
-				if (thisNode == null || otherNode == null)
-					return -1;
-				var e1 = thisNode.DataItem as IModule;
-				var e2 = otherNode.DataItem as IModule;
-				
-				if (e1 == null && e2 == null)
-					return 0;
-				if (e1 == null)
-					return -1;
-				if (e2 == null)
-					return 1;
-				
-				return string.Compare (e1.Name, e2.Name, StringComparison.Ordinal);
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception in assembly browser sort function.", e);
-				return -1;
-			}
-		}
+  class ModuleReferenceNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(IModule); }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var reference = (IModule)dataObject;
+      return reference.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var reference = (IModule)dataObject;
+      nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (reference.Name);
+      nodeInfo.Icon = Context.GetIcon (Stock.GenericFile);
+    }
+    
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      try {
+        if (thisNode == null || otherNode == null)
+          return -1;
+        var e1 = thisNode.DataItem as IModule;
+        var e2 = otherNode.DataItem as IModule;
+        
+        if (e1 == null && e2 == null)
+          return 0;
+        if (e1 == null)
+          return -1;
+        if (e2 == null)
+          return 1;
+        
+        return string.Compare (e1.Name, e2.Name, StringComparison.Ordinal);
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception in assembly browser sort function.", e);
+        return -1;
+      }
+    }
 
-	}
+  }
 }

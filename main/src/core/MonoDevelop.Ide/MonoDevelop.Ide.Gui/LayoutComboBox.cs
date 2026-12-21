@@ -32,43 +32,43 @@ using Gtk;
 
 namespace MonoDevelop.Ide.Gui
 {
-	internal class LayoutComboBox : ToolbarComboBox
-	{
-		bool changingHere = false;
-	
-		public LayoutComboBox ()
-		{
-			Combo.Changed += new EventHandler (OnComboChanged);
-			ShowAll ();
-			
-			IdeApp.Workbench.LayoutChanged += OnConfigurationsChanged;
-		}
-		
-		void OnConfigurationsChanged (object sender, EventArgs e)
-		{
-			((ListStore)Combo.Model).Clear ();
-			var layouts = IdeApp.Workbench.Layouts;
-			int active = 0;
-			for (int i = 0; i < layouts.Count; i++)
-			{
-				Combo.AppendText (layouts[i]);
-				if (layouts[i] == IdeApp.Workbench.CurrentLayout)
-					active = i;
-			}
-			changingHere = true;
-			Combo.Active = active;
-			Combo.ShowAll ();
-		}
-		
-		void OnComboChanged (object sender, EventArgs e)
-		{
-			if (! changingHere)
-			{
-				TreeIter iter;
-				if (Combo.GetActiveIter (out iter))
-					IdeApp.Workbench.CurrentLayout = (string)Combo.Model.GetValue (iter, 0);
-			}
-			changingHere = false;
-		}
-	}
+  internal class LayoutComboBox : ToolbarComboBox
+  {
+    bool changingHere = false;
+  
+    public LayoutComboBox ()
+    {
+      Combo.Changed += new EventHandler (OnComboChanged);
+      ShowAll ();
+      
+      IdeApp.Workbench.LayoutChanged += OnConfigurationsChanged;
+    }
+    
+    void OnConfigurationsChanged (object sender, EventArgs e)
+    {
+      ((ListStore)Combo.Model).Clear ();
+      var layouts = IdeApp.Workbench.Layouts;
+      int active = 0;
+      for (int i = 0; i < layouts.Count; i++)
+      {
+        Combo.AppendText (layouts[i]);
+        if (layouts[i] == IdeApp.Workbench.CurrentLayout)
+          active = i;
+      }
+      changingHere = true;
+      Combo.Active = active;
+      Combo.ShowAll ();
+    }
+    
+    void OnComboChanged (object sender, EventArgs e)
+    {
+      if (! changingHere)
+      {
+        TreeIter iter;
+        if (Combo.GetActiveIter (out iter))
+          IdeApp.Workbench.CurrentLayout = (string)Combo.Model.GetValue (iter, 0);
+      }
+      changingHere = false;
+    }
+  }
 }

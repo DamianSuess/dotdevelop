@@ -9,77 +9,77 @@ using Xamarin.PropertyEditing.ViewModels;
 
 namespace Xamarin.PropertyEditing.Windows
 {
-	internal partial class CreateBindingWindow
-		: WindowEx
-	{
-		public CreateBindingWindow (IEnumerable<ResourceDictionary> merged, TargetPlatform platform, IObjectEditor editor, IPropertyInfo property)
-		{
-			var vm = new CreateBindingViewModel (platform, editor, property);
-			vm.CreateValueConverterRequested += OnCreateValueConverterRequested;
+  internal partial class CreateBindingWindow
+    : WindowEx
+  {
+    public CreateBindingWindow (IEnumerable<ResourceDictionary> merged, TargetPlatform platform, IObjectEditor editor, IPropertyInfo property)
+    {
+      var vm = new CreateBindingViewModel (platform, editor, property);
+      vm.CreateValueConverterRequested += OnCreateValueConverterRequested;
 
-			DataContext = vm;
-			InitializeComponent ();
-			Resources.MergedDictionaries.AddItems (merged);
-		}
+      DataContext = vm;
+      InitializeComponent ();
+      Resources.MergedDictionaries.AddItems (merged);
+    }
 
-		private void OnCreateValueConverterRequested (object sender, CreateValueConverterEventArgs e)
-		{
-			var vm = (CreateBindingViewModel) DataContext;
-			ITypeInfo valueConverter = vm.TargetPlatform.EditorProvider.KnownTypes[typeof(CommonValueConverter)];
+    private void OnCreateValueConverterRequested (object sender, CreateValueConverterEventArgs e)
+    {
+      var vm = (CreateBindingViewModel) DataContext;
+      ITypeInfo valueConverter = vm.TargetPlatform.EditorProvider.KnownTypes[typeof(CommonValueConverter)];
 
-			var typesTask = vm.TargetPlatform.EditorProvider.GetAssignableTypesAsync (valueConverter, childTypes: false)
-				.ContinueWith (t => t.Result.GetTypeTree(), TaskScheduler.Default);
+      var typesTask = vm.TargetPlatform.EditorProvider.GetAssignableTypesAsync (valueConverter, childTypes: false)
+        .ContinueWith (t => t.Result.GetTypeTree(), TaskScheduler.Default);
 
-			var result = CreateValueConverterWindow.RequestConverter (this, vm.TargetPlatform, vm.Target, new AsyncValue<IReadOnlyDictionary<IAssemblyInfo, ILookup<string, ITypeInfo>>> (typesTask));
-			if (result == null)
-				return;
+      var result = CreateValueConverterWindow.RequestConverter (this, vm.TargetPlatform, vm.Target, new AsyncValue<IReadOnlyDictionary<IAssemblyInfo, ILookup<string, ITypeInfo>>> (typesTask));
+      if (result == null)
+        return;
 
-			e.Name = result.Item1;
-			e.ConverterType = result.Item2;
-			e.Source = result.Item3;
-		}
+      e.Name = result.Item1;
+      e.ConverterType = result.Item2;
+      e.Source = result.Item3;
+    }
 
-		private void OnOkClicked (object sender, RoutedEventArgs e)
-		{
-			DialogResult = true;
-		}
+    private void OnOkClicked (object sender, RoutedEventArgs e)
+    {
+      DialogResult = true;
+    }
 
-		private void OnCancelClicked (object sender, RoutedEventArgs e)
-		{
-			DialogResult = false;
-		}
+    private void OnCancelClicked (object sender, RoutedEventArgs e)
+    {
+      DialogResult = false;
+    }
 
-		internal static object CreateBinding (FrameworkElement owner, TargetPlatform platform, IObjectEditor editor, IPropertyInfo property)
-		{
-			Window ownerWindow = Window.GetWindow (owner);
-			var window = new CreateBindingWindow (owner.Resources.MergedDictionaries, platform, editor, property) {
-				Owner = ownerWindow
-			};
-			bool? result = window.ShowDialog ();
-			if (!result.HasValue || !result.Value)
-				return null;
+    internal static object CreateBinding (FrameworkElement owner, TargetPlatform platform, IObjectEditor editor, IPropertyInfo property)
+    {
+      Window ownerWindow = Window.GetWindow (owner);
+      var window = new CreateBindingWindow (owner.Resources.MergedDictionaries, platform, editor, property) {
+        Owner = ownerWindow
+      };
+      bool? result = window.ShowDialog ();
+      if (!result.HasValue || !result.Value)
+        return null;
 
-			var vm = (CreateBindingViewModel)window.DataContext;
-			return vm.SelectedObjects.Single();
-		}
+      var vm = (CreateBindingViewModel)window.DataContext;
+      return vm.SelectedObjects.Single();
+    }
 
-		private void OnMoreSettingsExpanded (object sender, RoutedEventArgs e)
-		{
-			var fe = this.moreSettings.Content as FrameworkElement;
-			if (fe == null)
-				return;
+    private void OnMoreSettingsExpanded (object sender, RoutedEventArgs e)
+    {
+      var fe = this.moreSettings.Content as FrameworkElement;
+      if (fe == null)
+        return;
 
-			fe.Measure (new Size (Double.PositiveInfinity, Double.PositiveInfinity));
-			Height += fe.DesiredSize.Height;
-		}
+      fe.Measure (new Size (Double.PositiveInfinity, Double.PositiveInfinity));
+      Height += fe.DesiredSize.Height;
+    }
 
-		private void OnMoreSettingsCollapsed (object sender, RoutedEventArgs e)
-		{
-			var fe = this.moreSettings.Content as FrameworkElement;
-			if (fe == null)
-				return;
+    private void OnMoreSettingsCollapsed (object sender, RoutedEventArgs e)
+    {
+      var fe = this.moreSettings.Content as FrameworkElement;
+      if (fe == null)
+        return;
 
-			Height -= fe.DesiredSize.Height;
-		}
-	}
+      Height -= fe.DesiredSize.Height;
+    }
+  }
 }

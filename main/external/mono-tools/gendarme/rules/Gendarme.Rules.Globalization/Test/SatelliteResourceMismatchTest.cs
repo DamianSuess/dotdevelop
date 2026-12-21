@@ -2,7 +2,7 @@
 // Unit tests for SatelliteResourceMismatchRule
 //
 // Authors:
-//	Antoine Vandecreme <ant.vand@gmail.com>
+//  Antoine Vandecreme <ant.vand@gmail.com>
 //
 // Copyright (C) 2010 Antoine Vandecreme
 //
@@ -37,32 +37,32 @@ using Mono.Cecil;
 
 namespace Tests.Rules.Globalization {
 
-	[TestFixture]
-	public sealed class SatelliteResourceMismatchTest : AssemblyRuleTestFixture<SatelliteResourceMismatchRule> {
+  [TestFixture]
+  public sealed class SatelliteResourceMismatchTest : AssemblyRuleTestFixture<SatelliteResourceMismatchRule> {
 
-		AssemblyDefinition assembly;
+    AssemblyDefinition assembly;
 
-		[TestFixtureSetUp]
-		public void FixtureSetUp ()
-		{
-			// We use CodeBase insteed of Location to find the satellites assemblies
-			string asmUri = Assembly.GetExecutingAssembly ().CodeBase;
-			Uri uri = new Uri (asmUri);
-			assembly = AssemblyDefinition.ReadAssembly (uri.AbsolutePath);
-		}
+    [TestFixtureSetUp]
+    public void FixtureSetUp ()
+    {
+      // We use CodeBase insteed of Location to find the satellites assemblies
+      string asmUri = Assembly.GetExecutingAssembly ().CodeBase;
+      Uri uri = new Uri (asmUri);
+      assembly = AssemblyDefinition.ReadAssembly (uri.AbsolutePath);
+    }
 
-		[Test]
-		public void SatelliteResourceTest ()
-		{
-			// 1. StringOnlyInFrench
-			// 2. ImageOnlyInFrench
-			// 3. StringInEnglishImageInFrench
-			// 4. StringWith3ParametersEnBut12Fr
-			// 5. StringWithThreeParametersButSomeUnused
-			// 6. MainResourceMissing.fr.resx file
-			// 7. XMLFileNotInResXOnlyInFrench.fr.xml file
-			AssertRuleFailure (assembly, 7);
-		}
-	}
+    [Test]
+    public void SatelliteResourceTest ()
+    {
+      // 1. StringOnlyInFrench
+      // 2. ImageOnlyInFrench
+      // 3. StringInEnglishImageInFrench
+      // 4. StringWith3ParametersEnBut12Fr
+      // 5. StringWithThreeParametersButSomeUnused
+      // 6. MainResourceMissing.fr.resx file
+      // 7. XMLFileNotInResXOnlyInFrench.fr.xml file
+      AssertRuleFailure (assembly, 7);
+    }
+  }
 
 }

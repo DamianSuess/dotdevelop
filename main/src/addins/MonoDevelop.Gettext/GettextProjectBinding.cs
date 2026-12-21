@@ -35,34 +35,34 @@ using System.Xml;
 
 namespace MonoDevelop.Gettext
 {
-	public class GettextProjectBinding : IProjectBinding
-	{
-		
-		public string Name
-		{
-			get { return "Translation"; }
-		}
-		
-		public Project CreateProject (ProjectCreateInformation info, XmlElement projectOptions)
-		{
-			string lang = projectOptions.GetAttribute ("language");
-			return CreateProject (lang, info, projectOptions);
-		}
-		
-		public Project CreateProject (string language, ProjectCreateInformation info, XmlElement projectOptions)
-		{
-			return new Translator.TranslationProject (info, projectOptions);
-		}
-		
-		public Project CreateSingleFileProject (string file)
-		{
-//			if (!CanCreateSingleFileProject (file))
-			return null;
-		}
+  public class GettextProjectBinding : IProjectBinding
+  {
+    
+    public string Name
+    {
+      get { return "Translation"; }
+    }
+    
+    public Project CreateProject (ProjectCreateInformation info, XmlElement projectOptions)
+    {
+      string lang = projectOptions.GetAttribute ("language");
+      return CreateProject (lang, info, projectOptions);
+    }
+    
+    public Project CreateProject (string language, ProjectCreateInformation info, XmlElement projectOptions)
+    {
+      return new Translator.TranslationProject (info, projectOptions);
+    }
+    
+    public Project CreateSingleFileProject (string file)
+    {
+//      if (!CanCreateSingleFileProject (file))
+      return null;
+    }
 
-		public bool CanCreateSingleFileProject (string sourceFile)
-		{
-			return false; // Path.GetExtension (sourceFile) == "po" ?;			
-		}
-	}
+    public bool CanCreateSingleFileProject (string sourceFile)
+    {
+      return false; // Path.GetExtension (sourceFile) == "po" ?;      
+    }
+  }
 }

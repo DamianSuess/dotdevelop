@@ -3,14 +3,14 @@ using System;
 
 namespace MonoDevelop.DesignerSupport
 {
-	public interface IPropertyPad : IDisposable
-	{
-		bool IsGridEditing { get; }
+  public interface IPropertyPad : IDisposable
+  {
+    bool IsGridEditing { get; }
 
-		event EventHandler PropertyGridChanged;
+    event EventHandler PropertyGridChanged;
 
-		void SetCurrentObject (object lastComponent, object [] propertyProviders);
-		void BlankPad ();
-		void PopulateGrid (bool saveEditSession);
-	}
+    void SetCurrentObject (object lastComponent, object [] propertyProviders);
+    void BlankPad ();
+    void PopulateGrid (bool saveEditSession);
+  }
 }

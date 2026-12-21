@@ -33,42 +33,42 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Execution
 {
-	[DataInclude (typeof(CustomArgsExecutionModeData))]
-	class CustomArgsCustomizer: IExecutionCommandCustomizer
-	{
-		public IExecutionConfigurationEditor CreateEditor ()
-		{
-			return new CustomExecutionModeWidget ();
-		}
+  [DataInclude (typeof(CustomArgsExecutionModeData))]
+  class CustomArgsCustomizer: IExecutionCommandCustomizer
+  {
+    public IExecutionConfigurationEditor CreateEditor ()
+    {
+      return new CustomExecutionModeWidget ();
+    }
 
-		public bool CanCustomize (ExecutionCommand cmd)
-		{
-			return cmd is ProcessExecutionCommand;
-		}
-		
-		public void Customize (ExecutionCommand command, object configurationData)
-		{
-			CustomArgsExecutionModeData data = (CustomArgsExecutionModeData) configurationData;
-			
-			// Customize the command
-			
-			ProcessExecutionCommand cmd = (ProcessExecutionCommand) command;
-			if (!string.IsNullOrEmpty (data.Arguments))
-				cmd.Arguments = data.Arguments;
-			if (!string.IsNullOrEmpty (data.WorkingDirectory))
-				cmd.WorkingDirectory = data.WorkingDirectory;
-			foreach (KeyValuePair<string,string> var in data.EnvironmentVariables)
-				cmd.EnvironmentVariables [var.Key] = var.Value;
-		}
-	}
-	
-	class CustomArgsExecutionModeData
-	{
-		[ItemProperty (DefaultValue="")]
-		public string Arguments { get; set; }
-		[ItemProperty (DefaultValue="")]
-		public string WorkingDirectory { get; set; }
-		[ItemProperty]
-		public Dictionary<string,string> EnvironmentVariables = new Dictionary<string, string> ();
-	}
+    public bool CanCustomize (ExecutionCommand cmd)
+    {
+      return cmd is ProcessExecutionCommand;
+    }
+    
+    public void Customize (ExecutionCommand command, object configurationData)
+    {
+      CustomArgsExecutionModeData data = (CustomArgsExecutionModeData) configurationData;
+      
+      // Customize the command
+      
+      ProcessExecutionCommand cmd = (ProcessExecutionCommand) command;
+      if (!string.IsNullOrEmpty (data.Arguments))
+        cmd.Arguments = data.Arguments;
+      if (!string.IsNullOrEmpty (data.WorkingDirectory))
+        cmd.WorkingDirectory = data.WorkingDirectory;
+      foreach (KeyValuePair<string,string> var in data.EnvironmentVariables)
+        cmd.EnvironmentVariables [var.Key] = var.Value;
+    }
+  }
+  
+  class CustomArgsExecutionModeData
+  {
+    [ItemProperty (DefaultValue="")]
+    public string Arguments { get; set; }
+    [ItemProperty (DefaultValue="")]
+    public string WorkingDirectory { get; set; }
+    [ItemProperty]
+    public Dictionary<string,string> EnvironmentVariables = new Dictionary<string, string> ();
+  }
 }

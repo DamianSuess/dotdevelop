@@ -29,19 +29,19 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Ide.Updater
 {
-	public interface IUpdateHandler
-	{
-		/// <summary>
-		/// Called to check if there are updates available
-		/// </summary>
-		/// <param name='monitor'>
-		/// Progress monitor.
-		/// </param>
-		/// <param name='automatic'>
-		/// 'True' if the check has been automatically started by MD (e.g. when MD starts). 
-		/// 'False' if the check was started explicitly by the user.
-		/// </param>
-		Task CheckUpdates (ProgressMonitor monitor, bool automatic);
-	}
+  public interface IUpdateHandler
+  {
+    /// <summary>
+    /// Called to check if there are updates available
+    /// </summary>
+    /// <param name='monitor'>
+    /// Progress monitor.
+    /// </param>
+    /// <param name='automatic'>
+    /// 'True' if the check has been automatically started by MD (e.g. when MD starts). 
+    /// 'False' if the check was started explicitly by the user.
+    /// </param>
+    Task CheckUpdates (ProgressMonitor monitor, bool automatic);
+  }
 }
 

@@ -2,7 +2,7 @@
 // Unit tests for UseCorrectSignatureForSerializationMethodsRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -34,106 +34,106 @@ using Test.Rules.Fixtures;
 
 namespace Test.Rules.Serialization {
 
-	[Serializable]
-	public class BadClass {
+  [Serializable]
+  public class BadClass {
 
-		[OnSerializing]
-		public void Serializing (StreamingContext context)
-		{
-			// bad visibility, should be private
-		}
+    [OnSerializing]
+    public void Serializing (StreamingContext context)
+    {
+      // bad visibility, should be private
+    }
 
 /* this compiles but nunit cause an exception when calling System.Reflection.Assembly.GetExportedTypes() */
 #if false
-		[OnSerialized]
-		private void Serialized (SerializationInfo info)
-		{
-			// bad parameter type
-		}
+    [OnSerialized]
+    private void Serialized (SerializationInfo info)
+    {
+      // bad parameter type
+    }
 
-		[OnDeserializing]
-		private void Deserializing (SerializationInfo info, StreamingContext context)
-		{
-			// bad parameter types (count)
-		}
+    [OnDeserializing]
+    private void Deserializing (SerializationInfo info, StreamingContext context)
+    {
+      // bad parameter types (count)
+    }
 
-		[OnDeserialized]
-		private bool Deserializing (StreamingContext context)
-		{
-			// bad return value
-			return false;
-		}
+    [OnDeserialized]
+    private bool Deserializing (StreamingContext context)
+    {
+      // bad return value
+      return false;
+    }
 #endif
-	}
+  }
 
-	[Serializable]
-	public class OkClass {
+  [Serializable]
+  public class OkClass {
 
-		[OnSerializing, OnDeserializing]
-		private void Lizing (StreamingContext context)
-		{
-		}
+    [OnSerializing, OnDeserializing]
+    private void Lizing (StreamingContext context)
+    {
+    }
 
-		[OnSerialized, OnDeserialized]
-		private void Lized (StreamingContext context)
-		{
-		}
-	}
+    [OnSerialized, OnDeserialized]
+    private void Lized (StreamingContext context)
+    {
+    }
+  }
 
-	public class NotSerializableClass {
+  public class NotSerializableClass {
 
-		[OnSerializing, OnDeserializing]
-		private void Lizing (StreamingContext context)
-		{
-		}
+    [OnSerializing, OnDeserializing]
+    private void Lizing (StreamingContext context)
+    {
+    }
 
-		[OnSerialized, OnDeserialized]
-		private void Lized (StreamingContext context)
-		{
-		}
-	}
+    [OnSerialized, OnDeserialized]
+    private void Lized (StreamingContext context)
+    {
+    }
+  }
 
-	[TestFixture]
-	public class UseCorrectSignatureForSerializationMethodsTest : MethodRuleTestFixture<UseCorrectSignatureForSerializationMethodsRule> {
+  [TestFixture]
+  public class UseCorrectSignatureForSerializationMethodsTest : MethodRuleTestFixture<UseCorrectSignatureForSerializationMethodsRule> {
 
-		[OnSerializing]
-		private void Serializing (StreamingContext context)
-		{
-			// method is ok but it's type is not [Serializable]
-		}
+    [OnSerializing]
+    private void Serializing (StreamingContext context)
+    {
+      // method is ok but it's type is not [Serializable]
+    }
 
-		[Test]
-		public void DoesNotApply ()
-		{
-			// constructor (default)
-			AssertRuleDoesNotApply<UseCorrectSignatureForSerializationMethodsTest> (".ctor");
-			// method without a serialization attribute
-			AssertRuleDoesNotApply<UseCorrectSignatureForSerializationMethodsTest> ("DoesNotApply");
-		}
+    [Test]
+    public void DoesNotApply ()
+    {
+      // constructor (default)
+      AssertRuleDoesNotApply<UseCorrectSignatureForSerializationMethodsTest> (".ctor");
+      // method without a serialization attribute
+      AssertRuleDoesNotApply<UseCorrectSignatureForSerializationMethodsTest> ("DoesNotApply");
+    }
 
-		[Test]
-		public void Ok ()
-		{
-			AssertRuleSuccess<OkClass> ("Lizing");
-			AssertRuleSuccess<OkClass> ("Lized");
-		}
+    [Test]
+    public void Ok ()
+    {
+      AssertRuleSuccess<OkClass> ("Lizing");
+      AssertRuleSuccess<OkClass> ("Lized");
+    }
 
-		[Test]
-		public void BadSignatures ()
-		{
-			AssertRuleFailure<BadClass> ("Serializing", 1);
+    [Test]
+    public void BadSignatures ()
+    {
+      AssertRuleFailure<BadClass> ("Serializing", 1);
 #if false
-			AssertRuleFailure<BadClass> ("Serialized", 1);
-			AssertRuleFailure<BadClass> ("Deserializing", 1);
-			AssertRuleFailure<BadClass> ("OnDeserialized", 1);
+      AssertRuleFailure<BadClass> ("Serialized", 1);
+      AssertRuleFailure<BadClass> ("Deserializing", 1);
+      AssertRuleFailure<BadClass> ("OnDeserialized", 1);
 #endif
-		}
+    }
 
-		[Test]
-		public void NotSerializable ()
-		{
-			AssertRuleFailure<NotSerializableClass> ("Lizing", 1);
-			AssertRuleFailure<NotSerializableClass> ("Lized", 1);
-		}
-	}
+    [Test]
+    public void NotSerializable ()
+    {
+      AssertRuleFailure<NotSerializableClass> ("Lizing", 1);
+      AssertRuleFailure<NotSerializableClass> ("Lized", 1);
+    }
+  }
 }

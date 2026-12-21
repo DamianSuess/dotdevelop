@@ -26,58 +26,58 @@ using Microsoft.VisualStudio.Text.Editor;
 
 namespace MonoDevelop.TextEditor
 {
-	[Export (typeof (IObscuringTipManager))]
-	class WpfObscuringTipManager : IObscuringTipManager
-	{
-		readonly Dictionary<ITextView, List<IObscuringTip>> tipStacks
-			= new Dictionary<ITextView, List<IObscuringTip>> ();
+  [Export (typeof (IObscuringTipManager))]
+  class WpfObscuringTipManager : IObscuringTipManager
+  {
+    readonly Dictionary<ITextView, List<IObscuringTip>> tipStacks
+      = new Dictionary<ITextView, List<IObscuringTip>> ();
 
-		public void PushTip (ITextView view, IObscuringTip tip)
-		{
-			if (!(view is IWpfTextView)) {
-				return;
-			}
+    public void PushTip (ITextView view, IObscuringTip tip)
+    {
+      if (!(view is IWpfTextView)) {
+        return;
+      }
 
-			if (!tipStacks.TryGetValue (view, out var stack)) {
-				view.Closed += OnTextViewClosed;
-				tipStacks[view] = stack = new List<IObscuringTip> ();
-			}
+      if (!tipStacks.TryGetValue (view, out var stack)) {
+        view.Closed += OnTextViewClosed;
+        tipStacks[view] = stack = new List<IObscuringTip> ();
+      }
 
-			stack.Add (tip);
-		}
+      stack.Add (tip);
+    }
 
-		public void RemoveTip (ITextView view, IObscuringTip tip)
-		{
-			if (!(view is IWpfTextView)) {
-				return;
-			}
+    public void RemoveTip (ITextView view, IObscuringTip tip)
+    {
+      if (!(view is IWpfTextView)) {
+        return;
+      }
 
-			if (tipStacks.TryGetValue (view, out var stack)) {
-				stack.Remove (tip);
-			}
-		}
+      if (tipStacks.TryGetValue (view, out var stack)) {
+        stack.Remove (tip);
+      }
+    }
 
-		public bool HasStack (ITextView view)
-			=> tipStacks.TryGetValue (view, out var stack) && stack.Count > 0;
+    public bool HasStack (ITextView view)
+      => tipStacks.TryGetValue (view, out var stack) && stack.Count > 0;
 
-		public bool DismissTopOfStack (ITextView view)
-		{
-			if (tipStacks.TryGetValue (view, out var stack)) {
-				if (stack.Count > 0) {
-					// NOTE: Tip is responsible for removing itself.
-					stack[stack.Count - 1].Dismiss ();
-					return true;
-				}
-			}
+    public bool DismissTopOfStack (ITextView view)
+    {
+      if (tipStacks.TryGetValue (view, out var stack)) {
+        if (stack.Count > 0) {
+          // NOTE: Tip is responsible for removing itself.
+          stack[stack.Count - 1].Dismiss ();
+          return true;
+        }
+      }
 
-			return false;
-		}
+      return false;
+    }
 
-		void OnTextViewClosed (object sender, EventArgs e)
-		{
-			var textView = (ITextView)sender;
-			tipStacks.Remove (textView);
-			textView.Closed -= OnTextViewClosed;
-		}
-	}
+    void OnTextViewClosed (object sender, EventArgs e)
+    {
+      var textView = (ITextView)sender;
+      tipStacks.Remove (textView);
+      textView.Closed -= OnTextViewClosed;
+    }
+  }
 }

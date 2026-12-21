@@ -2,7 +2,7 @@
 // Gendarme.Rules.Design.AvoidEmptyInterfaceRule
 //
 // Authors:
-//	Sebastien Pouliot  <sebastien@ximian.com>
+//  Sebastien Pouliot  <sebastien@ximian.com>
 //
 // Copyright (C) 2007-2008 Novell, Inc (http://www.novell.com)
 //
@@ -32,53 +32,53 @@ using Gendarme.Framework;
 
 namespace Gendarme.Rules.Design {
 
-	/// <summary>
-	/// This rule fires if an interface declares no members. Empty interfaces are generally
-	/// not useful except as markers to categorize types and attributes are the preferred 
-	/// way to handle that.
-	/// </summary>
-	/// <example>
-	/// Bad example:
-	/// <code>
-	/// public interface IMarker {
-	/// }
-	/// 
-	/// public class MyClass : IMarker {
-	/// }
-	/// </code>
-	/// </example>
-	/// <example>
-	/// Good example:
-	/// <code>
-	/// [MarkedByAnAttribute]
-	/// public class MyClass {
-	/// }
-	/// </code>
-	/// </example>
+  /// <summary>
+  /// This rule fires if an interface declares no members. Empty interfaces are generally
+  /// not useful except as markers to categorize types and attributes are the preferred 
+  /// way to handle that.
+  /// </summary>
+  /// <example>
+  /// Bad example:
+  /// <code>
+  /// public interface IMarker {
+  /// }
+  /// 
+  /// public class MyClass : IMarker {
+  /// }
+  /// </code>
+  /// </example>
+  /// <example>
+  /// Good example:
+  /// <code>
+  /// [MarkedByAnAttribute]
+  /// public class MyClass {
+  /// }
+  /// </code>
+  /// </example>
 
-	[Problem ("This interface does not define any members. This is often a sign that the interface is used simply to mark up types.")]
-	[Solution ("Review the interface usage. If it is used as a marker then consider replacing it with an attribute.")]
-	[FxCopCompatibility ("Microsoft.Design", "CA1040:AvoidEmptyInterfaces")]
-	public class AvoidEmptyInterfaceRule : Rule, ITypeRule {
+  [Problem ("This interface does not define any members. This is often a sign that the interface is used simply to mark up types.")]
+  [Solution ("Review the interface usage. If it is used as a marker then consider replacing it with an attribute.")]
+  [FxCopCompatibility ("Microsoft.Design", "CA1040:AvoidEmptyInterfaces")]
+  public class AvoidEmptyInterfaceRule : Rule, ITypeRule {
 
-		public RuleResult CheckType (TypeDefinition type)
-		{
-			// rule only applies to interfaces
-			if (!type.IsInterface)
-				return RuleResult.DoesNotApply;
+    public RuleResult CheckType (TypeDefinition type)
+    {
+      // rule only applies to interfaces
+      if (!type.IsInterface)
+        return RuleResult.DoesNotApply;
 
-			// rule applies!
+      // rule applies!
 
-			// first check if the interface defines it's own members
-			if (type.HasMethods)
-				return RuleResult.Success;
+      // first check if the interface defines it's own members
+      if (type.HasMethods)
+        return RuleResult.Success;
 
-			// otherwise it may implement more than one interface itself
-			if (type.HasInterfaces && (type.Interfaces.Count > 1))
-				return RuleResult.Success;
+      // otherwise it may implement more than one interface itself
+      if (type.HasInterfaces && (type.Interfaces.Count > 1))
+        return RuleResult.Success;
 
-			Runner.Report (type, Severity.Low, Confidence.Total);
-			return RuleResult.Failure;
-		}
-	}
+      Runner.Report (type, Severity.Low, Confidence.Total);
+      return RuleResult.Failure;
+    }
+  }
 }

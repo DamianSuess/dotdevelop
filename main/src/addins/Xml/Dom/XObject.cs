@@ -30,80 +30,80 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.Xml.Dom
 {
-	public abstract class XObject
-	{
-		DocumentRegion region;
+  public abstract class XObject
+  {
+    DocumentRegion region;
 
-		protected XObject (DocumentLocation start)
-		{
-			region = new DocumentRegion (start, DocumentLocation.Empty);
-		}
+    protected XObject (DocumentLocation start)
+    {
+      region = new DocumentRegion (start, DocumentLocation.Empty);
+    }
 
-		protected XObject (DocumentRegion region)
-		{
-			this.region = region;
-		}
+    protected XObject (DocumentRegion region)
+    {
+      this.region = region;
+    }
 
-		public XObject Parent { get; internal protected set; }
+    public XObject Parent { get; internal protected set; }
 
-		public IEnumerable<XNode> Parents {
-			get {
-				XNode next = Parent as XNode;
-				while (next != null) {
-					yield return next;
-					next = next.Parent as XNode;
-				}
-			}
-		}
+    public IEnumerable<XNode> Parents {
+      get {
+        XNode next = Parent as XNode;
+        while (next != null) {
+          yield return next;
+          next = next.Parent as XNode;
+        }
+      }
+    }
 
-		public DocumentRegion Region {
-			get { return region; }
-		}
+    public DocumentRegion Region {
+      get { return region; }
+    }
 
-		public void End (DocumentLocation endLocation)
-		{
-			region = new DocumentRegion (region.Begin, endLocation);
-		}
+    public void End (DocumentLocation endLocation)
+    {
+      region = new DocumentRegion (region.Begin, endLocation);
+    }
 
-		public bool IsEnded {
-			get { return region.End > region.Begin; }
-		}
+    public bool IsEnded {
+      get { return region.End > region.Begin; }
+    }
 
-		public virtual bool IsComplete {
-			get { return region.End > region.Begin; }
-		}
+    public virtual bool IsComplete {
+      get { return region.End > region.Begin; }
+    }
 
-		public virtual void BuildTreeString (StringBuilder builder, int indentLevel)
-		{
-			builder.Append (' ', indentLevel * 2);
-			builder.AppendFormat (ToString ());
-			builder.AppendLine ();
-		}
+    public virtual void BuildTreeString (StringBuilder builder, int indentLevel)
+    {
+      builder.Append (' ', indentLevel * 2);
+      builder.AppendFormat (ToString ());
+      builder.AppendLine ();
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[{0} Location='{1}']", GetType (), Region);
-		}
+    public override string ToString ()
+    {
+      return string.Format ("[{0} Location='{1}']", GetType (), Region);
+    }
 
-		//creates a parallel tree -- should NOT retain references into old tree
-		public XObject ShallowCopy ()
-		{
-			XObject copy = NewInstance ();
-			copy.ShallowCopyFrom (this);
-			return copy;
-		}
+    //creates a parallel tree -- should NOT retain references into old tree
+    public XObject ShallowCopy ()
+    {
+      XObject copy = NewInstance ();
+      copy.ShallowCopyFrom (this);
+      return copy;
+    }
 
-		protected abstract XObject NewInstance ();
+    protected abstract XObject NewInstance ();
 
-		protected virtual void ShallowCopyFrom (XObject copyFrom)
-		{
-			region = copyFrom.region; //immutable value type
-		}
+    protected virtual void ShallowCopyFrom (XObject copyFrom)
+    {
+      region = copyFrom.region; //immutable value type
+    }
 
-		protected XObject () {}
+    protected XObject () {}
 
-		public virtual string FriendlyPathRepresentation {
-			get { return GetType ().ToString (); }
-		}
-	}
+    public virtual string FriendlyPathRepresentation {
+      get { return GetType ().ToString (); }
+    }
+  }
 }

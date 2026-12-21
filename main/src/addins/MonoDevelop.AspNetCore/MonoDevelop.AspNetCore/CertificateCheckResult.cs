@@ -26,11 +26,11 @@
 
 namespace MonoDevelop.AspNetCore
 {
-	enum CertificateCheckResult
-	{
-		OK = 0,
-		Missing = 6,
-		Untrusted = 7,
-		Error = -1
-	}
+  enum CertificateCheckResult
+  {
+    OK = 0,
+    Missing = 6,
+    Untrusted = 7,
+    Error = -1
+  }
 }

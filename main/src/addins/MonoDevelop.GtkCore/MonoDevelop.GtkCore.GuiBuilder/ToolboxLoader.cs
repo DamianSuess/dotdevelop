@@ -37,45 +37,45 @@ using MonoDevelop.Ide;
 
 namespace MonoDevelop.GtkCore.GuiBuilder
 {
-	public class ToolboxLoader: IToolboxLoader
-	{
-		public virtual string[] FileTypes {
-			get { return new string [] { "dll", "exe" }; }
-		}
+  public class ToolboxLoader: IToolboxLoader
+  {
+    public virtual string[] FileTypes {
+      get { return new string [] { "dll", "exe" }; }
+    }
 
-		public virtual IList<ItemToolboxNode> Load (LoaderContext ctx, string filename)
-		{
-			SystemPackage sp = Runtime.SystemAssemblyService.DefaultAssemblyContext.GetPackageFromPath (filename);
-			ReferenceType rt;
-			string rname;
-			
-			if (sp != null) {
-				rt = ReferenceType.Package;
-				rname = Runtime.SystemAssemblyService.DefaultAssemblyContext.GetAssemblyFullName (filename, null);
-			} else {
-				rt = ReferenceType.Assembly;
-				rname = filename;
-			}
-			
-			List<ItemToolboxNode> list = new List<ItemToolboxNode> ();
+    public virtual IList<ItemToolboxNode> Load (LoaderContext ctx, string filename)
+    {
+      SystemPackage sp = Runtime.SystemAssemblyService.DefaultAssemblyContext.GetPackageFromPath (filename);
+      ReferenceType rt;
+      string rname;
+      
+      if (sp != null) {
+        rt = ReferenceType.Package;
+        rname = Runtime.SystemAssemblyService.DefaultAssemblyContext.GetAssemblyFullName (filename, null);
+      } else {
+        rt = ReferenceType.Assembly;
+        rname = filename;
+      }
+      
+      List<ItemToolboxNode> list = new List<ItemToolboxNode> ();
 
-			if (ctx.CancellationToken.IsCancellationRequested)
-				return list;
-			
-			var types = Runtime.RunInMainThread (delegate {
-				// Stetic is not thread safe, it has to be used from the gui thread
-				return GuiBuilderService.SteticApp.GetComponentTypes (filename);
-			}).WaitAndGetResult (ctx.CancellationToken);
+      if (ctx.CancellationToken.IsCancellationRequested)
+        return list;
+      
+      var types = Runtime.RunInMainThread (delegate {
+        // Stetic is not thread safe, it has to be used from the gui thread
+        return GuiBuilderService.SteticApp.GetComponentTypes (filename);
+      }).WaitAndGetResult (ctx.CancellationToken);
 
-			foreach (ComponentType ct in types) {
-				if (ct.Category == "window")
-					continue;
-				ComponentToolboxNode cn = new ComponentToolboxNode (ct);
-				cn.ReferenceType = rt;
-				cn.Reference = rname;
-				list.Add (cn);
-			}
-			return list;
-		}
-	}
+      foreach (ComponentType ct in types) {
+        if (ct.Category == "window")
+          continue;
+        ComponentToolboxNode cn = new ComponentToolboxNode (ct);
+        cn.ReferenceType = rt;
+        cn.Reference = rname;
+        list.Add (cn);
+      }
+      return list;
+    }
+  }
 }

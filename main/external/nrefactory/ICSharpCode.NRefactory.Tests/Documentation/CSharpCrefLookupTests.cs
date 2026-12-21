@@ -25,12 +25,12 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.Documentation
 {
-	[TestFixture]
-	public class CSharpCrefLookupTests
-	{
-		IEntity Lookup(string cref)
-		{
-			string program = @"using System;
+  [TestFixture]
+  public class CSharpCrefLookupTests
+  {
+    IEntity Lookup(string cref)
+    {
+      string program = @"using System;
 using System.Collections.Generic;
 /// <summary/>
 class Test {
@@ -53,140 +53,140 @@ interface IGeneric<A, B> {
 class Impl<T> : IGeneric<List<string>[,], T> {
 	void IGeneric<List<string>[,], T>.Test<X>(ref X[,] a) {}
 }";
-			
-			var pc = new CSharpProjectContent().AddAssemblyReferences(new[] { CecilLoaderTests.Mscorlib });
-			var syntaxTree = SyntaxTree.Parse(program, "program.cs");
-			var compilation = pc.AddOrUpdateFiles(syntaxTree.ToTypeSystem()).CreateCompilation();
-			var typeDefinition = compilation.MainAssembly.TopLevelTypeDefinitions.First();
-			IEntity entity = typeDefinition.Documentation.ResolveCref(cref);
-			Assert.IsNotNull(entity, "ResolveCref() returned null.");
-			return entity;
-		}
-		
-		[Test]
-		public void String()
-		{
-			Assert.AreEqual("System.String",
-			                Lookup("string").ReflectionName);
-		}
-		
-		[Test]
-		public void IntParse()
-		{
-			Assert.AreEqual("M:System.Int32.Parse(System.String)",
-			                IdStringProvider.GetIdString(Lookup("int.Parse(string)")));
-		}
-		
-		[Test]
-		public void IntField()
-		{
-			Assert.AreEqual("Test.int",
-			                Lookup("@int").ReflectionName);
-		}
-		
-		[Test]
-		public void ListOfT()
-		{
-			Assert.AreEqual("System.Collections.Generic.List`1",
-			                Lookup("List{T}").ReflectionName);
-		}
-		
-		[Test]
-		public void ListOfTEnumerator()
-		{
-			Assert.AreEqual("System.Collections.Generic.List`1+Enumerator",
-			                Lookup("List{T}.Enumerator").ReflectionName);
-		}
-		
-		[Test]
-		public void IDString()
-		{
-			Assert.AreEqual("System.Collections.Generic.List`1+Enumerator",
-			                Lookup("T:System.Collections.Generic.List`1.Enumerator").ReflectionName);
-		}
-		
-		[Test]
-		public void M()
-		{
-			Assert.AreEqual("M:Test.M(System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("M")));
-		}
-		
-		[Test]
-		public void CurrentType()
-		{
-			Assert.AreEqual("T:Test",
-			                IdStringProvider.GetIdString(Lookup("Test")));
-		}
-		
-		[Test]
-		public void Constructor()
-		{
-			Assert.AreEqual("M:Test.#ctor",
-			                IdStringProvider.GetIdString(Lookup("Test()")));
-		}
-		
-		[Test]
-		public void Overloaded()
-		{
-			Assert.AreEqual("M:Test.Overloaded(System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("Overloaded(int)")));
-			Assert.AreEqual("M:Test.Overloaded(System.String)",
-			                IdStringProvider.GetIdString(Lookup("Overloaded(string)")));
-			Assert.AreEqual("M:Test.Overloaded(System.Int32@)",
-			                IdStringProvider.GetIdString(Lookup("Overloaded(ref int)")));
-		}
-		
-		[Test]
-		public void MethodInGenericInterface()
-		{
-			Assert.AreEqual("M:IGeneric`2.Test``1(``0[0:,0:]@)",
-			                IdStringProvider.GetIdString(Lookup("IGeneric{X, Y}.Test")));
-			Assert.AreEqual("M:IGeneric`2.Test``1(``0[0:,0:]@)",
-			                IdStringProvider.GetIdString(Lookup("IGeneric{X, Y}.Test{Z}")));
-			Assert.AreEqual("M:IGeneric`2.Test``1(``0[0:,0:]@)",
-			                IdStringProvider.GetIdString(Lookup("IGeneric{X, Y}.Test{Z}(ref Z[,])")));
-		}
-		
-		[Test]
-		[Ignore("Fails due to mcs parser bug (see CSharpCrefParserTests.This)")]
-		public void IndexerWithoutDeclaringType()
-		{
-			Assert.AreEqual("P:Test.Item(System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("this")));
-		}
-		
-		[Test]
-		public void IndexerWithDeclaringType()
-		{
-			Assert.AreEqual("P:Test.Item(System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("Test.this")));
-			Assert.AreEqual("P:Test.Item(System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("Test.this[int]")));
-		}
-		
-		[Test]
-		[Ignore("mcs bug, see CSharpCrefParserTests.OperatorPlusWithDeclaringType")]
-		public void OperatorPlus()
-		{
-			Assert.AreEqual("M:Test.op_Addition(Test,System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("operator +")));
-			Assert.AreEqual("M:Test.op_Addition(Test,System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("operator +(Test, int)")));
-			Assert.AreEqual("M:Test.op_Addition(Test,System.Int32)",
-			                IdStringProvider.GetIdString(Lookup("Test.operator +(Test, int)")));
-		}
-		
-		[Test]
-		[Ignore("mcs bug, see CSharpCrefParserTests.OperatorPlusWithDeclaringType")]
-		public void ImplicitOperator()
-		{
-			Assert.AreEqual("M:Test.op_Implicit(Test)~System.Int32",
-			                IdStringProvider.GetIdString(Lookup("implicit operator int(Test)")));
-			Assert.AreEqual("M:Test.op_Implicit(System.Int32)~Test",
-			                IdStringProvider.GetIdString(Lookup("implicit operator Test(int)")));
-			Assert.AreEqual("M:Test.op_Implicit(System.Int32)~Test",
-			                IdStringProvider.GetIdString(Lookup("Test.implicit operator Test(int)")));
-		}
-	}
+      
+      var pc = new CSharpProjectContent().AddAssemblyReferences(new[] { CecilLoaderTests.Mscorlib });
+      var syntaxTree = SyntaxTree.Parse(program, "program.cs");
+      var compilation = pc.AddOrUpdateFiles(syntaxTree.ToTypeSystem()).CreateCompilation();
+      var typeDefinition = compilation.MainAssembly.TopLevelTypeDefinitions.First();
+      IEntity entity = typeDefinition.Documentation.ResolveCref(cref);
+      Assert.IsNotNull(entity, "ResolveCref() returned null.");
+      return entity;
+    }
+    
+    [Test]
+    public void String()
+    {
+      Assert.AreEqual("System.String",
+                      Lookup("string").ReflectionName);
+    }
+    
+    [Test]
+    public void IntParse()
+    {
+      Assert.AreEqual("M:System.Int32.Parse(System.String)",
+                      IdStringProvider.GetIdString(Lookup("int.Parse(string)")));
+    }
+    
+    [Test]
+    public void IntField()
+    {
+      Assert.AreEqual("Test.int",
+                      Lookup("@int").ReflectionName);
+    }
+    
+    [Test]
+    public void ListOfT()
+    {
+      Assert.AreEqual("System.Collections.Generic.List`1",
+                      Lookup("List{T}").ReflectionName);
+    }
+    
+    [Test]
+    public void ListOfTEnumerator()
+    {
+      Assert.AreEqual("System.Collections.Generic.List`1+Enumerator",
+                      Lookup("List{T}.Enumerator").ReflectionName);
+    }
+    
+    [Test]
+    public void IDString()
+    {
+      Assert.AreEqual("System.Collections.Generic.List`1+Enumerator",
+                      Lookup("T:System.Collections.Generic.List`1.Enumerator").ReflectionName);
+    }
+    
+    [Test]
+    public void M()
+    {
+      Assert.AreEqual("M:Test.M(System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("M")));
+    }
+    
+    [Test]
+    public void CurrentType()
+    {
+      Assert.AreEqual("T:Test",
+                      IdStringProvider.GetIdString(Lookup("Test")));
+    }
+    
+    [Test]
+    public void Constructor()
+    {
+      Assert.AreEqual("M:Test.#ctor",
+                      IdStringProvider.GetIdString(Lookup("Test()")));
+    }
+    
+    [Test]
+    public void Overloaded()
+    {
+      Assert.AreEqual("M:Test.Overloaded(System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("Overloaded(int)")));
+      Assert.AreEqual("M:Test.Overloaded(System.String)",
+                      IdStringProvider.GetIdString(Lookup("Overloaded(string)")));
+      Assert.AreEqual("M:Test.Overloaded(System.Int32@)",
+                      IdStringProvider.GetIdString(Lookup("Overloaded(ref int)")));
+    }
+    
+    [Test]
+    public void MethodInGenericInterface()
+    {
+      Assert.AreEqual("M:IGeneric`2.Test``1(``0[0:,0:]@)",
+                      IdStringProvider.GetIdString(Lookup("IGeneric{X, Y}.Test")));
+      Assert.AreEqual("M:IGeneric`2.Test``1(``0[0:,0:]@)",
+                      IdStringProvider.GetIdString(Lookup("IGeneric{X, Y}.Test{Z}")));
+      Assert.AreEqual("M:IGeneric`2.Test``1(``0[0:,0:]@)",
+                      IdStringProvider.GetIdString(Lookup("IGeneric{X, Y}.Test{Z}(ref Z[,])")));
+    }
+    
+    [Test]
+    [Ignore("Fails due to mcs parser bug (see CSharpCrefParserTests.This)")]
+    public void IndexerWithoutDeclaringType()
+    {
+      Assert.AreEqual("P:Test.Item(System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("this")));
+    }
+    
+    [Test]
+    public void IndexerWithDeclaringType()
+    {
+      Assert.AreEqual("P:Test.Item(System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("Test.this")));
+      Assert.AreEqual("P:Test.Item(System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("Test.this[int]")));
+    }
+    
+    [Test]
+    [Ignore("mcs bug, see CSharpCrefParserTests.OperatorPlusWithDeclaringType")]
+    public void OperatorPlus()
+    {
+      Assert.AreEqual("M:Test.op_Addition(Test,System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("operator +")));
+      Assert.AreEqual("M:Test.op_Addition(Test,System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("operator +(Test, int)")));
+      Assert.AreEqual("M:Test.op_Addition(Test,System.Int32)",
+                      IdStringProvider.GetIdString(Lookup("Test.operator +(Test, int)")));
+    }
+    
+    [Test]
+    [Ignore("mcs bug, see CSharpCrefParserTests.OperatorPlusWithDeclaringType")]
+    public void ImplicitOperator()
+    {
+      Assert.AreEqual("M:Test.op_Implicit(Test)~System.Int32",
+                      IdStringProvider.GetIdString(Lookup("implicit operator int(Test)")));
+      Assert.AreEqual("M:Test.op_Implicit(System.Int32)~Test",
+                      IdStringProvider.GetIdString(Lookup("implicit operator Test(int)")));
+      Assert.AreEqual("M:Test.op_Implicit(System.Int32)~Test",
+                      IdStringProvider.GetIdString(Lookup("Test.implicit operator Test(int)")));
+    }
+  }
 }

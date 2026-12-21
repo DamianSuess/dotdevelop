@@ -26,12 +26,12 @@
 using System;
 namespace MonoDevelop.SourceEditor
 {
-	partial class PrintSettingsWidget : Gtk.Bin
-	{
-		public PrintSettingsWidget ()
-		{
-			this.Build ();
-		}
-	}
+  partial class PrintSettingsWidget : Gtk.Bin
+  {
+    public PrintSettingsWidget ()
+    {
+      this.Build ();
+    }
+  }
 }
 

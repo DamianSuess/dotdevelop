@@ -28,80 +28,80 @@ using System.Collections.Generic;
 
 namespace MonoDevelop.Ide.Editor.Highlighting
 {
-	class LanguageBundle
-	{
-		[Obsolete]
-		List<ISyntaxHighlightingDefinitionProvider> highlightings = new List<ISyntaxHighlightingDefinitionProvider> ();
-		List<TmSetting> settings = new List<TmSetting> ();
-		List<TmSnippet> snippets = new List<TmSnippet> ();
-		List<IEditorThemeProvider> editorThemes = new List<IEditorThemeProvider> ();
+  class LanguageBundle
+  {
+    [Obsolete]
+    List<ISyntaxHighlightingDefinitionProvider> highlightings = new List<ISyntaxHighlightingDefinitionProvider> ();
+    List<TmSetting> settings = new List<TmSetting> ();
+    List<TmSnippet> snippets = new List<TmSnippet> ();
+    List<IEditorThemeProvider> editorThemes = new List<IEditorThemeProvider> ();
 
-		public IReadOnlyList<IEditorThemeProvider> EditorThemes {
-			get {
-				return editorThemes;
-			}
-		}
+    public IReadOnlyList<IEditorThemeProvider> EditorThemes {
+      get {
+        return editorThemes;
+      }
+    }
 
-		[Obsolete ("Old editor")]
-		public IReadOnlyList<ISyntaxHighlightingDefinitionProvider> Highlightings {
-			get {
-				return highlightings;
-			}
-		}
+    [Obsolete ("Old editor")]
+    public IReadOnlyList<ISyntaxHighlightingDefinitionProvider> Highlightings {
+      get {
+        return highlightings;
+      }
+    }
 
-		public IReadOnlyList<TmSetting> Settings {
-			get {
-				return settings;
-			}
-		}
+    public IReadOnlyList<TmSetting> Settings {
+      get {
+        return settings;
+      }
+    }
 
-		public IReadOnlyList<TmSnippet> Snippets {
-			get {
-				return snippets;
-			}
-		}
+    public IReadOnlyList<TmSnippet> Snippets {
+      get {
+        return snippets;
+      }
+    }
 
-		public string Name { get; private set; }
+    public string Name { get; private set; }
 
-		public string FileName { get; private set; }
+    public string FileName { get; private set; }
 
-		internal bool BuiltInBundle { get; set; }
+    internal bool BuiltInBundle { get; set; }
 
-		public LanguageBundle (string name, string fileName)
-		{
-			Name = name;
-			FileName = fileName;
-		}
+    public LanguageBundle (string name, string fileName)
+    {
+      Name = name;
+      FileName = fileName;
+    }
 
-		public void Add (IEditorThemeProvider theme)
-		{
-			editorThemes.Add (theme);
-		}
+    public void Add (IEditorThemeProvider theme)
+    {
+      editorThemes.Add (theme);
+    }
 
-		public void Remove (EditorTheme style)
-		{
-			for (int i = 0; i < editorThemes.Count; i++) {
-				if (style == editorThemes [i]) {
-					editorThemes.RemoveAt (i);
-					break;
-				}
-			}
-		}
+    public void Remove (EditorTheme style)
+    {
+      for (int i = 0; i < editorThemes.Count; i++) {
+        if (style == editorThemes [i]) {
+          editorThemes.RemoveAt (i);
+          break;
+        }
+      }
+    }
 
-		public void Add (TmSetting setting)
-		{
-			settings.Add (setting);
-		}
+    public void Add (TmSetting setting)
+    {
+      settings.Add (setting);
+    }
 
-		public void Add (TmSnippet snippet)
-		{
-			snippets.Add (snippet);
-		}
+    public void Add (TmSnippet snippet)
+    {
+      snippets.Add (snippet);
+    }
 
-		[Obsolete ("Old editor")]
-		public void Add (ISyntaxHighlightingDefinitionProvider highlighting)
-		{
-			highlightings.Add (highlighting);
-		}
-	}
+    [Obsolete ("Old editor")]
+    public void Add (ISyntaxHighlightingDefinitionProvider highlighting)
+    {
+      highlightings.Add (highlighting);
+    }
+  }
 }

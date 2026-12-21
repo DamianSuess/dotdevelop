@@ -29,58 +29,58 @@ using NuGet.Protocol.Core.Types;
 
 namespace MonoDevelop.PackageManagement.Tests.Helpers
 {
-	class TestableUpdateMultipleNuGetPackagesAction : UpdateMultipleNuGetPackagesAction
-	{
-		public FakeNuGetProjectContext ProjectContext;
-		public FakeNuGetPackageManager PackageManager;
-		public FakePackageRestoreManager RestoreManager;
-		public PackageManagementEvents PackageManagementEvents;
-		public FakeLicenseAcceptanceService LicenseAcceptanceService = new FakeLicenseAcceptanceService ();
-		public FakeFileRemover FileRemover = new FakeFileRemover ();
+  class TestableUpdateMultipleNuGetPackagesAction : UpdateMultipleNuGetPackagesAction
+  {
+    public FakeNuGetProjectContext ProjectContext;
+    public FakeNuGetPackageManager PackageManager;
+    public FakePackageRestoreManager RestoreManager;
+    public PackageManagementEvents PackageManagementEvents;
+    public FakeLicenseAcceptanceService LicenseAcceptanceService = new FakeLicenseAcceptanceService ();
+    public FakeFileRemover FileRemover = new FakeFileRemover ();
 
-		public TestableUpdateMultipleNuGetPackagesAction (
-			IEnumerable<SourceRepository> primarySources,
-			FakeSolutionManager solutionManager)
-			: this (
-				primarySources,
-				solutionManager,
-				new FakeNuGetProjectContext (),
-				new FakeNuGetPackageManager (),
-				new FakePackageRestoreManager (),
-				new PackageManagementEvents ())
-		{
-		}
+    public TestableUpdateMultipleNuGetPackagesAction (
+      IEnumerable<SourceRepository> primarySources,
+      FakeSolutionManager solutionManager)
+      : this (
+        primarySources,
+        solutionManager,
+        new FakeNuGetProjectContext (),
+        new FakeNuGetPackageManager (),
+        new FakePackageRestoreManager (),
+        new PackageManagementEvents ())
+    {
+    }
 
-		public TestableUpdateMultipleNuGetPackagesAction (
-			IEnumerable<SourceRepository> primarySources,
-			FakeSolutionManager solutionManager,
-			FakeNuGetProjectContext projectContext,
-			FakeNuGetPackageManager packageManager,
-			FakePackageRestoreManager restoreManager,
-			PackageManagementEvents packageManagementEvents)
-			: base (
-				primarySources,
-				solutionManager,
-				projectContext,
-				packageManager,
-				restoreManager,
-				packageManagementEvents)
-		{
-			ProjectContext = projectContext;
-			PackageManager = packageManager;
-			RestoreManager = restoreManager;
+    public TestableUpdateMultipleNuGetPackagesAction (
+      IEnumerable<SourceRepository> primarySources,
+      FakeSolutionManager solutionManager,
+      FakeNuGetProjectContext projectContext,
+      FakeNuGetPackageManager packageManager,
+      FakePackageRestoreManager restoreManager,
+      PackageManagementEvents packageManagementEvents)
+      : base (
+        primarySources,
+        solutionManager,
+        projectContext,
+        packageManager,
+        restoreManager,
+        packageManagementEvents)
+    {
+      ProjectContext = projectContext;
+      PackageManager = packageManager;
+      RestoreManager = restoreManager;
 
-			PackageManagementEvents = packageManagementEvents;
-		}
+      PackageManagementEvents = packageManagementEvents;
+    }
 
-		protected override ILicenseAcceptanceService GetLicenseAcceptanceService ()
-		{
-			return LicenseAcceptanceService;
-		}
+    protected override ILicenseAcceptanceService GetLicenseAcceptanceService ()
+    {
+      return LicenseAcceptanceService;
+    }
 
-		protected override IFileRemover GetFileRemover ()
-		{
-			return FileRemover;
-		}
-	}
+    protected override IFileRemover GetFileRemover ()
+    {
+      return FileRemover;
+    }
+  }
 }

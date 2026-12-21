@@ -30,36 +30,36 @@ using System;
 
 namespace MonoDevelop.PackageManagement
 {
-	[System.ComponentModel.ToolboxItem(true)]
-	internal partial class PackageManagementOptionsWidget : Gtk.Bin
-	{
-		PackageManagementOptionsViewModel viewModel;
+  [System.ComponentModel.ToolboxItem(true)]
+  internal partial class PackageManagementOptionsWidget : Gtk.Bin
+  {
+    PackageManagementOptionsViewModel viewModel;
 
-		public PackageManagementOptionsWidget (PackageManagementOptionsViewModel viewModel)
-		{
-			this.Build ();
-			this.viewModel = viewModel;
-			this.InitializeWidget ();
-		}
+    public PackageManagementOptionsWidget (PackageManagementOptionsViewModel viewModel)
+    {
+      this.Build ();
+      this.viewModel = viewModel;
+      this.InitializeWidget ();
+    }
 
-		void InitializeWidget ()
-		{
-			this.automaticPackageRestoreOnOpeningSolutionCheckBox.Active = viewModel.IsAutomaticPackageRestoreOnOpeningSolutionEnabled;
-			this.automaticPackageRestoreOnOpeningSolutionCheckBox.Toggled += AutomaticPackageRestoreOnOpeningSolutionCheckBoxToggled;
+    void InitializeWidget ()
+    {
+      this.automaticPackageRestoreOnOpeningSolutionCheckBox.Active = viewModel.IsAutomaticPackageRestoreOnOpeningSolutionEnabled;
+      this.automaticPackageRestoreOnOpeningSolutionCheckBox.Toggled += AutomaticPackageRestoreOnOpeningSolutionCheckBoxToggled;
 
-			this.checkForPackageUpdatesOnOpeningSolutionCheckBox.Active = viewModel.IsCheckForPackageUpdatesOnOpeningSolutionEnabled;
-			this.checkForPackageUpdatesOnOpeningSolutionCheckBox.Toggled += CheckForPackageUpdatesOnOpeningSolutionCheckBoxCheckBoxToggled;
-		}
+      this.checkForPackageUpdatesOnOpeningSolutionCheckBox.Active = viewModel.IsCheckForPackageUpdatesOnOpeningSolutionEnabled;
+      this.checkForPackageUpdatesOnOpeningSolutionCheckBox.Toggled += CheckForPackageUpdatesOnOpeningSolutionCheckBoxCheckBoxToggled;
+    }
 
-		protected void AutomaticPackageRestoreOnOpeningSolutionCheckBoxToggled (object sender, EventArgs e)
-		{
-			viewModel.IsAutomaticPackageRestoreOnOpeningSolutionEnabled = this.automaticPackageRestoreOnOpeningSolutionCheckBox.Active;
-		}
+    protected void AutomaticPackageRestoreOnOpeningSolutionCheckBoxToggled (object sender, EventArgs e)
+    {
+      viewModel.IsAutomaticPackageRestoreOnOpeningSolutionEnabled = this.automaticPackageRestoreOnOpeningSolutionCheckBox.Active;
+    }
 
-		protected void CheckForPackageUpdatesOnOpeningSolutionCheckBoxCheckBoxToggled (object sender, EventArgs e)
-		{
-			viewModel.IsCheckForPackageUpdatesOnOpeningSolutionEnabled = this.checkForPackageUpdatesOnOpeningSolutionCheckBox.Active;
-		}
-	}
+    protected void CheckForPackageUpdatesOnOpeningSolutionCheckBoxCheckBoxToggled (object sender, EventArgs e)
+    {
+      viewModel.IsCheckForPackageUpdatesOnOpeningSolutionEnabled = this.checkForPackageUpdatesOnOpeningSolutionCheckBox.Active;
+    }
+  }
 }
 

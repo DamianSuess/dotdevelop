@@ -30,40 +30,40 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.DotNetCore.NodeBuilders
 {
-	class FrameworkReferencesNodeBuilder : TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(FrameworkReferencesNode); }
-		}
+  class FrameworkReferencesNodeBuilder : TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(FrameworkReferencesNode); }
+    }
 
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return FrameworkReferencesNode.NodeName;
-		}
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return FrameworkReferencesNode.NodeName;
+    }
 
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var node = (FrameworkReferencesNode)dataObject;
-			nodeInfo.Label = node.GetLabel ();
-			nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
-			nodeInfo.Icon = Context.GetIcon (node.Icon);
-			nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
-		}
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var node = (FrameworkReferencesNode)dataObject;
+      nodeInfo.Label = node.GetLabel ();
+      nodeInfo.SecondaryLabel = node.GetSecondaryLabel ();
+      nodeInfo.Icon = Context.GetIcon (node.Icon);
+      nodeInfo.ClosedIcon = Context.GetIcon (node.ClosedIcon);
+    }
 
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return true;
-		}
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return true;
+    }
 
-		public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
-		{
-			var node = (FrameworkReferencesNode)dataObject;
-			AddChildren (treeBuilder, node.GetChildNodes ());
-		}
+    public override void BuildChildNodes (ITreeBuilder treeBuilder, object dataObject)
+    {
+      var node = (FrameworkReferencesNode)dataObject;
+      AddChildren (treeBuilder, node.GetChildNodes ());
+    }
 
-		protected virtual void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
-		{
-			treeBuilder.AddChildren (dataObjects);
-		}
-	}
+    protected virtual void AddChildren (ITreeBuilder treeBuilder, IEnumerable dataObjects)
+    {
+      treeBuilder.AddChildren (dataObjects);
+    }
+  }
 }

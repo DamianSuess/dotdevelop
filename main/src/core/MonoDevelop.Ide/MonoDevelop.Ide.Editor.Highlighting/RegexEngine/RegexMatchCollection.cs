@@ -9,26 +9,26 @@
 
 namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 
-	using System;
-	using System.Text;
-	using System.Collections;
-	using System.Collections.Generic;
-	using MonoDevelop.Core.Text;
+  using System;
+  using System.Text;
+  using System.Collections;
+  using System.Collections.Generic;
+  using MonoDevelop.Core.Text;
 
 
-	/*
+  /*
      * This collection returns a sequence of successful match results, either
      * from GetMatchCollection() or GetExecuteCollection(). It stops when the
      * first failure is encountered (it does not return the failed match).
      */
-	/// <devdoc>
-	///    <para>
-	///       Represents the set of names appearing as capturing group
-	///       names in a regular expression.
-	///    </para>
-	/// </devdoc>
-	[ Serializable() ]
-	[Obsolete ("Old editor")]
+  /// <devdoc>
+  ///    <para>
+  ///       Represents the set of names appearing as capturing group
+  ///       names in a regular expression.
+  ///    </para>
+  /// </devdoc>
+  [ Serializable() ]
+  [Obsolete ("Old editor")]
     class MatchCollection : ICollection {
         internal Regex _regex;
         internal List<Match> _matches;
@@ -198,8 +198,8 @@ namespace MonoDevelop.Ide.Editor.Highlighting.RegexEngine {
 #if !SILVERLIGHT
     [ Serializable() ] 
 #endif
-	[Obsolete ("Old editor")]
-	internal class MatchEnumerator : IEnumerator {
+  [Obsolete ("Old editor")]
+  internal class MatchEnumerator : IEnumerator {
         internal MatchCollection _matchcoll;
         internal Match _match = null;
         internal int _curindex;

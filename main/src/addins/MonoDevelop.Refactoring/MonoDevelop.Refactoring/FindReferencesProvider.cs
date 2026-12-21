@@ -33,10 +33,10 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Refactoring
 {
-	abstract class FindReferencesProvider
-	{
-		public abstract Task FindReferences (string documentationCommentId, Project hintProject, SearchProgressMonitor monitor);
-		public abstract Task FindAllReferences (string documentationCommentId, Project hintProject, SearchProgressMonitor monitor);
-	}
+  abstract class FindReferencesProvider
+  {
+    public abstract Task FindReferences (string documentationCommentId, Project hintProject, SearchProgressMonitor monitor);
+    public abstract Task FindAllReferences (string documentationCommentId, Project hintProject, SearchProgressMonitor monitor);
+  }
 }
 

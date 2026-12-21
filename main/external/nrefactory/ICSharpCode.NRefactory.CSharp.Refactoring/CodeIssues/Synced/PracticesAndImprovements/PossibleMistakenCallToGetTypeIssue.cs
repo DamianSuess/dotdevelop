@@ -30,42 +30,42 @@ using ICSharpCode.NRefactory.TypeSystem;
 
 namespace ICSharpCode.NRefactory.CSharp.Refactoring
 {
-	[IssueDescription ("Possible mistaken call to 'object.GetType()'",
-		Description = "Possible mistaken call to 'object.GetType()'",
-		Category = IssueCategories.PracticesAndImprovements,
-		Severity = Severity.Warning, 
-		AnalysisDisableKeyword = "PossibleMistakenCallToGetType" )]
-	public class PossibleMistakenCallToGetTypeIssue : GatherVisitorCodeIssueProvider
-	{
-		protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
-		{
-			return new GatherVisitor(context);
-		}
+  [IssueDescription ("Possible mistaken call to 'object.GetType()'",
+    Description = "Possible mistaken call to 'object.GetType()'",
+    Category = IssueCategories.PracticesAndImprovements,
+    Severity = Severity.Warning, 
+    AnalysisDisableKeyword = "PossibleMistakenCallToGetType" )]
+  public class PossibleMistakenCallToGetTypeIssue : GatherVisitorCodeIssueProvider
+  {
+    protected override IGatherVisitor CreateVisitor(BaseRefactoringContext context)
+    {
+      return new GatherVisitor(context);
+    }
 
-		class GatherVisitor : GatherVisitorBase<PossibleMistakenCallToGetTypeIssue>
-		{
-			public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
-			{
-			}
+    class GatherVisitor : GatherVisitorBase<PossibleMistakenCallToGetTypeIssue>
+    {
+      public GatherVisitor (BaseRefactoringContext ctx) : base (ctx)
+      {
+      }
 
-			public override void VisitInvocationExpression(InvocationExpression invocationExpression)
-			{
-				base.VisitInvocationExpression(invocationExpression);
+      public override void VisitInvocationExpression(InvocationExpression invocationExpression)
+      {
+        base.VisitInvocationExpression(invocationExpression);
 
-				var mref = invocationExpression.Target as MemberReferenceExpression;
-				if (mref == null || mref.MemberName != "GetType")
-					return;
-				var rr = ctx.Resolve(invocationExpression) as CSharpInvocationResolveResult;
-				if (rr == null || !rr.Member.DeclaringType.IsKnownType(KnownTypeCode.Type) || rr.Member.IsStatic)
-					return;
-				AddIssue(new CodeIssue (
-					invocationExpression,
-					ctx.TranslateString("Possible mistaken call to 'object.GetType()'"),
-					ctx.TranslateString("Remove call to 'object.GetType()'"),
-					s => s.Replace(invocationExpression, mref.Target.Clone())
-				));
-			}
-		}
-	}
+        var mref = invocationExpression.Target as MemberReferenceExpression;
+        if (mref == null || mref.MemberName != "GetType")
+          return;
+        var rr = ctx.Resolve(invocationExpression) as CSharpInvocationResolveResult;
+        if (rr == null || !rr.Member.DeclaringType.IsKnownType(KnownTypeCode.Type) || rr.Member.IsStatic)
+          return;
+        AddIssue(new CodeIssue (
+          invocationExpression,
+          ctx.TranslateString("Possible mistaken call to 'object.GetType()'"),
+          ctx.TranslateString("Remove call to 'object.GetType()'"),
+          s => s.Replace(invocationExpression, mref.Target.Clone())
+        ));
+      }
+    }
+  }
 }
 

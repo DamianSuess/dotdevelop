@@ -35,24 +35,24 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public interface IDisplayBinding
-	{
-		/// <summary>
-		/// Whether this instance can handle the specified item. ownerProject may be null, and either 
-		/// fileName or mimeType may be null, but not both.
-		/// </summary>
-		bool CanHandle (FilePath fileName, string mimeType, Project ownerProject);
-		
-		/// <summary>
-		/// Whether the display binding can be used as the default handler for the content types
-		/// that it handles. If this is false, the binding is only used when the user explicitly picks it.
-		/// </summary>
-		bool CanUseAsDefault { get; }
-	}
-	
-	///<summary>A display binding that opens an external application.</summary>
-	public interface IExternalDisplayBinding : IDisplayBinding
-	{
-		DesktopApplication GetApplication (FilePath fileName, string mimeType, Project ownerProject);
-	}
+  public interface IDisplayBinding
+  {
+    /// <summary>
+    /// Whether this instance can handle the specified item. ownerProject may be null, and either 
+    /// fileName or mimeType may be null, but not both.
+    /// </summary>
+    bool CanHandle (FilePath fileName, string mimeType, Project ownerProject);
+    
+    /// <summary>
+    /// Whether the display binding can be used as the default handler for the content types
+    /// that it handles. If this is false, the binding is only used when the user explicitly picks it.
+    /// </summary>
+    bool CanUseAsDefault { get; }
+  }
+  
+  ///<summary>A display binding that opens an external application.</summary>
+  public interface IExternalDisplayBinding : IDisplayBinding
+  {
+    DesktopApplication GetApplication (FilePath fileName, string mimeType, Project ownerProject);
+  }
 }

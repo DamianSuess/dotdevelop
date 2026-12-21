@@ -33,35 +33,35 @@ using MonoDevelop.Projects.MSBuild;
 
 namespace MonoDevelop.Projects
 {
-	public abstract class WorkspaceObjectReader
-	{
-		internal WorkspaceObjectReader Next;
+  public abstract class WorkspaceObjectReader
+  {
+    internal WorkspaceObjectReader Next;
 
-		public abstract bool CanRead (FilePath file, Type expectedType);
+    public abstract bool CanRead (FilePath file, Type expectedType);
 
-		public virtual Task<SolutionItem> LoadSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName, MSBuildFileFormat expectedFormat, string typeGuid, string itemGuid)
-		{
-			return Task.FromException<SolutionItem> (new NotSupportedException ());
-		}
-		
-		public virtual Task<WorkspaceItem> LoadWorkspaceItem (ProgressMonitor monitor, string fileName)
-		{
-			return Task.FromException<WorkspaceItem> (new NotSupportedException ());
-		}
-	}
+    public virtual Task<SolutionItem> LoadSolutionItem (ProgressMonitor monitor, SolutionLoadContext ctx, string fileName, MSBuildFileFormat expectedFormat, string typeGuid, string itemGuid)
+    {
+      return Task.FromException<SolutionItem> (new NotSupportedException ());
+    }
+    
+    public virtual Task<WorkspaceItem> LoadWorkspaceItem (ProgressMonitor monitor, string fileName)
+    {
+      return Task.FromException<WorkspaceItem> (new NotSupportedException ());
+    }
+  }
 
-	class DummyWorkspaceObjectReader: WorkspaceObjectReader
-	{
-		public override bool CanRead (FilePath file, Type expectedType)
-		{
-			return false;
-		}
-	}
+  class DummyWorkspaceObjectReader: WorkspaceObjectReader
+  {
+    public override bool CanRead (FilePath file, Type expectedType)
+    {
+      return false;
+    }
+  }
 
-	public class BuildData
-	{
-		public ProjectItemCollection Items { get; internal set; }
-		public DotNetProjectConfiguration Configuration { get; internal set; }
-		public ConfigurationSelector ConfigurationSelector { get; internal set; }
-	}
+  public class BuildData
+  {
+    public ProjectItemCollection Items { get; internal set; }
+    public DotNetProjectConfiguration Configuration { get; internal set; }
+    public ConfigurationSelector ConfigurationSelector { get; internal set; }
+  }
 }

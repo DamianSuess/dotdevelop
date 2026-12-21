@@ -31,34 +31,34 @@ using WindowsRectangle = System.Windows.Shapes.Rectangle;
 
 namespace Xwt.WPFBackend
 {
-	public class SeparatorBackend
-		: WidgetBackend, ISeparatorBackend
-	{
-		public SeparatorBackend()
-		{
-			Separator = new WindowsRectangle ();
-			Separator.Stroke = Brushes.DarkGray;
-		}
+  public class SeparatorBackend
+    : WidgetBackend, ISeparatorBackend
+  {
+    public SeparatorBackend()
+    {
+      Separator = new WindowsRectangle ();
+      Separator.Stroke = Brushes.DarkGray;
+    }
 
-		public void Initialize (Orientation dir)
-		{
-			this.direction = dir;
-		}
+    public void Initialize (Orientation dir)
+    {
+      this.direction = dir;
+    }
 
-		private Orientation direction;
+    private Orientation direction;
 
-		protected WindowsRectangle Separator
-		{
-			get { return (WindowsRectangle) Widget; }
-			set { Widget = value; }
-		}
+    protected WindowsRectangle Separator
+    {
+      get { return (WindowsRectangle) Widget; }
+      set { Widget = value; }
+    }
 
-		public override Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
-		{
-			if (this.direction == Orientation.Vertical)
-				return new Size (1, heightConstraint.IsConstrained ? heightConstraint.AvailableSize : 0);
-			else
-				return new Size (widthConstraint.IsConstrained ? widthConstraint.AvailableSize : 0, 1);
-		}
-	}
+    public override Size GetPreferredSize (SizeConstraint widthConstraint, SizeConstraint heightConstraint)
+    {
+      if (this.direction == Orientation.Vertical)
+        return new Size (1, heightConstraint.IsConstrained ? heightConstraint.AvailableSize : 0);
+      else
+        return new Size (widthConstraint.IsConstrained ? widthConstraint.AvailableSize : 0, 1);
+    }
+  }
 }

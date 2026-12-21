@@ -41,72 +41,72 @@ using Microsoft.CodeAnalysis.CSharp.Extensions;
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	class CSharpIndentationTracker : IndentationTracker
-	{
-		readonly Ide.Editor.TextEditor editor;
-		readonly DocumentContext context;
-		readonly ISmartIndentationService smartIndentationService;
-		int cacheSpaceCount = -1, oldTabCount = -1;
-		string cachedIndentString;
+  class CSharpIndentationTracker : IndentationTracker
+  {
+    readonly Ide.Editor.TextEditor editor;
+    readonly DocumentContext context;
+    readonly ISmartIndentationService smartIndentationService;
+    int cacheSpaceCount = -1, oldTabCount = -1;
+    string cachedIndentString;
 
-		public override IndentationTrackerFeatures SupportedFeatures => IndentationTrackerFeatures.SmartBackspace | IndentationTrackerFeatures.CustomIndentationEngine;
+    public override IndentationTrackerFeatures SupportedFeatures => IndentationTrackerFeatures.SmartBackspace | IndentationTrackerFeatures.CustomIndentationEngine;
 
-		public CSharpIndentationTracker (Ide.Editor.TextEditor editor, DocumentContext context)
-		{
-			this.editor = editor;
-			this.context = context;
-			smartIndentationService = CompositionManager.Instance.ExportProvider.GetExportedValue<ISmartIndentationService> ();
-		}
+    public CSharpIndentationTracker (Ide.Editor.TextEditor editor, DocumentContext context)
+    {
+      this.editor = editor;
+      this.context = context;
+      smartIndentationService = CompositionManager.Instance.ExportProvider.GetExportedValue<ISmartIndentationService> ();
+    }
 
-		#region IndentationTracker implementation
-		public override string GetIndentationString (int lineNumber)
-		{
-			if (lineNumber < 1 || lineNumber > editor.LineCount) 
-				return "";
-			var doc = context.AnalysisDocument;
-			if (doc == null)
-				return editor.GetLineIndent (lineNumber);
-			var snapshot = editor.TextView.TextBuffer.CurrentSnapshot;
-			var caretLine = snapshot.GetLineFromLineNumber (lineNumber - 1);
-			int? indentation = smartIndentationService.GetDesiredIndentation (editor.TextView, caretLine);
-			if (indentation.HasValue && indentation.Value > 0) {
-				return CalculateIndentationString (indentation.Value);
-			}
+    #region IndentationTracker implementation
+    public override string GetIndentationString (int lineNumber)
+    {
+      if (lineNumber < 1 || lineNumber > editor.LineCount) 
+        return "";
+      var doc = context.AnalysisDocument;
+      if (doc == null)
+        return editor.GetLineIndent (lineNumber);
+      var snapshot = editor.TextView.TextBuffer.CurrentSnapshot;
+      var caretLine = snapshot.GetLineFromLineNumber (lineNumber - 1);
+      int? indentation = smartIndentationService.GetDesiredIndentation (editor.TextView, caretLine);
+      if (indentation.HasValue && indentation.Value > 0) {
+        return CalculateIndentationString (indentation.Value);
+      }
 
-			var line = editor.GetLine (lineNumber);
-			if (line == null)
-				return editor.GetLineIndent (lineNumber);
-			try {
-				if (line.Contains (editor.CaretOffset)) {
-					var syntaxRoot = doc.GetSyntaxRootSynchronously (default);
-					var token = syntaxRoot.FindTokenOnLeftOfPosition (editor.CaretOffset);
-					if (token.IsKind (Microsoft.CodeAnalysis.CSharp.SyntaxKind.CommaToken))
-						return line.GetIndentation (editor) + CalculateIndentationString (editor.Options.IndentationSize);
-				}
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while calculating the indentation string.", e);
-			}
+      var line = editor.GetLine (lineNumber);
+      if (line == null)
+        return editor.GetLineIndent (lineNumber);
+      try {
+        if (line.Contains (editor.CaretOffset)) {
+          var syntaxRoot = doc.GetSyntaxRootSynchronously (default);
+          var token = syntaxRoot.FindTokenOnLeftOfPosition (editor.CaretOffset);
+          if (token.IsKind (Microsoft.CodeAnalysis.CSharp.SyntaxKind.CommaToken))
+            return line.GetIndentation (editor) + CalculateIndentationString (editor.Options.IndentationSize);
+        }
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while calculating the indentation string.", e);
+      }
 
-			return line.GetIndentation (editor);
-		}
+      return line.GetIndentation (editor);
+    }
 
-		string CalculateIndentationString (int spaceCount)
-		{
-			int tabCount = 0;
-			if (!editor.Options.TabsToSpaces) {
-				tabCount = spaceCount / editor.Options.TabSize;
-				spaceCount = spaceCount % editor.Options.TabSize;
-			}
-			if (cacheSpaceCount != spaceCount || oldTabCount != tabCount) {
-				string tabString = new string ('\t', tabCount);
-				string spaceString = new string (' ', spaceCount);
-				cacheSpaceCount = spaceCount;
-				cacheSpaceCount = tabCount;
-				return cachedIndentString = tabString + spaceString;
-			}
+    string CalculateIndentationString (int spaceCount)
+    {
+      int tabCount = 0;
+      if (!editor.Options.TabsToSpaces) {
+        tabCount = spaceCount / editor.Options.TabSize;
+        spaceCount = spaceCount % editor.Options.TabSize;
+      }
+      if (cacheSpaceCount != spaceCount || oldTabCount != tabCount) {
+        string tabString = new string ('\t', tabCount);
+        string spaceString = new string (' ', spaceCount);
+        cacheSpaceCount = spaceCount;
+        cacheSpaceCount = tabCount;
+        return cachedIndentString = tabString + spaceString;
+      }
 
-			return cachedIndentString;
-		}
-		#endregion
-	}
+      return cachedIndentString;
+    }
+    #endregion
+  }
 }

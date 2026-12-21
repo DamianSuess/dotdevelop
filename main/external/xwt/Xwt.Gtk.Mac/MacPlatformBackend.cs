@@ -31,30 +31,30 @@ using Xwt.Mac;
 
 namespace Xwt.Gtk.Mac
 {
-	public class MacPlatformBackend: GtkPlatformBackend
-	{
-		public override void Initialize (ToolkitEngineBackend toolit)
-		{
-			toolit.RegisterBackend <IWebViewBackend,WebViewBackend> ();
-			toolit.RegisterBackend <DesktopBackend,GtkMacDesktopBackend> ();
-			toolit.RegisterBackend <FontBackendHandler,GtkMacFontBackendHandler> ();
-			toolit.RegisterBackend <IPopoverBackend,GtkMacPopoverBackend> ();
-			toolit.RegisterBackend <IOpenFileDialogBackend, Xwt.Mac.OpenFileDialogBackend> ();
-			toolit.RegisterBackend <ISaveFileDialogBackend, Xwt.Mac.SaveFileDialogBackend> ();
-			toolit.RegisterBackend <ISelectFolderDialogBackend, Xwt.Mac.SelectFolderDialogBackend> ();
-			toolit.RegisterBackend <IAccessibleBackend, GtkMacAccessibleBackend> ();
-		}
+  public class MacPlatformBackend: GtkPlatformBackend
+  {
+    public override void Initialize (ToolkitEngineBackend toolit)
+    {
+      toolit.RegisterBackend <IWebViewBackend,WebViewBackend> ();
+      toolit.RegisterBackend <DesktopBackend,GtkMacDesktopBackend> ();
+      toolit.RegisterBackend <FontBackendHandler,GtkMacFontBackendHandler> ();
+      toolit.RegisterBackend <IPopoverBackend,GtkMacPopoverBackend> ();
+      toolit.RegisterBackend <IOpenFileDialogBackend, Xwt.Mac.OpenFileDialogBackend> ();
+      toolit.RegisterBackend <ISaveFileDialogBackend, Xwt.Mac.SaveFileDialogBackend> ();
+      toolit.RegisterBackend <ISelectFolderDialogBackend, Xwt.Mac.SelectFolderDialogBackend> ();
+      toolit.RegisterBackend <IAccessibleBackend, GtkMacAccessibleBackend> ();
+    }
 
-		public override Type GetBackendImplementationType (Type backendType)
-		{
-			if (backendType == typeof (IOpenFileDialogBackend) ||
-			    backendType == typeof (ISaveFileDialogBackend) ||
-			    backendType == typeof (ISelectFolderDialogBackend) ||
-			    backendType == typeof (IWebViewBackend) ||
-			    backendType == typeof (IAccessibleBackend))
-				Xwt.Mac.NSApplicationInitializer.Initialize ();
-			return base.GetBackendImplementationType (backendType);
-		}
-	}
+    public override Type GetBackendImplementationType (Type backendType)
+    {
+      if (backendType == typeof (IOpenFileDialogBackend) ||
+          backendType == typeof (ISaveFileDialogBackend) ||
+          backendType == typeof (ISelectFolderDialogBackend) ||
+          backendType == typeof (IWebViewBackend) ||
+          backendType == typeof (IAccessibleBackend))
+        Xwt.Mac.NSApplicationInitializer.Initialize ();
+      return base.GetBackendImplementationType (backendType);
+    }
+  }
 }
 

@@ -30,79 +30,79 @@ using MonoDevelop.Ide.Editor;
 
 namespace Mono.TextEditor
 {
-	class FoldSegment : TreeSegment, System.IComparable, IFoldSegment
-	{
-		internal bool isFolded;
-		internal bool isAttached;
-		public bool IsCollapsed {
-			get {
-				return isFolded;
-			}
-			set {
-				isFolded = value;
-			}
-		}
+  class FoldSegment : TreeSegment, System.IComparable, IFoldSegment
+  {
+    internal bool isFolded;
+    internal bool isAttached;
+    public bool IsCollapsed {
+      get {
+        return isFolded;
+      }
+      set {
+        isFolded = value;
+      }
+    }
 
-		public HeightTree.FoldMarker Marker { get; set;}
-		
-		public string CollapsedText { get; set; }
-		
-		public DocumentLine GetStartLine (TextDocument doc)
+    public HeightTree.FoldMarker Marker { get; set;}
+    
+    public string CollapsedText { get; set; }
+    
+    public DocumentLine GetStartLine (TextDocument doc)
         { 
-			return doc.GetLineByOffset (System.Math.Min (doc.Length, System.Math.Max (0, Offset)));
-		}
-		
-		public DocumentLine GetEndLine (TextDocument doc)
+      return doc.GetLineByOffset (System.Math.Min (doc.Length, System.Math.Max (0, Offset)));
+    }
+    
+    public DocumentLine GetEndLine (TextDocument doc)
         {
-			return doc.GetLineByOffset (System.Math.Min (doc.Length, System.Math.Max (0, EndOffset)));
-		}
+      return doc.GetLineByOffset (System.Math.Min (doc.Length, System.Math.Max (0, EndOffset)));
+    }
 
-		public bool IsInvalid {
-			get {
-				return Offset < 0;
-			}
-		}
-		
-		public FoldingType FoldingType { get; set; }
-		
-		public FoldSegment (string description, int offset, int length, FoldingType foldingType) : base (offset, length)
-		{
-			this.isFolded = false;
-			this.CollapsedText = description;
-			this.FoldingType = foldingType;
-		}
-		
-		public FoldSegment (IFoldSegment foldSegment) : base (foldSegment.Offset, foldSegment.Length)
-		{
-			this.isFolded = foldSegment.IsCollapsed;
-			this.CollapsedText = foldSegment.CollapsedText;
-			this.FoldingType = foldSegment.FoldingType;
-		}
-		
-		public override string ToString()
-		{
-			return string.Format("[FoldSegment: IsFolded={0}, Description={1}, Offset={2}, Length={3}, FoldingType={4}]", IsCollapsed, CollapsedText, Offset, Length, FoldingType);
-		}
-		
-		public int CompareTo (object obj)
-		{
-			FoldSegment segment = (FoldSegment)obj;
-			return this.Offset != segment.Offset ? this.Offset.CompareTo (segment.Offset) : 0;
-		}
-	}
-	
-	[Serializable]
-	sealed class FoldSegmentEventArgs : EventArgs
-	{
-		public FoldSegment FoldSegment {
-			get;
-			set;
-		}
-		
-		public FoldSegmentEventArgs (FoldSegment foldSegment)
-		{
-			this.FoldSegment = foldSegment;
-		}
-	}
-	
+    public bool IsInvalid {
+      get {
+        return Offset < 0;
+      }
+    }
+    
+    public FoldingType FoldingType { get; set; }
+    
+    public FoldSegment (string description, int offset, int length, FoldingType foldingType) : base (offset, length)
+    {
+      this.isFolded = false;
+      this.CollapsedText = description;
+      this.FoldingType = foldingType;
+    }
+    
+    public FoldSegment (IFoldSegment foldSegment) : base (foldSegment.Offset, foldSegment.Length)
+    {
+      this.isFolded = foldSegment.IsCollapsed;
+      this.CollapsedText = foldSegment.CollapsedText;
+      this.FoldingType = foldSegment.FoldingType;
+    }
+    
+    public override string ToString()
+    {
+      return string.Format("[FoldSegment: IsFolded={0}, Description={1}, Offset={2}, Length={3}, FoldingType={4}]", IsCollapsed, CollapsedText, Offset, Length, FoldingType);
+    }
+    
+    public int CompareTo (object obj)
+    {
+      FoldSegment segment = (FoldSegment)obj;
+      return this.Offset != segment.Offset ? this.Offset.CompareTo (segment.Offset) : 0;
+    }
+  }
+  
+  [Serializable]
+  sealed class FoldSegmentEventArgs : EventArgs
+  {
+    public FoldSegment FoldSegment {
+      get;
+      set;
+    }
+    
+    public FoldSegmentEventArgs (FoldSegment foldSegment)
+    {
+      this.FoldSegment = foldSegment;
+    }
+  }
+  
 }

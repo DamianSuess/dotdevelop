@@ -29,53 +29,53 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Core
 {
-	[TestFixture]
-	public class FileServiceTests
-	{
-		[Test]
-		public void InvalidFileCharsTests ()
-		{
-			Assert.True (FileService.IsValidFileName ("file"), "File without extension");
-			Assert.True (FileService.IsValidFileName ("text.txt"), "File with extension");
-			Assert.True (FileService.IsValidFileName (".gitignore"), "Dot file");
+  [TestFixture]
+  public class FileServiceTests
+  {
+    [Test]
+    public void InvalidFileCharsTests ()
+    {
+      Assert.True (FileService.IsValidFileName ("file"), "File without extension");
+      Assert.True (FileService.IsValidFileName ("text.txt"), "File with extension");
+      Assert.True (FileService.IsValidFileName (".gitignore"), "Dot file");
 
-			Assert.False (FileService.IsValidFileName (""), "Empty string");
-			Assert.False (FileService.IsValidFileName ("  "), "Whitespace string");
+      Assert.False (FileService.IsValidFileName (""), "Empty string");
+      Assert.False (FileService.IsValidFileName ("  "), "Whitespace string");
 
-			// Test strings containing an invalid character.
-			foreach (var c in FilePath.GetInvalidFileNameChars ())
-				Assert.False (FileService.IsValidFileName (c.ToString ()),
-					string.Format ("String with {0} (charcode: {1})", Char.IsControl (c) ? "<Control Char>" : c.ToString (), Convert.ToInt32 (c)));
-		}
+      // Test strings containing an invalid character.
+      foreach (var c in FilePath.GetInvalidFileNameChars ())
+        Assert.False (FileService.IsValidFileName (c.ToString ()),
+          string.Format ("String with {0} (charcode: {1})", Char.IsControl (c) ? "<Control Char>" : c.ToString (), Convert.ToInt32 (c)));
+    }
 
-		[Test]
-		public void InvalidPathCharsTests ()
-		{
-			Assert.True (FileService.IsValidPath ("./relative_file"), "Relative path string");
-			Assert.True (FileService.IsValidPath ("/path/to/file"), "Absolute unix path string");
-			Assert.True (FileService.IsValidPath ("Drive:\\some\\path\\here"), "Absolute windows path string");
+    [Test]
+    public void InvalidPathCharsTests ()
+    {
+      Assert.True (FileService.IsValidPath ("./relative_file"), "Relative path string");
+      Assert.True (FileService.IsValidPath ("/path/to/file"), "Absolute unix path string");
+      Assert.True (FileService.IsValidPath ("Drive:\\some\\path\\here"), "Absolute windows path string");
 
-			Assert.False (FileService.IsValidPath (""), "Empty string");
-			Assert.False (FileService.IsValidPath ("  "), "Whitespace string");
+      Assert.False (FileService.IsValidPath (""), "Empty string");
+      Assert.False (FileService.IsValidPath ("  "), "Whitespace string");
 
-			// Test strings containing an invalid character.
-			foreach (var c in FilePath.GetInvalidPathChars ())
-				Assert.False (FileService.IsValidPath (c.ToString ()),
-					string.Format ("String with {0} (charcode: {1})", Char.IsControl (c) ? "<Control Char>" : c.ToString (), Convert.ToInt32 (c)));
-		}
+      // Test strings containing an invalid character.
+      foreach (var c in FilePath.GetInvalidPathChars ())
+        Assert.False (FileService.IsValidPath (c.ToString ()),
+          string.Format ("String with {0} (charcode: {1})", Char.IsControl (c) ? "<Control Char>" : c.ToString (), Convert.ToInt32 (c)));
+    }
 
-		[Test]
-		public void NormalizeRelativePathTests ()
-		{
-			var sep = Path.DirectorySeparatorChar;
+    [Test]
+    public void NormalizeRelativePathTests ()
+    {
+      var sep = Path.DirectorySeparatorChar;
 
-			Assert.AreEqual (string.Empty, FileService.NormalizeRelativePath (string.Empty));
-			Assert.AreEqual (Path.Combine ("..", "bin"), FileService.NormalizeRelativePath (Path.Combine ("..", "bin")));
-			Assert.AreEqual ("bin", FileService.NormalizeRelativePath (Path.Combine ("." + sep, "bin" + sep)));
-			Assert.AreEqual ("bin", FileService.NormalizeRelativePath (Path.Combine ("." + sep, "." + sep, "bin" + sep + sep)));
-			Assert.AreEqual ("FilePath.cs", FileService.NormalizeRelativePath ($".{sep}FilePath.cs"));
-			Assert.AreEqual ("FilePath.cs", FileService.NormalizeRelativePath ($".{sep}{sep}FilePath.cs"));
-		}
-	}
+      Assert.AreEqual (string.Empty, FileService.NormalizeRelativePath (string.Empty));
+      Assert.AreEqual (Path.Combine ("..", "bin"), FileService.NormalizeRelativePath (Path.Combine ("..", "bin")));
+      Assert.AreEqual ("bin", FileService.NormalizeRelativePath (Path.Combine ("." + sep, "bin" + sep)));
+      Assert.AreEqual ("bin", FileService.NormalizeRelativePath (Path.Combine ("." + sep, "." + sep, "bin" + sep + sep)));
+      Assert.AreEqual ("FilePath.cs", FileService.NormalizeRelativePath ($".{sep}FilePath.cs"));
+      Assert.AreEqual ("FilePath.cs", FileService.NormalizeRelativePath ($".{sep}{sep}FilePath.cs"));
+    }
+  }
 }
 

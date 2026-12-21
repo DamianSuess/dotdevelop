@@ -8,43 +8,43 @@ using Foundation;
 
 namespace macdoc
 {
-	[Register ("AppleDocMergeWindowController")]
-	partial class AppleDocMergeWindowController
-	{
-		[Outlet]
-		AppKit.NSProgressIndicator ProgressWidget { get; set; }
+  [Register ("AppleDocMergeWindowController")]
+  partial class AppleDocMergeWindowController
+  {
+    [Outlet]
+    AppKit.NSProgressIndicator ProgressWidget { get; set; }
 
-		[Outlet]
-		AppKit.NSTextField WizardText { get; set; }
+    [Outlet]
+    AppKit.NSTextField WizardText { get; set; }
 
-		[Outlet]
-		AppKit.NSButton WizardButton { get; set; }
-		
-		void ReleaseDesignerOutlets ()
-		{
-			if (ProgressWidget != null) {
-				ProgressWidget.Dispose ();
-				ProgressWidget = null;
-			}
+    [Outlet]
+    AppKit.NSButton WizardButton { get; set; }
+    
+    void ReleaseDesignerOutlets ()
+    {
+      if (ProgressWidget != null) {
+        ProgressWidget.Dispose ();
+        ProgressWidget = null;
+      }
 
-			if (WizardText != null) {
-				WizardText.Dispose ();
-				WizardText = null;
-			}
+      if (WizardText != null) {
+        WizardText.Dispose ();
+        WizardText = null;
+      }
 
-			if (WizardButton != null) {
-				WizardButton.Dispose ();
-				WizardButton = null;
-			}
-		}
-	}
+      if (WizardButton != null) {
+        WizardButton.Dispose ();
+        WizardButton = null;
+      }
+    }
+  }
 
-	[Register ("AppleDocMergeWindow")]
-	partial class AppleDocMergeWindow
-	{
-		
-		void ReleaseDesignerOutlets ()
-		{
-		}
-	}
+  [Register ("AppleDocMergeWindow")]
+  partial class AppleDocMergeWindow
+  {
+    
+    void ReleaseDesignerOutlets ()
+    {
+    }
+  }
 }

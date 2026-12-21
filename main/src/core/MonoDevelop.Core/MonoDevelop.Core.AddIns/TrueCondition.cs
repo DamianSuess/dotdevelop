@@ -29,20 +29,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Core.AddIns
 {
-	/// <summary>
-	/// An extension point condition that always evaluates to True
-	/// </summary>
-	public class TrueCondition : ConditionType
-	{
-		public static readonly TrueCondition Instance = new TrueCondition ();
+  /// <summary>
+  /// An extension point condition that always evaluates to True
+  /// </summary>
+  public class TrueCondition : ConditionType
+  {
+    public static readonly TrueCondition Instance = new TrueCondition ();
 
-		TrueCondition ()
-		{
-		}
+    TrueCondition ()
+    {
+    }
 
-		public override bool Evaluate (NodeElement conditionNode)
-		{
-			return true;
-		}
-	}
+    public override bool Evaluate (NodeElement conditionNode)
+    {
+      return true;
+    }
+  }
 }

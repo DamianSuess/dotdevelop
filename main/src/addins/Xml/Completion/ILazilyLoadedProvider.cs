@@ -30,9 +30,9 @@ using System;
 
 namespace MonoDevelop.Xml.Completion
 {
-	public interface ILazilyLoadedProvider
-	{
-		bool IsLoaded { get; }
-		void EnsureLoaded ();
-	}
+  public interface ILazilyLoadedProvider
+  {
+    bool IsLoaded { get; }
+    void EnsureLoaded ();
+  }
 }

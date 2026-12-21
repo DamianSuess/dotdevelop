@@ -28,67 +28,67 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.Ide.Editor.Projection
 {
-	public struct ProjectedSegment 
-	{
-		public int Offset {
-			get;
-			private set;
-		}
+  public struct ProjectedSegment 
+  {
+    public int Offset {
+      get;
+      private set;
+    }
 
-		public int ProjectedOffset {
-			get;
-			private set;
-		}
+    public int ProjectedOffset {
+      get;
+      private set;
+    }
 
-		public int Length {
-			get;
-			private set;
-		}
+    public int Length {
+      get;
+      private set;
+    }
 
-		public ProjectedSegment (int offset, int projectedOffset, int length)
-			: this ()
-		{
-			this.Offset = offset;
-			this.ProjectedOffset = projectedOffset;
-			this.Length = length;
-		}
+    public ProjectedSegment (int offset, int projectedOffset, int length)
+      : this ()
+    {
+      this.Offset = offset;
+      this.ProjectedOffset = projectedOffset;
+      this.Length = length;
+    }
 
-		public bool ContainsOriginal (int offset)
-		{
-			return Offset <= offset && offset < Offset + Length;
-		}
+    public bool ContainsOriginal (int offset)
+    {
+      return Offset <= offset && offset < Offset + Length;
+    }
 
-		public bool ContainsProjected (int offset)
-		{
-			return ProjectedOffset <= offset && offset <= ProjectedOffset + Length;
-		}
+    public bool ContainsProjected (int offset)
+    {
+      return ProjectedOffset <= offset && offset <= ProjectedOffset + Length;
+    }
 
-		public bool IsInOriginal (ISegment segment)
-		{
-			if (segment == null)
-				throw new ArgumentNullException ("segment");
+    public bool IsInOriginal (ISegment segment)
+    {
+      if (segment == null)
+        throw new ArgumentNullException ("segment");
 
-			return segment.Contains(Offset) && segment.Contains (Offset + Length); 
-		}
+      return segment.Contains(Offset) && segment.Contains (Offset + Length); 
+    }
 
-		public ISegment FromOriginalToProjected (ISegment segment)
-		{
-			return new TextSegment (segment.Offset - Offset + ProjectedOffset, segment.Length);
-		}
+    public ISegment FromOriginalToProjected (ISegment segment)
+    {
+      return new TextSegment (segment.Offset - Offset + ProjectedOffset, segment.Length);
+    }
 
-		public int FromOriginalToProjected (int offset)
-		{
-			return offset - Offset + ProjectedOffset;
-		}
+    public int FromOriginalToProjected (int offset)
+    {
+      return offset - Offset + ProjectedOffset;
+    }
 
-		public int FromProjectedToOriginal (int offset)
-		{
-			return offset + Offset - ProjectedOffset;
-		}
+    public int FromProjectedToOriginal (int offset)
+    {
+      return offset + Offset - ProjectedOffset;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[ProjectedSegment: Offset={0}, ProjectedOffset={1}, Length={2}]", Offset, ProjectedOffset, Length);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[ProjectedSegment: Offset={0}, ProjectedOffset={1}, Length={2}]", Offset, ProjectedOffset, Length);
+    }
+  }
 }

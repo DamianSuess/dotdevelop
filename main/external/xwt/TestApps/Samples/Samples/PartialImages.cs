@@ -29,33 +29,33 @@ using Xwt.Drawing;
 
 namespace Samples
 {
-	public class PartialImages: VBox
-	{
-		public PartialImages ()
-		{
-			PartialImageCanvas canvas = new PartialImageCanvas ();
-			PackStart (canvas, true);
-		}
-	}
+  public class PartialImages: VBox
+  {
+    public PartialImages ()
+    {
+      PartialImageCanvas canvas = new PartialImageCanvas ();
+      PackStart (canvas, true);
+    }
+  }
 
-	internal class PartialImageCanvas : Canvas
-	{
-		private Image img;
+  internal class PartialImageCanvas : Canvas
+  {
+    private Image img;
 
-		public PartialImageCanvas ()
-		{
-			img = Image.FromResource (GetType (), "cow.jpg");
-		}
+    public PartialImageCanvas ()
+    {
+      img = Image.FromResource (GetType (), "cow.jpg");
+    }
 
-		protected override void OnDraw (Context ctx, Rectangle dirtyRect)
-		{
-			base.OnDraw (ctx, dirtyRect);
-			
-			for (int y = 0; y < img.Size.Height / 50; ++y) {
-				for (int x = 0; x < img.Size.Width / 50; ++x) {
-					ctx.DrawImage (img, new Rectangle (x*50, y*50, 50, 50), new Rectangle (x*55, y*55, 50, 50));
-				}
-			}
-		}
-	}
+    protected override void OnDraw (Context ctx, Rectangle dirtyRect)
+    {
+      base.OnDraw (ctx, dirtyRect);
+      
+      for (int y = 0; y < img.Size.Height / 50; ++y) {
+        for (int x = 0; x < img.Size.Width / 50; ++x) {
+          ctx.DrawImage (img, new Rectangle (x*50, y*50, 50, 50), new Rectangle (x*55, y*55, 50, 50));
+        }
+      }
+    }
+  }
 }

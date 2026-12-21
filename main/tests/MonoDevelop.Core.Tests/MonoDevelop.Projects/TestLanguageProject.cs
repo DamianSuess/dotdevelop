@@ -30,44 +30,44 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Projects
 {
-	class TestLanguageTypeNode : ProjectTypeNode
-	{
-		public TestLanguageTypeNode()
-		{
-			Guid = "{3DBD0453-40CF-462C-A289-1994F91A32A4}";
-			Extension = "tlproj";
-		}
+  class TestLanguageTypeNode : ProjectTypeNode
+  {
+    public TestLanguageTypeNode()
+    {
+      Guid = "{3DBD0453-40CF-462C-A289-1994F91A32A4}";
+      Extension = "tlproj";
+    }
 
-		public override Type ItemType
-		{
-			get
-			{
-				return typeof(MyProject);
-			}
-		}
-	}
+    public override Type ItemType
+    {
+      get
+      {
+        return typeof(MyProject);
+      }
+    }
+  }
 
-	public class TestLanguageProject: Project
-	{
-		protected override ProjectRunConfiguration OnCreateRunConfiguration(string name)
-		{
-			return base.OnCreateRunConfiguration(name);
-		}
-	}
+  public class TestLanguageProject: Project
+  {
+    protected override ProjectRunConfiguration OnCreateRunConfiguration(string name)
+    {
+      return base.OnCreateRunConfiguration(name);
+    }
+  }
 
-	public class TestLanguageProjectConfiguration: ProjectConfiguration
-	{
-		public TestLanguageProjectConfiguration(string id) : base(id)
-		{
-		}
+  public class TestLanguageProjectConfiguration: ProjectConfiguration
+  {
+    public TestLanguageProjectConfiguration(string id) : base(id)
+    {
+    }
 
-		[ItemProperty]
-		public int WarningLevel { get; set; }
+    [ItemProperty]
+    public int WarningLevel { get; set; }
 
-		[ItemProperty(DefaultValue = "Default")]
-		public string LangVersion { get; set; } = "Default";
+    [ItemProperty(DefaultValue = "Default")]
+    public string LangVersion { get; set; } = "Default";
 
-		[ItemProperty("AllowUnsafeBlocks", DefaultValue = false)]
-		public bool UnsafeCode { get; set; }
-	}
+    [ItemProperty("AllowUnsafeBlocks", DefaultValue = false)]
+    public bool UnsafeCode { get; set; }
+  }
 }

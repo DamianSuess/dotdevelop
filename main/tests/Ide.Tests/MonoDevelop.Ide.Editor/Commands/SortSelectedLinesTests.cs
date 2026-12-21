@@ -31,19 +31,19 @@ using MonoDevelop.Ide.Commands;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[TestFixture]
-	public class SortSelectedLinesTests : TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
+  [TestFixture]
+  public class SortSelectedLinesTests : TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharp;
 
-		[Test]
-		public void SortSimpleTest ()
-		{
-			var editor = TextEditorFactory.CreateNewEditor ();
-			editor.FileName = "a.cs";
-			editor.MimeType = "text/x-csharp";
+    [Test]
+    public void SortSimpleTest ()
+    {
+      var editor = TextEditorFactory.CreateNewEditor ();
+      editor.FileName = "a.cs";
+      editor.MimeType = "text/x-csharp";
 
-			CodeCommentTests.SetupInput (editor, @"
+      CodeCommentTests.SetupInput (editor, @"
 9
 <-8
 7
@@ -54,8 +54,8 @@ namespace MonoDevelop.Ide.Editor
 2->
 1
 ");
-			EditActions.SortSelectedLines (editor);
-			Assert.AreEqual (@"
+      EditActions.SortSelectedLines (editor);
+      Assert.AreEqual (@"
 9
 2
 3
@@ -66,7 +66,7 @@ namespace MonoDevelop.Ide.Editor
 8
 1
 ", editor.Text);
-		}
-	}
+    }
+  }
 }
 

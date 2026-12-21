@@ -29,219 +29,219 @@ using MonoDevelop.Core.Execution;
 
 namespace MonoDevelop.Projects.MSBuild
 {
-	[MessageDataTypeAttribute]
-	class InitializeRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int IdeProcessId { get; set; }
+  [MessageDataTypeAttribute]
+  class InitializeRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int IdeProcessId { get; set; }
 
-		[MessageDataProperty]
-		public string CultureName { get; set; }
+    [MessageDataProperty]
+    public string CultureName { get; set; }
 
-		[MessageDataProperty]
-		public string BinDir { get; set; }
+    [MessageDataProperty]
+    public string BinDir { get; set; }
 
-		[MessageDataProperty]
-		public Dictionary<string, string> GlobalProperties { get; set; }
-	}
+    [MessageDataProperty]
+    public Dictionary<string, string> GlobalProperties { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class LoadProjectRequest: BinaryMessage<LoadProjectResponse>
-	{
-		[MessageDataProperty]
-		public string ProjectFile { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class LoadProjectRequest: BinaryMessage<LoadProjectResponse>
+  {
+    [MessageDataProperty]
+    public string ProjectFile { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class LoadProjectResponse: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int ProjectId { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class LoadProjectResponse: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int ProjectId { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class UnloadProjectRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int ProjectId { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class UnloadProjectRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int ProjectId { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class CancelTaskRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int TaskId { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class CancelTaskRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int TaskId { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class SetGlobalPropertiesRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public Dictionary<string, string> Properties { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class SetGlobalPropertiesRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public Dictionary<string, string> Properties { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class PingRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int TaskId = 1;
-	}
+  [MessageDataTypeAttribute]
+  class PingRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int TaskId = 1;
+  }
 
-	[MessageDataTypeAttribute]
-	class DisposeRequest: BinaryMessage
-	{
-	}
+  [MessageDataTypeAttribute]
+  class DisposeRequest: BinaryMessage
+  {
+  }
 
-	[MessageDataTypeAttribute]
-	class RefreshProjectRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int ProjectId { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class RefreshProjectRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int ProjectId { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class RefreshWithContentRequest: BinaryMessage
-	{
-		[MessageDataProperty]
-		public int ProjectId { get; set; }
+  [MessageDataTypeAttribute]
+  class RefreshWithContentRequest: BinaryMessage
+  {
+    [MessageDataProperty]
+    public int ProjectId { get; set; }
 
-		[MessageDataProperty]
-		public string Content { get; set; }
-	}
+    [MessageDataProperty]
+    public string Content { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class RunProjectRequest: BinaryMessage<RunProjectResponse>
-	{
-		[MessageDataProperty]
-		public int ProjectId { get; set; }
+  [MessageDataTypeAttribute]
+  class RunProjectRequest: BinaryMessage<RunProjectResponse>
+  {
+    [MessageDataProperty]
+    public int ProjectId { get; set; }
 
-		[MessageDataProperty]
-		public string Content { get; set; }
+    [MessageDataProperty]
+    public string Content { get; set; }
 
-		[MessageDataProperty]
-		public ProjectConfigurationInfo [] Configurations { get; set; }
+    [MessageDataProperty]
+    public ProjectConfigurationInfo [] Configurations { get; set; }
 
-		[MessageDataProperty]
-		public int LogWriterId { get; set; }
+    [MessageDataProperty]
+    public int LogWriterId { get; set; }
 
-		[MessageDataProperty]
-		public MSBuildEvent EnabledLogEvents { get; set; }
+    [MessageDataProperty]
+    public MSBuildEvent EnabledLogEvents { get; set; }
 
-		[MessageDataProperty]
-		public MSBuildVerbosity Verbosity { get; set; }
+    [MessageDataProperty]
+    public MSBuildVerbosity Verbosity { get; set; }
 
-		[MessageDataProperty]
-		public string [] RunTargets { get; set; }
+    [MessageDataProperty]
+    public string [] RunTargets { get; set; }
 
-		[MessageDataProperty]
-		public string [] EvaluateItems { get; set; }
+    [MessageDataProperty]
+    public string [] EvaluateItems { get; set; }
 
-		[MessageDataProperty]
-		public string [] EvaluateProperties { get; set; }
+    [MessageDataProperty]
+    public string [] EvaluateProperties { get; set; }
 
-		[MessageDataProperty]
-		public Dictionary<string, string> GlobalProperties { get; set; }
+    [MessageDataProperty]
+    public Dictionary<string, string> GlobalProperties { get; set; }
 
-		[MessageDataProperty]
-		public int TaskId { get; set; }
+    [MessageDataProperty]
+    public int TaskId { get; set; }
 
-		[MessageDataProperty]
-		public string BinLogFilePath { get; set; }
-	}
+    [MessageDataProperty]
+    public string BinLogFilePath { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class RunProjectResponse : BinaryMessage
-	{
-		[MessageDataProperty]
-		public MSBuildResult Result { get; set; }
-	}
+  [MessageDataTypeAttribute]
+  class RunProjectResponse : BinaryMessage
+  {
+    [MessageDataProperty]
+    public MSBuildResult Result { get; set; }
+  }
 
-	[MessageDataTypeAttribute]
-	class LogMessage : BinaryMessage
-	{
-		[MessageDataProperty]
-		public int LoggerId { get; set; }
+  [MessageDataTypeAttribute]
+  class LogMessage : BinaryMessage
+  {
+    [MessageDataProperty]
+    public int LoggerId { get; set; }
 
-		[MessageDataProperty]
-		public string LogText { get; set; }
+    [MessageDataProperty]
+    public string LogText { get; set; }
 
-		[MessageDataProperty]
-		public LogEvent[] Events { get; set; }
-	}
+    [MessageDataProperty]
+    public LogEvent[] Events { get; set; }
+  }
 
-	[MessageDataType]
-	class LogEvent
-	{
-		[MessageDataProperty]
-		public MSBuildEvent Event { get; set; }
+  [MessageDataType]
+  class LogEvent
+  {
+    [MessageDataProperty]
+    public MSBuildEvent Event { get; set; }
 
-		[MessageDataProperty]
-		public string Message { get; set; }
-	}
+    [MessageDataProperty]
+    public string Message { get; set; }
+  }
 
-	public enum MSBuildVerbosity
-	{
-		Quiet,
-		Minimal,
-		Normal,
-		Detailed,
-		Diagnostic
-	}
+  public enum MSBuildVerbosity
+  {
+    Quiet,
+    Minimal,
+    Normal,
+    Detailed,
+    Diagnostic
+  }
 
-	[MessageDataTypeAttribute]
-	class ProjectConfigurationInfo
-	{
-		[MessageDataProperty]
-		public string ProjectFile { get; set; }
+  [MessageDataTypeAttribute]
+  class ProjectConfigurationInfo
+  {
+    [MessageDataProperty]
+    public string ProjectFile { get; set; }
 
-		[MessageDataProperty]
-		public string ProjectGuid { get; set; }
+    [MessageDataProperty]
+    public string ProjectGuid { get; set; }
 
-		[MessageDataProperty]
-		public string Configuration { get; set; }
+    [MessageDataProperty]
+    public string Configuration { get; set; }
 
-		[MessageDataProperty]
-		public string Platform { get; set; }
+    [MessageDataProperty]
+    public string Platform { get; set; }
 
-		[MessageDataProperty]
-		public bool Enabled { get; set; }
-	}
+    [MessageDataProperty]
+    public bool Enabled { get; set; }
+  }
 
-	[MessageDataType]
-	class LoggerInfo
-	{
-		[MessageDataProperty]
-		public string Id { get; set; }
+  [MessageDataType]
+  class LoggerInfo
+  {
+    [MessageDataProperty]
+    public string Id { get; set; }
 
-		[MessageDataProperty]
-		public bool ConsoleLog { get; set; }
+    [MessageDataProperty]
+    public bool ConsoleLog { get; set; }
 
-		[MessageDataProperty]
-		public MSBuildEvent EventsFilter { get; set; }
-	}
+    [MessageDataProperty]
+    public MSBuildEvent EventsFilter { get; set; }
+  }
 
-	[MessageDataType]
-	class BeginBuildRequest : BinaryMessage
-	{
-		[MessageDataProperty]
-		public string BinLogFilePath { get; set; }
+  [MessageDataType]
+  class BeginBuildRequest : BinaryMessage
+  {
+    [MessageDataProperty]
+    public string BinLogFilePath { get; set; }
 
-		[MessageDataProperty]
-		public int LogWriterId { get; set; }
+    [MessageDataProperty]
+    public int LogWriterId { get; set; }
 
-		[MessageDataProperty]
-		public MSBuildEvent EnabledLogEvents { get; set; }
+    [MessageDataProperty]
+    public MSBuildEvent EnabledLogEvents { get; set; }
 
-		[MessageDataProperty]
-		public MSBuildVerbosity Verbosity { get; set; }
+    [MessageDataProperty]
+    public MSBuildVerbosity Verbosity { get; set; }
 
-		[MessageDataProperty]
-		public ProjectConfigurationInfo [] Configurations { get; set; }
-	}
+    [MessageDataProperty]
+    public ProjectConfigurationInfo [] Configurations { get; set; }
+  }
 
-	[MessageDataType]
-	class EndBuildRequest : BinaryMessage
-	{
-	}
+  [MessageDataType]
+  class EndBuildRequest : BinaryMessage
+  {
+  }
 }
 

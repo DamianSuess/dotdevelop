@@ -30,20 +30,20 @@ using Mono.Addins;
 
 namespace MonoDevelop.Components.Commands.ExtensionNodes
 {
-	[ExtensionNode (Description="A separator menu or toolbar item")]
-	class SeparatorItemCodon : InstanceExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="A separator menu or toolbar item")]
+  class SeparatorItemCodon : InstanceExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("_label", "Label of the item.", Localizable = true)]
-		string label;
+    [NodeAttribute ("_label", "Label of the item.", Localizable = true)]
+    string label;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public override object CreateInstance ()
-		{
-			return new CommandEntry (Command.Separator, label);
-		}
-	}
+    public override object CreateInstance ()
+    {
+      return new CommandEntry (Command.Separator, label);
+    }
+  }
 }

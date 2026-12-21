@@ -37,143 +37,143 @@ using MonoDevelop.Ide.Extensions;
 
 namespace MonoDevelop.Ide.Editor.Extension
 {
-	[Obsolete]
-	sealed class BraceMatcherTextEditorExtension : TextEditorExtension
-	{
-		CancellationTokenSource src = new CancellationTokenSource();
-		static List<AbstractBraceMatcher> braceMatcher = new List<AbstractBraceMatcher> ();
+  [Obsolete]
+  sealed class BraceMatcherTextEditorExtension : TextEditorExtension
+  {
+    CancellationTokenSource src = new CancellationTokenSource();
+    static List<AbstractBraceMatcher> braceMatcher = new List<AbstractBraceMatcher> ();
 
-		BraceMatchingResult? currentResult;
+    BraceMatchingResult? currentResult;
 
-		bool isSubscribed;
-		static BraceMatcherTextEditorExtension()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/BraceMatcher", delegate(object sender, ExtensionNodeEventArgs args) {
-				var node = (MimeTypeExtensionNode)args.ExtensionNode;
-				switch (args.Change) {
-				case ExtensionChange.Add:
-					var matcher = (AbstractBraceMatcher)node.CreateInstance ();
-					matcher.MimeType = node.MimeType;
-					braceMatcher.Add (matcher);
-					break;
-				case ExtensionChange.Remove:
-					var toRemove = braceMatcher.FirstOrDefault (m => m.MimeType == node.MimeType);
-					if (toRemove != null)
-						braceMatcher.Remove (toRemove);
-					break;
-				}
-			});
-			braceMatcher.Add (new DefaultBraceMatcher());
-		}
+    bool isSubscribed;
+    static BraceMatcherTextEditorExtension()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/Ide/BraceMatcher", delegate(object sender, ExtensionNodeEventArgs args) {
+        var node = (MimeTypeExtensionNode)args.ExtensionNode;
+        switch (args.Change) {
+        case ExtensionChange.Add:
+          var matcher = (AbstractBraceMatcher)node.CreateInstance ();
+          matcher.MimeType = node.MimeType;
+          braceMatcher.Add (matcher);
+          break;
+        case ExtensionChange.Remove:
+          var toRemove = braceMatcher.FirstOrDefault (m => m.MimeType == node.MimeType);
+          if (toRemove != null)
+            braceMatcher.Remove (toRemove);
+          break;
+        }
+      });
+      braceMatcher.Add (new DefaultBraceMatcher());
+    }
 
-		AbstractBraceMatcher GetBraceMatcher ()
-		{
-			return braceMatcher.First (m => m.CanHandle (Editor));
-		}
+    AbstractBraceMatcher GetBraceMatcher ()
+    {
+      return braceMatcher.First (m => m.CanHandle (Editor));
+    }
 
-		protected override void Initialize ()
-		{
-			if ((Editor.TextEditorType & TextEditorType.Invisible) != 0)
-				return;
-			DefaultSourceEditorOptions.Instance.highlightMatchingBracket.Changed += HighlightMatchingBracket_Changed;
-			HighlightMatchingBracket_Changed (this, EventArgs.Empty);
-		}
+    protected override void Initialize ()
+    {
+      if ((Editor.TextEditorType & TextEditorType.Invisible) != 0)
+        return;
+      DefaultSourceEditorOptions.Instance.highlightMatchingBracket.Changed += HighlightMatchingBracket_Changed;
+      HighlightMatchingBracket_Changed (this, EventArgs.Empty);
+    }
 
-		void HighlightMatchingBracket_Changed (object sender, EventArgs e)
-		{
-			if (DefaultSourceEditorOptions.Instance.HighlightMatchingBracket) {
-				if (isSubscribed)
-					return;
-				Editor.CaretPositionChanged += Editor_CaretPositionChanged;
-				DocumentContext.DocumentParsed += HandleDocumentParsed;
-				isSubscribed = true;
-				Editor_CaretPositionChanged (null, null);
-			} else {
-				if (!isSubscribed)
-					return;
-				Editor.CaretPositionChanged -= Editor_CaretPositionChanged;
-				DocumentContext.DocumentParsed -= HandleDocumentParsed;
-				Editor.UpdateBraceMatchingResult (null);
-				isSubscribed = false;
-			}
-		}
+    void HighlightMatchingBracket_Changed (object sender, EventArgs e)
+    {
+      if (DefaultSourceEditorOptions.Instance.HighlightMatchingBracket) {
+        if (isSubscribed)
+          return;
+        Editor.CaretPositionChanged += Editor_CaretPositionChanged;
+        DocumentContext.DocumentParsed += HandleDocumentParsed;
+        isSubscribed = true;
+        Editor_CaretPositionChanged (null, null);
+      } else {
+        if (!isSubscribed)
+          return;
+        Editor.CaretPositionChanged -= Editor_CaretPositionChanged;
+        DocumentContext.DocumentParsed -= HandleDocumentParsed;
+        Editor.UpdateBraceMatchingResult (null);
+        isSubscribed = false;
+      }
+    }
 
-		public override void Dispose ()
-		{
-			src.Cancel ();
-			DefaultSourceEditorOptions.Instance.highlightMatchingBracket.Changed -= HighlightMatchingBracket_Changed;
-			if (isSubscribed) {
-				Editor.CaretPositionChanged -= Editor_CaretPositionChanged;
-				DocumentContext.DocumentParsed -= HandleDocumentParsed;
-				isSubscribed = false;
-			}
+    public override void Dispose ()
+    {
+      src.Cancel ();
+      DefaultSourceEditorOptions.Instance.highlightMatchingBracket.Changed -= HighlightMatchingBracket_Changed;
+      if (isSubscribed) {
+        Editor.CaretPositionChanged -= Editor_CaretPositionChanged;
+        DocumentContext.DocumentParsed -= HandleDocumentParsed;
+        isSubscribed = false;
+      }
 
-			base.Dispose ();
-		}
+      base.Dispose ();
+    }
 
-		void HandleDocumentParsed (object sender, EventArgs e)
-		{
-			Editor_CaretPositionChanged (sender, e);
-		}
+    void HandleDocumentParsed (object sender, EventArgs e)
+    {
+      Editor_CaretPositionChanged (sender, e);
+    }
 
 
-		[CommandHandler (MonoDevelop.Ide.Commands.TextEditorCommands.GotoMatchingBrace)]
-		internal void OnGotoMatchingBrace ()
-		{
-			if (currentResult != null && currentResult.HasValue) {
-				Editor.CaretOffset = currentResult.Value.IsCaretInLeft ? currentResult.Value.RightSegment.Offset : currentResult.Value.LeftSegment.Offset;
-			}
-		}
+    [CommandHandler (MonoDevelop.Ide.Commands.TextEditorCommands.GotoMatchingBrace)]
+    internal void OnGotoMatchingBrace ()
+    {
+      if (currentResult != null && currentResult.HasValue) {
+        Editor.CaretOffset = currentResult.Value.IsCaretInLeft ? currentResult.Value.RightSegment.Offset : currentResult.Value.LeftSegment.Offset;
+      }
+    }
 
-		void Editor_CaretPositionChanged (object sender, EventArgs e)
-		{
-			Editor.UpdateBraceMatchingResult (null);
-			currentResult = null;
-			src.Cancel ();
-			src = new CancellationTokenSource ();
-			var token = src.Token;
-			var matcher = GetBraceMatcher ();
-			if (matcher == null)
-				return;
-			var caretOffset = Editor.CaretOffset;
-			var ctx = DocumentContext;
-			var snapshot = Editor.CreateDocumentSnapshot ();
-			Task.Run (async delegate() {
-				BraceMatchingResult? result = null;
-				try {
-					if (caretOffset > 0)
-						result = await matcher.GetMatchingBracesAsync (snapshot, ctx, caretOffset - 1, token).ConfigureAwait (false);
-					if (result == null)
-						result = await matcher.GetMatchingBracesAsync (snapshot, ctx, caretOffset, token).ConfigureAwait (false);
-					if (result == null)
-						return;
-					if (result.HasValue) {
-						if (result.Value.LeftSegment.Offset < 0 || 
-						    result.Value.LeftSegment.EndOffset > snapshot.Length) {
-							LoggingService.LogError ("bracket matcher left segment invalid:" + result.Value.LeftSegment);
-							return;
-						}
-						if (result.Value.RightSegment.Offset < 0 ||
-						    result.Value.RightSegment.EndOffset > snapshot.Length) {
-							LoggingService.LogError ("bracket matcher right segment invalid:" + result.Value.RightSegment);
-							return;
-						}
-					}
-				} catch (OperationCanceledException) {
-					return;
-				} catch (AggregateException ae) {
-					ae.Flatten ().Handle (ex => ex is OperationCanceledException);
-					return;
-				}
-				if (token.IsCancellationRequested)
-					return;
-				Application.Invoke ((o, args) => {
-					if (token.IsCancellationRequested)
-						return;
-					Editor.UpdateBraceMatchingResult (result);
-					currentResult = result;
-				});
-			});
-		}
-	}
+    void Editor_CaretPositionChanged (object sender, EventArgs e)
+    {
+      Editor.UpdateBraceMatchingResult (null);
+      currentResult = null;
+      src.Cancel ();
+      src = new CancellationTokenSource ();
+      var token = src.Token;
+      var matcher = GetBraceMatcher ();
+      if (matcher == null)
+        return;
+      var caretOffset = Editor.CaretOffset;
+      var ctx = DocumentContext;
+      var snapshot = Editor.CreateDocumentSnapshot ();
+      Task.Run (async delegate() {
+        BraceMatchingResult? result = null;
+        try {
+          if (caretOffset > 0)
+            result = await matcher.GetMatchingBracesAsync (snapshot, ctx, caretOffset - 1, token).ConfigureAwait (false);
+          if (result == null)
+            result = await matcher.GetMatchingBracesAsync (snapshot, ctx, caretOffset, token).ConfigureAwait (false);
+          if (result == null)
+            return;
+          if (result.HasValue) {
+            if (result.Value.LeftSegment.Offset < 0 || 
+                result.Value.LeftSegment.EndOffset > snapshot.Length) {
+              LoggingService.LogError ("bracket matcher left segment invalid:" + result.Value.LeftSegment);
+              return;
+            }
+            if (result.Value.RightSegment.Offset < 0 ||
+                result.Value.RightSegment.EndOffset > snapshot.Length) {
+              LoggingService.LogError ("bracket matcher right segment invalid:" + result.Value.RightSegment);
+              return;
+            }
+          }
+        } catch (OperationCanceledException) {
+          return;
+        } catch (AggregateException ae) {
+          ae.Flatten ().Handle (ex => ex is OperationCanceledException);
+          return;
+        }
+        if (token.IsCancellationRequested)
+          return;
+        Application.Invoke ((o, args) => {
+          if (token.IsCancellationRequested)
+            return;
+          Editor.UpdateBraceMatchingResult (result);
+          currentResult = result;
+        });
+      });
+    }
+  }
 }

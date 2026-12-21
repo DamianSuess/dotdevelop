@@ -29,20 +29,20 @@ using MonoDevelop.UnitTesting;
 
 namespace MonoDevelop.UnitTesting.VsTest
 {
-	class VsTestTestProvider : ITestProvider
-	{
-		public UnitTest CreateUnitTest (WorkspaceObject entry)
-		{
-			var proj = entry as Project;
-			if (proj == null)
-				return null;
-			if (string.IsNullOrEmpty (VsTestAdapter.GetTestAdapters (proj)))
-				return null;
-			return new VsTestProjectTestSuite (proj);
-		}
+  class VsTestTestProvider : ITestProvider
+  {
+    public UnitTest CreateUnitTest (WorkspaceObject entry)
+    {
+      var proj = entry as Project;
+      if (proj == null)
+        return null;
+      if (string.IsNullOrEmpty (VsTestAdapter.GetTestAdapters (proj)))
+        return null;
+      return new VsTestProjectTestSuite (proj);
+    }
 
-		public void Dispose ()
-		{
-		}
-	}
+    public void Dispose ()
+    {
+    }
+  }
 }

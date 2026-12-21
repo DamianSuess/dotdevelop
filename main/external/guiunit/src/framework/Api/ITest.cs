@@ -25,13 +25,13 @@ using System;
 
 namespace NUnit.Framework.Api
 {
-	/// <summary>
-	/// Common interface supported by all representations
-	/// of a test. Only includes informational fields.
-	/// The Run method is specifically excluded to allow
-	/// for data-only representations of a test.
-	/// </summary>
-	public interface ITest : IXmlNodeBuilder
+  /// <summary>
+  /// Common interface supported by all representations
+  /// of a test. Only includes informational fields.
+  /// The Run method is specifically excluded to allow
+  /// for data-only representations of a test.
+  /// </summary>
+  public interface ITest : IXmlNodeBuilder
     {
         /// <summary>
         /// Gets or sets the id of the test
@@ -58,17 +58,17 @@ namespace NUnit.Framework.Api
         /// Indicates whether the test can be run using
         /// the RunState enum.
         /// </summary>
-		RunState RunState { get; set; }
+    RunState RunState { get; set; }
 
         /// <summary>
         /// Count of the test cases ( 1 if this is a test case )
         /// </summary>
-		int TestCaseCount { get; }
+    int TestCaseCount { get; }
 
-		/// <summary>
-		/// Gets the properties of the test
-		/// </summary>
-		IPropertyBag Properties { get; }
+    /// <summary>
+    /// Gets the properties of the test
+    /// </summary>
+    IPropertyBag Properties { get; }
 
         /// <summary>
         /// Gets the parent test, if any.

@@ -29,11 +29,11 @@ using System;
 
 namespace Xwt
 {
-	public enum Alignment
-	{
-		Start,
-		Center,
-		End
-	}
+  public enum Alignment
+  {
+    Start,
+    Center,
+    End
+  }
 }
 

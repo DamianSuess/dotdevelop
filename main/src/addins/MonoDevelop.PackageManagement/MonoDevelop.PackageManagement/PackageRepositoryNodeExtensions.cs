@@ -29,12 +29,12 @@ using MonoDevelop.Ide.Templates;
 
 namespace MonoDevelop.PackageManagement
 {
-	static class PackageRepositoryNodeExtensions
-	{
-		public static PackageSource CreatePackageSource (this PackageRepositoryNode node)
-		{
-			return new PackageSource (node.Source, node.Id);
-		}
-	}
+  static class PackageRepositoryNodeExtensions
+  {
+    public static PackageSource CreatePackageSource (this PackageRepositoryNode node)
+    {
+      return new PackageSource (node.Source, node.Id);
+    }
+  }
 }
 

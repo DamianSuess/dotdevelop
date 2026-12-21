@@ -28,11 +28,11 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	public class HSeparator: Separator
-	{
-		internal override Orientation Orientation {
-			get { return Orientation.Horizontal; }
-		}
-	}
+  public class HSeparator: Separator
+  {
+    internal override Orientation Orientation {
+      get { return Orientation.Horizontal; }
+    }
+  }
 }
 

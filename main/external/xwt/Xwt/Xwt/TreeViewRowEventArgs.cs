@@ -27,14 +27,14 @@ using System;
 
 namespace Xwt
 {
-	public class TreeViewRowEventArgs: EventArgs
-	{
-		public TreeViewRowEventArgs (TreePosition position)
-		{
-			Position = position;
-		}
-		
-		public TreePosition Position { get; private set; }
-	}
+  public class TreeViewRowEventArgs: EventArgs
+  {
+    public TreeViewRowEventArgs (TreePosition position)
+    {
+      Position = position;
+    }
+    
+    public TreePosition Position { get; private set; }
+  }
 }
 

@@ -27,17 +27,17 @@ using System;
 
 namespace MonoDevelop.Ide.Editor
 {
-	[Serializable]
-	public sealed class TextLinkModeEventArgs : EventArgs
-	{
-		public bool Success {
-			get;
-			private set;
-		}
+  [Serializable]
+  public sealed class TextLinkModeEventArgs : EventArgs
+  {
+    public bool Success {
+      get;
+      private set;
+    }
 
-		public TextLinkModeEventArgs (bool success)
-		{
-			this.Success = success;
-		}
-	}
+    public TextLinkModeEventArgs (bool success)
+    {
+      this.Success = success;
+    }
+  }
 }

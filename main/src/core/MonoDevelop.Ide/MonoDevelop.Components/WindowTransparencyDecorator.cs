@@ -37,89 +37,89 @@ using Gdk;
 
 namespace MonoDevelop.Components
 {
-	public class WindowTransparencyDecorator
-	{
-		Gtk.Window window;
-		bool semiTransparent;
-		bool snooperInstalled;
-		uint snooperID;
-		const double opacity = 0.2;
+  public class WindowTransparencyDecorator
+  {
+    Gtk.Window window;
+    bool semiTransparent;
+    bool snooperInstalled;
+    uint snooperID;
+    const double opacity = 0.2;
 
-		WindowTransparencyDecorator (Gtk.Window window)
-		{
-			this.window = window;
+    WindowTransparencyDecorator (Gtk.Window window)
+    {
+      this.window = window;
 
-			window.Shown += ShownHandler;
-			window.Hidden += HiddenHandler;
-			window.Destroyed += DestroyedHandler;
-		}
+      window.Shown += ShownHandler;
+      window.Hidden += HiddenHandler;
+      window.Destroyed += DestroyedHandler;
+    }
 
-		public static WindowTransparencyDecorator Attach (Gtk.Window window)
-		{
-			return new WindowTransparencyDecorator (window);
-		}
+    public static WindowTransparencyDecorator Attach (Gtk.Window window)
+    {
+      return new WindowTransparencyDecorator (window);
+    }
 
-		public static WindowTransparencyDecorator Attach (Xwt.WindowFrame window)
-		{
-			//var gtkWindow = (Xwt.Toolkit.GetBackend (window) as Xwt.Backends.IWindowFrameBackend)?.Window as Gtk.Window;
-			var gtkWindow = Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeWindow (window) as Gtk.Window;
-			if (gtkWindow != null)
-				return new WindowTransparencyDecorator (gtkWindow);
-			throw new NotSupportedException ();
-		}
+    public static WindowTransparencyDecorator Attach (Xwt.WindowFrame window)
+    {
+      //var gtkWindow = (Xwt.Toolkit.GetBackend (window) as Xwt.Backends.IWindowFrameBackend)?.Window as Gtk.Window;
+      var gtkWindow = Xwt.Toolkit.Load (Xwt.ToolkitType.Gtk3).GetNativeWindow (window) as Gtk.Window;
+      if (gtkWindow != null)
+        return new WindowTransparencyDecorator (gtkWindow);
+      throw new NotSupportedException ();
+    }
 
-		public void Detach ()
-		{
-			if (window == null)
-				return;
+    public void Detach ()
+    {
+      if (window == null)
+        return;
 
-			//remove the snooper
-			HiddenHandler (null,  null);
+      //remove the snooper
+      HiddenHandler (null,  null);
 
-			//annul allreferences between this and the window
-			window.Shown -= ShownHandler;
-			window.Hidden -= HiddenHandler;
-			window.Destroyed -= DestroyedHandler;
-			window = null;
-		}
+      //annul allreferences between this and the window
+      window.Shown -= ShownHandler;
+      window.Hidden -= HiddenHandler;
+      window.Destroyed -= DestroyedHandler;
+      window = null;
+    }
 
-		void ShownHandler (object sender, EventArgs args)
-		{
-			if (!snooperInstalled)
-				snooperID = Gtk.Key.SnooperInstall (TransparencyKeySnooper);
-			snooperInstalled = true;
+    void ShownHandler (object sender, EventArgs args)
+    {
+      if (!snooperInstalled)
+        snooperID = Gtk.Key.SnooperInstall (TransparencyKeySnooper);
+      snooperInstalled = true;
 
-			//NOTE: we unset transparency when showing, instead of when hiding
-			//because the latter case triggers a metacity+compositing bug that shows the window again
-			SemiTransparent = false;
-		}
+      //NOTE: we unset transparency when showing, instead of when hiding
+      //because the latter case triggers a metacity+compositing bug that shows the window again
+      SemiTransparent = false;
+    }
 
-		void HiddenHandler (object sender, EventArgs args)
-		{
-			if (snooperInstalled)
-				Gtk.Key.SnooperRemove (snooperID);
-			snooperInstalled = false;
-		}
+    void HiddenHandler (object sender, EventArgs args)
+    {
+      if (snooperInstalled)
+        Gtk.Key.SnooperRemove (snooperID);
+      snooperInstalled = false;
+    }
 
-		void DestroyedHandler (object sender, EventArgs args)
-		{
-			Detach ();
-		}
+    void DestroyedHandler (object sender, EventArgs args)
+    {
+      Detach ();
+    }
 
-		int TransparencyKeySnooper (Gtk.Widget widget, EventKey evnt)
-		{
-			if (evnt != null && evnt.Key == Gdk.Key.Control_L || evnt.Key == Gdk.Key.Control_R)
-				SemiTransparent = (evnt.Type == Gdk.EventType.KeyPress);
-			return 0; //FALSE
-		}
+    int TransparencyKeySnooper (Gtk.Widget widget, EventKey evnt)
+    {
+      if (evnt != null && evnt.Key == Gdk.Key.Control_L || evnt.Key == Gdk.Key.Control_R)
+        SemiTransparent = (evnt.Type == Gdk.EventType.KeyPress);
+      return 0; //FALSE
+    }
 
-		bool SemiTransparent {
-			set {
-				if (semiTransparent != value) {
-					semiTransparent = value;
-					window.Opacity = semiTransparent? opacity : 1.0;
-				}
-			}
-		}
-	}
+    bool SemiTransparent {
+      set {
+        if (semiTransparent != value) {
+          semiTransparent = value;
+          window.Opacity = semiTransparent? opacity : 1.0;
+        }
+      }
+    }
+  }
 }

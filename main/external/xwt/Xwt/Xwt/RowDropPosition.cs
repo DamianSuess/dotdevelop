@@ -27,11 +27,11 @@ using System;
 
 namespace Xwt
 {
-	public enum RowDropPosition
-	{
-		Before,
-		Into,
-		After
-	}
+  public enum RowDropPosition
+  {
+    Before,
+    Into,
+    After
+  }
 }
 

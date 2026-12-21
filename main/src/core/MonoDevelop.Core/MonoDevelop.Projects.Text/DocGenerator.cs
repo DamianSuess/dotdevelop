@@ -30,27 +30,27 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.Projects.Text
 {
-	public abstract class DocGenerator
-	{
-		public static DocGenerator Instance {
-			get;
-			private set;
-		}
-		
-		public abstract string GenerateDocumentation (ISymbol member, string linePrefix);
-		
-		static DocGenerator ()
-		{
-			AddinManager.AddExtensionNodeHandler ("/MonoDevelop/ProjectModel/DocumentationGenerator", delegate (object sender, ExtensionNodeEventArgs args) {
-				switch (args.Change) {
-				case ExtensionChange.Add:
-					if (Instance != null)
-						LoggingService.LogWarning ("Duplicate doc generator defined.");
-					Instance = (DocGenerator) args.ExtensionObject;
-					break;
-				}
-			});
-		}
-	}
+  public abstract class DocGenerator
+  {
+    public static DocGenerator Instance {
+      get;
+      private set;
+    }
+    
+    public abstract string GenerateDocumentation (ISymbol member, string linePrefix);
+    
+    static DocGenerator ()
+    {
+      AddinManager.AddExtensionNodeHandler ("/MonoDevelop/ProjectModel/DocumentationGenerator", delegate (object sender, ExtensionNodeEventArgs args) {
+        switch (args.Change) {
+        case ExtensionChange.Add:
+          if (Instance != null)
+            LoggingService.LogWarning ("Duplicate doc generator defined.");
+          Instance = (DocGenerator) args.ExtensionObject;
+          break;
+        }
+      });
+    }
+  }
 }
 

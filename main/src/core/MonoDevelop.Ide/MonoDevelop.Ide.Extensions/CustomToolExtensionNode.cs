@@ -24,26 +24,26 @@ using MonoDevelop.Ide.CustomTools;
 
 namespace MonoDevelop.Ide.Extensions
 {
-	public class CustomToolExtensionNode : TypeExtensionNode
-	{
-		[NodeAttribute ("name", Description="Custom tool name", Required=true)]
-		public string Name { get; private set; }
+  public class CustomToolExtensionNode : TypeExtensionNode
+  {
+    [NodeAttribute ("name", Description="Custom tool name", Required=true)]
+    public string Name { get; private set; }
 
-		[NodeAttribute (
-			"extensions",
-			Description = "Comma-separated list of file extensions for which the tool is applicable")]
-		public string[] Extensions { get; private set; }
+    [NodeAttribute (
+      "extensions",
+      Description = "Comma-separated list of file extensions for which the tool is applicable")]
+    public string[] Extensions { get; private set; }
 
-		public SingleProjectFileCustomTool Tool {
-			get {
-				var instance = base.GetInstance ();
-				if (instance is ISingleFileCustomTool) {
-					return new SingleFileCustomToolWrapper ((ISingleFileCustomTool)instance);
-				}
+    public SingleProjectFileCustomTool Tool {
+      get {
+        var instance = base.GetInstance ();
+        if (instance is ISingleFileCustomTool) {
+          return new SingleFileCustomToolWrapper ((ISingleFileCustomTool)instance);
+        }
 
-				return (SingleProjectFileCustomTool)instance; 
-			}
-		}
-	}
+        return (SingleProjectFileCustomTool)instance; 
+      }
+    }
+  }
 }
 

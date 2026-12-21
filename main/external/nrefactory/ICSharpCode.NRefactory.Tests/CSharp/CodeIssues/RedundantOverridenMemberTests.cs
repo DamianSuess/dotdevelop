@@ -30,13 +30,13 @@ using ICSharpCode.NRefactory.CSharp.CodeActions;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantOverridenMemberTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestInspectorCase1()
-		{
-			var input = @"namespace Demo
+  [TestFixture]
+  public class RedundantOverridenMemberTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestInspectorCase1()
+    {
+      var input = @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -54,12 +54,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			
-			CheckFix(context, issues, @"namespace Demo
+      
+      CheckFix(context, issues, @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -72,12 +72,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestResharperDisable()
-		{
-			var input = @"namespace Demo
+    [Test]
+    public void TestResharperDisable()
+    {
+      var input = @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -96,16 +96,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 	//Resharper restore RedundantOverridenMember
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestInspectorCase2()
-		{
-			var input = @"namespace Demo
+    [Test]
+    public void TestInspectorCase2()
+    {
+      var input = @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -123,16 +123,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestTestInspectorCase3()
-		{
-			var input = 
-				@"namespace Demo
+    [Test]
+    public void TestTestInspectorCase3()
+    {
+      var input = 
+        @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -150,16 +150,16 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(0, issues.Count);
-		}
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(0, issues.Count);
+    }
 
-		[Test]
-		public void TestTestInspectorCase4()
-		{
-			var input = 
-				@"namespace Demo
+    [Test]
+    public void TestTestInspectorCase4()
+    {
+      var input = 
+        @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -179,12 +179,12 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
-			CheckFix(context, issues,
+      CheckFix(context, issues,
 @"namespace Demo
 {
 	public class BaseClass
@@ -200,13 +200,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTestInspectorCase5()
-		{
-			var input = 
-				@"namespace Application
+    [Test]
+    public void TestTestInspectorCase5()
+    {
+      var input = 
+        @"namespace Application
 {
 	public class SampleCollection<T>
 	{ 
@@ -227,13 +227,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
-			
-			CheckFix(context, issues,
-			@"namespace Application
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
+      
+      CheckFix(context, issues,
+      @"namespace Application
 {
 	public class SampleCollection<T>
 	{ 
@@ -249,13 +249,13 @@ namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestTestInspectorCase6()
-		{
-			var input = 
-				@"using System;
+    [Test]
+    public void TestTestInspectorCase6()
+    {
+      var input = 
+        @"using System;
 using System.IO;
 
 partial class A
@@ -305,13 +305,13 @@ class C : A
 		}
 	}
 }";
-			
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(4, issues.Count);
-			
-			CheckFix(context, issues,
-			@"using System;
+      
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(4, issues.Count);
+      
+      CheckFix(context, issues,
+      @"using System;
 using System.IO;
 
 partial class A
@@ -336,12 +336,12 @@ class B : A
 class C : A
 {
 }");
-		}
+    }
 
-		[Test]
-		public void TestRedundantEvent()
-		{
-			var input = @"namespace Demo
+    [Test]
+    public void TestRedundantEvent()
+    {
+      var input = @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -353,12 +353,12 @@ class C : A
 	}
 }";
 
-			TestRefactoringContext context;
-			var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
-			Assert.AreEqual(1, issues.Count);
+      TestRefactoringContext context;
+      var issues = GetIssues(new RedundantOverridenMemberIssue(), input, out context);
+      Assert.AreEqual(1, issues.Count);
 
 
-			CheckFix(context, issues, @"namespace Demo
+      CheckFix(context, issues, @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -368,13 +368,13 @@ class C : A
 	{
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestNonRedundantEvent()
-		{
-			var input = @"namespace Demo
+    [Test]
+    public void TestNonRedundantEvent()
+    {
+      var input = @"namespace Demo
 {
 	public class BaseClass
 	{
@@ -386,14 +386,14 @@ class C : A
 		public override event EventHandler FooBar { add { base.FooBar += value; } remove { base.FooBar2 -= value; } }
 	}
 }";
-			TestWrongContext<RedundantOverridenMemberIssue>(input);
-		}
+      TestWrongContext<RedundantOverridenMemberIssue>(input);
+    }
 
 
-		[Test]
-		public void TestGetHashCode()
-		{
-			TestWrongContext<RedundantOverridenMemberIssue>(@"
+    [Test]
+    public void TestGetHashCode()
+    {
+      TestWrongContext<RedundantOverridenMemberIssue>(@"
 class Bar
 {
 	public override bool Equals (object obj)
@@ -406,13 +406,13 @@ class Bar
 		return base.GetHashCode ();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestRedundantGetHashCode()
-		{
-			TestIssue<RedundantOverridenMemberIssue>(@"
+    [Test]
+    public void TestRedundantGetHashCode()
+    {
+      TestIssue<RedundantOverridenMemberIssue>(@"
 class Bar
 {
 	public override int GetHashCode ()
@@ -420,13 +420,13 @@ class Bar
 		return base.GetHashCode ();
 	}
 }");
-		}
+    }
 
 
-		[Test]
-		public void TestPropertyBug()
-		{
-			TestWrongContext<RedundantOverridenMemberIssue>(@"
+    [Test]
+    public void TestPropertyBug()
+    {
+      TestWrongContext<RedundantOverridenMemberIssue>(@"
 class BaseFoo
 {
 	public virtual int Foo { get; set; }
@@ -444,7 +444,7 @@ class Bar : BaseFoo
 		}
 	}
 }");
-		}
+    }
 
-	}
+  }
 }

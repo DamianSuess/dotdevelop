@@ -32,87 +32,87 @@ using MonoDevelop.Core.Text;
 
 namespace MonoDevelop.CSharp.Highlighting
 {
-	enum MoveToUsagesCommand {
-		PrevUsage,
-		NextUsage
-	}
-	
-	class MoveToPrevUsageHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.Editor == null) {
-				info.Visible = info.Enabled = false;
-				return;
-			}
-			
-			info.Visible = info.Enabled = true;
-		}
-		
-		internal static HighlightUsagesExtension GetHighlightUsageExtension (MonoDevelop.Ide.Gui.Document doc)
-		{
-			return doc.GetContent <HighlightUsagesExtension> ();
-		}
-		protected override void Run ()
-		{
-			MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
-			HighlightUsagesExtension ext = GetHighlightUsageExtension (doc);
-			if (ext == null)
-				return;
-			if (ext.IsTimerOnQueue)
-				ext.ForceUpdate ();
+  enum MoveToUsagesCommand {
+    PrevUsage,
+    NextUsage
+  }
+  
+  class MoveToPrevUsageHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.Editor == null) {
+        info.Visible = info.Enabled = false;
+        return;
+      }
+      
+      info.Visible = info.Enabled = true;
+    }
+    
+    internal static HighlightUsagesExtension GetHighlightUsageExtension (MonoDevelop.Ide.Gui.Document doc)
+    {
+      return doc.GetContent <HighlightUsagesExtension> ();
+    }
+    protected override void Run ()
+    {
+      MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
+      HighlightUsagesExtension ext = GetHighlightUsageExtension (doc);
+      if (ext == null)
+        return;
+      if (ext.IsTimerOnQueue)
+        ext.ForceUpdate ();
 
-			var caretOffset = doc.Editor.CaretOffset;
-			for (int i = 0; i < ext.Markers.Count; i++) {
-				if (ext.Markers [i].Contains (caretOffset))
-					MoveToNextUsageHandler.MoveToSegment (doc, ext.Markers [(i + ext.Markers.Count - 1) % ext.Markers.Count]);
-			}
-		}
-	}
-	
-	class MoveToNextUsageHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
-			if (doc == null || doc.Editor == null) {
-				info.Visible = info.Enabled = false;
-				return;
-			}
-			
-			info.Visible = info.Enabled = true;
-		}
-		
-		protected override void Run ()
-		{
-			MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
-			HighlightUsagesExtension ext = MoveToPrevUsageHandler.GetHighlightUsageExtension (doc);
-			if (ext == null)
-				return;
-			if (ext.IsTimerOnQueue)
-				ext.ForceUpdate ();
-			if (ext == null || ext.Markers.Count == 0)
-				return;
-			
-			var caretOffset = doc.Editor.CaretOffset;
-			for (int i = 0; i < ext.Markers.Count; i++) {
-				if (ext.Markers [i].Contains (caretOffset))
-					MoveToNextUsageHandler.MoveToSegment (doc, ext.Markers [(i + 1) % ext.Markers.Count]);
-			}
-		}
-		
-		public static void MoveToSegment (MonoDevelop.Ide.Gui.Document doc, ISegment segment)
-		{
-			if (segment == null || segment.Offset < 0 || segment.Length == 0)
-				return;
-			var data = doc.Editor;
-			data.CaretOffset = segment.Offset;
+      var caretOffset = doc.Editor.CaretOffset;
+      for (int i = 0; i < ext.Markers.Count; i++) {
+        if (ext.Markers [i].Contains (caretOffset))
+          MoveToNextUsageHandler.MoveToSegment (doc, ext.Markers [(i + ext.Markers.Count - 1) % ext.Markers.Count]);
+      }
+    }
+  }
+  
+  class MoveToNextUsageHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
+      if (doc == null || doc.Editor == null) {
+        info.Visible = info.Enabled = false;
+        return;
+      }
+      
+      info.Visible = info.Enabled = true;
+    }
+    
+    protected override void Run ()
+    {
+      MonoDevelop.Ide.Gui.Document doc = IdeApp.Workbench.ActiveDocument;
+      HighlightUsagesExtension ext = MoveToPrevUsageHandler.GetHighlightUsageExtension (doc);
+      if (ext == null)
+        return;
+      if (ext.IsTimerOnQueue)
+        ext.ForceUpdate ();
+      if (ext == null || ext.Markers.Count == 0)
+        return;
+      
+      var caretOffset = doc.Editor.CaretOffset;
+      for (int i = 0; i < ext.Markers.Count; i++) {
+        if (ext.Markers [i].Contains (caretOffset))
+          MoveToNextUsageHandler.MoveToSegment (doc, ext.Markers [(i + 1) % ext.Markers.Count]);
+      }
+    }
+    
+    public static void MoveToSegment (MonoDevelop.Ide.Gui.Document doc, ISegment segment)
+    {
+      if (segment == null || segment.Offset < 0 || segment.Length == 0)
+        return;
+      var data = doc.Editor;
+      data.CaretOffset = segment.Offset;
 
-//			var loc = data.OffsetToLocation (segment.EndOffset);
-//			if (data.ColumnToX (data.GetLine (loc.Line), loc.Column) < data.HAdjustment.PageSize)
-//				data.HAdjustment.Value = 0;
-		}
-	}
+//      var loc = data.OffsetToLocation (segment.EndOffset);
+//      if (data.ColumnToX (data.GetLine (loc.Line), loc.Column) < data.HAdjustment.PageSize)
+//        data.HAdjustment.Value = 0;
+    }
+  }
 }
 

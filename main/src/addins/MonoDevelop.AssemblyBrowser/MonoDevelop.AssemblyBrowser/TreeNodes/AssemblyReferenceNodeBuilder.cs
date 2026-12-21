@@ -33,77 +33,77 @@ using ICSharpCode.Decompiler.Metadata;
 
 namespace MonoDevelop.AssemblyBrowser
 {
-	class AssemblyReferenceNodeBuilder : TypeNodeBuilder
-	{
-		internal AssemblyBrowserWidget Widget {
-			get; 
-			private set; 
-		}
-		
-		public override Type NodeDataType {
-			get { return typeof(AssemblyReference); }
-		}
-		
-		public override Type CommandHandlerType {
-			get { return typeof(ReferenceNodeCommandHandler); }
-		}
-		
-		public AssemblyReferenceNodeBuilder (AssemblyBrowserWidget assemblyBrowserWidget)
-		{
-			this.Widget = assemblyBrowserWidget;
-		}
-		
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			var reference = (AssemblyReference)dataObject;
-			return reference.Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			var reference = (AssemblyReference)dataObject;
-			nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (reference.Name);
-			nodeInfo.Icon = Context.GetIcon (Stock.Reference);
-		}
-		
-		public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
-		{
-			try {
-				if (thisNode == null || otherNode == null)
-					return -1;
-				var e1 = thisNode.DataItem as AssemblyReference;
-				var e2 = otherNode.DataItem as AssemblyReference;
-				
-				if (e1 == null && e2 == null)
-					return 0;
-				if (e1 == null)
-					return 1;
-				if (e2 == null)
-					return -1;
-				
-				return string.Compare(e1.Name, e2.Name, StringComparison.Ordinal);
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception in assembly browser sort function.", e);
-				return -1;
-			}
-		}
-	}
-	
-	class ReferenceNodeCommandHandler : NodeCommandHandler
-	{
-		public override void ActivateItem ()
-		{
-			var reference = (AssemblyReference)CurrentNode.DataItem;
-			if (reference == null)
-				return;
-			var loader = (AssemblyLoader)CurrentNode.GetParentDataItem (typeof(AssemblyLoader), false);
-			string fileName = loader.LookupAssembly (reference.FullName);
-			if (fileName == null)
-				return;
-			var builder = (AssemblyReferenceNodeBuilder)this.CurrentNode.TypeNodeBuilder;
-			builder.Widget.AddReferenceByFileName (fileName);
-		}
-	}
+  class AssemblyReferenceNodeBuilder : TypeNodeBuilder
+  {
+    internal AssemblyBrowserWidget Widget {
+      get; 
+      private set; 
+    }
+    
+    public override Type NodeDataType {
+      get { return typeof(AssemblyReference); }
+    }
+    
+    public override Type CommandHandlerType {
+      get { return typeof(ReferenceNodeCommandHandler); }
+    }
+    
+    public AssemblyReferenceNodeBuilder (AssemblyBrowserWidget assemblyBrowserWidget)
+    {
+      this.Widget = assemblyBrowserWidget;
+    }
+    
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      var reference = (AssemblyReference)dataObject;
+      return reference.Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      var reference = (AssemblyReference)dataObject;
+      nodeInfo.Label = MonoDevelop.Ide.TypeSystem.Ambience.EscapeText (reference.Name);
+      nodeInfo.Icon = Context.GetIcon (Stock.Reference);
+    }
+    
+    public override int CompareObjects (ITreeNavigator thisNode, ITreeNavigator otherNode)
+    {
+      try {
+        if (thisNode == null || otherNode == null)
+          return -1;
+        var e1 = thisNode.DataItem as AssemblyReference;
+        var e2 = otherNode.DataItem as AssemblyReference;
+        
+        if (e1 == null && e2 == null)
+          return 0;
+        if (e1 == null)
+          return 1;
+        if (e2 == null)
+          return -1;
+        
+        return string.Compare(e1.Name, e2.Name, StringComparison.Ordinal);
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception in assembly browser sort function.", e);
+        return -1;
+      }
+    }
+  }
+  
+  class ReferenceNodeCommandHandler : NodeCommandHandler
+  {
+    public override void ActivateItem ()
+    {
+      var reference = (AssemblyReference)CurrentNode.DataItem;
+      if (reference == null)
+        return;
+      var loader = (AssemblyLoader)CurrentNode.GetParentDataItem (typeof(AssemblyLoader), false);
+      string fileName = loader.LookupAssembly (reference.FullName);
+      if (fileName == null)
+        return;
+      var builder = (AssemblyReferenceNodeBuilder)this.CurrentNode.TypeNodeBuilder;
+      builder.Widget.AddReferenceByFileName (fileName);
+    }
+  }
 
 }

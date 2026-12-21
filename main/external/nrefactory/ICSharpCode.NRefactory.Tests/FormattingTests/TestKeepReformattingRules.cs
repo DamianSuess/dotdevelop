@@ -30,16 +30,16 @@ using ICSharpCode.NRefactory.CSharp;
 
 namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 {
-	[TestFixture()]
-	public class TestKeepReformattingRules : TestBase
-	{
-		[Test]
-		public void TestKeepCommentsAtFirstColumnTrue()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.KeepCommentsAtFirstColumn = true;
+  [TestFixture()]
+  public class TestKeepReformattingRules : TestBase
+  {
+    [Test]
+    public void TestKeepCommentsAtFirstColumnTrue()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.KeepCommentsAtFirstColumn = true;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -53,15 +53,15 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 // comment
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestKeepCommentsAtFirstColumnFalse()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.KeepCommentsAtFirstColumn = false;
+    [Test]
+    public void TestKeepCommentsAtFirstColumnFalse()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.KeepCommentsAtFirstColumn = false;
 
-			Test(policy, @"class Test
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -76,16 +76,16 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 	}
 }");
 
-		
-		}
+    
+    }
 
-		[Test]
-		public void TestKeepCommentsAfterStatement()
-		{
-			var policy = FormattingOptionsFactory.CreateMono();
-			policy.KeepCommentsAtFirstColumn = true;
-			
-			Test(policy, @"class Test
+    [Test]
+    public void TestKeepCommentsAfterStatement()
+    {
+      var policy = FormattingOptionsFactory.CreateMono();
+      policy.KeepCommentsAtFirstColumn = true;
+      
+      Test(policy, @"class Test
 {
 	void TestMe ()
 	{
@@ -99,7 +99,7 @@ namespace ICSharpCode.NRefactory.CSharp.FormattingTests
 		FooBar (); // comment
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

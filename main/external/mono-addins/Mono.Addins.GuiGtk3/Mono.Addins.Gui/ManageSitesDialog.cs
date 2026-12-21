@@ -41,150 +41,150 @@ using UI = Gtk.Builder.ObjectAttribute;
 
 namespace Mono.Addins.GuiGtk3
 {
-	class ManageSitesDialog : Dialog
-	{
-		//From UI File
-		[UI] TreeView repoTree;
-		[UI] Button btnRemove;
-		[UI] Button btnAdd;
+  class ManageSitesDialog : Dialog
+  {
+    //From UI File
+    [UI] TreeView repoTree;
+    [UI] Button btnRemove;
+    [UI] Button btnAdd;
 
-		ListStore treeStore;
-		SetupService service;
-		
-		public ManageSitesDialog (SetupService service, Builder builder, IntPtr handle): base (handle)
-		{
-			builder.Autoconnect (this);
-//			TransientFor = parent;
-//			Services.PlaceDialog (this, parent);
-			this.service = service;
-			treeStore = new Gtk.ListStore (typeof (string), typeof (string), typeof(bool));
-			repoTree.Model = treeStore;
-			repoTree.HeadersVisible = false;
-			var crt = new Gtk.CellRendererToggle ();
-			crt.Toggled += HandleRepoToggled;
-			repoTree.AppendColumn ("", crt, "active", 2);
-			repoTree.AppendColumn ("", new Gtk.CellRendererText (), "markup", 1);
-			repoTree.Selection.Changed += new EventHandler(OnSelect);
-			
-			AddinRepository[] reps = service.Repositories.GetRepositories ();
-			foreach (AddinRepository rep in reps)
-				AppendRepository (rep);
+    ListStore treeStore;
+    SetupService service;
+    
+    public ManageSitesDialog (SetupService service, Builder builder, IntPtr handle): base (handle)
+    {
+      builder.Autoconnect (this);
+//      TransientFor = parent;
+//      Services.PlaceDialog (this, parent);
+      this.service = service;
+      treeStore = new Gtk.ListStore (typeof (string), typeof (string), typeof(bool));
+      repoTree.Model = treeStore;
+      repoTree.HeadersVisible = false;
+      var crt = new Gtk.CellRendererToggle ();
+      crt.Toggled += HandleRepoToggled;
+      repoTree.AppendColumn ("", crt, "active", 2);
+      repoTree.AppendColumn ("", new Gtk.CellRendererText (), "markup", 1);
+      repoTree.Selection.Changed += new EventHandler(OnSelect);
+      
+      AddinRepository[] reps = service.Repositories.GetRepositories ();
+      foreach (AddinRepository rep in reps)
+        AppendRepository (rep);
 
-			btnRemove.Sensitive = false;
+      btnRemove.Sensitive = false;
 
-			//Wire buttons
-			btnRemove.Clicked += OnRemove;
-			btnAdd.Clicked += OnAdd;
+      //Wire buttons
+      btnRemove.Clicked += OnRemove;
+      btnAdd.Clicked += OnAdd;
 
-			ShowAll ();
-		}
+      ShowAll ();
+    }
 
-//		public override void Dispose ()
-//		{
-//			base.Dispose ();
-//			Destroy ();
-//		}
-		
-		void AppendRepository (AddinRepository rep)
-		{
-			string txt = GLib.Markup.EscapeText (rep.Title) + "\n<span color='darkgray'>" + GLib.Markup.EscapeText (rep.Url) + "</span>";
-			treeStore.AppendValues (rep.Url, txt, rep.Enabled);
-		}
-		
-		protected void OnAdd (object sender, EventArgs e)
-		{
-			Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.NewSiteDialog.ui", null);
-			NewSiteDialog dlg = new NewSiteDialog (builder, builder.GetRawOwnedObject ("NewSiteDialog"));
-			try {
-				if (dlg.Run ()) {
-					string url = dlg.Url;
-					if (!url.StartsWith ("http://") && !url.StartsWith ("https://") && !url.StartsWith ("file://")) {
-						url = "http://" + url;
-					}
-					
-					try {
-						new Uri (url);
-					} catch {
-						Services.ShowError (null, "Invalid url: " + url, null, true);
-					}
-					
-					if (!service.Repositories.ContainsRepository (url)) {
-						builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
-						ProgressDialog pdlg = new ProgressDialog (builder, builder.GetRawOwnedObject ("ProgressDialog"));
-						pdlg.Show ();
-						pdlg.SetMessage (AddinManager.CurrentLocalizer.GetString ("Registering repository"));
-						
-						bool done = false;
-						AddinRepository rr = null;
-						Exception error = null;
-						
-						ThreadPool.QueueUserWorkItem (delegate {
-							try {
-								rr = service.Repositories.RegisterRepository (pdlg, url, true);
-							} catch (System.Exception ex) {
-								error = ex;
-							} finally {
-								done = true;
-							}
-						});
-						
-						while (!done) {
-							if (Gtk.Application.EventsPending ())
-								Gtk.Application.RunIteration ();
-							else
-								Thread.Sleep (100);
-						}
+//    public override void Dispose ()
+//    {
+//      base.Dispose ();
+//      Destroy ();
+//    }
+    
+    void AppendRepository (AddinRepository rep)
+    {
+      string txt = GLib.Markup.EscapeText (rep.Title) + "\n<span color='darkgray'>" + GLib.Markup.EscapeText (rep.Url) + "</span>";
+      treeStore.AppendValues (rep.Url, txt, rep.Enabled);
+    }
+    
+    protected void OnAdd (object sender, EventArgs e)
+    {
+      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.NewSiteDialog.ui", null);
+      NewSiteDialog dlg = new NewSiteDialog (builder, builder.GetRawOwnedObject ("NewSiteDialog"));
+      try {
+        if (dlg.Run ()) {
+          string url = dlg.Url;
+          if (!url.StartsWith ("http://") && !url.StartsWith ("https://") && !url.StartsWith ("file://")) {
+            url = "http://" + url;
+          }
+          
+          try {
+            new Uri (url);
+          } catch {
+            Services.ShowError (null, "Invalid url: " + url, null, true);
+          }
+          
+          if (!service.Repositories.ContainsRepository (url)) {
+            builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
+            ProgressDialog pdlg = new ProgressDialog (builder, builder.GetRawOwnedObject ("ProgressDialog"));
+            pdlg.Show ();
+            pdlg.SetMessage (AddinManager.CurrentLocalizer.GetString ("Registering repository"));
+            
+            bool done = false;
+            AddinRepository rr = null;
+            Exception error = null;
+            
+            ThreadPool.QueueUserWorkItem (delegate {
+              try {
+                rr = service.Repositories.RegisterRepository (pdlg, url, true);
+              } catch (System.Exception ex) {
+                error = ex;
+              } finally {
+                done = true;
+              }
+            });
+            
+            while (!done) {
+              if (Gtk.Application.EventsPending ())
+                Gtk.Application.RunIteration ();
+              else
+                Thread.Sleep (100);
+            }
 
-						pdlg.Destroy ();
-						
-						if (pdlg.HadError) {
-							if (rr != null)
-								service.Repositories.RemoveRepository (rr.Url);
-							return;
-						}
-						
-						if (error != null) {
-							Services.ShowError (error, "The repository could not be registered", null, true);
-							return;
-						}
-						
-						AppendRepository (rr);
-					}
-				}
-			} finally {
-				dlg.Destroy ();
-			}
-		}
-		
-		protected void OnRemove (object sender, EventArgs e)
-		{
-			Gtk.ITreeModel foo;
-			Gtk.TreeIter iter;
-			if (!repoTree.Selection.GetSelected (out foo, out iter))
-				return;
-				
-			string rep = (string) treeStore.GetValue (iter, 0);
-			service.Repositories.RemoveRepository (rep);
-			
-			treeStore.Remove (ref iter);
-		}
+            pdlg.Destroy ();
+            
+            if (pdlg.HadError) {
+              if (rr != null)
+                service.Repositories.RemoveRepository (rr.Url);
+              return;
+            }
+            
+            if (error != null) {
+              Services.ShowError (error, "The repository could not be registered", null, true);
+              return;
+            }
+            
+            AppendRepository (rr);
+          }
+        }
+      } finally {
+        dlg.Destroy ();
+      }
+    }
+    
+    protected void OnRemove (object sender, EventArgs e)
+    {
+      Gtk.ITreeModel foo;
+      Gtk.TreeIter iter;
+      if (!repoTree.Selection.GetSelected (out foo, out iter))
+        return;
+        
+      string rep = (string) treeStore.GetValue (iter, 0);
+      service.Repositories.RemoveRepository (rep);
+      
+      treeStore.Remove (ref iter);
+    }
 
-		void HandleRepoToggled (object o, ToggledArgs args)
-		{
-			Gtk.TreeIter iter;
-			if (!treeStore.GetIterFromString (out iter, args.Path))
-				return;
-			
-			bool newVal = !(bool) treeStore.GetValue (iter, 2);
-			string rep = (string) treeStore.GetValue (iter, 0);
-			service.Repositories.SetRepositoryEnabled (rep, newVal);
-			
-			treeStore.SetValue (iter, 2, newVal);
-		}
-		
-		protected void OnSelect(object sender, EventArgs e)
-		{
-			btnRemove.Sensitive = repoTree.Selection.CountSelectedRows() > 0;
-		}
-	}
+    void HandleRepoToggled (object o, ToggledArgs args)
+    {
+      Gtk.TreeIter iter;
+      if (!treeStore.GetIterFromString (out iter, args.Path))
+        return;
+      
+      bool newVal = !(bool) treeStore.GetValue (iter, 2);
+      string rep = (string) treeStore.GetValue (iter, 0);
+      service.Repositories.SetRepositoryEnabled (rep, newVal);
+      
+      treeStore.SetValue (iter, 2, newVal);
+    }
+    
+    protected void OnSelect(object sender, EventArgs e)
+    {
+      btnRemove.Sensitive = repoTree.Selection.CountSelectedRows() > 0;
+    }
+  }
 }

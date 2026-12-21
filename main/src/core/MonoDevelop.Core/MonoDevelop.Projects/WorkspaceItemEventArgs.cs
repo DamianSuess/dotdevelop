@@ -29,33 +29,33 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public class WorkspaceItemEventArgs: EventArgs
-	{
-		WorkspaceItem item;
-		
-		public WorkspaceItem Item {
-			get {
-				return item;
-			}
-		}
-		
-		public WorkspaceItemEventArgs (WorkspaceItem item)
-		{
-			this.item = item;
-		}
-	}
-	
-	public class WorkspaceItemChangeEventArgs: WorkspaceItemEventArgs
-	{
-		bool reloading;
-		
-		public WorkspaceItemChangeEventArgs (WorkspaceItem item, bool reloading): base (item)
-		{
-			this.reloading = reloading;
-		}
-		
-		public bool Reloading {
-			get { return reloading; }
-		}
-	}
+  public class WorkspaceItemEventArgs: EventArgs
+  {
+    WorkspaceItem item;
+    
+    public WorkspaceItem Item {
+      get {
+        return item;
+      }
+    }
+    
+    public WorkspaceItemEventArgs (WorkspaceItem item)
+    {
+      this.item = item;
+    }
+  }
+  
+  public class WorkspaceItemChangeEventArgs: WorkspaceItemEventArgs
+  {
+    bool reloading;
+    
+    public WorkspaceItemChangeEventArgs (WorkspaceItem item, bool reloading): base (item)
+    {
+      this.reloading = reloading;
+    }
+    
+    public bool Reloading {
+      get { return reloading; }
+    }
+  }
 }

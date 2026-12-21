@@ -27,36 +27,36 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	public class Dialog : Window
-	{
-		protected Dialog ()
-		{
-		}
+  public class Dialog : Window
+  {
+    protected Dialog ()
+    {
+    }
 
-		Dialog (object widget) : base (widget)
-		{
-		}
+    Dialog (object widget) : base (widget)
+    {
+    }
 
-		public static implicit operator Gtk.Dialog (Dialog d)
-		{
-			return d?.GetNativeWidget<Gtk.Dialog> ();
-		}
+    public static implicit operator Gtk.Dialog (Dialog d)
+    {
+      return d?.GetNativeWidget<Gtk.Dialog> ();
+    }
 
-		public static implicit operator Dialog (Gtk.Dialog d)
-		{
-			if (d == null)
-				return null;
+    public static implicit operator Dialog (Gtk.Dialog d)
+    {
+      if (d == null)
+        return null;
 
-			var dialog = GetImplicit<Dialog, Gtk.Dialog>(d);
-			if (dialog == null) {
-				dialog = new Dialog (d);
-				d.Destroyed += delegate {
-					GC.SuppressFinalize (dialog);
-					dialog.Dispose (true);
-				};
-			}
-			return dialog;
-		}
-	}
+      var dialog = GetImplicit<Dialog, Gtk.Dialog>(d);
+      if (dialog == null) {
+        dialog = new Dialog (d);
+        d.Destroyed += delegate {
+          GC.SuppressFinalize (dialog);
+          dialog.Dispose (true);
+        };
+      }
+      return dialog;
+    }
+  }
 }
 

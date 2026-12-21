@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantDelegateCreationIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestAdd ()
-		{
-			Test<RedundantDelegateCreationIssue>(@"
+  [TestFixture]
+  public class RedundantDelegateCreationIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestAdd ()
+    {
+      Test<RedundantDelegateCreationIssue>(@"
 using System;
 
 public class FooBase
@@ -66,12 +66,12 @@ public class FooBase
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestRemove ()
-		{
-			Test<RedundantDelegateCreationIssue>(@"
+    [Test]
+    public void TestRemove ()
+    {
+      Test<RedundantDelegateCreationIssue>(@"
 using System;
 
 public class FooBase
@@ -102,12 +102,12 @@ public class FooBase
 	{
 	}
 }");
-		}
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<RedundantDelegateCreationIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<RedundantDelegateCreationIssue>(@"
 using System;
 
 public class FooBase
@@ -124,7 +124,7 @@ public class FooBase
 	{
 	}
 }");
-		}
-	}
+    }
+  }
 }
 

@@ -28,91 +28,91 @@ using Cairo;
 
 namespace Xwt.GtkBackend
 {
-	public class GtkPopoverWindow : Gtk.Window
-	{
-		protected bool supportAlpha = true;
-		protected bool SupportAlpha
-		{
-			get
-			{
-				return supportAlpha;
-			}
-			private set
-			{
-				if (supportAlpha != value)
-				{
-					supportAlpha = value;
-					OnSupportAlphaChanged();
-				}
-			}
-		}
+  public class GtkPopoverWindow : Gtk.Window
+  {
+    protected bool supportAlpha = true;
+    protected bool SupportAlpha
+    {
+      get
+      {
+        return supportAlpha;
+      }
+      private set
+      {
+        if (supportAlpha != value)
+        {
+          supportAlpha = value;
+          OnSupportAlphaChanged();
+        }
+      }
+    }
 
-		protected virtual void OnSupportAlphaChanged()
-		{
-			QueueDraw();
-		}
+    protected virtual void OnSupportAlphaChanged()
+    {
+      QueueDraw();
+    }
 
-		Color? backgroundColor;
+    Color? backgroundColor;
 
-		public Color? BackgroundColor
-		{
-			get { return backgroundColor; }
-			set {
-				backgroundColor = value;
-				// HACK: with AppPaintable == false Gtk3 doesn't draw the default background.
-				//       Set AppPaintable = true only if a color is not null and is transparent.
-				AppPaintable = backgroundColor?.A < 1.0;
-			}
-		}
+    public Color? BackgroundColor
+    {
+      get { return backgroundColor; }
+      set {
+        backgroundColor = value;
+        // HACK: with AppPaintable == false Gtk3 doesn't draw the default background.
+        //       Set AppPaintable = true only if a color is not null and is transparent.
+        AppPaintable = backgroundColor?.A < 1.0;
+      }
+    }
 
-		public GtkPopoverWindow (Gtk.WindowType type) : base (type)
-		{
-			UpdateColorMap();
-		}
+    public GtkPopoverWindow (Gtk.WindowType type) : base (type)
+    {
+      UpdateColorMap();
+    }
 
-		void UpdateColorMap()
-		{
-			// To check if the display supports alpha channels, get the colormap
-			var visual = Screen.RgbaVisual;
-			if (visual == null)
-			{
-				visual = Screen.SystemVisual;
-				SupportAlpha = false;
-			}
-			else
-				SupportAlpha = true;
-			Visual = visual;
-		}
+    void UpdateColorMap()
+    {
+      // To check if the display supports alpha channels, get the colormap
+      var visual = Screen.RgbaVisual;
+      if (visual == null)
+      {
+        visual = Screen.SystemVisual;
+        SupportAlpha = false;
+      }
+      else
+        SupportAlpha = true;
+      Visual = visual;
+    }
 
-		protected override void OnScreenChanged(Gdk.Screen previous_screen)
-		{
-			UpdateColorMap();
-			base.OnScreenChanged(previous_screen);
-		}
+    protected override void OnScreenChanged(Gdk.Screen previous_screen)
+    {
+      UpdateColorMap();
+      base.OnScreenChanged(previous_screen);
+    }
 
-		protected virtual bool OnDraw (Cairo.Context cr)
-		{
-			return false;
-		}
+    protected virtual bool OnDraw (Cairo.Context cr)
+    {
+      return false;
+    }
 
-		protected sealed override bool OnDrawn (Context cr)
-		{
-			cr.Save ();
-			if (BackgroundColor.HasValue)
-			{
-				// We clear the surface with a transparent color if possible
-				if (SupportAlpha && BackgroundColor.Value.A < 1.0)
-					cr.SetSourceRGBA(BackgroundColor.Value.R, BackgroundColor.Value.G, BackgroundColor.Value.B, BackgroundColor.Value.A);
-				else
-					cr.SetSourceRGB(BackgroundColor.Value.R, BackgroundColor.Value.G, BackgroundColor.Value.B);
-				cr.Operator = Operator.Source;
-				cr.Paint();
-			}
-			var handled = OnDraw (cr);
-			cr.Restore ();
+    protected sealed override bool OnDrawn (Context cr)
+    {
+      cr.Save ();
+      if (BackgroundColor.HasValue)
+      {
+        // We clear the surface with a transparent color if possible
+        if (SupportAlpha && BackgroundColor.Value.A < 1.0)
+          cr.SetSourceRGBA(BackgroundColor.Value.R, BackgroundColor.Value.G, BackgroundColor.Value.B, BackgroundColor.Value.A);
+        else
+          cr.SetSourceRGB(BackgroundColor.Value.R, BackgroundColor.Value.G, BackgroundColor.Value.B);
+        cr.Operator = Operator.Source;
+        cr.Paint();
+      }
+      var handled = OnDraw (cr);
+      cr.Restore ();
 
-			return handled || base.OnDrawn (cr);
-		}
-	}
+      return handled || base.OnDrawn (cr);
+    }
+  }
 }
 

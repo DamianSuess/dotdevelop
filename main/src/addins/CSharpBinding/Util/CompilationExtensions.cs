@@ -32,36 +32,36 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace ICSharpCode.NRefactory6.CSharp
 {
-	static class CompilationExtensions
-	{
-		static INamespaceSymbol FindNamespace(INamespaceSymbol globalNamespace, string fullName, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			if (string.IsNullOrEmpty(fullName))
-				return globalNamespace;
-			var stack = new Stack<INamespaceSymbol>();
-			stack.Push(globalNamespace);
+  static class CompilationExtensions
+  {
+    static INamespaceSymbol FindNamespace(INamespaceSymbol globalNamespace, string fullName, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      if (string.IsNullOrEmpty(fullName))
+        return globalNamespace;
+      var stack = new Stack<INamespaceSymbol>();
+      stack.Push(globalNamespace);
 
-			while (stack.Count > 0) {
-				if (cancellationToken.IsCancellationRequested)
-					return null;
-				var currentNs = stack.Pop();
-				if (currentNs.GetFullName() == fullName)
-					return currentNs;
-				foreach (var childNamespace in currentNs.GetNamespaceMembers())
-					stack.Push(childNamespace);
-			}
-			return null;
-		}
-		
-		public static ITypeSymbol GetTypeSymbol(this Compilation compilation, string ns, string name, int arity, CancellationToken cancellationToken = default(CancellationToken))
-		{
-			if (compilation == null)
-				throw new ArgumentNullException(nameof(compilation));
-			var nsSymbol = FindNamespace (compilation.GlobalNamespace, ns, cancellationToken);
-			if (nsSymbol == null)
-				return null;
-			return nsSymbol.GetTypeMembers(name, arity).FirstOrDefault ();
-		}
-	}
+      while (stack.Count > 0) {
+        if (cancellationToken.IsCancellationRequested)
+          return null;
+        var currentNs = stack.Pop();
+        if (currentNs.GetFullName() == fullName)
+          return currentNs;
+        foreach (var childNamespace in currentNs.GetNamespaceMembers())
+          stack.Push(childNamespace);
+      }
+      return null;
+    }
+    
+    public static ITypeSymbol GetTypeSymbol(this Compilation compilation, string ns, string name, int arity, CancellationToken cancellationToken = default(CancellationToken))
+    {
+      if (compilation == null)
+        throw new ArgumentNullException(nameof(compilation));
+      var nsSymbol = FindNamespace (compilation.GlobalNamespace, ns, cancellationToken);
+      if (nsSymbol == null)
+        return null;
+      return nsSymbol.GetTypeMembers(name, arity).FirstOrDefault ();
+    }
+  }
 }
 

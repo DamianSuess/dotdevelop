@@ -30,22 +30,22 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.Refactoring.Options
 {
-	/// <summary>
-	/// Represents a view model for <see cref="NotificationOption"/>
-	/// </summary>
-	internal class NotificationOptionViewModel
-	{
-		public NotificationOptionViewModel (NotificationOption notification, IconId moniker)
-		{
-			Notification = notification;
-			Name = notification.Name;
-			Moniker = moniker;
-		}
+  /// <summary>
+  /// Represents a view model for <see cref="NotificationOption"/>
+  /// </summary>
+  internal class NotificationOptionViewModel
+  {
+    public NotificationOptionViewModel (NotificationOption notification, IconId moniker)
+    {
+      Notification = notification;
+      Name = notification.Name;
+      Moniker = moniker;
+    }
 
-		public IconId Moniker { get; }
+    public IconId Moniker { get; }
 
-		public string Name { get; }
+    public string Name { get; }
 
-		public NotificationOption Notification { get; }
-	}
+    public NotificationOption Notification { get; }
+  }
 }

@@ -10,131 +10,131 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.SourceEditor.Braces
 {
-	class BraceCompletionEditorExtension : TextEditorExtension
-	{
-		private IBraceCompletionManager _manager;
+  class BraceCompletionEditorExtension : TextEditorExtension
+  {
+    private IBraceCompletionManager _manager;
 
-		public override bool KeyPress (KeyDescriptor descriptor)
-		{
-			if (Manager == null)
-				return base.KeyPress (descriptor);
+    public override bool KeyPress (KeyDescriptor descriptor)
+    {
+      if (Manager == null)
+        return base.KeyPress (descriptor);
 
-			char typedChar = descriptor.KeyChar;
-			if ((descriptor.SpecialKey == SpecialKey.None) &&
-				(typedChar != '\0')) {
-				// handle closing braces if there is an active session
-				if ((Manager.HasActiveSessions && Manager.ClosingBraces.IndexOf (typedChar) > -1)
-					|| Manager.OpeningBraces.IndexOf (typedChar) > -1) {
-					bool handledCommand = false;
-					Manager.PreTypeChar (typedChar, out handledCommand);
+      char typedChar = descriptor.KeyChar;
+      if ((descriptor.SpecialKey == SpecialKey.None) &&
+        (typedChar != '\0')) {
+        // handle closing braces if there is an active session
+        if ((Manager.HasActiveSessions && Manager.ClosingBraces.IndexOf (typedChar) > -1)
+          || Manager.OpeningBraces.IndexOf (typedChar) > -1) {
+          bool handledCommand = false;
+          Manager.PreTypeChar (typedChar, out handledCommand);
 
-					if (handledCommand) {
-						return false;
-					}
-					bool result = base.KeyPress (descriptor);
+          if (handledCommand) {
+            return false;
+          }
+          bool result = base.KeyPress (descriptor);
 
-					using (var undo = Editor.OpenUndoGroup ()) {
-						Manager.PostTypeChar (typedChar);
-					}
-					return result;
-				}
-			}
+          using (var undo = Editor.OpenUndoGroup ()) {
+            Manager.PostTypeChar (typedChar);
+          }
+          return result;
+        }
+      }
 
-			if (Manager.HasActiveSessions) {
-				switch (descriptor.SpecialKey) {
-				case SpecialKey.Return:
-					if (!IsCompletionActive) {
-						bool handledCommand = false;
-						using (var undo = Editor.OpenUndoGroup ()) {
-							Manager.PreReturn (out handledCommand);
+      if (Manager.HasActiveSessions) {
+        switch (descriptor.SpecialKey) {
+        case SpecialKey.Return:
+          if (!IsCompletionActive) {
+            bool handledCommand = false;
+            using (var undo = Editor.OpenUndoGroup ()) {
+              Manager.PreReturn (out handledCommand);
 
-							if (handledCommand) {
-								return false;
-							}
+              if (handledCommand) {
+                return false;
+              }
 
-							bool result = base.KeyPress (descriptor);
-							Manager.PostReturn ();
-							Editor.FixVirtualIndentation ();
+              bool result = base.KeyPress (descriptor);
+              Manager.PostReturn ();
+              Editor.FixVirtualIndentation ();
 
-							return result;
-						}
-					}
-					break;
-				case SpecialKey.Tab:
-					if (!IsCompletionActive) {
-						bool handledCommand = false;
+              return result;
+            }
+          }
+          break;
+        case SpecialKey.Tab:
+          if (!IsCompletionActive) {
+            bool handledCommand = false;
 
-						Manager.PreTab (out handledCommand);
+            Manager.PreTab (out handledCommand);
 
-						if (handledCommand) {
-							return false;
-						}
+            if (handledCommand) {
+              return false;
+            }
 
-						bool result = base.KeyPress (descriptor);
+            bool result = base.KeyPress (descriptor);
 
-						Manager.PostTab ();
+            Manager.PostTab ();
 
-						return result;
-					}
-					break;
-				case SpecialKey.BackSpace: {
-						bool handledCommand = false;
+            return result;
+          }
+          break;
+        case SpecialKey.BackSpace: {
+            bool handledCommand = false;
 
-						Manager.PreBackspace (out handledCommand);
+            Manager.PreBackspace (out handledCommand);
 
-						if (handledCommand) {
-							return false;
-						}
+            if (handledCommand) {
+              return false;
+            }
 
-						bool result = base.KeyPress (descriptor);
+            bool result = base.KeyPress (descriptor);
 
-						Manager.PostBackspace ();
+            Manager.PostBackspace ();
 
-						return result;
-					}
-				case SpecialKey.Delete: {
-						bool handledCommand = false;
+            return result;
+          }
+        case SpecialKey.Delete: {
+            bool handledCommand = false;
 
-						Manager.PreDelete (out handledCommand);
+            Manager.PreDelete (out handledCommand);
 
-						if (handledCommand) {
-							return false;
-						}
+            if (handledCommand) {
+              return false;
+            }
 
-						bool result = base.KeyPress (descriptor);
+            bool result = base.KeyPress (descriptor);
 
-						Manager.PostDelete ();
+            Manager.PostDelete ();
 
-						return result;
-					}
-				}
-			}
+            return result;
+          }
+        }
+      }
 
-			return base.KeyPress (descriptor);
-		}
+      return base.KeyPress (descriptor);
+    }
 
-		private bool IsCompletionActive {
-			get {
-				return CompletionWindowManager.IsVisible;
-				// return CompletionBroker.IsCompletionActive(View);
-			}
-		}
+    private bool IsCompletionActive {
+      get {
+        return CompletionWindowManager.IsVisible;
+        // return CompletionBroker.IsCompletionActive(View);
+      }
+    }
 
-		private ITextView View {
-			get {
-				return Editor.TextView;
-			}
-		}
+    private ITextView View {
+      get {
+        return Editor.TextView;
+      }
+    }
 
-		private IBraceCompletionManager Manager {
-			get {
-				if (_manager == null
-					&& !View.Properties.TryGetProperty ("BraceCompletionManagerMD", out _manager)) {
-					_manager = null;
-				}
+    private IBraceCompletionManager Manager {
+      get {
+        if (_manager == null
+          && !View.Properties.TryGetProperty ("BraceCompletionManagerMD", out _manager)) {
+          _manager = null;
+        }
 
-				return _manager;
-			}
-		}
-	}
+        return _manager;
+      }
+    }
+  }
 }

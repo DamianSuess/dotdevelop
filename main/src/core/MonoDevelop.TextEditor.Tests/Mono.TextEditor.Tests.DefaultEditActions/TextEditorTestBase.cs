@@ -38,119 +38,119 @@ using MonoDevelop.Ide.Fonts;
 
 namespace Mono.TextEditor.Tests
 {
-	[RequireService (typeof(FontService))]
-	class TextEditorTestBase: TestBase
-	{
-		public static TextEditorData Create (string content, ITextEditorOptions options = null, string mimeType = null)
-		{
-			var data = new TextEditorData ();
-			if (options != null)
-				data.Options = options;
-			if (mimeType != null)
-				data.Document.MimeType = mimeType;
-			var sb = new StringBuilder ();
-			int caretIndex = -1, selectionStart = -1, selectionEnd = -1;
-			var foldSegments = new List<FoldSegment> ();
-			var foldStack = new Stack<FoldSegment> ();
+  [RequireService (typeof(FontService))]
+  class TextEditorTestBase: TestBase
+  {
+    public static TextEditorData Create (string content, ITextEditorOptions options = null, string mimeType = null)
+    {
+      var data = new TextEditorData ();
+      if (options != null)
+        data.Options = options;
+      if (mimeType != null)
+        data.Document.MimeType = mimeType;
+      var sb = new StringBuilder ();
+      int caretIndex = -1, selectionStart = -1, selectionEnd = -1;
+      var foldSegments = new List<FoldSegment> ();
+      var foldStack = new Stack<FoldSegment> ();
 
-			for (int i = 0; i < content.Length; i++) {
-				var ch = content [i];
-				switch (ch) {
-				case '$':
-					caretIndex = sb.Length;
-					break;
-				case '<':
-					if (i + 1 < content.Length) {
-						if (content [i + 1] == '-') {
-							selectionStart = sb.Length;
-							i++;
-							break;
-						}
-					}
-					goto default;
-				case '-':
-					if (i + 1 < content.Length) {
-						var next = content [i + 1];
-						if (next == '>') {
-							selectionEnd = sb.Length;
-							i++;
-							break;
-						}
-						if (next == '[') {
-							var segment = new FoldSegment ("...", sb.Length, 0, FoldingType.Unknown);
-							segment.IsCollapsed = false;
-							foldStack.Push (segment);
-							i++;
-							break;
-						}
-					}
-					goto default;
-				case '+':
-					if (i + 1 < content.Length) {
-						var next = content [i + 1];
-						if (next == '[') {
-							var segment = new FoldSegment ("...", sb.Length, 0, FoldingType.Unknown);
-							segment.IsCollapsed = true;
-							foldStack.Push (segment);
-							i++;
-							break;
-						}
-					}
-					goto default;
-				case ']':
-					if (foldStack.Count > 0) {
-						FoldSegment segment = foldStack.Pop ();
-						segment.Length = sb.Length - segment.Offset;
-						foldSegments.Add (segment);
-						break;
-					}
-					goto default;
-				default:
-					sb.Append (ch);
-					break;
-				}
-			}
+      for (int i = 0; i < content.Length; i++) {
+        var ch = content [i];
+        switch (ch) {
+        case '$':
+          caretIndex = sb.Length;
+          break;
+        case '<':
+          if (i + 1 < content.Length) {
+            if (content [i + 1] == '-') {
+              selectionStart = sb.Length;
+              i++;
+              break;
+            }
+          }
+          goto default;
+        case '-':
+          if (i + 1 < content.Length) {
+            var next = content [i + 1];
+            if (next == '>') {
+              selectionEnd = sb.Length;
+              i++;
+              break;
+            }
+            if (next == '[') {
+              var segment = new FoldSegment ("...", sb.Length, 0, FoldingType.Unknown);
+              segment.IsCollapsed = false;
+              foldStack.Push (segment);
+              i++;
+              break;
+            }
+          }
+          goto default;
+        case '+':
+          if (i + 1 < content.Length) {
+            var next = content [i + 1];
+            if (next == '[') {
+              var segment = new FoldSegment ("...", sb.Length, 0, FoldingType.Unknown);
+              segment.IsCollapsed = true;
+              foldStack.Push (segment);
+              i++;
+              break;
+            }
+          }
+          goto default;
+        case ']':
+          if (foldStack.Count > 0) {
+            FoldSegment segment = foldStack.Pop ();
+            segment.Length = sb.Length - segment.Offset;
+            foldSegments.Add (segment);
+            break;
+          }
+          goto default;
+        default:
+          sb.Append (ch);
+          break;
+        }
+      }
 
-			data.Text = sb.ToString ();
+      data.Text = sb.ToString ();
 
-			if (caretIndex >= 0)
-				data.Caret.Offset = caretIndex;
-			if (selectionStart >= 0) {
-				if (caretIndex == selectionStart) {
-					data.SetSelection (selectionEnd, selectionStart);
-				} else {
-					data.SetSelection (selectionStart, selectionEnd);
-					if (caretIndex < 0)
-						data.Caret.Offset = selectionEnd;
-				}
-			}
-			if (foldSegments.Count > 0)
-				data.Document.UpdateFoldSegments (foldSegments);
-			return data;
-		}
+      if (caretIndex >= 0)
+        data.Caret.Offset = caretIndex;
+      if (selectionStart >= 0) {
+        if (caretIndex == selectionStart) {
+          data.SetSelection (selectionEnd, selectionStart);
+        } else {
+          data.SetSelection (selectionStart, selectionEnd);
+          if (caretIndex < 0)
+            data.Caret.Offset = selectionEnd;
+        }
+      }
+      if (foldSegments.Count > 0)
+        data.Document.UpdateFoldSegments (foldSegments);
+      return data;
+    }
 
-		public static void Check (TextEditorData data, string content)
-		{
-			var checkDocument = Create (content);
-			if (checkDocument.Text != data.Text) {
-				Console.WriteLine ("was:");
-				Console.WriteLine (data.Text);
-				Console.WriteLine ("expected:");
-				Console.WriteLine (checkDocument.Text);
-			}
-			Assert.AreEqual (checkDocument.Text, data.Text);
-			Assert.AreEqual (checkDocument.Caret.Offset, data.Caret.Offset, "Caret offset mismatch.");
-			if (data.IsSomethingSelected || checkDocument.IsSomethingSelected)
-				Assert.AreEqual (checkDocument.SelectionRange, data.SelectionRange, "Selection mismatch.");
-			if (checkDocument.Document.HasFoldSegments || data.Document.HasFoldSegments) {
-				var list1 = new List<FoldSegment> (checkDocument.Document.FoldSegments);
-				var list2 = new List<FoldSegment> (data.Document.FoldSegments);
-				Assert.AreEqual (list1.Count, list2.Count, "Fold segment count mismatch.");
-				for (int i = 0; i < list1.Count; i++) {
-					Assert.AreEqual (list1 [i].Segment, list2 [i].Segment, "Fold " + i + " segment mismatch.");
-					Assert.AreEqual (list1 [i].IsCollapsed, list2 [i].IsCollapsed, "Fold " + i + " isFolded mismatch.");
-				}
-			}
-		}
-	}
+    public static void Check (TextEditorData data, string content)
+    {
+      var checkDocument = Create (content);
+      if (checkDocument.Text != data.Text) {
+        Console.WriteLine ("was:");
+        Console.WriteLine (data.Text);
+        Console.WriteLine ("expected:");
+        Console.WriteLine (checkDocument.Text);
+      }
+      Assert.AreEqual (checkDocument.Text, data.Text);
+      Assert.AreEqual (checkDocument.Caret.Offset, data.Caret.Offset, "Caret offset mismatch.");
+      if (data.IsSomethingSelected || checkDocument.IsSomethingSelected)
+        Assert.AreEqual (checkDocument.SelectionRange, data.SelectionRange, "Selection mismatch.");
+      if (checkDocument.Document.HasFoldSegments || data.Document.HasFoldSegments) {
+        var list1 = new List<FoldSegment> (checkDocument.Document.FoldSegments);
+        var list2 = new List<FoldSegment> (data.Document.FoldSegments);
+        Assert.AreEqual (list1.Count, list2.Count, "Fold segment count mismatch.");
+        for (int i = 0; i < list1.Count; i++) {
+          Assert.AreEqual (list1 [i].Segment, list2 [i].Segment, "Fold " + i + " segment mismatch.");
+          Assert.AreEqual (list1 [i].IsCollapsed, list2 [i].IsCollapsed, "Fold " + i + " isFolded mismatch.");
+        }
+      }
+    }
+  }
 }

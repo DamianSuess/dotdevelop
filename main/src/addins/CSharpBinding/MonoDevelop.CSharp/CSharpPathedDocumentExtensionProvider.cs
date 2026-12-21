@@ -29,17 +29,17 @@ using MonoDevelop.TextEditor;
 
 namespace MonoDevelop.CSharp
 {
-	[Export (typeof(IEditorContentProvider))]
-	[ContentType(ContentTypeNames.CSharpContentType)]
-	[TextViewRole(PredefinedTextViewRoles.PrimaryDocument)]
-	[Order(Before="Default")]
-	sealed class CSharpPathedDocumentExtensionProvider : EditorContentInstanceProvider<CSharpPathedDocumentExtension>
-	{
-		[Import]
-		private IEditorOperationsFactoryService editorOperationsFactoryService;
-		[Import]
-		internal JoinableTaskContext joinableTaskContext;
+  [Export (typeof(IEditorContentProvider))]
+  [ContentType(ContentTypeNames.CSharpContentType)]
+  [TextViewRole(PredefinedTextViewRoles.PrimaryDocument)]
+  [Order(Before="Default")]
+  sealed class CSharpPathedDocumentExtensionProvider : EditorContentInstanceProvider<CSharpPathedDocumentExtension>
+  {
+    [Import]
+    private IEditorOperationsFactoryService editorOperationsFactoryService;
+    [Import]
+    internal JoinableTaskContext joinableTaskContext;
 
-		protected override CSharpPathedDocumentExtension CreateInstance (ITextView view) => new CSharpPathedDocumentExtension (view, joinableTaskContext, editorOperationsFactoryService.GetEditorOperations (view));
-	}
+    protected override CSharpPathedDocumentExtension CreateInstance (ITextView view) => new CSharpPathedDocumentExtension (view, joinableTaskContext, editorOperationsFactoryService.GetEditorOperations (view));
+  }
 }

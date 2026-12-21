@@ -30,9 +30,9 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Packaging
 {
-	[Serializable]
-	class PackageReferenceCollection : ProjectItemCollection<ProjectPackageReference>
-	{
-	}
+  [Serializable]
+  class PackageReferenceCollection : ProjectItemCollection<ProjectPackageReference>
+  {
+  }
 }
 

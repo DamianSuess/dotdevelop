@@ -35,75 +35,75 @@ using MonoDevelop.Ide.Gui.Components;
 
 namespace MonoDevelop.Ide.Gui.Pads.ClassPad
 {
-	public class CombineNodeBuilder: TypeNodeBuilder
-	{
-		public override Type NodeDataType {
-			get { return typeof(SolutionFolder); }
-		}
+  public class CombineNodeBuilder: TypeNodeBuilder
+  {
+    public override Type NodeDataType {
+      get { return typeof(SolutionFolder); }
+    }
 
-		public override string ContextMenuAddinPath {
-			get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/Combine"; }
-		}
-		
-		public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
-		{
-			return ((SolutionFolder)dataObject).Name;
-		}
-		
-		public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
-		{
-			SolutionFolder folder = dataObject as SolutionFolder;
-			nodeInfo.Label = folder.Name;
-			nodeInfo.Icon = Context.GetIcon (Stock.SolutionFolderOpen);
-			nodeInfo.ClosedIcon = Context.GetIcon (Stock.SolutionFolderClosed);
-		}
+    public override string ContextMenuAddinPath {
+      get { return "/MonoDevelop/Ide/ContextMenu/ClassPad/Combine"; }
+    }
+    
+    public override string GetNodeName (ITreeNavigator thisNode, object dataObject)
+    {
+      return ((SolutionFolder)dataObject).Name;
+    }
+    
+    public override void BuildNode (ITreeBuilder treeBuilder, object dataObject, NodeInfo nodeInfo)
+    {
+      SolutionFolder folder = dataObject as SolutionFolder;
+      nodeInfo.Label = folder.Name;
+      nodeInfo.Icon = Context.GetIcon (Stock.SolutionFolderOpen);
+      nodeInfo.ClosedIcon = Context.GetIcon (Stock.SolutionFolderClosed);
+    }
 
-		public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			SolutionFolder combine = (SolutionFolder) dataObject;
-			if (builder.Options ["ShowProjects"]) {
-				builder.AddChildren (combine.Items);
-			} else {
-				AddClasses (builder, combine);
-			}
-		}
+    public override void BuildChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      SolutionFolder combine = (SolutionFolder) dataObject;
+      if (builder.Options ["ShowProjects"]) {
+        builder.AddChildren (combine.Items);
+      } else {
+        AddClasses (builder, combine);
+      }
+    }
 
-		void AddClasses (ITreeBuilder builder, SolutionFolderItem entry)
-		{
-			if (entry is SolutionFolder) {
-				foreach (SolutionFolderItem e in ((SolutionFolder)entry).Items)
-					AddClasses (builder, e);
-			} else if (entry is Project) {
-				ProjectNodeBuilder.BuildChildNodes (builder, entry as Project);
-			}
-		}
-		
-		public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
-		{
-			return ((SolutionFolder) dataObject).Items.Count > 0;
-		}
+    void AddClasses (ITreeBuilder builder, SolutionFolderItem entry)
+    {
+      if (entry is SolutionFolder) {
+        foreach (SolutionFolderItem e in ((SolutionFolder)entry).Items)
+          AddClasses (builder, e);
+      } else if (entry is Project) {
+        ProjectNodeBuilder.BuildChildNodes (builder, entry as Project);
+      }
+    }
+    
+    public override bool HasChildNodes (ITreeBuilder builder, object dataObject)
+    {
+      return ((SolutionFolder) dataObject).Items.Count > 0;
+    }
 
-		public override int GetSortIndex (ITreeNavigator node)
-		{
-			return -100;
-		}
-		
-		public override void OnNodeAdded (object dataObject)
-		{
-			SolutionFolder combine = (SolutionFolder) dataObject;
-			combine.NameChanged += OnCombineRenamed;
-		}
-		
-		public override void OnNodeRemoved (object dataObject)
-		{
-			SolutionFolder combine = (SolutionFolder) dataObject;
-			combine.NameChanged -= OnCombineRenamed;
-		}
-		
-		void OnCombineRenamed (object sender, SolutionItemRenamedEventArgs e)
-		{
-			ITreeBuilder tb = Context.GetTreeBuilder (e.SolutionItem);
-			if (tb != null) tb.Update ();
-		}
-	}
+    public override int GetSortIndex (ITreeNavigator node)
+    {
+      return -100;
+    }
+    
+    public override void OnNodeAdded (object dataObject)
+    {
+      SolutionFolder combine = (SolutionFolder) dataObject;
+      combine.NameChanged += OnCombineRenamed;
+    }
+    
+    public override void OnNodeRemoved (object dataObject)
+    {
+      SolutionFolder combine = (SolutionFolder) dataObject;
+      combine.NameChanged -= OnCombineRenamed;
+    }
+    
+    void OnCombineRenamed (object sender, SolutionItemRenamedEventArgs e)
+    {
+      ITreeBuilder tb = Context.GetTreeBuilder (e.SolutionItem);
+      if (tb != null) tb.Update ();
+    }
+  }
 }

@@ -35,105 +35,105 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.JSon
 {
-	class JSonTextEditorExtension : TextEditorExtension
-	{
-		CacheIndentEngine stateTracker;
-		bool jsonExtensionInstalled;
+  class JSonTextEditorExtension : TextEditorExtension
+  {
+    CacheIndentEngine stateTracker;
+    bool jsonExtensionInstalled;
 
-		protected override void Initialize ()
-		{
-			base.Initialize ();
+    protected override void Initialize ()
+    {
+      base.Initialize ();
 
-			// This extension needs to be turned off if the webtooling addin json extension is present.
-			//   That addin defines a "text/x-json" mimeType that has multiple levels of inheritance.
-			var mimeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChain("text/x-json").ToList();
-			jsonExtensionInstalled = (mimeChain.Count > 2);
+      // This extension needs to be turned off if the webtooling addin json extension is present.
+      //   That addin defines a "text/x-json" mimeType that has multiple levels of inheritance.
+      var mimeChain = IdeServices.DesktopService.GetMimeTypeInheritanceChain("text/x-json").ToList();
+      jsonExtensionInstalled = (mimeChain.Count > 2);
 
-			if (!jsonExtensionInstalled)
-			{
-				IStateMachineIndentEngine indentEngine;
-				indentEngine = new JSonIndentEngine(Editor);
-				stateTracker = new CacheIndentEngine(indentEngine);
-				Editor.IndentationTracker = new JSonIndentationTracker(Editor, stateTracker);
-			}
-		}
-		public override bool KeyPress (KeyDescriptor descriptor)
-		{
-			var result = base.KeyPress (descriptor);
+      if (!jsonExtensionInstalled)
+      {
+        IStateMachineIndentEngine indentEngine;
+        indentEngine = new JSonIndentEngine(Editor);
+        stateTracker = new CacheIndentEngine(indentEngine);
+        Editor.IndentationTracker = new JSonIndentationTracker(Editor, stateTracker);
+      }
+    }
+    public override bool KeyPress (KeyDescriptor descriptor)
+    {
+      var result = base.KeyPress (descriptor);
 
-			if (!jsonExtensionInstalled)
-			{
-				if (descriptor.SpecialKey == SpecialKey.Return) {
-					if (Editor.Options.IndentStyle == MonoDevelop.Ide.Editor.IndentStyle.Virtual) {
-						if (Editor.GetLine (Editor.CaretLine).Length == 0)
-							Editor.CaretColumn = Editor.GetVirtualIndentationColumn (Editor.CaretLine);
-					} else {
-						DoReSmartIndent ();
-					}
-				}
-			}
+      if (!jsonExtensionInstalled)
+      {
+        if (descriptor.SpecialKey == SpecialKey.Return) {
+          if (Editor.Options.IndentStyle == MonoDevelop.Ide.Editor.IndentStyle.Virtual) {
+            if (Editor.GetLine (Editor.CaretLine).Length == 0)
+              Editor.CaretColumn = Editor.GetVirtualIndentationColumn (Editor.CaretLine);
+          } else {
+            DoReSmartIndent ();
+          }
+        }
+      }
 
-			return result;
-		}
+      return result;
+    }
 
-		void DoReSmartIndent ()
-		{
-			DoReSmartIndent (Editor.CaretOffset);
-		}
+    void DoReSmartIndent ()
+    {
+      DoReSmartIndent (Editor.CaretOffset);
+    }
 
-		void DoReSmartIndent (int cursor)
-		{
-			SafeUpdateIndentEngine (cursor);
-			if (stateTracker.LineBeganInsideVerbatimString || stateTracker.LineBeganInsideMultiLineComment)
-				return;
-			var line = Editor.GetLineByOffset (cursor);
+    void DoReSmartIndent (int cursor)
+    {
+      SafeUpdateIndentEngine (cursor);
+      if (stateTracker.LineBeganInsideVerbatimString || stateTracker.LineBeganInsideMultiLineComment)
+        return;
+      var line = Editor.GetLineByOffset (cursor);
 
-			// Get context to the end of the line w/o changing the main engine's state
-			var curTracker = stateTracker.Clone ();
-			try {
-				for (int max = cursor; max < line.EndOffset; max++) {
-					curTracker.Push (Editor.GetCharAt (max));
-				}
-			} catch (Exception e) {
-				LoggingService.LogError ("Exception during indentation", e);
-			}
+      // Get context to the end of the line w/o changing the main engine's state
+      var curTracker = stateTracker.Clone ();
+      try {
+        for (int max = cursor; max < line.EndOffset; max++) {
+          curTracker.Push (Editor.GetCharAt (max));
+        }
+      } catch (Exception e) {
+        LoggingService.LogError ("Exception during indentation", e);
+      }
 
-			int pos = line.Offset;
-			string curIndent = line.GetIndentation (Editor);
-			int nlwsp = curIndent.Length;
-			int offset = cursor > pos + nlwsp ? cursor - (pos + nlwsp) : 0;
-			if (!stateTracker.LineBeganInsideMultiLineComment || (nlwsp < line.LengthIncludingDelimiter && Editor.GetCharAt (line.Offset + nlwsp) == '*')) {
-				// Possibly replace the indent
-				string newIndent = curTracker.ThisLineIndent;
-				int newIndentLength = newIndent.Length;
-				if (newIndent != curIndent) {
-					if (CompletionWindowManager.IsVisible) {
-						if (pos < CompletionWindowManager.CodeCompletionContext.TriggerOffset)
-							CompletionWindowManager.CodeCompletionContext.TriggerOffset -= nlwsp;
-					}
+      int pos = line.Offset;
+      string curIndent = line.GetIndentation (Editor);
+      int nlwsp = curIndent.Length;
+      int offset = cursor > pos + nlwsp ? cursor - (pos + nlwsp) : 0;
+      if (!stateTracker.LineBeganInsideMultiLineComment || (nlwsp < line.LengthIncludingDelimiter && Editor.GetCharAt (line.Offset + nlwsp) == '*')) {
+        // Possibly replace the indent
+        string newIndent = curTracker.ThisLineIndent;
+        int newIndentLength = newIndent.Length;
+        if (newIndent != curIndent) {
+          if (CompletionWindowManager.IsVisible) {
+            if (pos < CompletionWindowManager.CodeCompletionContext.TriggerOffset)
+              CompletionWindowManager.CodeCompletionContext.TriggerOffset -= nlwsp;
+          }
 
-					Editor.ReplaceText (pos, nlwsp, newIndent);
-					newIndentLength = newIndent.Length;
-					CompletionWindowManager.HideWindow ();
-				}
-				pos += newIndentLength;
-			} else {
-				pos += curIndent.Length;
-			}
+          Editor.ReplaceText (pos, nlwsp, newIndent);
+          newIndentLength = newIndent.Length;
+          CompletionWindowManager.HideWindow ();
+        }
+        pos += newIndentLength;
+      } else {
+        pos += curIndent.Length;
+      }
 
-			pos += offset;
+      pos += offset;
 
-			Editor.FixVirtualIndentation ();
-		}
+      Editor.FixVirtualIndentation ();
+    }
 
-		internal void SafeUpdateIndentEngine (int offset)
-		{
-			try {
-				stateTracker.Update (Editor, offset);
-			} catch (Exception e) {
-				LoggingService.LogError ("Error while updating the indentation engine", e);
-			}
-		}
+    internal void SafeUpdateIndentEngine (int offset)
+    {
+      try {
+        stateTracker.Update (Editor, offset);
+      } catch (Exception e) {
+        LoggingService.LogError ("Error while updating the indentation engine", e);
+      }
+    }
 
-	}
+  }
 }

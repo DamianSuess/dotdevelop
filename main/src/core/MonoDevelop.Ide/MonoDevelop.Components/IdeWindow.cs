@@ -27,12 +27,12 @@ using System;
 
 namespace MonoDevelop.Components
 {
-	public class IdeWindow: Gtk.Window
-	{
-		public IdeWindow (Gtk.WindowType type): base (type)
-		{
-			IdeTheme.ApplyTheme (this);
-		}
-	}
+  public class IdeWindow: Gtk.Window
+  {
+    public IdeWindow (Gtk.WindowType type): base (type)
+    {
+      IdeTheme.ApplyTheme (this);
+    }
+  }
 }
 

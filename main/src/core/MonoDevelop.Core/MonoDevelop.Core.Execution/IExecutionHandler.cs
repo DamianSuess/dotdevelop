@@ -35,47 +35,47 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Core.Execution
 {
-	/// <summary>
-	/// A handler that can execute commands of a specific type
-	/// </summary>
-	public interface IExecutionHandler
-	{
-		/// <summary>
-		/// Determines whether this instance can execute the specified command.
-		/// </summary>
-		/// <returns>
-		/// <c>true</c> if this instance can execute the specified command; otherwise, <c>false</c>.
-		/// </returns>
-		/// <param name='command'>
-		/// Command.
-		/// </param>
-		bool CanExecute (ExecutionCommand command);
+  /// <summary>
+  /// A handler that can execute commands of a specific type
+  /// </summary>
+  public interface IExecutionHandler
+  {
+    /// <summary>
+    /// Determines whether this instance can execute the specified command.
+    /// </summary>
+    /// <returns>
+    /// <c>true</c> if this instance can execute the specified command; otherwise, <c>false</c>.
+    /// </returns>
+    /// <param name='command'>
+    /// Command.
+    /// </param>
+    bool CanExecute (ExecutionCommand command);
 
-		/// <summary>
-		/// Executes the specified command
-		/// </summary>
-		/// <param name='command'>
-		/// The command
-		/// </param>
-		/// <param name='console'>
-		/// Console where to log the output
-		/// </param>
-		ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console);
-	}
+    /// <summary>
+    /// Executes the specified command
+    /// </summary>
+    /// <param name='command'>
+    /// The command
+    /// </param>
+    /// <param name='console'>
+    /// Console where to log the output
+    /// </param>
+    ProcessAsyncOperation Execute (ExecutionCommand command, OperationConsole console);
+  }
 
-	/// <summary>
-	/// An execution handler that executes on a particular execution target.
-	/// </summary>
-	public interface ITargetedExecutionHandler : IExecutionHandler
-	{
-		/// <summary>
-		/// The execution target
-		/// </summary>
-		ExecutionTarget Target { get; }
-	}
+  /// <summary>
+  /// An execution handler that executes on a particular execution target.
+  /// </summary>
+  public interface ITargetedExecutionHandler : IExecutionHandler
+  {
+    /// <summary>
+    /// The execution target
+    /// </summary>
+    ExecutionTarget Target { get; }
+  }
 
-	public interface IConfigurableExecutionHandler
-	{
-		Task<IExecutionHandler> Configure (IRunTarget target, MonoDevelop.Projects.ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
-	}
+  public interface IConfigurableExecutionHandler
+  {
+    Task<IExecutionHandler> Configure (IRunTarget target, MonoDevelop.Projects.ExecutionContext context, ConfigurationSelector configuration, RunConfiguration runConfiguration);
+  }
 }

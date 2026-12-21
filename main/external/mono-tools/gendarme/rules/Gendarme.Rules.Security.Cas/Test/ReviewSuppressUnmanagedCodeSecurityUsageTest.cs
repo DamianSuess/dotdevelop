@@ -2,7 +2,7 @@
 // Unit tests for ReviewSuppressUnmanagedCodeSecurityUsageRule
 //
 // Authors:
-//	Sebastien Pouliot <sebastien@ximian.com>
+//  Sebastien Pouliot <sebastien@ximian.com>
 //
 // Copyright (C) 2008 Novell, Inc (http://www.novell.com)
 //
@@ -41,78 +41,78 @@ using Test.Rules.Helpers;
 
 namespace Tests.Rules.Security.Cas {
 
-	[TestFixture]
-	public class ReviewSuppressUnmanagedCodeSecurityUsageTypeTest : TypeRuleTestFixture<ReviewSuppressUnmanagedCodeSecurityUsageRule> {
+  [TestFixture]
+  public class ReviewSuppressUnmanagedCodeSecurityUsageTypeTest : TypeRuleTestFixture<ReviewSuppressUnmanagedCodeSecurityUsageRule> {
 
-		[Test]
-		public void Enum ()
-		{
-			AssertRuleDoesNotApply (SimpleTypes.Enum);
-		}
+    [Test]
+    public void Enum ()
+    {
+      AssertRuleDoesNotApply (SimpleTypes.Enum);
+    }
 
-		// class
-		[SuppressUnmanagedCodeSecurity]
-		class SuppressedClass {
-		}
+    // class
+    [SuppressUnmanagedCodeSecurity]
+    class SuppressedClass {
+    }
 
-		class NormalClass {
-		}
+    class NormalClass {
+    }
 
-		[Test]
-		public void Class ()
-		{
-			AssertRuleFailure<SuppressedClass> (1);
-			AssertRuleSuccess<NormalClass> ();
-		}
+    [Test]
+    public void Class ()
+    {
+      AssertRuleFailure<SuppressedClass> (1);
+      AssertRuleSuccess<NormalClass> ();
+    }
 
-		// interface
+    // interface
 
-		[SuppressUnmanagedCodeSecurity]
-		interface SuppressedInterface {
-		}
+    [SuppressUnmanagedCodeSecurity]
+    interface SuppressedInterface {
+    }
 
-		interface NormalInterface {
-		}
+    interface NormalInterface {
+    }
 
-		[Test]
-		public void Interface ()
-		{
-			AssertRuleFailure<SuppressedInterface> (1);
-			AssertRuleSuccess<NormalInterface> ();
-		}
+    [Test]
+    public void Interface ()
+    {
+      AssertRuleFailure<SuppressedInterface> (1);
+      AssertRuleSuccess<NormalInterface> ();
+    }
 
-		// delegate
+    // delegate
 
-		[SuppressUnmanagedCodeSecurity]
-		delegate bool SuppressedDelegate (int x);
+    [SuppressUnmanagedCodeSecurity]
+    delegate bool SuppressedDelegate (int x);
 
-		delegate bool NormalDelegate (int x);
+    delegate bool NormalDelegate (int x);
 
-		[Test]
-		public void Delegate ()
-		{
-			AssertRuleFailure<SuppressedDelegate> (1);
-			AssertRuleSuccess<NormalDelegate> ();
-		}
-	}
+    [Test]
+    public void Delegate ()
+    {
+      AssertRuleFailure<SuppressedDelegate> (1);
+      AssertRuleSuccess<NormalDelegate> ();
+    }
+  }
 
-	[TestFixture]
-	public class ReviewSuppressUnmanagedCodeSecurityUsageMethodTest : MethodRuleTestFixture<ReviewSuppressUnmanagedCodeSecurityUsageRule> {
+  [TestFixture]
+  public class ReviewSuppressUnmanagedCodeSecurityUsageMethodTest : MethodRuleTestFixture<ReviewSuppressUnmanagedCodeSecurityUsageRule> {
 
-		[SuppressUnmanagedCodeSecurity]
-		private void GoCallUnmanagedCodeAlotOfTimes ()
-		{
-		}
+    [SuppressUnmanagedCodeSecurity]
+    private void GoCallUnmanagedCodeAlotOfTimes ()
+    {
+    }
 
-		private void GoCallUnmanagedCodeAfewTimes ()
-		{
-		}
+    private void GoCallUnmanagedCodeAfewTimes ()
+    {
+    }
 
-		[Test]
-		public void Test ()
-		{
-			AssertRuleFailure<ReviewSuppressUnmanagedCodeSecurityUsageMethodTest> ("GoCallUnmanagedCodeAlotOfTimes", 1);
-			AssertRuleSuccess<ReviewSuppressUnmanagedCodeSecurityUsageMethodTest> ("GoCallUnmanagedCodeAfewTimes");
-		}
-	}
+    [Test]
+    public void Test ()
+    {
+      AssertRuleFailure<ReviewSuppressUnmanagedCodeSecurityUsageMethodTest> ("GoCallUnmanagedCodeAlotOfTimes", 1);
+      AssertRuleSuccess<ReviewSuppressUnmanagedCodeSecurityUsageMethodTest> ("GoCallUnmanagedCodeAfewTimes");
+    }
+  }
 }

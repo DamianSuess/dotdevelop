@@ -30,20 +30,20 @@ using System.Windows.Data;
 
 namespace Xwt.WPFBackend.Utilities
 {
-	internal class TypeToStringConverter
-		: IValueConverter
-	{
-		public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			if (value == null)
-				return null;
+  internal class TypeToStringConverter
+    : IValueConverter
+  {
+    public object Convert (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      if (value == null)
+        return null;
 
-			return (value as Type ?? value.GetType ()).Name;
-		}
+      return (value as Type ?? value.GetType ()).Name;
+    }
 
-		public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
-		{
-			throw new NotImplementedException ();
-		}
-	}
+    public object ConvertBack (object value, Type targetType, object parameter, CultureInfo culture)
+    {
+      throw new NotImplementedException ();
+    }
+  }
 }

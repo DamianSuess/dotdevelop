@@ -20,10 +20,10 @@ using System.Net;
 
 namespace MonoDevelop.Core.Web
 {
-	interface IProxyCache
-	{
-		void Add (IWebProxy proxy);
+  interface IProxyCache
+  {
+    void Add (IWebProxy proxy);
 
-		IWebProxy GetProxy (Uri uri);
-	}
+    IWebProxy GetProxy (Uri uri);
+  }
 }

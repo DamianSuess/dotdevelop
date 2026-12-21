@@ -32,51 +32,51 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.Ide.Templates
 {
-	class PropertyDescriptionTemplate : FileDescriptionTemplate
-	{
-		XmlAttribute typeAtt;
-		string propertyInnerText;
-		string extension;
+  class PropertyDescriptionTemplate : FileDescriptionTemplate
+  {
+    XmlAttribute typeAtt;
+    string propertyInnerText;
+    string extension;
 
-		public override string Name {
-			get {
-				return "Property";
-			}
-		}
+    public override string Name {
+      get {
+        return "Property";
+      }
+    }
 
-		public override void Show ()
-		{
-		}
+    public override void Show ()
+    {
+    }
 
-		public override void Load (XmlElement filenode, FilePath baseDirectory)
-		{
-			var extAtt = filenode.GetAttributeNode ("extension");
-			if (extAtt != null)
-				extension = extAtt.Value ?? "";
+    public override void Load (XmlElement filenode, FilePath baseDirectory)
+    {
+      var extAtt = filenode.GetAttributeNode ("extension");
+      if (extAtt != null)
+        extension = extAtt.Value ?? "";
 
-			propertyInnerText = filenode.InnerText;
-			if (propertyInnerText == null)
-				throw new InvalidOperationException ("Property is missing its inner text");
+      propertyInnerText = filenode.InnerText;
+      if (propertyInnerText == null)
+        throw new InvalidOperationException ("Property is missing its inner text");
 
-			typeAtt = filenode.GetAttributeNode ("type");
-			if (typeAtt == null)
-				throw new InvalidOperationException ("Property is missing the type attribute");
+      typeAtt = filenode.GetAttributeNode ("type");
+      if (typeAtt == null)
+        throw new InvalidOperationException ("Property is missing the type attribute");
 
-			if (String.IsNullOrEmpty (typeAtt.Value))
-				throw new InvalidOperationException ("Property's type attribute is empty");
+      if (String.IsNullOrEmpty (typeAtt.Value))
+        throw new InvalidOperationException ("Property's type attribute is empty");
 
-			if (String.IsNullOrEmpty (filenode.InnerText))
-				throw new InvalidOperationException ("Property is empty");
-		}
+      if (String.IsNullOrEmpty (filenode.InnerText))
+        throw new InvalidOperationException ("Property is empty");
+    }
 
-		public override Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
-		{
-			var model = CombinedTagModel.GetTagModel (ProjectTagModel, policyParent, project, language, name, null);
-			var fileName = StringParserService.Parse (name, model);
+    public override Task<bool> AddToProjectAsync (SolutionFolderItem policyParent, Project project, string language, string directory, string name)
+    {
+      var model = CombinedTagModel.GetTagModel (ProjectTagModel, policyParent, project, language, name, null);
+      var fileName = StringParserService.Parse (name, model);
 
-			project.ProjectProperties.SetValue (typeAtt.Value, string.IsNullOrEmpty (fileName) ? propertyInnerText : string.Concat (fileName, extension));
-			return Task.FromResult (true);
-		}
-	}
+      project.ProjectProperties.SetValue (typeAtt.Value, string.IsNullOrEmpty (fileName) ? propertyInnerText : string.Concat (fileName, extension));
+      return Task.FromResult (true);
+    }
+  }
 }
 

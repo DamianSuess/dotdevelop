@@ -50,80 +50,80 @@ using System.Threading;
 
 namespace MonoDevelop.CSharp
 {
-	static class HelperMethods
-	{
-//		public static void SetText (this CompletionData data, string text)
-//		{
-//			if (data is CompletionData) {
-//				((CompletionData)data).CompletionText = text;
-//			} else if (data is IEntityCompletionData) {
-//				((IEntityCompletionData)data).CompletionText = text;
-//			} else {
-//				System.Console.WriteLine("Unknown completion data:" + data);
-//			}
-//		}
-		
-//		public static ICSharpCode.NRefactory.CSharp.SyntaxTree Parse (this ICSharpCode.NRefactory.CSharp.CSharpParser parser, IReadonlyTextDocument data)
-//		{
-//			return parser.Parse (new ICSharpCode.NRefactory.Editor.StringTextSource (data.Text), data.FileName);
-//		}
-		
-//		public static AstNode ParseSnippet (this ICSharpCode.NRefactory.CSharp.CSharpParser parser, TextEditorData data)
-//		{
-//			using (var stream = new  StreamReader (data.OpenStream ())) {
-//				var result = parser.ParseExpression (stream);
-//				if (!parser.HasErrors)
-//					return result;
-//			}
-//			parser.ErrorPrinter.Reset ();
-//			using (var stream = new  StreamReader (data.OpenStream ())) {
-//				var result = parser.ParseStatements (stream);
-//				if (!parser.HasErrors)
-//					return result.FirstOrDefault ();
-//			}
-//			parser.ErrorPrinter.Reset ();
-//			using (var stream = data.OpenStream ()) {
-//				return parser.Parse (stream, data.Document.FileName);
-//			}
-//		}
-		
-		internal static MonoDevelop.CSharp.Formatting.CSharpFormattingPolicy GetFormattingPolicy (this DocumentContext doc)
-		{
-			var policyParent = doc?.Project?.Policies;
-			var types = MonoDevelop.Ide.IdeServices.DesktopService.GetMimeTypeInheritanceChain (MonoDevelop.CSharp.Formatting.CSharpFormatter.MimeType);
-			var codePolicy = policyParent != null ? policyParent.Get<MonoDevelop.CSharp.Formatting.CSharpFormattingPolicy> (types) : MonoDevelop.Projects.Policies.PolicyService.GetDefaultPolicy<MonoDevelop.CSharp.Formatting.CSharpFormattingPolicy> (types);
-			return codePolicy;
-		}
+  static class HelperMethods
+  {
+//    public static void SetText (this CompletionData data, string text)
+//    {
+//      if (data is CompletionData) {
+//        ((CompletionData)data).CompletionText = text;
+//      } else if (data is IEntityCompletionData) {
+//        ((IEntityCompletionData)data).CompletionText = text;
+//      } else {
+//        System.Console.WriteLine("Unknown completion data:" + data);
+//      }
+//    }
+    
+//    public static ICSharpCode.NRefactory.CSharp.SyntaxTree Parse (this ICSharpCode.NRefactory.CSharp.CSharpParser parser, IReadonlyTextDocument data)
+//    {
+//      return parser.Parse (new ICSharpCode.NRefactory.Editor.StringTextSource (data.Text), data.FileName);
+//    }
+    
+//    public static AstNode ParseSnippet (this ICSharpCode.NRefactory.CSharp.CSharpParser parser, TextEditorData data)
+//    {
+//      using (var stream = new  StreamReader (data.OpenStream ())) {
+//        var result = parser.ParseExpression (stream);
+//        if (!parser.HasErrors)
+//          return result;
+//      }
+//      parser.ErrorPrinter.Reset ();
+//      using (var stream = new  StreamReader (data.OpenStream ())) {
+//        var result = parser.ParseStatements (stream);
+//        if (!parser.HasErrors)
+//          return result.FirstOrDefault ();
+//      }
+//      parser.ErrorPrinter.Reset ();
+//      using (var stream = data.OpenStream ()) {
+//        return parser.Parse (stream, data.Document.FileName);
+//      }
+//    }
+    
+    internal static MonoDevelop.CSharp.Formatting.CSharpFormattingPolicy GetFormattingPolicy (this DocumentContext doc)
+    {
+      var policyParent = doc?.Project?.Policies;
+      var types = MonoDevelop.Ide.IdeServices.DesktopService.GetMimeTypeInheritanceChain (MonoDevelop.CSharp.Formatting.CSharpFormatter.MimeType);
+      var codePolicy = policyParent != null ? policyParent.Get<MonoDevelop.CSharp.Formatting.CSharpFormattingPolicy> (types) : MonoDevelop.Projects.Policies.PolicyService.GetDefaultPolicy<MonoDevelop.CSharp.Formatting.CSharpFormattingPolicy> (types);
+      return codePolicy;
+    }
 
-		public static OptionSet GetFormattingOptions (this DocumentContext doc)
-		{
-			return doc.GetOptionsAsync ().WaitAndGetResult (default(CancellationToken));
-		}
+    public static OptionSet GetFormattingOptions (this DocumentContext doc)
+    {
+      return doc.GetOptionsAsync ().WaitAndGetResult (default(CancellationToken));
+    }
 
-//		public static bool TryResolveAt (this DocumentContext documentContext, DocumentLocation loc, out ResolveResult result, out AstNode node)
-//		{
-//			if (documentContext == null)
-//				throw new ArgumentNullException (nameof(documentContext));
-//			result = null;
-//			node = null;
-//			var parsedDocument = documentContext.ParsedDocument;
-//			if (parsedDocument == null)
-//				return false;
+//    public static bool TryResolveAt (this DocumentContext documentContext, DocumentLocation loc, out ResolveResult result, out AstNode node)
+//    {
+//      if (documentContext == null)
+//        throw new ArgumentNullException (nameof(documentContext));
+//      result = null;
+//      node = null;
+//      var parsedDocument = documentContext.ParsedDocument;
+//      if (parsedDocument == null)
+//        return false;
 //
-//			var unit = parsedDocument.GetAst<SyntaxTree> ();
-//			var parsedFile = parsedDocument.ParsedFile as CSharpUnresolvedFile;
-//			
-//			if (unit == null || parsedFile == null)
-//				return false;
-//			try {
-//				result = ResolveAtLocation.Resolve (new Lazy<ICompilation>(() => documentContext.Compilation), parsedFile, unit, loc, out node);
-//				if (result == null || node is Statement)
-//					return false;
-//			} catch (Exception e) {
-//				Console.WriteLine ("Got resolver exception:" + e);
-//				return false;
-//			}
-//			return true;
-//		}
-	}
+//      var unit = parsedDocument.GetAst<SyntaxTree> ();
+//      var parsedFile = parsedDocument.ParsedFile as CSharpUnresolvedFile;
+//      
+//      if (unit == null || parsedFile == null)
+//        return false;
+//      try {
+//        result = ResolveAtLocation.Resolve (new Lazy<ICompilation>(() => documentContext.Compilation), parsedFile, unit, loc, out node);
+//        if (result == null || node is Statement)
+//          return false;
+//      } catch (Exception e) {
+//        Console.WriteLine ("Got resolver exception:" + e);
+//        return false;
+//      }
+//      return true;
+//    }
+  }
 }

@@ -35,57 +35,57 @@ using System.Threading;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementProgressMonitorFactory : IPackageManagementProgressMonitorFactory
-	{
-		public ProgressMonitor CreateProgressMonitor (string title)
-		{
-			return CreateProgressMonitor (title, clearConsole: true);
-		}
+  internal class PackageManagementProgressMonitorFactory : IPackageManagementProgressMonitorFactory
+  {
+    public ProgressMonitor CreateProgressMonitor (string title)
+    {
+      return CreateProgressMonitor (title, clearConsole: true);
+    }
 
-		public ProgressMonitor CreateProgressMonitor (string title, bool clearConsole)
-		{
-			return CreateProgressMonitor (title, clearConsole, null);
-		}
+    public ProgressMonitor CreateProgressMonitor (string title, bool clearConsole)
+    {
+      return CreateProgressMonitor (title, clearConsole, null);
+    }
 
-		public ProgressMonitor CreateProgressMonitor (
-			string title,
-			bool clearConsole,
-			CancellationTokenSource cancellationTokenSource)
-		{
-			ConfigureConsoleClearing (clearConsole);
+    public ProgressMonitor CreateProgressMonitor (
+      string title,
+      bool clearConsole,
+      CancellationTokenSource cancellationTokenSource)
+    {
+      ConfigureConsoleClearing (clearConsole);
 
-			OutputProgressMonitor consoleMonitor = CreatePackageConsoleOutputMonitor ();
+      OutputProgressMonitor consoleMonitor = CreatePackageConsoleOutputMonitor ();
 
-			Pad pad = Runtime.RunInMainThread (() => IdeApp.Workbench.ProgressMonitors.GetPadForMonitor (consoleMonitor)).Result;
+      Pad pad = Runtime.RunInMainThread (() => IdeApp.Workbench.ProgressMonitors.GetPadForMonitor (consoleMonitor)).Result;
 
-			ProgressMonitor statusMonitor = IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (
-				title,
-				Stock.StatusSolutionOperation,
-				false,
-				false,
-				false,
-				pad,
-				true);
+      ProgressMonitor statusMonitor = IdeApp.Workbench.ProgressMonitors.GetStatusProgressMonitor (
+        title,
+        Stock.StatusSolutionOperation,
+        false,
+        false,
+        false,
+        pad,
+        true);
 
-			return new PackageManagementProgressMonitor (consoleMonitor, statusMonitor, cancellationTokenSource);
-		}
+      return new PackageManagementProgressMonitor (consoleMonitor, statusMonitor, cancellationTokenSource);
+    }
 
-		OutputProgressMonitor CreatePackageConsoleOutputMonitor ()
-		{
-			return IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (
-				"PackageConsole",
-				GettextCatalog.GetString ("Package Console"),
-				Stock.Console,
-				false,
-				true);
-		}
+    OutputProgressMonitor CreatePackageConsoleOutputMonitor ()
+    {
+      return IdeApp.Workbench.ProgressMonitors.GetOutputProgressMonitor (
+        "PackageConsole",
+        GettextCatalog.GetString ("Package Console"),
+        Stock.Console,
+        false,
+        true);
+    }
 
-		void ConfigureConsoleClearing (bool clearConsole)
-		{
-			var pad = IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id.StartsWith ("OutputPad-PackageConsole-", StringComparison.Ordinal));
-			if (pad?.Content is DefaultMonitorPad monitorPad)
-				monitorPad.ClearOnBeginProgress = clearConsole;
-		}
-	}
+    void ConfigureConsoleClearing (bool clearConsole)
+    {
+      var pad = IdeApp.Workbench.Pads.FirstOrDefault (p => p.Id.StartsWith ("OutputPad-PackageConsole-", StringComparison.Ordinal));
+      if (pad?.Content is DefaultMonitorPad monitorPad)
+        monitorPad.ClearOnBeginProgress = clearConsole;
+    }
+  }
 }
 

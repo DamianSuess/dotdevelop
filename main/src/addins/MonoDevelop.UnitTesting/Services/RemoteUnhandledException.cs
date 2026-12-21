@@ -38,44 +38,44 @@ using MonoDevelop.Core.Execution;
 namespace MonoDevelop.UnitTesting
 {
 
-	/// <summary>
-	/// Exception class that can be serialized
-	/// </summary>
-	public class RemoteUnhandledException: Exception
-	{
-		string stack;
+  /// <summary>
+  /// Exception class that can be serialized
+  /// </summary>
+  public class RemoteUnhandledException: Exception
+  {
+    string stack;
 
-		public RemoteUnhandledException (string exceptionName, string message, string stack): base (message)
-		{
-			RemoteExceptionName = exceptionName;
-			this.stack = stack;
-		}
+    public RemoteUnhandledException (string exceptionName, string message, string stack): base (message)
+    {
+      RemoteExceptionName = exceptionName;
+      this.stack = stack;
+    }
 
-		public RemoteUnhandledException (Exception ex): base (ex.Message)
-		{
-			RemoteExceptionName = ex.GetType().Name;
-			this.stack = ex.StackTrace;
-		}
+    public RemoteUnhandledException (Exception ex): base (ex.Message)
+    {
+      RemoteExceptionName = ex.GetType().Name;
+      this.stack = ex.StackTrace;
+    }
 
-		public string Serialize ()
-		{
-			return RemoteExceptionName + "\n" + Message.Replace ('\r',' ').Replace ('\n',' ') + "\n" + StackTrace;
-		}
+    public string Serialize ()
+    {
+      return RemoteExceptionName + "\n" + Message.Replace ('\r',' ').Replace ('\n',' ') + "\n" + StackTrace;
+    }
 
-		public static RemoteUnhandledException Parse (string s)
-		{
-			int i = s.IndexOf ('\n');
-			string name = s.Substring (0, i++);
-			int i2 = s.IndexOf ('\n', i);
-			return new RemoteUnhandledException (name, s.Substring (i, i2 - i), s.Substring (i2 + 1));
-		}
+    public static RemoteUnhandledException Parse (string s)
+    {
+      int i = s.IndexOf ('\n');
+      string name = s.Substring (0, i++);
+      int i2 = s.IndexOf ('\n', i);
+      return new RemoteUnhandledException (name, s.Substring (i, i2 - i), s.Substring (i2 + 1));
+    }
 
-		public string RemoteExceptionName { get; set; }
+    public string RemoteExceptionName { get; set; }
 
-		public override string StackTrace {
-			get {
-				return stack;
-			}
-		}
-	}
+    public override string StackTrace {
+      get {
+        return stack;
+      }
+    }
+  }
 }

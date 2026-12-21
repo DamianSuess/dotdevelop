@@ -29,35 +29,35 @@ using System.Windows.Controls;
 
 namespace Xwt.WPFBackend
 {
-	public class ExListBoxItem : ListBoxItem
-	{
-		private ExListBox view;
-		protected ExListBox ListBox {
-			get {
-				if (this.view == null)
-					this.view = FindListBox ((FrameworkElement) VisualParent);
+  public class ExListBoxItem : ListBoxItem
+  {
+    private ExListBox view;
+    protected ExListBox ListBox {
+      get {
+        if (this.view == null)
+          this.view = FindListBox ((FrameworkElement) VisualParent);
 
-				return this.view;
-			}
-		}
+        return this.view;
+      }
+    }
 
-		private ExListBox FindListBox (FrameworkElement element)
-		{
-			if (element == null)
-				return null;
+    private ExListBox FindListBox (FrameworkElement element)
+    {
+      if (element == null)
+        return null;
 
-			ExListBox view = element as ExListBox;
-			if (view != null)
-				return view;
+      ExListBox view = element as ExListBox;
+      if (view != null)
+        return view;
 
-			return FindListBox (element.TemplatedParent as FrameworkElement);
-		} 
+      return FindListBox (element.TemplatedParent as FrameworkElement);
+    } 
 
-		protected override void OnGotFocus (RoutedEventArgs e)
-		{
-			base.OnGotFocus (e);
-			ListBox.FocusItem (this);
-		}
-	}
+    protected override void OnGotFocus (RoutedEventArgs e)
+    {
+      base.OnGotFocus (e);
+      ListBox.FocusItem (this);
+    }
+  }
 }
 

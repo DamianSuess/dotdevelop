@@ -33,44 +33,44 @@ using CustomControls.OS;
 
 namespace MonoDevelop.Platform
 {
-	// We don't bother with the registry MRU storage because FdoRecentFiles works fine, and it wouldn't
-	// gain us anything AFAICT.
-	//
-	// However, we have this custom subclass of FdoRecentFiles for two key differences -
-	// This has two key differences from the base versionL
-	// 1. Call SHAddToRecentDocs on adding recent ptojects, so they show up in start menu and jump lists
-	// 2. Store the .recently-used in a private folder instead of annoying the user by putting it in Documents
-	//
-	public class WindowsRecentFiles : FdoRecentFiles
-	{
-		public WindowsRecentFiles () : base (UserProfile.Current.LocalConfigDir.Combine ("RecentlyUsed.xml"))
-		{
-		}
-		
-		public override void AddProject (string fileName, string displayName)
-		{
-			SHAddToRecentDocs (SHARD.PATHW, fileName);
-			base.AddProject (fileName, displayName);
-		}
-		
-		[DllImport (Win32.SHELL32, CharSet = CharSet.Unicode)]
-		static extern void SHAddToRecentDocs (SHARD uFlags, string pv);
-		
-		[DllImport (Win32.SHELL32, CharSet = CharSet.Unicode)]
-		static extern void SHAddToRecentDocs (SHARD uFlags, IntPtr pv);
-		
-		enum SHARD : uint
-		{
-			PIDL              = 0x00000001,
-			PATHA             = 0x00000002,
-			PATHW             = 0x00000003,
-			//Below are Windows 7+ only
-			APPIDINFO         = 0x00000004,
-			APPIDINFOIDLIST   = 0x00000005,
-			LINK              = 0x00000006,
-			APPIDINFOLINK     = 0x00000007,
-			SHELLITEM         = 0x00000008,
-		}
-	}
+  // We don't bother with the registry MRU storage because FdoRecentFiles works fine, and it wouldn't
+  // gain us anything AFAICT.
+  //
+  // However, we have this custom subclass of FdoRecentFiles for two key differences -
+  // This has two key differences from the base versionL
+  // 1. Call SHAddToRecentDocs on adding recent ptojects, so they show up in start menu and jump lists
+  // 2. Store the .recently-used in a private folder instead of annoying the user by putting it in Documents
+  //
+  public class WindowsRecentFiles : FdoRecentFiles
+  {
+    public WindowsRecentFiles () : base (UserProfile.Current.LocalConfigDir.Combine ("RecentlyUsed.xml"))
+    {
+    }
+    
+    public override void AddProject (string fileName, string displayName)
+    {
+      SHAddToRecentDocs (SHARD.PATHW, fileName);
+      base.AddProject (fileName, displayName);
+    }
+    
+    [DllImport (Win32.SHELL32, CharSet = CharSet.Unicode)]
+    static extern void SHAddToRecentDocs (SHARD uFlags, string pv);
+    
+    [DllImport (Win32.SHELL32, CharSet = CharSet.Unicode)]
+    static extern void SHAddToRecentDocs (SHARD uFlags, IntPtr pv);
+    
+    enum SHARD : uint
+    {
+      PIDL              = 0x00000001,
+      PATHA             = 0x00000002,
+      PATHW             = 0x00000003,
+      //Below are Windows 7+ only
+      APPIDINFO         = 0x00000004,
+      APPIDINFOIDLIST   = 0x00000005,
+      LINK              = 0x00000006,
+      APPIDINFOLINK     = 0x00000007,
+      SHELLITEM         = 0x00000008,
+    }
+  }
 }
 

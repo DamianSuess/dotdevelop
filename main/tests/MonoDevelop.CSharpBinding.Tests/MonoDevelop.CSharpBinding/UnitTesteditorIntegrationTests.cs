@@ -42,60 +42,60 @@ using MonoDevelop.Ide.Editor.Extension;
 
 namespace MonoDevelop.CSharpBinding.Tests
 {
-	[TestFixture]
-	class UnitTesteditorIntegrationTests : Ide.TextEditorExtensionTestBase
-	{
-		protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharpWithReferences;
-		protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
-		{
-			yield return new UnitTestTextEditorExtension ();
-		}
+  [TestFixture]
+  class UnitTesteditorIntegrationTests : Ide.TextEditorExtensionTestBase
+  {
+    protected override EditorExtensionTestData GetContentData () => EditorExtensionTestData.CSharpWithReferences;
+    protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
+    {
+      yield return new UnitTestTextEditorExtension ();
+    }
 
-		class UnitTestMarkers: IUnitTestMarkers2
-		{
-			public string TestMethodAttributeMarker { get; set; }
-			public string TestCaseMethodAttributeMarker { get; set; }
-			public string TestCaseSourceAttributeMarker { get; set; }
-			public string IgnoreTestMethodAttributeMarker { get; set; }
-			public string IgnoreTestClassAttributeMarker { get; set; }
-		}
+    class UnitTestMarkers: IUnitTestMarkers2
+    {
+      public string TestMethodAttributeMarker { get; set; }
+      public string TestCaseMethodAttributeMarker { get; set; }
+      public string TestCaseSourceAttributeMarker { get; set; }
+      public string IgnoreTestMethodAttributeMarker { get; set; }
+      public string IgnoreTestClassAttributeMarker { get; set; }
+    }
 
-		IUnitTestMarkers [] unitTestMarkers = {
-			new UnitTestMarkers {
-				TestMethodAttributeMarker = "NUnit.Framework.TestAttribute",
-				TestCaseMethodAttributeMarker = "NUnit.Framework.TestCaseAttribute",
-				TestCaseSourceAttributeMarker = "NUnit.Framework.TestCaseSourceAttribute",
-				IgnoreTestMethodAttributeMarker = "NUnit.Framework.IgnoreAttribute",
-				IgnoreTestClassAttributeMarker = "NUnit.Framework.IgnoreAttribute"
-			}
-		};
+    IUnitTestMarkers [] unitTestMarkers = {
+      new UnitTestMarkers {
+        TestMethodAttributeMarker = "NUnit.Framework.TestAttribute",
+        TestCaseMethodAttributeMarker = "NUnit.Framework.TestCaseAttribute",
+        TestCaseSourceAttributeMarker = "NUnit.Framework.TestCaseSourceAttribute",
+        IgnoreTestMethodAttributeMarker = "NUnit.Framework.IgnoreAttribute",
+        IgnoreTestClassAttributeMarker = "NUnit.Framework.IgnoreAttribute"
+      }
+    };
 
-		async Task Setup (string input, Func<UnitTestTextEditorExtension, Task> test)
-		{
-			var text = @"namespace NUnit.Framework {
+    async Task Setup (string input, Func<UnitTestTextEditorExtension, Task> test)
+    {
+      var text = @"namespace NUnit.Framework {
 	public class TestFixtureAttribute : System.Attribute {} 
 	public class TestAttribute : System.Attribute {} 
 	public class TestCaseSourceAttribute : System.Attribute {} 
 } namespace TestNs { " + input + "}";
-			int endPos = text.IndexOf ('$');
-			if (endPos >= 0)
-				text = text.Substring (0, endPos) + text.Substring (endPos + 1);
+      int endPos = text.IndexOf ('$');
+      if (endPos >= 0)
+        text = text.Substring (0, endPos) + text.Substring (endPos + 1);
 
-			AnalysisCore.AnalysisOptions.EnableUnitTestEditorIntegration.Set (true);
+      AnalysisCore.AnalysisOptions.EnableUnitTestEditorIntegration.Set (true);
 
-			using (var testCase = await SetupTestCase (text, Math.Max (0, endPos))) {
-				var doc = testCase.Document;
-				await doc.DocumentContext.UpdateParseDocument ();
+      using (var testCase = await SetupTestCase (text, Math.Max (0, endPos))) {
+        var doc = testCase.Document;
+        await doc.DocumentContext.UpdateParseDocument ();
 
-				var compExt = doc.GetContent<UnitTestTextEditorExtension> ();
-				await test (compExt);
-			}
-		}
+        var compExt = doc.GetContent<UnitTestTextEditorExtension> ();
+        await test (compExt);
+      }
+    }
 
-		[Test]
-		public async Task TestSimple ()
-		{
-			await Setup (@"using NUnit.Framework;
+    [Test]
+    public async Task TestSimple ()
+    {
+      await Setup (@"using NUnit.Framework;
 [TestFixture]
 class TestClass
 {
@@ -103,36 +103,36 @@ class TestClass
 	public void MyTest () {}
 }
 ", async ext => {
-				var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
-				Assert.IsNotNull (tests);
-				Assert.AreEqual (2, tests.Count);
-			});
-		}
+        var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
+        Assert.IsNotNull (tests);
+        Assert.AreEqual (2, tests.Count);
+      });
+    }
 
-		[Test]
-		public async Task TestNoTests ()
-		{
-			await Setup (@"using NUnit.Framework;
+    [Test]
+    public async Task TestNoTests ()
+    {
+      await Setup (@"using NUnit.Framework;
 class TestClass
 {
 	public void MyTest () {}
 }
 ", async ext => {
-				var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
-				Assert.IsNotNull (tests);
-				Assert.AreEqual (0, tests.Count);
-			});
-		}
+        var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
+        Assert.IsNotNull (tests);
+        Assert.AreEqual (0, tests.Count);
+      });
+    }
 
 
 
-		/// <summary>
-		/// Bug 14522 - Unit test editor integration does not work for derived classes 
-		/// </summary>
-		[Test]
-		public async Task TestBug14522 ()
-		{
-			await Setup (@"using NUnit.Framework;
+    /// <summary>
+    /// Bug 14522 - Unit test editor integration does not work for derived classes 
+    /// </summary>
+    [Test]
+    public async Task TestBug14522 ()
+    {
+      await Setup (@"using NUnit.Framework;
 [TestFixture]
 abstract class MyBase
 {
@@ -144,42 +144,42 @@ public class Derived : MyBase
 	public void MyTest () {}
 }
 ", async ext => {
-				var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
-				Assert.IsNotNull (tests);
-				Assert.AreEqual (2, tests.Count);
+        var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
+        Assert.IsNotNull (tests);
+        Assert.AreEqual (2, tests.Count);
 
-				Assert.AreEqual ("TestNs.Derived", tests [0].UnitTestIdentifier);
-				Assert.AreEqual ("TestNs.Derived.MyTest", tests [1].UnitTestIdentifier);
-			});
-		}
+        Assert.AreEqual ("TestNs.Derived", tests [0].UnitTestIdentifier);
+        Assert.AreEqual ("TestNs.Derived.MyTest", tests [1].UnitTestIdentifier);
+      });
+    }
 
 
-		/// <summary>
-		/// Bug 19651 - Should not require [TestFixture] for Unit Test Integration
-		/// </summary>
-		[Test]
-		public async Task TestBug19651 ()
-		{
-			await Setup (@"using NUnit.Framework;
+    /// <summary>
+    /// Bug 19651 - Should not require [TestFixture] for Unit Test Integration
+    /// </summary>
+    [Test]
+    public async Task TestBug19651 ()
+    {
+      await Setup (@"using NUnit.Framework;
 class TestClass
 {
 	[Test]
 	public void MyTest () {}
 }
 ", async ext => {
-				var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
-				Assert.IsNotNull (tests);
-				Assert.AreEqual (2, tests.Count);
-			});
-		}
+        var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
+        Assert.IsNotNull (tests);
+        Assert.AreEqual (2, tests.Count);
+      });
+    }
 
-		/// <summary>
-		/// Issue #3869 "[TestCaseSource ("xzy")]" isn't seen as a test in the text editor. No dot next to it. 
-		/// </summary>
-		[Test]
-		public async Task TestIssue3869 ()
-		{
-			await Setup (@"using NUnit.Framework;
+    /// <summary>
+    /// Issue #3869 "[TestCaseSource ("xzy")]" isn't seen as a test in the text editor. No dot next to it. 
+    /// </summary>
+    [Test]
+    public async Task TestIssue3869 ()
+    {
+      await Setup (@"using NUnit.Framework;
 class TestClass
 {
 	[TestCaseSource(""DivideCases"")]
@@ -196,11 +196,11 @@ class TestClass
     };
 }
 ", async ext => {
-				var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
-				Assert.IsNotNull (tests);
-				Assert.AreEqual (2, tests.Count);
-			});
-		}
-	}
+        var tests = await ext.GatherUnitTests (unitTestMarkers, default (CancellationToken));
+        Assert.IsNotNull (tests);
+        Assert.AreEqual (2, tests.Count);
+      });
+    }
+  }
 }
 

@@ -29,27 +29,27 @@ using MonoDevelop.Components.Commands;
 
 namespace MonoDevelop.Ide.FindInFiles
 {
-	class InFilesHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			info.Enabled = IdeApp.Workbench.RootWindow.Visible;
-		}
-	}
+  class InFilesHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      info.Enabled = IdeApp.Workbench.RootWindow.Visible;
+    }
+  }
 
-	class FindInFilesHandler : InFilesHandler
-	{
-		protected override void Run ()
-		{
-			FindInFilesDialog.ShowFind ();
-		}
-	}
-	
-	class ReplaceInFilesHandler : InFilesHandler
-	{
-		protected override void Run ()
-		{
-			FindInFilesDialog.ShowReplace ();
-		}
-	}
+  class FindInFilesHandler : InFilesHandler
+  {
+    protected override void Run ()
+    {
+      FindInFilesDialog.ShowFind ();
+    }
+  }
+  
+  class ReplaceInFilesHandler : InFilesHandler
+  {
+    protected override void Run ()
+    {
+      FindInFilesDialog.ShowReplace ();
+    }
+  }
 }

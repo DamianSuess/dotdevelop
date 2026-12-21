@@ -27,21 +27,21 @@ using NUnit.Framework;
 
 namespace Mono.Debugging.Tests.Win32
 {
-	[TestFixture]
-	[Platform (Include = "Win")]
-	public class CorStackFrameAllowTargetInvokesTests : StackFrameTests
-	{
-		public CorStackFrameAllowTargetInvokesTests (): base ("MonoDevelop.Debugger.Win32", true)
-		{
-		}
-	}
+  [TestFixture]
+  [Platform (Include = "Win")]
+  public class CorStackFrameAllowTargetInvokesTests : StackFrameTests
+  {
+    public CorStackFrameAllowTargetInvokesTests (): base ("MonoDevelop.Debugger.Win32", true)
+    {
+    }
+  }
 
-	[TestFixture]
-	[Platform (Include = "Win")]
-	public class CorStackFrameNoTargetInvokesTests : StackFrameTests
-	{
-		public CorStackFrameNoTargetInvokesTests (): base ("MonoDevelop.Debugger.Win32", false)
-		{
-		}
-	}
+  [TestFixture]
+  [Platform (Include = "Win")]
+  public class CorStackFrameNoTargetInvokesTests : StackFrameTests
+  {
+    public CorStackFrameNoTargetInvokesTests (): base ("MonoDevelop.Debugger.Win32", false)
+    {
+    }
+  }
 }

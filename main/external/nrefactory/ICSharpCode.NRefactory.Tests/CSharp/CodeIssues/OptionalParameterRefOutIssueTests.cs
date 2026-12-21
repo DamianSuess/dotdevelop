@@ -29,13 +29,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class OptionalParameterRefOutIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void TestRef ()
-		{
-			string input = @"
+  [TestFixture]
+  public class OptionalParameterRefOutIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void TestRef ()
+    {
+      string input = @"
 using System.Runtime.InteropServices;
 class Bar
 {
@@ -44,15 +44,15 @@ class Bar
 	}
 }
 ";
-			ICSharpCode.NRefactory.CSharp.CodeActions.TestRefactoringContext context;
-			var issues = GetIssues (new OptionalParameterRefOutIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      ICSharpCode.NRefactory.CSharp.CodeActions.TestRefactoringContext context;
+      var issues = GetIssues (new OptionalParameterRefOutIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
-		[Test]
-		public void TestOut ()
-		{
-			string input = @"
+    [Test]
+    public void TestOut ()
+    {
+      string input = @"
 using System.Runtime.InteropServices;
 class Bar
 {
@@ -61,15 +61,15 @@ class Bar
 	}
 }
 ";
-			ICSharpCode.NRefactory.CSharp.CodeActions.TestRefactoringContext context;
-			var issues = GetIssues (new OptionalParameterRefOutIssue (), input, out context);
-			Assert.AreEqual (1, issues.Count);
-		}
+      ICSharpCode.NRefactory.CSharp.CodeActions.TestRefactoringContext context;
+      var issues = GetIssues (new OptionalParameterRefOutIssue (), input, out context);
+      Assert.AreEqual (1, issues.Count);
+    }
 
-		[Test]
-		public void TestDisable ()
-		{
-			TestWrongContext<OptionalParameterRefOutIssue>(@"
+    [Test]
+    public void TestDisable ()
+    {
+      TestWrongContext<OptionalParameterRefOutIssue>(@"
 using System.Runtime.InteropServices;
 class Bar
 {
@@ -79,8 +79,8 @@ class Bar
 	}
 }
 ");
-		}
+    }
 
-	}
+  }
 }
 

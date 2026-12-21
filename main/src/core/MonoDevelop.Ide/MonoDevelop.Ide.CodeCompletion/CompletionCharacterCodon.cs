@@ -28,27 +28,27 @@ using Mono.Addins;
 
 namespace MonoDevelop.Ide.CodeCompletion
 {
-	[ExtensionNode (Description="Defines the behaviour of the code completion commit chars.")]
-	class CompletionCharacterCodon : ExtensionNode
-	{
-		//these fields are assigned by reflection, suppress "never assigned" warning
-		#pragma warning disable 649
+  [ExtensionNode (Description="Defines the behaviour of the code completion commit chars.")]
+  class CompletionCharacterCodon : ExtensionNode
+  {
+    //these fields are assigned by reflection, suppress "never assigned" warning
+    #pragma warning disable 649
 
-		[NodeAttribute ("language", "The language.")]
-		string language;
+    [NodeAttribute ("language", "The language.")]
+    string language;
 
-		[NodeAttribute("commitOnSpace", "Commit completion on space.")]
-		bool commitOnSpace;
+    [NodeAttribute("commitOnSpace", "Commit completion on space.")]
+    bool commitOnSpace;
 
-		[NodeAttribute("commitChars", "The chars used for commit.")]
-		string commitChars;
+    [NodeAttribute("commitChars", "The chars used for commit.")]
+    string commitChars;
 
-		#pragma warning restore 649
+    #pragma warning restore 649
 
-		public CompletionCharacters CreateCompletionChar ()
-		{
-			return new CompletionCharacters (language, commitOnSpace, commitChars);
-		}
-	}
+    public CompletionCharacters CreateCompletionChar ()
+    {
+      return new CompletionCharacters (language, commitOnSpace, commitChars);
+    }
+  }
 }
 

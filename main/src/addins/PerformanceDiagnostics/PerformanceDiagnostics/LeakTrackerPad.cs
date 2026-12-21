@@ -30,75 +30,75 @@ using MonoDevelop.Ide.Gui;
 
 namespace PerformanceDiagnosticsAddIn
 {
-	public class LeakTrackerPad : PadContent
-	{
-		Control control;
-		uint timeoutId = 0;
-		public LeakTrackerPad ()
-		{
-			timeoutId = GLib.Timeout.Add (2000, HandleTimeoutHandler);
-		}
+  public class LeakTrackerPad : PadContent
+  {
+    Control control;
+    uint timeoutId = 0;
+    public LeakTrackerPad ()
+    {
+      timeoutId = GLib.Timeout.Add (2000, HandleTimeoutHandler);
+    }
 
-		protected override void Initialize (IPadWindow window)
-		{
-			base.Initialize (window);
-			window.PadContentShown += OnPadContentShown;
-		}
+    protected override void Initialize (IPadWindow window)
+    {
+      base.Initialize (window);
+      window.PadContentShown += OnPadContentShown;
+    }
 
-		void OnPadContentShown (object sender, EventArgs args)
-		{
-			// Force collection of objects.
-			LeakHelpers.GetSummary (steady: false);
-			HandleTimeoutHandler ();
-		}
+    void OnPadContentShown (object sender, EventArgs args)
+    {
+      // Force collection of objects.
+      LeakHelpers.GetSummary (steady: false);
+      HandleTimeoutHandler ();
+    }
 
-		bool HandleTimeoutHandler ()
-		{
-			try {
-				var (live, delta) = LeakHelpers.GetStatistics ();
+    bool HandleTimeoutHandler ()
+    {
+      try {
+        var (live, delta) = LeakHelpers.GetStatistics ();
 
-				var liveCount = live.Sum (x => x.Value);
-				var deltaCount = delta.Sum (x => x.Value);
+        var liveCount = live.Sum (x => x.Value);
+        var deltaCount = delta.Sum (x => x.Value);
 
-				string title = string.Format ("Live {0} ({1}{2})", liveCount, deltaCount >= 0 ? "+" : "", deltaCount);
-				Window.Title = title;
-				Window.HasErrors |= deltaCount > 0;
-			} catch {
-				// maybe the collection was modified, don't bother with updating
-			}
-			return true;
-		}
+        string title = string.Format ("Live {0} ({1}{2})", liveCount, deltaCount >= 0 ? "+" : "", deltaCount);
+        Window.Title = title;
+        Window.HasErrors |= deltaCount > 0;
+      } catch {
+        // maybe the collection was modified, don't bother with updating
+      }
+      return true;
+    }
 
-		public override void Dispose ()
-		{
-			if (Window != null)
-				Window.PadContentShown -= OnPadContentShown;
+    public override void Dispose ()
+    {
+      if (Window != null)
+        Window.PadContentShown -= OnPadContentShown;
 
-			if (timeoutId != 0) {
-				GLib.Source.Remove (timeoutId);
-				timeoutId = 0;
-			}
+      if (timeoutId != 0) {
+        GLib.Source.Remove (timeoutId);
+        timeoutId = 0;
+      }
 
-			base.Dispose ();
-		}
+      base.Dispose ();
+    }
 
-		public override Control Control {
-			get {
-				if (control == null)
-					control = CreateControl ();
-				return control;
-			}
-		}
+    public override Control Control {
+      get {
+        if (control == null)
+          control = CreateControl ();
+        return control;
+      }
+    }
 
-		public override string Id {
-			get {
-				return "PerformanceDiagnosticsAddIn.LeakTrackerPad";
-			}
-		}
+    public override string Id {
+      get {
+        return "PerformanceDiagnosticsAddIn.LeakTrackerPad";
+      }
+    }
 
-		Control CreateControl ()
-		{
-			return new Gtk.HBox ();
-		}
-	}
+    Control CreateControl ()
+    {
+      return new Gtk.HBox ();
+    }
+  }
 }

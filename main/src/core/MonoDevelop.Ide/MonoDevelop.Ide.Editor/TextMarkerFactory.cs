@@ -31,117 +31,117 @@ using MonoDevelop.Ide.TypeSystem;
 
 namespace MonoDevelop.Ide.Editor
 {
-	/// <summary>
-	/// The text marker factory creates line and segment markers for the text editor.
-	/// Note that this is the only valid way of creating markers for the editor.
-	/// </summary>
-	[Obsolete("Use the Microsoft.VisualStudio.Text.Editor APIs")]
-	public static class TextMarkerFactory
-	{
-		#region Line marker
-		public static IUrlTextLineMarker CreateUrlTextMarker (TextEditor editor, string value, UrlType url, string syntax, int startCol, int endCol)
-		{
-			return editor.TextMarkerFactory.CreateUrlTextMarker (editor, value, url, syntax, startCol, endCol);
-		}
+  /// <summary>
+  /// The text marker factory creates line and segment markers for the text editor.
+  /// Note that this is the only valid way of creating markers for the editor.
+  /// </summary>
+  [Obsolete("Use the Microsoft.VisualStudio.Text.Editor APIs")]
+  public static class TextMarkerFactory
+  {
+    #region Line marker
+    public static IUrlTextLineMarker CreateUrlTextMarker (TextEditor editor, string value, UrlType url, string syntax, int startCol, int endCol)
+    {
+      return editor.TextMarkerFactory.CreateUrlTextMarker (editor, value, url, syntax, startCol, endCol);
+    }
 
-		public static ICurrentDebugLineTextMarker CreateCurrentDebugLineTextMarker (TextEditor editor, int offset, int length)
-		{
-			return editor.TextMarkerFactory.CreateCurrentDebugLineTextMarker (editor, offset, length);
-		}
+    public static ICurrentDebugLineTextMarker CreateCurrentDebugLineTextMarker (TextEditor editor, int offset, int length)
+    {
+      return editor.TextMarkerFactory.CreateCurrentDebugLineTextMarker (editor, offset, length);
+    }
 
-		public static ITextLineMarker CreateAsmLineMarker (TextEditor editor)
-		{
-			return editor.TextMarkerFactory.CreateAsmLineMarker (editor);
-		}
+    public static ITextLineMarker CreateAsmLineMarker (TextEditor editor)
+    {
+      return editor.TextMarkerFactory.CreateAsmLineMarker (editor);
+    }
 
-		public static IUnitTestMarker CreateUnitTestMarker (TextEditor editor, UnitTestMarkerHost host, UnitTestLocation unitTestLocation)
-		{
-			return editor.TextMarkerFactory.CreateUnitTestMarker (editor, host, unitTestLocation);
-		}
+    public static IUnitTestMarker CreateUnitTestMarker (TextEditor editor, UnitTestMarkerHost host, UnitTestLocation unitTestLocation)
+    {
+      return editor.TextMarkerFactory.CreateUnitTestMarker (editor, host, unitTestLocation);
+    }
 
-		public static IMessageBubbleLineMarker CreateMessageBubbleLineMarker (TextEditor editor)
-		{
-			return editor.TextMarkerFactory.CreateMessageBubbleLineMarker (editor);
-		}
+    public static IMessageBubbleLineMarker CreateMessageBubbleLineMarker (TextEditor editor)
+    {
+      return editor.TextMarkerFactory.CreateMessageBubbleLineMarker (editor);
+    }
 
 
-		#endregion
+    #endregion
 
-		#region Segment marker
-		public static ITextSegmentMarker CreateUsageMarker (TextEditor editor, Usage usage)
-		{
-			return editor.TextMarkerFactory.CreateUsageMarker (editor, usage);
-		}
+    #region Segment marker
+    public static ITextSegmentMarker CreateUsageMarker (TextEditor editor, Usage usage)
+    {
+      return editor.TextMarkerFactory.CreateUsageMarker (editor, usage);
+    }
 
-		public static ILinkTextMarker CreateLinkMarker (TextEditor editor, int offset, int length, Action<LinkRequest> activateLink)
-		{
-			return editor.TextMarkerFactory.CreateLinkMarker (editor, offset, length, activateLink);
-		}
+    public static ILinkTextMarker CreateLinkMarker (TextEditor editor, int offset, int length, Action<LinkRequest> activateLink)
+    {
+      return editor.TextMarkerFactory.CreateLinkMarker (editor, offset, length, activateLink);
+    }
 
-		public static ILinkTextMarker CreateLinkMarker (TextEditor editor, ISegment segment, Action<LinkRequest> activateLink)
-		{
-			if (segment == null)
-				throw new ArgumentNullException ("segment");
-			return editor.TextMarkerFactory.CreateLinkMarker (editor, segment.Offset, segment.Length, activateLink);
-		}
+    public static ILinkTextMarker CreateLinkMarker (TextEditor editor, ISegment segment, Action<LinkRequest> activateLink)
+    {
+      if (segment == null)
+        throw new ArgumentNullException ("segment");
+      return editor.TextMarkerFactory.CreateLinkMarker (editor, segment.Offset, segment.Length, activateLink);
+    }
 
-		public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, int offset, int length)
-		{
-			return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, null, offset, length);
-		}
+    public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, int offset, int length)
+    {
+      return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, null, offset, length);
+    }
 
-		public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, ISegment segment)
-		{
-			if (segment == null)
-				throw new ArgumentNullException ("segment");
-			return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, null, segment.Offset, segment.Length);
-		}
+    public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, ISegment segment)
+    {
+      if (segment == null)
+        throw new ArgumentNullException ("segment");
+      return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, null, segment.Offset, segment.Length);
+    }
 
-		public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor color, int offset, int length)
-		{
-			return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, color, offset, length);
-		}
+    public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor color, int offset, int length)
+    {
+      return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, color, offset, length);
+    }
 
-		public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor color, ISegment segment)
-		{
-			if (segment == null)
-				throw new ArgumentNullException ("segment");
-			return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, color, segment.Offset, segment.Length);
-		}
+    public static IGenericTextSegmentMarker CreateGenericTextSegmentMarker (TextEditor editor, TextSegmentMarkerEffect effect, HslColor color, ISegment segment)
+    {
+      if (segment == null)
+        throw new ArgumentNullException ("segment");
+      return editor.TextMarkerFactory.CreateGenericTextSegmentMarker (editor, effect, color, segment.Offset, segment.Length);
+    }
 
-		public static ISmartTagMarker CreateSmartTagMarker (TextEditor editor, int offset, DocumentLocation realLocation)
-		{
-			return editor.TextMarkerFactory.CreateSmartTagMarker (editor, offset, realLocation);
-		}
+    public static ISmartTagMarker CreateSmartTagMarker (TextEditor editor, int offset, DocumentLocation realLocation)
+    {
+      return editor.TextMarkerFactory.CreateSmartTagMarker (editor, offset, realLocation);
+    }
 
-		static bool IsIdentifierPart (char ch)
-		{
-			return char.IsLetterOrDigit (ch) || ch == '_';
-		}
+    static bool IsIdentifierPart (char ch)
+    {
+      return char.IsLetterOrDigit (ch) || ch == '_';
+    }
 
-		public static IErrorMarker CreateErrorMarker (TextEditor editor, Error info)
-		{
-			int offset    = editor.LocationToOffset (info.Region.BeginLine, info.Region.BeginColumn);
-			int endOffset = editor.LocationToOffset (info.Region.EndLine, info.Region.EndColumn);
-			if (endOffset <= offset) {
-				endOffset = offset + 1;
-				while (endOffset < editor.Length && IsIdentifierPart (editor.GetCharAt (endOffset))) {
-					endOffset++;
-				}
-				if (endOffset == offset + 1) {
-					if (endOffset > 0 && endOffset - 1 < editor.Length) {
-						var c = editor.GetCharAt (endOffset - 1);
-						while ((c == '\n' || c == '\r') && endOffset < editor.Length) {
-							c = editor.GetCharAt (endOffset);
-							endOffset++;
-						}
-					} else {
-						endOffset = editor.Length;
-					}
-				}
-			}
-			return editor.TextMarkerFactory.CreateErrorMarker (editor, info, offset, endOffset - offset);
-		}
-		#endregion
-	}
+    public static IErrorMarker CreateErrorMarker (TextEditor editor, Error info)
+    {
+      int offset    = editor.LocationToOffset (info.Region.BeginLine, info.Region.BeginColumn);
+      int endOffset = editor.LocationToOffset (info.Region.EndLine, info.Region.EndColumn);
+      if (endOffset <= offset) {
+        endOffset = offset + 1;
+        while (endOffset < editor.Length && IsIdentifierPart (editor.GetCharAt (endOffset))) {
+          endOffset++;
+        }
+        if (endOffset == offset + 1) {
+          if (endOffset > 0 && endOffset - 1 < editor.Length) {
+            var c = editor.GetCharAt (endOffset - 1);
+            while ((c == '\n' || c == '\r') && endOffset < editor.Length) {
+              c = editor.GetCharAt (endOffset);
+              endOffset++;
+            }
+          } else {
+            endOffset = editor.Length;
+          }
+        }
+      }
+      return editor.TextMarkerFactory.CreateErrorMarker (editor, info, offset, endOffset - offset);
+    }
+    #endregion
+  }
 }

@@ -28,12 +28,12 @@ using System.Windows.Controls;
 
 namespace WindowsPlatform.MainToolbar
 {
-	public partial class SimpleMenuItem : MenuItem
-	{
-		public SimpleMenuItem ()
-		{
-			InitializeComponent();
-		}
-	}
+  public partial class SimpleMenuItem : MenuItem
+  {
+    public SimpleMenuItem ()
+    {
+      InitializeComponent();
+    }
+  }
 }
 

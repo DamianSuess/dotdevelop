@@ -27,9 +27,9 @@ using System;
 
 namespace MonoDevelop.MacIntegration
 {
-	static class MacPlatformSettings
-	{
-		public static bool UseNSUrlSessionHandler { get; } =
-			string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("MD_HTTP_CLIENT_HANDLER_ENABLED"));
-	}
+  static class MacPlatformSettings
+  {
+    public static bool UseNSUrlSessionHandler { get; } =
+      string.IsNullOrEmpty (Environment.GetEnvironmentVariable ("MD_HTTP_CLIENT_HANDLER_ENABLED"));
+  }
 }

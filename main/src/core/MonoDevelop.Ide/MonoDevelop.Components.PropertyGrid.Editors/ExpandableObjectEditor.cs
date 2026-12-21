@@ -36,26 +36,26 @@ using Gtk;
 
 namespace MonoDevelop.Components.PropertyGrid.PropertyEditors
 {
-	class ExpandableObjectEditor : PropertyEditorCell
-	{
-		protected override string GetValueMarkup ()
-		{
-			string val;
-			if (Property.Converter.CanConvertTo (Context, typeof(string)))
-				val = Property.Converter.ConvertToString (Context, Value);
-			else
-				val = Value != null ? Value.ToString () : "";
-			
-			return "<b>" + GLib.Markup.EscapeText (val) + "</b>";
-		}
-		
-		protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, StateType state)
-		{
-			if (Property.Converter.CanConvertTo (Context, typeof(string)) && Property.Converter.CanConvertFrom (Context, typeof(string)))
-				return new PropertyTextEditor ();
-			else
-				return null;
-		}
+  class ExpandableObjectEditor : PropertyEditorCell
+  {
+    protected override string GetValueMarkup ()
+    {
+      string val;
+      if (Property.Converter.CanConvertTo (Context, typeof(string)))
+        val = Property.Converter.ConvertToString (Context, Value);
+      else
+        val = Value != null ? Value.ToString () : "";
+      
+      return "<b>" + GLib.Markup.EscapeText (val) + "</b>";
+    }
+    
+    protected override IPropertyEditor CreateEditor (Gdk.Rectangle cell_area, StateType state)
+    {
+      if (Property.Converter.CanConvertTo (Context, typeof(string)) && Property.Converter.CanConvertFrom (Context, typeof(string)))
+        return new PropertyTextEditor ();
+      else
+        return null;
+    }
 
-	}
+  }
 }

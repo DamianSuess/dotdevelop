@@ -28,30 +28,30 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Templates
 {
-	public class TestableWizardPage : WizardPage
-	{
-		protected override object CreateNativeWidget<T> ()
-		{
-			return new Gtk.EventBox ();
-		}
+  public class TestableWizardPage : WizardPage
+  {
+    protected override object CreateNativeWidget<T> ()
+    {
+      return new Gtk.EventBox ();
+    }
 
-		public int PageNumber;
+    public int PageNumber;
 
-		public override string Title {
-			get { return string.Format ("Page {0}", PageNumber); }
-		}
+    public override string Title {
+      get { return string.Format ("Page {0}", PageNumber); }
+    }
 
-		public bool IsDisposed;
+    public bool IsDisposed;
 
-		protected override void Dispose (bool disposing)
-		{
-			IsDisposed = true;
-		}
+    protected override void Dispose (bool disposing)
+    {
+      IsDisposed = true;
+    }
 
-		public override string ToString ()
-		{
-			return string.Format ("[WizardPage: Title={0}]", Title);
-		}
-	}
+    public override string ToString ()
+    {
+      return string.Format ("[WizardPage: Title={0}]", Title);
+    }
+  }
 }
 

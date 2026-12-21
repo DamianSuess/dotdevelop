@@ -28,10 +28,10 @@ using System;
 
 namespace Xwt
 {
-	public interface IContainerEventSink<T>
-	{
-		void ChildChanged (T child, string hint);
-		void ChildReplaced (T child, Widget oldWidget, Widget newWidget);
-	}
+  public interface IContainerEventSink<T>
+  {
+    void ChildChanged (T child, string hint);
+    void ChildReplaced (T child, Widget oldWidget, Widget newWidget);
+  }
 }
 

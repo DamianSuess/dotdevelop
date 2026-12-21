@@ -33,38 +33,38 @@ using System.Globalization;
 
 namespace MonoDevelop.CodeIssues
 {
-	class DiagnosticResult : Result
-	{
-		readonly Diagnostic diagnostic;
+  class DiagnosticResult : Result
+  {
+    readonly Diagnostic diagnostic;
 
-		public Diagnostic Diagnostic {
-			get {
-				return diagnostic;
-			}
-		}
+    public Diagnostic Diagnostic {
+      get {
+        return diagnostic;
+      }
+    }
 
-		public DiagnosticResult (Diagnostic diagnostic) : base (diagnostic.Location.SourceSpan, diagnostic.GetMessage ())
-		{
-			if (diagnostic == null)
-				throw new ArgumentNullException (nameof (diagnostic));
-			this.diagnostic = diagnostic;
+    public DiagnosticResult (Diagnostic diagnostic) : base (diagnostic.Location.SourceSpan, diagnostic.GetMessage ())
+    {
+      if (diagnostic == null)
+        throw new ArgumentNullException (nameof (diagnostic));
+      this.diagnostic = diagnostic;
 
-			SetSeverity (diagnostic.Severity, GetIssueMarker ()); 
-		}
+      SetSeverity (diagnostic.Severity, GetIssueMarker ()); 
+    }
 
-		internal static bool DescriptorHasTag (DiagnosticDescriptor desc, string tag)
-		{
-			return desc.CustomTags.Any (c => CultureInfo.InvariantCulture.CompareInfo.Compare (c, tag) == 0);
-		}
+    internal static bool DescriptorHasTag (DiagnosticDescriptor desc, string tag)
+    {
+      return desc.CustomTags.Any (c => CultureInfo.InvariantCulture.CompareInfo.Compare (c, tag) == 0);
+    }
 
-		IssueMarker GetIssueMarker ()
-		{
-			if (DescriptorHasTag (diagnostic.Descriptor, WellKnownDiagnosticTags.Unnecessary))
-				return IssueMarker.GrayOut;
-			if (diagnostic.Severity == DiagnosticSeverity.Info)
-				return IssueMarker.DottedLine;
-			return IssueMarker.WavedLine;
-		}
-	}
+    IssueMarker GetIssueMarker ()
+    {
+      if (DescriptorHasTag (diagnostic.Descriptor, WellKnownDiagnosticTags.Unnecessary))
+        return IssueMarker.GrayOut;
+      if (diagnostic.Severity == DiagnosticSeverity.Info)
+        return IssueMarker.DottedLine;
+      return IssueMarker.WavedLine;
+    }
+  }
 }
 

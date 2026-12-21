@@ -1,10 +1,10 @@
 namespace System.Windows
 {
-	public  class DragEventArgs  : System.Windows.RoutedEventArgs
-	{
+  public  class DragEventArgs  : System.Windows.RoutedEventArgs
+  {
 
 
 
 
-	}
+  }
 }

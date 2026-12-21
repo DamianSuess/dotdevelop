@@ -32,69 +32,69 @@ using MonoDevelop.Ide.Editor;
 
 namespace MonoDevelop.AspNet.Html
 {
-	sealed class HtmlEditorExtension : BaseHtmlEditorExtension
-	{
-		//copied from MoonlightEditorExtension
-		#region Document outline
-		
-		protected override void RefillOutlineStore (ParsedDocument doc, Gtk.TreeStore store)
-		{
-			XDocument xdoc = ((MonoDevelop.Xml.Editor.XmlParsedDocument)doc).XDocument;
-			if (xdoc == null)
-				return;
-//			Gtk.TreeIter iter = outlineTreeStore.AppendValues (System.IO.Path.GetFileName (CU.Document.FilePath), p);
-			BuildTreeChildren (store, Gtk.TreeIter.Zero, xdoc);
-		}
-		
-		protected override void InitializeOutlineColumns (MonoDevelop.Ide.Gui.Components.PadTreeView outlineTree)
-		{
-			outlineTree.TextRenderer.Xpad = 0;
-			outlineTree.TextRenderer.Ypad = 0;
-			outlineTree.AppendColumn ("Node", outlineTree.TextRenderer, OutlineTreeDataFunc);
-		}
-		
-		protected override void OutlineSelectionChanged (object selection)
-		{
-			SelectNode ((XNode)selection);
-		}
-		
-		static void BuildTreeChildren (Gtk.TreeStore store, Gtk.TreeIter parent, XContainer p)
-		{
-			foreach (XNode n in p.Nodes) {
-				Gtk.TreeIter childIter;
-				if (!parent.Equals (Gtk.TreeIter.Zero))
-					childIter = store.AppendValues (parent, n);
-				else
-					childIter = store.AppendValues (n);
-				
-				XContainer c = n as XContainer;
-				if (c != null && c.FirstChild != null)
-					BuildTreeChildren (store, childIter, c);
-			}
-		}
-		
-		void OutlineTreeDataFunc (Gtk.TreeViewColumn column, Gtk.CellRenderer cell, Gtk.ITreeModel model, Gtk.TreeIter iter)
-		{
-			Gtk.CellRendererText txtRenderer = (Gtk.CellRendererText) cell;
-			XNode n = (XNode) model.GetValue (iter, 0);
-			txtRenderer.Text = n.FriendlyPathRepresentation;
-		}
-		
-		new void SelectNode (XNode n)
-		{
-			var region = n.Region;
-			
-			XElement el = n as XElement;
-			if (el != null && el.IsClosed && el.ClosingTag.Region.End > region.End) {
-				region = new DocumentRegion (region.Begin, el.ClosingTag.Region.End);
-			}
-			
-			int s = Editor.LocationToOffset (region.BeginLine, region.BeginColumn );
-			int e = Editor.LocationToOffset (region.EndLine, region.EndColumn);
-			if (e > s && s > -1)
-				Editor.SetSelection (s, e);
-		}
-		
-		#endregion
-	}
+  sealed class HtmlEditorExtension : BaseHtmlEditorExtension
+  {
+    //copied from MoonlightEditorExtension
+    #region Document outline
+    
+    protected override void RefillOutlineStore (ParsedDocument doc, Gtk.TreeStore store)
+    {
+      XDocument xdoc = ((MonoDevelop.Xml.Editor.XmlParsedDocument)doc).XDocument;
+      if (xdoc == null)
+        return;
+//      Gtk.TreeIter iter = outlineTreeStore.AppendValues (System.IO.Path.GetFileName (CU.Document.FilePath), p);
+      BuildTreeChildren (store, Gtk.TreeIter.Zero, xdoc);
+    }
+    
+    protected override void InitializeOutlineColumns (MonoDevelop.Ide.Gui.Components.PadTreeView outlineTree)
+    {
+      outlineTree.TextRenderer.Xpad = 0;
+      outlineTree.TextRenderer.Ypad = 0;
+      outlineTree.AppendColumn ("Node", outlineTree.TextRenderer, OutlineTreeDataFunc);
+    }
+    
+    protected override void OutlineSelectionChanged (object selection)
+    {
+      SelectNode ((XNode)selection);
+    }
+    
+    static void BuildTreeChildren (Gtk.TreeStore store, Gtk.TreeIter parent, XContainer p)
+    {
+      foreach (XNode n in p.Nodes) {
+        Gtk.TreeIter childIter;
+        if (!parent.Equals (Gtk.TreeIter.Zero))
+          childIter = store.AppendValues (parent, n);
+        else
+          childIter = store.AppendValues (n);
+        
+        XContainer c = n as XContainer;
+        if (c != null && c.FirstChild != null)
+          BuildTreeChildren (store, childIter, c);
+      }
+    }
+    
+    void OutlineTreeDataFunc (Gtk.TreeViewColumn column, Gtk.CellRenderer cell, Gtk.ITreeModel model, Gtk.TreeIter iter)
+    {
+      Gtk.CellRendererText txtRenderer = (Gtk.CellRendererText) cell;
+      XNode n = (XNode) model.GetValue (iter, 0);
+      txtRenderer.Text = n.FriendlyPathRepresentation;
+    }
+    
+    new void SelectNode (XNode n)
+    {
+      var region = n.Region;
+      
+      XElement el = n as XElement;
+      if (el != null && el.IsClosed && el.ClosingTag.Region.End > region.End) {
+        region = new DocumentRegion (region.Begin, el.ClosingTag.Region.End);
+      }
+      
+      int s = Editor.LocationToOffset (region.BeginLine, region.BeginColumn );
+      int e = Editor.LocationToOffset (region.EndLine, region.EndColumn);
+      if (e > s && s > -1)
+        Editor.SetSelection (s, e);
+    }
+    
+    #endregion
+  }
 }

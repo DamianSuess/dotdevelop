@@ -34,116 +34,116 @@ using MonoDevelop.Ide.Gui.Shell;
 
 namespace IdeUnitTests
 {
-	public class MockShell: IShell
-	{
-		List<MockShellWindow> windows = new List<MockShellWindow> ();
+  public class MockShell: IShell
+  {
+    List<MockShellWindow> windows = new List<MockShellWindow> ();
 
-		MockShellWindow activeWindow;
-		MockShellNotebook mainNotebook = new MockShellNotebook ();
+    MockShellWindow activeWindow;
+    MockShellNotebook mainNotebook = new MockShellNotebook ();
 
-		EventHandler<WindowReorderedEventArgs> windowReordered;
-		EventHandler<NotebookEventArgs> notebookClosed;
+    EventHandler<WindowReorderedEventArgs> windowReordered;
+    EventHandler<NotebookEventArgs> notebookClosed;
 
-		public MockShell ()
-		{
-		}
+    public MockShell ()
+    {
+    }
 
-		public List<MockShellWindow> Windows {
-			get {
-				return windows;
-			}
-		}
+    public List<MockShellWindow> Windows {
+      get {
+        return windows;
+      }
+    }
 
-		event EventHandler<WindowReorderedEventArgs> IShell.WindowReordered {
-			add { windowReordered += value; }
-			remove { windowReordered -= value; }
-		}
+    event EventHandler<WindowReorderedEventArgs> IShell.WindowReordered {
+      add { windowReordered += value; }
+      remove { windowReordered -= value; }
+    }
 
-		event EventHandler<NotebookEventArgs> IShell.NotebookClosed {
-			add { notebookClosed += value; }
-			remove { notebookClosed -= value; }
-		}
+    event EventHandler<NotebookEventArgs> IShell.NotebookClosed {
+      add { notebookClosed += value; }
+      remove { notebookClosed -= value; }
+    }
 
-		public MockShellWindow ActiveWorkbenchWindow {
-			get {
-				return activeWindow;
-			} set {
-				if (activeWindow != value) {
-					activeWindow = value;
-					OnActiveWindowChanged ();
-				}
-			}
-		}
+    public MockShellWindow ActiveWorkbenchWindow {
+      get {
+        return activeWindow;
+      } set {
+        if (activeWindow != value) {
+          activeWindow = value;
+          OnActiveWindowChanged ();
+        }
+      }
+    }
 
-		IWorkbenchWindow IShell.ActiveWorkbenchWindow => activeWindow;
+    IWorkbenchWindow IShell.ActiveWorkbenchWindow => activeWindow;
 
-		public event EventHandler ActiveWorkbenchWindowChanged;
+    public event EventHandler ActiveWorkbenchWindowChanged;
 
-		public void Close ()
-		{
-			foreach (var v in windows.ToArray ())
-				CloseView (v);
-		}
+    public void Close ()
+    {
+      foreach (var v in windows.ToArray ())
+        CloseView (v);
+    }
 
-		public void CloseView (MockShellWindow window)
-		{
-			int i = windows.IndexOf (window);
-			if (i != -1) {
-				windows.RemoveAt (i);
-				if (activeWindow == window) {
-					if (windows.Count == 0) {
-						activeWindow = null;
-					} else {
-						if (i >= windows.Count)
-							i--;
-						activeWindow = (MockShellWindow)windows [i];
-					}
-					OnActiveWindowChanged ();
-				}
-			}
-		}
+    public void CloseView (MockShellWindow window)
+    {
+      int i = windows.IndexOf (window);
+      if (i != -1) {
+        windows.RemoveAt (i);
+        if (activeWindow == window) {
+          if (windows.Count == 0) {
+            activeWindow = null;
+          } else {
+            if (i >= windows.Count)
+              i--;
+            activeWindow = (MockShellWindow)windows [i];
+          }
+          OnActiveWindowChanged ();
+        }
+      }
+    }
 
-		public event EventHandler PresentCalled;
+    public event EventHandler PresentCalled;
 
-		void OnActiveWindowChanged ()
-		{
-			ActiveWorkbenchWindowChanged?.Invoke (this, EventArgs.Empty);
-		}
+    void OnActiveWindowChanged ()
+    {
+      ActiveWorkbenchWindowChanged?.Invoke (this, EventArgs.Empty);
+    }
 
-		Task<IWorkbenchWindow> IShell.ShowView (DocumentController controller, IShellNotebook notebook, object viewCommandHandler)
-		{
-			var nb = ((MockShellNotebook)notebook) ?? mainNotebook;
-			var view = new MockShellWindow (this, controller, nb);
-			windows.Add (view);
-			if (nb.ActiveWindow == null)
-				nb.ActiveWindow = view;
-			return Task.FromResult<IWorkbenchWindow> (view);
-		}
+    Task<IWorkbenchWindow> IShell.ShowView (DocumentController controller, IShellNotebook notebook, object viewCommandHandler)
+    {
+      var nb = ((MockShellNotebook)notebook) ?? mainNotebook;
+      var view = new MockShellWindow (this, controller, nb);
+      windows.Add (view);
+      if (nb.ActiveWindow == null)
+        nb.ActiveWindow = view;
+      return Task.FromResult<IWorkbenchWindow> (view);
+    }
 
-		void IShell.CloseView (IWorkbenchWindow window, bool animate)
-		{
-			CloseView ((MockShellWindow)window);
-		}
+    void IShell.CloseView (IWorkbenchWindow window, bool animate)
+    {
+      CloseView ((MockShellWindow)window);
+    }
 
-		public void Present ()
-		{
-			PresentCalled?.Invoke (this, EventArgs.Empty);
-		}
+    public void Present ()
+    {
+      PresentCalled?.Invoke (this, EventArgs.Empty);
+    }
 
-		public Task ShowDocument (Document document)
-		{
-			foreach (var w in windows)
-				if (w.Document == document)
-					return w.Show ();
-			return Task.CompletedTask;
-		}
+    public Task ShowDocument (Document document)
+    {
+      foreach (var w in windows)
+        if (w.Document == document)
+          return w.Show ();
+      return Task.CompletedTask;
+    }
 
-		public MockShellWindow GetWindow (Document document)
-		{
-			foreach (var w in windows)
-				if (w.Document == document)
-					return w;
-			return null;
-		}
-	}
+    public MockShellWindow GetWindow (Document document)
+    {
+      foreach (var w in windows)
+        if (w.Document == document)
+          return w;
+      return null;
+    }
+  }
 }

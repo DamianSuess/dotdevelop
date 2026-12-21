@@ -30,91 +30,91 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class NotebookBackend: WidgetBackend, INotebookBackend
-	{
-		public NotebookBackend ()
-		{
-			Widget = new Gtk.Notebook ();
-			Widget.Scrollable = true;
-			Widget.Show ();
-		}
-		
-		new Gtk.Notebook Widget {
-			get { return (Gtk.Notebook)base.Widget; }
-			set { base.Widget = value; }
-		}
+  public class NotebookBackend: WidgetBackend, INotebookBackend
+  {
+    public NotebookBackend ()
+    {
+      Widget = new Gtk.Notebook ();
+      Widget.Scrollable = true;
+      Widget.Show ();
+    }
+    
+    new Gtk.Notebook Widget {
+      get { return (Gtk.Notebook)base.Widget; }
+      set { base.Widget = value; }
+    }
 
-		public override void EnableEvent (object eventId)
-		{
-			if (eventId is NotebookEvent) {
-				NotebookEvent ev = (NotebookEvent) eventId;
-				if (ev == NotebookEvent.CurrentTabChanged) {
-					Widget.SwitchPage += HandleWidgetSwitchPage;
-				}
-			}
-			base.EnableEvent (eventId);
-		}
-		
-		public override void DisableEvent (object eventId)
-		{
-			if (eventId is NotebookEvent) {
-				NotebookEvent ev = (NotebookEvent) eventId;
-				if (ev == NotebookEvent.CurrentTabChanged) {
-					Widget.SwitchPage -= HandleWidgetSwitchPage;
-				}
-			}
-			base.DisableEvent (eventId);
-		}
+    public override void EnableEvent (object eventId)
+    {
+      if (eventId is NotebookEvent) {
+        NotebookEvent ev = (NotebookEvent) eventId;
+        if (ev == NotebookEvent.CurrentTabChanged) {
+          Widget.SwitchPage += HandleWidgetSwitchPage;
+        }
+      }
+      base.EnableEvent (eventId);
+    }
+    
+    public override void DisableEvent (object eventId)
+    {
+      if (eventId is NotebookEvent) {
+        NotebookEvent ev = (NotebookEvent) eventId;
+        if (ev == NotebookEvent.CurrentTabChanged) {
+          Widget.SwitchPage -= HandleWidgetSwitchPage;
+        }
+      }
+      base.DisableEvent (eventId);
+    }
 
-		void HandleWidgetSwitchPage (object o, Gtk.SwitchPageArgs args)
-		{
-			((INotebookEventSink)EventSink).OnCurrentTabChanged ();
-		}
-		
-		public void Add (IWidgetBackend widget, NotebookTab tab)
-		{
-			Widget.AppendPage (GetWidgetWithPlacement (widget), CreateLabel (tab));
-		}
+    void HandleWidgetSwitchPage (object o, Gtk.SwitchPageArgs args)
+    {
+      ((INotebookEventSink)EventSink).OnCurrentTabChanged ();
+    }
+    
+    public void Add (IWidgetBackend widget, NotebookTab tab)
+    {
+      Widget.AppendPage (GetWidgetWithPlacement (widget), CreateLabel (tab));
+    }
 
-		public void Remove (IWidgetBackend widget)
-		{
-			Widget.Remove (GetWidgetWithPlacement (widget));
-		}
-		
-		public void UpdateLabel (NotebookTab tab, string hint)
-		{
-			IWidgetBackend widget = (IWidgetBackend) Toolkit.GetBackend (tab.Child);
-			Widget.SetTabLabel (GetWidget (widget), CreateLabel (tab));
-		}
-		
-		public int CurrentTab {
-			get {
-				return Widget.CurrentPage;
-			}
-			set {
-				Widget.CurrentPage = value;
-			}
-		}
+    public void Remove (IWidgetBackend widget)
+    {
+      Widget.Remove (GetWidgetWithPlacement (widget));
+    }
+    
+    public void UpdateLabel (NotebookTab tab, string hint)
+    {
+      IWidgetBackend widget = (IWidgetBackend) Toolkit.GetBackend (tab.Child);
+      Widget.SetTabLabel (GetWidget (widget), CreateLabel (tab));
+    }
+    
+    public int CurrentTab {
+      get {
+        return Widget.CurrentPage;
+      }
+      set {
+        Widget.CurrentPage = value;
+      }
+    }
 
-		public Xwt.NotebookTabOrientation TabOrientation {
-			get {
-				Xwt.NotebookTabOrientation tabPos = Xwt.NotebookTabOrientation.Top;
-				Enum.TryParse (Widget.TabPos.ToString (), out tabPos);
-				return tabPos;
-			}
-			set {
-				Gtk.PositionType tabPos = Gtk.PositionType.Top;
-				Enum.TryParse (value.ToString (), out tabPos);
-				Widget.TabPos = tabPos;
-			}
-		}
-		
-		Gtk.Widget CreateLabel (NotebookTab tab)
-		{
-			Gtk.Label label = new Gtk.Label (tab.Label);
-			label.Show ();
-			return label;
-		}
-	}
+    public Xwt.NotebookTabOrientation TabOrientation {
+      get {
+        Xwt.NotebookTabOrientation tabPos = Xwt.NotebookTabOrientation.Top;
+        Enum.TryParse (Widget.TabPos.ToString (), out tabPos);
+        return tabPos;
+      }
+      set {
+        Gtk.PositionType tabPos = Gtk.PositionType.Top;
+        Enum.TryParse (value.ToString (), out tabPos);
+        Widget.TabPos = tabPos;
+      }
+    }
+    
+    Gtk.Widget CreateLabel (NotebookTab tab)
+    {
+      Gtk.Label label = new Gtk.Label (tab.Label);
+      label.Show ();
+      return label;
+    }
+  }
 }
 

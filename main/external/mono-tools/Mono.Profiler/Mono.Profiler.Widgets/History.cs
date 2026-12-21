@@ -29,203 +29,203 @@ using System.Xml.Serialization;
 
 namespace Mono.Profiler.Widgets {
 
-	public class LogInfo {
+  public class LogInfo {
 
-		string detail;
-		string filename;
+    string detail;
+    string filename;
 
-		public LogInfo () {}
+    public LogInfo () {}
 
-		public LogInfo (string filename, string detail)
-		{
-			this.filename = filename;
-			this.detail = detail;
-		}
+    public LogInfo (string filename, string detail)
+    {
+      this.filename = filename;
+      this.detail = detail;
+    }
 
-		public string Caption {
-			get { return Path.GetFileName (Filename); }
-		}
+    public string Caption {
+      get { return Path.GetFileName (Filename); }
+    }
 
-		[XmlAttribute]
-		public string Detail {
-			get { return detail; }
-			set { detail = value; OnChanged (); }
-		}
+    [XmlAttribute]
+    public string Detail {
+      get { return detail; }
+      set { detail = value; OnChanged (); }
+    }
 
-		[XmlAttribute]
-		public string Filename {
-			get { return filename; }
-			set { filename = value; OnChanged (); }
-		}
+    [XmlAttribute]
+    public string Filename {
+      get { return filename; }
+      set { filename = value; OnChanged (); }
+    }
 
-		public event EventHandler Changed;
+    public event EventHandler Changed;
 
-		void OnChanged ()
-		{
-			if (Changed != null)
-				Changed (this, EventArgs.Empty);
-		}
-	}
+    void OnChanged ()
+    {
+      if (Changed != null)
+        Changed (this, EventArgs.Empty);
+    }
+  }
 
-	public class LogInfoList : IEnumerable {
+  public class LogInfoList : IEnumerable {
 
-		int max_items = 5;
-		List<LogInfo> list = new List<LogInfo> ();
+    int max_items = 5;
+    List<LogInfo> list = new List<LogInfo> ();
 
-		public int Count {
-			get { return list.Count; }
-		}
+    public int Count {
+      get { return list.Count; }
+    }
 
-		public LogInfo this [int index] {
-			get { return list [index]; }
-		}
+    public LogInfo this [int index] {
+      get { return list [index]; }
+    }
 
-		public IEnumerator GetEnumerator ()
-		{
-			return list.GetEnumerator ();
-		}
+    public IEnumerator GetEnumerator ()
+    {
+      return list.GetEnumerator ();
+    }
 
-		public event EventHandler Changed;
+    public event EventHandler Changed;
 
-		void OnChanged ()
-		{
-			if (Changed != null)
-				Changed (this, EventArgs.Empty);
-		}
+    void OnChanged ()
+    {
+      if (Changed != null)
+        Changed (this, EventArgs.Empty);
+    }
 
-		// Used by XmlSerializer
-		public void Add (object obj)
-		{
-			LogInfo info = obj as LogInfo;
-			if (info != null && File.Exists (info.Filename)) {
-				list.Add (obj as LogInfo);
-				OnChanged ();
-			}
-		}
+    // Used by XmlSerializer
+    public void Add (object obj)
+    {
+      LogInfo info = obj as LogInfo;
+      if (info != null && File.Exists (info.Filename)) {
+        list.Add (obj as LogInfo);
+        OnChanged ();
+      }
+    }
 
-		public void Prepend (LogInfo info)
-		{
-			list.Remove (info);
-			list.Insert (0, info);
-			while (list.Count > max_items)
-				list.RemoveAt (max_items);
-			OnChanged ();
-		}
-	}
-		
-	public class ProfileConfigList : IEnumerable {
+    public void Prepend (LogInfo info)
+    {
+      list.Remove (info);
+      list.Insert (0, info);
+      while (list.Count > max_items)
+        list.RemoveAt (max_items);
+      OnChanged ();
+    }
+  }
+    
+  public class ProfileConfigList : IEnumerable {
 
-		int max_items = 5;
-		List<ProfileConfiguration> list = new List<ProfileConfiguration> ();
+    int max_items = 5;
+    List<ProfileConfiguration> list = new List<ProfileConfiguration> ();
 
-		public int Count {
-			get { return list.Count; }
-		}
+    public int Count {
+      get { return list.Count; }
+    }
 
-		public ProfileConfiguration this [int index] {
-			get { return list [index]; }
-		}
+    public ProfileConfiguration this [int index] {
+      get { return list [index]; }
+    }
 
-		public IEnumerator GetEnumerator ()
-		{
-			return list.GetEnumerator ();
-		}
+    public IEnumerator GetEnumerator ()
+    {
+      return list.GetEnumerator ();
+    }
 
-		public event EventHandler Changed;
+    public event EventHandler Changed;
 
-		void OnChanged ()
-		{
-			if (Changed != null)
-				Changed (this, EventArgs.Empty);
-		}
+    void OnChanged ()
+    {
+      if (Changed != null)
+        Changed (this, EventArgs.Empty);
+    }
 
-		// Used by XmlSerializer
-		public void Add (object obj)
-		{
-			ProfileConfiguration config = obj as ProfileConfiguration;
-			if (config != null) {
-				list.Add (config);
-				OnChanged ();
-			}
-		}
+    // Used by XmlSerializer
+    public void Add (object obj)
+    {
+      ProfileConfiguration config = obj as ProfileConfiguration;
+      if (config != null) {
+        list.Add (config);
+        OnChanged ();
+      }
+    }
 
-		public void Prepend (ProfileConfiguration config)
-		{
-			list.Remove (config);
-			list.Insert (0, config);
-			while (list.Count > max_items)
-				list.RemoveAt (max_items);
-			OnChanged ();
-		}
-	}
+    public void Prepend (ProfileConfiguration config)
+    {
+      list.Remove (config);
+      list.Insert (0, config);
+      while (list.Count > max_items)
+        list.RemoveAt (max_items);
+      OnChanged ();
+    }
+  }
 
-	public class History {
+  public class History {
 
-		[XmlArray]
-		[XmlArrayItem (ElementName="ProfileConfiguration", Type=typeof (ProfileConfiguration))]
-		public ProfileConfigList Configs;
+    [XmlArray]
+    [XmlArrayItem (ElementName="ProfileConfiguration", Type=typeof (ProfileConfiguration))]
+    public ProfileConfigList Configs;
 
-		[XmlArray]
-		[XmlArrayItem (ElementName="LogInfo", Type=typeof (LogInfo))]
-		public LogInfoList LogFiles;
+    [XmlArray]
+    [XmlArrayItem (ElementName="LogInfo", Type=typeof (LogInfo))]
+    public LogInfoList LogFiles;
 
-		public History ()
-		{
-			LogFiles = new LogInfoList ();
-			LogFiles.Changed += delegate { OnChanged (); };
-			Configs = new ProfileConfigList ();
-			Configs.Changed += delegate { OnChanged (); };
-		}
+    public History ()
+    {
+      LogFiles = new LogInfoList ();
+      LogFiles.Changed += delegate { OnChanged (); };
+      Configs = new ProfileConfigList ();
+      Configs.Changed += delegate { OnChanged (); };
+    }
 
-		public event EventHandler Changed;
+    public event EventHandler Changed;
 
-		void OnChanged ()
-		{
-			if (Changed != null)
-				Changed (this, EventArgs.Empty);
-		}
+    void OnChanged ()
+    {
+      if (Changed != null)
+        Changed (this, EventArgs.Empty);
+    }
 
-		public static History Load ()
-		{
-			string path = Filename;
-			if (!File.Exists (path))
-				return new History ();
+    public static History Load ()
+    {
+      string path = Filename;
+      if (!File.Exists (path))
+        return new History ();
 
-			History result;
-			try {
-				XmlSerializer serializer = new XmlSerializer (typeof (History));
-				XmlTextReader rdr = new XmlTextReader (path);
-				result = (History) serializer.Deserialize (rdr);
-				rdr.Close ();
-			} catch (Exception) {
-				result = new History ();
-			}
+      History result;
+      try {
+        XmlSerializer serializer = new XmlSerializer (typeof (History));
+        XmlTextReader rdr = new XmlTextReader (path);
+        result = (History) serializer.Deserialize (rdr);
+        rdr.Close ();
+      } catch (Exception) {
+        result = new History ();
+      }
 
-			return result;
-		}
+      return result;
+    }
 
-		public void Save ()
-		{
-			try {
-				XmlSerializer serializer = new XmlSerializer (typeof (History));
-				using (FileStream fs = File.Create (Filename))
-					serializer.Serialize (fs, this);
-			} catch (Exception e) {
-				Console.WriteLine (e);
-			}
-		}
+    public void Save ()
+    {
+      try {
+        XmlSerializer serializer = new XmlSerializer (typeof (History));
+        using (FileStream fs = File.Create (Filename))
+          serializer.Serialize (fs, this);
+      } catch (Exception e) {
+        Console.WriteLine (e);
+      }
+    }
 
-		static string filename;
-		static string Filename {
-			get {
-				if (filename == null) {
-					string dir = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData), "emveepee");
-					if (!Directory.Exists (dir))
-						Directory.CreateDirectory (dir);
-					filename = Path.Combine (dir, "history.xml");
-				}
-				return filename;
-			}
-		}
-	}
+    static string filename;
+    static string Filename {
+      get {
+        if (filename == null) {
+          string dir = Path.Combine (Environment.GetFolderPath (Environment.SpecialFolder.ApplicationData), "emveepee");
+          if (!Directory.Exists (dir))
+            Directory.CreateDirectory (dir);
+          filename = Path.Combine (dir, "history.xml");
+        }
+        return filename;
+      }
+    }
+  }
 }

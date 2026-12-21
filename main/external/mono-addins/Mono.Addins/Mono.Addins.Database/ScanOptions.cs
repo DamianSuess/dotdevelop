@@ -29,29 +29,29 @@ using System.IO;
 
 namespace Mono.Addins.Database
 {
-	[Serializable]
-	class ScanOptions
-	{
-		public List<string> FilesToIgnore { get; set; } = new List<string> ();
-		public bool CleanGeneratedAddinScanDataFiles { get; set; }
-		public AddinFileSystemExtension FileSystemExtension { get; set; }
+  [Serializable]
+  class ScanOptions
+  {
+    public List<string> FilesToIgnore { get; set; } = new List<string> ();
+    public bool CleanGeneratedAddinScanDataFiles { get; set; }
+    public AddinFileSystemExtension FileSystemExtension { get; set; }
 
-		public IEnumerable<string> Write ()
-		{
-			yield return FilesToIgnore.Count.ToString ();
-			foreach (var file in FilesToIgnore)
-				yield return file;
-			
-			yield return CleanGeneratedAddinScanDataFiles.ToString ();
-		}
+    public IEnumerable<string> Write ()
+    {
+      yield return FilesToIgnore.Count.ToString ();
+      foreach (var file in FilesToIgnore)
+        yield return file;
+      
+      yield return CleanGeneratedAddinScanDataFiles.ToString ();
+    }
 
-		public void Read (TextReader reader)
-		{
-			int filesToIgnoreCount = int.Parse (reader.ReadLine ());
-			for (int n = 0; n < filesToIgnoreCount; n++)
-				FilesToIgnore.Add (reader.ReadLine ());
-			
-			CleanGeneratedAddinScanDataFiles = bool.Parse (Console.In.ReadLine ());
-		}
-	}
+    public void Read (TextReader reader)
+    {
+      int filesToIgnoreCount = int.Parse (reader.ReadLine ());
+      for (int n = 0; n < filesToIgnoreCount; n++)
+        FilesToIgnore.Add (reader.ReadLine ());
+      
+      CleanGeneratedAddinScanDataFiles = bool.Parse (Console.In.ReadLine ());
+    }
+  }
 }

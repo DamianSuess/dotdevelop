@@ -32,85 +32,85 @@ using System.Threading.Tasks;
 
 namespace MonoDevelop.Projects
 {
-	public class UnknownSolutionItem: SolutionItem
-	{
-		string loadError = string.Empty;
-		bool unloaded;
-		
-		// Store the file name locally to avoid the file format to change it
-		FilePath fileName;
-		
-		public UnknownSolutionItem ()
-		{
-			Initialize (this);
-			IsUnsupportedProject = true;
-		}
+  public class UnknownSolutionItem: SolutionItem
+  {
+    string loadError = string.Empty;
+    bool unloaded;
+    
+    // Store the file name locally to avoid the file format to change it
+    FilePath fileName;
+    
+    public UnknownSolutionItem ()
+    {
+      Initialize (this);
+      IsUnsupportedProject = true;
+    }
 
-		protected override void OnExtensionChainInitialized ()
-		{
-			base.OnExtensionChainInitialized ();
-			NeedsReload = false;
-		}
+    protected override void OnExtensionChainInitialized ()
+    {
+      base.OnExtensionChainInitialized ();
+      NeedsReload = false;
+    }
 
-		public override FilePath FileName {
-			get { return fileName; }
-			set {
-				// Don't allow changing the file name once it is set
-				// File formats may try to change it
-				if (fileName == FilePath.Null) {
-					fileName = value; 
-					NeedsReload = false;
-				}
-			}
-		}
+    public override FilePath FileName {
+      get { return fileName; }
+      set {
+        // Don't allow changing the file name once it is set
+        // File formats may try to change it
+        if (fileName == FilePath.Null) {
+          fileName = value; 
+          NeedsReload = false;
+        }
+      }
+    }
 
-		
-		public string LoadError {
-			get { return loadError; }
-			set { loadError = value; }
-		}
+    
+    public string LoadError {
+      get { return loadError; }
+      set { loadError = value; }
+    }
 
-		public bool UnloadedEntry {
-			get { return unloaded; }
-			set {
-				unloaded = value;
-				if (value)
-					loadError = GettextCatalog.GetString ("Unavailable");
-			}
-		}
+    public bool UnloadedEntry {
+      get { return unloaded; }
+      set {
+        unloaded = value;
+        if (value)
+          loadError = GettextCatalog.GetString ("Unavailable");
+      }
+    }
 
-		protected override string OnGetName ()
-		{
-			if (!FileName.IsNullOrEmpty)
-				return FileName.FileNameWithoutExtension;
-			else
-				return GettextCatalog.GetString ("Unknown entry");
-		}
+    protected override string OnGetName ()
+    {
+      if (!FileName.IsNullOrEmpty)
+        return FileName.FileNameWithoutExtension;
+      else
+        return GettextCatalog.GetString ("Unknown entry");
+    }
 
-		protected override Task<BuildResult> OnClean (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
-		{
-			return Task.FromResult (BuildResult.CreateSuccess ());
-		}
-		
-		protected override Task<BuildResult> OnBuild (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
-		{
-			var r = new BuildResult ();
-			r.AddError ("Project unavailable");
-			return Task.FromResult (r);
-		}
-		
-		protected internal override Task OnSave (ProgressMonitor monitor)
-		{
-			return Task.CompletedTask;
-		}
-	}
+    protected override Task<BuildResult> OnClean (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
+    {
+      return Task.FromResult (BuildResult.CreateSuccess ());
+    }
+    
+    protected override Task<BuildResult> OnBuild (ProgressMonitor monitor, ConfigurationSelector configuration, OperationContext operationContext)
+    {
+      var r = new BuildResult ();
+      r.AddError ("Project unavailable");
+      return Task.FromResult (r);
+    }
+    
+    protected internal override Task OnSave (ProgressMonitor monitor)
+    {
+      return Task.CompletedTask;
+    }
+  }
 
-	public class UnloadedSolutionItem: UnknownSolutionItem
-	{
-		public UnloadedSolutionItem ()
-		{
-			Initialize (this);
-			UnloadedEntry = true;
-		}
-	}
+  public class UnloadedSolutionItem: UnknownSolutionItem
+  {
+    public UnloadedSolutionItem ()
+    {
+      Initialize (this);
+      UnloadedEntry = true;
+    }
+  }
 }

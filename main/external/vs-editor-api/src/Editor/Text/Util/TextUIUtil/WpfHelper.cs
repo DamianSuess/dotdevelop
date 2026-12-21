@@ -46,7 +46,7 @@ namespace Microsoft.VisualStudio.Text.Utilities
 
         public const int LCID_KOREAN = 1042;
 
-        [ThreadStatic]	//Unit tests run each test in its own thread and we can't reused thread managers across threads.
+        [ThreadStatic]  //Unit tests run each test in its own thread and we can't reused thread managers across threads.
         static NativeMethods.ITfThreadMgr _threadMgr;
 
         [ThreadStatic]

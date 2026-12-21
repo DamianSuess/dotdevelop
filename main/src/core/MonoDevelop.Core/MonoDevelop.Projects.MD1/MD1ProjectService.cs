@@ -30,18 +30,18 @@ using MonoDevelop.Core.Serialization;
 
 namespace MonoDevelop.Projects.MD1
 {
-	static class MD1ProjectService
-	{
-		static DataContext dataContext;
+  static class MD1ProjectService
+  {
+    static DataContext dataContext;
 
-		public static DataContext DataContext {
-			get {
-				if (dataContext == null) {
-					dataContext = new DataContext ();
-					Services.ProjectService.InitializeDataContext (dataContext);
-				}
-				return dataContext;
-			}
-		}
-	}
+    public static DataContext DataContext {
+      get {
+        if (dataContext == null) {
+          dataContext = new DataContext ();
+          Services.ProjectService.InitializeDataContext (dataContext);
+        }
+        return dataContext;
+      }
+    }
+  }
 }

@@ -29,82 +29,82 @@ using Xwt.Backends;
 
 namespace Xwt
 {
-	[BackendType (typeof (IPopupWindowBackend))]
-	public class PopupWindow : Window
-	{
-		public enum PopupType
-		{
-			Tooltip,
-			Menu
-		}
+  [BackendType (typeof (IPopupWindowBackend))]
+  public class PopupWindow : Window
+  {
+    public enum PopupType
+    {
+      Tooltip,
+      Menu
+    }
 
-		readonly PopupType type;
+    readonly PopupType type;
 
-		public PopupType Type { get { return type; } }
+    public PopupType Type { get { return type; } }
 
-		public PopupWindow () : this (PopupType.Tooltip)
-		{
-		}
+    public PopupWindow () : this (PopupType.Tooltip)
+    {
+    }
 
-		public PopupWindow (PopupType type) : base (0)
-		{
-			this.type = type;
-			switch (type) {
-			case PopupType.Tooltip:
-			case PopupType.Menu:
-				ShowInTaskbar = false;
-				InitialLocation = WindowLocation.CenterParent;
-				Resizable = false;
-				break;
-			}
-		}
+    public PopupWindow (PopupType type) : base (0)
+    {
+      this.type = type;
+      switch (type) {
+      case PopupType.Tooltip:
+      case PopupType.Menu:
+        ShowInTaskbar = false;
+        InitialLocation = WindowLocation.CenterParent;
+        Resizable = false;
+        break;
+      }
+    }
 
-		protected new class WindowBackendHost : Window.WindowBackendHost
-		{
-			new PopupWindow Parent { get { return (PopupWindow)base.Parent; } }
+    protected new class WindowBackendHost : Window.WindowBackendHost
+    {
+      new PopupWindow Parent { get { return (PopupWindow)base.Parent; } }
 
-			protected override void OnBackendCreated ()
-			{
-				((IPopupWindowBackend)Backend).Initialize (this, Parent.Type);
-				base.OnBackendCreated ();
-			}
-		}
+      protected override void OnBackendCreated ()
+      {
+        ((IPopupWindowBackend)Backend).Initialize (this, Parent.Type);
+        base.OnBackendCreated ();
+      }
+    }
 
-		protected override BackendHost CreateBackendHost ()
-		{
-			return new WindowBackendHost ();
-		}
+    protected override BackendHost CreateBackendHost ()
+    {
+      return new WindowBackendHost ();
+    }
 
-		IPopupWindowBackend Backend {
-			get { return (IPopupWindowBackend)BackendHost.Backend; }
-		}
+    IPopupWindowBackend Backend {
+      get { return (IPopupWindowBackend)BackendHost.Backend; }
+    }
 
-		bool shown;
-		internal override void AdjustSize ()
-		{
-			if (Resizable || !shown) {
-				base.AdjustSize ();
-				shown = true;
-				return;
-			}
-			Size mMinSize, mDecorationsSize;
-			Backend.GetMetrics (out mMinSize, out mDecorationsSize);
+    bool shown;
+    internal override void AdjustSize ()
+    {
+      if (Resizable || !shown) {
+        base.AdjustSize ();
+        shown = true;
+        return;
+      }
+      Size mMinSize, mDecorationsSize;
+      Backend.GetMetrics (out mMinSize, out mDecorationsSize);
 
-			var ws = mDecorationsSize;
-			if (Content != null) {
-				IWidgetSurface s = Content.Surface;
-				ws += s.GetPreferredSize (true);
-			}
-			ws.Width += Padding.HorizontalSpacing;
-			ws.Height += Padding.VerticalSpacing;
+      var ws = mDecorationsSize;
+      if (Content != null) {
+        IWidgetSurface s = Content.Surface;
+        ws += s.GetPreferredSize (true);
+      }
+      ws.Width += Padding.HorizontalSpacing;
+      ws.Height += Padding.VerticalSpacing;
 
-			if (ws.Width<mMinSize.Width)
-				ws.Width = mMinSize.Width;
-			if (ws.Height<mMinSize.Height)
-				ws.Height = mMinSize.Height;
+      if (ws.Width<mMinSize.Width)
+        ws.Width = mMinSize.Width;
+      if (ws.Height<mMinSize.Height)
+        ws.Height = mMinSize.Height;
 
-			Backend.SetSize (ws.Width, ws.Height);
-		}
-	}
+      Backend.SetSize (ws.Width, ws.Height);
+    }
+  }
 }
 

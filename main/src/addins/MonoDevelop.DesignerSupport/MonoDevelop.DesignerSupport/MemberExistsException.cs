@@ -34,95 +34,95 @@
 //using ICSharpCode.NRefactory.TypeSystem;
 //
 //namespace MonoDevelop.DesignerSupport
-//{	
-//	public class MemberExistsException : ErrorInFileException
-//	{
-//		string className;
-//		string memberName;
-//		
-//		MemberType existingMemberType = MemberType.Member;
-//		MemberType newMemberType = MemberType.Member;
-//		
-//		public MemberExistsException (string className, string memberName)
-//			: base (DomRegion.Empty, null)
-//		{
-//			this.className = className;
-//			this.memberName = memberName;
-//		}
-//		
-//		public MemberExistsException (string className, string memberName, MemberType existingMemberType, MemberType newMemberType, DomRegion errorLocation, string fileName)
-//			: base (errorLocation, fileName)
-//		{
-//			this.className = className;
-//			this.memberName = memberName;
-//			this.existingMemberType = existingMemberType;
-//			this.newMemberType = newMemberType;
-//		}
-//		
-//		public MemberExistsException (string className, MemberType newMemberType, System.CodeDom.CodeTypeMember existingMember, DomRegion errorLocation, string fileName)
-//			: this (className, existingMember.Name, newMemberType, GetMemberTypeFromCodeTypeMember (existingMember), errorLocation, fileName)
-//		{
-//		}
-//		
-//		public MemberExistsException (string className, System.CodeDom.CodeTypeMember newMember, MemberType existingMemberType, DomRegion errorLocation, string fileName)
-//			: this (className, newMember.Name, GetMemberTypeFromCodeTypeMember (newMember), existingMemberType, errorLocation, fileName)
-//		{
-//		}
-//		
-//		protected static MemberType GetMemberTypeFromCodeTypeMember (System.CodeDom.CodeTypeMember mem)
-//		{
-//			if (mem is System.CodeDom.CodeMemberEvent)
-//				return MemberType.Event;
-//			else if (mem is System.CodeDom.CodeMemberProperty)
-//				return MemberType.Property;
-//			else if (mem is System.CodeDom.CodeMemberField)
-//				return MemberType.Field;
-//			else if (mem is System.CodeDom.CodeMemberMethod)
-//				return MemberType.Method;
-//			return MemberType.Member;
-//		}
-//		
-//		public string ClassName {
-//			get { return className; }
-//			set { className = value; }
-//		}
-//		
-//		public string MemberName {
-//			get { return memberName; }
-//			set { memberName = value; }
-//		}
-//		
-//		public MemberType ExistingMemberType {
-//			get { return existingMemberType; }
-//			set { existingMemberType = value; }
-//		}
-//		
-//		public MemberType NewMemberType {
-//			get { return newMemberType; }
-//			set { newMemberType = value; }
-//		}
-//		
-//		public override string ToString ()
-//		{
-//			string str;
-//			if (NewMemberType == ExistingMemberType)
-//				str = MonoDevelop.Core.GettextCatalog.GetString ("Cannot add {0} '{1}' to class '{2}', " + 
-//					"because there is already a {3} with that name with an incompatible return type.");
-//			else
-//				str = MonoDevelop.Core.GettextCatalog.GetString ("Cannot add {0} '{1}' to class '{2}', " + 
-//					"because there is already a {3} with that name.");
-//			
-//			return string.Format (str, newMemberType.ToString ().ToLower (), memberName, className, 
-//				existingMemberType.ToString ().ToLower ());
-//		}
-//	}
-//	
-//	public enum MemberType
-//	{
-//		Member,
-//		Field,
-//		Property,
-//		Method,
-//		Event
-//	}
+//{  
+//  public class MemberExistsException : ErrorInFileException
+//  {
+//    string className;
+//    string memberName;
+//    
+//    MemberType existingMemberType = MemberType.Member;
+//    MemberType newMemberType = MemberType.Member;
+//    
+//    public MemberExistsException (string className, string memberName)
+//      : base (DomRegion.Empty, null)
+//    {
+//      this.className = className;
+//      this.memberName = memberName;
+//    }
+//    
+//    public MemberExistsException (string className, string memberName, MemberType existingMemberType, MemberType newMemberType, DomRegion errorLocation, string fileName)
+//      : base (errorLocation, fileName)
+//    {
+//      this.className = className;
+//      this.memberName = memberName;
+//      this.existingMemberType = existingMemberType;
+//      this.newMemberType = newMemberType;
+//    }
+//    
+//    public MemberExistsException (string className, MemberType newMemberType, System.CodeDom.CodeTypeMember existingMember, DomRegion errorLocation, string fileName)
+//      : this (className, existingMember.Name, newMemberType, GetMemberTypeFromCodeTypeMember (existingMember), errorLocation, fileName)
+//    {
+//    }
+//    
+//    public MemberExistsException (string className, System.CodeDom.CodeTypeMember newMember, MemberType existingMemberType, DomRegion errorLocation, string fileName)
+//      : this (className, newMember.Name, GetMemberTypeFromCodeTypeMember (newMember), existingMemberType, errorLocation, fileName)
+//    {
+//    }
+//    
+//    protected static MemberType GetMemberTypeFromCodeTypeMember (System.CodeDom.CodeTypeMember mem)
+//    {
+//      if (mem is System.CodeDom.CodeMemberEvent)
+//        return MemberType.Event;
+//      else if (mem is System.CodeDom.CodeMemberProperty)
+//        return MemberType.Property;
+//      else if (mem is System.CodeDom.CodeMemberField)
+//        return MemberType.Field;
+//      else if (mem is System.CodeDom.CodeMemberMethod)
+//        return MemberType.Method;
+//      return MemberType.Member;
+//    }
+//    
+//    public string ClassName {
+//      get { return className; }
+//      set { className = value; }
+//    }
+//    
+//    public string MemberName {
+//      get { return memberName; }
+//      set { memberName = value; }
+//    }
+//    
+//    public MemberType ExistingMemberType {
+//      get { return existingMemberType; }
+//      set { existingMemberType = value; }
+//    }
+//    
+//    public MemberType NewMemberType {
+//      get { return newMemberType; }
+//      set { newMemberType = value; }
+//    }
+//    
+//    public override string ToString ()
+//    {
+//      string str;
+//      if (NewMemberType == ExistingMemberType)
+//        str = MonoDevelop.Core.GettextCatalog.GetString ("Cannot add {0} '{1}' to class '{2}', " + 
+//          "because there is already a {3} with that name with an incompatible return type.");
+//      else
+//        str = MonoDevelop.Core.GettextCatalog.GetString ("Cannot add {0} '{1}' to class '{2}', " + 
+//          "because there is already a {3} with that name.");
+//      
+//      return string.Format (str, newMemberType.ToString ().ToLower (), memberName, className, 
+//        existingMemberType.ToString ().ToLower ());
+//    }
+//  }
+//  
+//  public enum MemberType
+//  {
+//    Member,
+//    Field,
+//    Property,
+//    Method,
+//    Event
+//  }
 //}

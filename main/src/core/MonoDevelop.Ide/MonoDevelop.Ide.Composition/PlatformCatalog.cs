@@ -18,33 +18,33 @@ using MonoDevelop.Ide.Composition;
 namespace Microsoft.VisualStudio.Platform
 {
     [Export]
-	// TODO: editor obsolete
+  // TODO: editor obsolete
     internal class PlatformCatalog
     {
-		static PlatformCatalog instance;
-		public static PlatformCatalog Instance {
-			get {
-				if (instance == null) {
-					instance = CompositionManager.Instance.GetExportedValue<PlatformCatalog> ();
-				}
+    static PlatformCatalog instance;
+    public static PlatformCatalog Instance {
+      get {
+        if (instance == null) {
+          instance = CompositionManager.Instance.GetExportedValue<PlatformCatalog> ();
+        }
 
-				return instance;
-			}
-		}
+        return instance;
+      }
+    }
 
         [Import]
         internal ITextBufferFactoryService _textBufferFactoryService { get; private set; }
 
-		public ITextBufferFactoryService3 TextBufferFactoryService => (ITextBufferFactoryService3)_textBufferFactoryService;
+    public ITextBufferFactoryService3 TextBufferFactoryService => (ITextBufferFactoryService3)_textBufferFactoryService;
 
-		[Import]
+    [Import]
         internal ITextDocumentFactoryService TextDocumentFactoryService { get; private set; }
 
-	// oe REVERTED...
-	[Import("MonoDevelop.TextEditorFactory")]
-	internal ITextEditorFactoryService TextEditorFactoryService { get; private set; }
+  // oe REVERTED...
+  [Import("MonoDevelop.TextEditorFactory")]
+  internal ITextEditorFactoryService TextEditorFactoryService { get; private set; }
 
-	// oe REVERTED...
+  // oe REVERTED...
         [Import]
         internal IMimeToContentTypeRegistryService MimeToContentTypeRegistryService { get; private set; }
 
@@ -54,14 +54,14 @@ namespace Microsoft.VisualStudio.Platform
         [Import]
         internal IBufferTagAggregatorFactoryService BufferTagAggregatorFactoryService { get; private set; }
 
-		[Import]
-		internal IClassifierAggregatorService ClassifierAggregatorService { get; private set; }
+    [Import]
+    internal IClassifierAggregatorService ClassifierAggregatorService { get; private set; }
 
-		[Import]
-		internal IViewClassifierAggregatorService ViewClassifierAggregatorService { get; private set; }
+    [Import]
+    internal IViewClassifierAggregatorService ViewClassifierAggregatorService { get; private set; }
     }
 
-	// oe REVERTED...
+  // oe REVERTED...
     public interface IMimeToContentTypeRegistryService
     {
         string GetMimeType(IContentType type);
@@ -70,19 +70,19 @@ namespace Microsoft.VisualStudio.Platform
         void LinkTypes(string mimeType, IContentType contentType);
     }
 
-	// oe REVERTED...
+  // oe REVERTED...
     [Export(typeof(IMimeToContentTypeRegistryService))]
     public class MimeToContentTypeRegistryService : IMimeToContentTypeRegistryService, IPartImportsSatisfiedNotification
     {
-		[Import]
-		IContentTypeRegistryService ContentTypeRegistryService { get; set; }
+    [Import]
+    IContentTypeRegistryService ContentTypeRegistryService { get; set; }
 
-		[Export]
-		[Name ("csharp")]
-		[BaseDefinition ("code")]
-		public ContentTypeDefinition codeContentType;
+    [Export]
+    [Name ("csharp")]
+    [BaseDefinition ("code")]
+    public ContentTypeDefinition codeContentType;
 
-		public string GetMimeType(IContentType type)
+    public string GetMimeType(IContentType type)
         {
             string mimeType;
             if (this.maps.Item2.TryGetValue(type, out mimeType))
@@ -123,22 +123,22 @@ namespace Microsoft.VisualStudio.Platform
             }
         }
 
-		void LinkTypes (string mimeType, string contentType)
-		{
-			LinkTypes (mimeType, ContentTypeRegistryService.GetContentType (contentType));
-		}
+    void LinkTypes (string mimeType, string contentType)
+    {
+      LinkTypes (mimeType, ContentTypeRegistryService.GetContentType (contentType));
+    }
 
-		void IPartImportsSatisfiedNotification.OnImportsSatisfied ()
-		{
-			LinkTypes ("text/plain", "text");
-			LinkTypes ("text/x-csharp", "csharp");
-		}
+    void IPartImportsSatisfiedNotification.OnImportsSatisfied ()
+    {
+      LinkTypes ("text/plain", "text");
+      LinkTypes ("text/x-csharp", "csharp");
+    }
 
-		Tuple<ImmutableDictionary<string, IContentType>, ImmutableDictionary<IContentType, string>> maps = Tuple.Create(ImmutableDictionary<string, IContentType>.Empty, ImmutableDictionary<IContentType, string>.Empty);
+    Tuple<ImmutableDictionary<string, IContentType>, ImmutableDictionary<IContentType, string>> maps = Tuple.Create(ImmutableDictionary<string, IContentType>.Empty, ImmutableDictionary<IContentType, string>.Empty);
     }
 
     // Fold back into Text.Def.TextData.TextSnapshotToTextReader
-	// TODO: editor obsolete
+  // TODO: editor obsolete
     internal sealed class NewTextSnapshotToTextReader : TextReader
     {
         #region TextReader methods

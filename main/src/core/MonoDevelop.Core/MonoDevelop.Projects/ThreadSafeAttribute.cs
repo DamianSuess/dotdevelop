@@ -27,8 +27,8 @@ using System;
 
 namespace MonoDevelop.Projects
 {
-	public class ThreadSafeAttribute: Attribute
-	{
-	}
+  public class ThreadSafeAttribute: Attribute
+  {
+  }
 }
 

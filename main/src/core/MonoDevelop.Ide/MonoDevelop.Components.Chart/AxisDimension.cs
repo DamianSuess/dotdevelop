@@ -28,8 +28,8 @@
 
 namespace MonoDevelop.Components.Chart
 {
-	public enum AxisDimension
-	{
-		X, Y
-	}
+  public enum AxisDimension
+  {
+    X, Y
+  }
 }

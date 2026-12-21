@@ -35,39 +35,39 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.UnitTesting
 {
-	public class TestContext
-	{
-		ITestProgressMonitor monitor;
-		DateTime testDate;
-		object contextData;
-		MonoDevelop.Projects.ExecutionContext executionContext;
+  public class TestContext
+  {
+    ITestProgressMonitor monitor;
+    DateTime testDate;
+    object contextData;
+    MonoDevelop.Projects.ExecutionContext executionContext;
 
-		internal TestContext (ITestProgressMonitor monitor, MonoDevelop.Projects.ExecutionContext executionContext, DateTime testDate)
-		{
-			this.monitor = monitor;
-			if (executionContext == null)
-				executionContext = new ExecutionContext (Runtime.ProcessService.DefaultExecutionHandler, IdeApp.Workbench.ProgressMonitors.ConsoleFactory, null);
-			this.executionContext = executionContext;
-			// Round to seconds
-			this.testDate = new DateTime ((testDate.Ticks / TimeSpan.TicksPerSecond) * TimeSpan.TicksPerSecond);
-		}
-		
-		public ITestProgressMonitor Monitor {
-			get { return monitor; }
-		}
-		
-		public DateTime TestDate {
-			get { return testDate; }
-		}
-		
-		public object ContextData {
-			get { return contextData; }
-			set { contextData = value; }
-		}
-		
-		public ExecutionContext ExecutionContext {
-			get { return executionContext; }
-		}
-	}
+    internal TestContext (ITestProgressMonitor monitor, MonoDevelop.Projects.ExecutionContext executionContext, DateTime testDate)
+    {
+      this.monitor = monitor;
+      if (executionContext == null)
+        executionContext = new ExecutionContext (Runtime.ProcessService.DefaultExecutionHandler, IdeApp.Workbench.ProgressMonitors.ConsoleFactory, null);
+      this.executionContext = executionContext;
+      // Round to seconds
+      this.testDate = new DateTime ((testDate.Ticks / TimeSpan.TicksPerSecond) * TimeSpan.TicksPerSecond);
+    }
+    
+    public ITestProgressMonitor Monitor {
+      get { return monitor; }
+    }
+    
+    public DateTime TestDate {
+      get { return testDate; }
+    }
+    
+    public object ContextData {
+      get { return contextData; }
+      set { contextData = value; }
+    }
+    
+    public ExecutionContext ExecutionContext {
+      get { return executionContext; }
+    }
+  }
 }
 

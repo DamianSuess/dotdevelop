@@ -29,116 +29,116 @@ using Gdk;
 
 namespace MonoDevelop.Components
 {
-	[System.ComponentModel.ToolboxItem (true)]
-	public class ImageView: Gtk.Misc
-	{
-		Xwt.Drawing.Image image;
-		string iconId;
-		Gtk.IconSize? size;
+  [System.ComponentModel.ToolboxItem (true)]
+  public class ImageView: Gtk.Misc
+  {
+    Xwt.Drawing.Image image;
+    string iconId;
+    Gtk.IconSize? size;
 
-		public ImageView ()
-		{
-			Accessible.Role = Atk.Role.Image;
-			this.AppPaintable = true;
-			this.HasWindow = false;
-		}
+    public ImageView ()
+    {
+      Accessible.Role = Atk.Role.Image;
+      this.AppPaintable = true;
+      this.HasWindow = false;
+    }
 
-		public ImageView (Xwt.Drawing.Image image): this ()
-		{
-			this.image = image;
-		}
+    public ImageView (Xwt.Drawing.Image image): this ()
+    {
+      this.image = image;
+    }
 
-		public ImageView (string iconId, Gtk.IconSize size): this ()
-		{
-			this.iconId = iconId;
-			this.size = size;
-			image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size);
-		}
+    public ImageView (string iconId, Gtk.IconSize size): this ()
+    {
+      this.iconId = iconId;
+      this.size = size;
+      image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size);
+    }
 
-		public Xwt.Drawing.Image Image {
-			get { return image; }
-			set {
-				image = value;
-				QueueDraw ();
-				QueueResize ();
-			}
-		}
+    public Xwt.Drawing.Image Image {
+      get { return image; }
+      set {
+        image = value;
+        QueueDraw ();
+        QueueResize ();
+      }
+    }
 
-		public void SetIcon (string iconId, Gtk.IconSize size)
-		{
-			this.iconId = iconId;
-			this.size = size;
-			Image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size);
-		}
+    public void SetIcon (string iconId, Gtk.IconSize size)
+    {
+      this.iconId = iconId;
+      this.size = size;
+      Image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size);
+    }
 
-		public Gtk.IconSize IconSize {
-			get {
-				return size.HasValue ? size.Value : Gtk.IconSize.Invalid;
-			}
-			set {
-				size = value;
-				if (iconId != null)
-					Image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size.Value);
-			}
-		}
+    public Gtk.IconSize IconSize {
+      get {
+        return size.HasValue ? size.Value : Gtk.IconSize.Invalid;
+      }
+      set {
+        size = value;
+        if (iconId != null)
+          Image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size.Value);
+      }
+    }
 
-		public string IconId {
-			get {
-				return iconId;
-			}
-			set {
-				iconId = value;
-				if (size.HasValue)
-					Image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size.Value);
-			}
-		}
+    public string IconId {
+      get {
+        return iconId;
+      }
+      set {
+        iconId = value;
+        if (size.HasValue)
+          Image = MonoDevelop.Ide.ImageService.GetIcon (iconId, size.Value);
+      }
+    }
 
-		protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
-		{
-			min_height = Ypad * 2;
-			if (image != null) {
-				min_height += (int)(image.Height);
-			}
-			natural_height = min_height;
-		}
+    protected override void OnGetPreferredHeight (out int min_height, out int natural_height)
+    {
+      min_height = Ypad * 2;
+      if (image != null) {
+        min_height += (int)(image.Height);
+      }
+      natural_height = min_height;
+    }
 
-		protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
-		{
-			min_width = Xpad * 2;
-			if (image != null) {
-				min_width += (int)(image.Width);
-			}
-			natural_width = min_width;
-		}
+    protected override void OnGetPreferredWidth (out int min_width, out int natural_width)
+    {
+      min_width = Xpad * 2;
+      if (image != null) {
+        min_width += (int)(image.Width);
+      }
+      natural_width = min_width;
+    }
 
-		bool IsParentDisabled ()
-		{
-			var parent = Parent;
-			if (parent != null) {
-				if (!parent.Sensitive)
-					return true;
-				// special case: Buttons with image and label align children with HBox and Alignment
-				//               Button -> Alignment -> HBox -> [ImageView|Label]
-				parent = parent.Parent?.Parent as Gtk.Button;
-				if (parent != null && !parent.Sensitive)
-					return true;
-			}
-			return false;
-		}
+    bool IsParentDisabled ()
+    {
+      var parent = Parent;
+      if (parent != null) {
+        if (!parent.Sensitive)
+          return true;
+        // special case: Buttons with image and label align children with HBox and Alignment
+        //               Button -> Alignment -> HBox -> [ImageView|Label]
+        parent = parent.Parent?.Parent as Gtk.Button;
+        if (parent != null && !parent.Sensitive)
+          return true;
+      }
+      return false;
+    }
 
-		protected override bool OnDrawn (Context cr)
-		{
-			if (image != null) {
-				var alloc = Allocation;
-				alloc.Inflate (-Xpad, -Ypad);
-				var x = Math.Round (Xpad + (alloc.Width - image.Width) * Xalign);
-				var y = Math.Round (Ypad + (alloc.Height - image.Height) * Yalign);
-				cr.Save ();
-				cr.DrawImage (this, IsParentDisabled () ? image.WithAlpha (0.4) : image, x, y);
-				cr.Restore ();
-			}
-			return true;
-		}
-	}
+    protected override bool OnDrawn (Context cr)
+    {
+      if (image != null) {
+        var alloc = Allocation;
+        alloc.Inflate (-Xpad, -Ypad);
+        var x = Math.Round (Xpad + (alloc.Width - image.Width) * Xalign);
+        var y = Math.Round (Ypad + (alloc.Height - image.Height) * Yalign);
+        cr.Save ();
+        cr.DrawImage (this, IsParentDisabled () ? image.WithAlpha (0.4) : image, x, y);
+        cr.Restore ();
+      }
+      return true;
+    }
+  }
 }
 

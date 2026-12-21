@@ -32,54 +32,54 @@ using Xwt;
 
 namespace MonoDevelop.Refactoring
 {
-	class CodeGenerationPanel : OptionsPanel
-	{
-		CodeGenerationPanelWidget widget;
+  class CodeGenerationPanel : OptionsPanel
+  {
+    CodeGenerationPanelWidget widget;
 
-		public override Control CreatePanelWidget ()
-		{
-			widget = new CodeGenerationPanelWidget (LanguageNames.CSharp);
+    public override Control CreatePanelWidget ()
+    {
+      widget = new CodeGenerationPanelWidget (LanguageNames.CSharp);
 
-			return (Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (widget);
-		}
+      return (Gtk.Widget)Toolkit.CurrentEngine.GetNativeWidget (widget);
+    }
 
-		public override void ApplyChanges ()
-		{
-			widget.ApplyChanges ();
-		}
+    public override void ApplyChanges ()
+    {
+      widget.ApplyChanges ();
+    }
 
-		class CodeGenerationPanelWidget : Xwt.VBox
-		{
-			string languageName;
-			CheckBox placeSystemNamespaceFirst;
-			CheckBox separateImportDirectiveGroups;
+    class CodeGenerationPanelWidget : Xwt.VBox
+    {
+      string languageName;
+      CheckBox placeSystemNamespaceFirst;
+      CheckBox separateImportDirectiveGroups;
 
-			ConfigurationProperty<bool> placeSystemNamespaceFirstProp;
-			ConfigurationProperty<bool> separateImportDirectiveGroupsProp;
+      ConfigurationProperty<bool> placeSystemNamespaceFirstProp;
+      ConfigurationProperty<bool> separateImportDirectiveGroupsProp;
 
-			public CodeGenerationPanelWidget (string languageName)
-			{
-				this.languageName = languageName;
+      public CodeGenerationPanelWidget (string languageName)
+      {
+        this.languageName = languageName;
 
-				placeSystemNamespaceFirstProp = Ide.IdeApp.Preferences.Roslyn.For (languageName).PlaceSystemNamespaceFirst;
-				separateImportDirectiveGroupsProp = Ide.IdeApp.Preferences.Roslyn.For (languageName).SeparateImportDirectiveGroups;
+        placeSystemNamespaceFirstProp = Ide.IdeApp.Preferences.Roslyn.For (languageName).PlaceSystemNamespaceFirst;
+        separateImportDirectiveGroupsProp = Ide.IdeApp.Preferences.Roslyn.For (languageName).SeparateImportDirectiveGroups;
 
-				var hBox = new HBox ();
-				hBox.PackStart (new Label { Markup = GettextCatalog.GetString ("Organize Usings") });
-				hBox.PackStart (new HSeparator (), true, true);
+        var hBox = new HBox ();
+        hBox.PackStart (new Label { Markup = GettextCatalog.GetString ("Organize Usings") });
+        hBox.PackStart (new HSeparator (), true, true);
 
-				this.PackStart (hBox);
-				this.PackStart (placeSystemNamespaceFirst = new CheckBox (GettextCatalog.GetString ("Place 'System' directives first when sorting usings")));
-				this.PackStart (separateImportDirectiveGroups = new CheckBox (GettextCatalog.GetString ("Separate using groups when sorting")));
-				placeSystemNamespaceFirst.Active = placeSystemNamespaceFirstProp.Value;
-				separateImportDirectiveGroups.Active = separateImportDirectiveGroupsProp.Value;
-			}
+        this.PackStart (hBox);
+        this.PackStart (placeSystemNamespaceFirst = new CheckBox (GettextCatalog.GetString ("Place 'System' directives first when sorting usings")));
+        this.PackStart (separateImportDirectiveGroups = new CheckBox (GettextCatalog.GetString ("Separate using groups when sorting")));
+        placeSystemNamespaceFirst.Active = placeSystemNamespaceFirstProp.Value;
+        separateImportDirectiveGroups.Active = separateImportDirectiveGroupsProp.Value;
+      }
 
-			public void ApplyChanges ()
-			{
-				placeSystemNamespaceFirstProp.Value = placeSystemNamespaceFirst.Active;
-				separateImportDirectiveGroupsProp.Value = separateImportDirectiveGroups.Active;
-			}
-		}
-	}
+      public void ApplyChanges ()
+      {
+        placeSystemNamespaceFirstProp.Value = placeSystemNamespaceFirst.Active;
+        separateImportDirectiveGroupsProp.Value = separateImportDirectiveGroups.Active;
+      }
+    }
+  }
 }

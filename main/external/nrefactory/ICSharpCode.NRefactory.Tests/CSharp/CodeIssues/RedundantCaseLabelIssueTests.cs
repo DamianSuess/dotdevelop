@@ -30,13 +30,13 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.CodeIssues
 {
-	[TestFixture]
-	public class RedundantCaseLabelIssueTests : InspectionActionTestBase
-	{
-		[Test]
-		public void Test ()
-		{
-			var input = @"
+  [TestFixture]
+  public class RedundantCaseLabelIssueTests : InspectionActionTestBase
+  {
+    [Test]
+    public void Test ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -49,7 +49,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -60,14 +60,14 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantCaseLabelIssue> (input, 2, output);
-		}
+      Test<RedundantCaseLabelIssue> (input, 2, output);
+    }
 
 
-		[Test]
-		public void TestLabelAfterDefault ()
-		{
-			var input = @"
+    [Test]
+    public void TestLabelAfterDefault ()
+    {
+      var input = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -79,7 +79,7 @@ class TestClass
 		}
 	}
 }";
-			var output = @"
+      var output = @"
 class TestClass
 {
 	void TestMethod (int i)
@@ -90,8 +90,8 @@ class TestClass
 		}
 	}
 }";
-			Test<RedundantCaseLabelIssue> (input, 1, output);
-		}
+      Test<RedundantCaseLabelIssue> (input, 1, output);
+    }
 
 
         [Test]

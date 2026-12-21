@@ -33,55 +33,55 @@ using System.Runtime.Remoting;
 
 namespace MonoDevelop.Components.AutoTest
 {
-	public class ObjectProperties : MarshalByRefObject, IDisposable
-	{
-		Dictionary<string,AppResult> propertyMap = new Dictionary<string,AppResult> ();
+  public class ObjectProperties : MarshalByRefObject, IDisposable
+  {
+    Dictionary<string,AppResult> propertyMap = new Dictionary<string,AppResult> ();
 
-		readonly Dictionary<string,PropertyMetadata> propertyMetaData = new Dictionary<string,PropertyMetadata> ();
+    readonly Dictionary<string,PropertyMetadata> propertyMetaData = new Dictionary<string,PropertyMetadata> ();
 
-		internal ObjectProperties () { }
+    internal ObjectProperties () { }
 
-		internal void Add (string propertyName, AppResult propertyValue, PropertyInfo propertyInfo)
-		{
-			if (!propertyMap.ContainsKey (propertyName))
-				propertyMap.Add (propertyName, propertyValue);
-			else
-				propertyValue.Dispose ();
+    internal void Add (string propertyName, AppResult propertyValue, PropertyInfo propertyInfo)
+    {
+      if (!propertyMap.ContainsKey (propertyName))
+        propertyMap.Add (propertyName, propertyValue);
+      else
+        propertyValue.Dispose ();
 
-			if (!propertyMetaData.ContainsKey (propertyName) && propertyInfo != null)
-				propertyMetaData.Add (propertyName, new PropertyMetadata (propertyInfo));
-		}
+      if (!propertyMetaData.ContainsKey (propertyName) && propertyInfo != null)
+        propertyMetaData.Add (propertyName, new PropertyMetadata (propertyInfo));
+    }
 
-		public ReadOnlyCollection<string> GetPropertyNames ()
-		{
-			return propertyMap.Keys.ToList ().AsReadOnly ();
-		}
+    public ReadOnlyCollection<string> GetPropertyNames ()
+    {
+      return propertyMap.Keys.ToList ().AsReadOnly ();
+    }
 
-		public AppResult this [string propertyName]
-		{
-			get {
-				return propertyMap [propertyName];
-			}
-		}
+    public AppResult this [string propertyName]
+    {
+      get {
+        return propertyMap [propertyName];
+      }
+    }
 
-		public PropertyMetadata GetMetaData (string propertyName)
-		{
-			return propertyMetaData [propertyName];
-		}
+    public PropertyMetadata GetMetaData (string propertyName)
+    {
+      return propertyMetaData [propertyName];
+    }
 
-		public void Dispose ()
-		{
-			RemotingServices.Disconnect (this);
+    public void Dispose ()
+    {
+      RemotingServices.Disconnect (this);
 
-			if (propertyMap != null) {
-				foreach (var prop in propertyMap)
-					prop.Value.Dispose ();
+      if (propertyMap != null) {
+        foreach (var prop in propertyMap)
+          prop.Value.Dispose ();
 
-				propertyMap = null;
-			}
-		}
+        propertyMap = null;
+      }
+    }
 
-		public override object InitializeLifetimeService () => null;
-	}
+    public override object InitializeLifetimeService () => null;
+  }
 }
 

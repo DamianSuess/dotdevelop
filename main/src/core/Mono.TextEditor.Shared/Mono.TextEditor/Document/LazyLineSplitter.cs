@@ -31,177 +31,177 @@ using MonoDevelop.Ide.Editor;
 
 namespace Mono.TextEditor
 {
-	class LazyLineSplitter : ILineSplitter
-	{
-		internal TextDocument src;
-		LineSegment[] lines;
+  class LazyLineSplitter : ILineSplitter
+  {
+    internal TextDocument src;
+    LineSegment[] lines;
 
-		sealed class LineSegment : DocumentLine
-		{
-			readonly LazyLineSplitter splitter;
-			readonly int lineNumber;
+    sealed class LineSegment : DocumentLine
+    {
+      readonly LazyLineSplitter splitter;
+      readonly int lineNumber;
 
-			public override int Offset { get; set; }
+      public override int Offset { get; set; }
 
-			public override int LineNumber {
-				get {
-					return lineNumber + 1;
-				}
-			}
+      public override int LineNumber {
+        get {
+          return lineNumber + 1;
+        }
+      }
 
-			public override DocumentLine NextLine {
-				get {
-					if (lineNumber + 2 >= splitter.Count)
-						return null;
-					return splitter.Get (lineNumber + 2);
-				}
-			}
+      public override DocumentLine NextLine {
+        get {
+          if (lineNumber + 2 >= splitter.Count)
+            return null;
+          return splitter.Get (lineNumber + 2);
+        }
+      }
 
-			public override DocumentLine PreviousLine {
-				get {
-					if (lineNumber == 0)
-						return null;
-					return splitter.Get (lineNumber);
-				}
-			}
+      public override DocumentLine PreviousLine {
+        get {
+          if (lineNumber == 0)
+            return null;
+          return splitter.Get (lineNumber);
+        }
+      }
 
-			public LineSegment (LazyLineSplitter splitter, int lineNumber, int offset, int length, UnicodeNewline newLine) : base(length, newLine)
-			{
-				this.splitter = splitter;
-				this.lineNumber = lineNumber;
-				Offset = offset;
-			}
-			public override string ToString ()
-			{
-				return string.Format ("[LineSegment: lineNumber={0}, Offset={1}]", lineNumber, Offset);
-			}
-		}
+      public LineSegment (LazyLineSplitter splitter, int lineNumber, int offset, int length, UnicodeNewline newLine) : base(length, newLine)
+      {
+        this.splitter = splitter;
+        this.lineNumber = lineNumber;
+        Offset = offset;
+      }
+      public override string ToString ()
+      {
+        return string.Format ("[LineSegment: lineNumber={0}, Offset={1}]", lineNumber, Offset);
+      }
+    }
 
-		void EnsureBuild()
-		{
-			if (this.lines != null)
-				return;
-			var text = src.Text;
-			var nodes = new List<LineSegment> ();
+    void EnsureBuild()
+    {
+      if (this.lines != null)
+        return;
+      var text = src.Text;
+      var nodes = new List<LineSegment> ();
 
-			var delimiterType = UnicodeNewline.Unknown;
-			int offset = 0, maxLength = 0, lineNumber = 0;
-			while (true) {
-				var delimiter = LineSplitter.NextDelimiter (text, offset);
-				if (delimiter.IsInvalid)
-					break;
-				int delimiterEndOffset = delimiter.Offset + delimiter.Length;
-				var length = delimiterEndOffset - offset;
-				var newLine = new LineSegment (this, lineNumber++, offset, length, delimiter.UnicodeNewline);
-				nodes.Add (newLine);
-				if (length > maxLength) {
-					maxLength = length;
-				}
-				if (offset > 0) {
-					LineEndingMismatch |= delimiterType != delimiter.UnicodeNewline;
-				} else {
-					delimiterType = delimiter.UnicodeNewline;
-				}
-				offset = delimiterEndOffset;
-			}
-			var lastLine = new LineSegment (this, lineNumber++, offset, text.Length - offset, UnicodeNewline.Unknown);
-			nodes.Add (lastLine);
-			this.lines = nodes.ToArray ();
-		}
+      var delimiterType = UnicodeNewline.Unknown;
+      int offset = 0, maxLength = 0, lineNumber = 0;
+      while (true) {
+        var delimiter = LineSplitter.NextDelimiter (text, offset);
+        if (delimiter.IsInvalid)
+          break;
+        int delimiterEndOffset = delimiter.Offset + delimiter.Length;
+        var length = delimiterEndOffset - offset;
+        var newLine = new LineSegment (this, lineNumber++, offset, length, delimiter.UnicodeNewline);
+        nodes.Add (newLine);
+        if (length > maxLength) {
+          maxLength = length;
+        }
+        if (offset > 0) {
+          LineEndingMismatch |= delimiterType != delimiter.UnicodeNewline;
+        } else {
+          delimiterType = delimiter.UnicodeNewline;
+        }
+        offset = delimiterEndOffset;
+      }
+      var lastLine = new LineSegment (this, lineNumber++, offset, text.Length - offset, UnicodeNewline.Unknown);
+      nodes.Add (lastLine);
+      this.lines = nodes.ToArray ();
+    }
 
-		public LazyLineSplitter (int lineCount)
-		{
-			this.Count = lineCount;
-		}
+    public LazyLineSplitter (int lineCount)
+    {
+      this.Count = lineCount;
+    }
 
-		#region ILineSplitter implementation
-		public void Clear ()
-		{
-		}
+    #region ILineSplitter implementation
+    public void Clear ()
+    {
+    }
 
-		public void Initalize (string text, out DocumentLine longestLine)
-		{
-			longestLine = null;
-		}
+    public void Initalize (string text, out DocumentLine longestLine)
+    {
+      longestLine = null;
+    }
 
-		public DocumentLine Get (int number)
-		{
-			EnsureBuild ();
-			return lines [number - 1];
-		}
+    public DocumentLine Get (int number)
+    {
+      EnsureBuild ();
+      return lines [number - 1];
+    }
 
-		public DocumentLine GetLineByOffset (int offset)
-		{
-			EnsureBuild ();
-			return lines [OffsetToLineNumber (offset) - 1];
-		}
+    public DocumentLine GetLineByOffset (int offset)
+    {
+      EnsureBuild ();
+      return lines [OffsetToLineNumber (offset) - 1];
+    }
 
-		public int OffsetToLineNumber (int offset)
-		{
-			EnsureBuild ();
-			int min = 0;
-			int max = lines.Length - 1;
-			while (min <= max) {
-				int mid = (min + max) / 2;
-				var middleLine = lines [mid];
-				if (offset < middleLine.Offset) {
-					max = mid - 1;
-				} else if (offset > middleLine.EndOffset) {
-					min = mid + 1;
-				} else {
-					return mid + 1;
-				}
-			}
-			return lines.Length;
-		}
+    public int OffsetToLineNumber (int offset)
+    {
+      EnsureBuild ();
+      int min = 0;
+      int max = lines.Length - 1;
+      while (min <= max) {
+        int mid = (min + max) / 2;
+        var middleLine = lines [mid];
+        if (offset < middleLine.Offset) {
+          max = mid - 1;
+        } else if (offset > middleLine.EndOffset) {
+          min = mid + 1;
+        } else {
+          return mid + 1;
+        }
+      }
+      return lines.Length;
+    }
 
-		public void TextReplaced (object sender, TextChangeEventArgs args)
-		{
-		}
+    public void TextReplaced (object sender, TextChangeEventArgs args)
+    {
+    }
 
-		public void TextRemove (int offset, int length)
-		{
-		}
+    public void TextRemove (int offset, int length)
+    {
+    }
 
-		public void TextInsert (int offset, string text)
-		{
-		}
+    public void TextInsert (int offset, string text)
+    {
+    }
 
-		public IEnumerable<DocumentLine> GetLinesBetween (int startLine, int endLine)
-		{
-			for (int i = startLine; i <= endLine; i++)
-				yield return Get (i);
-		}
+    public IEnumerable<DocumentLine> GetLinesBetween (int startLine, int endLine)
+    {
+      for (int i = startLine; i <= endLine; i++)
+        yield return Get (i);
+    }
 
-		public IEnumerable<DocumentLine> GetLinesStartingAt (int startLine)
-		{
-			for (int i = startLine; i <= Count; i++)
-				yield return Get (i);
-		}
+    public IEnumerable<DocumentLine> GetLinesStartingAt (int startLine)
+    {
+      for (int i = startLine; i <= Count; i++)
+        yield return Get (i);
+    }
 
-		public IEnumerable<DocumentLine> GetLinesReverseStartingAt (int startLine)
-		{
-			for (int i = startLine; i-- > DocumentLocation.MinLine;)
-				yield return Get (i);
-		}
+    public IEnumerable<DocumentLine> GetLinesReverseStartingAt (int startLine)
+    {
+      for (int i = startLine; i-- > DocumentLocation.MinLine;)
+        yield return Get (i);
+    }
 
-		public int Count {
-			get;
-			private set;
-		}
+    public int Count {
+      get;
+      private set;
+    }
 
-		public bool LineEndingMismatch {
-			get;
-			set;
-		}
+    public bool LineEndingMismatch {
+      get;
+      set;
+    }
 
-		public System.Collections.Generic.IEnumerable<DocumentLine> Lines {
-			get {
-				EnsureBuild ();
-				return lines;
-			}
-		}
+    public System.Collections.Generic.IEnumerable<DocumentLine> Lines {
+      get {
+        EnsureBuild ();
+        return lines;
+      }
+    }
 
-		#endregion
-	}
+    #endregion
+  }
 }

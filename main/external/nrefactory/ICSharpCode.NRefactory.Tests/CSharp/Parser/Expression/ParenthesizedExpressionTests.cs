@@ -21,16 +21,16 @@ using NUnit.Framework;
 
 namespace ICSharpCode.NRefactory.CSharp.Parser.Expression
 {
-	[TestFixture]
-	public class ParenthesizedExpressionTests
-	{
-		[Test]
-		public void PrimitiveParenthesizedExpression()
-		{
-			ParenthesizedExpression p = ParseUtilCSharp.ParseExpression<ParenthesizedExpression>("((1))");
-			Assert.IsTrue(p.Expression is ParenthesizedExpression);
-			p = (ParenthesizedExpression)p.Expression;
-			Assert.IsTrue(p.Expression is PrimitiveExpression);
-		}
-	}
+  [TestFixture]
+  public class ParenthesizedExpressionTests
+  {
+    [Test]
+    public void PrimitiveParenthesizedExpression()
+    {
+      ParenthesizedExpression p = ParseUtilCSharp.ParseExpression<ParenthesizedExpression>("((1))");
+      Assert.IsTrue(p.Expression is ParenthesizedExpression);
+      p = (ParenthesizedExpression)p.Expression;
+      Assert.IsTrue(p.Expression is PrimitiveExpression);
+    }
+  }
 }

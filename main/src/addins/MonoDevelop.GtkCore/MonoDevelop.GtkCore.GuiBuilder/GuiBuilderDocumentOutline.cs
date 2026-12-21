@@ -36,69 +36,69 @@ using MonoDevelop.DesignerSupport;
 
 namespace MonoDevelop.GtkCore.GuiBuilder
 {
-	internal class GuiBuilderDocumentOutline: Alignment, ICustomPropertyPadProvider
-	{
-		static GuiBuilderDocumentOutline instance;
-		
-		GuiBuilderDocumentOutline () : base (0, 0, 1, 1)
-		{
-			BorderWidth = 0;
-			GuiBuilderService.SteticApp.WidgetTreeWidget.BorderWidth = 0;
-			Add (GuiBuilderService.SteticApp.WidgetTreeWidget);
-			ShowAll ();
-		}
-		
-		internal static GuiBuilderDocumentOutline Instance {
-			get {
-				if (instance == null)
-					instance = new GuiBuilderDocumentOutline ();
-				return instance;
-			}
-		}
-		
-		Gtk.Widget ICustomPropertyPadProvider.GetCustomPropertyWidget ()
-		{
-			return PropertiesWidget.Instance;
-		}
-		
-		void ICustomPropertyPadProvider.DisposeCustomPropertyWidget ()
-		{
-		}
-		
-		[CommandHandler (EditCommands.Undo)]
-		protected void OnUndo ()
-		{
-//			GuiBuilderService.App.CommandUndo ();
-		}
-		
-		[CommandHandler (EditCommands.Redo)]
-		protected void OnRedo ()
-		{
-//			GuiBuilderService.App.CommandRedo ();
-		}
-		
-		[CommandHandler (EditCommands.Copy)]
-		protected void OnCopy ()
-		{
-//			GuiBuilderService.App.CommandCopy ();
-		}
-		
-		[CommandHandler (EditCommands.Cut)]
-		protected void OnCut ()
-		{
-//			GuiBuilderService.App.CommandCut ();
-		}
-		
-		[CommandHandler (EditCommands.Paste)]
-		protected void OnPaste ()
-		{
-//			GuiBuilderService.App.CommandPaste ();
-		}
-		
-		[CommandHandler (EditCommands.Delete)]
-		protected void OnDelete ()
-		{
-//			GuiBuilderService.App.CommandDelete ();
-		}
-	}
+  internal class GuiBuilderDocumentOutline: Alignment, ICustomPropertyPadProvider
+  {
+    static GuiBuilderDocumentOutline instance;
+    
+    GuiBuilderDocumentOutline () : base (0, 0, 1, 1)
+    {
+      BorderWidth = 0;
+      GuiBuilderService.SteticApp.WidgetTreeWidget.BorderWidth = 0;
+      Add (GuiBuilderService.SteticApp.WidgetTreeWidget);
+      ShowAll ();
+    }
+    
+    internal static GuiBuilderDocumentOutline Instance {
+      get {
+        if (instance == null)
+          instance = new GuiBuilderDocumentOutline ();
+        return instance;
+      }
+    }
+    
+    Gtk.Widget ICustomPropertyPadProvider.GetCustomPropertyWidget ()
+    {
+      return PropertiesWidget.Instance;
+    }
+    
+    void ICustomPropertyPadProvider.DisposeCustomPropertyWidget ()
+    {
+    }
+    
+    [CommandHandler (EditCommands.Undo)]
+    protected void OnUndo ()
+    {
+//      GuiBuilderService.App.CommandUndo ();
+    }
+    
+    [CommandHandler (EditCommands.Redo)]
+    protected void OnRedo ()
+    {
+//      GuiBuilderService.App.CommandRedo ();
+    }
+    
+    [CommandHandler (EditCommands.Copy)]
+    protected void OnCopy ()
+    {
+//      GuiBuilderService.App.CommandCopy ();
+    }
+    
+    [CommandHandler (EditCommands.Cut)]
+    protected void OnCut ()
+    {
+//      GuiBuilderService.App.CommandCut ();
+    }
+    
+    [CommandHandler (EditCommands.Paste)]
+    protected void OnPaste ()
+    {
+//      GuiBuilderService.App.CommandPaste ();
+    }
+    
+    [CommandHandler (EditCommands.Delete)]
+    protected void OnDelete ()
+    {
+//      GuiBuilderService.App.CommandDelete ();
+    }
+  }
 }

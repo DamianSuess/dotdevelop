@@ -32,115 +32,115 @@ using MonoDevelop.Components.AtkCocoaHelper;
 
 namespace MonoDevelop.Components
 {
-	public class EnvironmentVariableCollectionEditor: VBox
-	{
-		ListView list;
-		ListStore store;
-		DataField<string> keyField = new DataField<string> ();
-		DataField<string> valueField = new DataField<string> ();
-		TextCellView valueCell;
-		Button deleteButton;
+  public class EnvironmentVariableCollectionEditor: VBox
+  {
+    ListView list;
+    ListStore store;
+    DataField<string> keyField = new DataField<string> ();
+    DataField<string> valueField = new DataField<string> ();
+    TextCellView valueCell;
+    Button deleteButton;
 
-		public EnvironmentVariableCollectionEditor ()
-		{
-			store = new ListStore (keyField, valueField);
-			list = new ListView (store);
-			list.Accessible.Label = GettextCatalog.GetString ("Environment Variables");
-			PackStart (list, true);
+    public EnvironmentVariableCollectionEditor ()
+    {
+      store = new ListStore (keyField, valueField);
+      list = new ListView (store);
+      list.Accessible.Label = GettextCatalog.GetString ("Environment Variables");
+      PackStart (list, true);
 
-			TextCellView crt = new TextCellView ();
-			crt.Editable = true;
-			crt.TextField = keyField;
-			var col = list.Columns.Add (GettextCatalog.GetString ("Variable"), crt);
-			col.CanResize = true;
-			crt.TextChanged += (s,a) => NotifyChanged ();
+      TextCellView crt = new TextCellView ();
+      crt.Editable = true;
+      crt.TextField = keyField;
+      var col = list.Columns.Add (GettextCatalog.GetString ("Variable"), crt);
+      col.CanResize = true;
+      crt.TextChanged += (s,a) => NotifyChanged ();
 
-			valueCell = new TextCellView ();
-			valueCell.Editable = true;
-			valueCell.TextField = valueField;
-			col = list.Columns.Add (GettextCatalog.GetString ("Value"), valueCell);
-			col.CanResize = true;
-			valueCell.TextChanged += (s, a) => NotifyChanged ();
+      valueCell = new TextCellView ();
+      valueCell.Editable = true;
+      valueCell.TextField = valueField;
+      col = list.Columns.Add (GettextCatalog.GetString ("Value"), valueCell);
+      col.CanResize = true;
+      valueCell.TextChanged += (s, a) => NotifyChanged ();
 
-			var box = new HBox ();
+      var box = new HBox ();
 
-			var btn = new Button (GettextCatalog.GetString ("Add"));
-			btn.Accessible.Description = GettextCatalog.GetString ("Add an environment variable");
-			btn.Clicked += delegate {
-				var row = store.AddRow ();
-				list.SelectRow (row);
-				list.StartEditingCell (row, crt);
-				crt.TextChanged += CrtTextChanged;
-				UpdateButtons ();
-			};
-			box.PackStart (btn);
+      var btn = new Button (GettextCatalog.GetString ("Add"));
+      btn.Accessible.Description = GettextCatalog.GetString ("Add an environment variable");
+      btn.Clicked += delegate {
+        var row = store.AddRow ();
+        list.SelectRow (row);
+        list.StartEditingCell (row, crt);
+        crt.TextChanged += CrtTextChanged;
+        UpdateButtons ();
+      };
+      box.PackStart (btn);
 
-			deleteButton = new Button (GettextCatalog.GetString ("Remove"));
-			deleteButton.Accessible.Description = GettextCatalog.GetString ("Remove the selected environment variable");
-			deleteButton.Clicked += delegate {
-				var row = list.SelectedRow;
-				if (row != -1) {
-					store.RemoveRow (row);
-					if (row < store.RowCount)
-						list.SelectRow (row);
-					else if (store.RowCount > 0)
-						list.SelectRow (store.RowCount - 1);
-					UpdateButtons ();
-					NotifyChanged ();
-				}
-			};
-			box.PackStart (deleteButton);
+      deleteButton = new Button (GettextCatalog.GetString ("Remove"));
+      deleteButton.Accessible.Description = GettextCatalog.GetString ("Remove the selected environment variable");
+      deleteButton.Clicked += delegate {
+        var row = list.SelectedRow;
+        if (row != -1) {
+          store.RemoveRow (row);
+          if (row < store.RowCount)
+            list.SelectRow (row);
+          else if (store.RowCount > 0)
+            list.SelectRow (store.RowCount - 1);
+          UpdateButtons ();
+          NotifyChanged ();
+        }
+      };
+      box.PackStart (deleteButton);
 
-			PackStart (box);
-			UpdateButtons ();
-		}
+      PackStart (box);
+      UpdateButtons ();
+    }
 
-		void UpdateButtons ()
-		{
-			deleteButton.Sensitive = store.RowCount > 0;
-		}
+    void UpdateButtons ()
+    {
+      deleteButton.Sensitive = store.RowCount > 0;
+    }
 
-		public void LoadValues (IDictionary<string, string> values)
-		{
-			store.Clear ();
-			foreach (KeyValuePair<string, string> val in values)
-				store.SetValues (store.AddRow (), keyField, val.Key, valueField, val.Value);
-			UpdateButtons ();
-		}
+    public void LoadValues (IDictionary<string, string> values)
+    {
+      store.Clear ();
+      foreach (KeyValuePair<string, string> val in values)
+        store.SetValues (store.AddRow (), keyField, val.Key, valueField, val.Value);
+      UpdateButtons ();
+    }
 
-		public void StoreValues (IDictionary<string, string> values)
-		{
-			var keys = new HashSet<string> ();
-			for (int n = 0; n < store.RowCount; n++) {
-				string var = store.GetValue (n, keyField);
-				string val = store.GetValue (n, valueField);
-				if (!string.IsNullOrEmpty (var)) {
-					values [var] = val;
-					keys.Add (var);
-				}
-			}
-			foreach (var k in values.Keys.ToArray ())
-				if (!keys.Contains (k))
-					values.Remove (k);
-		}
+    public void StoreValues (IDictionary<string, string> values)
+    {
+      var keys = new HashSet<string> ();
+      for (int n = 0; n < store.RowCount; n++) {
+        string var = store.GetValue (n, keyField);
+        string val = store.GetValue (n, valueField);
+        if (!string.IsNullOrEmpty (var)) {
+          values [var] = val;
+          keys.Add (var);
+        }
+      }
+      foreach (var k in values.Keys.ToArray ())
+        if (!keys.Contains (k))
+          values.Remove (k);
+    }
 
-		void CrtTextChanged (object sender, WidgetEventArgs e)
-		{
-			var crt = (TextCellView)sender;
-			crt.TextChanged -= CrtTextChanged;
-			var r = list.CurrentEventRow;
-			NotifyChanged ();
-			Xwt.Application.TimeoutInvoke (100, delegate {
-				list.StartEditingCell (r, valueCell); return false;
-			});
-		}
+    void CrtTextChanged (object sender, WidgetEventArgs e)
+    {
+      var crt = (TextCellView)sender;
+      crt.TextChanged -= CrtTextChanged;
+      var r = list.CurrentEventRow;
+      NotifyChanged ();
+      Xwt.Application.TimeoutInvoke (100, delegate {
+        list.StartEditingCell (r, valueCell); return false;
+      });
+    }
 
-		void NotifyChanged ()
-		{
-			Changed?.Invoke (this, EventArgs.Empty);
-		}
+    void NotifyChanged ()
+    {
+      Changed?.Invoke (this, EventArgs.Empty);
+    }
 
-		public event EventHandler Changed;
-	}
+    public event EventHandler Changed;
+  }
 }
 

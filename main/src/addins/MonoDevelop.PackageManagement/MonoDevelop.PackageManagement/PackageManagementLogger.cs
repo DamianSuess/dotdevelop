@@ -33,128 +33,128 @@ using NuGet.ProjectManagement;
 
 namespace MonoDevelop.PackageManagement
 {
-	internal class PackageManagementLogger : ILogger
-	{
-		IPackageManagementEvents packageManagementEvents;
-		
-		public PackageManagementLogger(IPackageManagementEvents packageManagementEvents)
-		{
-			this.packageManagementEvents = packageManagementEvents;
-		}
-		
-		public void Log(MessageLevel level, string message, params object[] args)
-		{
-			if (SaveErrors && (level == MessageLevel.Error)) {
-				AddError (string.Format (message, args));
-			}
-			packageManagementEvents.OnPackageOperationMessageLogged(level, message, args);
-		}
+  internal class PackageManagementLogger : ILogger
+  {
+    IPackageManagementEvents packageManagementEvents;
+    
+    public PackageManagementLogger(IPackageManagementEvents packageManagementEvents)
+    {
+      this.packageManagementEvents = packageManagementEvents;
+    }
+    
+    public void Log(MessageLevel level, string message, params object[] args)
+    {
+      if (SaveErrors && (level == MessageLevel.Error)) {
+        AddError (string.Format (message, args));
+      }
+      packageManagementEvents.OnPackageOperationMessageLogged(level, message, args);
+    }
 
-		public void LogDebug (string data)
-		{
-			Log (MessageLevel.Debug, data);
-		}
+    public void LogDebug (string data)
+    {
+      Log (MessageLevel.Debug, data);
+    }
 
-		public void LogError (string data)
-		{
-			Log (MessageLevel.Error, data);
-		}
+    public void LogError (string data)
+    {
+      Log (MessageLevel.Error, data);
+    }
 
-		public void LogInformation (string data)
-		{
-			Log (MessageLevel.Info, data);
-		}
+    public void LogInformation (string data)
+    {
+      Log (MessageLevel.Info, data);
+    }
 
-		public void LogVerbose (string data)
-		{
-			Log (MessageLevel.Debug, data);
-		}
+    public void LogVerbose (string data)
+    {
+      Log (MessageLevel.Debug, data);
+    }
 
-		public void LogWarning (string data)
-		{
-			Log (MessageLevel.Warning, data);
-		}
+    public void LogWarning (string data)
+    {
+      Log (MessageLevel.Warning, data);
+    }
 
-		public void LogMinimal (string data)
-		{
-			LogInformation (data);
-		}
+    public void LogMinimal (string data)
+    {
+      LogInformation (data);
+    }
 
-		public void LogInformationSummary (string data)
-		{
-			LogDebug (data);
-		}
+    public void LogInformationSummary (string data)
+    {
+      LogDebug (data);
+    }
 
-		public void LogErrorSummary (string data)
-		{
-			LogDebug (data);
-		}
+    public void LogErrorSummary (string data)
+    {
+      LogDebug (data);
+    }
 
-		public void Log (ILogMessage message)
-		{
-			Log (message.Level, message.Message);
-		}
+    public void Log (ILogMessage message)
+    {
+      Log (message.Level, message.Message);
+    }
 
-		public Task LogAsync (LogLevel level, string data)
-		{
-			Log (level, data);
-			return Task.CompletedTask;
-		}
+    public Task LogAsync (LogLevel level, string data)
+    {
+      Log (level, data);
+      return Task.CompletedTask;
+    }
 
-		public Task LogAsync (ILogMessage message)
-		{
-			Log (message);
-			return Task.CompletedTask;
-		}
+    public Task LogAsync (ILogMessage message)
+    {
+      Log (message);
+      return Task.CompletedTask;
+    }
 
-		public void Log (LogLevel level, string data)
-		{
-			switch (level) {
-			case LogLevel.Debug:
-				LogDebug (data);
-				break;
+    public void Log (LogLevel level, string data)
+    {
+      switch (level) {
+      case LogLevel.Debug:
+        LogDebug (data);
+        break;
 
-			case LogLevel.Error:
-				LogError(data);
-				break;
+      case LogLevel.Error:
+        LogError(data);
+        break;
 
-			case LogLevel.Information:
-				LogInformation (data);
-				break;
+      case LogLevel.Information:
+        LogInformation (data);
+        break;
 
-			case LogLevel.Minimal:
-				LogMinimal (data);
-				break;
+      case LogLevel.Minimal:
+        LogMinimal (data);
+        break;
 
-			case LogLevel.Verbose:
-				LogVerbose (data);
-				break;
+      case LogLevel.Verbose:
+        LogVerbose (data);
+        break;
 
-			case LogLevel.Warning:
-				LogWarning (data);
-				break;
-			}
-		}
+      case LogLevel.Warning:
+        LogWarning (data);
+        break;
+      }
+    }
 
-		public bool SaveErrors { get; set; }
+    public bool SaveErrors { get; set; }
 
-		public void LogSavedErrors ()
-		{
-			foreach (string error in errors) {
-				LogInformation (error);
-			}
-		}
+    public void LogSavedErrors ()
+    {
+      foreach (string error in errors) {
+        LogInformation (error);
+      }
+    }
 
-		object locker = new object ();
-		List<string> errors;
+    object locker = new object ();
+    List<string> errors;
 
-		void AddError (string error)
-		{
-			lock (locker) {
-				if (errors == null)
-					errors = new List<string> ();
-				errors.Add (error);
-			}
-		}
-	}
+    void AddError (string error)
+    {
+      lock (locker) {
+        if (errors == null)
+          errors = new List<string> ();
+        errors.Add (error);
+      }
+    }
+  }
 }

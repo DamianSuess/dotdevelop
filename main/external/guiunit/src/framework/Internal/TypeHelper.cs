@@ -173,7 +173,7 @@ namespace NUnit.Framework.Internal
         /// </summary>
         /// <param name="type">The type to be examined.</param>
         /// <returns>
-        /// 	<c>true</c> if the specified type is numeric; otherwise, <c>false</c>.
+        ///   <c>true</c> if the specified type is numeric; otherwise, <c>false</c>.
         /// </returns>
         public static bool IsNumeric(Type type)
         {
@@ -252,7 +252,7 @@ namespace NUnit.Framework.Internal
         /// <param name="arglist">The arglist.</param>
         /// <param name="typeArgsOut">The type args to be used.</param>
         /// <returns>
-        /// 	<c>true</c> if this the provided args give sufficient information to determine the type args to be used; otherwise, <c>false</c>.
+        ///   <c>true</c> if this the provided args give sufficient information to determine the type args to be used; otherwise, <c>false</c>.
         /// </returns>
         public static bool CanDeduceTypeArgsFromArgs(Type type, object[] arglist, ref Type[] typeArgsOut)
         {
@@ -268,12 +268,12 @@ namespace NUnit.Framework.Internal
                 for (int i = 0; i < typeArgs.Length; i++)
                 {
                     for (int j = 0; j < arglist.Length; j++)
-			        {
+              {
                         if (parameters[j].ParameterType.Equals(typeParameters[i]))
                             typeArgs[i] = TypeHelper.BestCommonType(
                                 typeArgs[i],
                                 arglist[j].GetType());
-			        }
+              }
 
                     if (typeArgs[i] == null)
                     {

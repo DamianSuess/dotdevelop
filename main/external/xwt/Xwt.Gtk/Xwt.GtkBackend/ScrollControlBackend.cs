@@ -29,99 +29,99 @@ using Xwt.Backends;
 
 namespace Xwt.GtkBackend
 {
-	public class ScrollControltBackend: IScrollControlBackend
-	{
-		Gtk.Adjustment adjustment;
-		IScrollControlEventSink eventSink;
-		ApplicationContext context;
-		
-		public Gtk.Adjustment Adjustment {
-			get { return adjustment; }
-		}
-		
-		public ScrollControltBackend ()
-		{
-		}
-		
-		public ScrollControltBackend (Gtk.Adjustment adjustment)
-		{
-			this.adjustment = adjustment;
-		}
-		
-		#region IBackend implementation
-		public void InitializeBackend (object frontend, ApplicationContext context)
-		{
-			this.context = context;
-		}
+  public class ScrollControltBackend: IScrollControlBackend
+  {
+    Gtk.Adjustment adjustment;
+    IScrollControlEventSink eventSink;
+    ApplicationContext context;
+    
+    public Gtk.Adjustment Adjustment {
+      get { return adjustment; }
+    }
+    
+    public ScrollControltBackend ()
+    {
+    }
+    
+    public ScrollControltBackend (Gtk.Adjustment adjustment)
+    {
+      this.adjustment = adjustment;
+    }
+    
+    #region IBackend implementation
+    public void InitializeBackend (object frontend, ApplicationContext context)
+    {
+      this.context = context;
+    }
 
-		public void Initialize (IScrollControlEventSink eventSink)
-		{
-			this.eventSink = eventSink;
-		}
+    public void Initialize (IScrollControlEventSink eventSink)
+    {
+      this.eventSink = eventSink;
+    }
 
-		public void EnableEvent (object eventId)
-		{
-			ScrollAdjustmentEvent ev = (ScrollAdjustmentEvent) eventId;
-			if (ev == ScrollAdjustmentEvent.ValueChanged) {
-				adjustment.ValueChanged += HandleValueChanged;
-			}
-		}
+    public void EnableEvent (object eventId)
+    {
+      ScrollAdjustmentEvent ev = (ScrollAdjustmentEvent) eventId;
+      if (ev == ScrollAdjustmentEvent.ValueChanged) {
+        adjustment.ValueChanged += HandleValueChanged;
+      }
+    }
 
-		public void DisableEvent (object eventId)
-		{
-			ScrollAdjustmentEvent ev = (ScrollAdjustmentEvent) eventId;
-			if (ev == ScrollAdjustmentEvent.ValueChanged) {
-				adjustment.ValueChanged -= HandleValueChanged;
-			}
-		}
+    public void DisableEvent (object eventId)
+    {
+      ScrollAdjustmentEvent ev = (ScrollAdjustmentEvent) eventId;
+      if (ev == ScrollAdjustmentEvent.ValueChanged) {
+        adjustment.ValueChanged -= HandleValueChanged;
+      }
+    }
 
-		void HandleValueChanged (object sender, EventArgs e)
-		{
-			context.InvokeUserCode (eventSink.OnValueChanged);
-		}
-		#endregion
+    void HandleValueChanged (object sender, EventArgs e)
+    {
+      context.InvokeUserCode (eventSink.OnValueChanged);
+    }
+    #endregion
 
-		#region IScrollControlBackend implementation
+    #region IScrollControlBackend implementation
 
-		public double Value {
-			get {
-				return adjustment.Value;
-			}
-			set {
-				adjustment.Value = value;
-			}
-		}
+    public double Value {
+      get {
+        return adjustment.Value;
+      }
+      set {
+        adjustment.Value = value;
+      }
+    }
 
-		public double LowerValue {
-			get {
-				return adjustment.Lower;
-			}
-		}
+    public double LowerValue {
+      get {
+        return adjustment.Lower;
+      }
+    }
 
-		public double UpperValue {
-			get {
-				return adjustment.Upper;
-			}
-		}
+    public double UpperValue {
+      get {
+        return adjustment.Upper;
+      }
+    }
 
-		public double PageSize {
-			get {
-				return adjustment.PageSize;
-			}
-		}
+    public double PageSize {
+      get {
+        return adjustment.PageSize;
+      }
+    }
 
-		public double PageIncrement {
-			get {
-				return adjustment.PageIncrement;
-			}
-		}
+    public double PageIncrement {
+      get {
+        return adjustment.PageIncrement;
+      }
+    }
 
-		public double StepIncrement {
-			get {
-				return adjustment.StepIncrement;
-			}
-		}
-		#endregion
-	}
+    public double StepIncrement {
+      get {
+        return adjustment.StepIncrement;
+      }
+    }
+    #endregion
+  }
 }
 

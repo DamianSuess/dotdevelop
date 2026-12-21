@@ -28,10 +28,10 @@ using System;
 
 namespace Xwt.Backends
 {
-	internal interface IFrontend
-	{
-		object Backend { get; }
-		Toolkit ToolkitEngine { get; }
-	}
+  internal interface IFrontend
+  {
+    object Backend { get; }
+    Toolkit ToolkitEngine { get; }
+  }
 }
 

@@ -28,16 +28,16 @@ using Mono.Addins;
 
 namespace MonoDevelop.Projects
 {
-	public class ExportProjectItemTypeAttribute: CustomExtensionAttribute
-	{
-		ExportProjectItemTypeAttribute ()
-		{
-		}
+  public class ExportProjectItemTypeAttribute: CustomExtensionAttribute
+  {
+    ExportProjectItemTypeAttribute ()
+    {
+    }
 
-		public ExportProjectItemTypeAttribute ([NodeAttribute ("id")] string itemName)
-		{
-			Id = itemName;
-		}
-	}
+    public ExportProjectItemTypeAttribute ([NodeAttribute ("id")] string itemName)
+    {
+      Id = itemName;
+    }
+  }
 }
 

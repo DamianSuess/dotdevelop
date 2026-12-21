@@ -32,51 +32,51 @@ using MonoDevelop.Components;
 
 namespace MonoDevelop.Ide.Gui
 {
-	public abstract class PadContent : IDisposable
-	{
-		IPadWindow? window;
-		string? icon;
-		string? title;
+  public abstract class PadContent : IDisposable
+  {
+    IPadWindow? window;
+    string? icon;
+    string? title;
 
-		protected PadContent (string? title, string? icon = null): this()
-		{
-			this.icon = icon;
-			this.title = title;
-		}
+    protected PadContent (string? title, string? icon = null): this()
+    {
+      this.icon = icon;
+      this.title = title;
+    }
 
-		protected PadContent ()
-		{
-			Id = GetType ().FullName;
-		}
+    protected PadContent ()
+    {
+      Id = GetType ().FullName;
+    }
 
-		public virtual string Id { get; set; }
+    public virtual string Id { get; set; }
 
-		public IPadWindow? Window {
-			get { return window; }
-		}
+    public IPadWindow? Window {
+      get { return window; }
+    }
 
-		public abstract Control Control { get; }
+    public abstract Control Control { get; }
 
-		internal void Init (IPadWindow window)
-		{
-			this.window = window;
+    internal void Init (IPadWindow window)
+    {
+      this.window = window;
 
-			if (title != null)
-				window.Title = title;
+      if (title != null)
+        window.Title = title;
 
-			if (icon != null)
-				window.Icon = icon;
-			
-			Initialize (window);
-		}
+      if (icon != null)
+        window.Icon = icon;
+      
+      Initialize (window);
+    }
 
-		protected virtual void Initialize (IPadWindow window)
-		{
-		}
+    protected virtual void Initialize (IPadWindow window)
+    {
+    }
 
-		public virtual void Dispose ()
-		{
-			Control?.Dispose ();
-		}
-	}
+    public virtual void Dispose ()
+    {
+      Control?.Dispose ();
+    }
+  }
 }

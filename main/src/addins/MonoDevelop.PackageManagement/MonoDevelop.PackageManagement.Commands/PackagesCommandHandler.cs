@@ -32,103 +32,103 @@ using MonoDevelop.Projects;
 
 namespace MonoDevelop.PackageManagement.Commands
 {
-	internal abstract class PackagesCommandHandler : CommandHandler
-	{
-		protected override void Update (CommandInfo info)
-		{
-			if (IsEnabled ()) {
-				info.Bypass = false;
-			} else {
-				info.Enabled = false;
-				info.Bypass = true;
-			}
-		}
+  internal abstract class PackagesCommandHandler : CommandHandler
+  {
+    protected override void Update (CommandInfo info)
+    {
+      if (IsEnabled ()) {
+        info.Bypass = false;
+      } else {
+        info.Enabled = false;
+        info.Bypass = true;
+      }
+    }
 
-		protected virtual bool IsEnabled ()
-		{
-			return IsDotNetProjectSelected () || IsDotNetSolutionSelected ();
-		}
+    protected virtual bool IsEnabled ()
+    {
+      return IsDotNetProjectSelected () || IsDotNetSolutionSelected ();
+    }
 
-		protected bool IsDotNetProjectSelected ()
-		{
-			return GetSelectedDotNetProject () != null;
-		}
+    protected bool IsDotNetProjectSelected ()
+    {
+      return GetSelectedDotNetProject () != null;
+    }
 
-		protected DotNetProject GetSelectedDotNetProject ()
-		{
-			return CurrentSelectedProject as DotNetProject;
-		}
+    protected DotNetProject GetSelectedDotNetProject ()
+    {
+      return CurrentSelectedProject as DotNetProject;
+    }
 
-		protected bool IsDotNetSolutionSelected ()
-		{
-			return CurrentSelectedSolution != null;
-		}
+    protected bool IsDotNetSolutionSelected ()
+    {
+      return CurrentSelectedSolution != null;
+    }
 
-		protected bool CanRestoreSelectedDotNetProjectOrSolution ()
-		{
-			if (IsDotNetProjectSelected ()) {
-				return CanRestorePackagesForSelectedDotNetProject ();
-			} else if (IsDotNetSolutionSelected ()) {
-				return CanRestorePackagesForSelectedSolution ();
-			}
-			return false;
-		}
+    protected bool CanRestoreSelectedDotNetProjectOrSolution ()
+    {
+      if (IsDotNetProjectSelected ()) {
+        return CanRestorePackagesForSelectedDotNetProject ();
+      } else if (IsDotNetSolutionSelected ()) {
+        return CanRestorePackagesForSelectedSolution ();
+      }
+      return false;
+    }
 
-		protected bool CanRestorePackagesForSelectedDotNetProject ()
-		{
-			DotNetProject project = GetSelectedDotNetProject ();
-			return project?.CanRestorePackages () == true;
-		}
+    protected bool CanRestorePackagesForSelectedDotNetProject ()
+    {
+      DotNetProject project = GetSelectedDotNetProject ();
+      return project?.CanRestorePackages () == true;
+    }
 
-		bool CanRestorePackagesForSelectedSolution ()
-		{
-			Solution solution = CurrentSelectedSolution;
-			return solution?.CanRestorePackages () == true;
-		}
+    bool CanRestorePackagesForSelectedSolution ()
+    {
+      Solution solution = CurrentSelectedSolution;
+      return solution?.CanRestorePackages () == true;
+    }
 
-		protected Solution GetSelectedSolution ()
-		{
-			DotNetProject project = GetSelectedDotNetProject ();
-			if (project != null) {
-				return project.ParentSolution;
-			}
-			return CurrentSelectedSolution;
-		}
+    protected Solution GetSelectedSolution ()
+    {
+      DotNetProject project = GetSelectedDotNetProject ();
+      if (project != null) {
+        return project.ParentSolution;
+      }
+      return CurrentSelectedSolution;
+    }
 
-		protected bool CanUpdatePackagesForSelectedDotNetProject ()
-		{
-			DotNetProject project = GetSelectedDotNetProject ();
-			return project?.CanUpdatePackages () == true;
-		}
+    protected bool CanUpdatePackagesForSelectedDotNetProject ()
+    {
+      DotNetProject project = GetSelectedDotNetProject ();
+      return project?.CanUpdatePackages () == true;
+    }
 
-		bool CanUpdatePackagesForSelectedDotNetSolution ()
-		{
-			Solution solution = CurrentSelectedSolution;
-			return solution?.CanUpdatePackages () == true;
-		}
+    bool CanUpdatePackagesForSelectedDotNetSolution ()
+    {
+      Solution solution = CurrentSelectedSolution;
+      return solution?.CanUpdatePackages () == true;
+    }
 
-		protected bool CanUpdatePackagesForSelectedDotNetProjectOrSolution ()
-		{
-			if (IsDotNetProjectSelected ()) {
-				return CanUpdatePackagesForSelectedDotNetProject ();
-			} else if (IsDotNetSolutionSelected ()) {
-				return CanUpdatePackagesForSelectedDotNetSolution ();
-			}
-			return false;
-		}
+    protected bool CanUpdatePackagesForSelectedDotNetProjectOrSolution ()
+    {
+      if (IsDotNetProjectSelected ()) {
+        return CanUpdatePackagesForSelectedDotNetProject ();
+      } else if (IsDotNetSolutionSelected ()) {
+        return CanUpdatePackagesForSelectedDotNetSolution ();
+      }
+      return false;
+    }
 
-		/// <summary>
-		/// Used by unit tests to avoid having to initialize the IDE workspace.
-		/// </summary>
-		protected virtual Solution CurrentSelectedSolution {
-			get { return IdeApp.ProjectOperations.CurrentSelectedSolution; }
-		}
+    /// <summary>
+    /// Used by unit tests to avoid having to initialize the IDE workspace.
+    /// </summary>
+    protected virtual Solution CurrentSelectedSolution {
+      get { return IdeApp.ProjectOperations.CurrentSelectedSolution; }
+    }
 
-		/// <summary>
-		/// Used by unit tests to avoid having to initialize the IDE workspace.
-		/// </summary>
-		protected virtual Project CurrentSelectedProject {
-			get { return IdeApp.ProjectOperations.CurrentSelectedProject; }
-		}
-	}
+    /// <summary>
+    /// Used by unit tests to avoid having to initialize the IDE workspace.
+    /// </summary>
+    protected virtual Project CurrentSelectedProject {
+      get { return IdeApp.ProjectOperations.CurrentSelectedProject; }
+    }
+  }
 }

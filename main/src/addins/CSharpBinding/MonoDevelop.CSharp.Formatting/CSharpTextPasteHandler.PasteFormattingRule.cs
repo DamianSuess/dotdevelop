@@ -31,25 +31,25 @@ using Microsoft.CodeAnalysis;
 
 namespace MonoDevelop.CSharp.Formatting
 {
-	partial class CSharpTextPasteHandler
-	{
-		class PasteFormattingRule : AbstractFormattingRule
-		{
-			public override AdjustNewLinesOperation GetAdjustNewLinesOperation (SyntaxToken previousToken, SyntaxToken currentToken, OptionSet optionSet, in NextGetAdjustNewLinesOperation nextOperation)
-			{
-				if (currentToken.Parent != null) {
-					var currentTokenParentParent = currentToken.Parent.Parent;
-					if (currentToken.Kind () == SyntaxKind.OpenBraceToken && currentTokenParentParent != null &&
-						(currentTokenParentParent.Kind () == SyntaxKind.SimpleLambdaExpression ||
-						 currentTokenParentParent.Kind () == SyntaxKind.ParenthesizedLambdaExpression ||
-						 currentTokenParentParent.Kind () == SyntaxKind.AnonymousMethodExpression)) {
-						return FormattingOperations.CreateAdjustNewLinesOperation (0, AdjustNewLinesOption.PreserveLines);
-					}
-				}
+  partial class CSharpTextPasteHandler
+  {
+    class PasteFormattingRule : AbstractFormattingRule
+    {
+      public override AdjustNewLinesOperation GetAdjustNewLinesOperation (SyntaxToken previousToken, SyntaxToken currentToken, OptionSet optionSet, in NextGetAdjustNewLinesOperation nextOperation)
+      {
+        if (currentToken.Parent != null) {
+          var currentTokenParentParent = currentToken.Parent.Parent;
+          if (currentToken.Kind () == SyntaxKind.OpenBraceToken && currentTokenParentParent != null &&
+            (currentTokenParentParent.Kind () == SyntaxKind.SimpleLambdaExpression ||
+             currentTokenParentParent.Kind () == SyntaxKind.ParenthesizedLambdaExpression ||
+             currentTokenParentParent.Kind () == SyntaxKind.AnonymousMethodExpression)) {
+            return FormattingOperations.CreateAdjustNewLinesOperation (0, AdjustNewLinesOption.PreserveLines);
+          }
+        }
 
-				return nextOperation.Invoke ();
-			}
-		}
+        return nextOperation.Invoke ();
+      }
+    }
 
-	}
+  }
 }

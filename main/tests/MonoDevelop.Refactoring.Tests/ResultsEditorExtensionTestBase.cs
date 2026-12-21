@@ -38,114 +38,114 @@ using NUnit.Framework;
 
 namespace MonoDevelop.Refactoring.Tests
 {
-	public struct ExpectedDiagnostic
-	{
-		public int Location;
-		public DiagnosticSeverity Severity;
-		public string Description;
+  public struct ExpectedDiagnostic
+  {
+    public int Location;
+    public DiagnosticSeverity Severity;
+    public string Description;
 
-		public ExpectedDiagnostic (int location, DiagnosticSeverity severity, string description)
-		{
-			Location = location;
-			Severity = severity;
-			Description = description;
-		}
-	}
+    public ExpectedDiagnostic (int location, DiagnosticSeverity severity, string description)
+    {
+      Location = location;
+      Severity = severity;
+      Description = description;
+    }
+  }
 
-	public abstract class ResultsEditorExtensionTestBase : TextEditorExtensionTestBase
-	{
-		protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
-		{
-			yield return new ResultsEditorExtension ();
-		}
+  public abstract class ResultsEditorExtensionTestBase : TextEditorExtensionTestBase
+  {
+    protected override IEnumerable<TextEditorExtension> GetEditorExtensions ()
+    {
+      yield return new ResultsEditorExtension ();
+    }
 
-		protected void RegisterExtensionCallback<T> (Ide.Gui.Document doc, Action<T> registerCallback) where T:TextEditorExtension
-		{
-			var ext = doc.GetContent<T> ();
-			registerCallback (ext);
-		}
+    protected void RegisterExtensionCallback<T> (Ide.Gui.Document doc, Action<T> registerCallback) where T:TextEditorExtension
+    {
+      var ext = doc.GetContent<T> ();
+      registerCallback (ext);
+    }
 
-		protected async Task<Tuple<T, TextEditorExtensionTestCase>> GatherDiagnosticsNoDispose<T> (string input, Func<Ide.Gui.Document, TaskCompletionSource<T>, Task> callback)
-		{
-			var testCase = await SetupTestCase (input);
-			var doc = testCase.Document;
+    protected async Task<Tuple<T, TextEditorExtensionTestCase>> GatherDiagnosticsNoDispose<T> (string input, Func<Ide.Gui.Document, TaskCompletionSource<T>, Task> callback)
+    {
+      var testCase = await SetupTestCase (input);
+      var doc = testCase.Document;
 
-			var tcs = new TaskCompletionSource<T> ();
-			var resultsExt = doc.GetContent<ResultsEditorExtension> ();
-			EventHandler handler = async (object o, EventArgs args) => {
-				try {
-					await callback (doc, tcs);
-				} catch (Exception ex) {
-					tcs.TrySetException (ex);
-				}
-			};
-			resultsExt.TasksUpdated += handler;
+      var tcs = new TaskCompletionSource<T> ();
+      var resultsExt = doc.GetContent<ResultsEditorExtension> ();
+      EventHandler handler = async (object o, EventArgs args) => {
+        try {
+          await callback (doc, tcs);
+        } catch (Exception ex) {
+          tcs.TrySetException (ex);
+        }
+      };
+      resultsExt.TasksUpdated += handler;
 
-			using var cts = new CancellationTokenSource (TimeSpan.FromSeconds (60));
-			cts.Token.Register (() => tcs.TrySetCanceled ());
+      using var cts = new CancellationTokenSource (TimeSpan.FromSeconds (60));
+      cts.Token.Register (() => tcs.TrySetCanceled ());
 
-			await doc.DocumentContext.UpdateParseDocument ();
+      await doc.DocumentContext.UpdateParseDocument ();
 
-			var result = await Task.Run (() => tcs.Task).ConfigureAwait (false);
-			resultsExt.TasksUpdated -= handler;
+      var result = await Task.Run (() => tcs.Task).ConfigureAwait (false);
+      resultsExt.TasksUpdated -= handler;
 
-			return Tuple.Create (result, testCase);
-		}
+      return Tuple.Create (result, testCase);
+    }
 
-		protected async Task<T> GatherDiagnostics<T> (string input, Func<Ide.Gui.Document, TaskCompletionSource<T>, Task> callback)
-		{
-			TextEditorExtensionTestCase testCase = null;
-			try {
-				var tuple = await GatherDiagnosticsNoDispose (input, callback);
+    protected async Task<T> GatherDiagnostics<T> (string input, Func<Ide.Gui.Document, TaskCompletionSource<T>, Task> callback)
+    {
+      TextEditorExtensionTestCase testCase = null;
+      try {
+        var tuple = await GatherDiagnosticsNoDispose (input, callback);
 
-				testCase = tuple.Item2;
+        testCase = tuple.Item2;
 
-				return tuple.Item1;
-			} finally {
-				testCase?.Dispose ();
-			}
-		}
+        return tuple.Item1;
+      } finally {
+        testCase?.Dispose ();
+      }
+    }
 
-		protected static void AssertExpectedDiagnostics (IEnumerable<ExpectedDiagnostic> expected, Ide.Gui.Document doc)
-		{
-			var ext = doc.GetContent<ResultsEditorExtension> ();
+    protected static void AssertExpectedDiagnostics (IEnumerable<ExpectedDiagnostic> expected, Ide.Gui.Document doc)
+    {
+      var ext = doc.GetContent<ResultsEditorExtension> ();
 
-			var actualDiagnostics = ext.QuickTasks.OrderBy (a => a.Location).ToArray ();
-			var expectedDiagnostics = expected.OrderBy (a => a.Location).ToArray ();
-			Assert.AreEqual (expectedDiagnostics.Length, actualDiagnostics.Length);
+      var actualDiagnostics = ext.QuickTasks.OrderBy (a => a.Location).ToArray ();
+      var expectedDiagnostics = expected.OrderBy (a => a.Location).ToArray ();
+      Assert.AreEqual (expectedDiagnostics.Length, actualDiagnostics.Length);
 
-			for (int i = 0; i < expectedDiagnostics.Length; ++i) {
-				AssertExpectedDiagnostic (expectedDiagnostics [i], actualDiagnostics [i]);
-			}
-		}
+      for (int i = 0; i < expectedDiagnostics.Length; ++i) {
+        AssertExpectedDiagnostic (expectedDiagnostics [i], actualDiagnostics [i]);
+      }
+    }
 
-		static void AssertExpectedDiagnostic (ExpectedDiagnostic expected, QuickTask actual)
-		{
-			Assert.AreEqual (expected.Location, actual.Location);
-			Assert.AreEqual (expected.Severity, actual.Severity);
-			Assert.AreEqual (expected.Description, actual.Description);
-		}
+    static void AssertExpectedDiagnostic (ExpectedDiagnostic expected, QuickTask actual)
+    {
+      Assert.AreEqual (expected.Location, actual.Location);
+      Assert.AreEqual (expected.Severity, actual.Severity);
+      Assert.AreEqual (expected.Description, actual.Description);
+    }
 
-		protected async Task RunTest (int expectedUpdates, string input, Func<int, Ide.Gui.Document, Task> onUpdate)
-		{
-			var old = IdeApp.Preferences.EnableSourceAnalysis;
-			try {
-				IdeApp.Preferences.EnableSourceAnalysis.Value = true;
+    protected async Task RunTest (int expectedUpdates, string input, Func<int, Ide.Gui.Document, Task> onUpdate)
+    {
+      var old = IdeApp.Preferences.EnableSourceAnalysis;
+      try {
+        IdeApp.Preferences.EnableSourceAnalysis.Value = true;
 
-				await OnRunTest (expectedUpdates, input, onUpdate);
-			} finally {
-				IdeApp.Preferences.EnableSourceAnalysis.Value = old;
-			}
-		}
+        await OnRunTest (expectedUpdates, input, onUpdate);
+      } finally {
+        IdeApp.Preferences.EnableSourceAnalysis.Value = old;
+      }
+    }
 
-		protected virtual Task OnRunTest (int expectedUpdates, string input, Func<int, Ide.Gui.Document, Task> onUpdate)
-		{
-			return GatherDiagnostics<bool> (input, async (doc, tcs) => {
-				await onUpdate (--expectedUpdates, doc);
+    protected virtual Task OnRunTest (int expectedUpdates, string input, Func<int, Ide.Gui.Document, Task> onUpdate)
+    {
+      return GatherDiagnostics<bool> (input, async (doc, tcs) => {
+        await onUpdate (--expectedUpdates, doc);
 
-				if (expectedUpdates == 0)
-					tcs.SetResult (true);
-			});
-		}
-	}
+        if (expectedUpdates == 0)
+          tcs.SetResult (true);
+      });
+    }
+  }
 }

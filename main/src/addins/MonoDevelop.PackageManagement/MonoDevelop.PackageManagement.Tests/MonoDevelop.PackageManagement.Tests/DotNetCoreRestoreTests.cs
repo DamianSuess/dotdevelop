@@ -37,45 +37,45 @@ using System;
 
 namespace MonoDevelop.PackageManagement.Tests
 {
-	[TestFixture]
-	public class DotNetCoreRestoreTests : RestoreTestBase
-	{
-		/// <summary>
-		/// PackageReference defined in project should override implicit package references from SDK.
-		/// </summary>
-		[Test]
-		public async Task GetDependencies_FSharpCore45InProjectFSharpCore43Implicit_FSharpCore45Used ()
-		{
-			FilePath solutionFileName = Util.GetSampleProject ("DotNetCoreFSharpCore45", "DotNetCoreFSharpCore45.sln");
+  [TestFixture]
+  public class DotNetCoreRestoreTests : RestoreTestBase
+  {
+    /// <summary>
+    /// PackageReference defined in project should override implicit package references from SDK.
+    /// </summary>
+    [Test]
+    public async Task GetDependencies_FSharpCore45InProjectFSharpCore43Implicit_FSharpCore45Used ()
+    {
+      FilePath solutionFileName = Util.GetSampleProject ("DotNetCoreFSharpCore45", "DotNetCoreFSharpCore45.sln");
 
-			CreateNuGetConfigFile (solutionFileName.ParentDirectory);
+      CreateNuGetConfigFile (solutionFileName.ParentDirectory);
 
-			solution = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			var project = solution.GetAllDotNetProjects ().Single ();
+      solution = (Solution) await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      var project = solution.GetAllDotNetProjects ().Single ();
 
-			await RestoreDotNetCoreNuGetPackages (solution);
+      await RestoreDotNetCoreNuGetPackages (solution);
 
-			var dependencies = (await project.GetPackageDependencies (ConfigurationSelector.Default, default (CancellationToken))).ToList ();
-			var fsharpCore = dependencies.SingleOrDefault (d => d.Name == "FSharp.Core");
-			var fsharpCoreVersion = Version.Parse (fsharpCore.Version);
+      var dependencies = (await project.GetPackageDependencies (ConfigurationSelector.Default, default (CancellationToken))).ToList ();
+      var fsharpCore = dependencies.SingleOrDefault (d => d.Name == "FSharp.Core");
+      var fsharpCoreVersion = Version.Parse (fsharpCore.Version);
 
-			Assert.True (fsharpCoreVersion.Major == 4 && fsharpCoreVersion.Minor == 5 && fsharpCoreVersion.Build >= 0, $"Version {fsharpCoreVersion.Major}.{fsharpCoreVersion.Minor}.{fsharpCoreVersion.Build} != 4.5.x");
-		}
+      Assert.True (fsharpCoreVersion.Major == 4 && fsharpCoreVersion.Minor == 5 && fsharpCoreVersion.Build >= 0, $"Version {fsharpCoreVersion.Major}.{fsharpCoreVersion.Minor}.{fsharpCoreVersion.Build} != 4.5.x");
+    }
 
-		[Test]
-		public async Task OfflineRestore_NetCoreProject ()
-		{
-			FilePath solutionFileName = Util.GetSampleProject ("restore-netcore-offline", "dotnetcoreconsole.sln");
-			solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
-			var project = solution.GetAllDotNetProjects ().Single ();
+    [Test]
+    public async Task OfflineRestore_NetCoreProject ()
+    {
+      FilePath solutionFileName = Util.GetSampleProject ("restore-netcore-offline", "dotnetcoreconsole.sln");
+      solution = (Solution)await Services.ProjectService.ReadWorkspaceItem (Util.GetMonitor (), solutionFileName);
+      var project = solution.GetAllDotNetProjects ().Single ();
 
-			using (var logger = new PackageManagementEventsConsoleLogger ()) {
-				await RestoreDotNetCoreNuGetPackages (solution);
-			}
+      using (var logger = new PackageManagementEventsConsoleLogger ()) {
+        await RestoreDotNetCoreNuGetPackages (solution);
+      }
 
-			var packagesDirectory = solution.BaseDirectory.Combine ("packages-cache");
-			Assert.IsFalse (Directory.Exists (packagesDirectory));
-			Assert.IsTrue (File.Exists (project.BaseDirectory.Combine ("obj", "project.assets.json")));
-		}
-	}
+      var packagesDirectory = solution.BaseDirectory.Combine ("packages-cache");
+      Assert.IsFalse (Directory.Exists (packagesDirectory));
+      Assert.IsTrue (File.Exists (project.BaseDirectory.Combine ("obj", "project.assets.json")));
+    }
+  }
 }

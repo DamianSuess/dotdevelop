@@ -27,23 +27,23 @@ using MonoDevelop.Core;
 
 namespace MonoDevelop.WebReferences.Dialogs
 {
-	partial class UserPasswordDialog : Gtk.Dialog
-	{
-		public UserPasswordDialog (string host)
-		{
-			this.Build ();
-			labelServer.Text = GettextCatalog.GetString ("The server {0} requires a user name and a password.", host);
-		}
-		
-		public string User {
-			get { return entryUser.Text; }
-			set { entryUser.Text = value; }
-		}
-		
-		public string Password {
-			get { return entryPwd.Text; }
-			set { entryPwd.Text = value; }
-		}
-	}
+  partial class UserPasswordDialog : Gtk.Dialog
+  {
+    public UserPasswordDialog (string host)
+    {
+      this.Build ();
+      labelServer.Text = GettextCatalog.GetString ("The server {0} requires a user name and a password.", host);
+    }
+    
+    public string User {
+      get { return entryUser.Text; }
+      set { entryUser.Text = value; }
+    }
+    
+    public string Password {
+      get { return entryPwd.Text; }
+      set { entryPwd.Text = value; }
+    }
+  }
 }
 
