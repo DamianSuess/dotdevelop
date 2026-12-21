@@ -70,6 +70,12 @@ namespace MonoDevelop.Ide.Updater
 					}
 				});
 				await currentTask;
+				if (!automatic && !monitor.HasErrors && !monitor.CancellationToken.IsCancellationRequested) {
+					if (updates.Length == 0)
+						MessageService.ShowMessage (GettextCatalog.GetString ("No extension updates are available."));
+					else
+						MessageService.ShowMessage (GettextCatalog.GetString ("Extension updates are available."), GettextCatalog.GetString ("Open Tools > Extensions and select Updates to install them."));
+				}
 				if (updates.Length > 0)
 					WarnAvailableUpdates ();
 			} finally {

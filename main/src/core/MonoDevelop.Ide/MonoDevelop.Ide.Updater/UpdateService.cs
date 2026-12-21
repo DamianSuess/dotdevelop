@@ -167,13 +167,22 @@ namespace MonoDevelop.Ide.Updater
 		{
 			using (monitor) {
 				// The handler to use is the last one declared in the extension point
-				if (handlers.Length == 0)
+				if (handlers.Length == 0) {
+					if (!automatic)
+						MessageService.ShowError (GettextCatalog.GetString ("No update service is installed."));
 					return;
+				}
 				try {
 					IUpdateHandler uh = (IUpdateHandler) handlers [handlers.Length - 1];
 					await uh.CheckUpdates (monitor, automatic);
+					if (!automatic && monitor.HasErrors) {
+						var error = monitor.Errors [0];
+						MessageService.ShowError (GettextCatalog.GetString ("Could not check for updates"), error.Message, error.Exception);
+					}
 				} catch (Exception ex) {
 					LoggingService.LogError ("Updates check failed for handler of type '" + handlers [handlers.Length - 1].GetType () + "'", ex);
+					if (!automatic)
+						MessageService.ShowError (GettextCatalog.GetString ("Could not check for updates."), ex);
 				}
 			}
 		}

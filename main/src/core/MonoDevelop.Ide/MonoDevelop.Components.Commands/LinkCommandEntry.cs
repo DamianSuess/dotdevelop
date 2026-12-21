@@ -66,7 +66,7 @@ namespace MonoDevelop.Components.Commands
 		internal void HandleActivation (object sender, EventArgs e)
 		{
 			try {
-				System.Diagnostics.Process.Start (url);
+				MonoDevelop.Ide.IdeServices.DesktopService.ShowUrl (url);
 			} catch (Exception) {
 				string msg = AddinManager.CurrentLocalizer.GetString ("Could not open the url {0}", url);
 				MonoDevelop.Ide.MessageService.ShowError (((Gtk.Widget)sender).Toplevel as Gtk.Window, msg);

@@ -49,6 +49,7 @@ treeview header button, toolbar button, button.image-button { min-width: 0; min-
 menuitem { padding: 3px; }
 notebook > header tab { min-height: 0; padding: 4px 6px; }
 notebook > stack { background-color: @theme_base_color; }
+notebook#about-pages > stack { background-color: @theme_bg_color; }
 tooltip { background-color: @md_tip_bg; }
 tooltip label { color: @md_tip_fg; }
 #wizard_dialog { -GtkDialog-content-area-border: 0; }

@@ -114,10 +114,11 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 			hb.PackStart (asmButton, false, false, 0);
 			contentBox.PackStart (hb, false, false, 0);
 
-			var sw = new MonoDevelop.Components.CompactScrolledWindow () {
-				ShowBorderLine = true,
+			var sw = new Gtk.ScrolledWindow {
+				OverlayScrolling = false,
 				BorderWidth = 2
 			};
+			sw.StyleContext.AddClass ("md-dock");
 			sw.AddWithViewport (contentBox);
 			sw.ShadowType = ShadowType.None;
 			((Gtk.Viewport)sw.Child).ShadowType = ShadowType.None;

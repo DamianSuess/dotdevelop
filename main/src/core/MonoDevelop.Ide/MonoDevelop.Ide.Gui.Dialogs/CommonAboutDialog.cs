@@ -46,9 +46,6 @@ using Mono.Addins;
 using System.Collections.Generic;
 using MonoDevelop.Components;
 
-// oe NOTICE the original dialog appears with a very small size, and cannot be resized.
-// oe REVERTED from MD-7.8.
-
 namespace MonoDevelop.Ide.Gui.Dialogs
 {
 	public static class AboutDialogImage
@@ -60,24 +57,20 @@ namespace MonoDevelop.Ide.Gui.Dialogs
 	{
 		public CommonAboutDialog ()
 		{
-
-Console.WriteLine( "oeDEBUG :: CommonAboutDialog ctor" );
-
 			Name = "wizard_dialog";
-
-		//oe	Title = string.Format (GettextCatalog.GetString ("About {0}"), BrandingService.ApplicationName);
-
 			Title = string.Format (GettextCatalog.GetString ("About {0}"), BrandingService.ApplicationLongName);
-            TransientFor = IdeApp.Workbench.RootWindow; // oe REVERTED from monodevelop-7.8
+			TransientFor = IdeApp.Workbench.RootWindow;
 #if GTK3
-            this.Resizable = false;
+			Resizable = false;
+			ActionArea.BorderWidth = 5;
+			ContentArea.Spacing = 6;
 #else
             AllowGrow = false;
             HasSeparator = false;
 #endif
-            BorderWidth = 0;
+			BorderWidth = 0;
 
-			var notebook = new Notebook ();
+			var notebook = new Notebook { Name = "about-pages" };
 			notebook.ShowTabs = false;
 			notebook.ShowBorder = false;
 			notebook.BorderWidth = 0;
@@ -105,7 +98,7 @@ Console.WriteLine( "oeDEBUG :: CommonAboutDialog ctor" );
 			};
 			backButton.HasDefault = backButton.CanDefault = true;
 
-			ShowAll (); // oe REVERTED from monodevelop-7.8
+			ShowAll ();
 		}
 
 		static void CopyBufferToClipboard ()
@@ -135,9 +128,7 @@ Console.WriteLine( "oeDEBUG :: CommonAboutDialog ctor" );
 
 		public static void ShowAboutDialog ()
 		{
-Console.WriteLine( "oeDEBUG :: CommonAboutDialog.ShowAboutDialog()" );
 			if (Platform.IsMac) {
-Console.WriteLine( "oeDEBUG :: CommonAboutDialog.ShowAboutDialog() IsMac" );
 				if (instance == null) {
 					var parent = IdeServices.DesktopService.GetFocusedTopLevelWindow ();
 					instance = new CommonAboutDialog ();
@@ -154,8 +145,7 @@ Console.WriteLine( "oeDEBUG :: CommonAboutDialog.ShowAboutDialog() IsMac" );
 				return;
 			}
 
-			using (var dlg = new CommonAboutDialog ())
-				MessageService.ShowCustomDialog (dlg);
+			MessageService.ShowCustomDialog (new CommonAboutDialog ());
 		}
 	}
 }

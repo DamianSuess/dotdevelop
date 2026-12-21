@@ -100,8 +100,17 @@ namespace MonoDevelop.Ide
 			if (firstCall)
 				CheckExternalMonodoc ();
 
-			if (useExternalMonodoc)
+			if (useExternalMonodoc) {
 				ShowHelpExternal (topic);
+			} else if (topic == "root:") {
+				try {
+					IdeServices.DesktopService.ShowUrl ("https://learn.microsoft.com/dotnet/api/");
+				} catch (Exception ex) {
+					MessageService.ShowError (GettextCatalog.GetString ("Could not open the .NET API browser."), ex);
+				}
+			} else {
+				MessageService.ShowError (GettextCatalog.GetString ("A local MonoDoc viewer is required to open this help topic."));
+			}
 		}
 
 		public void SearchHelpFor (string searchTerm)
@@ -158,33 +167,23 @@ namespace MonoDevelop.Ide
 		{
 			firstCall = false;
 			try {
-				outWriter = new StringWriter ();
-				errWriter = new StringWriter ();
-				pw = Runtime.ProcessService.StartProcess (
-					"monodoc", "--help", "", outWriter, errWriter, 
-					delegate { 
-						if (pw.ExitCode != 0) 
-							MessageService.ShowError (
-								String.Format (
-								"MonoDoc exited with exit code {0}. Error : {1}", 
-								pw.ExitCode, errWriter.ToString ()));
-						pw = null;
-					}, true);
-
-				pw.WaitForOutput ();
-				if (outWriter.ToString ().IndexOf ("--about") > 0)
-					useExternalMonodoc = true;
-				pw = null;
-			} catch (Exception e) {
-				MessageService.ShowError (String.Format (
-					"Could not start monodoc : {0}", e.ToString ()));
+				var startInfo = new ProcessStartInfo ("monodoc", "--help") {
+					UseShellExecute = false,
+					CreateNoWindow = true,
+					RedirectStandardOutput = true
+				};
+				using (var probe = Process.Start (startInfo)) {
+					var output = probe.StandardOutput.ReadToEnd ();
+					probe.WaitForExit ();
+					useExternalMonodoc = probe.ExitCode == 0 && output.Contains ("--about");
+				}
+			} catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 2) {
+				// MonoDoc is optional. Keep the Help menu available without it.
+			} catch (Exception ex) {
+				LoggingService.LogWarning ("Could not check the installed MonoDoc viewer.", ex);
 			}
-
-			if (!useExternalMonodoc)
-				MessageService.ShowError (
-					BrandingService.BrandApplicationName (GettextCatalog.GetString ("You need a newer monodoc to use it externally from MonoDevelop. Using the integrated help viewer now.")));
 		}
-		
+
 		string DirArgs {
 			get {
 				var pb = new ProcessArgumentBuilder ();
