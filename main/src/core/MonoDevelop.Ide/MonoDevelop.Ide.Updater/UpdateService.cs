@@ -172,6 +172,7 @@ namespace MonoDevelop.Ide.Updater
             MessageService.ShowError (GettextCatalog.GetString ("No update service is installed."));
           return;
         }
+
         try {
           IUpdateHandler uh = (IUpdateHandler) handlers [handlers.Length - 1];
           await uh.CheckUpdates (monitor, automatic);

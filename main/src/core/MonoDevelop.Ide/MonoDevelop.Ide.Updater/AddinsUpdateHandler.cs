@@ -69,6 +69,7 @@ namespace MonoDevelop.Ide.Updater
             updates = Runtime.AddinSetupService.Repositories.GetAvailableUpdates ();
           }
         });
+
         await currentTask;
         if (!automatic && !monitor.HasErrors && !monitor.CancellationToken.IsCancellationRequested) {
           if (updates.Length == 0)
@@ -76,8 +77,10 @@ namespace MonoDevelop.Ide.Updater
           else
             MessageService.ShowMessage (GettextCatalog.GetString ("Extension updates are available."), GettextCatalog.GetString ("Open Tools > Extensions and select Updates to install them."));
         }
+
         if (updates.Length > 0)
           WarnAvailableUpdates ();
+
       } finally {
         updateMonitor = null;
         currentTask = null;
